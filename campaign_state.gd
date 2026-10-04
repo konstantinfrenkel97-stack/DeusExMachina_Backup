@@ -54,6 +54,18 @@ var god_creation_hint_shown: bool = false
 ## остаются заблокированы (клик всё ещё не ведёт на экран дверей) до тех пор,
 ## пока какой-то бог реально не откроет дверь — см. opened_locations.
 var ask_a_god_hint_shown: bool = false
+## Обучение забвению (см. CampaignStory._check_forgetting_tutorial()):
+## 0 — ещё не было; 1 — какой-то бог впервые набрал полный уровень забвения, ждём
+## экрана кампании; 2 — диалог показан, всё кроме Колодца памяти заблокировано;
+## 3 — пройдено (игрок снял забвение в колодце). forgetting_tutorial_god_path — бог,
+## на котором оно сработало (его колодец выбирает сразу).
+const FORGETTING_TUTORIAL_NONE := 0
+const FORGETTING_TUTORIAL_PENDING := 1
+const FORGETTING_TUTORIAL_ACTIVE := 2
+const FORGETTING_TUTORIAL_DONE := 3
+const FORGETTING_TUTORIAL_THOUGHTS := 500
+var forgetting_tutorial_stage: int = FORGETTING_TUTORIAL_NONE
+var forgetting_tutorial_god_path: String = ""
 ## Кнопка "Отключить обучение" на любой подсказке — полностью выключает всю
 ## обучающую систему (см. TutorialHint.present()). Это глобальная настройка игрока
 ## (GameSettings.tutorial_hints_enabled, переключается и в «Настройках»), поэтому здесь
@@ -520,6 +532,8 @@ func reset_all() -> void:
 	room_hints_shown = false
 	god_creation_hint_shown = false
 	ask_a_god_hint_shown = false
+	forgetting_tutorial_stage = FORGETTING_TUTORIAL_NONE
+	forgetting_tutorial_god_path = ""
 	visited_locations.clear()
 	opened_locations.clear()
 	read_dialogue_choices.clear()
@@ -853,6 +867,10 @@ func add_god_forgetting(path: String, amount: float) -> Dictionary:
 		_to_string_array(state.get("upgraded_abilities", [])),
 		_to_string_array(state.get("creation_essence_paths", []))
 	)
+	# Первый полный уровень забвения у кого-либо из богов запускает обучение колодцу.
+	if amount > 0.0 and forgetting_tutorial_stage == FORGETTING_TUTORIAL_NONE and resource.forgetting_level >= 1.0 and not resource.is_dead:
+		forgetting_tutorial_stage = FORGETTING_TUTORIAL_PENDING
+		forgetting_tutorial_god_path = path
 	return get_god_state(path)
 
 func collect_god_states(paths: Array[String]) -> Dictionary:

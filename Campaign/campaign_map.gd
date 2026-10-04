@@ -328,6 +328,8 @@ func _update_campaign_hover(position: Vector2) -> void:
 ## до First_battle, потом чтобы наткнуться на диалог "Миф не может открыть ворота");
 ## открыта хотя бы одна дверь → обучение полностью пройдено, свободный режим навсегда.
 func _tutorial_locked_room_section() -> String:
+	if CampaignState.forgetting_tutorial_stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE:
+		return CampaignScreen.MEMORY_WELL_SECTION
 	if not CampaignState.opened_locations.is_empty():
 		return ""
 	if CampaignState.available_gods.size() < CampaignScreen.REQUIRED_GODS_FOR_FIRST_BATTLE:

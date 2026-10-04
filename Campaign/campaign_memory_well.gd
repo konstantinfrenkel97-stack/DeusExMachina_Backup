@@ -17,6 +17,9 @@ func _init(owner_scene: CampaignScreen) -> void:
 func _show_memory_well_window() -> void:
 	_close_memory_well_window()
 	_screen._memory_well_selected_god_path = ""
+	# Обучение забвению: сразу выбран бог, с которого нужно снять забвение.
+	if _forgetting_tutorial_active():
+		_screen._memory_well_selected_god_path = _screen._story._forgetting_tutorial_target_god()
 
 	_screen._memory_well_overlay = Control.new()
 	_screen._memory_well_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -144,6 +147,18 @@ func _refresh_memory_well_window() -> void:
 	remember_past_btn.tooltip_text = remember_past_error
 	remember_past_btn.pressed.connect(_memory_well_remember_past)
 	actions.add_child(remember_past_btn)
+	if _forgetting_tutorial_active():
+		_blink_button(remember_past_btn)
+
+func _forgetting_tutorial_active() -> bool:
+	return CampaignState.forgetting_tutorial_stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE
+
+## Мигание кнопки (как «💬» у портретов): твин привязан к самой кнопке и умирает вместе с ней.
+func _blink_button(button: Button) -> void:
+	var tween := button.create_tween()
+	tween.set_loops()
+	tween.tween_property(button, "modulate:a", 0.35, 0.5).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(button, "modulate:a", 1.0, 0.5).set_trans(Tween.TRANS_SINE)
 
 ## Карточка бога в сетке выбора Колодца памяти — клик выбирает бога, рамка
 ## подсвечивается у выбранной карточки.
@@ -208,6 +223,9 @@ func _select_memory_well_god(path: String) -> void:
 	_refresh_memory_well_window()
 
 func _memory_well_forget_pain_error() -> String:
+	# Во время обучения мысли нужны на «Вспомнить прошлое» — иначе игрок застрянет.
+	if _forgetting_tutorial_active():
+		return "Сначала снимите забвение: «Вспомнить прошлое»"
 	if _screen._memory_well_selected_god_path == "":
 		return "Выберите бога"
 	if CampaignState.get_god_current_hp(_screen._memory_well_selected_god_path) >= CampaignState.get_god_max_hp(_screen._memory_well_selected_god_path):
@@ -244,4 +262,6 @@ func _memory_well_remember_past() -> void:
 		return
 	CampaignState.add_god_forgetting(_screen._memory_well_selected_god_path, -1.0)
 	_screen._roster._refresh_currencies()
+	if _forgetting_tutorial_active():
+		_screen._story._finish_forgetting_tutorial()
 	_refresh_memory_well_window()

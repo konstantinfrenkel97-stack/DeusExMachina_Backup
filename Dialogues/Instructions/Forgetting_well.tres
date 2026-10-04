@@ -1,0 +1,149 @@
+[gd_resource type="Resource" script_class="DialogueResource" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/dialogue_resource.gd" id="2_res"]
+[ext_resource type="Texture2D" path="res://Main_characters/Myth/Myth_Ironic.png" id="3_myth"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sceptical.png" id="lena_sceptical"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_surprised.png" id="lena_surprised"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_scared.png" id="lena_scared"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_Angry.png" id="lena_angry"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sad.png" id="lena_sad"]
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "Эм, Миф."
+sprite = ExtResource("lena_sceptical")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "А?"
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l3"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "Тебе не кажется, что вот этот бог выглядит немного... Прозрачным."
+sprite = ExtResource("lena_sceptical")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l4"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Мне не кажется, это точно так."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l5"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "И что это значит?"
+sprite = ExtResource("lena_sceptical")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l6"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Да ничего, он просто растворяется."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l7"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "ЧТО?"
+sprite = ExtResource("lena_surprised")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l8"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Ну, исчезает."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l9"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "А чему ты удивляешься?"
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l10"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Ты просто человек, твои творения не могут существовать бесконечно."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l11"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Особенно сражаясь со всеми этими красавчиками."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l12"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "Они все пропадут?"
+sprite = ExtResource("lena_scared")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l13"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Ну, в один момент да."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l14"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "Слушай, ну хватит вокруг да около скакать."
+sprite = ExtResource("lena_angry")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l15"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "Что делать, чтобы они не исчезали?"
+sprite = ExtResource("lena_angry")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l16"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Так ты не спрашивала."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l17"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Восстанавливать. Скреплять обратно разошедшееся."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l18"]
+script = ExtResource("1_line")
+speaker_name = "Лена"
+text = "Ничего не поняла..."
+sprite = ExtResource("lena_sad")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[sub_resource type="Resource" id="Resource_l19"]
+script = ExtResource("1_line")
+speaker_name = "Миф"
+text = "Ладно, пошли со мной, покажу."
+sprite = ExtResource("3_myth")
+metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
+
+[resource]
+script = ExtResource("2_res")
+dialogue_id = "forgetting_well_intro"
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l1"), SubResource("Resource_l2"), SubResource("Resource_l3"), SubResource("Resource_l4"), SubResource("Resource_l5"), SubResource("Resource_l6"), SubResource("Resource_l7"), SubResource("Resource_l8"), SubResource("Resource_l9"), SubResource("Resource_l10"), SubResource("Resource_l11"), SubResource("Resource_l12"), SubResource("Resource_l13"), SubResource("Resource_l14"), SubResource("Resource_l15"), SubResource("Resource_l16"), SubResource("Resource_l17"), SubResource("Resource_l18"), SubResource("Resource_l19")])
+metadata/_custom_type_script = "res://Dialogues/dialogue_resource.gd"
