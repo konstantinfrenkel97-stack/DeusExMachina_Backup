@@ -763,12 +763,12 @@ func _trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Str
 			_scene._field._compact_team(enemy_team)
 			continue
 		if randf() < 0.10 and not enemy.is_stunned:
-			enemy.is_stunned = true
 			var _hol_duration = _scene._abilities._compute_effect_duration(attacker, enemy, 1, true)
-			enemy.active_effects.append({"stat": "stun", "value": 1, "duration": _hol_duration, "source_ability": "Hammer_of_lightning"})
-			enemy.check_stance_interruption("stun")
-			_notify_stun_applied(enemy)
-			log_lines.append("  → [Hammer_of_lightning] %s оглушён." % enemy.unit_name)
+			if enemy.apply_stun(_hol_duration, "Hammer_of_lightning"):
+				_notify_stun_applied(enemy)
+				log_lines.append("  → [Hammer_of_lightning] %s оглушён." % enemy.unit_name)
+			else:
+				log_lines.append("  → [Hammer_of_lightning] " + enemy.stun_resisted_text())
 
 func _trigger_storm_marks(attacker: Combatant):
 	var mark_count = 0
@@ -1015,6 +1015,9 @@ func _propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 			if _effect_existed_before(effect_data, previous_effects) or not _is_voodoo_debuff(effect_data):
 				continue
 
+			if str(Combatant._effect_get(effect_data, "stat", "")) == "stun" and linked.resists_stun():
+				log_arr.append("  → [Кукла вуду] " + linked.stun_resisted_text())
+				continue
 			var copied_effect: Dictionary = effect_data.duplicate(true)
 			copied_effect.erase("linked")
 			copied_effect["voodoo_copy"] = true
@@ -1029,6 +1032,7 @@ func _propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 			elif stat == "stun":
 				linked.is_stunned = true
 				linked.check_stance_interruption("stun")
+				linked.on_stun_applied()
 				_notify_stun_applied(linked)
 			copied_count += 1
 

@@ -66,6 +66,12 @@ var is_large: bool = false
 var is_boss: bool = false
 var is_nemesis: bool = false
 var is_stunned: bool = false
+## Нарастающее сопротивление оглушению (см. apply_stun()): шанс избежать следующего
+## оглушения и сколько собственных ходов юнита он ещё держится.
+const STUN_RESIST_STEPS: Array[int] = [40, 80, 100]
+const STUN_RESIST_TURNS := 2
+var stun_resist_chance: int = 0
+var stun_resist_turns: int = 0
 var pending_crit: bool = false  # Ð¤Ð»Ð°Ð³: ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ Ð¿Ð¾Ð»ÑƒÑ‡ÐµÐ½Ð½Ñ‹Ð¹ ÑƒÑ€Ð¾Ð½ â€” ÐºÑ€Ð¸Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸Ð¹ (Ð´Ð»Ñ Ð²ÑÐ¿Ð»Ñ‹Ð²Ð°ÑŽÑ‰Ð¸Ñ… Ñ‡Ð¸ÑÐµÐ»)
 var active_stance: AbilityResource = null # Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° Ñ‚ÐµÐºÑƒÑ‰ÑƒÑŽ ÑÑ‚Ð¾Ð¹ÐºÑƒ
 var ai_script: GDScript
@@ -455,7 +461,15 @@ func trigger_periodic_damage_now() -> int:
 			if not is_invuln and dot_value > 0:
 				take_damage(dot_value)
 				total += dot_value
+				# Щит смерти снял все эффекты (см. tick_effects()) — дальше тикать нечего.
+				if not _has_effect_ref(effect):
+					break
 			var dot_duration := int(_effect_get(effect, "duration", 0))
+			# Урон мог пересчитать ауры и сдвинуть массив (см. tick_effects()) — индекс берём заново.
+			var idx := _effect_index(effect)
+			if idx < 0:
+				continue
+			i = idx
 			if dot_duration != -1:
 				effect["duration"] = dot_duration - 1
 				if int(effect["duration"]) <= 0:
@@ -491,6 +505,18 @@ func get_status_report() -> String:
 func snapshot_turn_start_effects() -> void:
 	_turn_start_effects = active_effects.duplicate(false)
 
+## Есть ли ещё именно этот эффект (по ссылке) среди активных — щиты смерти очищают
+## active_effects прямо посреди тика периодического урона.
+func _has_effect_ref(effect) -> bool:
+	return _effect_index(effect) >= 0
+
+## Индекс именно этого эффекта (по ссылке) в active_effects, или -1.
+func _effect_index(effect) -> int:
+	for i in range(active_effects.size()):
+		if is_same(active_effects[i], effect):
+			return i
+	return -1
+
 ## Был ли эффект активен на начало хода юнита (сравнение по ссылке через is_same).
 func _was_active_at_turn_start(effect) -> bool:
 	for e in _turn_start_effects:
@@ -500,6 +526,11 @@ func _was_active_at_turn_start(effect) -> bool:
 
 # Ð’Ð½ÑƒÑ‚Ñ€Ð¸ combatant.gd
 func tick_effects():
+	# Сопротивление оглушению убывает только в ходы, когда юнит НЕ оглушён.
+	if stun_resist_turns > 0 and not is_stunned:
+		stun_resist_turns -= 1
+		if stun_resist_turns == 0:
+			stun_resist_chance = 0
 	var i = 0
 	while i < active_effects.size():
 		var effect = active_effects[i]
@@ -531,6 +562,10 @@ func tick_effects():
 						break
 				if not is_invuln:
 					take_damage(effect_value)
+					# Щит смерти (Кощей, Бессмертный) мог сработать от этого тика и снять все
+					# эффекты разом — тикать больше нечего, иначе remove_at() ниже вылетит за массив.
+					if not _has_effect_ref(effect):
+						return
 				effect["duration"] = effect_duration - 1
 		
 		elif effect_duration != -1:
@@ -540,11 +575,17 @@ func tick_effects():
 					apply_stat_change(stat_name, -effect_value)
 				if stat_name == "stun":
 					is_stunned = false
-		
+
+		# Лечение/урон в тике пересчитывают ауры (напр. «Берсерк» Тора снимает и заново вешает
+		# свои эффекты) — массив мог сдвинуться, поэтому эффект ищем заново по ссылке, а не по i.
+		var idx := _effect_index(effect)
+		if idx < 0:
+			continue  # эффект уже снят побочным действием; на месте i теперь следующий
 		if _effect_get(effect, "duration", 0) == 0:
-			active_effects.remove_at(i)
+			active_effects.remove_at(idx)
+			i = idx
 		else:
-			i += 1
+			i = idx + 1
 
 
 func refresh_passive_auras() -> void:
@@ -607,6 +648,41 @@ func _strip_effects_by_source(source: String) -> void:
 		if st != "provocation_mark" and st != "trigger_marker" and st != "periodic_damage":
 			apply_stat_change(st, -v)
 		active_effects.remove_at(i)
+## Оглушение с нарастающим сопротивлением. Каждое ПРОШЕДШЕЕ оглушение даёт юниту на
+## STUN_RESIST_TURNS его собственных ходов шанс избежать следующего: 40%, затем 80%,
+## затем 100% (каждое следующее прошедшее оглушение поднимает шаг и обновляет таймер;
+## ходы, пропущенные из-за самого оглушения, не считаются). Возвращает false, если
+## юнит сопротивился — тогда эффект не накладывается. ignore_resist — для «оглушений»,
+## которые на деле защита союзника (Сет «В саркофаг»): без броска и без нарастания.
+func apply_stun(duration: int, source_ability: String = "", effect_id: String = "", ignore_resist: bool = false) -> bool:
+	if not ignore_resist and resists_stun():
+		return false
+	is_stunned = true
+	var stun_effect := {"stat": "stun", "value": 1, "duration": duration}
+	if effect_id != "":
+		stun_effect["effect_id"] = effect_id
+	if source_ability != "":
+		stun_effect["source_ability"] = source_ability
+	active_effects.append(stun_effect)
+	check_stance_interruption("stun")
+	if not ignore_resist:
+		on_stun_applied()
+	return true
+
+## Бросок сопротивления (случайное число тратится только если сопротивление есть).
+func resists_stun() -> bool:
+	return stun_resist_chance > 0 and stun_resist_turns > 0 and randi() % 100 < stun_resist_chance
+
+## Оглушение прошло: следующий шаг сопротивления и полный таймер. Для мест, которые
+## накладывают оглушение сами (копии дебаффов, эффекты миссии), а не через apply_stun().
+func on_stun_applied() -> void:
+	var step := STUN_RESIST_STEPS.find(stun_resist_chance) if stun_resist_turns > 0 else -1
+	stun_resist_chance = STUN_RESIST_STEPS[mini(step + 1, STUN_RESIST_STEPS.size() - 1)]
+	stun_resist_turns = STUN_RESIST_TURNS
+
+func stun_resisted_text() -> String:
+	return "%s сопротивляется оглушению (шанс %d%%)." % [unit_name, stun_resist_chance]
+
 func check_stance_interruption(reason: String, new_pos: int = -1):
 	if active_stance == null: return
 	

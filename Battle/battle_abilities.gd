@@ -608,10 +608,14 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 							var _km_st = Combatant._effect_get(_km_eff, "stat", "")
 							var _km_vl = Combatant._effect_get(_km_eff, "value", 0)
 							if _km_vl < 0 or _km_st == "periodic_damage" or _km_st == "stun":
+								if _km_st == "stun" and attacker.resists_stun():
+									log_lines.append("  → [Карма] " + attacker.stun_resisted_text())
+									continue
 								attacker.active_effects.append(_km_eff.duplicate())
 								if _km_st == "stun":
 									attacker.is_stunned = true
 									attacker.check_stance_interruption("stun")
+									attacker.on_stun_applied()
 						log_lines.append("  → [Карма] %s копирует свои дебаффы на %s." % [target.unit_name, attacker.unit_name])
 				# Сусаноо «Отражение»: пока стойка активна, каждый атаковавший его получает 40% урона в ответ
 				if final_damage > 0 and target.active_stance != null and target.active_stance.stance_effect_type == "susanoo_reflection" and target.current_hp > 0 and attacker.current_hp > 0:
@@ -683,12 +687,12 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					# Тролль: применил атаку, но не нанёс урона (промах/неуязвимость) — самооглушение на 1 ход
 					if final_damage <= 0 and attacker.current_hp > 0 \
 							and attacker.special_effect_type == "troll_self_stun_on_no_damage" and not attacker.is_stunned:
-						attacker.is_stunned = true
 						var _tss_duration = _compute_effect_duration(attacker, attacker, 1, true)
-						attacker.active_effects.append({"stat": "stun", "value": 1, "duration": _tss_duration, "effect_id": "troll_self_stun", "source_ability": "Пассивка тролля"})
-						attacker.check_stance_interruption("stun")
-						_scene._passives._notify_stun_applied(attacker)
-						log_lines.append("  → [Тролль] %s не нанёс урона и оглушает себя (1 ход)." % attacker.unit_name)
+						if attacker.apply_stun(_tss_duration, "Пассивка тролля", "troll_self_stun"):
+							_scene._passives._notify_stun_applied(attacker)
+							log_lines.append("  → [Тролль] %s не нанёс урона и оглушает себя (1 ход)." % attacker.unit_name)
+						else:
+							log_lines.append("  → [Тролль] " + attacker.stun_resisted_text())
 					# Дану «Растительный яд»: союзник с баффом яда накладывает DoT 20% от урона ДАНУ на 4 хода при атаке
 				if final_damage > 0 and target.current_hp > 0 and attacker.has_meta("plant_poison_attacker_dmg"):
 					var _pp_has = false
@@ -796,10 +800,10 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					if target.special_effect_type == "eel_counter_stun" and attacker.current_hp > 0:
 						var _cs_chance = 0.05 * (2.0 if target.moved_this_round else 1.0)
 						if randf() < _cs_chance:
-							attacker.is_stunned = true
-							attacker.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "Пассивка Угря"})
-							attacker.check_stance_interruption("stun")
-							log_lines.append("  → [Угорь] %s: %s оглушён контратакой!" % [target.unit_name, attacker.unit_name])
+							if attacker.apply_stun(1, "Пассивка Угря"):
+								log_lines.append("  → [Угорь] %s: %s оглушён контратакой!" % [target.unit_name, attacker.unit_name])
+							else:
+								log_lines.append("  → [Угорь] " + attacker.stun_resisted_text())
 					# ═══ Мумия: при попадании по ней атакующий теряет -5 макс. HP до конца боя (рассеиваемо) ═══
 					if target.special_effect_type == "mummy_hit_max_hp_reduce" and attacker.current_hp > 0:
 						attacker.max_hp = maxi(1, attacker.max_hp - 5)
@@ -913,19 +917,19 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 				
 				# Пассивка атакующего — Локи: крит = стан на цели (1 ход)
 				if is_crit and attacker.special_effect_type == "loki_crit_stun" and target.current_hp > 0:
-					target.is_stunned = true
-					target.active_effects.append({"stat": "stun", "value": 1, "duration": 1})
-					target.check_stance_interruption("stun")
-					_scene._passives._notify_stun_applied(target)
-					log_lines.append("  → [Локи] %s оглушён критическим ударом!" % target.unit_name)
+					if target.apply_stun(1):
+						_scene._passives._notify_stun_applied(target)
+						log_lines.append("  → [Локи] %s оглушён критическим ударом!" % target.unit_name)
+					else:
+						log_lines.append("  → [Локи] " + target.stun_resisted_text())
 				# ════ ДЖУНГЛИ: on_crit пассивки ════
 				# Нага воин: «Удар хвостом» — при крите стан
 				if is_crit and ability.ability_marker == "naga_tail_strike" and target.current_hp > 0 and not target.is_stunned:
-					target.is_stunned = true
-					target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "Удар хвостом"})
-					target.check_stance_interruption("stun")
-					_scene._passives._notify_stun_applied(target)
-					log_lines.append("  → [Удар хвостом] %s оглушён критом!" % target.unit_name)
+					if target.apply_stun(1, "Удар хвостом"):
+						_scene._passives._notify_stun_applied(target)
+						log_lines.append("  → [Удар хвостом] %s оглушён критом!" % target.unit_name)
+					else:
+						log_lines.append("  → [Удар хвостом] " + target.stun_resisted_text())
 				# Сару: пассивка — при любом крите все Сару получают +7% уклонения на 1 ход
 				if is_crit:
 					var _sr_team = _scene.heroes_team if attacker.is_enemy else _scene.enemies_team
@@ -944,19 +948,19 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 
 				# ═══ Лавовый кабан: «Поднять на бивни» — при крите цель оглушается ═══
 				if is_crit and ability.ability_marker == "lava_boar_tusk_lift" and target.current_hp > 0 and not target.is_stunned:
-					target.is_stunned = true
-					target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "lava_boar_tusk_lift"})
-					target.check_stance_interruption("stun")
-					_scene._passives._notify_stun_applied(target)
-					log_lines.append("  → [Поднять на бивни] %s оглушён критическим ударом!" % target.unit_name)
+					if target.apply_stun(1, "lava_boar_tusk_lift"):
+						_scene._passives._notify_stun_applied(target)
+						log_lines.append("  → [Поднять на бивни] %s оглушён критическим ударом!" % target.unit_name)
+					else:
+						log_lines.append("  → [Поднять на бивни] " + target.stun_resisted_text())
 				
 				# ═══ Замок — Принцесса: «Истерика» — при крите цель оглушается ═══
 				if is_crit and ability.ability_marker == "princess_hysteria" and target.current_hp > 0 and not target.is_stunned:
-					target.is_stunned = true
-					target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "Истерика"})
-					target.check_stance_interruption("stun")
-					_scene._passives._notify_stun_applied(target)
-					log_lines.append("  → [Истерика] %s оглушён критическим ударом!" % target.unit_name)
+					if target.apply_stun(1, "Истерика"):
+						_scene._passives._notify_stun_applied(target)
+						log_lines.append("  → [Истерика] %s оглушён критическим ударом!" % target.unit_name)
+					else:
+						log_lines.append("  → [Истерика] " + target.stun_resisted_text())
 				
 				# ═══ Гладиатор: «Танец клинков» — при крите 20% периодического урона на 2 хода ═══
 				if is_crit and ability.ability_marker == "gladiator_blade_dance" and target.current_hp > 0:
@@ -1140,12 +1144,11 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 
 		# Сет: «В саркофаг» — оглушить союзника + неуязвимость до следующего хода Сета
 		if ability.ability_marker == "set_sarcophagus":
-			target.is_stunned = true
 			var _sc_stun_duration = _compute_effect_duration(attacker, target, 1, true)
 			var _sc_invul_duration = _compute_effect_duration(attacker, target, 1, false)
-			target.active_effects.append({"stat": "stun", "value": 1, "duration": _sc_stun_duration, "effect_id": "sarcophagus_stun", "source_ability": "В саркофаг"})
+			# Защита союзника, а не вражеский контроль: сопротивление оглушению не действует.
+			target.apply_stun(_sc_stun_duration, "В саркофаг", "sarcophagus_stun", true)
 			target.active_effects.append({"stat": "invulnerable", "value": 1, "duration": _sc_invul_duration, "effect_id": "sarcophagus_invul", "source_ability": "В саркофаг"})
-			target.check_stance_interruption("stun")
 			log_lines.append("  → [В саркофаг] %s оглушён и неуязвим до следующего хода Сета." % target.unit_name)
 		
 		# Сет: «Узурпировать» — заменить свою ульту на ульту выбранного союзника.
@@ -1237,11 +1240,11 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 		if ability.ability_marker == "morgan_sleep":
 			var sleep_debuffs = _scene._count_debuffs_on_unit(target)
 			if sleep_debuffs >= 3 and target.current_hp > 0:
-				target.is_stunned = true
 				var _sl_stun_duration = _compute_effect_duration(attacker, target, 1, true)
-				target.active_effects.append({"stat": "stun", "value": 1, "duration": _sl_stun_duration, "source_ability": "Усыпление"})
-				target.check_stance_interruption("stun")
-				log_lines.append("  → [Усыпление] %s: %d дебаффов → оглушение на %d ход(ов)!" % [target.unit_name, sleep_debuffs, _sl_stun_duration])
+				if target.apply_stun(_sl_stun_duration, "Усыпление"):
+					log_lines.append("  → [Усыпление] %s: %d дебаффов → оглушение на %d ход(ов)!" % [target.unit_name, sleep_debuffs, _sl_stun_duration])
+				else:
+					log_lines.append("  → [Усыпление] " + target.stun_resisted_text())
 			else:
 				log_lines.append("  → [Усыпление] %s: %d дебаффов (нужно 3 для оглушения)." % [target.unit_name, sleep_debuffs])
 		
@@ -1263,10 +1266,10 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 		# ═══ Они: «По голове» — 15% шанс оглушить цель на 1 ход ═══
 		if ability.ability_marker == "oni_head_blow" and target.current_hp > 0:
 			if randf() < 0.15:
-				target.is_stunned = true
-				target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "По голове"})
-				target.check_stance_interruption("stun")
-				log_lines.append("  → [По голове] %s оглушён! (15%% шанс)." % target.unit_name)
+				if target.apply_stun(1, "По голове"):
+					log_lines.append("  → [По голове] %s оглушён! (15%% шанс)." % target.unit_name)
+				else:
+					log_lines.append("  → [По голове] " + target.stun_resisted_text())
 		
 		# ═══ Они: «Огненные ладони» — 0.4x периодический урон на 2 хода ═══
 		if ability.ability_marker == "oni_fiery_palms" and target.current_hp > 0:
@@ -1789,15 +1792,20 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			log_lines.append("  → [Торжество жизни] %s: полное HP, +10 урона/удачи/брони навсегда." % target.unit_name)
 			_scene._field._update_all_visuals()
 
-		# ═══ Дану: «Поглощение жизни» — лечение 50% от нанесённого урона ═══
+		# ═══ Дану: «Поглощение жизни» — союзник с наименьшим здоровьем (включая саму Дану)
+		# восстанавливает 50% от нанесённого урона ═══
 		if ability.ability_marker == "duna_life_steal" and target.current_hp > 0:
 			var heal = int(total_damage_dealt * 0.5)
-			if heal > 0:
-				var _ls_before = attacker.current_hp
-				attacker.apply_stat_change("hp", heal)
+			var _ls_ally: Combatant = null
+			for _ls_u in (_scene.enemies_team if attacker.is_enemy else _scene.heroes_team):
+				if _ls_u != null and _ls_u.current_hp > 0 and (_ls_ally == null or _ls_u.current_hp < _ls_ally.current_hp):
+					_ls_ally = _ls_u
+			if heal > 0 and _ls_ally != null:
+				var _ls_before = _ls_ally.current_hp
+				_ls_ally.apply_stat_change("hp", heal)
 				if attacker.special_effect_type == "duna_heal_damage":
-					_scene._duna_turn_heal += maxi(0, attacker.current_hp - _ls_before)
-				log_lines.append("  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона)." % [attacker.unit_name, heal])
+					_scene._duna_turn_heal += maxi(0, _ls_ally.current_hp - _ls_before)
+				log_lines.append("  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона)." % [_ls_ally.unit_name, heal])
 				_scene._field._update_all_visuals()
 
 		# ═══ Один: «Последняя битва» — снять все баффы с союзников и противников; за каждый бафф +7 урона до конца боя ═══
@@ -1847,8 +1855,10 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			log_lines.append("  → [Растительный яд] %s теперь накладывает периодический урон при атаке (3 хода)." % target.unit_name)
 
 		# ═══ Дану: «Защита из корней» — союзник +20% брони, атакующие получают 40% урона (3 хода) ═══
+		# Броня и так в процентах снижения урона: «+20% брони» = +20 к броне (раньше бралось
+		# 20% от базовой брони цели, т.е. всего +1..+4).
 		if ability.ability_marker == "duna_root_protection" and target.current_hp > 0:
-			var _rp_bonus = int(target.base_armor * 0.2)
+			var _rp_bonus = 20
 			var _rp_cast_duration = _compute_effect_duration(attacker, target, 3, false)
 			target.armor_modifier += _rp_bonus
 			target.active_effects.append({"stat": "armor", "value": _rp_bonus, "duration": _rp_cast_duration, "effect_id": "root_protection", "source_ability": "Защита из корней"})
@@ -1862,10 +1872,10 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 				target.break_stance()
 				log_lines.append("  → [Оплетание] Стойка %s сбита." % target.unit_name)
 			else:
-				target.is_stunned = true
-				target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "Оплетание"})
-				target.check_stance_interruption("stun")
-				log_lines.append("  → [Оплетание] %s оглушён (стойки не было)." % target.unit_name)
+				if target.apply_stun(1, "Оплетание"):
+					log_lines.append("  → [Оплетание] %s оглушён (стойки не было)." % target.unit_name)
+				else:
+					log_lines.append("  → [Оплетание] " + target.stun_resisted_text())
 		
 		# ═══ Замок — Рыцарь: «Изгнать зло» — снять все баффы; если >2 уникальных → стан ═══
 		if ability.ability_marker == "knight_banish_evil" and target.current_hp > 0:
@@ -1873,11 +1883,11 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			_scene.effects._dispel_effects(target, "buff")
 			log_lines.append("  → [Изгнать зло] Снято %d бафф(ов) с %s." % [_be_buffs, target.unit_name])
 			if _be_buffs > 2 and not target.is_stunned:
-				target.is_stunned = true
-				target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "Изгнать зло"})
-				target.check_stance_interruption("stun")
-				_scene._passives._notify_stun_applied(target)
-				log_lines.append("  → [Изгнать зло] Более 2 баффов снято — %s оглушён!" % target.unit_name)
+				if target.apply_stun(1, "Изгнать зло"):
+					_scene._passives._notify_stun_applied(target)
+					log_lines.append("  → [Изгнать зло] Более 2 баффов снято — %s оглушён!" % target.unit_name)
+				else:
+					log_lines.append("  → [Изгнать зло] " + target.stun_resisted_text())
 
 		# ═══ Замок — Шут: «Ядовитый кинжал» — периодический урон 20% на 5 ходов ═══
 		if ability.ability_marker == "jester_poison_dagger" and target.current_hp > 0:
@@ -1889,11 +1899,11 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 		# ═══ Замок — Волшебник: «Кольцо холода» — 50% шанс оглушения ═══
 		if ability.ability_marker == "wizard_cold_ring" and target.current_hp > 0:
 			if randf() < 0.50 and not target.is_stunned:
-				target.is_stunned = true
-				target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "Кольцо холода"})
-				target.check_stance_interruption("stun")
-				_scene._passives._notify_stun_applied(target)
-				log_lines.append("  → [Кольцо холода] %s оглушён! (50%% шанс)." % target.unit_name)
+				if target.apply_stun(1, "Кольцо холода"):
+					_scene._passives._notify_stun_applied(target)
+					log_lines.append("  → [Кольцо холода] %s оглушён! (50%% шанс)." % target.unit_name)
+				else:
+					log_lines.append("  → [Кольцо холода] " + target.stun_resisted_text())
 
 		# ═══ Замок — Инквизитор: «Аутодафе» — периодический урон + марка на 2 раунда ═══
 		if ability.ability_marker == "inquisitor_auto_da_fe" and target.current_hp > 0:
@@ -2325,10 +2335,10 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			attacker.apply_stat_change("evasion", 20)
 			attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": -1, "effect_id": "unicorn_grace_evasion", "source_ability": "Грациозная осанка"})
 			log_lines.append("  → [Грациозная осанка] %s: +20 брони, +20 уклонения." % attacker.unit_name)
-		# Сад — Сатир: «Чарующая песня» — все враги -5 атаки (эффект растёт в начале следующего раунда)
+		# Сад — Сатир: «Чарующая песня» — все враги -4 атаки (эффект растёт в начале следующего раунда)
 		elif ability.stance_effect_type == "satyr_charm":
 			attacker.set_meta("satyr_charm_stacks", 0)
-			log_lines.append("  → [Чарующая песня] %s: враги теряют по 5 атаки каждый раунд стойки." % attacker.unit_name)
+			log_lines.append("  → [Чарующая песня] %s: враги теряют по 4 атаки каждый раунд стойки." % attacker.unit_name)
 		# Один: «Предвидеть» — все союзники +20 уклонения и +15 удачи на 1 ход (стойка, обновляется каждый ход)
 		elif ability.stance_effect_type == "odin_foresight":
 			_scene._passives._refresh_odin_foresight_aura(attacker)

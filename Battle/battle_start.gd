@@ -312,6 +312,7 @@ func _apply_mission_buff(b, unit: Combatant) -> void:
 			effect_stat = "initiative"
 		7:
 			unit.is_stunned = true
+			unit.on_stun_applied()
 			effect_stat = "stun"
 		8:
 			effect_stat = "regeneration"

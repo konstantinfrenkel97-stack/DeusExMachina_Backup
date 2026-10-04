@@ -402,12 +402,12 @@ func _location_swamp():
 				if _vd_u and _vd_u.current_hp > 0 and _vd_u.special_effect_type == "vodyanoy_location_stun":
 					_vd_caster = _vd_u
 					break
-			first_hero.is_stunned = true
 			var _vd_stun_duration = _scene._abilities._compute_effect_duration(_vd_caster, first_hero, 1, true)
-			first_hero.active_effects.append({"stat": "stun", "value": 1, "duration": _vd_stun_duration, "source_ability": "Болотное царство (Водяной)"})
-			first_hero.check_stance_interruption("stun")
-			_scene._passives._notify_stun_applied(first_hero)
-			_scene._log_combat("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!" % first_hero.unit_name)
+			if first_hero.apply_stun(_vd_stun_duration, "Болотное царство (Водяной)"):
+				_scene._passives._notify_stun_applied(first_hero)
+				_scene._log_combat("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!" % first_hero.unit_name)
+			else:
+				_scene._log_combat("🌿 [Водяной] " + first_hero.stun_resisted_text())
 		_scene._swamp_consecutive_rounds = 0
 
 ## Возвращает value эффекта с данным effect_id на юните (0, если такого эффекта нет).

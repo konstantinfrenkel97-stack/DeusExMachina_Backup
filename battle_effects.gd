@@ -146,11 +146,9 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 		return "%s опутан корнями и не может передвигаться %d ход(ов)." % [target.unit_name, root_duration]
 
 	elif effect == "stun":
-		target.is_stunned = true
 		var stun_duration = _scene._abilities._compute_effect_duration(attacker, target, duration, true)
-		var stun_effect = {"stat": "stun", "value": 1, "duration": stun_duration, "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name}
-		target.active_effects.append(stun_effect)
-		target.check_stance_interruption("stun")
+		if not target.apply_stun(stun_duration, ability.ability_marker if ability.ability_marker != "" else ability.name):
+			return target.stun_resisted_text()
 		_scene._passives._notify_stun_applied(target)
 		return "%s оглушён на %d ход(ов)." % [target.unit_name, stun_duration]
 
@@ -159,10 +157,9 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 			return ""
 		if target.special_effect_type == "sphinx_debuff_immune" or target.has_item_effect("chernobog_debuff_immune"):
 			return "%s: иммунен к дебаффам." % target.unit_name
-		target.is_stunned = true
 		var cs_duration = _scene._abilities._compute_effect_duration(attacker, target, duration, true)
-		target.active_effects.append({"stat": "stun", "value": 1, "duration": cs_duration, "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
-		target.check_stance_interruption("stun")
+		if not target.apply_stun(cs_duration, ability.ability_marker if ability.ability_marker != "" else ability.name):
+			return target.stun_resisted_text()
 		_scene._passives._notify_stun_applied(target)
 		return "%s оглушён критическим ударом на %d ход(ов)." % [target.unit_name, cs_duration]
 
@@ -231,10 +228,9 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 			return "%s: иммунен к дебаффам." % target.unit_name
 		if randi() % 100 >= val:
 			return "%s: оглушение не сработало (шанс %d%%)." % [target.unit_name, val]
-		target.is_stunned = true
 		var sc_duration = _scene._abilities._compute_effect_duration(attacker, target, duration, true)
-		target.active_effects.append({"stat": "stun", "value": 1, "duration": sc_duration, "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
-		target.check_stance_interruption("stun")
+		if not target.apply_stun(sc_duration, ability.ability_marker if ability.ability_marker != "" else ability.name):
+			return target.stun_resisted_text()
 		_scene._passives._notify_stun_applied(target)
 		return "%s оглушён на %d ход(ов)." % [target.unit_name, sc_duration]
 
@@ -282,11 +278,11 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 			if Combatant._effect_get(e, "stat", "") == "initiative" and Combatant._effect_get(e, "value", 0) < 0:
 				total_init_debuff += Combatant._effect_get(e, "value", 0)
 		if total_init_debuff <= -5 and not target.is_stunned:
-			target.is_stunned = true
-			target.active_effects.append({"stat": "stun", "value": 1, "duration": 1, "source_ability": "medusa_curse_initiative"})
-			target.check_stance_interruption("stun")
-			_scene._passives._notify_stun_applied(target)
-			curse_note += " Суммарный дебафф инициативы достиг -5 → %s оглушён!" % target.unit_name
+			if target.apply_stun(1, "medusa_curse_initiative"):
+				_scene._passives._notify_stun_applied(target)
+				curse_note += " Суммарный дебафф инициативы достиг -5 → %s оглушён!" % target.unit_name
+			else:
+				curse_note += " " + target.stun_resisted_text()
 		return curse_note
 
 	else:

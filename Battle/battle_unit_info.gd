@@ -242,6 +242,8 @@ func _get_unit_hover_text(unit: Combatant) -> String:
 		lines.append("[color=cyan]%s[/color]" % passive)
 	if unit.is_stunned:
 		lines.append("[color=red]⚡ Оглушён[/color]")
+	if unit.stun_resist_turns > 0 and unit.stun_resist_chance > 0:
+		lines.append("[color=lightblue]🛡 Сопротивление оглушению: %d%% (%d ход.)[/color]" % [unit.stun_resist_chance, unit.stun_resist_turns])
 	if unit.active_stance:
 		lines.append("★ Стойка: %s" % unit.active_stance.name)
 	return "\n".join(lines)
