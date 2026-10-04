@@ -108,7 +108,7 @@ next_line_id = "d7"
 script = ExtResource("1_line")
 line_id = "d7"
 speaker_name = "Лена"
-text = "Кто, если не вы, открыл бы эту дверь."
+text = "Кто, если не вы, открыл бы эту дверь?"
 sprite = ExtResource("5_avbvm")
 next_line_id = "d8"
 
@@ -239,7 +239,7 @@ next_line_id = "o8"
 script = ExtResource("1_line")
 line_id = "o8"
 speaker_name = "Локи"
-text = "Такие у нас не простые отношения."
+text = "Такие у нас непростые отношения."
 next_line_id = "o9"
 
 [sub_resource type="Resource" id="Resource_l028"]
@@ -378,7 +378,7 @@ next_line_id = "t5"
 script = ExtResource("1_line")
 line_id = "t5"
 speaker_name = "Локи"
-text = "Он как собака. Точнее как щенок."
+text = "Он как собака. Точнее, как щенок."
 next_line_id = "t6"
 
 [sub_resource type="Resource" id="Resource_l047"]
@@ -647,7 +647,7 @@ next_line_id = "n16"
 script = ExtResource("1_line")
 line_id = "n16"
 speaker_name = "Локи"
-text = "И вот, я наконец здесь."
+text = "И вот я наконец здесь."
 next_line_id = "n17"
 
 [sub_resource type="Resource" id="Resource_l084"]
@@ -721,7 +721,7 @@ next_line_id = "h4"
 script = ExtResource("1_line")
 line_id = "h4"
 speaker_name = "Локи"
-text = "Ну, хочешь, откажусь. Мне не сложно."
+text = "Ну, хочешь, откажусь. Мне несложно."
 next_line_id = "h5"
 
 [sub_resource type="Resource" id="Resource_l094"]

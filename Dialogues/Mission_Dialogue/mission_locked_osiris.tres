@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="line_1"]
 script = ExtResource("1_dl")
 speaker_name = "Осирис"
-text = "Есть законы что неподвластны даже величайшим. Нельзя пройти на следующую ступень, не преодолев предыдущую."
+text = "Есть законы, что неподвластны даже величайшим. Нельзя пройти на следующую ступень, не преодолев предыдущую."
 metadata/_custom_type_script = ExtResource("1_dl")
 
 [resource]

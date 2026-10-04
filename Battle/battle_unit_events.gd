@@ -191,7 +191,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			else:
 				_scene._log_combat(_msg_lion)
 
-	# ═══ Золотой скоробей: при смерти исцелить остальных союзников на 15% HP ═══
+	# ═══ Золотой скарабей: при смерти исцелить остальных союзников на 15% HP ═══
 	if victim.special_effect_type == "scarab_death_heal_allies":
 		for ally in victim_team:
 			if ally and ally.current_hp > 0 and ally != victim:
@@ -199,7 +199,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 				if _heal > 0:
 					var _hp_b = ally.current_hp
 					ally.apply_stat_change("hp", _heal)
-					var _msg = "  → [Скоробей] %s: последняя удача! %s исцеляется на %d HP (%d → %d)." % [victim.unit_name, ally.unit_name, _heal, _hp_b, ally.current_hp]
+					var _msg = "  → [Скарабей] %s: последняя удача! %s исцеляется на %d HP (%d → %d)." % [victim.unit_name, ally.unit_name, _heal, _hp_b, ally.current_hp]
 					if log_lines.size() > 0:
 						log_lines.append(_msg)
 					else:
@@ -222,7 +222,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 					var _copy = be.duplicate()
 					_copy["source_ability"] = "crab_collector_death_copy"
 					ally.active_effects.append(_copy)
-				var _cmsg = "  → [Краб коллектор] %s передаёт свои баффы %s (%d эффект(ов))." % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
+				var _cmsg = "  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов))." % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
 				if log_lines.size() > 0:
 					log_lines.append(_cmsg)
 				else:

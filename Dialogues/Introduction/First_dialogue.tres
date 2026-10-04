@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_n1djq"]
 script = ExtResource("1_icr5k")
 speaker_name = "Лена"
-text = "Только, прошу, осторожней. Многие из этих книг — раритеты"
+text = "Только, прошу, осторожней. Многие из этих книг — раритеты."
 sprite = ExtResource("4_k4oqr")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

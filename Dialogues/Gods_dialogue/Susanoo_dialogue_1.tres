@@ -63,7 +63,7 @@ next_line_id = "help_1"
 [sub_resource type="Resource" id="Resource_io2bu"]
 script = ExtResource("2_75813")
 choice_id = "new_world"
-choice_text = "Как тебе новый мир"
+choice_text = "Как тебе новый мир?"
 next_line_id = "new_world_1"
 
 [sub_resource type="Resource" id="Resource_qtvl0"]
@@ -90,7 +90,7 @@ next_line_id = "open_door_2"
 script = ExtResource("1_6hpy2")
 line_id = "open_door_2"
 speaker_name = "Сусаноо"
-text = "Почему нет. Давай посмотрим."
+text = "Почему нет? Давай посмотрим."
 next_line_id = "open_door_3"
 
 [sub_resource type="Resource" id="Resource_gm6po"]
@@ -454,7 +454,7 @@ next_line_id = "help_10"
 script = ExtResource("1_6hpy2")
 line_id = "help_10"
 speaker_name = "Сусаноо"
-text = "Точнее не так. Не понимала, зачем живешь?"
+text = "Точнее, не так. Не понимала, зачем живешь?"
 next_line_id = "help_11"
 
 [sub_resource type="Resource" id="Resource_jqogk"]
@@ -490,7 +490,7 @@ next_line_id = "help_15"
 script = ExtResource("1_6hpy2")
 line_id = "help_15"
 speaker_name = "Сусаноо"
-text = "И я не знал, что делать, обратился к своим брату и сестре."
+text = "И я не знал, что делать, и обратился к своим брату и сестре."
 next_line_id = "help_16"
 
 [sub_resource type="Resource" id="Resource_i78rl"]
@@ -748,7 +748,7 @@ next_line_id = "chosen_world_7"
 script = ExtResource("1_6hpy2")
 line_id = "chosen_world_7"
 speaker_name = "Лена"
-text = "Ну можем просто в тишине постоять."
+text = "Ну, можем просто в тишине постоять."
 next_line_id = "chosen_world_8"
 
 [sub_resource type="Resource" id="Resource_7wg26"]

@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Драугр берсерк"
+unit_name = "Драугр-берсерк"
 max_hp = 62
 damage = 26
 armor = 8

@@ -13,7 +13,7 @@
 script = ExtResource("1_line")
 line_id = "intro_1"
 speaker_name = "Посейдон"
-text = "(В комнате его не оказалось. Тебе пришлось побегать, чтобы найти его, осматривающим помещения замка.)"
+text = "(В комнате его не оказалось. Тебе пришлось побегать, чтобы найти его: он осматривал помещения замка.)"
 next_line_id = "intro_2"
 
 [sub_resource type="Resource" id="Resource_poseidon_line_3"]
@@ -71,7 +71,7 @@ choices = Array[ExtResource("2_choice")]([SubResource("Resource_poseidon_choice_
 script = ExtResource("1_line")
 line_id = "open_door_1"
 speaker_name = "Лена"
-text = "Да слушай, тут есть ряд дверей, которые открыть может только бог. Мог бы ты помочь с этим."
+text = "Да слушай, тут есть ряд дверей, которые открыть может только бог. Мог бы ты помочь с этим?"
 sprite = ExtResource("4_xb4kn")
 next_line_id = "open_door_2"
 
@@ -146,7 +146,7 @@ next_line_id = "open_door_11"
 script = ExtResource("1_line")
 line_id = "open_door_11"
 speaker_name = "Посейдон"
-text = "Не понимаю зачем."
+text = "Не понимаю, зачем."
 next_line_id = "open_door_12"
 
 [sub_resource type="Resource" id="Resource_poseidon_line_22"]
@@ -259,7 +259,7 @@ next_line_id = "opinion_зевсе_7"
 script = ExtResource("1_line")
 line_id = "opinion_зевсе_7"
 speaker_name = "Лена"
-text = "Ты как будто что-то не договариваешь."
+text = "Ты как будто что-то недоговариваешь."
 sprite = ExtResource("5_tgjxb")
 next_line_id = "opinion_зевсе_8"
 
@@ -289,7 +289,7 @@ next_line_id = "opinion_зевсе_11"
 script = ExtResource("1_line")
 line_id = "opinion_зевсе_11"
 speaker_name = "Посейдон"
-text = "Точнее понимаю, даже слишком хорошо. Я же тоже был таким же."
+text = "Точнее, понимаю, даже слишком хорошо. Я же тоже был таким же."
 next_line_id = "opinion_зевсе_12"
 
 [sub_resource type="Resource" id="Resource_poseidon_line_42"]
@@ -435,7 +435,7 @@ next_line_id = "opinion_аиде_12"
 script = ExtResource("1_line")
 line_id = "opinion_аиде_12"
 speaker_name = "Посейдон"
-text = "И я все думал, что-то для него сделать."
+text = "И я все думал что-то для него сделать."
 next_line_id = "opinion_аиде_13"
 
 [sub_resource type="Resource" id="Resource_poseidon_line_62"]
@@ -568,7 +568,7 @@ next_line_id = "new_world_6"
 script = ExtResource("1_line")
 line_id = "new_world_6"
 speaker_name = "Лена"
-text = "А в целом, этот мир? Новая обстановка?"
+text = "А в целом этот мир? Новая обстановка?"
 sprite = ExtResource("5_tgjxb")
 next_line_id = "new_world_7"
 
@@ -686,7 +686,7 @@ next_line_id = "help_6"
 script = ExtResource("1_line")
 line_id = "help_6"
 speaker_name = "Посейдон"
-text = "Я могу сделать мир немного лучше. Почему этого не делать."
+text = "Я могу сделать мир немного лучше. Почему этого не делать?"
 next_line_id = "help_7"
 
 [sub_resource type="Resource" id="Resource_poseidon_line_96"]
@@ -864,7 +864,7 @@ next_line_id = "chosen_world_13"
 script = ExtResource("1_line")
 line_id = "chosen_world_13"
 speaker_name = "Лена"
-text = "Когда вы так говорите, я и сама не понимаю как его можно не любить."
+text = "Когда вы так говорите, я и сама не понимаю, как его можно не любить."
 sprite = ExtResource("6_3v0a5")
 next_line_id = "Poseidon_choices_1"
 

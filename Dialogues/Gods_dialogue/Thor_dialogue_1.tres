@@ -50,7 +50,7 @@ next_line_id = "why_help_1"
 [sub_resource type="Resource" id="Resource_83qwo"]
 script = ExtResource("2_ndmco")
 choice_id = "new_world"
-choice_text = "Как тебе новый мир"
+choice_text = "Как тебе новый мир?"
 next_line_id = "new_world_1"
 
 [sub_resource type="Resource" id="Resource_ccity"]
@@ -425,7 +425,7 @@ next_line_id = "why_help_14"
 script = ExtResource("1_ccp7y")
 line_id = "why_help_14"
 speaker_name = "Лена"
-text = "Как будто не договариваешь что-то."
+text = "Как будто недоговариваешь что-то."
 sprite = ExtResource("7_83qwo")
 next_line_id = "why_help_15"
 
@@ -575,7 +575,7 @@ next_line_id = "new_world_5"
 script = ExtResource("1_ccp7y")
 line_id = "new_world_5"
 speaker_name = "Лена"
-text = "Ну не знаю."
+text = "Ну, не знаю."
 sprite = ExtResource("7_83qwo")
 next_line_id = "new_world_6"
 
@@ -606,7 +606,7 @@ next_line_id = "Thor_choices_1"
 script = ExtResource("1_ccp7y")
 line_id = "tunnels_1"
 speaker_name = "Лена"
-text = "И все же тоннели, странный выбор."
+text = "И все же тоннели — странный выбор."
 sprite = ExtResource("4_ifp4b")
 next_line_id = "tunnels_2"
 
@@ -666,7 +666,7 @@ next_line_id = "tunnels_9"
 script = ExtResource("1_ccp7y")
 line_id = "tunnels_9"
 speaker_name = "Тор"
-text = "Опять же великаны."
+text = "Опять же, великаны."
 next_line_id = "tunnels_10"
 
 [sub_resource type="Resource" id="Resource_46sd3"]

@@ -14,7 +14,7 @@
 script = ExtResource("1_line")
 line_id = "intro_1"
 speaker_name = "Зевс"
-text = "(Ты обнаруживаешь бога лежащим на золотом диване. Его обслуживают две стройные девушки в легких белых платьях. Одна массирует плечи, вторая подносит вино. При твоем появлении, Зевс делает взмах рукой, и девушки удаляются.)"
+text = "(Ты обнаруживаешь бога лежащим на золотом диване. Его обслуживают две стройные девушки в легких белых платьях. Одна массирует плечи, вторая подносит вино. При твоем появлении Зевс делает взмах рукой, и девушки удаляются.)"
 next_line_id = "intro_2"
 
 [sub_resource type="Resource" id="Resource_zeus_line_3"]
@@ -79,7 +79,7 @@ next_line_id = "open_door_3"
 script = ExtResource("1_line")
 line_id = "open_door_3"
 speaker_name = "Зевс"
-text = "Ну-ка посмотрим."
+text = "Ну-ка, посмотрим."
 next_line_id = "open_door_4"
 
 [sub_resource type="Resource" id="Resource_zeus_line_13"]
@@ -474,7 +474,7 @@ next_line_id = "opinion_hades_12"
 script = ExtResource("1_line")
 line_id = "opinion_hades_12"
 speaker_name = "Зевс"
-text = "Ну не его же. А он дурак, в пещеру-то оттащил."
+text = "Ну, не его же. А он дурак, в пещеру-то оттащил."
 next_line_id = "opinion_hades_13"
 
 [sub_resource type="Resource" id="Resource_zeus_line_68"]
@@ -495,7 +495,7 @@ next_line_id = "opinion_hades_15"
 script = ExtResource("1_line")
 line_id = "opinion_hades_15"
 speaker_name = "Зевс"
-text = "Главная сама с ним даже не разговаривает, не то что там ну тыры-пыры."
+text = "Главное, сама с ним даже не разговаривает, не то что там ну тыры-пыры."
 next_line_id = "opinion_hades_16"
 
 [sub_resource type="Resource" id="Resource_zeus_line_71"]
@@ -851,7 +851,7 @@ next_line_id = "help_29"
 script = ExtResource("1_line")
 line_id = "help_29"
 speaker_name = "Зевс"
-text = "В смысле не ожидала? Я древнейший из богов!"
+text = "В смысле, не ожидала? Я древнейший из богов!"
 next_line_id = "help_30"
 
 [sub_resource type="Resource" id="Resource_zeus_line_120"]
@@ -1028,7 +1028,7 @@ next_line_id = "chosen_world_23"
 script = ExtResource("1_line")
 line_id = "chosen_world_23"
 speaker_name = "Зевс"
-text = "Месть, нет. Тут другое."
+text = "Месть? Нет. Тут другое."
 next_line_id = "chosen_world_24"
 
 [sub_resource type="Resource" id="Resource_zeus_line_145"]

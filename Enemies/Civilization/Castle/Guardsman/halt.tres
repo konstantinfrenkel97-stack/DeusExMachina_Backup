@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
-name = "Стой кто идёт!"
+name = "Стой, кто идёт!"
 description = ""
 damage_modifier = 0.0
 majesty_gain = 0

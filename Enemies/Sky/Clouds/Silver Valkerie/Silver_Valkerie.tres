@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_b0vrm")
-unit_name = "Серебрянная валькирия"
+unit_name = "Серебряная валькирия"
 max_hp = 55
 damage = 19
 armor = 7

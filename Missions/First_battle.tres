@@ -42,7 +42,7 @@ metadata/_custom_type_script = "uid://djjvdhvrq6wkh"
 [sub_resource type="Resource" id="Resource_x12jg"]
 script = ExtResource("1_frkos")
 scene_title = "Время пришло"
-body_text = "Как только вы сориентировались и познакомились друг с другом - с громким треском распахиваются главные ворота. 
+body_text = "Как только вы сориентировались и познакомились друг с другом, с громким треском распахиваются главные ворота. 
 
 Чудовища самых разных видов проникают в помещение. Больше ждать нельзя. Вы должны дать бой."
 choices = Array[ExtResource("2_rd3k2")]([SubResource("Resource_gmrj6")])

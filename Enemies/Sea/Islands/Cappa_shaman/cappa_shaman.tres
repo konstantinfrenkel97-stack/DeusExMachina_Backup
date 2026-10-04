@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Каппа шаман"
+unit_name = "Каппа-шаман"
 max_hp = 58
 damage = 12
 armor = 8

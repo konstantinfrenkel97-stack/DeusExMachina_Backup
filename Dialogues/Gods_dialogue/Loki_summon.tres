@@ -38,7 +38,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_f456q"]
 script = ExtResource("1_anhp0")
 speaker_name = "Лена"
-text = "Вы, кажется, уничтожили свою родину Асгард."
+text = "Вы, кажется, уничтожили свою родину, Асгард."
 sprite = ExtResource("3_a6sw2")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
@@ -51,7 +51,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_cdk3k"]
 script = ExtResource("1_anhp0")
 speaker_name = "Лена"
-text = "«Не проблемный?»"
+text = "«Не проблемный»?"
 sprite = ExtResource("5_xtk3j")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

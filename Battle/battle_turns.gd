@@ -462,7 +462,7 @@ func _next_turn():
 					_ag_unit.take_damage(_ag_dmg)
 					_scene._log_combat("☄️ [Армагеддон] %s наносит %d урона %s. HP: %d → %d" % [_scene.active_unit.unit_name, _ag_dmg, _ag_unit.unit_name, _ag_hp_b, _ag_unit.current_hp])
 					if _ag_unit.current_hp <= 0:
-						_scene._log_combat("  → %s повержён Армагеддоном!" % _ag_unit.unit_name)
+						_scene._log_combat("  → %s повержен Армагеддоном!" % _ag_unit.unit_name)
 						_ag_unit.killed_by = _scene.active_unit
 						_scene._unit_events._on_unit_killed(_ag_unit)
 						var _ag_team = _scene.heroes_team if not _ag_unit.is_enemy else _scene.enemies_team

@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_vjgdq"]
 script = ExtResource("1_1yku3")
 speaker_name = "Лена"
-text = "Прошу меня простить за беспокойство, но не могли бы вы помочь мне с ордой чудовищ. Она хочет меня убить."
+text = "Прошу меня простить за беспокойство, но не могли бы вы помочь мне с ордой чудовищ? Она хочет меня убить."
 sprite = ExtResource("3_jaff4")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

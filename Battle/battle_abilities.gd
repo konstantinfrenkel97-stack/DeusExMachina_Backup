@@ -240,7 +240,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			continue
 
 		var deals_damage = ability.damage_modifier > 0
-		# Флибустьер «Я знаю что делаю» / Матрос с бомбой «Бомбардировка»: damage_modifier
+		# Флибустьер «Я знаю, что делаю» / Матрос с бомбой «Бомбардировка»: damage_modifier
 		# здесь используется только отложенным триггером стойки (2/4 удара в начале след. хода) —
 		# сам момент входа в стойку не должен наносить немедленный удар по цели.
 		if ability.stance_effect_type == "filibuster_double_hit" or ability.stance_effect_type == "bombardment_stance":
@@ -1302,16 +1302,16 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": 2, "effect_id": "immortal_sand_step", "source_ability": "Двигаться вместе с песком"})
 			log_lines.append("  → [Двигаться с песком] %s: +20 уклонения на 2 хода." % attacker.unit_name)
 		
-		# ═══ Жрец Анубиса: «Волна скоробеев» — оттолкнуть на 2 + 10% периодического урона ═══
+		# ═══ Жрец Анубиса: «Волна скарабеев» — оттолкнуть на 2 + 10% периодического урона ═══
 		if ability.ability_marker == "anubis_scarab_wave" and target.current_hp > 0:
 			if not target.is_large:
 				var _sw_old = target.position_index
 				_scene._field._apply_shift_effect(target, 2, _scene._is_player_hero(target))
-				log_lines.append("  → [Волна скоробеев] %s отталкивается назад: линия %d → %d." % [target.unit_name, _sw_old + 1, target.position_index + 1])
+				log_lines.append("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d." % [target.unit_name, _sw_old + 1, target.position_index + 1])
 			var _sw_pdmg = int(target.max_hp * 0.10)
 			if _sw_pdmg > 0:
-				target.active_effects.append({"stat": "periodic_damage", "value": _sw_pdmg, "duration": 2, "source_ability": "Волна скоробеев"})
-				log_lines.append("  → [Волна скоробеев] %s получает %d периодического урона на 2 хода." % [target.unit_name, _sw_pdmg])
+				target.active_effects.append({"stat": "periodic_damage", "value": _sw_pdmg, "duration": 2, "source_ability": "Волна скарабеев"})
+				log_lines.append("  → [Волна скарабеев] %s получает %d периодического урона на 2 хода." % [target.unit_name, _sw_pdmg])
 		
 		# ═══ Жрец Анубиса: «Отсрочка от смерти» — если у цели <40% HP: +40% HP и +15 урон/точность на 3 хода ═══
 		if ability.ability_marker == "anubis_death_delay" and target.current_hp > 0:
@@ -1389,7 +1389,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			for _shc_f in _shc_foes:
 				if _shc_f != null and _shc_f.current_hp > 0:
 					_shc_f.add_forget(1.0, "Услышь мой крик")
-			log_lines.append("  → [Услышь мой крик] Все враги получают 1 уровень забыванья.")
+			log_lines.append("  → [Услышь мой крик] Все враги получают 1 уровень забвения.")
 		# Мучитель: «Зазубренный трезубец» — -10 броня 2 хода, DoT 0.3 2 хода, цель вперёд 1
 		if ability.ability_marker == "tormentor_trident" and target.current_hp > 0:
 			target.apply_stat_change("armor", -10)
@@ -1534,7 +1534,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			attacker.set_meta("asura_streak_active", true)
 			log_lines.append("  → [Чёрная полоса] Марка на %s." % target.unit_name)
 
-		# ═══ Золотой скоробей: «На удачу» — все союзники +30% удачи на 1 ход ═══
+		# ═══ Золотой скарабей: «На удачу» — все союзники +30% удачи на 1 ход ═══
 		if ability.ability_marker == "scarab_good_luck":
 			var _gl_team = _scene.enemies_team if attacker.is_enemy else _scene.heroes_team
 			for _gl_ally in _gl_team:
@@ -1619,7 +1619,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			target.active_effects.append({"stat": "initiative", "value": 3, "duration": 2, "effect_id": "seawitch_dark_deal_init", "source_ability": "Мрачная сделка"})
 			target.ultimate_blocked = true
 			target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": 1, "effect_id": "ultimate_blocked", "source_ability": "Мрачная сделка"})
-			log_lines.append("  → [Мрачная сделка] %s: +3 инициативы 2 хода, ультимативная способность заблокирована на 1 ход." % target.unit_name)
+			log_lines.append("  → [Мрачная сделка] %s: +3 инициативы на 2 хода, ультимативная способность заблокирована на 1 ход." % target.unit_name)
 		
 		# ═══ Угорь: «Двойной укус» — метка челюсти (отложенная атака в начале след. хода) ═══
 		if ability.ability_marker == "eel_double_bite" and target.current_hp > 0:
@@ -2074,14 +2074,14 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 				target.active_effects.append({"stat": "periodic_damage", "value": _sps_dmg, "duration": _sps_duration, "source_ability": "Ядовитое жало"})
 				log_lines.append("  → [Ядовитое жало] %s получает периодический урон (%d) на %d хода." % [target.unit_name, _sps_dmg, _sps_duration])
 
-		# Весы: «Дизбаланс» — доп. чистый урон за каждый 1% недостающего HP Весов
+		# Весы: «Дисбаланс» — доп. чистый урон за каждый 1% недостающего HP Весов
 		if ability.ability_marker == "libra_imbalance" and target.current_hp > 0:
 			var _lib_miss = float(attacker.max_hp - attacker.current_hp) / float(maxi(1, attacker.max_hp))
 			var _lib_bonus = int(attacker.damage * _lib_miss)
 			if _lib_bonus > 0:
 				var _lib_hp_b = target.current_hp
 				target.take_damage(_lib_bonus)
-				log_lines.append("  → [Дизбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d" % [_lib_bonus, int(_lib_miss * 100), _lib_hp_b, target.current_hp])
+				log_lines.append("  → [Дисбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d" % [_lib_bonus, int(_lib_miss * 100), _lib_hp_b, target.current_hp])
 
 		# ── Запускаемые один раз за применение способности ──
 		var _stars_run_once = targets.is_empty() or target == targets[0]
@@ -2278,7 +2278,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 	if ability.is_stance:
 		attacker.enter_stance(ability)
 		log_lines.append("  → %s входит в стойку: %s." % [attacker.unit_name, ability.name])
-		# Гном кузнец: «Ковать железо» не наносит урона, поэтому единственный момент
+		# Гном-кузнец: «Ковать железо» не наносит урона, поэтому единственный момент
 		# для звука/вспышки удара молотом — сам вход в стойку (удар по наковальне).
 		if ability.stance_effect_type == "smith_forge":
 			_play_ability_attack_effects(ability, attacker)
@@ -2304,26 +2304,26 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			attacker.active_effects.append({"stat": "evasion", "value": 10, "duration": 1, "effect_id": "warrior_of_night_stance", "source_ability": "Воин ночи"})
 			log_lines.append("  → [Воин ночи] %s: +10 уклонения." % attacker.unit_name)
 			_scene._passives._propagate_valkyrie_buff(attacker, "silver_valkyrie", "golden_valkyrie", "evasion", 10, 1, log_lines)
-		# ═══ Замок — Принцесса: «В беде» — метка провокации + 20 уклонения ═══
+		# ═══ Замок — Принцесса: «В беде» — метка провокации, +20 уклонения ═══
 		elif ability.stance_effect_type == "princess_in_trouble":
 			attacker.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": 1, "effect_id": "provocation_mark", "source_ability": "В беде"})
 			attacker.apply_stat_change("evasion", 20)
 			attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": 1, "effect_id": "princess_in_trouble", "source_ability": "В беде"})
-			log_lines.append("  → [В беде] %s: метка провокации + 20 уклонения." % attacker.unit_name)
+			log_lines.append("  → [В беде] %s: метка провокации, +20 уклонения." % attacker.unit_name)
 		# ═══ Замок — Рыцарь: «Сила превыше магии» — +15 брони + +2 к стоимости заклинаний ═══
 		elif ability.stance_effect_type == "knight_magic_supremacy":
 			attacker.apply_stat_change("armor", 15)
 			attacker.active_effects.append({"stat": "armor", "value": 15, "duration": 1, "effect_id": "knight_magic_supremacy", "source_ability": "Сила превыше магии"})
 			attacker.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": 1, "effect_id": "knight_magic_supremacy_cost", "source_ability": "Сила превыше магии"})
 			log_lines.append("  → [Сила превыше магии] %s: +15 брони, +2 к стоимости заклинаний." % attacker.unit_name)
-		# ═══ Замок — Стражник: «Стой кто идёт!» — все враги -20 уклонения ═══
+		# ═══ Замок — Стражник: «Стой, кто идёт!» — все враги -20 уклонения ═══
 		elif ability.stance_effect_type == "guardsman_halt":
 			var _halt_foe_team = _scene.heroes_team if attacker.is_enemy else _scene.enemies_team
 			for _halt_foe in _halt_foe_team:
 				if _halt_foe and _halt_foe.current_hp > 0:
 					_halt_foe.apply_stat_change("evasion", -20)
-					_halt_foe.active_effects.append({"stat": "evasion", "value": -20, "duration": 1, "effect_id": "guardsman_halt", "source_ability": "Стой кто идёт!"})
-			log_lines.append("  → [Стой кто идёт!] Все враги: -20 уклонения.")
+					_halt_foe.active_effects.append({"stat": "evasion", "value": -20, "duration": 1, "effect_id": "guardsman_halt", "source_ability": "Стой, кто идёт!"})
+			log_lines.append("  → [Стой, кто идёт!] Все враги: -20 уклонения.")
 		
 		# Звёзды — Весы: «Равновесие» — стойка (реакция на урон союзника обрабатывается в блоке попадания)
 		elif ability.stance_effect_type == "libra_balance":

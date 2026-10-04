@@ -732,7 +732,7 @@ func get_god_ability_upgrade_error(path: String, ability_path: String, essence_p
 	if upgraded.size() >= get_god_upgrade_slots(path):
 		return "Нет свободного улучшения на текущем уровне"
 	if _is_ultimate_ability(resource, ability_path) and get_god_level(path) < ULTIMATE_UPGRADE_LEVEL:
-		return "Ультимативную способность можно улучшить только на 6 уровне"
+		return "Ультимативную способность можно улучшить только на 6-м уровне"
 	var allowed_essences := get_god_upgrade_essence_paths(path)
 	if allowed_essences.is_empty():
 		return "Не заданы эссенции для улучшения этого бога"

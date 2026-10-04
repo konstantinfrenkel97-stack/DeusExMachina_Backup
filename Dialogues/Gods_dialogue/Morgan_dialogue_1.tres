@@ -124,7 +124,7 @@ next_line_id = "open_door_8"
 script = ExtResource("1_line")
 line_id = "open_door_8"
 speaker_name = "Моргана"
-text = "Считай как хочешь."
+text = "Считай, как хочешь."
 next_line_id = "open_door_9"
 
 [sub_resource type="Resource" id="Resource_morgan_line_19"]
@@ -154,7 +154,7 @@ next_line_id = "open_door_12"
 script = ExtResource("1_line")
 line_id = "open_door_12"
 speaker_name = "Моргана"
-text = "Получается я в меньшинстве."
+text = "Получается, я в меньшинстве."
 next_line_id = "open_door_13"
 
 [sub_resource type="Resource" id="Resource_morgan_line_23"]
@@ -329,7 +329,7 @@ next_line_id = "opinion_koschei_19"
 script = ExtResource("1_line")
 line_id = "opinion_koschei_19"
 speaker_name = "Моргана"
-text = "Считай как хочешь."
+text = "Считай, как хочешь."
 next_line_id = "Morgan_choices_1"
 
 [sub_resource type="Resource" id="Resource_morgan_line_47"]
@@ -359,7 +359,7 @@ next_line_id = "opinion_duna_4"
 script = ExtResource("1_line")
 line_id = "opinion_duna_4"
 speaker_name = "Моргана"
-text = "Значит ты настолько же плохо понимаешь мир."
+text = "Значит, ты настолько же плохо понимаешь мир."
 next_line_id = "opinion_duna_5"
 
 [sub_resource type="Resource" id="Resource_morgan_line_51"]
@@ -381,7 +381,7 @@ next_line_id = "opinion_duna_7"
 script = ExtResource("1_line")
 line_id = "opinion_duna_7"
 speaker_name = "Моргана"
-text = "Но и не веду себя как пятилетний ребенок, который считает, что все вокруг хорошо и все добрые, просто потому что не приходилось сталкиваться с реальностью."
+text = "Но и не веду себя как пятилетний ребенок, который считает, что все вокруг хорошо и все добрые, просто потому, что не приходилось сталкиваться с реальностью."
 next_line_id = "opinion_duna_8"
 
 [sub_resource type="Resource" id="Resource_morgan_line_54"]
@@ -396,7 +396,7 @@ next_line_id = "opinion_duna_9"
 script = ExtResource("1_line")
 line_id = "opinion_duna_9"
 speaker_name = "Моргана"
-text = "В конце концов считает. Она может использовать более сложные слова и конструкции."
+text = "В конце концов, считает. Она может использовать более сложные слова и конструкции."
 next_line_id = "opinion_duna_10"
 
 [sub_resource type="Resource" id="Resource_morgan_line_56"]
@@ -463,7 +463,7 @@ next_line_id = "new_world_5"
 script = ExtResource("1_line")
 line_id = "new_world_5"
 speaker_name = "Моргана"
-text = "Вы просто сводите красоту к телесной привлекательности и всему последующему. Я нет."
+text = "Вы просто сводите красоту к телесной привлекательности и всему последующему. Я — нет."
 next_line_id = "new_world_6"
 
 [sub_resource type="Resource" id="Resource_morgan_line_65"]
@@ -514,14 +514,14 @@ next_line_id = "new_world_12"
 script = ExtResource("1_line")
 line_id = "new_world_12"
 speaker_name = "Моргана"
-text = "Потому что не улыбаюсь как идиотка."
+text = "Потому что не улыбаюсь, как идиотка."
 next_line_id = "Morgan_choices_1"
 
 [sub_resource type="Resource" id="Resource_morgan_line_72"]
 script = ExtResource("1_line")
 line_id = "help_1"
 speaker_name = "Лена"
-text = "Ты обещала помочь, в обмен на знания."
+text = "Ты обещала помочь в обмен на знания."
 sprite = ExtResource("3_6vq1d")
 next_line_id = "help_2"
 
@@ -559,7 +559,7 @@ next_line_id = "help_6"
 script = ExtResource("1_line")
 line_id = "help_6"
 speaker_name = "Моргана"
-text = "Поправка, еще находят причину считать себя, при этом, благородными героями."
+text = "Поправка: еще находят причину считать себя при этом благородными героями."
 next_line_id = "help_7"
 
 [sub_resource type="Resource" id="Resource_morgan_line_78"]
@@ -581,7 +581,7 @@ next_line_id = "help_9"
 script = ExtResource("1_line")
 line_id = "help_9"
 speaker_name = "Моргана"
-text = "Что тебе известно про этот замок, например."
+text = "Что тебе известно про этот замок, например?"
 next_line_id = "help_10"
 
 [sub_resource type="Resource" id="Resource_morgan_line_81"]
@@ -663,7 +663,7 @@ next_line_id = "help_20"
 script = ExtResource("1_line")
 line_id = "help_20"
 speaker_name = "Моргана"
-text = "И почему у всех богов, включая меня, комнаты идеально подходят для жизни."
+text = "И почему у всех богов, включая меня, комнаты идеально подходят для жизни?"
 next_line_id = "help_21"
 
 [sub_resource type="Resource" id="Resource_morgan_line_92"]

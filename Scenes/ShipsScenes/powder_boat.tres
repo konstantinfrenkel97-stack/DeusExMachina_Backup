@@ -115,7 +115,7 @@ metadata/_custom_type_script = ExtResource("battle_script")
 
 [sub_resource type="Resource" id="sr_016"]
 script = ExtResource("outcome_script")
-result_text = "Из-за недостатка опыта вы раз за разом роняете бочки в воду — они становятся скользкими и поднять их еще тяжелее. «Эй, тут чужаки какой-то порох грузят! Вали их, ребята!» Эффект: обычный бой."
+result_text = "Из-за недостатка опыта вы раз за разом роняете бочки в воду — они становятся скользкими, и поднять их еще тяжелее. «Эй, тут чужаки какой-то порох грузят! Вали их, ребята!» Эффект: обычный бой."
 battle = SubResource("sr_015")
 metadata/_custom_type_script = ExtResource("outcome_script")
 

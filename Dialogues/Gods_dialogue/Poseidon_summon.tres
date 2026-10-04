@@ -75,7 +75,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_j4boa"]
 script = ExtResource("1_f115g")
 speaker_name = "Посейдон"
-text = "Что я тебя просто так оставлю?"
+text = "Что, я тебя просто так оставлю?"
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_kch1f"]

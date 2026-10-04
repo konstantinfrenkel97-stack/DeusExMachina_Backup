@@ -90,7 +90,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_a6woe"]
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
-text = "Ты много критикуешь, и мало восхищаешься!
+text = "Ты много критикуешь и мало восхищаешься!
 А я, между прочим, придумал, как вернуть тебя в твой мир!"
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
@@ -127,19 +127,19 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
 text = "Принято!
-Так вот слушай."
+Так вот, слушай."
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_2ur6v"]
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
-text = "Мне удалось сконцентрировать всю эту цветную шоблу, и разделить на пятнадцать миров, плюс-минус стабильных."
+text = "Мне удалось сконцентрировать всю эту цветную шоблу и разделить на пятнадцать миров, плюс-минус стабильных."
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_wke8l"]
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
-text = "Прямо вырваться оттуда они не могут, но будут просачиваться, так что если ничего не сделать, рано или поздно нас с тобой убьют.
+text = "Прямо вырваться оттуда они не могут, но будут просачиваться, так что, если ничего не сделать, рано или поздно нас с тобой убьют.
 
 Следишь за мыслью?"
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
@@ -169,7 +169,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_fsu1d"]
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
-text = "Бинго! Я придал им форму страничек, для поэтичности."
+text = "Бинго! Я придал им форму страничек — для поэтичности."
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_t88vg"]
@@ -196,7 +196,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_6qook"]
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
-text = "Ну ты же научилась призывать себе бойцов. Вот и воспользуйся их талантами для нашего общего блага."
+text = "Ну, ты же научилась призывать себе бойцов. Вот и воспользуйся их талантами для нашего общего блага."
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_hglkd"]

@@ -2,7 +2,7 @@ extends RefCounted
 class_name LibraLogic
 
 ## Весы: если есть хотя бы один живой союзник — использует Равновесие (стойка),
-## иначе — Дизбаланс (атака по одиночной цели).
+## иначе — Дисбаланс (атака по одиночной цели).
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var alive_allies := 0
@@ -16,8 +16,8 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		if balance_ab != null and _is_usable_from_position(balance_ab, monster.position_index):
 			return {"ability": balance_ab, "target": monster}
 
-	# Иначе — Дизбаланс (атака по врагу).
-	var imbalance_ab := _find_by_name(monster, "Дизбаланс")
+	# Иначе — Дисбаланс (атака по врагу).
+	var imbalance_ab := _find_by_name(monster, "Дисбаланс")
 	if imbalance_ab != null and _is_usable_from_position(imbalance_ab, monster.position_index):
 		var t = _first_valid_hero(heroes, imbalance_ab)
 		if t:

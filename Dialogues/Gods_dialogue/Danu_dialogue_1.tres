@@ -288,7 +288,7 @@ next_line_id = "opinion_morgan_7"
 script = ExtResource("1_line")
 line_id = "opinion_morgan_7"
 speaker_name = "Дану"
-text = "Даже если ей это не приятно, я продолжаю тайком приглядывать за ней."
+text = "Даже если ей это неприятно, я продолжаю тайком приглядывать за ней."
 next_line_id = "opinion_morgan_8"
 
 [sub_resource type="Resource" id="Resource_duna_line_42"]
@@ -480,7 +480,7 @@ next_line_id = "new_world_4"
 script = ExtResource("1_line")
 line_id = "new_world_4"
 speaker_name = "Дану"
-text = "Полагаю так. Я сама удивилась, когда за дверьми оказалось целое поле."
+text = "Полагаю, так. Я сама удивилась, когда за дверьми оказалось целое поле."
 next_line_id = "new_world_5"
 
 [sub_resource type="Resource" id="Resource_duna_line_68"]
@@ -589,14 +589,14 @@ next_line_id = "new_world_19"
 script = ExtResource("1_line")
 line_id = "new_world_19"
 speaker_name = "Дану"
-text = "И то, что они вытворяют куда более невероятно."
+text = "И то, что они вытворяют, куда более невероятно."
 next_line_id = "new_world_20"
 
 [sub_resource type="Resource" id="Resource_duna_line_83"]
 script = ExtResource("1_line")
 line_id = "new_world_20"
 speaker_name = "Лена"
-text = "Но по-своему, самая невероятная здесь вы."
+text = "Но по-своему самая невероятная здесь вы."
 sprite = ExtResource("5_5tsue")
 next_line_id = "new_world_21"
 
@@ -762,7 +762,7 @@ next_line_id = "Duna_choices_1"
 script = ExtResource("1_line")
 line_id = "chosen_world_1"
 speaker_name = "Лена"
-text = "Вы казались удивленной, там за дверью в саду."
+text = "Вы казались удивленной там, за дверью в саду."
 sprite = ExtResource("4_o01xc")
 next_line_id = "chosen_world_2"
 
@@ -798,7 +798,7 @@ next_line_id = "chosen_world_6"
 script = ExtResource("1_line")
 line_id = "chosen_world_6"
 speaker_name = "Лена"
-text = "Яд? Вы считаете, что какое-то зло отравляет эти земли."
+text = "Яд? Вы считаете, что какое-то зло отравляет эти земли?"
 sprite = ExtResource("4_o01xc")
 next_line_id = "chosen_world_7"
 
@@ -813,7 +813,7 @@ next_line_id = "chosen_world_8"
 script = ExtResource("1_line")
 line_id = "chosen_world_8"
 speaker_name = "Дану"
-text = "А желательно, королевскую чету Титанию и Оберона."
+text = "А желательно королевскую чету — Титанию и Оберона."
 next_line_id = "chosen_world_9"
 
 [sub_resource type="Resource" id="Resource_duna_line_113"]

@@ -22,7 +22,7 @@ metadata/_custom_type_script = ExtResource("4_vl")
 [resource]
 script = ExtResource("1_2bqte")
 icon_path = "uid://d2j1ljcauf1ye"
-name = "Метнуть Мйолнир"
+name = "Метнуть Мьёльнир"
 description = "Наносит 50% урона и притягивает Тора вперёд."
 damage_modifier = 0.5
 majesty_gain = 15

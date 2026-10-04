@@ -2,11 +2,11 @@ extends RefCounted
 class_name FilibusterLogic
 
 ## Флибустьер: если нет баффа на удачу → «Морской кураж».
-## Если есть бафф на удачу → «Я знаю что делаю».
+## Если есть бафф на удачу → «Я знаю, что делаю».
 ## Иначе → другой доступный навык.
 
 const SEA_FERVOR_NAME = "Морской кураж"
-const I_KNOW_NAME = "Я знаю что делаю"
+const I_KNOW_NAME = "Я знаю, что делаю"
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var has_luck_buff = _has_crit_buff(monster)
@@ -19,7 +19,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if target:
 				return {"ability": fervor, "target": target}
 	
-	# 2. Есть бафф на удачу → Я знаю что делаю
+	# 2. Есть бафф на удачу → Я знаю, что делаю
 	if has_luck_buff:
 		var iknow = _find_ability(monster, I_KNOW_NAME)
 		if iknow and _is_usable(monster, iknow):

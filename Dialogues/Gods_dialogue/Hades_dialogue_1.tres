@@ -64,7 +64,7 @@ choices = Array[ExtResource("2_choice")]([SubResource("Resource_hades_choice_4")
 script = ExtResource("1_line")
 line_id = "open_door_1"
 speaker_name = "Лена"
-text = "Могли бы вы открыть одну из этих дверей. Это невозможно сделать без божественной силы."
+text = "Могли бы вы открыть одну из этих дверей? Это невозможно сделать без божественной силы."
 sprite = ExtResource("3_b2jir")
 next_line_id = "open_door_2"
 
@@ -79,7 +79,7 @@ next_line_id = "open_door_3"
 script = ExtResource("1_line")
 line_id = "open_door_3"
 speaker_name = "Лена"
-text = "Да, все равно. Какая вам больше нравится."
+text = "Да все равно. Какая вам больше нравится."
 sprite = ExtResource("3_b2jir")
 next_line_id = "open_door_4"
 
@@ -408,7 +408,7 @@ next_line_id = "opinion_poseidon_3"
 script = ExtResource("1_line")
 line_id = "opinion_poseidon_3"
 speaker_name = "Аид"
-text = "Не понимаю, как ему удается так работать?"
+text = "Не понимаю, как ему удается так работать."
 next_line_id = "opinion_poseidon_4"
 
 [sub_resource type="Resource" id="Resource_hades_line_58"]
@@ -757,7 +757,7 @@ next_line_id = "help_6"
 script = ExtResource("1_line")
 line_id = "help_6"
 speaker_name = "Лена"
-text = "Что с шлемом?"
+text = "Что со шлемом?"
 sprite = ExtResource("7_yon4y")
 next_line_id = "help_7"
 
@@ -846,7 +846,7 @@ next_line_id = "help_18"
 script = ExtResource("1_line")
 line_id = "help_18"
 speaker_name = "Лена"
-text = "Хотя он вам не удобен."
+text = "Хотя он вам неудобен."
 sprite = ExtResource("3_b2jir")
 next_line_id = "help_19"
 

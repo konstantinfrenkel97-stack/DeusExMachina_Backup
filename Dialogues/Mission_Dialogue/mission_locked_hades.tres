@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="line_1"]
 script = ExtResource("1_dl")
 speaker_name = "Аид"
-text = "Слушай, мы можем двигаться по миссиям по правильному порядку?"
+text = "Слушай, мы можем двигаться по миссиям в правильном порядке?"
 metadata/_custom_type_script = ExtResource("1_dl")
 
 [resource]

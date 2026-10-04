@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Гном щитовик"
+unit_name = "Гном-щитовик"
 max_hp = 63
 damage = 12
 armor = 10

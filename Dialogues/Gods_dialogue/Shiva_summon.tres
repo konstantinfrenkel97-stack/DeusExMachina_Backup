@@ -112,7 +112,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_12r1q"]
 script = ExtResource("1_gtl85")
 speaker_name = "Лена"
-text = "Так или иначе. Я рада вашей компании."
+text = "Так или иначе, я рада вашей компании."
 sprite = ExtResource("4_vbn2h")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

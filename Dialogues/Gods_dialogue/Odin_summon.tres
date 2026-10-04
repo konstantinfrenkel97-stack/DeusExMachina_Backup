@@ -69,7 +69,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_a50r8"]
 script = ExtResource("1_dltmg")
 speaker_name = "Один"
-text = "Тебе не известно... что тогда произошло?"
+text = "Тебе неизвестно... что тогда произошло?"
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_en7dq"]

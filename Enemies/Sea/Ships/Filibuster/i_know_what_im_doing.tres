@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ik")
-name = "Я знаю что делаю"
+name = "Я знаю, что делаю"
 description = "Наносит 80% урона."
 damage_modifier = 0.8
 majesty_gain = 0

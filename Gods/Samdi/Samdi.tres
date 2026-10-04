@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("2_ip6br")
 unit_name = "Самди"
-role_description = "Поддержка, специализирующийся на ослаблениях"
+role_description = "Поддержка, специализирующаяся на ослаблениях"
 priority_positions = Array[int]([3, 4])
 sprite_path = "res://Gods/Samdi/Samdi.png"
 face_sprite = "res://Gods/Samdi/Samdi_Face.png"

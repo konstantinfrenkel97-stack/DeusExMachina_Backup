@@ -13,14 +13,14 @@
 script = ExtResource("1_line")
 line_id = "intro_1"
 speaker_name = "Сет"
-text = "(Сет разлегся поперек своего парящего трона, в одной руке кисть винограда. При твоем появлении, он вскакивает в сидячее положение, и, швырнув гроздь на пол, подлетает к тебе.)"
+text = "(Сет разлегся поперек своего парящего трона, в одной руке кисть винограда. При твоем появлении он вскакивает в сидячее положение и, швырнув гроздь на пол, подлетает к тебе.)"
 next_line_id = "intro_2"
 
 [sub_resource type="Resource" id="Resource_set_line_3"]
 script = ExtResource("1_line")
 line_id = "intro_2"
 speaker_name = "Сет"
-text = "Опа, вот и ты! Давай развлекай меня, здесь слишком тихо."
+text = "Опа, вот и ты! Давай, развлекай меня, здесь слишком тихо."
 next_line_id = "Set_choices_1"
 
 [sub_resource type="Resource" id="Resource_set_choice_4"]
@@ -71,7 +71,7 @@ next_line_id = "open_door_2"
 script = ExtResource("1_line")
 line_id = "open_door_2"
 speaker_name = "Сет"
-text = "Пха, кого ты по-твоему на понт берешь?"
+text = "Пха, кого ты, по-твоему, на понт берешь?"
 next_line_id = "open_door_3"
 
 [sub_resource type="Resource" id="Resource_set_line_12"]
@@ -325,7 +325,7 @@ next_line_id = "opinion_osiris_16"
 script = ExtResource("1_line")
 line_id = "opinion_osiris_16"
 speaker_name = "Сет"
-text = "Тоже мне, давай не досаждай своими глупыми вопросами."
+text = "Тоже мне. Давай, не досаждай своими глупыми вопросами."
 next_line_id = "Set_choices_1"
 
 [sub_resource type="Resource" id="Resource_set_line_47"]
@@ -362,7 +362,7 @@ next_line_id = "new_world_5"
 script = ExtResource("1_line")
 line_id = "new_world_5"
 speaker_name = "Сет"
-text = "Я могу все ломать, убивать кого угодно и ничего мне за это не будет."
+text = "Я могу все ломать, убивать кого угодно, и ничего мне за это не будет."
 next_line_id = "new_world_6"
 
 [sub_resource type="Resource" id="Resource_set_line_52"]
@@ -376,7 +376,7 @@ next_line_id = "new_world_7"
 script = ExtResource("1_line")
 line_id = "new_world_7"
 speaker_name = "Лена"
-text = "Я даже не знаю, хочу ли я знать чего."
+text = "Я даже не знаю, хочу ли я знать, чего."
 sprite = ExtResource("3_kwxh1")
 next_line_id = "new_world_8"
 
@@ -405,7 +405,7 @@ next_line_id = "new_world_11"
 script = ExtResource("1_line")
 line_id = "new_world_11"
 speaker_name = "Сет"
-text = "А иначе, в чем смысл?"
+text = "А иначе в чем смысл?"
 next_line_id = "new_world_12"
 
 [sub_resource type="Resource" id="Resource_set_line_58"]
@@ -554,7 +554,7 @@ next_line_id = "help_14"
 script = ExtResource("1_line")
 line_id = "help_14"
 speaker_name = "Сет"
-text = "Если в момент, когда ты будешь в шаге от освобождения, я оторву тебе голову – в этом будет смысл. И"
+text = "Если в момент, когда ты будешь в шаге от освобождения, я оторву тебе голову – в этом будет смысл."
 next_line_id = "help_15"
 
 [sub_resource type="Resource" id="Resource_set_line_78"]
@@ -754,7 +754,7 @@ next_line_id = "chosen_world_23"
 script = ExtResource("1_line")
 line_id = "chosen_world_23"
 speaker_name = "Сет"
-text = "А это обман, настоящие правила написаны на небе, на земле и человеческом сердце."
+text = "А это обман, настоящие правила написаны на небе, на земле и в человеческом сердце."
 next_line_id = "chosen_world_24"
 
 [sub_resource type="Resource" id="Resource_set_line_105"]
@@ -797,7 +797,7 @@ next_line_id = "chosen_world_29"
 script = ExtResource("1_line")
 line_id = "chosen_world_29"
 speaker_name = "Лена"
-text = "Ты знаешь, по крайней мере в твоих словах сейчас есть хоть какой-то смысл."
+text = "Ты знаешь, по крайней мере, в твоих словах сейчас есть хоть какой-то смысл."
 sprite = ExtResource("4_k37xs")
 next_line_id = "chosen_world_30"
 

@@ -160,7 +160,7 @@ next_line_id = "opinion_3"
 script = ExtResource("1_line")
 line_id = "opinion_3"
 speaker_name = "Лена"
-text = "Но я не спросила кого."
+text = "Но я не спросила, кого."
 sprite = ExtResource("4_gofqb")
 next_line_id = "opinion_4"
 
@@ -258,7 +258,7 @@ next_line_id = "opinion_16"
 script = ExtResource("1_line")
 line_id = "opinion_16"
 speaker_name = "Лена"
-text = "У белобога твоя вторая половина?"
+text = "У Белобога твоя вторая половина?"
 sprite = ExtResource("7_0h5qr")
 next_line_id = "opinion_17"
 
@@ -514,7 +514,7 @@ next_line_id = "Chernobog_choices_1"
 script = ExtResource("1_line")
 line_id = "chosen_world_1"
 speaker_name = "Лена"
-text = "Хочу угадать почему ты выбрал именно этот мир."
+text = "Хочу угадать, почему ты выбрал именно этот мир."
 sprite = ExtResource("4_gofqb")
 next_line_id = "chosen_world_2"
 

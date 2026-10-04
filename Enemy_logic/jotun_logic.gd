@@ -3,10 +3,10 @@ class_name JotunLogic
 
 ## Йотун: приоритетная логика:
 ## 1) Если может применить «Мощь Йотуна» (позиции 0-1) — 60% шанс → применяет
-## 2) Если нет метки провокации → «Недвижим словно айсберг»
+## 2) Если нет метки провокации → «Недвижим, словно айсберг»
 ## 3) Иначе → «Дыхание Зимы»
 
-const ICEBERG = "недвижим словно айсберг"
+const ICEBERG = "недвижим, словно айсберг"
 const JOTUN_MIGHT = "мощь йотуна"
 const WINTER_BREATH = "дыхание зимы"
 
@@ -19,7 +19,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if target:
 				return {"ability": might, "target": target}
 	
-	# 2) Нет метки провокации → «Недвижим словно айсберг»
+	# 2) Нет метки провокации → «Недвижим, словно айсберг»
 	if not _has_provocation_mark(monster):
 		var iceberg = _find_ability(monster, ICEBERG)
 		if iceberg and _is_ability_usable_from_position(iceberg, monster.position_index):

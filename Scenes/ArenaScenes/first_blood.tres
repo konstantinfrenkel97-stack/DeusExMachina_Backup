@@ -96,7 +96,7 @@ metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="sr_013"]
 script = ExtResource("outcome_script")
-result_text = "«Парни, да они боятся нас! Хотят избежать драки!» Новички подхватывают крик, и с новообретенной уверенностью бросаются в бой. Эффект: у новичков +10 уклонения и +10 атаки до конца боя."
+result_text = "«Парни, да они боятся нас! Хотят избежать драки!» Новички подхватывают крик и с новообретенной уверенностью бросаются в бой. Эффект: у новичков +10 уклонения и +10 атаки до конца боя."
 battle = SubResource("sr_009")
 metadata/_custom_type_script = ExtResource("outcome_script")
 

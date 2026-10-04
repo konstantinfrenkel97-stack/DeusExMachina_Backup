@@ -12,7 +12,7 @@
 script = ExtResource("1_line")
 line_id = "intro_1"
 speaker_name = "Шива"
-text = "(В комнате Шивы играет мягкая музыка и пахнет розами. Сам он медитирует в позе лотоса, уперев две из четырех рук в пол и держа себя над землей. При твоем появлении, ловко разворачивается и ставит себя на ноги.)"
+text = "(В комнате Шивы играет мягкая музыка и пахнет розами. Сам он медитирует в позе лотоса, уперев две из четырех рук в пол и держа себя над землей. При твоем появлении ловко разворачивается и ставит себя на ноги.)"
 next_line_id = "intro_2"
 
 [sub_resource type="Resource" id="Resource_shiva_line_3"]
@@ -86,7 +86,7 @@ next_line_id = "open_door_3"
 script = ExtResource("1_line")
 line_id = "open_door_3"
 speaker_name = "Шива"
-text = "Хмм. Ну давай откроем."
+text = "Хмм. Ну, давай откроем."
 next_line_id = "open_door_4"
 
 [sub_resource type="Resource" id="Resource_shiva_line_14"]
@@ -687,7 +687,7 @@ next_line_id = "new_world_13"
 script = ExtResource("1_line")
 line_id = "new_world_13"
 speaker_name = "Лена"
-text = "То, в чем же тогда проявляется покорность судьбе?"
+text = "То в чем же тогда проявляется покорность судьбе?"
 sprite = ExtResource("5_71s15")
 next_line_id = "new_world_14"
 
@@ -1149,7 +1149,7 @@ next_line_id = "chosen_world_22"
 script = ExtResource("1_line")
 line_id = "chosen_world_22"
 speaker_name = "Лена"
-text = "Демоны — это те, кто хотят поменять музыку мира? Это интересный взгляд."
+text = "Демоны — это те, кто хочет поменять музыку мира? Это интересный взгляд."
 sprite = ExtResource("5_71s15")
 next_line_id = "chosen_world_23"
 
