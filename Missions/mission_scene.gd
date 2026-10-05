@@ -533,19 +533,27 @@ func _apply_outcome_mission_effects(outcome) -> void:
 	var nemesis_stat_entry: Resource = _res_prop(outcome, "nemesis_buff_stat", null) as Resource
 	var nemesis_location_id: String = str(_res_prop(outcome, "nemesis_buff_location_id", "")).strip_edges()
 	var nemesis_all_heroes: bool = bool(_res_prop(outcome, "nemesis_buff_all_heroes", false))
-	if nemesis_location_id != "" and (nemesis_majesty != 0 or nemesis_stat_entry != null):
-		var nemesis_buff_stat: int = int(nemesis_stat_entry.stat) if nemesis_stat_entry != null else -1
-		var nemesis_buff_value: int = int(nemesis_stat_entry.value) if nemesis_stat_entry != null else 0
-		var nemesis_buff_duration: int = int(nemesis_stat_entry.duration) if nemesis_stat_entry != null else -1
+	var nemesis_extra_stats: Array = _array_prop(outcome, "nemesis_buff_extra_stats")
+	if nemesis_location_id != "" and (nemesis_majesty != 0 or nemesis_stat_entry != null or not nemesis_extra_stats.is_empty()):
+		var nemesis_targets: Array[String] = []
 		if nemesis_all_heroes:
 			for hero_path_value in MissionState.selected_heroes:
 				var hero_path: String = str(hero_path_value).strip_edges()
 				if hero_path != "":
-					CampaignState.add_pending_nemesis_buff(nemesis_location_id, hero_path, nemesis_majesty, nemesis_buff_stat, nemesis_buff_value, nemesis_buff_duration)
+					nemesis_targets.append(hero_path)
 		elif nemesis_god != null:
 			var nemesis_god_path: String = str(_res_prop(nemesis_god, "resource_path", ""))
 			if nemesis_god_path != "":
-				CampaignState.add_pending_nemesis_buff(nemesis_location_id, nemesis_god_path, nemesis_majesty, nemesis_buff_stat, nemesis_buff_value, nemesis_buff_duration)
+				nemesis_targets.append(nemesis_god_path)
+		var nemesis_buff_stat: int = int(nemesis_stat_entry.stat) if nemesis_stat_entry != null else -1
+		var nemesis_buff_value: int = int(nemesis_stat_entry.value) if nemesis_stat_entry != null else 0
+		var nemesis_buff_duration: int = int(nemesis_stat_entry.duration) if nemesis_stat_entry != null else -1
+		for target_path in nemesis_targets:
+			CampaignState.add_pending_nemesis_buff(nemesis_location_id, target_path, nemesis_majesty, nemesis_buff_stat, nemesis_buff_value, nemesis_buff_duration)
+			for extra_value in nemesis_extra_stats:
+				var extra := extra_value as BuffEntry
+				if extra != null:
+					CampaignState.add_pending_nemesis_buff(nemesis_location_id, target_path, 0, int(extra.stat), int(extra.value), int(extra.duration))
 	var nemesis_enemy_hp_pct: int = int(_res_prop(outcome, "nemesis_enemy_hp_percent", 0))
 	var nemesis_others_hp_pct: int = int(_res_prop(outcome, "nemesis_others_hp_percent", 0))
 	var nemesis_voodoo_curse: bool = bool(_res_prop(outcome, "nemesis_voodoo_curse_random", false))
@@ -556,6 +564,10 @@ func _apply_outcome_mission_effects(outcome) -> void:
 			CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "others_hp_percent", nemesis_others_hp_pct)
 		if nemesis_voodoo_curse:
 			CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "voodoo_curse_random_except_nemesis")
+		for enemy_buff_value in _array_prop(outcome, "nemesis_enemy_buffs"):
+			var enemy_buff := enemy_buff_value as BuffEntry
+			if enemy_buff != null and enemy_buff.value != 0:
+				CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "nemesis_stat", enemy_buff.value, {"stat": int(enemy_buff.stat), "duration": int(enemy_buff.duration)})
 	_apply_rest_counter_effects(outcome)
 
 ## Счётчик отдыха (см. MissionOutcome — поля rest_counter_*). Порядок важен: сперва

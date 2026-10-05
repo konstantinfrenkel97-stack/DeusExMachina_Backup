@@ -153,6 +153,9 @@ class_name MissionOutcome
 @export var nemesis_buff_god: CharacterResource
 @export var nemesis_buff_majesty: int = 0
 @export var nemesis_buff_stat: BuffEntry
+# Дополнительные баффы характеристик тем же целям, что и nemesis_buff_stat — когда
+# исход даёт сразу несколько (напр. "Один получает +5 точности и +5 брони").
+@export var nemesis_buff_extra_stats: Array[BuffEntry] = []
 @export var nemesis_buff_location_id: String = ""
 # Если true — nemesis_buff_majesty/nemesis_buff_stat применяются КАЖДОМУ живому герою
 # ТЕКУЩЕГО отряда миссии (на момент разрешения этого итога) по отдельности, а не
@@ -170,6 +173,8 @@ class_name MissionOutcome
 # Случайный живой враг (не немезид) получает метку «Кукла вуду» на 1 ход. Несколько таких
 # исходов, сработавших до одного и того же боя, каждый раз выбирают РАЗНУЮ цель.
 @export var nemesis_voodoo_curse_random: bool = false
+# Баффы/дебаффы самому немезиду на этот бой (напр. "Геракл теряет 10 брони").
+@export var nemesis_enemy_buffs: Array[BuffEntry] = []
 
 # Динамический выбор цели: применяется не к заранее заданному богу, а к тому, у кого на
 # момент разрешения этого исхода САМАЯ ВЫСОКАЯ броня в ТЕКУЩЕМ отряде миссии (с учётом

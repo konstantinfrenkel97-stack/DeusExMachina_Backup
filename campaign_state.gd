@@ -338,16 +338,20 @@ func add_pending_nemesis_buff(location_id: String, god_path: String, majesty_del
 ##  - "voodoo_curse_random_except_nemesis": случайный живой враг (не немезид) получает метку
 ##    «Кукла вуду» на 1 ход (см. battle_marks.gd::apply_voodoo_mark). Если в очереди несколько
 ##    таких записей для одного боя, каждая выбирает СВОЮ, ещё не выбранную цель.
+##  - "nemesis_stat": сам немезид получает бафф характеристики (поля "stat"/"duration" —
+##    как в BuffEntry, value — величина; отрицательная = дебафф).
 var pending_nemesis_enemy_effects: Array = []
 
-func add_pending_nemesis_enemy_effect(location_id: String, kind: String, value: float = 0.0) -> void:
+func add_pending_nemesis_enemy_effect(location_id: String, kind: String, value: float = 0.0, extra: Dictionary = {}) -> void:
 	if location_id.strip_edges() == "" or kind == "":
 		return
-	pending_nemesis_enemy_effects.append({
+	var entry := {
 		"location_id": location_id.strip_edges(),
 		"kind": kind,
 		"value": value,
-	})
+	}
+	entry.merge(extra)
+	pending_nemesis_enemy_effects.append(entry)
 
 func open_location(location: String) -> void:
 	var clean := location.strip_edges()
@@ -545,6 +549,9 @@ func reset_all() -> void:
 	permanent_god_crit_bonus.clear()
 	permanent_god_max_hp_bonus.clear()
 	story_flags.clear()
+	defeated_nemeses.clear()
+	pending_nemesis_buffs.clear()
+	pending_nemesis_enemy_effects.clear()
 	roster_changed.emit()
 
 func clear_god_state_overrides() -> void:

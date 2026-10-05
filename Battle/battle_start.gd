@@ -127,6 +127,10 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 					var chosen: Combatant = candidates.pick_random()
 					cursed_targets.append(chosen)
 					_scene.marks.apply_voodoo_mark(nemesis_unit, chosen, 1)
+			"nemesis_stat":
+				if nemesis_unit.current_hp > 0:
+					_apply_mission_buff({"stat": int(entry.get("stat", 0)), "value": int(value), "duration": int(entry.get("duration", -1))}, nemesis_unit)
+					_scene._log_combat("⚡ [Немезис] %s начинает бой с изменённой характеристикой (%+d)." % [nemesis_unit.unit_name, int(value)])
 		consumed.append(entry)
 	for entry in consumed:
 		CampaignState.pending_nemesis_enemy_effects.erase(entry)
