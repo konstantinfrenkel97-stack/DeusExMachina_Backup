@@ -604,6 +604,8 @@ func get_god_max_hp(path: String) -> int:
 	for item in [resource.equipped_weapon, resource.equipped_armor, resource.equipped_trinket]:
 		if item != null:
 			max_value += item.bonus_max_hp
+	# Постоянный сюжетный бонус — тоже как в Combatant._init().
+	max_value += int(permanent_god_max_hp_bonus.get(path.strip_edges(), 0))
 	return maxi(1, max_value)
 
 func get_god_current_hp(path: String) -> int:
@@ -785,11 +787,16 @@ func apply_god_state(resource: CharacterResource, path_override: String = "") ->
 	_apply_equipment_to_resource(resource, state)
 	return resource
 
+const SOURCE_PATH_META := &"source_path"
+
 func load_character_resource(path: String) -> CharacterResource:
 	var loaded := load(path) as CharacterResource
 	if loaded == null:
 		return null
 	var resource := loaded.duplicate(true) as CharacterResource
+	# У дубликата resource_path пуст — запоминаем исходный путь, чтобы Combatant._init()
+	# уже при создании нашёл постоянные сюжетные бонусы бога (permanent_god_*).
+	resource.set_meta(SOURCE_PATH_META, path)
 	return apply_god_state(resource, path)
 
 ## Есть ли у бога экипированный предмет с данным ItemResource.effect (см.
