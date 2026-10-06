@@ -73,10 +73,17 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Islands/welcome_to_islands.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_75813")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Susanoo_choices_1"
+required_mission_path = "res://Missions/Islands/islands_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_dcufe"]
 script = ExtResource("1_6hpy2")
 line_id = "Susanoo_choices_1"
-choices = Array[ExtResource("2_75813")]([SubResource("Resource_yg7ly"), SubResource("Resource_wjest"), SubResource("Resource_v5nmq"), SubResource("Resource_io2bu"), SubResource("Resource_qtvl0")])
+choices = Array[ExtResource("2_75813")]([SubResource("Resource_yg7ly"), SubResource("Resource_wjest"), SubResource("Resource_v5nmq"), SubResource("Resource_io2bu"), SubResource("Resource_qtvl0"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_67jjh"]
 script = ExtResource("1_6hpy2")

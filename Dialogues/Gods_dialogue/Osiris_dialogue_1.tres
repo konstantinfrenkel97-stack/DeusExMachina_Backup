@@ -77,10 +77,17 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Desert/welcome_to_desert.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_jhc6r")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Osiris_choices_1"
+required_mission_path = "res://Missions/Desert/desert_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_7gdbg"]
 script = ExtResource("1_q2cd5")
 line_id = "Osiris_choices_1"
-choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_i182q"), SubResource("Resource_fjepl"), SubResource("Resource_306vl"), SubResource("Resource_g0gqv"), SubResource("Resource_f6ms1")])
+choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_i182q"), SubResource("Resource_fjepl"), SubResource("Resource_306vl"), SubResource("Resource_g0gqv"), SubResource("Resource_f6ms1"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_p7d2k"]
 script = ExtResource("1_q2cd5")

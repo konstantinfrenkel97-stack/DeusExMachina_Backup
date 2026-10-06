@@ -63,10 +63,17 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Marsh/welcome_to_swamp.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_choice")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Koschei_choices_1"
+required_mission_path = "res://Missions/Marsh/marsh_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_k004"]
 script = ExtResource("1_line")
 line_id = "Koschei_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_c001"), SubResource("Resource_c002"), SubResource("Resource_c003"), SubResource("Resource_c004"), SubResource("Resource_c005")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_c001"), SubResource("Resource_c002"), SubResource("Resource_c003"), SubResource("Resource_c004"), SubResource("Resource_c005"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_k005"]
 script = ExtResource("1_line")

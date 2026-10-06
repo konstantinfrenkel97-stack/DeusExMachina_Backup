@@ -59,10 +59,17 @@ choice_id = "tunnels_world"
 choice_text = "Мир тоннелей"
 next_line_id = "tunnels_1"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_ndmco")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Thor_choices_1"
+required_mission_path = "res://Missions/Tunnels/tunnels_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_emsjh"]
 script = ExtResource("1_ccp7y")
 line_id = "Thor_choices_1"
-choices = Array[ExtResource("2_ndmco")]([SubResource("Resource_ifp4b"), SubResource("Resource_vsu5k"), SubResource("Resource_yo2r4"), SubResource("Resource_83qwo"), SubResource("Resource_ccity")])
+choices = Array[ExtResource("2_ndmco")]([SubResource("Resource_ifp4b"), SubResource("Resource_vsu5k"), SubResource("Resource_yo2r4"), SubResource("Resource_83qwo"), SubResource("Resource_ccity"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_1f62f"]
 script = ExtResource("1_ccp7y")

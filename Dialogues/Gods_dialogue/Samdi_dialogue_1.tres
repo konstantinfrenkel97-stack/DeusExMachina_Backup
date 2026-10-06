@@ -67,10 +67,17 @@ choice_id = "chosen_location"
 choice_text = "Выбранная локация"
 next_line_id = "chosen_location_1"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_choice")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Samdi_choices_1"
+required_mission_path = "res://Missions/Ships/ships_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_s10"]
 script = ExtResource("1_line")
 line_id = "Samdi_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_s05"), SubResource("Resource_s06"), SubResource("Resource_s07"), SubResource("Resource_s08"), SubResource("Resource_s09")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_s05"), SubResource("Resource_s06"), SubResource("Resource_s07"), SubResource("Resource_s08"), SubResource("Resource_s09"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_s11"]
 script = ExtResource("1_line")
