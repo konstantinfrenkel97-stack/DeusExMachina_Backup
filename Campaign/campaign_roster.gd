@@ -163,7 +163,7 @@ func _build_god_roster(parent: Node) -> void:
 	artifacts_btn.add_theme_font_size_override("font_size", 18)
 	artifacts_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	artifacts_btn.pressed.connect(func():
-		if not _screen._story._forgetting_tutorial_blocks():
+		if not _screen._story._campaign_ui_blocked():
 			_screen._tabs._select_tab(CampaignScreen.TAB_TREASURY))
 	roster_row.add_child(artifacts_btn)
 	box.add_child(roster_row)
@@ -175,7 +175,7 @@ func _build_god_roster(parent: Node) -> void:
 		var slot := CampaignScreen._RosterSlot.new()
 		slot.slot_index = i
 		slot.god_double_clicked.connect(func(god_path: String):
-			if not _screen._story._forgetting_tutorial_blocks():
+			if not _screen._story._campaign_ui_blocked():
 				_screen._god_detail._show_god_detail(god_path))
 		slot.god_dialogue_requested.connect(_screen._story._on_god_dialogue_requested)
 		slot.swap_requested.connect(_on_roster_swap)

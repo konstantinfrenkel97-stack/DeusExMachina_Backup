@@ -24,7 +24,7 @@ func _on_skip_first_mission_button_pressed() -> void:
 
 ## До прохождения First_battle — Myth_before_mission. После — обычный Myth_dialogue_1.
 func _on_myth_dialogue_button_pressed() -> void:
-	if _forgetting_tutorial_blocks():
+	if _campaign_ui_blocked():
 		return
 	if not CampaignState.first_battle_completed and ResourceLoader.exists(CampaignScreen.MYTH_BEFORE_MISSION_DIALOGUE_PATH):
 		DialogueManager.show_dialogue_path(CampaignScreen.MYTH_BEFORE_MISSION_DIALOGUE_PATH)
@@ -91,7 +91,7 @@ func _check_first_battle_mission_return() -> void:
 func _on_god_dialogue_requested(god_path: String) -> void:
 	if god_path.strip_edges() == "":
 		return
-	if _forgetting_tutorial_blocks():
+	if _campaign_ui_blocked():
 		return
 	var god_res := CampaignState.load_character_resource(god_path)
 	if god_res == null:
@@ -238,6 +238,19 @@ func _forgetting_tutorial_blocks() -> bool:
 		return false
 	_screen._show_notification("Сначала загляните в Колодец памяти")
 	return true
+
+## До стартовой битвы в кампании доступны только Сад творения, Ворота (комнаты
+## запирает CampaignMap._tutorial_locked_room_section()) и «⏭» у Мифа — разговоры
+## с богами и Мифом, страница бога и «Артефакты» закрыты.
+func _before_first_battle_blocks() -> bool:
+	if CampaignState.first_battle_completed:
+		return false
+	_screen._show_notification("Сначала пройдите стартовую битву")
+	return true
+
+## Общая проверка для кнопок ростера: обучающий этап, на котором они заперты.
+func _campaign_ui_blocked() -> bool:
+	return _forgetting_tutorial_blocks() or _before_first_battle_blocks()
 
 func _show_ask_a_god_hint() -> void:
 	CampaignState.ask_a_god_hint_shown = true

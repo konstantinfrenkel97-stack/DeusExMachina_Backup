@@ -125,7 +125,8 @@ func _process(delta: float) -> void:
 func _update_dialogue_blink() -> void:
 	var tutorial_blink: bool = CampaignState.ask_a_god_hint_shown and CampaignState.opened_locations.is_empty()
 	var unread_blink: bool = god_path != "" and CampaignState.has_unread_dialogue(god_path)
-	var should_blink: bool = god_path != "" and (tutorial_blink or unread_blink)
+	# До стартовой битвы разговоры заперты (CampaignStory._before_first_battle_blocks) — не зовём к ним.
+	var should_blink: bool = god_path != "" and CampaignState.first_battle_completed and (tutorial_blink or unread_blink)
 	if should_blink and _dialogue_blink_tween == null:
 		_dialogue_blink_tween = create_tween()
 		_dialogue_blink_tween.set_loops()
