@@ -52,13 +52,24 @@ func show_topics() -> void:
 	title.add_theme_font_size_override("font_size", 36)
 	root.add_child(title)
 
+	# Тем больше, чем помещается в окно, — список прокручивается, чтобы «Назад» и
+	# «Убрать подсказки» ниже всегда оставались на экране.
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 12)
+	scroll.add_child(list)
 	for topic_name in topics().keys():
 		var btn := Button.new()
 		btn.text = str(topic_name)
 		btn.custom_minimum_size = Vector2(640, 58)
+		btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		btn.add_theme_font_size_override("font_size", 24)
 		btn.pressed.connect(show_topic.bind(str(topic_name), str(topics()[topic_name])))
-		root.add_child(btn)
+		list.add_child(btn)
 
 	var disable_btn := Button.new()
 	disable_btn.text = "Убрать подсказки"
@@ -113,6 +124,7 @@ func _make_overlay() -> Control:
 	new_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	new_overlay.z_index = 2000
 	_scene.add_child(new_overlay)
+	BackInputCatcher.attach(new_overlay, handle_back)
 	return new_overlay
 
 
@@ -143,6 +155,7 @@ func _confirm_disable_tutorial() -> void:
 	confirm_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	confirm_root.z_index = 2100
 	_scene.add_child(confirm_root)
+	BackInputCatcher.attach(confirm_root, confirm_root.queue_free)
 
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
