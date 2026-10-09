@@ -14,6 +14,9 @@ const MIRRORED_EDGE_HIDE := 24.0
 const CHOICES_PANEL_WIDTH := 680.0
 const CHOICE_BUTTON_HEIGHT := 54.0
 const CHOICE_BUTTON_FONT_SIZE := 22
+## Текст реплики по центру свободной высоты под именем говорящего.
+## Чтобы вернуть прежний вид (текст прижат к верху), поставить VERTICAL_ALIGNMENT_TOP.
+const BODY_TEXT_VERTICAL_ALIGNMENT := VERTICAL_ALIGNMENT_CENTER
 const _CURSOR_TEXTURE := preload("res://Icons/Cursor/cursor.png")
 ## Второй участник диалога (тот, кто говорил раньше) не исчезает, а тускнеет —
 ## остаётся виден на своей стороне экрана, пока снова не заговорит.
@@ -55,6 +58,7 @@ func _ready() -> void:
 	body_label.gui_input.connect(_on_text_gui_input)
 	body_label.bbcode_enabled = true
 	body_label.scroll_active = false
+	body_label.vertical_alignment = BODY_TEXT_VERTICAL_ALIGNMENT
 	portrait_anchor.clip_contents = true
 	portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait_rect.stretch_mode = TextureRect.STRETCH_SCALE
