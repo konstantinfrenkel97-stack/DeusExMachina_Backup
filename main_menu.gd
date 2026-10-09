@@ -8,6 +8,12 @@ const CAMPAIGN_SCREEN_PATH := "res://Campaign/campaign_screen.tscn"
 const BG_WORLD := "res://Background/World.png"
 const BG_CAMPAIGN := "res://Background/Campaign_Background.png"
 const BG_LIBRARY := "res://Background/Library.png"
+const BG_LIBRARY_INSIDE := "res://Background/Library_inside.png"
+# Заставка «Новой игры»: Library держится INTRO_HOLD, за INTRO_FADE плавно сменяется
+# на Library_inside, ещё через INTRO_AFTER_FADE начинается стартовый диалог (на том же фоне).
+const INTRO_HOLD := 1.5
+const INTRO_FADE := 1.0
+const INTRO_AFTER_FADE := 1.0
 const MENU_BG_COLOR := Color(0.0, 0.0, 0.0, 1.0)
 const MENU_BTN_HOVER_COLOR := Color(0.02, 0.017, 0.012, 1.0)
 const MENU_BTN_PRESSED_COLOR := Color(0.045, 0.034, 0.018, 1.0)
@@ -16,6 +22,7 @@ const SettingsPanel := preload("res://Settings/settings_panel.gd")
 
 var _dialog_overlay: Control
 var _settings_panel: Control
+var _intro_playing := false
 
 func _ready() -> void:
 	# Музыка меню идёт по шине "Music" (её создаёт GameSettings), чтобы ползунок музыки работал.
@@ -78,16 +85,57 @@ func _make_menu_btn_style(bg: Color) -> StyleBoxFlat:
 	return style
 
 func _on_new_game_pressed() -> void:
-	if DialogueManager.is_active():
+	if DialogueManager.is_active() or _intro_playing:
 		return
 	CampaignState.reset_all()
 	if ResourceLoader.exists(FIRST_DIALOGUE_PATH):
-		if DialogueManager.dialogue_finished.is_connected(_on_first_dialogue_finished):
-			DialogueManager.dialogue_finished.disconnect(_on_first_dialogue_finished)
-		DialogueManager.dialogue_finished.connect(_on_first_dialogue_finished, CONNECT_ONE_SHOT)
-		DialogueManager.show_dialogue_path(FIRST_DIALOGUE_PATH, BG_LIBRARY)
+		_play_new_game_intro()
 		return
 	_open_campaign_screen()
+
+func _play_new_game_intro() -> void:
+	_intro_playing = true
+	# Слой чуть ниже диалогового (DialogueManager.DIALOGUE_CANVAS_LAYER), поверх меню;
+	# чёрная подложка с MOUSE_FILTER_STOP не даёт нажать кнопки меню во время заставки.
+	var layer := CanvasLayer.new()
+	layer.name = "NewGameIntro"
+	layer.layer = DialogueManager.DIALOGUE_CANVAS_LAYER - 1
+	add_child(layer)
+	var blocker := ColorRect.new()
+	blocker.color = Color.BLACK
+	blocker.set_anchors_preset(Control.PRESET_FULL_RECT)
+	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(blocker)
+	layer.add_child(_make_intro_background(BG_LIBRARY))
+	var inside := _make_intro_background(BG_LIBRARY_INSIDE)
+	inside.modulate.a = 0.0
+	layer.add_child(inside)
+	var tween := create_tween()
+	tween.tween_interval(INTRO_HOLD)
+	tween.tween_property(inside, "modulate:a", 1.0, INTRO_FADE)
+	tween.tween_interval(INTRO_AFTER_FADE)
+	tween.tween_callback(_start_first_dialogue.bind(layer))
+
+## Растягивается так же, как фон диалога (DialogueManager._set_background), чтобы
+## переход от заставки к стартовому диалогу был без скачка картинки.
+func _make_intro_background(path: String) -> TextureRect:
+	var rect := TextureRect.new()
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if ResourceLoader.exists(path):
+		rect.texture = load(path) as Texture2D
+	return rect
+
+func _start_first_dialogue(intro_layer: CanvasLayer) -> void:
+	if DialogueManager.dialogue_finished.is_connected(_on_first_dialogue_finished):
+		DialogueManager.dialogue_finished.disconnect(_on_first_dialogue_finished)
+	DialogueManager.dialogue_finished.connect(_on_first_dialogue_finished, CONNECT_ONE_SHOT)
+	DialogueManager.show_dialogue_path(FIRST_DIALOGUE_PATH, BG_LIBRARY_INSIDE)
+	if is_instance_valid(intro_layer):
+		intro_layer.queue_free()
+	_intro_playing = false
 
 func _on_first_dialogue_finished(_dialogue_id: String) -> void:
 	call_deferred("_play_second_dialogue")
