@@ -24,7 +24,8 @@ func _on_skip_first_mission_button_pressed() -> void:
 
 ## До прохождения First_battle — Myth_before_mission. После — обычный Myth_dialogue_1.
 func _on_myth_dialogue_button_pressed() -> void:
-	if _campaign_ui_blocked():
+	# Миф доступен и до стартовой битвы (Myth_before_mission) — запирает только обучение забвению.
+	if _forgetting_tutorial_blocks():
 		return
 	if not CampaignState.first_battle_completed and ResourceLoader.exists(CampaignScreen.MYTH_BEFORE_MISSION_DIALOGUE_PATH):
 		DialogueManager.show_dialogue_path(CampaignScreen.MYTH_BEFORE_MISSION_DIALOGUE_PATH)
@@ -240,8 +241,8 @@ func _forgetting_tutorial_blocks() -> bool:
 	return true
 
 ## До стартовой битвы в кампании доступны только Сад творения, Ворота (комнаты
-## запирает CampaignMap._tutorial_locked_room_section()) и «⏭» у Мифа — разговоры
-## с богами и Мифом, страница бога и «Артефакты» закрыты.
+## запирает CampaignMap._tutorial_locked_room_section()) и кнопки Мифа (разговор
+## Myth_before_mission и «⏭») — разговоры с богами, страница бога и «Артефакты» закрыты.
 func _before_first_battle_blocks() -> bool:
 	if CampaignState.first_battle_completed:
 		return false
