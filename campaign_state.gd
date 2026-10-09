@@ -159,6 +159,25 @@ const LOCATION_TO_MISSION_2 := {
 	"Джунгли": "res://Missions/Jungle/jungle_mission_2.tres",
 }
 
+## Сколько миссий у каждой локации (линейка кнопок внизу экрана выбора миссии,
+## Doors/mission_choice_screen.gd): четыре обычных + пятая — бой с немезидом.
+const LOCATION_MISSION_COUNT := 5
+
+## Пути всех миссий локации по порядку: приветственная, вторая, третья и четвёртая
+## (по образцу второй: <…>_3.tres / <…>_4.tres) и бой с немезидом (<…>_nemesis.tres).
+## Миссий, которых ещё нет в проекте, путь всё равно возвращается — их создают под этим
+## именем; существование проверяет вызывающий (ResourceLoader.exists).
+func location_mission_paths(location: String) -> Array[String]:
+	var out: Array[String] = []
+	var welcome: String = str(LOCATION_TO_WELCOME_MISSION.get(location, ""))
+	var second: String = str(LOCATION_TO_MISSION_2.get(location, ""))
+	out.append(welcome)
+	out.append(second)
+	var base := second.trim_suffix("2.tres") if second.ends_with("2.tres") else ""
+	for suffix in ["3.tres", "4.tres", "nemesis.tres"]:
+		out.append(base + suffix if base != "" else "")
+	return out
+
 # ════════════════════════════════════════════════════════════
 #  Немезиды локаций
 # ════════════════════════════════════════════════════════════
