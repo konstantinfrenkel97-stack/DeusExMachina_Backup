@@ -17,6 +17,7 @@ func _init(owner_scene: CampaignScreen) -> void:
 func _on_skip_first_mission_button_pressed() -> void:
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
+	MusicManager.play_campaign()  # фаза «Danger» закончилась вместе со стартовой битвой
 	if _screen._myth_skip_button != null and is_instance_valid(_screen._myth_skip_button):
 		_screen._myth_skip_button.queue_free()
 		_screen._myth_skip_button = null
@@ -78,6 +79,7 @@ func _debug_skip_first_battle() -> void:
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
 	CampaignState.before_doors_played = false
+	MusicManager.play_campaign()
 	print("[DEBUG] First_battle пропущена: before_first_battle_played=true, first_battle_completed=true, before_doors_played=false")
 
 ## Если мы только что вернулись с миссии First_battle — отмечаем её пройденной

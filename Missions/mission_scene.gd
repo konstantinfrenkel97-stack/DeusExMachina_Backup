@@ -857,6 +857,7 @@ func _finish_mission(victory: bool = true, show_summary: bool = true) -> void:
 	_pending_finish_return_path = return_path
 	if MissionState.current_mission != null:
 		var finished_mission_path := MissionState.current_mission.resource_path
+		MusicManager.on_mission_finished(finished_mission_path, victory)
 		MissionState.last_completed_mission_path = finished_mission_path
 		if victory and CampaignState.complete_mission(finished_mission_path):
 			MissionState.granted_rewards.append({

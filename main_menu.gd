@@ -138,6 +138,7 @@ func _start_first_dialogue(intro_layer: CanvasLayer) -> void:
 	_intro_playing = false
 
 func _on_first_dialogue_finished(_dialogue_id: String) -> void:
+	MusicManager.play_danger()
 	call_deferred("_play_second_dialogue")
 
 func _play_second_dialogue() -> void:
