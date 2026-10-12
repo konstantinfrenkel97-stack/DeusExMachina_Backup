@@ -127,6 +127,9 @@ var desert_immune_this_battle: bool = false
 ## Если true (см. CombatManager.pending_hell_immunity) — отряд героев не получает
 ## эффект локации "Ад" в этом бою целиком (см. battle_locations.gd::_location_hell()).
 var hell_immune_this_battle: bool = false
+## Если true (см. CombatManager.pending_island_immunity) — отряд героев не получает
+## эффект локации "Острова" в этом бою целиком (см. battle_locations.gd::_location_island()).
+var island_immune_this_battle: bool = false
 
 # ═══ Баннер названия способности/заклинания (крупный текст сверху экрана) ═══
 var _ability_banner: Label

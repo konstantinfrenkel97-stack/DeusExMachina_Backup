@@ -502,6 +502,8 @@ func _apply_outcome_mission_effects(outcome) -> void:
 		CombatManager.pending_desert_immunity = true
 	if bool(_res_prop(outcome, "grant_hell_immunity_next_battle", false)):
 		CombatManager.pending_hell_immunity = true
+	if bool(_res_prop(outcome, "grant_island_immunity_next_battle", false)):
+		CombatManager.pending_island_immunity = true
 	var fantasy_regen_bonus: int = int(_res_prop(outcome, "mission_fantasy_regen_per_turn_bonus", 0))
 	if fantasy_regen_bonus != 0:
 		CombatManager.mission_fantasy_regen_per_turn += fantasy_regen_bonus

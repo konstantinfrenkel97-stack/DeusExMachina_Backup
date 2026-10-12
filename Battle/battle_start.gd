@@ -25,6 +25,8 @@ func _apply_pending_mission_modifiers() -> void:
 	CombatManager.pending_desert_immunity = false
 	_scene.hell_immune_this_battle = CombatManager.pending_hell_immunity
 	CombatManager.pending_hell_immunity = false
+	_scene.island_immune_this_battle = CombatManager.pending_island_immunity
+	CombatManager.pending_island_immunity = false
 	CombatManager.pending_enemy_modifiers = []
 	CombatManager.pending_hero_modifiers = []
 

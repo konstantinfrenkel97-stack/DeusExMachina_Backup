@@ -83,6 +83,10 @@ class_name MissionOutcome
 # теряют величие, игрок не теряет фантазию) на СЛЕДУЮЩИЙ БОЙ целиком (см.
 # battle_locations.gd::_location_hell()).
 @export var grant_hell_immunity_next_battle: bool = false
+# Если true — весь отряд миссии получает иммунитет к эффекту локации "Острова" (герои не
+# теряют инициативу каждый раунд) на СЛЕДУЮЩИЙ БОЙ целиком (см.
+# battle_locations.gd::_location_island()).
+@export var grant_island_immunity_next_battle: bool = false
 # Постоянный (до конца МИССИИ, в каждом бою) бонус к восстановлению фантазии за ход —
 # напр. "Аид получает 2 восстановления фантазии до конца миссии" (см. CombatManager.
 # mission_fantasy_regen_per_turn). Фантазия — общий ресурс отряда, не привязан к

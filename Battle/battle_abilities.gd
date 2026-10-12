@@ -884,6 +884,20 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 						target.active_effects.append({"stat": "periodic_damage", "value": _zl_dot, "duration": _zl_duration, "source_ability": "Молния Зевса"})
 						log_lines.append("  → [Молния Зевса] %s получает %d периодического урона на %d хода." % [target.unit_name, _zl_dot, _zl_duration])
 
+				# Крючок Мауи: критический удар даёт владельцу +3 инициативы на 2 хода
+				# (повторный крит обновляет длительность, а не складывает бонус).
+				if is_crit and final_damage > 0 and attacker.has_item_effect("maui_hook_crit_initiative"):
+					var _mh_existing = null
+					for _mh_e in attacker.active_effects:
+						if _mh_e.get("effect_id", "") == "maui_hook_initiative":
+							_mh_existing = _mh_e
+					if _mh_existing != null:
+						_mh_existing["duration"] = 2
+					else:
+						attacker.apply_stat_change("initiative", 3)
+						attacker.active_effects.append({"stat": "initiative", "value": 3, "duration": 2, "effect_id": "maui_hook_initiative", "source_ability": "Крючок Мауи"})
+					log_lines.append("  → [Крючок Мауи] %s: +3 инициативы на 2 хода." % attacker.unit_name)
+
 				# Сокрушающий землю: критические удары наносят 50% урона соседним целям
 				if is_crit and final_damage > 0 and attacker.has_item_effect("earth_crusher_crit_splash") and target.current_hp > 0:
 					var _ec_team = _scene.enemies_team if target.is_enemy else _scene.heroes_team

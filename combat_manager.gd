@@ -24,6 +24,9 @@ var pending_desert_immunity: bool = false
 # Отряд героев не получает эффект локации "Ад" в следующем бою целиком
 # (см. MissionOutcome.grant_hell_immunity_next_battle).
 var pending_hell_immunity: bool = false
+# Отряд героев не получает эффект локации "Острова" в следующем бою целиком
+# (см. MissionOutcome.grant_island_immunity_next_battle).
+var pending_island_immunity: bool = false
 # Постоянный (до конца МИССИИ, применяется в каждом бою) бонус к восстановлению фантазии
 # в начале раунда — напр. MissionOutcome.mission_fantasy_regen_per_turn_bonus. Складывается
 # с обычной регенерацией от предметов (см. battle_scene.gd).
@@ -79,6 +82,7 @@ func reset_mission():
 	pending_helheim_skip_fog_rounds = 0
 	pending_desert_immunity = false
 	pending_hell_immunity = false
+	pending_island_immunity = false
 	mission_fantasy_regen_per_turn = 0
 	pending_zero_hero_majesty_after_battle = false
 	pending_restore_hero_hp_after_battle = false
@@ -116,6 +120,7 @@ func clear_selection():
 	pending_helheim_skip_fog_rounds = 0
 	pending_desert_immunity = false
 	pending_hell_immunity = false
+	pending_island_immunity = false
 	mission_fantasy_regen_per_turn = 0
 	pending_zero_hero_majesty_after_battle = false
 	pending_restore_hero_hp_after_battle = false

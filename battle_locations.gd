@@ -291,6 +291,9 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 func _location_island():
 	if CombatManager.selected_location_id != "island":
 		return
+	if _scene.island_immune_this_battle:
+		_scene._log_combat("🏝 [Остров] Отряд собран и не поддаётся неге островов в этот раз.")
+		return
 	for hero in _scene.heroes_team:
 		if hero and hero.current_hp > 0 and hero.initiative > 0:
 			hero.initiative = maxi(hero.initiative - 1, 0)
