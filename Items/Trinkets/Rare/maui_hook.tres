@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 item_name = "Крючок Мауи"
 item_type = 2
-rarity = 3
+rarity = 1
 icon = null
 description = "Артефакт с Островов. Костяной рыболовный крючок, полный божественной мощи. При критическом ударе владелец получает +3 инициативы на 2 хода."
 bonus_max_hp = 0
