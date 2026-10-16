@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_drink_with_death_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Подними бокал."
+text = "Raise your glass"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_drink_with_death_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Тост за твою смерть."
+text = "A toast to your death"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

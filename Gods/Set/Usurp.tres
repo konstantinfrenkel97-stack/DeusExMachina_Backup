@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_usurp_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Фу, и это твоё великое заклинание?"
+text = "Ew, is that your big spell?"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_usurp_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "Я это заберу!"
+text = "I’ll take that"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_usurp_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_a3")
-text = "Ну спасибо, весьма помог."
+text = "Yeah, thanks for nothing"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

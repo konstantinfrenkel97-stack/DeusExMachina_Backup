@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_i_am_pain_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Больно…"
+text = "HURTS…"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_i_am_pain_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Боль…"
+text = "PAIN…"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

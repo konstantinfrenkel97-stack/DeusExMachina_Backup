@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_shiva_ab4_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Следи за своей кармой."
+text = "Watch your karma"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_shiva_ab4_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Вселенная накажет тебя за это."
+text = "Universe will get you for that"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

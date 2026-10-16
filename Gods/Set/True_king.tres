@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_king_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Склонись!"
+text = "Bow!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_king_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "На колени, смерд!"
+text = "Kneel, peasant!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

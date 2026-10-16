@@ -10,19 +10,19 @@
 [sub_resource type="Resource" id="voice_rays_of_glory_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Купайся в моей славе."
+text = "Bask in my glory"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_rays_of_glory_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Королевская милость."
+text = "A royal favor"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_rays_of_glory_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Ты должен быть благодарен."
+text = "You should be grateful"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

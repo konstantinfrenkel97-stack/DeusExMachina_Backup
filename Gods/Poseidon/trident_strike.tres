@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_trident_strike_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Один удар — три дыры."
+text = "One strike, three holes"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_trident_strike_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "За мою семью."
+text = "For my family"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

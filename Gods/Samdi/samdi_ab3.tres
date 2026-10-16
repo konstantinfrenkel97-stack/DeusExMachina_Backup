@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_shadow_dance_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Наверное, это ветер."
+text = "Must’ve been the wind"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_shadow_dance_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Это всё у тебя в голове."
+text = "It’s all in your head"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_shadow_dance_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Тебе, должно быть, мерещится."
+text = "You must be seeing things"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

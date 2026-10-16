@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_shiva_ab5_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Созидание и разрушение."
+text = "Creation and destruction"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_shiva_ab5_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Круг замкнулся."
+text = "The circle is complete"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

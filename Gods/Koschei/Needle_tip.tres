@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_not_dead"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Не... мёртв."
+text = "Not… dead"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_still_have_more"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "У меня есть ещё."
+text = "Still have more"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

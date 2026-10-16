@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_shiva_ab2_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Да будет так."
+text = "As it shall be"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_shiva_ab2_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Закрой глаза, открой сердце."
+text = "Eyes closed, heart open"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_mistletoe_arrow_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Не подведи меня."
+text = "Don’t fail me"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_mistletoe_arrow_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "У каждого есть слабое место."
+text = "Everyone got a weakness"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_mistletoe_arrow_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Высокомерный."
+text = "Arrogant"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

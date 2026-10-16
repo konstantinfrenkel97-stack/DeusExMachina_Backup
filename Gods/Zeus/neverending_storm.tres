@@ -11,19 +11,19 @@
 [sub_resource type="Resource" id="voice_neverending_storm_1"]
 script = ExtResource("4_vl")
 audio = ExtResource("5_v1")
-text = "А теперь всерьёз!"
+text = "Now I’m getting serious"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_neverending_storm_2"]
 script = ExtResource("4_vl")
 audio = ExtResource("6_v2")
-text = "Божественная мощь!"
+text = "Godly power"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_neverending_storm_3"]
 script = ExtResource("4_vl")
 audio = ExtResource("7_v3")
-text = "Это будет долгая битва."
+text = "This will be a long battle"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]

@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="voice_test_luck"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Испытай удачу."
+text = "Test your luck"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_disobedience_q"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Непослушание?"
+text = "Disobedience?"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_disobedience_shout"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "НЕПОСЛУШАНИЕ!"
+text = "DISOBEDIENCE!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

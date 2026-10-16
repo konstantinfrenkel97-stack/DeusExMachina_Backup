@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_king_of_kings_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "ЕДИНСТВЕННЫЙ ИСТИННЫЙ КОРОЛЬ!"
+text = "ONE TRUE KING"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_king_of_kings_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "РАДУЙТЕСЬ, ПОДДАННЫЕ!"
+text = "REJOICE MY SUBJECTS"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_king_of_kings_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "ВО СЛАВУ МОЕГО ИМЕНИ!"
+text = "BY THE GLORY OF MY NAME"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_gold"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Ммм, золото."
+text = "Uuuuh, gold"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_glitter"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "О, как я сверкаю."
+text = "Oh, how I glitter"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

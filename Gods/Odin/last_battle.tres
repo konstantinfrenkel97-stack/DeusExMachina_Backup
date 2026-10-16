@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_last_battle_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Встанем как один!"
+text = "Stand as one"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_last_battle_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "В последний раз!"
+text = "One last time"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

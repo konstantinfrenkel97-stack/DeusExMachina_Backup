@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_calm_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Ни ряби."
+text = "Not a ripple"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_calm_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Не двигайся!"
+text = "Don’t move!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

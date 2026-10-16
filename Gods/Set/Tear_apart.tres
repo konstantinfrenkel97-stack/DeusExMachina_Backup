@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_tear_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Жалко!"
+text = "Pathetic!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_tear_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "Ха-ха-ха-ха!"
+text = "U-hahahahaha"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_tear_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_a3")
-text = "Умри! Умри! Умри!"
+text = "Die! Die! Die!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

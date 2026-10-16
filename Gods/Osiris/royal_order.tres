@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_royal_order_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Убей это ради меня."
+text = "Kill that for me"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_royal_order_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Я приказываю тебе."
+text = "I command you"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_royal_order_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "На передовую!"
+text = "To the front line"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

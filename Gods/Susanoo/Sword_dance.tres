@@ -11,19 +11,19 @@
 [sub_resource type="Resource" id="voice_sword_dance_1"]
 script = ExtResource("4_vl")
 audio = ExtResource("5_v1")
-text = "Прежде чем дождь коснётся земли."
+text = "Before the rain hits the ground"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_sword_dance_2"]
 script = ExtResource("4_vl")
 audio = ExtResource("6_v2")
-text = "Единым движением."
+text = "Single motion"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_sword_dance_3"]
 script = ExtResource("4_vl")
 audio = ExtResource("7_v3")
-text = "Вершина моего мастерства."
+text = "Peak of my skill"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]
