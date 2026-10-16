@@ -64,6 +64,9 @@ const VOICE_BUBBLE_GOD_COLORS := {
 # Вспышка эффекта способности (напр. молния Зевса, AbilityResource.attack_effect_texture)
 # поверх спрайта юнита, которого бьют — см. show_attack_effect_flash().
 const ATTACK_FLASH_FADE_DURATION := 0.25
+## Общий множитель размера вспышек способностей (по просьбе — все на 20% меньше).
+## Уменьшается вокруг прежнего центра вспышки, чтобы она не съезжала к ногам цели.
+const ATTACK_FLASH_SIZE_MULT := 0.8
 const EFFECT_ICON_PATHS := {
 	"buff": "res://icons/Buff_icon.png",
 	"debuff": "res://icons/debuff_icon.png",
@@ -924,9 +927,11 @@ func show_attack_effect_flash(texture: Texture2D, scale_mult: float = 1.0) -> vo
 	if tex_h <= 0.0:
 		tex_h = 180.0
 	tex_h *= maxf(0.01, scale_mult)
+	var full_center_y: float = SPRITE_FEET_Y - tex_h * 0.5
+	tex_h *= ATTACK_FLASH_SIZE_MULT
 	var tex_w: float = tex_h * (float(texture.get_width()) / float(maxi(1, texture.get_height())))
 	flash.size = Vector2(tex_w, tex_h)
-	flash.position = Vector2(-tex_w * 0.5, SPRITE_FEET_Y - tex_h)
+	flash.position = Vector2(-tex_w * 0.5, full_center_y - tex_h * 0.5)
 	flash.modulate.a = 0.0
 	var tween := create_tween()
 	# Бой стоит на паузе (Engine.time_scale=0), пока эта же вспышка не доиграет —
