@@ -992,7 +992,7 @@ next_line_id = "chosen_world_18"
 script = ExtResource("1_line")
 line_id = "chosen_world_18"
 speaker_name = "Лена"
-text = "Ну, может, каждый раз, когда Сатана проходит через эти ворота, ему это немного сил придает."
+text = "Ну, может, каждый раз, когда Владелец проходит через эти ворота, ему это немного сил придает."
 sprite = ExtResource("8_c8hgd")
 next_line_id = "chosen_world_19"
 
@@ -1000,7 +1000,7 @@ next_line_id = "chosen_world_19"
 script = ExtResource("1_line")
 line_id = "chosen_world_19"
 speaker_name = "Аид"
-text = "Сатана?"
+text = "Владелец?"
 next_line_id = "chosen_world_20"
 
 [sub_resource type="Resource" id="Resource_hades_line_137"]
