@@ -107,10 +107,13 @@ func _ready() -> void:
 	_player.bus = "Music"
 	add_child(_player)
 
-var _danger_done := false
-
-func _danger_phase() -> bool:
-	return not _danger_done and not CampaignState.first_battle_completed
+## Фаза «Danger» включается ТОЛЬКО явно: концом первого диалога (play_danger) или входом
+## в кампанию из сохранения, сделанного до стартовой битвы (play_campaign). Сама по себе
+## она никогда не стартует — ни в главном меню, ни в пробных боях с экрана выбора битвы.
+var _danger_active := false
+# Стартовая битва выиграна в этом заходе: при возврате в кампанию (где first_battle_completed
+# ещё не успели выставить) фаза не должна включиться заново.
+var _first_battle_won := false
 
 func _is_playing(path: String) -> bool:
 	return _player.playing and _player.stream != null and _player.stream.resource_path == path
@@ -118,7 +121,10 @@ func _is_playing(path: String) -> bool:
 ## Если идёт фаза «Danger» — гарантирует, что он играет, и возвращает true (вызывающий
 ## тогда ничего больше не делает).
 func _keep_danger() -> bool:
-	if not _danger_phase():
+	if not _danger_active:
+		return false
+	if CampaignState.first_battle_completed:
+		_danger_active = false
 		return false
 	if not _is_playing(DANGER_MUSIC):
 		_set_stream(DANGER_MUSIC, 0.0)
@@ -126,21 +132,32 @@ func _keep_danger() -> bool:
 
 ## Конец первого диалога «Новой игры».
 func play_danger() -> void:
-	_danger_done = false
+	_danger_active = true
+	_first_battle_won = false
 	_mission_non_battle_path = ""
 	_mission_non_battle_position = 0.0
 	if not _is_playing(DANGER_MUSIC):
 		_set_stream(DANGER_MUSIC, 0.0)
 
+## Выход в главное меню (main_menu.gd::_ready) — «Danger» там не звучит.
+func stop_danger() -> void:
+	_danger_active = false
+	_first_battle_won = false
+	if _is_playing(DANGER_MUSIC):
+		_stop()
+
 ## Завершение миссии (Missions/mission_scene.gd::_finish_mission): победа в стартовой
 ## битве заканчивает фазу «Danger».
 func on_mission_finished(mission_path: String, victory: bool) -> void:
-	if victory and mission_path == FIRST_BATTLE_MISSION_PATH and not _danger_done:
-		_danger_done = true
+	if victory and mission_path == FIRST_BATTLE_MISSION_PATH:
+		_first_battle_won = true
+		_danger_active = false
 		if _is_playing(DANGER_MUSIC):
 			_stop()
 
 func play_campaign() -> void:
+	if not CampaignState.first_battle_completed and not _first_battle_won:
+		_danger_active = true
 	if _keep_danger():
 		return
 	_mission_non_battle_path = ""

@@ -25,6 +25,8 @@ var _settings_panel: Control
 var _intro_playing := false
 
 func _ready() -> void:
+	# «Danger» (MusicManager) в главном меню не звучит — например, после выхода сюда из кампании.
+	MusicManager.stop_danger()
 	# Музыка меню идёт по шине "Music" (её создаёт GameSettings), чтобы ползунок музыки работал.
 	$MusicPlayer.bus = "Music"
 	$MusicPlayer.finished.connect(func(): $MusicPlayer.play())
@@ -138,6 +140,8 @@ func _start_first_dialogue(intro_layer: CanvasLayer) -> void:
 	_intro_playing = false
 
 func _on_first_dialogue_finished(_dialogue_id: String) -> void:
+	# Музыка меню уступает место «Danger» — иначе оба трека играли бы одновременно.
+	$MusicPlayer.stop()
 	MusicManager.play_danger()
 	call_deferred("_play_second_dialogue")
 
