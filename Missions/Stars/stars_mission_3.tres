@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MissionResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_resource.gd" id="mission_script"]
+[ext_resource type="Resource" path="res://Scenes/StarsScenes/stars_treasure_chest.tres" id="scene_1"]
+[ext_resource type="Resource" path="res://Scenes/StarsScenes/lonely_constellation.tres" id="scene_2"]
+[ext_resource type="Resource" path="res://Scenes/StarsScenes/stars_beauty.tres" id="scene_3"]
+[ext_resource type="Resource" path="res://Scenes/StarsScenes/stars_clash.tres" id="scene_4"]
+[ext_resource type="Resource" path="res://Scenes/StarsScenes/aquarius_flow.tres" id="scene_5"]
+[ext_resource type="Resource" path="res://Scenes/StarsScenes/celestial_flight.tres" id="scene_6"]
+
+[resource]
+script = ExtResource("mission_script")
+mission_name = "Звёзды: третья миссия"
+scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6")]
+location = 4
+required_god = 7
