@@ -7,7 +7,7 @@ class_name HelpButtonFactory
 ## глянцевый золотой значок с объёмной фаской и тенью, а не плоский StyleBoxFlat,
 ## поэтому смена состояния (наведение/нажатие) — это подмена текстуры, а не цвета.
 
-const DIAMETER := 40.0
+const DIAMETER := 60.0
 
 const ICON_NORMAL := preload("res://Icons/Help/help_button_normal.png")
 const ICON_HOVER := preload("res://Icons/Help/help_button_hover.png")
@@ -21,7 +21,8 @@ static func create(diameter: float = DIAMETER) -> Button:
 	btn.custom_minimum_size = Vector2(diameter, diameter)
 	btn.size = Vector2(diameter, diameter)
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# Курсор над кнопкой не меняется (остаётся игровая стрелка).
+	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
 	btn.tooltip_text = "Подсказки"
 	btn.clip_contents = true
 	btn.expand_icon = true

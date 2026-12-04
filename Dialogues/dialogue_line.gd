@@ -5,6 +5,10 @@ const LAYOUT_AUTO := 0
 const LAYOUT_LEFT := 1
 const LAYOUT_RIGHT := 2
 
+const MUSIC_CUE_NONE := 0
+const MUSIC_CUE_CAMPAIGN := 1
+const MUSIC_CUE_DANGER := 2
+
 @export var line_id: String = ""
 @export var speaker_name: String = ""
 @export_multiline var text: String = ""
@@ -19,3 +23,6 @@ const LAYOUT_RIGHT := 2
 @export var next_line_id: String = ""
 @export var next_dialogue: DialogueResource
 @export var choices: Array[DialogueChoice] = []
+## Смена музыки в момент показа этой реплики: «Кампания» — обычная музыка помещения
+## с комнатами (MusicManager.play_campaign_calm), «Опасность» — Danger (play_danger).
+@export_enum("Без изменений", "Кампания", "Опасность") var music_cue: int = MUSIC_CUE_NONE

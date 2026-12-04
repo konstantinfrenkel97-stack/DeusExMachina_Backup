@@ -350,11 +350,45 @@ func _exit_tree() -> void:
 		[CampaignState.currency_changed, _roster._refresh_currencies],
 		[CampaignState.currency_changed, _creation._refresh_creation_essence_counts],
 		[DialogueManager.dialogue_choice_selected, _story._on_dialogue_choice_selected],
+		[DialogueManager.dialogue_started, _on_any_dialogue_started],
+		[DialogueManager.dialogue_finished, _on_any_dialogue_finished],
 	]:
 		var sig: Signal = connection[0]
 		if sig.is_connected(connection[1]):
 			sig.disconnect(connection[1])
 
+
+# ─── Экран на время диалога ─────────────────────────────────────────────────
+# Пока идёт разговор, видно только фон кампании: открытые окна комнат, меню, ростер
+# и прочие элементы прячутся (visible = false), но не закрываются — после диалога
+# возвращаются ровно в том виде, в каком были.
+var _hidden_for_dialogue: Array = []
+
+func _on_any_dialogue_started(_dialogue_id: String) -> void:
+	if not _hidden_for_dialogue.is_empty():
+		return
+	for child in get_children():
+		if child == _campaign_background_rect:
+			continue
+		if child is CanvasItem and (child as CanvasItem).visible:
+			(child as CanvasItem).visible = false
+			_hidden_for_dialogue.append(child)
+		elif child is Window and (child as Window).visible:
+			(child as Window).visible = false
+			_hidden_for_dialogue.append(child)
+
+func _on_any_dialogue_finished(_dialogue_id: String) -> void:
+	# Отложенно: следом может сразу стартовать следующий диалог (цепочка призыв →
+	# «Нужно двигаться к воротам») — тогда экран остаётся скрытым.
+	_restore_after_dialogue.call_deferred()
+
+func _restore_after_dialogue() -> void:
+	if DialogueManager.is_active():
+		return
+	for node in _hidden_for_dialogue:
+		if is_instance_valid(node):
+			node.visible = true
+	_hidden_for_dialogue.clear()
 
 func _ready() -> void:
 	# Музыка кампании — всегда сначала, даже если это тот же трек, что уже играл
@@ -374,12 +408,21 @@ func _ready() -> void:
 		CampaignState.currency_changed.connect(_creation._refresh_creation_essence_counts)
 	if not DialogueManager.dialogue_choice_selected.is_connected(_story._on_dialogue_choice_selected):
 		DialogueManager.dialogue_choice_selected.connect(_story._on_dialogue_choice_selected)
+	if not DialogueManager.dialogue_started.is_connected(_on_any_dialogue_started):
+		DialogueManager.dialogue_started.connect(_on_any_dialogue_started)
+	if not DialogueManager.dialogue_finished.is_connected(_on_any_dialogue_finished):
+		DialogueManager.dialogue_finished.connect(_on_any_dialogue_finished)
 	_roster._refresh_roster()
 	_story._check_first_battle_mission_return()
 	_story._flush_pending_before_first_battle_dialogue()
 	_story._flush_pending_campaign_dialogue()
 	_story._check_forgetting_tutorial()
 	_map._update_tutorial_room_highlight()
+	# Диалог мог начаться ещё до подключения сигналов (или подсветка выше снова что-то
+	# показала) — экран всё равно прячется целиком.
+	if DialogueManager.is_active():
+		_hidden_for_dialogue.clear()
+		_on_any_dialogue_started("")
 
 
 # ════════════════════════════════════════════════════════════

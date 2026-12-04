@@ -9,6 +9,30 @@ func _ready() -> void:
 	get_tree().current_scene = null
 	call_deferred("_run")
 
+func _essences() -> Dictionary:
+	var d := {}
+	for k in CampaignScreen.CREATION_ESSENCES: d[k] = CampaignState.get_currency_amount(CampaignScreen.CREATION_ESSENCES[k])
+	return d
+
+func _play_dialogues() -> void:
+	for k in 5: await get_tree().process_frame
+	var last := ""
+	var guard := 0
+	while DialogueManager.is_active() and guard < 400:
+		guard += 1
+		var p = DialogueManager._player
+		if p == null or not p.is_node_ready(): await get_tree().process_frame; continue
+		var key: String = p._get_dialogue_id() + "|" + p.body_label.text
+		if key != last:
+			last = key
+			print("LINE [%s] %s: %s" % [p._get_dialogue_id().get_file(), p.speaker_label.text, p.body_label.text.replace("\n", " ").left(80)])
+		var buttons: Array = []
+		for b in p.choices_container.get_children():
+			if b is Button and b.visible and not b.disabled: buttons.append(b)
+		if not buttons.is_empty(): buttons[0].pressed.emit()
+		else: p._advance()
+		for k in 3: await get_tree().process_frame
+
 func _run() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
 	for i in 30: await get_tree().process_frame
@@ -49,22 +73,27 @@ func _run() -> void:
 			if b is Button: ch.append(b.text)
 		print("LINE [%s] %s: %s %s%s" % [p._get_dialogue_id().get_file(), p.speaker_label.text, body.replace("\n", " ").left(90), ch if not ch.is_empty() else "", mark])
 	print("END scene=", get_tree().current_scene.scene_file_path if get_tree().current_scene else null, " lines=", shown, " empty=", empty)
-	# ---- 4 бога в ростере, затем настоящий обработчик клика по воротам
+	# ---- 4 бога через окно Сада творения: выбор эссенций в слоты и кнопка «Создать»
 	var scr = get_tree().current_scene
-	for g in ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Poseidon/Poseidon.tres"]:
-		CampaignState.add_god(g)
-	scr._story._check_first_battle_intro_dialogue()
-	scr._story._flush_pending_before_first_battle_dialogue()
-	for k in 5: await get_tree().process_frame
-	while DialogueManager.is_active():
-		var p = DialogueManager._player
-		print("LINE [%s] %s: %s" % [p._get_dialogue_id().get_file(), p.speaker_label.text, p.body_label.text.replace("\n", " ").left(90)])
-		var buttons: Array = []
-		for b in p.choices_container.get_children():
-			if b is Button and b.visible and not b.disabled: buttons.append(b)
-		if not buttons.is_empty(): buttons[0].pressed.emit()
-		else: p._advance()
-		for k in 3: await get_tree().process_frame
+	print("ESSENCES ", _essences())
+	for pair in [["Природа", "Сила"], ["Власть", "Природа"], ["Власть", "Сила"], ["Природа", "Хаос"]]:
+		scr._creation._show_creation_window()
+		await get_tree().process_frame
+		for si in 2:
+			scr._creation_active_slot = si
+			scr._creation._on_essence_chosen(pair[si])
+		var cbtn: Button = scr._creation_create_btn
+		print("CREATE ", pair, " disabled=", cbtn.disabled, " tip=", cbtn.tooltip_text)
+		if cbtn.disabled:
+			for ep in CampaignScreen.CREATION_ESSENCES.values(): CampaignState.add_currency_amount(ep, 2)
+			scr._creation._update_creation_view()
+			print("  (добавлены эссенции) disabled=", cbtn.disabled)
+		cbtn.pressed.emit()
+		for k in 5: await get_tree().process_frame
+		print("GODS ", CampaignState.available_gods.size(), " pending_bfb=", scr._before_first_battle_dialogue_pending, " played=", CampaignState.before_first_battle_played, " dialog=", DialogueManager.is_active())
+		scr._creation._close_creation_window()
+		await _play_dialogues()
+	await _play_dialogues()
 	for k in 30: await get_tree().process_frame
 	scr = get_tree().current_scene
 	print("BEFORE GATES scene=", scr.scene_file_path, " hints=", scr.get("_active_tutorial_hints"))

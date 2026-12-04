@@ -15,6 +15,7 @@ speaker_name = "Лена"
 text = "Вау...
 Это реально..."
 sprite = ExtResource("3_8brpc")
+music_cue = 1
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_iwkn0"]
@@ -102,6 +103,7 @@ script = ExtResource("1_egke1")
 speaker_name = "Монстры"
 text = "*Бум бум бум*"
 sprite = ExtResource("5_flqaw")
+music_cue = 2
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_386nu"]
