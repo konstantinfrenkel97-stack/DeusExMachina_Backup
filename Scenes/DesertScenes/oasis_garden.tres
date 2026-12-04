@@ -52,13 +52,19 @@ immediate = true
 heal_item_bonus = true
 metadata/_custom_type_script = ExtResource("mig_fx_hp")
 
+[sub_resource type="Resource" id="mig_imm_out_water_success"]
+script = ExtResource("reward_script")
+kind = 4
+location_immunity_tags = Array[String](["desert"])
+metadata/_custom_type_script = ExtResource("reward_script")
+
 [sub_resource type="Resource" id="out_water_success"]
 script = ExtResource("outcome_script")
 result_text = "Вы бросаетесь к оазису. Ваш мозг игнорирует все, кроме воды. Вы опускаетесь на колени у спасительной влаги и напиваетесь, насколько вмещает живот.
 
 После чего вы решаете больше не оказываться в ситуации мучительной жажды и до упора наполняете бурдюки водой перед отправкой в дальнейший путь."
-grant_desert_immunity_next_battle = true
 effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_out_water_success_1")])
+rewards = Array[ExtResource("reward_script")]([SubResource("mig_imm_out_water_success")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_water"]

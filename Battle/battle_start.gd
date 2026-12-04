@@ -293,8 +293,10 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 			if int(m.max_hp_delta) != 0:
 				unit.max_hp = maxi(1, unit.max_hp + int(m.max_hp_delta))
 				unit.current_hp = maxi(1, unit.current_hp + int(m.max_hp_delta))
+				unit.refresh_passive_auras()
 			if int(m.hp_percent) > 0:
 				unit.current_hp = maxi(1, int(unit.max_hp * int(m.hp_percent) / 100.0))
+				unit.refresh_passive_auras()
 			if int(m.passive_charges) >= 0:
 				unit.mission_charges = int(m.passive_charges)
 			for b in m.buffs:
@@ -365,6 +367,7 @@ func _spawn_teams_from_resources():
 			# явно из исходного пути выбора.
 			hero.source_resource_path = hero_path
 			hero.current_hp = clampi(CampaignState.get_god_current_hp(hero_path), 0, hero.max_hp)
+			hero.refresh_passive_auras()
 			if CombatManager.is_mission_battle:
 				hero.current_majesty = MissionState.get_hero_majesty(hero_path)
 			hero.is_enemy = false

@@ -464,17 +464,6 @@ func _apply_outcome_mission_effects(outcome) -> void:
 			if ha_hp_amount == 0:
 				ha_hp_amount = 1 if ha_hp_delta > 0 else -1
 			CampaignState.set_god_current_hp(ha_path_2, CampaignState.get_god_current_hp(ha_path_2) + ha_hp_amount, ha_max_hp)
-	# Единая очередь иммунитетов локаций (CombatManager.pending_location_immunities) — эти
-	# четыре поля сохранены для совместимости со старыми сценами, но теперь внутри работают
-	# через тот же механизм, что и Reward.Kind.LOCATION_IMMUNITY (см. Missions/reward.gd).
-	if bool(_res_prop(outcome, "skip_helheim_fog_first_round", false)):
-		CombatManager.pending_location_immunities.append("helheim_fog")
-	if bool(_res_prop(outcome, "grant_desert_immunity_next_battle", false)):
-		CombatManager.pending_location_immunities.append("desert")
-	if bool(_res_prop(outcome, "grant_hell_immunity_next_battle", false)):
-		CombatManager.pending_location_immunities.append("hell")
-	if bool(_res_prop(outcome, "grant_island_immunity_next_battle", false)):
-		CombatManager.pending_location_immunities.append("island")
 	var fantasy_regen_bonus: int = int(_res_prop(outcome, "mission_fantasy_regen_per_turn_bonus", 0))
 	if fantasy_regen_bonus != 0:
 		CombatManager.mission_fantasy_regen_per_turn += fantasy_regen_bonus

@@ -210,6 +210,7 @@ func _location_desert():
 				var actual_hero_dmg = int(min(hero_dmg, hero.current_hp - 1))
 				if actual_hero_dmg > 0:
 					hero.current_hp = maxi(hero.current_hp - actual_hero_dmg, 1)
+					hero.refresh_passive_auras()
 					hero.damage_taken.emit(actual_hero_dmg)
 				_scene._log_combat("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d" % [hero.unit_name, actual_hero_dmg, hp_before, hero.current_hp])
 	if not ra_protects_enemies:
@@ -219,6 +220,7 @@ func _location_desert():
 				var actual_enemy_dmg = int(min(5, enemy.current_hp - 1))
 				if actual_enemy_dmg > 0:
 					enemy.current_hp = maxi(enemy.current_hp - actual_enemy_dmg, 1)
+					enemy.refresh_passive_auras()
 					enemy.damage_taken.emit(actual_enemy_dmg)
 				_scene._log_combat("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d" % [enemy.unit_name, actual_enemy_dmg, hp_before, enemy.current_hp])
 	else:

@@ -20,6 +20,12 @@ stat = 5
 stat_label = "Удача"
 metadata/_custom_type_script = ExtResource("s_check")
 
+[sub_resource type="Resource" id="mig_imm_outcome_2"]
+script = ExtResource("s_reward")
+kind = 4
+location_immunity_tags = Array[String](["hell"])
+metadata/_custom_type_script = ExtResource("s_reward")
+
 [sub_resource type="Resource" id="outcome_2"]
 script = ExtResource("s_outcome")
 result_text = "Некрасивая сцена. Вы кричите друг на друга. Летят обвинения, всплывают старые забытые обиды, от крупных до совсем мелочей.
@@ -37,7 +43,7 @@ result_text = "Некрасивая сцена. Вы кричите друг н�
 Вы снова собираетесь на разговор, но в этот раз все иначе. Звучат мысли, чувства. Вы слушаете и слышите друг друга.
 
 В новый путь вы отправляетесь ближе и богаче, чем были до этого."
-grant_hell_immunity_next_battle = true
+rewards = Array[ExtResource("s_reward")]([SubResource("mig_imm_outcome_2")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="mig_outcome_3_1"]

@@ -77,12 +77,18 @@ success_outcome = SubResource("outcome_watch_success")
 failure_outcome = SubResource("outcome_watch_failure")
 metadata/_custom_type_script = ExtResource("s_choice")
 
+[sub_resource type="Resource" id="mig_imm_outcome_hurry"]
+script = ExtResource("s_reward")
+kind = 4
+location_immunity_tags = Array[String](["island"])
+metadata/_custom_type_script = ExtResource("s_reward")
+
 [sub_resource type="Resource" id="outcome_hurry"]
 script = ExtResource("s_outcome")
 result_text = "Зрелище любопытное, но у вас есть миссия и нет времени. Вы просите гребцов прибавить ходу. Они удивленно смотрят на вас. К чему такая спешка? Но вы считаете по-другому.
 
 Вскоре вас высаживают на песчаный пляж. Солнце еще не село, можно еще достаточно пройти. На островах словно весь мир хочет заморозить время, остановить вас, отвлечь. Вы приняли жесткое решение — для вас нет ничего, кроме цели."
-grant_island_immunity_next_battle = true
+rewards = Array[ExtResource("s_reward")]([SubResource("mig_imm_outcome_hurry")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_hurry"]

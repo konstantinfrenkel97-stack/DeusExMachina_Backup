@@ -48,20 +48,8 @@ class_name MissionOutcome
 @export var thoughts_delta: int = 0
 # Постоянное изменение максимума фантазии на всю кампанию.
 @export var max_fantasy_bonus_delta: int = 0
-# Если true, следующий первый ход Хельхейма пройдет без тумана.
-@export var skip_helheim_fog_first_round: bool = false
-# Если true — весь отряд миссии получает иммунитет к урону локации "Пустыня"
-# (5/10 чистого урона в начале каждого раунда) на СЛЕДУЮЩИЙ БОЙ целиком, не на
-# один раунд (см. battle_locations.gd::_location_desert()).
-@export var grant_desert_immunity_next_battle: bool = false
-# Если true — весь отряд миссии получает иммунитет к эффекту локации "Ад" (герои не
-# теряют величие, игрок не теряет фантазию) на СЛЕДУЮЩИЙ БОЙ целиком (см.
-# battle_locations.gd::_location_hell()).
-@export var grant_hell_immunity_next_battle: bool = false
-# Если true — весь отряд миссии получает иммунитет к эффекту локации "Острова" (герои не
-# теряют инициативу каждый раунд) на СЛЕДУЮЩИЙ БОЙ целиком (см.
-# battle_locations.gd::_location_island()).
-@export var grant_island_immunity_next_battle: bool = false
+# Иммунитеты к эффектам локаций (Пустыня/Ад/Остров/туман Хельхейма) выдаются НАГРАДОЙ —
+# Reward.Kind.LOCATION_IMMUNITY в поле rewards (см. Missions/reward.gd).
 # Постоянный (до конца МИССИИ, в каждом бою) бонус к восстановлению фантазии за ход —
 # напр. "Аид получает 2 восстановления фантазии до конца миссии" (см. CombatManager.
 # mission_fantasy_regen_per_turn). Фантазия — общий ресурс отряда, не привязан к

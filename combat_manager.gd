@@ -26,10 +26,7 @@ var pending_mission_target_effects: Array = []
 # туманного раунда Хельхейма; в отличие от трёх тегов выше НЕ расходуется при старте боя —
 # переживает бои не в Хельхейме и расходуется по одному заряду за туманный раунд (см.
 # battle_locations.gd::_location_helheim()); несколько зарядов копятся как несколько записей
-# тега в массиве. Источник: MissionOutcome.skip_helheim_fog_first_round/
-# grant_desert_immunity_next_battle/grant_hell_immunity_next_battle/
-# grant_island_immunity_next_battle (legacy, сохранены для старых сцен) и
-# Reward.Kind.LOCATION_IMMUNITY (новый, единообразный способ — см. Missions/reward.gd).
+# тега в массиве. Источник: Reward.Kind.LOCATION_IMMUNITY (см. Missions/reward.gd).
 var pending_location_immunities: Array[String] = []
 # Постоянный (до конца МИССИИ, применяется в каждом бою) бонус к восстановлению фантазии
 # в начале раунда — напр. MissionOutcome.mission_fantasy_regen_per_turn_bonus. Складывается

@@ -67,12 +67,11 @@ legacy `hero_buffs` (`pending_mission_hero_buffs` / `mission_team_buffs` — б�
 `MissionOutcome.rewards`, как обычная награда — уже применяется существующим пайплайном
 наград (`mission_scene.gd::_grant_and_record_reward`), без правок диспетчера.
 
-Под капотом все 4 иммунитета — теперь ОДНА очередь, `CombatManager.pending_location_immunities:
-Array[String]`, а не 4 разных булевых/целочисленных поля, как было раньше. Старые 4 поля
-`MissionOutcome` (`grant_desert_immunity_next_battle`, `grant_hell_immunity_next_battle`,
-`grant_island_immunity_next_battle`, `skip_helheim_fog_first_round`) сохранены для старых
-сцен — работают как раньше, просто внутри тоже пишут в этот же единый массив
-(`mission_scene.gd`, конец `_apply_outcome_mission_effects`).
+Под капотом все 4 иммунитета — ОДНА очередь, `CombatManager.pending_location_immunities:
+Array[String]`. Старые 4 булевых поля `MissionOutcome` (`grant_desert_immunity_next_battle`,
+`grant_hell_immunity_next_battle`, `grant_island_immunity_next_battle`,
+`skip_helheim_fog_first_round`) УДАЛЕНЫ; 4 сцены, где они использовались (`oasis_garden`,
+`paranoia`, `whisper`, `maui`), переведены на `Reward.Kind.LOCATION_IMMUNITY`.
 
 `"desert"`/`"hell"`/`"island"` расходуются целиком в начале СЛЕДУЮЩЕГО боя, независимо от его
 локации (как и раньше). `"helheim_fog"` — особый случай: не трогается при старте боя, живёт в

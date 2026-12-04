@@ -130,11 +130,17 @@ enemy_modifiers = Array[ExtResource("unit_modifier_script")]([SubResource("mod_e
 location_id = "helheim"
 metadata/_custom_type_script = ExtResource("battle_script")
 
+[sub_resource type="Resource" id="mig_imm_out_hunt_success"]
+script = ExtResource("8_uwmnt")
+kind = 4
+location_immunity_tags = Array[String](["helheim_fog"])
+metadata/_custom_type_script = ExtResource("8_uwmnt")
+
 [sub_resource type="Resource" id="out_hunt_success"]
 script = ExtResource("outcome_script")
 result_text = "Локи останавливается и шепотом указывает другим богам следовать за собой. Бесшумно двигаясь, он мелькает среди камней, вы едва успеваете за ним. Постепенно он опускается на четвереньки, опираясь на кончики пальцев, поворачивая голову на сигналы, которые он один может уловить. Наконец он жестом подзывает вас. На плато, чистом от тумана, вы видите группу индиго, растерянно водящих своими вытянутыми мордами. Без предупреждения Локи бросается вперед, вы следуете за ним."
 battle = SubResource("battle_hunt_success")
-skip_helheim_fog_first_round = true
+rewards = Array[ExtResource("8_uwmnt")]([SubResource("mig_imm_out_hunt_success")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_loki_hunt"]
