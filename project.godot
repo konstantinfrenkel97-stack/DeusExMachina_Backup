@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+PackLoader="*res://Scripts/pack_loader.gd"
 CombatManager="*uid://dccc5rmbihb12"
 MissionState="*res://Missions/mission_state.gd"
 CampaignState="*res://campaign_state.gd"
