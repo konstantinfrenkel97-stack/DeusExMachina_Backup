@@ -1,8 +1,14 @@
 extends RefCounted
 class_name DevilLogic
 
-## ИИ Дьявола: если есть противник с 0 величия — «Наказание для недостойных».
+## ИИ Дьявола: если есть противник, у которого меньше 20 величия, — «Наказание для недостойных»
+## (сначала по тем, у кого не больше 10 величия — по ним бонус +80% урона, — затем по самому раненому).
 ## Иначе 70% — «Адская гильотина», 30% — «Оставь надежду».
+
+## Наказание применяется к цели с величием меньше этого порога.
+const PUNISHMENT_TARGET_MAJESTY := 20
+## У цели с величием не больше этого порога «Наказание» наносит +80% урона (см. battle_abilities.gd).
+const PUNISHMENT_BONUS_MAJESTY := 10
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var usable: Array = []
@@ -20,16 +26,17 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 				"": if ab.is_stance: hope_ab = ab
 	if usable.is_empty():
 		return {}
-	# Есть ли противник с 0 величия?
-	var zero_target = null
+	# Есть ли противник, у которого меньше 20 величия?
+	var pun_target = null
 	for h in heroes:
-		if h == null or h.current_hp <= 0:
+		if h == null or h.current_hp <= 0 or pun_ab == null:
 			continue
-		if h.current_majesty <= 0 and pun_ab != null and Combatant.can_be_targeted_at(h, pun_ab):
-			zero_target = h
-			break
-	if pun_ab != null and zero_target != null:
-		return {"ability": pun_ab, "target": zero_target}
+		if h.current_majesty >= PUNISHMENT_TARGET_MAJESTY or not Combatant.can_be_targeted_at(h, pun_ab):
+			continue
+		if pun_target == null or _better_punishment_target(h, pun_target):
+			pun_target = h
+	if pun_ab != null and pun_target != null:
+		return {"ability": pun_ab, "target": pun_target}
 	# Иначе 70% гильотина / 30% «Оставь надежду»
 	var roll = randf()
 	if roll < 0.70 and guil_ab != null:
@@ -47,3 +54,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 				return {"ability": ab, "target": h}
 	return {}
+
+
+## Сначала цель, по которой будет бонус урона (величие ≤ 10), затем самая раненая.
+static func _better_punishment_target(a: Combatant, b: Combatant) -> bool:
+	var a_bonus: bool = a.current_majesty <= PUNISHMENT_BONUS_MAJESTY
+	var b_bonus: bool = b.current_majesty <= PUNISHMENT_BONUS_MAJESTY
+	if a_bonus != b_bonus:
+		return a_bonus
+	return a.current_hp < b.current_hp

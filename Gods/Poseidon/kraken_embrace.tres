@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_kraken_embrace_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Куда собрался?"
+text = "Where are you going?"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_kraken_embrace_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Просто стой на месте."
+text = "Just stay put"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="voice_ash_to_ash_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Прах к праху."
+text = "Ash to ash"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

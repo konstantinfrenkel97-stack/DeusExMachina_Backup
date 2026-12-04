@@ -10,13 +10,13 @@
 [sub_resource type="Resource" id="voice_reflection_1"]
 script = ExtResource("4_vl")
 audio = ExtResource("5_v1")
-text = "Путь прежде цели."
+text = "Path before destination"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_reflection_2"]
 script = ExtResource("4_vl")
 audio = ExtResource("6_v2")
-text = "Продолжай."
+text = "Go on"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]

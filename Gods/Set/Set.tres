@@ -11,18 +11,18 @@
 [resource]
 script = ExtResource("2_f5u2r")
 unit_name = "Сет"
-role_description = "Универсал, с возможностью использовать чужие способности"
+role_description = "Универсал с возможностью использовать чужие способности"
 priority_positions = Array[int]([2, 3])
 sprite_path = "res://Gods/Set/Set.png"
 face_sprite = "res://Gods/Set/Set_Face.png"
 battle_sprite_scale_percent = 93.0
 dialogue_sprite_scale_percent = 79.0
 dialogue_sprite_y_offset_percent = 32.0
-max_hp = 90
-damage = 25
+max_hp = 95
+damage = 34
 initiative = 5
 accuracy = 80
-evasion = 12
+evasion = 14
 crit_chance = 0.08
 is_enemy = false
 special_effect_type = "set_kill_majesty"

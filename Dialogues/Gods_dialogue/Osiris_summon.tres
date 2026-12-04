@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="Resource_obfi7"]
 script = ExtResource("1_8e1aw")
 speaker_name = "Лена"
-text = "Власть плюс Власть – надеюсь, я не призову кого-то... Не буду думать об этом."
+text = "Власть плюс власть – надеюсь, я не призову кого-то... Не буду думать об этом."
 sprite = ExtResource("3_88ed4")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

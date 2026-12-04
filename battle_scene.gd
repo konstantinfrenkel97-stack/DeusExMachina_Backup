@@ -18,11 +18,11 @@ const ABILITY_BUTTON_GAP := 8.0
 const ACTION_BUTTON_SIZE := ABILITY_ICON_BUTTON_SIZE
 const HOVER_ABILITY_BUTTON_SIZE := Vector2(44.0, 44.0)
 const ENEMY_ABILITY_ICON_PATHS := [
-	"res://icons/Enemy_ability_1.png",
-	"res://icons/Enemy_ability_2.png",
-	"res://icons/Enemy_ability_3.png",
-	"res://icons/Enemy_ability_4.png",
-	"res://icons/Enemy_ability_5.png",
+	"res://Icons/Enemy_ability_1.png",
+	"res://Icons/Enemy_ability_2.png",
+	"res://Icons/Enemy_ability_3.png",
+	"res://Icons/Enemy_ability_4.png",
+	"res://Icons/Enemy_ability_5.png",
 ]
 const WAIT_ICON_PATH := "res://Icons/Wait.png"
 const END_TURN_ICON_PATH := "res://Icons/End_turn.png"

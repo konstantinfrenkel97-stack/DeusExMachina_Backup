@@ -234,7 +234,7 @@ func add_permanent_enemy_accuracy_debuff(unit_name: String, amount: int) -> void
 	permanent_enemy_accuracy_debuffs[unit_name] = int(permanent_enemy_accuracy_debuffs.get(unit_name, 0)) + amount
 
 ## Постоянный (на весь остаток игры) бонус удачи (crit_chance, доли от 1.0) конкретному
-## богу по его resource_path — напр. {"res://Gods/Zeus/Zeus.tres": 0.02}. Применяется при
+## богу по его resource_path — напр. {"res://Gods/Zeus/zeus.tres": 0.02}. Применяется при
 ## создании Combatant для этого бога (см. combatant.gd::_init), так же, как бонусы
 ## экипировки — не зависит от забвения. Копится при повторных наградах одному и тому же богу.
 var permanent_god_crit_bonus: Dictionary = {}
@@ -259,7 +259,7 @@ func add_permanent_god_max_hp_bonus(god_path: String, amount: int) -> void:
 	permanent_god_max_hp_bonus[clean_path] = int(permanent_god_max_hp_bonus.get(clean_path, 0)) + amount
 
 ## Постоянные (на весь остаток игры) баффы произвольного стата конкретному богу по его
-## resource_path — напр. {"res://Gods/Zeus/Zeus.tres": [BuffEntry(DAMAGE,+5,-1), ...]}.
+## resource_path — напр. {"res://Gods/Zeus/zeus.tres": [BuffEntry(DAMAGE,+5,-1), ...]}.
 ## В отличие от permanent_god_crit_bonus/permanent_god_max_hp_bonus выше (которые умеют
 ## только крит и макс. HP и встроены прямо в combatant.gd::_init), это ОБЩИЙ канал для
 ## любого BuffEntry.Stat — применяется в КАЖДОМ бою этого бога через тот же механизм

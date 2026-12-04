@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_tyngq"]
 script = ExtResource("1_1601a")
 speaker_name = "Лена"
-text = "Хоть бы кто-то не страшный."
+text = "Хоть бы кто-то нестрашный."
 sprite = ExtResource("3_jhc72")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
@@ -46,7 +46,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_1l7in"]
 script = ExtResource("1_1601a")
 speaker_name = "Самди"
-text = "Трюкач? Ну я бы сказал это СИИИИИИИЛЬНОЕ преуменьшение."
+text = "Трюкач? Ну, я бы сказал, это СИИИИИИИЛЬНОЕ преуменьшение."
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_omxq0"]
@@ -129,7 +129,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_hcma0"]
 script = ExtResource("1_1601a")
 speaker_name = "Лена"
-text = "Ой ну ладно. Чувствую, скучно с вами точно не будет."
+text = "Ой, ну ладно. Чувствую, скучно с вами точно не будет."
 sprite = ExtResource("5_v3xbf")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

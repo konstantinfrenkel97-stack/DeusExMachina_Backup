@@ -64,7 +64,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_h1uk4"]
 script = ExtResource("1_hoaf0")
 speaker_name = "Кощей"
-text = "А я что ли не бог?"
+text = "А я, что ли, не бог?"
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_v1w1d"]

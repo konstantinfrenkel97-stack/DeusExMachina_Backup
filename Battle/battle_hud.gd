@@ -355,7 +355,7 @@ func _update_marks_display():
 			continue
 		var icon_tex = m.get("icon", null)
 		if icon_tex == null:
-			icon_tex = load("res://icons/Buff_icon.png")
+			icon_tex = load("res://Icons/Buff_icon.png")
 		if icon_tex == null:
 			continue
 		var marked_unit: Combatant = null

@@ -211,7 +211,7 @@ func _help_topics() -> Dictionary:
 	return {
 		"Кампания": "На экране кампании выбираются разделы, открываются комнаты и запускаются миссии. Правый клик закрывает текущее окно или возвращает назад.",
 		"Миссии": "В миссиях выбирается отряд богов, затем проходят сцены. Варианты могут требовать конкретного бога, проверять характеристику, выдавать награды или запускать бой.",
-		"Бой": "Бой идет по очереди хода. Выберите способность или заклинание, затем цель. Если нужно отменить выбор, нажмите правую кнопку мыши.",
+		"Бой": "Бой идет по очереди. Выберите способность или заклинание, затем цель. Если нужно отменить выбор, нажмите правую кнопку мыши.",
 		"Способности": "Способности богов и врагов имеют позиции применения, цель, стоимость и эффекты. Наведение на кнопку показывает подробное описание.",
 		"Заклинания": "Заклинания тратят фантазию. Некоторые доступны только в отдельных локациях. Лимит применений за раунд зависит от правил боя.",
 		"Эффекты": "Баффы, дебаффы, стойки и уникальные метки отображаются иконками около персонажа. Наведение на иконку показывает активные эффекты.",
@@ -230,6 +230,16 @@ func _show_help_topics() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 34)
 	root.add_child(title)
+	# Список тем прокручивается, чтобы «Назад» ниже всегда помещался на экран.
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(0, 320)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 12)
+	scroll.add_child(list)
 	var topics := _help_topics()
 	for topic_name in topics.keys():
 		var btn := Button.new()
@@ -237,7 +247,7 @@ func _show_help_topics() -> void:
 		btn.custom_minimum_size = Vector2(0, 54)
 		btn.add_theme_font_size_override("font_size", 22)
 		btn.pressed.connect(_show_help_topic.bind(str(topic_name), str(topics[topic_name])))
-		root.add_child(btn)
+		list.add_child(btn)
 	var disable_btn := Button.new()
 	disable_btn.text = "Убрать подсказки"
 	disable_btn.custom_minimum_size = Vector2(0, 54)
@@ -260,6 +270,7 @@ func _confirm_disable_tutorial() -> void:
 	confirm_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	confirm_root.z_index = 1600
 	_scene.get_node("BattleUI").add_child(confirm_root)
+	BackInputCatcher.attach(confirm_root, confirm_root.queue_free)
 
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -337,6 +348,7 @@ func _make_help_overlay() -> Control:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.z_index = 1000
 	_scene.get_node("BattleUI").add_child(overlay)
+	BackInputCatcher.attach(overlay, _handle_help_back)
 	return overlay
 
 func _make_help_panel(parent: Control) -> PanelContainer:

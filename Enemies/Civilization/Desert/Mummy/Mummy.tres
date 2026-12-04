@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("6_cr")
 unit_name = "Мумия"
-max_hp = 88
-damage = 18
+max_hp = 96
+damage = 21
 armor = 16
 initiative = 4
 accuracy = 79
 evasion = 6
-crit_chance = 0.049
+crit_chance = 0.069
 danger_level = 5
 sprite_path = "res://Enemies/Civilization/Desert/Mummy/Mummy.png"
 face_sprite = "res://Enemies/Civilization/Desert/Mummy/Mummy_face.png"

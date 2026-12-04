@@ -265,8 +265,9 @@ func _get_effective_portrait_y_offset_percent(profile: DialogueSpeakerProfile) -
 		return profile.get_portrait_y_offset_percent()
 	return 0.0
 
-func _apply_line_layout(is_mirrored: bool) -> void:
-	speaker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if is_mirrored else HORIZONTAL_ALIGNMENT_LEFT
+## Имя говорящего всегда слева, с какой бы стороны ни стоял его портрет.
+func _apply_line_layout(_is_mirrored: bool) -> void:
+	speaker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _apply_mirrored_edge_hide(rect: TextureRect, is_mirrored: bool) -> void:
 	rect.offset_top = 0.0

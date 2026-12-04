@@ -77,10 +77,17 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Desert/welcome_to_desert.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_jhc6r")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Osiris_choices_1"
+required_mission_path = "res://Missions/Desert/desert_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_7gdbg"]
 script = ExtResource("1_q2cd5")
 line_id = "Osiris_choices_1"
-choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_i182q"), SubResource("Resource_fjepl"), SubResource("Resource_306vl"), SubResource("Resource_g0gqv"), SubResource("Resource_f6ms1")])
+choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_i182q"), SubResource("Resource_fjepl"), SubResource("Resource_306vl"), SubResource("Resource_g0gqv"), SubResource("Resource_f6ms1"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_p7d2k"]
 script = ExtResource("1_q2cd5")
@@ -131,7 +138,7 @@ next_line_id = "open_door_7"
 script = ExtResource("1_q2cd5")
 line_id = "open_door_7"
 speaker_name = "Осирис"
-text = "Есть. Но мои желания непомерно малы, по сравнению с моим долгом."
+text = "Есть. Но мои желания непомерно малы по сравнению с моим долгом."
 next_line_id = "open_door_8"
 
 [sub_resource type="Resource" id="Resource_1lew1"]
@@ -378,7 +385,7 @@ next_line_id = "new_world_10"
 script = ExtResource("1_q2cd5")
 line_id = "new_world_10"
 speaker_name = "Осирис"
-text = "Хоть я и вечный царь бескрайних земель египетских. Но сейчас я не правлю."
+text = "Хоть я и вечный царь бескрайних земель египетских, но сейчас я не правлю."
 next_line_id = "new_world_11"
 
 [sub_resource type="Resource" id="Resource_m6k2i"]
@@ -461,7 +468,7 @@ next_line_id = "help_7"
 script = ExtResource("1_q2cd5")
 line_id = "help_7"
 speaker_name = "Осирис"
-text = "Я хочу лишь совершить достаточно благих деяний, для себя и своего народа."
+text = "Я хочу лишь совершить достаточно благих деяний для себя и своего народа."
 next_line_id = "help_8"
 
 [sub_resource type="Resource" id="Resource_6el6l"]
@@ -666,7 +673,7 @@ next_line_id = "chosen_world_19"
 script = ExtResource("1_q2cd5")
 line_id = "chosen_world_19"
 speaker_name = "Осирис"
-text = "Я боюсь, вдруг мои поведения были несправедливы."
+text = "Я боюсь, вдруг мои повеления были несправедливы."
 next_line_id = "chosen_world_20"
 
 [sub_resource type="Resource" id="Resource_k2loh"]

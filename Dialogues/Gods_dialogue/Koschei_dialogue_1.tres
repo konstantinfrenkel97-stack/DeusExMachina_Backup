@@ -63,16 +63,23 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Marsh/welcome_to_swamp.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_choice")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Koschei_choices_1"
+required_mission_path = "res://Missions/Marsh/marsh_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_k004"]
 script = ExtResource("1_line")
 line_id = "Koschei_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_c001"), SubResource("Resource_c002"), SubResource("Resource_c003"), SubResource("Resource_c004"), SubResource("Resource_c005")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_c001"), SubResource("Resource_c002"), SubResource("Resource_c003"), SubResource("Resource_c004"), SubResource("Resource_c005"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_k005"]
 script = ExtResource("1_line")
 line_id = "open_door_1"
 speaker_name = "Лена"
-text = "Мне нужно чтобы ты открыл одну из этих дверей."
+text = "Мне нужно, чтобы ты открыл одну из этих дверей."
 sprite = ExtResource("3_7458m")
 next_line_id = "open_door_2"
 
@@ -80,7 +87,7 @@ next_line_id = "open_door_2"
 script = ExtResource("1_line")
 line_id = "open_door_2"
 speaker_name = "Кощей"
-text = "Открыл? А что сама не откроешь?"
+text = "Открыл? А что, сама не откроешь?"
 next_line_id = "open_door_3"
 
 [sub_resource type="Resource" id="Resource_k007"]
@@ -95,14 +102,14 @@ next_line_id = "open_door_4"
 script = ExtResource("1_line")
 line_id = "open_door_4"
 speaker_name = "Кощей"
-text = "Бог? Бог! Значит признаешь мою божественную мощь?"
+text = "Бог? Бог! Значит, признаешь мою божественную мощь?"
 next_line_id = "open_door_5"
 
 [sub_resource type="Resource" id="Resource_k009"]
 script = ExtResource("1_line")
 line_id = "open_door_5"
 speaker_name = "Лена"
-text = "Но я и раньше говорила что признаю..."
+text = "Но я и раньше говорила, что признаю..."
 sprite = ExtResource("3_7458m")
 next_line_id = "open_door_6"
 
@@ -110,14 +117,14 @@ next_line_id = "open_door_6"
 script = ExtResource("1_line")
 line_id = "open_door_6"
 speaker_name = "Кощей"
-text = "Не надо лишних слов, помогу тебе смертная."
+text = "Не надо лишних слов, помогу тебе, смертная."
 next_line_id = "open_door_7"
 
 [sub_resource type="Resource" id="Resource_k011"]
 script = ExtResource("1_line")
 line_id = "open_door_7"
 speaker_name = "Кощей"
-text = "О! Вот эта мне по вкусу?"
+text = "О! Вот эта мне по вкусу!"
 next_line_id = "open_door_8"
 
 [sub_resource type="Resource" id="Resource_k012"]
@@ -140,7 +147,7 @@ next_line_id = "open_door_10"
 script = ExtResource("1_line")
 line_id = "open_door_10"
 speaker_name = "Кощей"
-text = "Ничего то ты не понимаешь."
+text = "Ничего-то ты не понимаешь."
 next_line_id = "open_door_11"
 
 [sub_resource type="Resource" id="Resource_k015"]
@@ -168,7 +175,7 @@ next_line_id = "open_door_14"
 script = ExtResource("1_line")
 line_id = "open_door_14"
 speaker_name = "Лена"
-text = "Да, наверное и у меня так было."
+text = "Да, наверное, и у меня так было."
 sprite = ExtResource("4_dc4o2")
 next_line_id = "open_door_15"
 
@@ -278,7 +285,7 @@ next_line_id = "opinion_duna_4"
 script = ExtResource("1_line")
 line_id = "opinion_duna_4"
 speaker_name = "Кощей"
-text = "Недавно с ней разговаривал. Думаю мы отлично поладили."
+text = "Недавно с ней разговаривал. Думаю, мы отлично поладили."
 next_line_id = "opinion_duna_5"
 
 [sub_resource type="Resource" id="Resource_k032"]
@@ -301,14 +308,14 @@ next_line_id = "opinion_duna_7"
 script = ExtResource("1_line")
 line_id = "opinion_duna_7"
 speaker_name = "Кощей"
-text = "Как о чем? Ну в основном... Обо мне."
+text = "Как о чем? Ну, в основном... Обо мне."
 next_line_id = "opinion_duna_8"
 
 [sub_resource type="Resource" id="Resource_k035"]
 script = ExtResource("1_line")
 line_id = "opinion_duna_8"
 speaker_name = "Лена"
-text = "Ага, и что она сказала."
+text = "Ага, и что она сказала?"
 sprite = ExtResource("7_no0vo")
 next_line_id = "opinion_duna_9"
 
@@ -331,7 +338,7 @@ next_line_id = "opinion_duna_11"
 script = ExtResource("1_line")
 line_id = "opinion_duna_11"
 speaker_name = "Кощей"
-text = "Того что я бессмертный."
+text = "Того, что я бессмертный."
 next_line_id = "opinion_duna_12"
 
 [sub_resource type="Resource" id="Resource_k039"]
@@ -352,7 +359,7 @@ next_line_id = "opinion_duna_14"
 script = ExtResource("1_line")
 line_id = "opinion_duna_14"
 speaker_name = "Кощей"
-text = "Ты думаешь я ей не нравлюсь?"
+text = "Ты думаешь, я ей не нравлюсь?"
 next_line_id = "opinion_duna_15"
 
 [sub_resource type="Resource" id="Resource_k042"]
@@ -443,14 +450,14 @@ next_line_id = "opinion_morgan_4"
 script = ExtResource("1_line")
 line_id = "opinion_morgan_4"
 speaker_name = "Лена"
-text = "Ладно я поняла не продолжайте."
+text = "Ладно, я поняла, не продолжайте."
 next_line_id = "opinion_morgan_5"
 
 [sub_resource type="Resource" id="Resource_k055"]
 script = ExtResource("1_line")
 line_id = "opinion_morgan_5"
 speaker_name = "Кощей"
-text = "Я хочу чтобы она покрепче в руку взяла..."
+text = "Я хочу, чтобы она покрепче в руку взяла..."
 next_line_id = "opinion_morgan_6"
 
 [sub_resource type="Resource" id="Resource_k056"]
@@ -499,7 +506,7 @@ next_line_id = "new_world_3"
 script = ExtResource("1_line")
 line_id = "new_world_3"
 speaker_name = "Лена"
-text = "А чем вы обычно занимаетесь."
+text = "А чем вы обычно занимаетесь?"
 next_line_id = "new_world_4"
 
 [sub_resource type="Resource" id="Resource_k063"]
@@ -569,7 +576,7 @@ next_line_id = "new_world_13"
 script = ExtResource("1_line")
 line_id = "new_world_13"
 speaker_name = "Кощей"
-text = "Правда? Мне говорили что я очень глубоко чувствую."
+text = "Правда? Мне говорили, что я очень глубоко чувствую."
 next_line_id = "new_world_14"
 
 [sub_resource type="Resource" id="Resource_k073"]
@@ -632,7 +639,7 @@ next_line_id = "Koschei_choices_1"
 script = ExtResource("1_line")
 line_id = "help_1"
 speaker_name = "Лена"
-text = "И всё-таки, огромное спасибо, за то что вы мне помогаете."
+text = "И всё-таки огромное спасибо за то, что вы мне помогаете."
 next_line_id = "help_2"
 
 [sub_resource type="Resource" id="Resource_k082"]
@@ -667,14 +674,14 @@ next_line_id = "help_6"
 script = ExtResource("1_line")
 line_id = "help_6"
 speaker_name = "Кощей"
-text = "Нет, подожди, почему ты говоришь что я странноватый?"
+text = "Нет, подожди, почему ты говоришь, что я странноватый?"
 next_line_id = "help_7"
 
 [sub_resource type="Resource" id="Resource_k087"]
 script = ExtResource("1_line")
 line_id = "help_7"
 speaker_name = "Лена"
-text = "Ну... То как вы говорите и ведете себя..."
+text = "Ну... То, как вы говорите и ведете себя..."
 next_line_id = "help_8"
 
 [sub_resource type="Resource" id="Resource_k088"]
@@ -688,7 +695,7 @@ next_line_id = "help_9"
 script = ExtResource("1_line")
 line_id = "help_9"
 speaker_name = "Кощей"
-text = "Это странно? Я видел как один богатырь так делал. Решил что это поможет мне стать сильнее."
+text = "Это странно? Я видел, как один богатырь так делал. Решил, что это поможет мне стать сильнее."
 next_line_id = "help_10"
 
 [sub_resource type="Resource" id="Resource_k090"]
@@ -716,7 +723,7 @@ next_line_id = "help_13"
 script = ExtResource("1_line")
 line_id = "help_13"
 speaker_name = "Кощей"
-text = "Да нет, ты просто не первая кто мне это говорит."
+text = "Да нет, ты просто не первая, кто мне это говорит."
 next_line_id = "help_14"
 
 [sub_resource type="Resource" id="Resource_k094"]
@@ -730,7 +737,7 @@ next_line_id = "help_15"
 script = ExtResource("1_line")
 line_id = "help_15"
 speaker_name = "Кощей"
-text = "А я не могу понять почему."
+text = "А я не могу понять, почему."
 next_line_id = "help_16"
 
 [sub_resource type="Resource" id="Resource_k096"]
@@ -744,7 +751,7 @@ next_line_id = "help_17"
 script = ExtResource("1_line")
 line_id = "help_17"
 speaker_name = "Лена"
-text = "Я просто не знаю как вам объяснить."
+text = "Я просто не знаю, как вам объяснить."
 next_line_id = "help_18"
 
 [sub_resource type="Resource" id="Resource_k098"]
@@ -758,7 +765,7 @@ next_line_id = "help_19"
 script = ExtResource("1_line")
 line_id = "help_19"
 speaker_name = "Лена"
-text = "А вы, как будто не понимаете."
+text = "А вы как будто не понимаете."
 next_line_id = "help_20"
 
 [sub_resource type="Resource" id="Resource_k100"]
@@ -772,14 +779,14 @@ next_line_id = "help_21"
 script = ExtResource("1_line")
 line_id = "help_21"
 speaker_name = "Лена"
-text = "Это не значит что вы плохой."
+text = "Это не значит, что вы плохой."
 next_line_id = "help_22"
 
 [sub_resource type="Resource" id="Resource_k102"]
 script = ExtResource("1_line")
 line_id = "help_22"
 speaker_name = "Лена"
-text = "Может это потому что вы так долго живете?"
+text = "Может, это потому, что вы так долго живете?"
 next_line_id = "help_23"
 
 [sub_resource type="Resource" id="Resource_k103"]
@@ -821,7 +828,7 @@ next_line_id = "chosen_world_4"
 script = ExtResource("1_line")
 line_id = "chosen_world_4"
 speaker_name = "Лена"
-text = "Мне казалось у нечисти нет, как такового лидера."
+text = "Мне казалось, у нечисти нет как такового лидера."
 next_line_id = "chosen_world_5"
 
 [sub_resource type="Resource" id="Resource_k109"]
@@ -842,7 +849,7 @@ next_line_id = "chosen_world_7"
 script = ExtResource("1_line")
 line_id = "chosen_world_7"
 speaker_name = "Кощей"
-text = "Постоянного царя как у людей нет."
+text = "Постоянного царя, как у людей, нет."
 next_line_id = "chosen_world_8"
 
 [sub_resource type="Resource" id="Resource_k112"]
@@ -856,7 +863,7 @@ next_line_id = "chosen_world_9"
 script = ExtResource("1_line")
 line_id = "chosen_world_9"
 speaker_name = "Кощей"
-text = "Но, есть статус повелителя. И он не просто декоративный."
+text = "Но есть статус повелителя. И он не просто декоративный."
 next_line_id = "chosen_world_10"
 
 [sub_resource type="Resource" id="Resource_k114"]
@@ -926,14 +933,14 @@ next_line_id = "chosen_world_19"
 script = ExtResource("1_line")
 line_id = "chosen_world_19"
 speaker_name = "Кощей"
-text = "Но я опасаюсь, что в мою отсутствие, эта гадюка Горыныч узурпирует мою власть."
+text = "Но я опасаюсь, что в мое отсутствие эта гадюка Горыныч узурпирует мою власть."
 next_line_id = "chosen_world_20"
 
 [sub_resource type="Resource" id="Resource_k124"]
 script = ExtResource("1_line")
 line_id = "chosen_world_20"
 speaker_name = "Лена"
-text = "Вы, звучите очень компетентно и серьезно."
+text = "Вы звучите очень компетентно и серьезно."
 next_line_id = "chosen_world_21"
 
 [sub_resource type="Resource" id="Resource_k125"]

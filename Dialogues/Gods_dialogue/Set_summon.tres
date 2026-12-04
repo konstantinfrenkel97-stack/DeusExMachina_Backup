@@ -75,7 +75,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_djq8l"]
 script = ExtResource("1_06cns")
 speaker_name = "Сет"
-text = "Пойдем убьем кого-нибудь уже."
+text = "Пойдем, убьем кого-нибудь уже."
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_0qomj"]

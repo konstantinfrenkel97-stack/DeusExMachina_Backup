@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp01")
-icon_path = "res://Icons/spells/Speed_up.png"
+icon_path = "res://Icons/Spells/Speed_up.png"
 spell_name = "Ускориться"
 description = "Передвинуть союзника на 1 позицию вперёд"
 fantasy_cost = 5

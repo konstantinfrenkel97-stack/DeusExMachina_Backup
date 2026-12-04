@@ -74,7 +74,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_wfbrx"]
 script = ExtResource("1_db22y")
 speaker_name = "Лена"
-text = "А… Хорошо, спасибо. А, вы мне не поможете? Меня хочет убить орда мифических тварей."
+text = "А… Хорошо, спасибо. А вы мне не поможете? Меня хочет убить орда мифических тварей."
 sprite = ExtResource("3_nu0ox")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
@@ -93,7 +93,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_46v80"]
 script = ExtResource("1_db22y")
 speaker_name = "Лена"
-text = "Все-таки, на вас можно положиться."
+text = "Все-таки на вас можно положиться."
 sprite = ExtResource("4_swmp2")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

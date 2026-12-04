@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Каменный великан воин"
+unit_name = "Каменный великан-воин"
 max_hp = 152
 damage = 45
 armor = 16

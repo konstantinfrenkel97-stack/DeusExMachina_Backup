@@ -9,13 +9,13 @@
 [sub_resource type="Resource" id="voice_endless_horror_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Страшно…"
+text = "SCARY…"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_endless_horror_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Одиноко…"
+text = "LONELY…"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

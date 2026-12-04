@@ -144,7 +144,7 @@ func add_hero_damage_healed(hero_path: String, amount: int) -> void:
 
 ## Прирост забвения за миссию, по каждому богу (для итогового экрана статистики —
 ## см. mission_scene.gd::_add_hero_stats_row()). Копится из всех источников: 0.5 за
-## каждый небоевой переход между боями, hero_forgetting_delta сцен, смерть в бою
+## саму миссию (в её конце), hero_forgetting_delta сцен, смерть в бою
 ## (battle_scene.gd::_apply_death_fading), сдача (battle_scene.gd::_do_surrender).
 func add_hero_forgetting_gained(hero_path: String, amount: float) -> void:
 	if amount <= 0.0:

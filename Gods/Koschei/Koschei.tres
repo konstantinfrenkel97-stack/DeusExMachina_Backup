@@ -15,19 +15,19 @@
 [sub_resource type="Resource" id="voice_you_tried"]
 script = ExtResource("8_vl")
 audio = ExtResource("9_a1")
-text = "Оооо, ты попытался."
+text = "Ooooh, you tried"
 metadata/_custom_type_script = ExtResource("8_vl")
 
 [sub_resource type="Resource" id="voice_another_round"]
 script = ExtResource("8_vl")
 audio = ExtResource("10_a2")
-text = "Время для нового раунда."
+text = "Time for another round"
 metadata/_custom_type_script = ExtResource("8_vl")
 
 [sub_resource type="Resource" id="voice_immortal_fools"]
 script = ExtResource("8_vl")
 audio = ExtResource("11_a3")
-text = "Бессмертный, дурачьё, бессмертный."
+text = "Immortal, durachyo, immortal"
 metadata/_custom_type_script = ExtResource("8_vl")
 
 [resource]
@@ -41,7 +41,8 @@ battle_sprite_scale_percent = 124.0
 dialogue_sprite_scale_percent = 106.0
 dialogue_sprite_y_offset_percent = 2.0
 campaign_dialogue_path = "res://Dialogues/Gods_dialogue/Koschei_dialogue_1.tres"
-max_hp = 80
+max_hp = 70
+damage = 17
 armor = 20
 initiative = 2
 accuracy = 80

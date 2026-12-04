@@ -251,6 +251,9 @@ func _build_prep_panel(scene) -> void:
 	_prep_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_apply_panel_style(_prep_panel)
 	add_child(_prep_panel)
+	# z_index не влияет на то, кому достаётся клик, — только порядок в дереве: без этого
+	# панель (MOUSE_FILTER_STOP) забирала нажатие «Назад», и кнопка ничего не делала.
+	move_child(back_button, -1)
 
 	_prep_root = Control.new()
 	_prep_root.name = "PrepRoot"
@@ -780,6 +783,10 @@ func _load_face_texture(path: String) -> Texture2D:
 	return null
 
 func _on_back_pressed() -> void:
+	# Подготовка открыта из встроенного списка миссий — возвращаемся к этому списку.
+	if _show_mission_list and _prep_panel != null and is_instance_valid(_prep_panel):
+		_cancel_mission_selection()
+		return
 	var return_path := MissionState.return_scene_path.strip_edges()
 	if return_path == "":
 		return_path = DEFAULT_RETURN_SCENE_PATH

@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_ride_the_wave_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Хийяяя!"
+text = "Hiyaaaa"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_ride_the_wave_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Слился с волнами."
+text = "One with the waves"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

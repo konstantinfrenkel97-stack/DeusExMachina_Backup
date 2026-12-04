@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b8kvavkxxvw23" path="res://Main_characters/Lena/Lena_Angry.png" id="4_b1kgk"]
 [ext_resource type="Texture2D" uid="uid://c1wfvjqhll2y1" path="res://Enemies/Dungeon/Tunnels/Stone_giant_warrior/Stone_Giant_warrior.png" id="5_flqaw"]
 [ext_resource type="Texture2D" uid="uid://bwmrl7quj85d" path="res://Main_characters/Lena/Lena_scared.png" id="6_bq04w"]
+[ext_resource type="Texture2D" path="res://Main_characters/Myth/Myth_Sad.png" id="7_myth_sad"]
 
 [sub_resource type="Resource" id="Resource_3wjsj"]
 script = ExtResource("1_egke1")
@@ -59,6 +60,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_egke1")
 speaker_name = "Миф"
 text = "И я тут заперт, получается, ты теперь тоже."
+sprite = ExtResource("7_myth_sad")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_1mv82"]
@@ -79,6 +81,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_egke1")
 speaker_name = "Миф"
 text = "Но похоже, что произошел какой-то сбой, и моя сила рассеялась."
+sprite = ExtResource("7_myth_sad")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_4ywp2"]
@@ -145,7 +148,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_egke1")
 speaker_name = "Лена"
 text = "Очень сильного...
-Бога что ли?"
+Бога, что ли?"
 sprite = ExtResource("3_8brpc")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

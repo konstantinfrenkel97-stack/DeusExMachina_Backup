@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_overthelming_winds_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Прочь!"
+text = "Stay away"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_overthelming_winds_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Тебе здесь не место!"
+text = "No place for you"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

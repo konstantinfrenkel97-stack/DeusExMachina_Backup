@@ -10,13 +10,13 @@
 [sub_resource type="Resource" id="voice_thunder_strike_1"]
 script = ExtResource("4_vl")
 audio = ExtResource("5_v1")
-text = "Лови!"
+text = "Catch that"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_thunder_strike_2"]
 script = ExtResource("4_vl")
 audio = ExtResource("6_v2")
-text = "Поджарю до костей!"
+text = "Fried to the bone"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]

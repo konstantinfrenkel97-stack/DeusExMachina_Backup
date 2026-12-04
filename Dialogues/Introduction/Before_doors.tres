@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dh3qxso5m27bg" path="res://Dialogues/dialogue_choice.gd" id="2_ow3i6"]
 [ext_resource type="Texture2D" uid="uid://cl8wacfrih2fj" path="res://Main_characters/Lena/Lena_smile_1.png" id="3_tks5a"]
 [ext_resource type="Texture2D" uid="uid://duogyyhwd3igs" path="res://Main_characters/Lena/Lena_sceptical.png" id="4_gyby7"]
+[ext_resource type="Texture2D" path="res://Main_characters/Myth/Myth_Annoyed.png" id="5_myth_annoyed"]
+[ext_resource type="Texture2D" path="res://Main_characters/Myth/Myth_Sad.png" id="6_myth_sad"]
 
 [sub_resource type="Resource" id="Resource_tks5a"]
 script = ExtResource("1_n17v1")
@@ -23,6 +25,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_n17v1")
 speaker_name = "Миф"
 text = "Так вот, они за этими дверями. Но я не могу их открыть."
+sprite = ExtResource("6_myth_sad")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_xcskw"]
@@ -37,6 +40,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_n17v1")
 speaker_name = "Миф"
 text = "Эй! Посмотрел бы я на тебя, как ты вселенную организуешь!"
+sprite = ExtResource("5_myth_annoyed")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_n0tag"]

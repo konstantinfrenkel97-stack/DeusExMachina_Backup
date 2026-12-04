@@ -13,8 +13,14 @@ class_name RealTimeWait
 ## рефакторинга): ждём фиксированное число кадров вместо настенного времени, иначе порядок
 ## событий зависит от скорости машины. В обычной игре мета не выставляется.
 const DETERMINISTIC_META := &"deterministic_real_time_wait"
+## Режим бота баланса (Tools/balance_bot): паузы не ждём вовсе — серия ударов (Гнев Бога
+## Грома, Нескончаемый шторм) отрабатывает сразу, как и видит её игрок до своего хода.
+## В обычной игре мета не выставляется.
+const INSTANT_META := &"instant_real_time_wait"
 
 static func wait(node: Node, seconds: float) -> void:
+	if Engine.has_meta(INSTANT_META):
+		return
 	if Engine.has_meta(DETERMINISTIC_META):
 		for i in maxi(1, ceili(seconds * 60.0)):
 			await node.get_tree().process_frame

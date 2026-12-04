@@ -2,14 +2,14 @@ extends RefCounted
 class_name GuardsmanLogic
 
 ## Стражник:
-## • чётный раунд — «Стой кто идёт!», если ни у одного Стражника нет активной стойки;
-## • иначе случайный навык (без «Стой кто идёт!», чтобы не обойти условия выше);
+## • чётный раунд — «Стой, кто идёт!», если ни у одного Стражника нет активной стойки;
+## • иначе случайный навык (без «Стой, кто идёт!», чтобы не обойти условия выше);
 ## • предпочитает атаковать убийц союзников.
 
 static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array, current_round: int) -> Dictionary:
 	var halt_ab := _find_by_marker(monster, "guardsman_halt")
 
-	# Чётный раунд: попытаться использовать «Стой кто идёт!»
+	# Чётный раунд: попытаться использовать «Стой, кто идёт!»
 	if halt_ab != null and current_round % 2 == 0 and _is_usable_from_position(halt_ab, monster.position_index):
 		# Проверить, нет ли уже активной стойки у другого Стражника
 		var someone_has_halt = false
@@ -21,7 +21,7 @@ static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array
 		if not someone_has_halt:
 			return {"ability": halt_ab, "target": monster}
 
-	# Случайный навык с приоритетом на убийц; «Стой кто идёт!» сюда не попадает,
+	# Случайный навык с приоритетом на убийц; «Стой, кто идёт!» сюда не попадает,
 	# иначе случайный выбор мог бы применить его в нечётный раунд или поверх чужой стойки.
 	return _random_decision_prefer_killers(monster, heroes, halt_ab)
 

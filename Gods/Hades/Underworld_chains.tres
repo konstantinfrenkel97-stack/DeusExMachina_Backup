@@ -8,24 +8,25 @@
 [sub_resource type="Resource" id="voice_underworld_chains_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Нет надежды."
+text = "No hope"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_underworld_chains_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Не сбежать."
+text = "No escape"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ch")
 icon_path = "uid://c0r58o8e5wblk"
 name = "Цепи преисподней"
-description = "Наносит 70% урона и снижает инициативу цели."
+description = "Наносит 70% урона, притягивает цель вперёд на 1 и снижает её инициативу."
 damage_modifier = 0.7
-effect_types = Array[String](["target_debuff_initiative"])
+effect_types = Array[String](["target_pull_forward", "target_debuff_initiative"])
 effect_values = Dictionary[String, int]({
-"target_debuff_initiative": 4
+"target_debuff_initiative": 4,
+"target_pull_forward": 1
 })
 effect_durations = Dictionary[String, int]({
 "target_debuff_initiative": 3

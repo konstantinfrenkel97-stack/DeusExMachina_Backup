@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_to_tartarus_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "В Тартар."
+text = "To Tartarus"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_to_tartarus_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Вниз пойдёшь."
+text = "Down you go"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_to_tartarus_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Проблема решена."
+text = "Problem solved"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
-unit_name = "Нага монах"
+unit_name = "Нага-монах"
 max_hp = 64
 damage = 14
 armor = 10

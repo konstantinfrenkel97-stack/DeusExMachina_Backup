@@ -720,17 +720,9 @@ func _on_start_battle_pressed() -> void:
 	if CombatManager.is_mission_battle and not CombatManager.mission_heroes_set:
 		CombatManager.mission_heroes = CombatManager.selected_heroes.duplicate()
 		CombatManager.mission_heroes_set = true
-	if CombatManager.is_mission_battle:
-		_apply_forgetting_to_heroes()
+	# Забвение за миссию начисляется один раз в её конце (mission_scene.gd::_apply_mission_end_forgetting),
+	# не за каждый бой.
 	get_tree().change_scene_to_file("res://battle_scene.tscn")
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
-
-func _apply_forgetting_to_heroes() -> void:
-	for hero_path in CombatManager.selected_heroes:
-		if hero_path.strip_edges() == "":
-			continue
-		if CampaignState.is_god_dead(hero_path):
-			continue
-		CampaignState.add_god_forgetting(hero_path, 0.5)

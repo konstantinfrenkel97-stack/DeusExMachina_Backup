@@ -17,6 +17,7 @@ func _init(owner_scene: CampaignScreen) -> void:
 func _on_skip_first_mission_button_pressed() -> void:
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
+	MusicManager.play_campaign()  # фаза «Danger» закончилась вместе со стартовой битвой
 	if _screen._myth_skip_button != null and is_instance_valid(_screen._myth_skip_button):
 		_screen._myth_skip_button.queue_free()
 		_screen._myth_skip_button = null
@@ -24,6 +25,9 @@ func _on_skip_first_mission_button_pressed() -> void:
 
 ## До прохождения First_battle — Myth_before_mission. После — обычный Myth_dialogue_1.
 func _on_myth_dialogue_button_pressed() -> void:
+	# Миф доступен и до стартовой битвы (Myth_before_mission) — запирает только обучение забвению.
+	if _forgetting_tutorial_blocks():
+		return
 	if not CampaignState.first_battle_completed and ResourceLoader.exists(CampaignScreen.MYTH_BEFORE_MISSION_DIALOGUE_PATH):
 		DialogueManager.show_dialogue_path(CampaignScreen.MYTH_BEFORE_MISSION_DIALOGUE_PATH)
 		return
@@ -75,6 +79,7 @@ func _debug_skip_first_battle() -> void:
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
 	CampaignState.before_doors_played = false
+	MusicManager.play_campaign()
 	print("[DEBUG] First_battle пропущена: before_first_battle_played=true, first_battle_completed=true, before_doors_played=false")
 
 ## Если мы только что вернулись с миссии First_battle — отмечаем её пройденной
@@ -88,6 +93,8 @@ func _check_first_battle_mission_return() -> void:
 
 func _on_god_dialogue_requested(god_path: String) -> void:
 	if god_path.strip_edges() == "":
+		return
+	if _campaign_ui_blocked():
 		return
 	var god_res := CampaignState.load_character_resource(god_path)
 	if god_res == null:
@@ -167,6 +174,87 @@ func _on_before_doors_finished(_dialogue_id: String) -> void:
 ## Тот же формат, что и боевые подсказки: блокирует экран, требует "Всё понятно".
 ## После показа — ворота перестают мигать (см. _tutorial_highlighted_room_section()),
 ## хотя формально остаются заблокированы для клика, пока дверь не откроет бог.
+## Обучение забвению. Срабатывает на экране кампании после того, как какой-то бог
+## впервые набрал полный уровень забвения (CampaignState.add_god_forgetting выставляет
+## стадию PENDING): диалог Лены и Мифа → +500 мыслей и подсказка → мигает Колодец
+## памяти, остальное заблокировано (CampaignMap._tutorial_locked_room_section(),
+## _forgetting_tutorial_blocks()) → в колодце мигает «Вспомнить прошлое»; после
+## нажатия (CampaignMemoryWell._memory_well_remember_past) стадия DONE.
+func _check_forgetting_tutorial() -> void:
+	var stage := CampaignState.forgetting_tutorial_stage
+	if stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE:
+		# Страховка (загрузка сейва и т.п.): если снимать уже нечего или не на что —
+		# не держим игрока взаперти.
+		if _forgetting_tutorial_target_god() == "" or CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
+			_finish_forgetting_tutorial()
+		return
+	if stage != CampaignState.FORGETTING_TUTORIAL_PENDING:
+		return
+	# Не перебиваем другой диалог (после миссии может идти свой) — дождёмся его конца.
+	if DialogueManager.is_active():
+		if not DialogueManager.dialogue_finished.is_connected(_on_dialogue_before_forgetting_finished):
+			DialogueManager.dialogue_finished.connect(_on_dialogue_before_forgetting_finished, Object.CONNECT_ONE_SHOT)
+		return
+	if not ResourceLoader.exists(CampaignScreen.FORGETTING_WELL_DIALOGUE_PATH):
+		_on_forgetting_dialogue_finished("")
+		return
+	DialogueManager.dialogue_finished.connect(_on_forgetting_dialogue_finished, Object.CONNECT_ONE_SHOT)
+	DialogueManager.show_dialogue_path(CampaignScreen.FORGETTING_WELL_DIALOGUE_PATH)
+
+func _on_dialogue_before_forgetting_finished(_dialogue_id: String) -> void:
+	# Отложенно: закончившийся диалог мог тут же запустить следующий.
+	_check_forgetting_tutorial.call_deferred()
+
+func _on_forgetting_dialogue_finished(_dialogue_id: String) -> void:
+	if CampaignState.forgetting_tutorial_stage != CampaignState.FORGETTING_TUTORIAL_PENDING:
+		return
+	CampaignState.add_currency_amount(CampaignScreen.THOUGHTS_PATH, CampaignState.FORGETTING_TUTORIAL_THOUGHTS)
+	_screen._roster._refresh_currencies()
+	if CampaignState.tutorial_disabled:
+		_finish_forgetting_tutorial()
+		return
+	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_ACTIVE
+	_screen._map._update_tutorial_room_highlight()
+	_show_blocking_tutorial_hint(TutorialTexts.forgetting_hint(), "Понятно")
+
+func _finish_forgetting_tutorial() -> void:
+	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_DONE
+	_screen._map._update_tutorial_room_highlight()
+
+## Бог, на котором показываем колодец: тот, у кого сработало обучение, иначе любой
+## живой с забвением. "" — снимать нечего.
+func _forgetting_tutorial_target_god() -> String:
+	var candidates: Array[String] = [CampaignState.forgetting_tutorial_god_path]
+	candidates.append_array(CampaignState.available_gods)
+	for path in candidates:
+		if path == "" or not CampaignState.available_gods.has(path) or CampaignState.is_god_dead(path):
+			continue
+		var res := CampaignState.load_character_resource(path)
+		if res != null and res.forgetting_level > 0.0:
+			return path
+	return ""
+
+## Пока идёт обучение забвению, всё, кроме колодца, заблокировано. true — действие
+## отменено (игроку показано, куда идти).
+func _forgetting_tutorial_blocks() -> bool:
+	if CampaignState.forgetting_tutorial_stage != CampaignState.FORGETTING_TUTORIAL_ACTIVE:
+		return false
+	_screen._show_notification("Сначала загляните в Колодец памяти")
+	return true
+
+## До стартовой битвы в кампании доступны только Сад творения, Ворота (комнаты
+## запирает CampaignMap._tutorial_locked_room_section()) и кнопки Мифа (разговор
+## Myth_before_mission и «⏭») — разговоры с богами, страница бога и «Артефакты» закрыты.
+func _before_first_battle_blocks() -> bool:
+	if CampaignState.first_battle_completed:
+		return false
+	_screen._show_notification("Сначала пройдите стартовую битву")
+	return true
+
+## Общая проверка для кнопок ростера: обучающий этап, на котором они заперты.
+func _campaign_ui_blocked() -> bool:
+	return _forgetting_tutorial_blocks() or _before_first_battle_blocks()
+
 func _show_ask_a_god_hint() -> void:
 	CampaignState.ask_a_god_hint_shown = true
 	_screen._map._update_tutorial_room_highlight()

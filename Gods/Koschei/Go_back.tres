@@ -9,19 +9,19 @@
 [sub_resource type="Resource" id="voice_and_another_one"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "И ещё один."
+text = "And another one"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_back_you_go"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "Отправляйся назад."
+text = "Back you go"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_i_said_back"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_a3")
-text = "Я сказал — НАЗАД!"
+text = "I said BACK"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

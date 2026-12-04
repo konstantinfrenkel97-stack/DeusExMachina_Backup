@@ -11,19 +11,19 @@
 [sub_resource type="Resource" id="voice_cheap_shot_1"]
 script = ExtResource("4_vl")
 audio = ExtResource("5_v1")
-text = "А я сзади!"
+text = "Behind ya"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_cheap_shot_2"]
 script = ExtResource("4_vl")
 audio = ExtResource("6_v2")
-text = "Эй, что это там?"
+text = "Hey, what’s that?"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_cheap_shot_3"]
 script = ExtResource("4_vl")
 audio = ExtResource("7_v3")
-text = "Зацени-ка."
+text = "Check this out"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]

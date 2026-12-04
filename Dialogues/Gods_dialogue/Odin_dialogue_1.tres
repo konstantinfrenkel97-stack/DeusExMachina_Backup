@@ -69,10 +69,17 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Stars/welcome_to_stars.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_choice")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Odin_choices_1"
+required_mission_path = "res://Missions/Stars/stars_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_odin_line_11"]
 script = ExtResource("1_line")
 line_id = "Odin_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_odin_choice_6"), SubResource("Resource_odin_choice_7"), SubResource("Resource_odin_choice_8"), SubResource("Resource_odin_choice_9"), SubResource("Resource_odin_choice_10")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_odin_choice_6"), SubResource("Resource_odin_choice_7"), SubResource("Resource_odin_choice_8"), SubResource("Resource_odin_choice_9"), SubResource("Resource_odin_choice_10"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_odin_line_12"]
 script = ExtResource("1_line")
@@ -146,7 +153,7 @@ next_line_id = "open_door_10"
 script = ExtResource("1_line")
 line_id = "open_door_10"
 speaker_name = "Один"
-text = "Думаешь из оставшихся богов кто-то выберет звезды?"
+text = "Думаешь, из оставшихся богов кто-то выберет звезды?"
 next_line_id = "open_door_11"
 
 [sub_resource type="Resource" id="Resource_odin_line_22"]
@@ -161,7 +168,7 @@ next_line_id = "open_door_12"
 script = ExtResource("1_line")
 line_id = "open_door_12"
 speaker_name = "Один"
-text = "Хорошо, значит открываем звезды."
+text = "Хорошо, значит, открываем звезды."
 next_line_id = "open_door_13"
 
 [sub_resource type="Resource" id="Resource_odin_line_24"]
@@ -289,7 +296,7 @@ next_line_id = "opinion_тора_10"
 script = ExtResource("1_line")
 line_id = "opinion_тора_10"
 speaker_name = "Один"
-text = "Точнее пытается, но только в том, в чем он и так хорош. В физической силе и боевом мастерстве."
+text = "Точнее, пытается, но только в том, в чем он и так хорош. В физической силе и боевом мастерстве."
 next_line_id = "opinion_тора_11"
 
 [sub_resource type="Resource" id="Resource_odin_line_42"]
@@ -468,7 +475,7 @@ next_line_id = "opinion_loki_16"
 script = ExtResource("1_line")
 line_id = "opinion_loki_16"
 speaker_name = "Один"
-text = "Видимо так и не стал."
+text = "Видимо, так и не стал."
 next_line_id = "opinion_loki_17"
 
 [sub_resource type="Resource" id="Resource_odin_line_67"]
@@ -685,7 +692,7 @@ next_line_id = "help_14"
 script = ExtResource("1_line")
 line_id = "help_14"
 speaker_name = "Один"
-text = "Сейчас мой шанс понять почему. И сделать все по-новому."
+text = "Сейчас мой шанс понять, почему. И сделать все по-новому."
 next_line_id = "help_15"
 
 [sub_resource type="Resource" id="Resource_odin_line_97"]
@@ -729,7 +736,7 @@ next_line_id = "help_20"
 script = ExtResource("1_line")
 line_id = "help_20"
 speaker_name = "Один"
-text = "Надеюсь еще интереснее обдумывать мои слова."
+text = "Надеюсь, еще интереснее обдумывать мои слова."
 next_line_id = "help_21"
 
 [sub_resource type="Resource" id="Resource_odin_line_103"]
@@ -855,7 +862,7 @@ next_line_id = "chosen_world_16"
 script = ExtResource("1_line")
 line_id = "chosen_world_16"
 speaker_name = "Лена"
-text = "Хорошо, смотрите, есть двенадцать знаков зодиака, хотя последнее время их стало тринадцать…"
+text = "Хорошо, смотрите, есть двенадцать знаков зодиака, хотя в последнее время их стало тринадцать…"
 sprite = ExtResource("7_r4ar1")
 next_line_id = "Odin_choices_1"
 

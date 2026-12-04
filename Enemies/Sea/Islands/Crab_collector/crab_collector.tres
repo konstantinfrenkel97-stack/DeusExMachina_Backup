@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Краб коллектор"
+unit_name = "Краб-коллектор"
 max_hp = 28
 damage = 8
 armor = 3

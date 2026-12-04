@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_pt")
 name = "Пытка попугаем"
-description = "Ставит метку на 5 ход.: при срабатывании наносит 40% урона."
+description = "Ставит метку на 5 ходов.: при срабатывании наносит 40% урона."
 damage_modifier = 0.0
 majesty_gain = 0
 usable_from_positions = Array[bool]([false, false, true, true])

@@ -75,9 +75,29 @@ const FINE_PADDING := COARSE_STEP * 2
 
 var _bg_texture_rect: TextureRect = null
 
+# ─── Линейка миссий внизу экрана (Icons/Mission_choice.png) ─────────────────────
+# Пять кругов: 4 свитка — миссии локации по порядку, череп — бой с немезидом
+# (CampaignState.location_mission_paths). Пройденная миссия — горящая галочка
+# поверх своего круга. Галочки берутся из CampaignState.completed_missions, поэтому
+# работают и на старых сохранениях — новых данных система не хранит.
+const MISSION_STRIP_TEXTURE := preload("res://Icons/Mission_choice.png")
+const MISSION_COMPLETE_TEXTURE := preload("res://Icons/Mission_complete.png")
+# Центры кругов и их радиус — в пикселях исходной картинки линейки (2172×724).
+const STRIP_SLOT_CENTERS := [Vector2(215.5, 356.0), Vector2(651.5, 356.0), Vector2(1085.0, 356.0), Vector2(1517.5, 356.0), Vector2(1951.0, 356.0)]
+const STRIP_SLOT_RADIUS := 142.0
+# Нижний край нарисованного (ниже — прозрачное поле картинки).
+const STRIP_CONTENT_BOTTOM := 652.0
+# Ширина линейки на экране (в единицах вьюпорта 1280×720) и отступ снизу.
+const STRIP_SCREEN_WIDTH := 640.0
+const STRIP_BOTTOM_MARGIN := 10.0
+# Галочка размером с круг и чуть приподнята (её «вес» внизу слева рисунка).
+const COMPLETE_MARK_SCALE := 1.0
+const COMPLETE_MARK_RAISE := 0.18  # доля диаметра круга
+
 
 func _ready() -> void:
 	_build_background()
+	_build_mission_strip()
 	_build_back_button()
 	call_deferred("_build_mission_click_regions")
 	_start_location_music()
@@ -289,6 +309,9 @@ func _show_notification(text: String) -> void:
 	notif.add_theme_constant_override("shadow_offset_y", 2)
 	var bg := PanelContainer.new()
 	bg.set_anchors_preset(Control.PRESET_CENTER)
+	# Растёт от центра в обе стороны — иначе центр экрана оказывается в левом верхнем углу плашки.
+	bg.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	bg.grow_vertical = Control.GROW_DIRECTION_BOTH
 	bg.custom_minimum_size = Vector2(360, 70)
 	bg.modulate.a = 0.0
 	bg.z_index = 200
@@ -300,6 +323,60 @@ func _show_notification(text: String) -> void:
 	t.tween_interval(1.3)
 	t.tween_property(bg, "modulate:a", 0.0, 0.4)
 	t.tween_callback(bg.queue_free)
+
+
+func _build_mission_strip() -> void:
+	var vp := get_viewport().get_visible_rect().size
+	var tex_size: Vector2 = MISSION_STRIP_TEXTURE.get_size()
+	var scale_factor: float = STRIP_SCREEN_WIDTH / tex_size.x
+	var origin := Vector2((vp.x - tex_size.x * scale_factor) * 0.5, vp.y - STRIP_BOTTOM_MARGIN - STRIP_CONTENT_BOTTOM * scale_factor)
+	var strip := TextureRect.new()
+	strip.name = "MissionStrip"
+	strip.texture = MISSION_STRIP_TEXTURE
+	strip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	strip.stretch_mode = TextureRect.STRETCH_SCALE
+	strip.position = origin
+	strip.size = tex_size * scale_factor
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.z_index = 60
+	add_child(strip)
+
+	var paths := CampaignState.location_mission_paths(MissionState.pending_location)
+	var diameter: float = STRIP_SLOT_RADIUS * 2.0 * scale_factor
+	for i in range(STRIP_SLOT_CENTERS.size()):
+		var center: Vector2 = origin + STRIP_SLOT_CENTERS[i] * scale_factor
+		var mission_path: String = paths[i] if i < paths.size() else ""
+		var prereq_path: String = paths[i - 1] if i > 0 and i - 1 < paths.size() else ""
+		var exists := mission_path != "" and ResourceLoader.exists(mission_path)
+		if exists and CampaignState.is_mission_completed(mission_path):
+			var mark := TextureRect.new()
+			mark.name = "MissionComplete%d" % (i + 1)
+			mark.texture = MISSION_COMPLETE_TEXTURE
+			mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			var mark_size := Vector2.ONE * diameter * COMPLETE_MARK_SCALE
+			mark.size = mark_size
+			mark.position = center - mark_size * 0.5 - Vector2(0.0, diameter * COMPLETE_MARK_RAISE)
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			mark.z_index = 61
+			add_child(mark)
+		var btn := Button.new()
+		btn.name = "MissionSlot%d" % (i + 1)
+		btn.flat = true
+		var empty := StyleBoxEmpty.new()
+		for state in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
+			btn.add_theme_stylebox_override(state, empty)
+		btn.size = Vector2.ONE * diameter
+		btn.position = center - btn.size * 0.5
+		btn.z_index = 62
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		btn.tooltip_text = "Бой с немезидом" if i == STRIP_SLOT_CENTERS.size() - 1 else "Миссия %d" % (i + 1)
+		if exists:
+			btn.pressed.connect(_on_mission_region_pressed.bind(mission_path, prereq_path))
+		else:
+			btn.pressed.connect(_show_notification.bind("Эта миссия пока недоступна."))
+		add_child(btn)
 
 
 func _on_empty_region_pressed() -> void:

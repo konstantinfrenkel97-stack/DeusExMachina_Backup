@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_dance_puppet_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Раз, два, три."
+text = "One two three"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_dance_puppet_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Пляска смерти."
+text = "Danse macabre"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

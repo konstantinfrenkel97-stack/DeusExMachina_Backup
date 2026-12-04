@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_party_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "ГРОМЧЕ!"
+text = "LOUDER!"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_party_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Мы ещё даже не начинали."
+text = "We haven’t even started"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

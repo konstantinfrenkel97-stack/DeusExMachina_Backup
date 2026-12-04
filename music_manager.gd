@@ -20,6 +20,14 @@ extends Node
 
 const CAMPAIGN_MUSIC := "res://Sounds/Music/Campaign_background.mp3"
 
+## «Danger»: играет без перерыва от конца первого диалога «Новой игры» (main_menu.gd)
+## до победы в стартовой битве (on_mission_finished). Пока идёт эта фаза, все остальные
+## вызовы (кампания, подготовка отряда, бой, возврат из боя, остановки) не перебивают его.
+## Фаза выводится из CampaignState.first_battle_completed, поэтому сохранения, сделанные
+## до стартовой битвы, после загрузки тоже звучат с «Danger».
+const DANGER_MUSIC := "res://Sounds/Music/Danger.mp3"
+const FIRST_BATTLE_MISSION_PATH := "res://Missions/First_battle.tres"
+
 ## location_id (MissionResource.LOCATION_IDS) → {"battle": путь, "non_battle": путь}.
 ## Пустая строка/отсутствующий ключ = трека для этой роли в этой локации ещё нет —
 ## соответствующий play_*()/переключение тогда просто не проигрывает ничего.
@@ -99,16 +107,72 @@ func _ready() -> void:
 	_player.bus = "Music"
 	add_child(_player)
 
+## Фаза «Danger» включается ТОЛЬКО явно: концом первого диалога (play_danger) или входом
+## в кампанию из сохранения, сделанного до стартовой битвы (play_campaign). Сама по себе
+## она никогда не стартует — ни в главном меню, ни в пробных боях с экрана выбора битвы.
+var _danger_active := false
+# Стартовая битва выиграна в этом заходе: при возврате в кампанию (где first_battle_completed
+# ещё не успели выставить) фаза не должна включиться заново.
+var _first_battle_won := false
+
+func _is_playing(path: String) -> bool:
+	return _player.playing and _player.stream != null and _player.stream.resource_path == path
+
+## Если идёт фаза «Danger» — гарантирует, что он играет, и возвращает true (вызывающий
+## тогда ничего больше не делает).
+func _keep_danger() -> bool:
+	if not _danger_active:
+		return false
+	if CampaignState.first_battle_completed:
+		_danger_active = false
+		return false
+	if not _is_playing(DANGER_MUSIC):
+		_set_stream(DANGER_MUSIC, 0.0)
+	return true
+
+## Конец первого диалога «Новой игры».
+func play_danger() -> void:
+	_danger_active = true
+	_first_battle_won = false
+	_mission_non_battle_path = ""
+	_mission_non_battle_position = 0.0
+	if not _is_playing(DANGER_MUSIC):
+		_set_stream(DANGER_MUSIC, 0.0)
+
+## Выход в главное меню (main_menu.gd::_ready) — «Danger» там не звучит.
+func stop_danger() -> void:
+	_danger_active = false
+	_first_battle_won = false
+	if _is_playing(DANGER_MUSIC):
+		_stop()
+
+## Завершение миссии (Missions/mission_scene.gd::_finish_mission): победа в стартовой
+## битве заканчивает фазу «Danger».
+func on_mission_finished(mission_path: String, victory: bool) -> void:
+	if victory and mission_path == FIRST_BATTLE_MISSION_PATH:
+		_first_battle_won = true
+		_danger_active = false
+		if _is_playing(DANGER_MUSIC):
+			_stop()
+
 func play_campaign() -> void:
+	if not CampaignState.first_battle_completed and not _first_battle_won:
+		_danger_active = true
+	if _keep_danger():
+		return
 	_mission_non_battle_path = ""
 	_mission_non_battle_position = 0.0
 	_set_stream(CAMPAIGN_MUSIC, 0.0)
 
 func stop_campaign() -> void:
+	if _keep_danger():
+		return
 	if _player.stream != null and _player.stream.resource_path == CAMPAIGN_MUSIC:
 		_stop()
 
 func play_mission_non_battle(location_id: String) -> void:
+	if _keep_danger():
+		return
 	var path: String = str((LOCATION_MUSIC.get(location_id, {}) as Dictionary).get("non_battle", ""))
 	# Идемпотентно: экран выбора миссии локации (Doors/mission_choice_screen.gd) и экран
 	# подготовки отряда (Missions/mission_select.gd) оба вызывают это при входе — если
@@ -124,6 +188,8 @@ func play_mission_non_battle(location_id: String) -> void:
 	_set_stream(path, 0.0)
 
 func play_battle(location_id: String) -> void:
+	if _keep_danger():
+		return
 	if _player.playing:
 		_mission_non_battle_position = _player.get_playback_position()
 	var path: String = str((LOCATION_MUSIC.get(location_id, {}) as Dictionary).get("battle", ""))
@@ -133,12 +199,16 @@ func play_battle(location_id: String) -> void:
 	_set_stream(path, 0.0)
 
 func resume_mission_non_battle() -> void:
+	if _keep_danger():
+		return
 	if _mission_non_battle_path == "":
 		_stop()
 		return
 	_set_stream(_mission_non_battle_path, _mission_non_battle_position)
 
 func stop_mission() -> void:
+	if _keep_danger():
+		return
 	_mission_non_battle_path = ""
 	_mission_non_battle_position = 0.0
 	_stop()

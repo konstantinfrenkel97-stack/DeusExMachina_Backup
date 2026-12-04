@@ -159,7 +159,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_dg2ej"]
 script = ExtResource("1_prdbx")
 speaker_name = "Голос"
-text = "Да чтоб вас, всех! Мои силы!"
+text = "Да чтоб вас всех! Мои силы!"
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_uxfda"]
@@ -231,7 +231,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_c22sk"]
 script = ExtResource("1_prdbx")
 speaker_name = "Лена"
-text = "Ох, черт. Ну погнали!"
+text = "Ох, черт. Ну, погнали!"
 sprite = ExtResource("6_b8fq7")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

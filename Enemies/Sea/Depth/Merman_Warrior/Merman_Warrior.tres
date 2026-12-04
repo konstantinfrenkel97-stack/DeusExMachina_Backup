@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Русал воин"
+unit_name = "Русал-воин"
 max_hp = 44
 damage = 15
 armor = 6

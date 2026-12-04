@@ -1,8 +1,8 @@
 extends RefCounted
 class_name ScarabLogic
 
-## Золотой скоробей:
-## • нет союзников кроме других Золотых скоробеев — всегда «Царапать»;
+## Золотой скарабей:
+## • нет союзников кроме других Золотых скарабеев — всегда «Царапать»;
 ## • иначе, если союзников (любых) 2+ — 70% «На удачу», иначе «Зарыться в песок».
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:

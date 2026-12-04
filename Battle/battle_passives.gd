@@ -401,14 +401,14 @@ func _remove_indigo_trail_buffs(unit: Combatant, log_lines: Array):
 	if removed_count > 0:
 		log_lines.append("  → %s: снято %d стак(ов) «Взять след»." % [unit.unit_name, removed_count])
 
-## Флибустьер: стойка «Я знаю что делаю» — 2 удара по случайным врагам
+## Флибустьер: стойка «Я знаю, что делаю» — 2 удара по случайным врагам
 ## с использованием параметров стойки (damage_modifier). Не промахивается.
 func _trigger_filibuster_double_hit(attacker: Combatant):
 	var enemies = _scene._field._get_living_team_members(_scene.heroes_team)  # attacker is enemy
 	if enemies.is_empty():
 		return
 	var stance = attacker.active_stance
-	_scene._log_combat("🗡️ %s (стойка «Я знаю что делаю») наносит 2 удара!" % attacker.unit_name)
+	_scene._log_combat("🗡️ %s (стойка «Я знаю, что делаю») наносит 2 удара!" % attacker.unit_name)
 	for i in range(2):
 		if _scene._outcome._check_battle_end():
 			return
@@ -603,7 +603,7 @@ func _trigger_sphinx_statue_form(unit: Combatant):
 		_scene._log_combat("🗿 [Сфинкс] %s: Облик статуи! +30 брони." % unit.unit_name)
 	_scene._field._update_all_visuals()
 
-## Золотой скоробей: «Зарыться в песок» — +40% уклонения, случайный враг получает 0.4 урона и -15 точности на 1 ход.
+## Золотой скарабей: «Зарыться в песок» — +40% уклонения, случайный враг получает 0.4 урона и -15 точности на 1 ход.
 func _trigger_scarab_bury_in_sand(unit: Combatant):
 	unit.apply_stat_change("evasion", 40)
 	unit.active_effects.append({"stat": "evasion", "value": 40, "duration": 1, "effect_id": "scarab_bury_evasion", "source_ability": "Зарыться в песок"})
@@ -614,20 +614,20 @@ func _trigger_scarab_bury_in_sand(unit: Combatant):
 		var dmg_result = CombatCalculator.calculate_fixed_damage(unit, target, 0.4)
 		if dmg_result.is_hit:
 			target.take_damage(dmg_result.final_damage)
-			_scene._log_combat("🪲 [Скоробей] %s: +40%% уклонения. %s получает %d урона из песка. HP: %d → %d" % [
+			_scene._log_combat("🪲 [Скарабей] %s: +40%% уклонения. %s получает %d урона из песка. HP: %d → %d" % [
 				unit.unit_name, target.unit_name, dmg_result.final_damage, dmg_result.hp_before, target.current_hp])
 			if target.current_hp <= 0:
 				_scene._log_combat("  → %s повержен!" % target.unit_name)
 				_scene._unit_events._on_unit_killed(target)
 				_scene._field._compact_team(enemy_side)
 		else:
-			_scene._log_combat("🪲 [Скоробей] %s зарывается: +40%% уклонения. Песок промахнулся по %s." % [unit.unit_name, target.unit_name])
+			_scene._log_combat("🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s." % [unit.unit_name, target.unit_name])
 		if target.current_hp > 0:
 			target.apply_stat_change("accuracy", -15)
 			target.active_effects.append({"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_ability": "Зарыться в песок"})
 			_scene._log_combat("  → %s: -15 точности на 1 ход." % target.unit_name)
 	else:
-		_scene._log_combat("🪲 [Скоробей] %s зарывается в песок: +40%% уклонения." % unit.unit_name)
+		_scene._log_combat("🪲 [Скарабей] %s зарывается в песок: +40%% уклонения." % unit.unit_name)
 	_scene._field._update_all_visuals()
 
 ## Сфинкс: разрешение «Загадки». Меченый (тот, кто ранил/сдвинул сфинкса) получает
@@ -763,12 +763,12 @@ func _trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Str
 			_scene._field._compact_team(enemy_team)
 			continue
 		if randf() < 0.10 and not enemy.is_stunned:
-			enemy.is_stunned = true
 			var _hol_duration = _scene._abilities._compute_effect_duration(attacker, enemy, 1, true)
-			enemy.active_effects.append({"stat": "stun", "value": 1, "duration": _hol_duration, "source_ability": "Hammer_of_lightning"})
-			enemy.check_stance_interruption("stun")
-			_notify_stun_applied(enemy)
-			log_lines.append("  → [Hammer_of_lightning] %s оглушён." % enemy.unit_name)
+			if enemy.apply_stun(_hol_duration, "Hammer_of_lightning"):
+				_notify_stun_applied(enemy)
+				log_lines.append("  → [Hammer_of_lightning] %s оглушён." % enemy.unit_name)
+			else:
+				log_lines.append("  → [Hammer_of_lightning] " + enemy.stun_resisted_text())
 
 func _trigger_storm_marks(attacker: Combatant):
 	var mark_count = 0
@@ -1015,6 +1015,9 @@ func _propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 			if _effect_existed_before(effect_data, previous_effects) or not _is_voodoo_debuff(effect_data):
 				continue
 
+			if str(Combatant._effect_get(effect_data, "stat", "")) == "stun" and linked.resists_stun():
+				log_arr.append("  → [Кукла вуду] " + linked.stun_resisted_text())
+				continue
 			var copied_effect: Dictionary = effect_data.duplicate(true)
 			copied_effect.erase("linked")
 			copied_effect["voodoo_copy"] = true
@@ -1029,6 +1032,7 @@ func _propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 			elif stat == "stun":
 				linked.is_stunned = true
 				linked.check_stance_interruption("stun")
+				linked.on_stun_applied()
 				_notify_stun_applied(linked)
 			copied_count += 1
 

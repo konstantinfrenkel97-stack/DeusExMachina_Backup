@@ -10,19 +10,19 @@
 [sub_resource type="Resource" id="voice_flock_of_ravens_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Хугин и Мунин!"
+text = "Hugin and Munin"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_flock_of_ravens_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Летите!"
+text = "Fly forth"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_flock_of_ravens_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Принесите мне их глаза."
+text = "Bring me their eyes"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

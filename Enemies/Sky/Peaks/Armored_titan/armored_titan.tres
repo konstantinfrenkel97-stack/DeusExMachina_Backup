@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("6_cr")
 unit_name = "Бронированный титан"
-max_hp = 186
-damage = 37
-armor = 24
+max_hp = 203
+damage = 43
+armor = 34
 initiative = 6
 accuracy = 85
 evasion = 8
-crit_chance = 0.084
+crit_chance = 0.114
 danger_level = 8
 sprite_path = "res://Enemies/Sky/Peaks/Armored_titan/Armored_titan.png"
 face_sprite = "res://Enemies/Sky/Peaks/Armored_titan/Armored_titan_face.png"

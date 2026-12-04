@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("6_cr")
 unit_name = "Дьявол"
-max_hp = 217
-damage = 64
+max_hp = 234
+damage = 70
 armor = 24
 initiative = 7
 accuracy = 90
 evasion = 13
-crit_chance = 0.14
+crit_chance = 0.17
 danger_level = 10
 sprite_path = "res://Enemies/Dungeon/Hell/Devil/Devil.png"
 face_sprite = "res://Enemies/Dungeon/Hell/Devil/Devil_face.png"

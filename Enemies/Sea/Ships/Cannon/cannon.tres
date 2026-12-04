@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("2_cr")
 unit_name = "Пушка"
-max_hp = 103
-damage = 50
+max_hp = 111
+damage = 53
 armor = 9
 initiative = 6
 accuracy = 93
 evasion = 8
-crit_chance = 0.119
+crit_chance = 0.139
 danger_level = 7
 sprite_path = "res://Enemies/Sea/Ships/Cannon/ПУшка_nobg.png"
 face_sprite = "res://Enemies/Sea/Ships/Cannon/ПУшка_Face.png"

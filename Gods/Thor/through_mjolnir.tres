@@ -10,19 +10,19 @@
 [sub_resource type="Resource" id="voice_through_mjolnir_1"]
 script = ExtResource("4_vl")
 audio = ExtResource("5_v1")
-text = "Молот летит!"
+text = "Hammer incoming"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [sub_resource type="Resource" id="voice_through_mjolnir_2"]
 script = ExtResource("4_vl")
 audio = ExtResource("6_v2")
-text = "Ко мне!"
+text = "To me!"
 metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]
 script = ExtResource("1_2bqte")
 icon_path = "uid://d2j1ljcauf1ye"
-name = "Метнуть Мйолнир"
+name = "Метнуть Мьёльнир"
 description = "Наносит 50% урона и притягивает Тора вперёд."
 damage_modifier = 0.5
 majesty_gain = 15

@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_scorching_light_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Я повелеваю солнцем."
+text = "I command the sun"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_scorching_light_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Пустыня не знает пощады."
+text = "Desert knows no mercy"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

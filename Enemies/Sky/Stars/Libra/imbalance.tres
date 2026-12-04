@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
-name = "Дизбаланс"
+name = "Дисбаланс"
 description = "Наносит 20% урона."
 damage_modifier = 0.2
 majesty_gain = 0

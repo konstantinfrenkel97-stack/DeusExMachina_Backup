@@ -5,22 +5,22 @@
 [ext_resource type="Script" uid="uid://bvopa70s5paiv" path="res://Enemy_logic/draugr_berserk_logic.gd" id="3_ai"]
 [ext_resource type="Resource" uid="uid://bx7km2n4pq1wj" path="res://Enemies/Dungeon/Hellheim/Draugr_Berserk/mad_rush.tres" id="4_mr"]
 [ext_resource type="Resource" uid="uid://cf8rp3t5ms2xk" path="res://Enemies/Dungeon/Hellheim/Draugr_Berserk/furious_crush.tres" id="5_fc"]
+[ext_resource type="Script" uid="uid://crd6rx0jyd7h2" path="res://voice_line_resource.gd" id="6_07hq5"]
 [ext_resource type="Resource" uid="uid://dbawh6u7nt3yl" path="res://Enemies/Dungeon/Hellheim/Draugr_Berserk/blind_fury.tres" id="6_bf"]
 
 [resource]
 script = ExtResource("2_cr")
-unit_name = "Драугр берсерк"
+unit_name = "Драугр-берсерк"
+sprite_path = "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/Драугр Берсерк.png"
+face_sprite = "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/Драугр Берсерк_Face.png"
+battle_sprite_scale_percent = 95.0
 max_hp = 62
 damage = 26
 armor = 8
 initiative = 6
 accuracy = 85
-evasion = 10
 crit_chance = 0.098
 danger_level = 5
-sprite_path = "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/Драугр Берсерк.png"
-face_sprite = "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/Драугр Берсерк_Face.png"
-battle_sprite_scale_percent = 105.0
 special_effect_type = "draugr_berserker"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_mr"), ExtResource("5_fc"), ExtResource("6_bf")])
 ai_script = ExtResource("3_ai")

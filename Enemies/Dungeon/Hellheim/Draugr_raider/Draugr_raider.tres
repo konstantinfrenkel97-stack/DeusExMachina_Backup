@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_p1uyj")
-unit_name = "Драугр налетчик"
+unit_name = "Драугр-налетчик"
 max_hp = 44
 damage = 15
 armor = 6

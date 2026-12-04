@@ -29,6 +29,8 @@ const AFTER_FIRST_BATTLE_DIALOGUE_PATH := "res://Dialogues/Introduction/After_fi
 const BEFORE_DOORS_DIALOGUE_PATH := "res://Dialogues/Introduction/Before_doors.tres"
 const GATES_WRONG_DIALOGUE_PATH := "res://Dialogues/Instructions/Gates_wrong.tres"
 const WRONG_LOCATION_DIALOGUE_PATH := "res://Dialogues/Instructions/Wrong_location.tres"
+const FORGETTING_WELL_DIALOGUE_PATH := "res://Dialogues/Instructions/Forgetting_well.tres"
+const MEMORY_WELL_SECTION := "Колодец памяти"
 const OPEN_DOOR_CHOICE_ID := "open_door"
 const _ABILITY_ICON_BUTTON_SIZE := Vector2(58.0, 58.0)
 ## Общая палитра — см. Scripts/campaign_theme.gd (единый источник для этого экрана,
@@ -376,6 +378,7 @@ func _ready() -> void:
 	_story._check_first_battle_mission_return()
 	_story._flush_pending_before_first_battle_dialogue()
 	_story._flush_pending_campaign_dialogue()
+	_story._check_forgetting_tutorial()
 	_map._update_tutorial_room_highlight()
 
 

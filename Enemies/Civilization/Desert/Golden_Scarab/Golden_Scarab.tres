@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
-unit_name = "Золотой скоробей"
+unit_name = "Золотой скарабей"
 max_hp = 27
 damage = 6
 armor = 4

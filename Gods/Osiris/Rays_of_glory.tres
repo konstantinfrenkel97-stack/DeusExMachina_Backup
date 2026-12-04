@@ -10,33 +10,33 @@
 [sub_resource type="Resource" id="voice_rays_of_glory_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Купайся в моей славе."
+text = "Bask in my glory"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_rays_of_glory_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Королевская милость."
+text = "A royal favor"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_rays_of_glory_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Ты должен быть благодарен."
+text = "You should be grateful"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_rg")
 icon_path = "uid://cy8myu15wln56"
 name = "Лучи славы"
-description = "Марка союзника (2 хода). Осирис получает 15 величия, а союзник под маркой — +10 уклонения на 2 хода и тоже 15 величия."
+description = "Марка союзника (2 хода). Осирис получает 15 величия, а союзник под маркой — +15 уклонения на 2 хода и тоже 15 величия."
 damage_modifier = 0.0
 majesty_gain = 15
 target_type = "Position"
 mark_type_int = 2
 mark_target_team = "ally"
 mark_effect_type = "ally_buff_evasion"
-mark_effect_value = 10
+mark_effect_value = 15
 mark_effect_duration = 2
 mark_icon = ExtResource("1_epdkh")
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_rays_of_glory_1"), SubResource("voice_rays_of_glory_2"), SubResource("voice_rays_of_glory_3")])

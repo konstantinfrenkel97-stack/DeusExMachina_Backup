@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_6pq76")
-unit_name = "Драугр джаггернаут"
+unit_name = "Драугр-джаггернаут"
 max_hp = 79
 damage = 15
 armor = 14

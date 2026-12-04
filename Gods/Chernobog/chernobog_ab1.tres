@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_terrifying_end_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Конец…"
+text = "END…"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_terrifying_end_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Убить…"
+text = "KILL…"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

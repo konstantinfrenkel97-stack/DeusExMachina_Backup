@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_drink_some_ale_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Это не я пьян, это ты пьян!"
+text = "I’m not drunk, you drunk"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_drink_some_ale_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Ой, белка!"
+text = "Oh, a squirrel"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

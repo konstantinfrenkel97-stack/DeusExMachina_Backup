@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_ve51u"]
 script = ExtResource("1_fa7bq")
 speaker_name = "Лена"
-text = "(она проигнорировала вопрос?)"
+text = "(Она проигнорировала вопрос?)"
 sprite = ExtResource("3_cmjng")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
@@ -116,7 +116,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 [sub_resource type="Resource" id="Resource_bandu"]
 script = ExtResource("1_fa7bq")
 speaker_name = "Лена"
-text = "И еще раз извините, что призвала не спросив."
+text = "И еще раз извините, что призвала, не спросив."
 sprite = ExtResource("5_dq013")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 

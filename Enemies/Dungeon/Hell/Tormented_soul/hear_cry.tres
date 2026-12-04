@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Услышь мой крик"
-description = "Все враги получают 1 уровень забытья."
+description = "Все враги получают 1 уровень забвения."
 damage_modifier = 2.0
 majesty_gain = 0
 target_type = "All_Enemies"

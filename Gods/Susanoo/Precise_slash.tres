@@ -10,19 +10,19 @@
 [sub_resource type="Resource" id="voice_precise_slash_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_v1")
-text = "Бежать некуда."
+text = "Nowhere to run"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_precise_slash_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_v2")
-text = "Мой клинок знает твоё имя."
+text = "My blade knows your name"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_precise_slash_3"]
 script = ExtResource("2_vl")
 audio = ExtResource("5_v3")
-text = "Ты уже мёртв."
+text = "You are already dead"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

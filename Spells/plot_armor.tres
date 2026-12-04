@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp_plot_armor")
-icon_path = "res://Icons/spells/Plot_armor.png"
+icon_path = "res://Icons/Spells/Plot_armor.png"
 spell_name = "Сюжетная броня"
 description = "Выбранный союзник получает 15 брони на 1 ход."
 fantasy_cost = 20

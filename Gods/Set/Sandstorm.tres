@@ -8,13 +8,13 @@
 [sub_resource type="Resource" id="voice_sand_1"]
 script = ExtResource("2_vl")
 audio = ExtResource("3_a1")
-text = "Хочу насыпать песка тебе в глаза."
+text = "I wanna put some sand in your eye"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [sub_resource type="Resource" id="voice_sand_2"]
 script = ExtResource("2_vl")
 audio = ExtResource("4_a2")
-text = "Ой, у тебя что-то в глазу."
+text = "Ohh, you got something in your eye"
 metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]

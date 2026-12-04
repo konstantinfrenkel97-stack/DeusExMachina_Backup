@@ -63,7 +63,7 @@ next_line_id = "help_1"
 [sub_resource type="Resource" id="Resource_io2bu"]
 script = ExtResource("2_75813")
 choice_id = "new_world"
-choice_text = "Как тебе новый мир"
+choice_text = "Как тебе новый мир?"
 next_line_id = "new_world_1"
 
 [sub_resource type="Resource" id="Resource_qtvl0"]
@@ -73,10 +73,17 @@ choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
 required_mission_path = "res://Missions/Islands/welcome_to_islands.tres"
 
+[sub_resource type="Resource" id="nemesis_choice"]
+script = ExtResource("2_75813")
+choice_id = "nemesis"
+choice_text = "Немезис"
+next_line_id = "Susanoo_choices_1"
+required_mission_path = "res://Missions/Islands/islands_mission_3.tres"
+
 [sub_resource type="Resource" id="Resource_dcufe"]
 script = ExtResource("1_6hpy2")
 line_id = "Susanoo_choices_1"
-choices = Array[ExtResource("2_75813")]([SubResource("Resource_yg7ly"), SubResource("Resource_wjest"), SubResource("Resource_v5nmq"), SubResource("Resource_io2bu"), SubResource("Resource_qtvl0")])
+choices = Array[ExtResource("2_75813")]([SubResource("Resource_yg7ly"), SubResource("Resource_wjest"), SubResource("Resource_v5nmq"), SubResource("Resource_io2bu"), SubResource("Resource_qtvl0"), SubResource("nemesis_choice")])
 
 [sub_resource type="Resource" id="Resource_67jjh"]
 script = ExtResource("1_6hpy2")
@@ -90,7 +97,7 @@ next_line_id = "open_door_2"
 script = ExtResource("1_6hpy2")
 line_id = "open_door_2"
 speaker_name = "Сусаноо"
-text = "Почему нет. Давай посмотрим."
+text = "Почему нет? Давай посмотрим."
 next_line_id = "open_door_3"
 
 [sub_resource type="Resource" id="Resource_gm6po"]
@@ -454,7 +461,7 @@ next_line_id = "help_10"
 script = ExtResource("1_6hpy2")
 line_id = "help_10"
 speaker_name = "Сусаноо"
-text = "Точнее не так. Не понимала, зачем живешь?"
+text = "Точнее, не так. Не понимала, зачем живешь?"
 next_line_id = "help_11"
 
 [sub_resource type="Resource" id="Resource_jqogk"]
@@ -490,7 +497,7 @@ next_line_id = "help_15"
 script = ExtResource("1_6hpy2")
 line_id = "help_15"
 speaker_name = "Сусаноо"
-text = "И я не знал, что делать, обратился к своим брату и сестре."
+text = "И я не знал, что делать, и обратился к своим брату и сестре."
 next_line_id = "help_16"
 
 [sub_resource type="Resource" id="Resource_i78rl"]
@@ -748,7 +755,7 @@ next_line_id = "chosen_world_7"
 script = ExtResource("1_6hpy2")
 line_id = "chosen_world_7"
 speaker_name = "Лена"
-text = "Ну можем просто в тишине постоять."
+text = "Ну, можем просто в тишине постоять."
 next_line_id = "chosen_world_8"
 
 [sub_resource type="Resource" id="Resource_7wg26"]
