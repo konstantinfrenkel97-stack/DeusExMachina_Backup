@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://565su18o8um0" path="res://Missions/buff_entry.gd" id="buff_script"]
 [ext_resource type="Script" uid="uid://djjvdhvrq6wkh" path="res://Missions/mission_choice.gd" id="choice_script"]
 [ext_resource type="Resource" uid="uid://cypvhqrhhfuqx" path="res://Enemies/Civilization/Castle/Guardsman/Guardsman.tres" id="enemy_guardsman"]
-[ext_resource type="Resource" uid="uid://c81o031u75q0w" path="res://Enemies/Civilization/Castle/Knight/Knight.tres" id="enemy_knight"]
 [ext_resource type="Resource" uid="uid://1x2q7ynihq6c" path="res://Essence/essence_power.tres" id="essence_power"]
 [ext_resource type="Script" uid="uid://c50het7soanc1" path="res://Missions/formation_resource.gd" id="formation_script"]
 [ext_resource type="Script" uid="uid://dvpdwqc5nh1vu" path="res://Missions/mission_outcome.gd" id="outcome_script"]
@@ -17,11 +16,11 @@
 
 [sub_resource type="Resource" id="form_baron_guard"]
 script = ExtResource("formation_script")
-formation_name = "Стража барона: Стражник - Стражник - Стражник - Рыцарь"
+formation_name = "Стража барона: Стражник - Стражник - Стражник - Стражник"
 pos1 = ExtResource("enemy_guardsman")
 pos2 = ExtResource("enemy_guardsman")
 pos3 = ExtResource("enemy_guardsman")
-pos4 = ExtResource("enemy_knight")
+pos4 = ExtResource("enemy_guardsman")
 metadata/_custom_type_script = ExtResource("formation_script")
 
 [sub_resource type="Resource" id="battle_baron_guard"]
