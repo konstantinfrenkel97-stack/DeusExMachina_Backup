@@ -13,6 +13,7 @@ damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"
 ability_marker = "naga_tail_strike"
+crit_stun_turns = 1
 usable_from_positions = Array[bool]([true, false, false, false])
 targetable_positions = Array[bool]([true, false, false, false])
 attack_effect_texture = ExtResource("anim_fx")

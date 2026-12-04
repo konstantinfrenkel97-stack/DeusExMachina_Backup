@@ -8,6 +8,11 @@ class_name BattleAbilities
 
 var _scene: BattleScene
 
+## Переключатель стандартных механизмов способностей (поля AbilityResource.hit_dot_*/crit_stun_*).
+## true — способности с заполненными полями обрабатываются общим кодом; false — прежними
+## ветками по ability_marker (оставлены без удаления для сравнения/отката).
+static var use_standard_mechanisms: bool = true
+
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
@@ -937,8 +942,11 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					else:
 						log_lines.append("  → [Локи] " + target.stun_resisted_text())
 				# ════ ДЖУНГЛИ: on_crit пассивки ════
+				# Стандартный механизм: стан при крите (данные AbilityResource.crit_stun_*)
+				if is_crit and _uses_std_crit_stun(ability):
+					_apply_standard_crit_stun(target, ability, log_lines)
 				# Нага воин: «Удар хвостом» — при крите стан
-				if is_crit and ability.ability_marker == "naga_tail_strike" and target.current_hp > 0 and not target.is_stunned:
+				if is_crit and ability.ability_marker == "naga_tail_strike" and not _uses_std_crit_stun(ability) and target.current_hp > 0 and not target.is_stunned:
 					if target.apply_stun(1, "Удар хвостом"):
 						_scene._passives._notify_stun_applied(target)
 						log_lines.append("  → [Удар хвостом] %s оглушён критом!" % target.unit_name)
@@ -961,7 +969,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 				# Асура: пассивка — если атака НЕ крит, урон по Асуре -50% (ниже в блоке урона)
 
 				# ═══ Лавовый кабан: «Поднять на бивни» — при крите цель оглушается ═══
-				if is_crit and ability.ability_marker == "lava_boar_tusk_lift" and target.current_hp > 0 and not target.is_stunned:
+				if is_crit and ability.ability_marker == "lava_boar_tusk_lift" and not _uses_std_crit_stun(ability) and target.current_hp > 0 and not target.is_stunned:
 					if target.apply_stun(1, "lava_boar_tusk_lift"):
 						_scene._passives._notify_stun_applied(target)
 						log_lines.append("  → [Поднять на бивни] %s оглушён критическим ударом!" % target.unit_name)
@@ -969,15 +977,18 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 						log_lines.append("  → [Поднять на бивни] " + target.stun_resisted_text())
 				
 				# ═══ Замок — Принцесса: «Истерика» — при крите цель оглушается ═══
-				if is_crit and ability.ability_marker == "princess_hysteria" and target.current_hp > 0 and not target.is_stunned:
+				if is_crit and ability.ability_marker == "princess_hysteria" and not _uses_std_crit_stun(ability) and target.current_hp > 0 and not target.is_stunned:
 					if target.apply_stun(1, "Истерика"):
 						_scene._passives._notify_stun_applied(target)
 						log_lines.append("  → [Истерика] %s оглушён критическим ударом!" % target.unit_name)
 					else:
 						log_lines.append("  → [Истерика] " + target.stun_resisted_text())
 				
+				# Стандартный механизм: периодический урон только при крите
+				if is_crit and _uses_std_hit_dot(ability) and ability.hit_dot_only_on_crit:
+					_apply_standard_hit_dot(attacker, target, ability, log_lines)
 				# ═══ Гладиатор: «Танец клинков» — при крите 20% периодического урона на 2 хода ═══
-				if is_crit and ability.ability_marker == "gladiator_blade_dance" and target.current_hp > 0:
+				if is_crit and ability.ability_marker == "gladiator_blade_dance" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 					var _bd_dmg = int(target.max_hp * 0.20)
 					if _bd_dmg > 0:
 						target.active_effects.append({"stat": "periodic_damage", "value": _bd_dmg, "duration": 2, "source_ability": "Танец клинков"})
@@ -1067,7 +1078,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 		# ═══ Специфичные обработчики маркеров способностей богов ═══
 		
 		# Яматано Орочи: «Укус змеи» — цель получает периодический урон 25% атаки на 3 хода
-		if ability.ability_marker == "orochi_snake_bite" and attack_landed and target.current_hp > 0:
+		if ability.ability_marker == "orochi_snake_bite" and not _uses_std_hit_dot(ability) and attack_landed and target.current_hp > 0:
 			var _sb_dot: int = int(round(attacker.damage * 0.25 * (1.0 + attacker.get_periodic_damage_bonus_percent() / 100.0)))
 			if _sb_dot > 0:
 				var _sb_duration: int = _compute_effect_duration(attacker, target, 3, true)
@@ -1086,7 +1097,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					_scene._field._compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
 
 		# Осирис: «Опаляющий свет» — 0.3 от урона Осириса периодического урона на 3 хода
-		if ability.ability_marker == "osiris_scorching_light" and target.current_hp > 0:
+		if ability.ability_marker == "osiris_scorching_light" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _sl_dot = int(attacker.damage * 0.3)
 			if _sl_dot > 0:
 				var _sl_duration = _compute_effect_duration(attacker, target, 3, true)
@@ -1286,7 +1297,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					log_lines.append("  → [По голове] " + target.stun_resisted_text())
 		
 		# ═══ Они: «Огненные ладони» — 0.4x периодический урон на 2 хода ═══
-		if ability.ability_marker == "oni_fiery_palms" and target.current_hp > 0:
+		if ability.ability_marker == "oni_fiery_palms" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _fp_dmg = int(attacker.damage * 0.4)
 			if _fp_dmg > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _fp_dmg, "duration": 2, "source_ability": "Огненные ладони"})
@@ -1370,7 +1381,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 
 		# ════ АД: ability_marker обработчики юнитов локации Hell ════
 		# Адская гончая: «Пылающие зубы» — периодический урон 0.3 на 3 хода
-		if ability.ability_marker == "hellhound_teeth" and target.current_hp > 0:
+		if ability.ability_marker == "hellhound_teeth" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _ht_dot = int(attacker.damage * 0.3)
 			if _ht_dot > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _ht_dot, "duration": 3, "source_ability": "Пылающие зубы"})
@@ -1378,7 +1389,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 				log_lines.append("  → [Пылающие зубы] %s получает периодический урон (%d) на 3 хода." % [target.unit_name, _ht_dot])
 
 		# Дварф кузнец: «Пламя горнила» — периодический урон 0.15 от урона на 2 хода
-		if ability.ability_marker == "dwarf_smith_forge_flame" and target.current_hp > 0:
+		if ability.ability_marker == "dwarf_smith_forge_flame" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _df_dot = int(attacker.damage * 0.15)
 			if _df_dot > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _df_dot, "duration": 2, "source_ability": "Пламя горнила"})
@@ -1581,7 +1592,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			log_lines.append("  → [Наказание] Все союзники: +15 точности на 1 ход.")
 		
 		# ═══ Нанауэ: «Драть плоть» — 0.5 периодического урона на 2 хода ═══
-		if ability.ability_marker == "nanau_flesh_tear" and target.current_hp > 0:
+		if ability.ability_marker == "nanau_flesh_tear" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _ft_dmg = int(attacker.damage * 0.5)
 			if _ft_dmg > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _ft_dmg, "duration": 2, "source_ability": "Драть плоть"})
@@ -1904,7 +1915,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					log_lines.append("  → [Изгнать зло] " + target.stun_resisted_text())
 
 		# ═══ Замок — Шут: «Ядовитый кинжал» — периодический урон 20% на 5 ходов ═══
-		if ability.ability_marker == "jester_poison_dagger" and target.current_hp > 0:
+		if ability.ability_marker == "jester_poison_dagger" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _pd_dmg = int(attacker.damage * 0.2)
 			if _pd_dmg > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _pd_dmg, "duration": 5, "source_ability": "Ядовитый кинжал"})
@@ -2026,6 +2037,9 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					log_lines.append("  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d" % [_ss_bonus, _ss_evasion, _ss_hp_b, target.current_hp])
 			
 			# ═══ Пост-уроновые self-эффекты (зависят от нанесённого урона) ═══
+		# Стандартный механизм: периодический урон после удара (AbilityResource.hit_dot_*)
+		if _uses_std_hit_dot(ability) and not ability.hit_dot_only_on_crit and (attack_landed or not ability.hit_dot_only_on_landed):
+			_apply_standard_hit_dot(attacker, target, ability, log_lines)
 		for effect in ability.effect_types:
 			if effect == "self_damage_dealt_percent" and total_damage_dealt > 0:
 				var pct = ability.effect_values.get("self_damage_dealt_percent", 0)
@@ -2081,7 +2095,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 		# ═══════════════════════════════════════════════════════
 
 		# Скорпион: «Ядовитое жало» — периодический урон 0,4 на 3 хода
-		if ability.ability_marker == "scorpio_poison_sting" and target.current_hp > 0:
+		if ability.ability_marker == "scorpio_poison_sting" and not _uses_std_hit_dot(ability) and target.current_hp > 0:
 			var _sps_dmg = int(attacker.damage * 0.4)
 			if _sps_dmg > 0:
 				var _sps_duration = _compute_effect_duration(attacker, target, 3, true)
@@ -2170,7 +2184,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			log_lines.append("  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода." % _fb_pdmg)
 
 		# Фея шипов: «Чесоточный порошок» — периодический урон
-		if ability.ability_marker == "thorn_itching_powder" and target and target.current_hp > 0:
+		if ability.ability_marker == "thorn_itching_powder" and not _uses_std_hit_dot(ability) and target and target.current_hp > 0:
 			var _ip_pdmg = maxi(1, int(attacker.damage * 0.2))
 			target.active_effects.append({"stat": "periodic_damage", "value": _ip_pdmg, "duration": 3, "source_ability": "Чесоточный порошок"})
 			log_lines.append("  → [Чесоточный порошок] %s получает периодический урон (%d) на 3 хода." % [target.unit_name, _ip_pdmg])
@@ -2446,6 +2460,46 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 ## base_duration <= 0 (например -1 = навсегда/до конца боя) возвращается как есть —
 ## такие эффекты пассивками продления не трогаются.
 ## is_debuff: true — «Кикимора»/«Самди» (дебаффы), false — «Один»/«Нага монах» (баффы).
+func _uses_std_hit_dot(ability: AbilityResource) -> bool:
+	return use_standard_mechanisms and ability != null and ability.has_standard_hit_dot()
+
+func _uses_std_crit_stun(ability: AbilityResource) -> bool:
+	return use_standard_mechanisms and ability != null and ability.has_standard_crit_stun()
+
+## Периодический урон от удара по данным способности. Повторяет формулы прежних веток:
+## int(урон * доля) [+ int(макс.HP цели * доля)], либо round(... * (1 + бонус%)) с бонусом.
+func _apply_standard_hit_dot(attacker: Combatant, target: Combatant, ability: AbilityResource, log_lines: Array[String]) -> void:
+	if target == null or target.current_hp <= 0:
+		return
+	var base: float = attacker.damage * ability.hit_dot_attack_ratio + target.max_hp * ability.hit_dot_target_max_hp_ratio
+	var dot: int
+	if ability.hit_dot_apply_periodic_bonus:
+		dot = int(round(base * (1.0 + attacker.get_periodic_damage_bonus_percent() / 100.0)))
+	else:
+		dot = int(base)
+	if ability.hit_dot_min_one:
+		dot = maxi(1, dot)
+	if dot <= 0:
+		return
+	var duration: int = ability.hit_dot_duration
+	if ability.hit_dot_extendable:
+		duration = _compute_effect_duration(attacker, target, duration, true)
+	target.active_effects.append({"stat": "periodic_damage", "value": dot, "duration": duration, "source_ability": ability.name})
+	if ability.hit_dot_tormentor_regen:
+		_scene.effects._apply_tormentor_regen(attacker, dot, duration)
+	log_lines.append("  → [%s] %s получает периодический урон (%d) на %d ход(ов)." % [ability.name, target.unit_name, dot, duration])
+
+## Оглушение цели при критическом ударе по данным способности.
+func _apply_standard_crit_stun(target: Combatant, ability: AbilityResource, log_lines: Array[String]) -> void:
+	if target == null or target.current_hp <= 0 or target.is_stunned:
+		return
+	var source: String = ability.crit_stun_source if ability.crit_stun_source != "" else ability.name
+	if target.apply_stun(ability.crit_stun_turns, source):
+		_scene._passives._notify_stun_applied(target)
+		log_lines.append("  → [%s] %s оглушён критическим ударом!" % [ability.name, target.unit_name])
+	else:
+		log_lines.append("  → [%s] " % ability.name + target.stun_resisted_text())
+
 func _compute_effect_duration(attacker: Combatant, target: Combatant, base_duration: int, is_debuff: bool) -> int:
 	if attacker == null or target == null or base_duration <= 0:
 		return base_duration
