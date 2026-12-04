@@ -14,6 +14,7 @@ majesty_gain = 0
 ability_marker = "nanau_flesh_tear"
 hit_dot_attack_ratio = 0.5
 hit_dot_duration = 2
+hit_dot_only_on_landed = true
 target_type = "Enemy"
 usable_from_positions = Array[bool]([true, true, true, false])
 targetable_positions = Array[bool]([true, true, true, false])

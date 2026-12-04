@@ -12,6 +12,7 @@ extra_targets_count = 1
 ability_marker = "oni_fiery_palms"
 hit_dot_attack_ratio = 0.4
 hit_dot_duration = 2
+hit_dot_only_on_landed = true
 usable_from_positions = Array[bool]([true, true, false, false])
 targetable_positions = Array[bool]([true, true, false, false])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
