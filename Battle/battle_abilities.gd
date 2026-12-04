@@ -1986,60 +1986,62 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			attacker.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": 3, "effect_id": "triton_cavalry", "source_ability": "Морская кавалерия"})
 			log_lines.append("  → [Морская кавалерия] %s: +20 брони и +20 атаки на 3 хода." % attacker.unit_name)
 			
-			# ═══ Птица: «Острые крылья» — -5% брони цели на 4 хода ═══
-			if ability.ability_marker == "bird_armor_shred" and target.current_hp > 0:
-				var _shred = maxi(1, int(target.armor * 0.05))
-				target.apply_stat_change("armor", -_shred)
-				target.active_effects.append({"stat": "armor", "value": -_shred, "duration": 4, "effect_id": "bird_armor_shred", "source_ability": "Острые крылья"})
-				log_lines.append("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода." % [target.unit_name, _shred])
-			
-			# ═══ Птица: «Метать перья» — марка на позиции цели (0,7 урона, 2 хода) ═══
-			if ability.ability_marker == "bird_feather_mark" and target.current_hp > 0:
-				_scene.marks.add_position_mark({
-					"caster": attacker, "team": "ally", "position": target.position_index,
-					"type": "persistent", "rounds_left": 2,
-					"damage_percent": 70.0, "damage_type": "Physical",
-					"effect_type": "", "effect_value": 0, "effect_duration": 0,
-					"icon": ability.mark_icon,
-					"triggered_units_this_round": []
-				})
-				log_lines.append("  → [Метать перья] Марка на позиции %d (0,7 урона) на 2 хода." % (target.position_index + 1))
-			
-			# ═══ Купидон: «Я такой милый» — метка невинности (50% перенаправление) ═══
-			if ability.ability_marker == "cupid_innocence" and target.current_hp > 0:
-				target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": -1, "effect_id": "cupid_innocence", "source_ability": "Я такой милый"})
-				log_lines.append("  → [Я такой милый] %s получает метку невинности (50%% перенаправление)." % target.unit_name)
-			
-			# ═══ Пегас: «Кара с небес» — +10 точности и +10 удачи навсегда ═══
-			if ability.ability_marker == "pegasus_judgment":
-				attacker.apply_stat_change("accuracy", 10)
-				attacker.apply_stat_change("crit", 10)
-				attacker.active_effects.append({"stat": "accuracy", "value": 10, "duration": -1, "effect_id": "pegasus_judgment_acc", "source_ability": "Кара с небес"})
-				attacker.active_effects.append({"stat": "crit", "value": 10, "duration": -1, "effect_id": "pegasus_judgment_crit", "source_ability": "Кара с небес"})
-				log_lines.append("  → [Кара с небес] %s: +10 точности и +10 удачи навсегда." % attacker.unit_name)
-			
-			# ═══ Грифон: «Пикировать» — марка на позиции цели (200% урона) ═══
-			if ability.ability_marker == "griffin_dive" and target.current_hp > 0:
-				_scene.marks.add_position_mark({
-					"caster": attacker, "team": "ally", "position": target.position_index,
-					"type": "once", "rounds_left": 2,
-					"damage_percent": 200.0, "damage_type": "Physical",
-					"effect_type": "", "effect_value": 0, "effect_duration": 0,
-					"icon": ability.mark_icon,
-					"triggered_units_this_round": []
-				})
-				log_lines.append("  → [Пикировать] Марка на позиции %d (200%% урона)." % (target.position_index + 1))
-			
-			# ═══ Грифон: «Небесное копье» — бонус урон за уклонение ═══
-			if ability.ability_marker == "griffin_sky_spear" and target.current_hp > 0:
-				var _ss_evasion = attacker.evasion
-				var _ss_bonus = int(attacker.damage * _ss_evasion / 100.0)
-				if _ss_bonus > 0:
-					var _ss_hp_b = target.current_hp
-					target.take_damage(_ss_bonus)
-					log_lines.append("  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d" % [_ss_bonus, _ss_evasion, _ss_hp_b, target.current_hp])
-			
-			# ═══ Пост-уроновые self-эффекты (зависят от нанесённого урона) ═══
+		# (Блоки ниже до «Пост-уроновых self-эффектов» раньше по ошибке были вложены в ветку
+		# «Морской кавалерии» Тритона и никогда не срабатывали.)
+		# ═══ Птица: «Острые крылья» — -5% брони цели на 4 хода ═══
+		if attack_landed and ability.ability_marker == "bird_armor_shred" and target.current_hp > 0:
+			var _shred = maxi(1, int(target.armor * 0.05))
+			target.apply_stat_change("armor", -_shred)
+			target.active_effects.append({"stat": "armor", "value": -_shred, "duration": 4, "effect_id": "bird_armor_shred", "source_ability": "Острые крылья"})
+			log_lines.append("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода." % [target.unit_name, _shred])
+		
+		# ═══ Птица: «Метать перья» — марка на позиции цели (0,7 урона, 2 хода) ═══
+		if ability.ability_marker == "bird_feather_mark" and target.current_hp > 0:
+			_scene.marks.add_position_mark({
+				"caster": attacker, "team": "ally", "position": target.position_index,
+				"type": "persistent", "rounds_left": 2,
+				"damage_percent": 70.0, "damage_type": "Physical",
+				"effect_type": "", "effect_value": 0, "effect_duration": 0,
+				"icon": ability.mark_icon,
+				"triggered_units_this_round": []
+			})
+			log_lines.append("  → [Метать перья] Марка на позиции %d (0,7 урона) на 2 хода." % (target.position_index + 1))
+		
+		# ═══ Купидон: «Я такой милый» — метка невинности (50% перенаправление) ═══
+		if attack_landed and ability.ability_marker == "cupid_innocence" and target.current_hp > 0:
+			target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": -1, "effect_id": "cupid_innocence", "source_ability": "Я такой милый"})
+			log_lines.append("  → [Я такой милый] %s получает метку невинности (50%% перенаправление)." % target.unit_name)
+		
+		# ═══ Пегас: «Кара с небес» — +10 точности и +10 удачи навсегда ═══
+		if ability.ability_marker == "pegasus_judgment":
+			attacker.apply_stat_change("accuracy", 10)
+			attacker.apply_stat_change("crit", 10)
+			attacker.active_effects.append({"stat": "accuracy", "value": 10, "duration": -1, "effect_id": "pegasus_judgment_acc", "source_ability": "Кара с небес"})
+			attacker.active_effects.append({"stat": "crit", "value": 10, "duration": -1, "effect_id": "pegasus_judgment_crit", "source_ability": "Кара с небес"})
+			log_lines.append("  → [Кара с небес] %s: +10 точности и +10 удачи навсегда." % attacker.unit_name)
+		
+		# ═══ Грифон: «Пикировать» — марка на позиции цели (200% урона) ═══
+		if ability.ability_marker == "griffin_dive" and target.current_hp > 0:
+			_scene.marks.add_position_mark({
+				"caster": attacker, "team": "ally", "position": target.position_index,
+				"type": "once", "rounds_left": 2,
+				"damage_percent": 200.0, "damage_type": "Physical",
+				"effect_type": "", "effect_value": 0, "effect_duration": 0,
+				"icon": ability.mark_icon,
+				"triggered_units_this_round": []
+			})
+			log_lines.append("  → [Пикировать] Марка на позиции %d (200%% урона)." % (target.position_index + 1))
+		
+		# ═══ Грифон: «Небесное копье» — бонус урон за уклонение ═══
+		if attack_landed and ability.ability_marker == "griffin_sky_spear" and target.current_hp > 0:
+			var _ss_evasion = attacker.evasion
+			var _ss_bonus = int(attacker.damage * _ss_evasion / 100.0)
+			if _ss_bonus > 0:
+				var _ss_hp_b = target.current_hp
+				target.take_damage(_ss_bonus)
+				log_lines.append("  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d" % [_ss_bonus, _ss_evasion, _ss_hp_b, target.current_hp])
+		
+		# ═══ Пост-уроновые self-эффекты (зависят от нанесённого урона) ═══
 		# Стандартный механизм: периодический урон после удара (AbilityResource.hit_dot_*)
 		if _uses_std_hit_dot(ability) and not ability.hit_dot_only_on_crit and (attack_landed or not ability.hit_dot_only_on_landed):
 			_apply_standard_hit_dot(attacker, target, ability, log_lines)

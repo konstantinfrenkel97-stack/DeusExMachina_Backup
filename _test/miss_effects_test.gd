@@ -6,7 +6,7 @@ extends Node
 ## Старое поведение — копия кода до правки (_test/old_battle_abilities.gd), подставляемая в
 ## тот же бой: оба варианта стартуют из одного сохранённого состояния с одним seed.
 
-const OLD_IMPL := preload("res://_test/old_battle_abilities.gd")
+var OLD_IMPL: GDScript = preload("res://_test/old_battle_abilities.gd")
 const HEROES := ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Poseidon/Poseidon.tres"]
 const ENEMIES_FOR_GODS := ["res://Enemies/Dungeon/Hell/Hellhound/hellhound.tres", "res://Enemies/Civilization/Castle/Jester/Jester.tres", "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "res://Enemies/Sky/Stars/Scorpio/scorpio.tres"]
 const MARKERS := ["orochi_snake_bite", "osiris_scorching_light", "thor_hammer_strike", "set_tear_apart", "set_sarcophagus", "set_usurp",
@@ -17,15 +17,18 @@ const MARKERS := ["orochi_snake_bite", "osiris_scorching_light", "thor_hammer_st
 	"poseidon_trident_strike", "samdi_drink_with_death", "samdi_voodoo", "chernobog_i_am_pain", "duna_plant_poison",
 	"eel_entangle", "knight_banish_evil", "jester_poison_dagger", "wizard_cold_ring", "inquisitor_auto_da_fe",
 	"inquisitor_holy_judgment", "scorpio_poison_sting", "libra_imbalance", "thorn_itching_powder", "druid_natures_wrath",
-	"unicorn_cleansing_horn", "alraune_life_drain", "coatl_acid_breath", "hades_soul_catcher", "anubis_death_delay", "duna_life_celebration",
+	"unicorn_cleansing_horn", "alraune_life_drain", "coatl_acid_breath", "bird_armor_shred", "bird_feather_mark", "cupid_innocence", "pegasus_judgment", "griffin_dive", "griffin_sky_spear", "hades_soul_catcher", "anubis_death_delay", "duna_life_celebration",
 	"odin_father_of_gods", "duna_root_protection", "inquisitor_confession", "thorn_bush", "druid_stimulate_growth"]
 
 var casts := 40
 var _any_miss := false
+var only: Array = []
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--casts="): casts = int(a.trim_prefix("--casts="))
+		if a.begins_with("--only="): only = Array(a.trim_prefix("--only=").split(","))
+		if a.begins_with("--old="): OLD_IMPL = load(a.trim_prefix("--old="))
 	get_tree().current_scene = null
 	call_deferred("_run")
 
@@ -44,7 +47,7 @@ func _run() -> void:
 			if txt.find("script_class=\"CharacterResource\"") < 0: continue
 			for ap in abilities.values():
 				if not owners.has(ap) and txt.find('path="%s"' % ap) >= 0: owners[ap] = f
-	for mk in MARKERS:
+	for mk in (only if not only.is_empty() else MARKERS):
 		if not abilities.has(mk):
 			print("NOABILITY ", mk); continue
 		var ap: String = abilities[mk]
@@ -207,4 +210,7 @@ func _state(scn) -> String:
 	for side in [scn.heroes_team, scn.enemies_team]:
 		for u in side:
 			parts.append("-" if u == null else _unit(u))
-	return " # ".join(parts)
+	var marks: Array = []
+	for m in scn.marks.position_marks:
+		marks.append("%s@%s:%s:%s%%" % [m.get("team"), m.get("position"), m.get("type"), m.get("damage_percent")])
+	return " # ".join(parts) + " # MARKS " + str(marks)
