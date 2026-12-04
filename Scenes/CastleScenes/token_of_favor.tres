@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="MissionSceneResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_scene_resource.gd" id="scene_script"]
+[ext_resource type="Script" path="res://Missions/mission_choice.gd" id="choice_script"]
+[ext_resource type="Script" path="res://Missions/mission_outcome.gd" id="outcome_script"]
+[ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
+[ext_resource type="Script" path="res://Missions/formation_resource.gd" id="formation_script"]
+[ext_resource type="Script" path="res://Missions/stat_check.gd" id="stat_check_script"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="buff_script"]
+[ext_resource type="Script" path="res://Missions/unit_modifier.gd" id="unit_modifier_script"]
+[ext_resource type="Script" path="res://Missions/reward.gd" id="reward_script"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_majesty_delta_effect.gd" id="mig_fx_maj"]
+[ext_resource type="Resource" path="res://Essence/thoughts.tres" id="thoughts"]
+[ext_resource type="Resource" path="res://Gods/Morgan/Morgan.tres" id="god_morgan"]
+[ext_resource type="Resource" path="res://Items/Weapons/Unique/cursed_spear.tres" id="item_cursed_spear"]
+[ext_resource type="Resource" path="res://Enemies/Civilization/Castle/Guardsman/Guardsman.tres" id="enemy_guardsman"]
+
+[sub_resource type="Resource" id="form_guards"]
+script = ExtResource("formation_script")
+formation_name = "Знак внимания: Стражник ×3"
+pos1 = ExtResource("enemy_guardsman")
+pos2 = ExtResource("enemy_guardsman")
+pos3 = ExtResource("enemy_guardsman")
+metadata/_custom_type_script = ExtResource("formation_script")
+
+[sub_resource type="Resource" id="battle_guards"]
+script = ExtResource("battle_script")
+formation = SubResource("form_guards")
+location_id = "castle"
+metadata/_custom_type_script = ExtResource("battle_script")
+
+[sub_resource type="Resource" id="check_luck"]
+script = ExtResource("stat_check_script")
+stat = 5
+stat_label = "Удача"
+metadata/_custom_type_script = ExtResource("stat_check_script")
+
+[sub_resource type="Resource" id="fx_maj_p5"]
+script = ExtResource("mig_fx_maj")
+delta = 5
+immediate = true
+metadata/_custom_type_script = ExtResource("mig_fx_maj")
+
+[sub_resource type="Resource" id="fx_maj_m10"]
+script = ExtResource("mig_fx_maj")
+delta = -10
+immediate = true
+metadata/_custom_type_script = ExtResource("mig_fx_maj")
+
+[sub_resource type="Resource" id="fx_maj_p20"]
+script = ExtResource("mig_fx_maj")
+delta = 20
+immediate = true
+metadata/_custom_type_script = ExtResource("mig_fx_maj")
+
+[sub_resource type="Resource" id="out_v1_success"]
+script = ExtResource("outcome_script")
+result_text = "Вы переглядываетесь и, пошарив по карманам, повязываете на копье первое, что попалось под руку, — обрывок бечевки. Рыцарь на мгновение замирает, потом поджимает губы и с гордым видом гарцует прочь. С лож доносятся смешки.
+Звучит труба. Кони срываются с места, копья опускаются. Треск дерева, лязг металла — и противник серебряного рыцаря вылетает из седла. Победитель поднимает над головой обломок копья, на котором все еще болтается ваша бечевка. На вас он даже не смотрит, но соседи одобрительно толкают вас локтями, поздравляя с победой вашего избранника."
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx_maj_p5")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="out_v1_fail"]
+script = ExtResource("outcome_script")
+result_text = "Вы переглядываетесь и, пошарив по карманам, повязываете на копье первое, что попалось под руку, — обрывок бечевки. Рыцарь на мгновение замирает, потом поджимает губы и с гордым видом гарцует прочь. С лож доносятся смешки.
+Звучит труба. Кони срываются с места, копья опускаются. Треск дерева, лязг металла — и серебряный рыцарь грузно падает в песок. Оруженосцы бегут к нему, а над полем, зацепившись за обломок копья, жалко покачивается ваша бечевка.
+Трибуны гудят. Теперь на вас смотрят уже не с любопытством. «Пожалели для рыцаря даже платка!» «Вот он и проиграл — с такой-то удачей!» Кто-то швыряет в вас огрызком яблока. Недовольные, вы покидаете арену. Можно подумать, знатные дамы вешали на копье что-то ценное."
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx_maj_m10")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v1"]
+script = ExtResource("choice_script")
+choice_text = "Дать ему незначительный знак внимания"
+stat_check = SubResource("check_luck")
+success_outcome = SubResource("out_v1_success")
+failure_outcome = SubResource("out_v1_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[sub_resource type="Resource" id="reward_cost_200"]
+script = ExtResource("reward_script")
+kind = 3
+resource = ExtResource("thoughts")
+amount = -200
+metadata/_custom_type_script = ExtResource("reward_script")
+
+[sub_resource type="Resource" id="out_v2_success"]
+script = ExtResource("outcome_script")
+result_text = "Порыв юного рыцаря вызывает у вас уважение. Толпа замирает, а сам он бледнеет, когда золотая цепочка, украшенная драгоценным камнем, обвязывается вокруг древка. С трепетом юноша забирает копье и пялится на вас не моргая. Вы расслабленно разваливаетесь на скамейке. Всадники с кусочками разноцветной ткани на копьях расступаются перед вашим избранником, а на его лице — вдохновленная решимость.
+
+Звучит труба. Сшибка такая, что кажется, будто ударил гром. Противник вылетает из седла, а серебряный рыцарь, развернув коня, подъезжает к вашему ряду.
+«Эту победу я посвящаю тем, кто сидит среди простого народа, но щедр, как короли!»
+
+Трибуны взрываются. Люди вокруг вскакивают, хлопают вас по спинам, кричат ваши имена — путая их, но от всего сердца."
+rewards = Array[ExtResource("reward_script")]([SubResource("reward_cost_200")])
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx_maj_p20")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="out_v2_fail"]
+script = ExtResource("outcome_script")
+result_text = "Порыв юного рыцаря вызывает у вас уважение. Толпа замирает, а сам он бледнеет, когда золотая цепочка, украшенная драгоценным камнем, обвязывается вокруг древка. С трепетом юноша забирает копье и пялится на вас не моргая. Вы расслабленно разваливаетесь на скамейке. Всадники с кусочками разноцветной ткани на копьях расступаются перед вашим избранником, а на его лице — вдохновленная решимость.
+
+Звучит труба. Кони сходятся, но удача сегодня не на его стороне: чужое копье бьет точно в щит, и серебряный рыцарь вылетает из седла.
+
+Трибуны сочувственно вздыхают. Кажется, в этот момент весь мир желал победы вашему чемпиону. Он пешком подходит к вам и виновато склоняет голову. Краем глаза вы замечаете, как по толстой щеке соседа скатывается скупая мужская слеза. Пусть ваш чемпион и не победил, это точно того стоило."
+rewards = Array[ExtResource("reward_script")]([SubResource("reward_cost_200")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v2"]
+script = ExtResource("choice_script")
+choice_text = "Дать значительный знак внимания"
+stat_check = SubResource("check_luck")
+success_outcome = SubResource("out_v2_success")
+failure_outcome = SubResource("out_v2_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[sub_resource type="Resource" id="check_evasion"]
+script = ExtResource("stat_check_script")
+stat = 3
+metadata/_custom_type_script = ExtResource("stat_check_script")
+
+[sub_resource type="Resource" id="reward_spear"]
+script = ExtResource("reward_script")
+kind = 0
+resource = ExtResource("item_cursed_spear")
+metadata/_custom_type_script = ExtResource("reward_script")
+
+[sub_resource type="Resource" id="out_v3_success"]
+script = ExtResource("outcome_script")
+result_text = "Моргана поднимается с места и, не говоря ни слова, снимает с запястья тонкую черную ленту. Она завязывает ее на копье узлом, которого вы никогда раньше не видели. Рыцарь смотрит на ленту, потом на Моргану. Его губы сжимаются, а глаза прищуриваются с тревогой и недоверием.
+
+Звучит труба. Кони срываются с места. Но прежде чем копья встречаются, небо над ристалищем темнеет. Черная молния бьет прямо в противника, и тот вместе с конем валится в песок. От его доспехов поднимается дым.
+Над полем повисает тишина. Серебряный рыцарь медленно разворачивается, подъезжает к вашему ряду и швыряет копье в вашу сторону, прямо на зрительские трибуны. Пусть оно и летит боком, как палка, но народ шарахается от оружия, как от прокаженного. Моргана не меняется в лице, когда длинное древко падает у ее черных туфель.
+
+«Я не приму победы, добытой черной магией!»По трибунам ползет шепот: «Ведьма… Ведьма…» Не дожидаясь, пока шепот превратится в крик, вы подхватываете копье и растворяетесь в толпе.
+
+Вы получаете артефакт «Проклятое копье»."
+rewards = Array[ExtResource("reward_script")]([SubResource("reward_spear")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="out_v3_fail"]
+script = ExtResource("outcome_script")
+result_text = "Моргана поднимается с места и, не говоря ни слова, снимает с запястья тонкую черную ленту. Она завязывает ее на копье узлом, которого вы никогда раньше не видели. Рыцарь смотрит на ленту, потом на Моргану. Его губы сжимаются, а глаза прищуриваются с тревогой и недоверием.
+
+Звучит труба. Кони срываются с места. Но прежде чем копья встречаются, небо над ристалищем темнеет. Черная молния бьет прямо в противника, и тот вместе с конем валится в песок. От его доспехов поднимается дым.
+Над полем повисает тишина. Серебряный рыцарь медленно разворачивается, подъезжает к вашему ряду и швыряет копье в вашу сторону, прямо на зрительские трибуны. Пусть оно и летит боком, как палка, но народ шарахается от оружия, как от прокаженного. Моргана не меняется в лице, когда длинное древко падает у ее черных туфель.
+
+«Я не приму победы, добытой черной магией!»Вы подхватываете копье, но уйти не успеваете: толпа вокруг расступается, и с трибун уже спускаются стражники.
+«Именем короля! Колдунья и ее сообщники — ни с места!»
+
+Вы получаете артефакт «Проклятое копье»."
+battle = SubResource("battle_guards")
+rewards = Array[ExtResource("reward_script")]([SubResource("reward_spear")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v3"]
+script = ExtResource("choice_script")
+choice_text = "Дать проклятый знак внимания"
+required_god = ExtResource("god_morgan")
+stat_check = SubResource("check_evasion")
+success_outcome = SubResource("out_v3_success")
+failure_outcome = SubResource("out_v3_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[resource]
+script = ExtResource("scene_script")
+scene_title = "Знак внимания"
+body_text = "Звук труб разносится над ристалищем. Вокруг длинного поля, разделенного деревянным барьером, тянутся трибуны: наверху — ложи под цветными навесами, внизу — тесные скамьи для простого люда. Вы с любопытством садитесь на простую скамью для зрителей из простонародья. Пахнет пылью, конским потом и жареными каштанами.
+Рыцари выезжают на поле один за другим. Блестят доспехи, развеваются плащи, кони бьют копытами. Каждый неспешно подъезжает к ложам и протягивает копье наверх. Знатные дамы, краснея и улыбаясь, повязывают на древко ленты, платки, перчатки. Публика встречает каждый знак одобрительным гулом.
+Последний рыцарь в серебристых доспехах не торопится к ложам. Он медленно проезжает вдоль барьера, словно ищет кого-то взглядом. Потом разворачивает коня и протягивает копье прямо к вашему ряду. Туда, где сидят простолюдины.
+Трибуны замолкают. Дамы в ложах переглядываются, кто-то прыскает в веер. Дворяне возмущенно перешептываются.
+
+Вы смотрите в молодое и дерзкое лицо всадника. Понял ли он, кто вы? Пытается выделиться из толпы? Просто дурак? Цветное древко зависло в воздухе перед вами, ожидая знака внимания."
+choices = [SubResource("choice_v1"), SubResource("choice_v2"), SubResource("choice_v3")]
