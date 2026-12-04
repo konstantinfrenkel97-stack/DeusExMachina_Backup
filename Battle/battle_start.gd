@@ -160,12 +160,6 @@ func _apply_battle_start_item_effects() -> void:
 			hero.active_effects.append({"stat": "damage", "value": 20, "duration": 1, "effect_id": "druidic_potion_of_strength", "source_ability": "Друидическое зелье силы"})
 
 func _apply_pending_mission_party_effects() -> void:
-	var majesty_delta: int = int(CombatManager.pending_mission_hero_majesty_delta)
-	if majesty_delta != 0:
-		for unit_value in _scene.heroes_team:
-			var hero: Combatant = unit_value as Combatant
-			if hero != null and hero.current_hp > 0:
-				hero.modify_majesty(majesty_delta)
 	var fantasy_delta: int = int(CombatManager.pending_mission_fantasy_delta)
 	if fantasy_delta != 0:
 		_scene.current_fantasy = clampi(_scene.current_fantasy + fantasy_delta, 0, _scene.max_fantasy)
@@ -184,11 +178,6 @@ func _apply_pending_mission_party_effects() -> void:
 			if enemy != null and enemy.current_hp > 0:
 				_apply_mission_buff(buff, enemy)
 	_apply_pending_mission_target_effects()
-	var strongest: Combatant = _get_strongest_attack_hero()
-	if strongest != null:
-		for buff in CombatManager.mission_strongest_hero_buffs:
-			if buff != null:
-				_apply_mission_buff(buff, strongest)
 	# Баффы на весь отряд, действующие до конца миссии (не очищаются здесь — применяются в каждом бою).
 	for buff in CombatManager.mission_team_buffs:
 		if buff == null:
@@ -225,7 +214,6 @@ func _apply_pending_mission_party_effects() -> void:
 			if buff != null:
 				_apply_mission_buff(buff, permanent_hero)
 	CombatManager.pending_mission_fantasy_delta = 0
-	CombatManager.pending_mission_hero_majesty_delta = 0
 	CombatManager.pending_mission_hero_buffs = []
 	CombatManager.pending_mission_enemy_buffs = []
 	CombatManager.pending_mission_target_effects = []
@@ -265,18 +253,6 @@ func _find_hero_by_resource_path(path: String) -> Combatant:
 		if hero != null and hero.source_resource_path == path:
 			return hero
 	return null
-
-func _get_strongest_attack_hero() -> Combatant:
-	var best: Combatant = null
-	var best_damage: int = -999999
-	for unit_value in _scene.heroes_team:
-		var hero: Combatant = unit_value as Combatant
-		if hero == null or hero.current_hp <= 0:
-			continue
-		if hero.damage > best_damage:
-			best = hero
-			best_damage = hero.damage
-	return best
 
 func _apply_modifier_list(mods: Array, team: Array) -> void:
 	for m in mods:

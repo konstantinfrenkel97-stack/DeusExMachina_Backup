@@ -46,10 +46,8 @@ func _reset() -> void:
 	CombatManager.pending_mission_target_effects = []
 	CombatManager.mission_team_buffs = []
 	CombatManager.mission_target_buffs = []
-	CombatManager.mission_strongest_hero_buffs = []
 	CombatManager.pending_location_immunities = []
 	CombatManager.pending_mission_fantasy_delta = 0
-	CombatManager.pending_mission_hero_majesty_delta = 0
 	CampaignState.permanent_god_buffs = {}
 	MissionState.hero_majesty = {}
 	MissionState.granted_rewards = []

@@ -13,14 +13,13 @@ var pending_enemy_modifiers: Array = []
 var pending_hero_modifiers: Array = []
 # Одноразовые эффекты сцен миссии, применяются в следующем бою после спавна отряда.
 var pending_mission_fantasy_delta: int = 0
-var pending_mission_hero_majesty_delta: int = 0
 var pending_mission_hero_buffs: Array = []
 var pending_mission_enemy_buffs: Array = []
 var pending_mission_target_effects: Array = []
 # Единая очередь иммунитетов локаций, выданных в миссии и ожидающих применения. Теги:
 # "desert"/"hell"/"island" — отряд не получает эффект соответствующей локации в СЛЕДУЮЩЕМ
 # бою целиком, независимо от того, в какой локации этот бой на самом деле произойдёт (как
-# и раньше с pending_desert_immunity/pending_hell_immunity/pending_island_immunity) —
+# и раньше) —
 # расходуются (и очищаются из этого массива) при старте следующего боя, см.
 # Battle/battle_start.gd::_apply_pending_mission_modifiers(). "helheim_fog" — пропуск одного
 # туманного раунда Хельхейма; в отличие от трёх тегов выше НЕ расходуется при старте боя —
@@ -42,8 +41,6 @@ var pending_restore_hero_hp_after_battle: bool = false
 var hero_hp_snapshot_before_battle: Dictionary = {}
 # Заклинание «Ром» в следующем бою бьёт не только выбранную цель, но и всю её команду.
 var pending_rum_spell_whole_team: bool = false
-# Эффекты, которые держатся до конца миссии и применяются в каждом бою.
-var mission_strongest_hero_buffs: Array = []
 # Баффы на весь отряд героев, до конца миссии (применяются в каждом бою). Array[BuffEntry].
 var mission_team_buffs: Array = []
 # Баффы на конкретных богов, до конца миссии (применяются в каждом бою, если бог жив).
@@ -76,7 +73,6 @@ func reset_mission():
 	pending_enemy_modifiers = []
 	pending_hero_modifiers = []
 	pending_mission_fantasy_delta = 0
-	pending_mission_hero_majesty_delta = 0
 	pending_mission_hero_buffs = []
 	pending_mission_enemy_buffs = []
 	pending_mission_target_effects = []
@@ -86,7 +82,6 @@ func reset_mission():
 	pending_restore_hero_hp_after_battle = false
 	hero_hp_snapshot_before_battle = {}
 	pending_rum_spell_whole_team = false
-	mission_strongest_hero_buffs = []
 	mission_team_buffs = []
 	mission_target_buffs = []
 	is_mission_battle = false
@@ -111,7 +106,6 @@ func clear_selection():
 	pending_enemy_modifiers = []
 	pending_hero_modifiers = []
 	pending_mission_fantasy_delta = 0
-	pending_mission_hero_majesty_delta = 0
 	pending_mission_hero_buffs = []
 	pending_mission_enemy_buffs = []
 	pending_mission_target_effects = []
@@ -121,7 +115,6 @@ func clear_selection():
 	pending_restore_hero_hp_after_battle = false
 	hero_hp_snapshot_before_battle = {}
 	pending_rum_spell_whole_team = false
-	mission_strongest_hero_buffs = []
 	mission_team_buffs = []
 	mission_target_buffs = []
 	selected_background = ""

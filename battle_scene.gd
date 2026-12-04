@@ -121,12 +121,15 @@ var _selected_spell: SpellResource = null
 ## Если true (см. CombatManager.pending_rum_spell_whole_team) — заклинание «Ром»
 ## в этом бою применяется не только к выбранной цели, но и ко всей её команде.
 var _rum_spell_whole_team_active: bool = false
-## Если true (см. CombatManager.pending_desert_immunity) — отряд героев не получает
+## Если true (тег "desert" в CombatManager.pending_location_immunities) — отряд героев не получает
 ## урон локации "Пустыня" в этом бою целиком (см. battle_locations.gd::_location_desert()).
 var desert_immune_this_battle: bool = false
-## Если true (см. CombatManager.pending_hell_immunity) — отряд героев не получает
+## Если true (тег "hell" в CombatManager.pending_location_immunities) — отряд героев не получает
 ## эффект локации "Ад" в этом бою целиком (см. battle_locations.gd::_location_hell()).
 var hell_immune_this_battle: bool = false
+## Если true (тег "island" в CombatManager.pending_location_immunities) — отряд героев не получает
+## эффект локации "Острова" в этом бою целиком (см. battle_locations.gd::_location_island()).
+var island_immune_this_battle: bool = false
 
 # ═══ Баннер названия способности/заклинания (крупный текст сверху экрана) ═══
 var _ability_banner: Label
