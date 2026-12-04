@@ -352,6 +352,18 @@ var _queued_before_battle := {}
 
 func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	stats.battles += 1
+	# состав боя: враги (HP/макс.) и баффы миссии на богах — для сверки со сценарием сцены
+	var en: Array = []
+	for e in scn.enemies_team:
+		if e != null: en.append("%s %d/%d" % [e.unit_name, e.current_hp, e.max_hp])
+	var hb := {}
+	for h in scn.heroes_team:
+		if h == null: continue
+		for ae in h.active_effects:
+			if ae is Dictionary and ae.get("source_ability", "") == "Заклинание":
+				var k := "%s%+d/%dх" % [ae.get("stat"), int(ae.get("value")), int(ae.get("duration"))]
+				hb[k] = int(hb.get(k, 0)) + 1
+	print("BATTLE %s | enemies=%s | hero_mission_buffs=%s" % [tag, en, hb])
 	# очереди одноразовых баффов должны быть израсходованы стартом боя
 	if not CombatManager.pending_mission_hero_buffs.is_empty() or not CombatManager.pending_mission_enemy_buffs.is_empty() or not CombatManager.pending_mission_target_effects.is_empty():
 		_f(tag + ": очереди «на следующий бой» не израсходованы при старте боя")
