@@ -7,6 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://bfu365plvlb5v" path="res://Main_characters/Lena/Lena_surprised.png" id="4_lct7u"]
 [ext_resource type="Texture2D" uid="uid://duogyyhwd3igs" path="res://Main_characters/Lena/Lena_sceptical.png" id="5_71s15"]
 [ext_resource type="Texture2D" uid="uid://bq5671vbp3ry4" path="res://Main_characters/Lena/Lena_smile_2.png" id="6_u6f0t"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_neutral.png" id="nem_lena_neutral"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sad.png" id="nem_lena_sad"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_scared.png" id="nem_lena_scared"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sceptical.png" id="nem_lena_sceptical"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_smile_1.png" id="nem_lena_smile"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_surprised.png" id="nem_lena_surprised"]
 
 [sub_resource type="Resource" id="Resource_shiva_line_2"]
 script = ExtResource("1_line")
@@ -65,7 +71,7 @@ required_mission_path = "res://Missions/Jungle/welcome_to_jungle.tres"
 script = ExtResource("2_choice")
 choice_id = "nemesis"
 choice_text = "Немезис"
-next_line_id = "Shiva_choices_1"
+next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Jungle/jungle_mission_3.tres"
 
 [sub_resource type="Resource" id="Resource_shiva_line_10"]
@@ -1174,9 +1180,297 @@ speaker_name = "Шива"
 text = "Не рад, что это реальность."
 next_line_id = "Shiva_choices_1"
 
+[sub_resource type="Resource" id="nemesis_line_1"]
+script = ExtResource("1_line")
+line_id = "nemesis_1"
+speaker_name = "Лена"
+text = "Король обезьян, да?"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_2"
+
+[sub_resource type="Resource" id="nemesis_line_2"]
+script = ExtResource("1_line")
+line_id = "nemesis_2"
+speaker_name = "Шива"
+text = "Ага."
+next_line_id = "nemesis_3"
+
+[sub_resource type="Resource" id="nemesis_line_3"]
+script = ExtResource("1_line")
+line_id = "nemesis_3"
+speaker_name = "Лена"
+text = "Не ожидала его встретить."
+sprite = ExtResource("nem_lena_surprised")
+next_line_id = "nemesis_4"
+
+[sub_resource type="Resource" id="nemesis_line_4"]
+script = ExtResource("1_line")
+line_id = "nemesis_4"
+speaker_name = "Шива"
+text = "Полагаю, ты знаешь мою позицию относительно ожиданий."
+next_line_id = "nemesis_5"
+
+[sub_resource type="Resource" id="nemesis_line_5"]
+script = ExtResource("1_line")
+line_id = "nemesis_5"
+speaker_name = "Лена"
+text = "Да, могу догадаться."
+sprite = ExtResource("nem_lena_smile")
+next_line_id = "nemesis_6"
+
+[sub_resource type="Resource" id="nemesis_line_6"]
+script = ExtResource("1_line")
+line_id = "nemesis_6"
+speaker_name = "Лена"
+text = "«Не пытайся угадать, доверься судьбе, и все вырулит в лучшем направлении»."
+sprite = ExtResource("nem_lena_smile")
+next_line_id = "nemesis_7"
+
+[sub_resource type="Resource" id="nemesis_line_7"]
+script = ExtResource("1_line")
+line_id = "nemesis_7"
+speaker_name = "Шива"
+text = "Последняя часть не обязательна, и голос вообще не похож."
+next_line_id = "nemesis_8"
+
+[sub_resource type="Resource" id="nemesis_line_8"]
+script = ExtResource("1_line")
+line_id = "nemesis_8"
+speaker_name = "Шива"
+text = "А так да. Обезьяна доставляет проблемы."
+next_line_id = "nemesis_9"
+
+[sub_resource type="Resource" id="nemesis_line_9"]
+script = ExtResource("1_line")
+line_id = "nemesis_9"
+speaker_name = "Лена"
+text = "Кажется, это мелочь по сравнению со всем остальным, что происходит."
+sprite = ExtResource("nem_lena_sceptical")
+next_line_id = "nemesis_10"
+
+[sub_resource type="Resource" id="nemesis_line_10"]
+script = ExtResource("1_line")
+line_id = "nemesis_10"
+speaker_name = "Шива"
+text = "Мудрость в том и кроется, что ты знаешь, какие мелочи имеют огромное значение."
+next_line_id = "nemesis_11"
+
+[sub_resource type="Resource" id="nemesis_line_11"]
+script = ExtResource("1_line")
+line_id = "nemesis_11"
+speaker_name = "Лена"
+text = "Скромно."
+sprite = ExtResource("nem_lena_sceptical")
+next_line_id = "nemesis_12"
+
+[sub_resource type="Resource" id="nemesis_line_12"]
+script = ExtResource("1_line")
+line_id = "nemesis_12"
+speaker_name = "Шива"
+text = "Ну слушай, я много работал над этим, могу позволить себе мелкое хвастовство."
+next_line_id = "nemesis_13"
+
+[sub_resource type="Resource" id="nemesis_line_13"]
+script = ExtResource("1_line")
+line_id = "nemesis_13"
+speaker_name = "Шива"
+text = "Одна бессмертная обезьяна — пустяк."
+next_line_id = "nemesis_14"
+
+[sub_resource type="Resource" id="nemesis_line_14"]
+script = ExtResource("1_line")
+line_id = "nemesis_14"
+speaker_name = "Шива"
+text = "Живой, который вычеркнул свое имя из книги смерти и обрел вечную жизнь, — катастрофа."
+next_line_id = "nemesis_15"
+
+[sub_resource type="Resource" id="nemesis_line_15"]
+script = ExtResource("1_line")
+line_id = "nemesis_15"
+speaker_name = "Шива"
+text = "Мир строится на законах. Фундаментальных законах."
+next_line_id = "nemesis_16"
+
+[sub_resource type="Resource" id="nemesis_line_16"]
+script = ExtResource("1_line")
+line_id = "nemesis_16"
+speaker_name = "Шива"
+text = "Нельзя, чтобы они были нарушены, а иначе…"
+next_line_id = "nemesis_17"
+
+[sub_resource type="Resource" id="nemesis_line_17"]
+script = ExtResource("1_line")
+line_id = "nemesis_17"
+speaker_name = "Лена"
+text = "Иначе?"
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_18"
+
+[sub_resource type="Resource" id="nemesis_line_18"]
+script = ExtResource("1_line")
+line_id = "nemesis_18"
+speaker_name = "Шива"
+text = "Все может перестать существовать."
+next_line_id = "nemesis_19"
+
+[sub_resource type="Resource" id="nemesis_line_19"]
+script = ExtResource("1_line")
+line_id = "nemesis_19"
+speaker_name = "Лена"
+text = "Я думала, вы верите, что нужно позволять миру самому решать свои проблемы."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_20"
+
+[sub_resource type="Resource" id="nemesis_line_20"]
+script = ExtResource("1_line")
+line_id = "nemesis_20"
+speaker_name = "Шива"
+text = "Он и решает."
+next_line_id = "nemesis_21"
+
+[sub_resource type="Resource" id="nemesis_line_21"]
+script = ExtResource("1_line")
+line_id = "nemesis_21"
+speaker_name = "Шива"
+text = "Кого посылает вселенная, если хочет что-то поменять?"
+next_line_id = "nemesis_22"
+
+[sub_resource type="Resource" id="nemesis_line_22"]
+script = ExtResource("1_line")
+line_id = "nemesis_22"
+speaker_name = "Лена"
+text = "Эм, ну… Богов?"
+sprite = ExtResource("nem_lena_surprised")
+next_line_id = "nemesis_23"
+
+[sub_resource type="Resource" id="nemesis_line_23"]
+script = ExtResource("1_line")
+line_id = "nemesis_23"
+speaker_name = "Шива"
+text = "Да."
+next_line_id = "nemesis_24"
+
+[sub_resource type="Resource" id="nemesis_line_24"]
+script = ExtResource("1_line")
+line_id = "nemesis_24"
+speaker_name = "Шива"
+text = "А мы кто?"
+next_line_id = "nemesis_25"
+
+[sub_resource type="Resource" id="nemesis_line_25"]
+script = ExtResource("1_line")
+line_id = "nemesis_25"
+speaker_name = "Лена"
+text = "Ну, вы бог, я человек."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_26"
+
+[sub_resource type="Resource" id="nemesis_line_26"]
+script = ExtResource("1_line")
+line_id = "nemesis_26"
+speaker_name = "Шива"
+text = "Считай как знаешь."
+next_line_id = "nemesis_27"
+
+[sub_resource type="Resource" id="nemesis_line_27"]
+script = ExtResource("1_line")
+line_id = "nemesis_27"
+speaker_name = "Шива"
+text = "Но то, что наши пути с Королем обезьян пересеклись, — не случайность."
+next_line_id = "nemesis_28"
+
+[sub_resource type="Resource" id="nemesis_line_28"]
+script = ExtResource("1_line")
+line_id = "nemesis_28"
+speaker_name = "Шива"
+text = "Вселенная хочет, чтобы я вмешался. И я отвечу на зов."
+next_line_id = "nemesis_29"
+
+[sub_resource type="Resource" id="nemesis_line_29"]
+script = ExtResource("1_line")
+line_id = "nemesis_29"
+speaker_name = "Лена"
+text = "Но он настолько опасен, что вселенная посылает вам запрос?"
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_30"
+
+[sub_resource type="Resource" id="nemesis_line_30"]
+script = ExtResource("1_line")
+line_id = "nemesis_30"
+speaker_name = "Шива"
+text = "Да."
+next_line_id = "nemesis_31"
+
+[sub_resource type="Resource" id="nemesis_line_31"]
+script = ExtResource("1_line")
+line_id = "nemesis_31"
+speaker_name = "Шива"
+text = "Скажи, что будет, если самые могучие из демонов сотрут свое имя и станут неубиваемыми?"
+next_line_id = "nemesis_32"
+
+[sub_resource type="Resource" id="nemesis_line_32"]
+script = ExtResource("1_line")
+line_id = "nemesis_32"
+speaker_name = "Шива"
+text = "Что, если все живые это сделают?"
+next_line_id = "nemesis_33"
+
+[sub_resource type="Resource" id="nemesis_line_33"]
+script = ExtResource("1_line")
+line_id = "nemesis_33"
+speaker_name = "Шива"
+text = "Что, если само понятие смерти перестанет существовать?"
+next_line_id = "nemesis_34"
+
+[sub_resource type="Resource" id="nemesis_line_34"]
+script = ExtResource("1_line")
+line_id = "nemesis_34"
+speaker_name = "Лена"
+text = "Я… Не могу себе представить такой мир."
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_35"
+
+[sub_resource type="Resource" id="nemesis_line_35"]
+script = ExtResource("1_line")
+line_id = "nemesis_35"
+speaker_name = "Лена"
+text = "Но что я точно могу сказать — этот мир точно не сможет нормально функционировать."
+sprite = ExtResource("nem_lena_sad")
+next_line_id = "nemesis_36"
+
+[sub_resource type="Resource" id="nemesis_line_36"]
+script = ExtResource("1_line")
+line_id = "nemesis_36"
+speaker_name = "Шива"
+text = "Вот то-то и оно."
+next_line_id = "nemesis_37"
+
+[sub_resource type="Resource" id="nemesis_line_37"]
+script = ExtResource("1_line")
+line_id = "nemesis_37"
+speaker_name = "Шива"
+text = "Мелочь, имеющая огромное значение. Камень, за которым следует лавина."
+next_line_id = "nemesis_38"
+
+[sub_resource type="Resource" id="nemesis_line_38"]
+script = ExtResource("1_line")
+line_id = "nemesis_38"
+speaker_name = "Лена"
+text = "Да, теперь я вижу."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_39"
+
+[sub_resource type="Resource" id="nemesis_line_39"]
+script = ExtResource("1_line")
+line_id = "nemesis_39"
+speaker_name = "Лена"
+text = "Хм…"
+sprite = ExtResource("nem_lena_sceptical")
+next_line_id = "Shiva_choices_1"
+
 [resource]
 script = ExtResource("3_dialogue")
 dialogue_id = "shiva_dialogue_1"
 dialogue_name = ""
 start_line_id = "intro_1"
-lines = Array[ExtResource("1_line")]([SubResource("Resource_shiva_line_2"), SubResource("Resource_shiva_line_3"), SubResource("Resource_shiva_line_4"), SubResource("Resource_shiva_line_10"), SubResource("Resource_shiva_line_11"), SubResource("Resource_shiva_line_12"), SubResource("Resource_shiva_line_13"), SubResource("Resource_shiva_line_14"), SubResource("Resource_shiva_line_15"), SubResource("Resource_shiva_line_16"), SubResource("Resource_shiva_line_17"), SubResource("Resource_shiva_line_18"), SubResource("Resource_shiva_line_19"), SubResource("Resource_shiva_line_20"), SubResource("Resource_shiva_line_21"), SubResource("Resource_shiva_line_22"), SubResource("Resource_shiva_line_23"), SubResource("Resource_shiva_line_24"), SubResource("Resource_shiva_line_25"), SubResource("Resource_shiva_line_26"), SubResource("Resource_shiva_line_27"), SubResource("Resource_shiva_line_28"), SubResource("Resource_shiva_line_29"), SubResource("Resource_shiva_line_30"), SubResource("Resource_shiva_line_31"), SubResource("Resource_shiva_line_32"), SubResource("Resource_shiva_line_33"), SubResource("Resource_shiva_line_34"), SubResource("Resource_shiva_line_35"), SubResource("Resource_shiva_line_38"), SubResource("Resource_shiva_line_39"), SubResource("Resource_shiva_line_40"), SubResource("Resource_shiva_line_41"), SubResource("Resource_shiva_line_42"), SubResource("Resource_shiva_line_43"), SubResource("Resource_shiva_line_44"), SubResource("Resource_shiva_line_45"), SubResource("Resource_shiva_line_46"), SubResource("Resource_shiva_line_47"), SubResource("Resource_shiva_line_48"), SubResource("Resource_shiva_line_49"), SubResource("Resource_shiva_line_50"), SubResource("Resource_shiva_line_51"), SubResource("Resource_shiva_line_52"), SubResource("Resource_shiva_line_53"), SubResource("Resource_shiva_line_54"), SubResource("Resource_shiva_line_55"), SubResource("Resource_shiva_line_56"), SubResource("Resource_shiva_line_57"), SubResource("Resource_shiva_line_58"), SubResource("Resource_shiva_line_59"), SubResource("Resource_shiva_line_60"), SubResource("Resource_shiva_line_61"), SubResource("Resource_shiva_line_62"), SubResource("Resource_shiva_line_63"), SubResource("Resource_shiva_line_64"), SubResource("Resource_shiva_line_65"), SubResource("Resource_shiva_line_66"), SubResource("Resource_shiva_line_67"), SubResource("Resource_shiva_line_68"), SubResource("Resource_shiva_line_69"), SubResource("Resource_shiva_line_70"), SubResource("Resource_shiva_line_71"), SubResource("Resource_shiva_line_72"), SubResource("Resource_shiva_line_73"), SubResource("Resource_shiva_line_74"), SubResource("Resource_shiva_line_75"), SubResource("Resource_shiva_line_76"), SubResource("Resource_shiva_line_77"), SubResource("Resource_shiva_line_78"), SubResource("Resource_shiva_line_79"), SubResource("Resource_shiva_line_80"), SubResource("Resource_shiva_line_81"), SubResource("Resource_shiva_line_82"), SubResource("Resource_shiva_line_83"), SubResource("Resource_shiva_line_84"), SubResource("Resource_shiva_line_85"), SubResource("Resource_shiva_line_86"), SubResource("Resource_shiva_line_87"), SubResource("Resource_shiva_line_88"), SubResource("Resource_shiva_line_89"), SubResource("Resource_shiva_line_90"), SubResource("Resource_shiva_line_91"), SubResource("Resource_shiva_line_92"), SubResource("Resource_shiva_line_93"), SubResource("Resource_shiva_line_94"), SubResource("Resource_shiva_line_95"), SubResource("Resource_shiva_line_96"), SubResource("Resource_shiva_line_97"), SubResource("Resource_shiva_line_98"), SubResource("Resource_shiva_line_99"), SubResource("Resource_shiva_line_100"), SubResource("Resource_shiva_line_101"), SubResource("Resource_shiva_line_102"), SubResource("Resource_shiva_line_103"), SubResource("Resource_shiva_line_104"), SubResource("Resource_shiva_line_105"), SubResource("Resource_shiva_line_106"), SubResource("Resource_shiva_line_107"), SubResource("Resource_shiva_line_108"), SubResource("Resource_shiva_line_109"), SubResource("Resource_shiva_line_110"), SubResource("Resource_shiva_line_111"), SubResource("Resource_shiva_line_112"), SubResource("Resource_shiva_line_113"), SubResource("Resource_shiva_line_114"), SubResource("Resource_shiva_line_115"), SubResource("Resource_shiva_line_116"), SubResource("Resource_shiva_line_117"), SubResource("Resource_shiva_line_118"), SubResource("Resource_shiva_line_119"), SubResource("Resource_shiva_line_120"), SubResource("Resource_shiva_line_121"), SubResource("Resource_shiva_line_122"), SubResource("Resource_shiva_line_123"), SubResource("Resource_shiva_line_124"), SubResource("Resource_shiva_line_125"), SubResource("Resource_shiva_line_126"), SubResource("Resource_shiva_line_127"), SubResource("Resource_shiva_line_128"), SubResource("Resource_shiva_line_129"), SubResource("Resource_shiva_line_130"), SubResource("Resource_shiva_line_131"), SubResource("Resource_shiva_line_132"), SubResource("Resource_shiva_line_133"), SubResource("Resource_shiva_line_134"), SubResource("Resource_shiva_line_135"), SubResource("Resource_shiva_line_136"), SubResource("Resource_shiva_line_137"), SubResource("Resource_shiva_line_138"), SubResource("Resource_shiva_line_139"), SubResource("Resource_shiva_line_140"), SubResource("Resource_shiva_line_141"), SubResource("Resource_shiva_line_142"), SubResource("Resource_shiva_line_143"), SubResource("Resource_shiva_line_144"), SubResource("Resource_shiva_line_145"), SubResource("Resource_shiva_line_146"), SubResource("Resource_shiva_line_147"), SubResource("Resource_shiva_line_148"), SubResource("Resource_shiva_line_149"), SubResource("Resource_shiva_line_150"), SubResource("Resource_shiva_line_151"), SubResource("Resource_shiva_line_152"), SubResource("Resource_shiva_line_153"), SubResource("Resource_shiva_line_154"), SubResource("Resource_shiva_line_155"), SubResource("Resource_shiva_line_156"), SubResource("Resource_shiva_line_157"), SubResource("Resource_shiva_line_158"), SubResource("Resource_shiva_line_159"), SubResource("Resource_shiva_line_160")])
+lines = Array[ExtResource("1_line")]([SubResource("Resource_shiva_line_2"), SubResource("Resource_shiva_line_3"), SubResource("Resource_shiva_line_4"), SubResource("Resource_shiva_line_10"), SubResource("Resource_shiva_line_11"), SubResource("Resource_shiva_line_12"), SubResource("Resource_shiva_line_13"), SubResource("Resource_shiva_line_14"), SubResource("Resource_shiva_line_15"), SubResource("Resource_shiva_line_16"), SubResource("Resource_shiva_line_17"), SubResource("Resource_shiva_line_18"), SubResource("Resource_shiva_line_19"), SubResource("Resource_shiva_line_20"), SubResource("Resource_shiva_line_21"), SubResource("Resource_shiva_line_22"), SubResource("Resource_shiva_line_23"), SubResource("Resource_shiva_line_24"), SubResource("Resource_shiva_line_25"), SubResource("Resource_shiva_line_26"), SubResource("Resource_shiva_line_27"), SubResource("Resource_shiva_line_28"), SubResource("Resource_shiva_line_29"), SubResource("Resource_shiva_line_30"), SubResource("Resource_shiva_line_31"), SubResource("Resource_shiva_line_32"), SubResource("Resource_shiva_line_33"), SubResource("Resource_shiva_line_34"), SubResource("Resource_shiva_line_35"), SubResource("Resource_shiva_line_38"), SubResource("Resource_shiva_line_39"), SubResource("Resource_shiva_line_40"), SubResource("Resource_shiva_line_41"), SubResource("Resource_shiva_line_42"), SubResource("Resource_shiva_line_43"), SubResource("Resource_shiva_line_44"), SubResource("Resource_shiva_line_45"), SubResource("Resource_shiva_line_46"), SubResource("Resource_shiva_line_47"), SubResource("Resource_shiva_line_48"), SubResource("Resource_shiva_line_49"), SubResource("Resource_shiva_line_50"), SubResource("Resource_shiva_line_51"), SubResource("Resource_shiva_line_52"), SubResource("Resource_shiva_line_53"), SubResource("Resource_shiva_line_54"), SubResource("Resource_shiva_line_55"), SubResource("Resource_shiva_line_56"), SubResource("Resource_shiva_line_57"), SubResource("Resource_shiva_line_58"), SubResource("Resource_shiva_line_59"), SubResource("Resource_shiva_line_60"), SubResource("Resource_shiva_line_61"), SubResource("Resource_shiva_line_62"), SubResource("Resource_shiva_line_63"), SubResource("Resource_shiva_line_64"), SubResource("Resource_shiva_line_65"), SubResource("Resource_shiva_line_66"), SubResource("Resource_shiva_line_67"), SubResource("Resource_shiva_line_68"), SubResource("Resource_shiva_line_69"), SubResource("Resource_shiva_line_70"), SubResource("Resource_shiva_line_71"), SubResource("Resource_shiva_line_72"), SubResource("Resource_shiva_line_73"), SubResource("Resource_shiva_line_74"), SubResource("Resource_shiva_line_75"), SubResource("Resource_shiva_line_76"), SubResource("Resource_shiva_line_77"), SubResource("Resource_shiva_line_78"), SubResource("Resource_shiva_line_79"), SubResource("Resource_shiva_line_80"), SubResource("Resource_shiva_line_81"), SubResource("Resource_shiva_line_82"), SubResource("Resource_shiva_line_83"), SubResource("Resource_shiva_line_84"), SubResource("Resource_shiva_line_85"), SubResource("Resource_shiva_line_86"), SubResource("Resource_shiva_line_87"), SubResource("Resource_shiva_line_88"), SubResource("Resource_shiva_line_89"), SubResource("Resource_shiva_line_90"), SubResource("Resource_shiva_line_91"), SubResource("Resource_shiva_line_92"), SubResource("Resource_shiva_line_93"), SubResource("Resource_shiva_line_94"), SubResource("Resource_shiva_line_95"), SubResource("Resource_shiva_line_96"), SubResource("Resource_shiva_line_97"), SubResource("Resource_shiva_line_98"), SubResource("Resource_shiva_line_99"), SubResource("Resource_shiva_line_100"), SubResource("Resource_shiva_line_101"), SubResource("Resource_shiva_line_102"), SubResource("Resource_shiva_line_103"), SubResource("Resource_shiva_line_104"), SubResource("Resource_shiva_line_105"), SubResource("Resource_shiva_line_106"), SubResource("Resource_shiva_line_107"), SubResource("Resource_shiva_line_108"), SubResource("Resource_shiva_line_109"), SubResource("Resource_shiva_line_110"), SubResource("Resource_shiva_line_111"), SubResource("Resource_shiva_line_112"), SubResource("Resource_shiva_line_113"), SubResource("Resource_shiva_line_114"), SubResource("Resource_shiva_line_115"), SubResource("Resource_shiva_line_116"), SubResource("Resource_shiva_line_117"), SubResource("Resource_shiva_line_118"), SubResource("Resource_shiva_line_119"), SubResource("Resource_shiva_line_120"), SubResource("Resource_shiva_line_121"), SubResource("Resource_shiva_line_122"), SubResource("Resource_shiva_line_123"), SubResource("Resource_shiva_line_124"), SubResource("Resource_shiva_line_125"), SubResource("Resource_shiva_line_126"), SubResource("Resource_shiva_line_127"), SubResource("Resource_shiva_line_128"), SubResource("Resource_shiva_line_129"), SubResource("Resource_shiva_line_130"), SubResource("Resource_shiva_line_131"), SubResource("Resource_shiva_line_132"), SubResource("Resource_shiva_line_133"), SubResource("Resource_shiva_line_134"), SubResource("Resource_shiva_line_135"), SubResource("Resource_shiva_line_136"), SubResource("Resource_shiva_line_137"), SubResource("Resource_shiva_line_138"), SubResource("Resource_shiva_line_139"), SubResource("Resource_shiva_line_140"), SubResource("Resource_shiva_line_141"), SubResource("Resource_shiva_line_142"), SubResource("Resource_shiva_line_143"), SubResource("Resource_shiva_line_144"), SubResource("Resource_shiva_line_145"), SubResource("Resource_shiva_line_146"), SubResource("Resource_shiva_line_147"), SubResource("Resource_shiva_line_148"), SubResource("Resource_shiva_line_149"), SubResource("Resource_shiva_line_150"), SubResource("Resource_shiva_line_151"), SubResource("Resource_shiva_line_152"), SubResource("Resource_shiva_line_153"), SubResource("Resource_shiva_line_154"), SubResource("Resource_shiva_line_155"), SubResource("Resource_shiva_line_156"), SubResource("Resource_shiva_line_157"), SubResource("Resource_shiva_line_158"), SubResource("Resource_shiva_line_159"), SubResource("Resource_shiva_line_160"), SubResource("nemesis_line_1"), SubResource("nemesis_line_2"), SubResource("nemesis_line_3"), SubResource("nemesis_line_4"), SubResource("nemesis_line_5"), SubResource("nemesis_line_6"), SubResource("nemesis_line_7"), SubResource("nemesis_line_8"), SubResource("nemesis_line_9"), SubResource("nemesis_line_10"), SubResource("nemesis_line_11"), SubResource("nemesis_line_12"), SubResource("nemesis_line_13"), SubResource("nemesis_line_14"), SubResource("nemesis_line_15"), SubResource("nemesis_line_16"), SubResource("nemesis_line_17"), SubResource("nemesis_line_18"), SubResource("nemesis_line_19"), SubResource("nemesis_line_20"), SubResource("nemesis_line_21"), SubResource("nemesis_line_22"), SubResource("nemesis_line_23"), SubResource("nemesis_line_24"), SubResource("nemesis_line_25"), SubResource("nemesis_line_26"), SubResource("nemesis_line_27"), SubResource("nemesis_line_28"), SubResource("nemesis_line_29"), SubResource("nemesis_line_30"), SubResource("nemesis_line_31"), SubResource("nemesis_line_32"), SubResource("nemesis_line_33"), SubResource("nemesis_line_34"), SubResource("nemesis_line_35"), SubResource("nemesis_line_36"), SubResource("nemesis_line_37"), SubResource("nemesis_line_38"), SubResource("nemesis_line_39")])
