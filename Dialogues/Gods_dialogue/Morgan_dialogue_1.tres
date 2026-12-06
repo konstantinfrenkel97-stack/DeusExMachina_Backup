@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://duogyyhwd3igs" path="res://Main_characters/Lena/Lena_sceptical.png" id="5_505pr"]
 [ext_resource type="Texture2D" uid="uid://bq5671vbp3ry4" path="res://Main_characters/Lena/Lena_smile_2.png" id="6_k22ci"]
 [ext_resource type="Texture2D" uid="uid://c41xe23xeeys3" path="res://Main_characters/Lena/Lena_sad.png" id="7_wkhb7"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_neutral.png" id="nem_lena_neutral"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sad.png" id="nem_lena_sad"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_scared.png" id="nem_lena_scared"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_smile_1.png" id="nem_lena_smile"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_surprised.png" id="nem_lena_surprised"]
 
 [sub_resource type="Resource" id="Resource_morgan_line_2"]
 script = ExtResource("1_line")
@@ -66,7 +71,7 @@ required_mission_path = "res://Missions/Castle/welcome_to_castle.tres"
 script = ExtResource("2_choice")
 choice_id = "nemesis"
 choice_text = "Немезис"
-next_line_id = "Morgan_choices_1"
+next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Castle/castle_mission_3.tres"
 
 [sub_resource type="Resource" id="Resource_morgan_line_10"]
@@ -980,9 +985,338 @@ text = "Ладно, не лезу."
 sprite = ExtResource("3_6vq1d")
 next_line_id = "Morgan_choices_1"
 
+[sub_resource type="Resource" id="nemesis_line_1"]
+script = ExtResource("1_line")
+line_id = "nemesis_1"
+speaker_name = "Моргана"
+text = "…"
+next_line_id = "nemesis_2"
+
+[sub_resource type="Resource" id="nemesis_line_2"]
+script = ExtResource("1_line")
+line_id = "nemesis_2"
+speaker_name = "Лена"
+text = "…"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_3"
+
+[sub_resource type="Resource" id="nemesis_line_3"]
+script = ExtResource("1_line")
+line_id = "nemesis_3"
+speaker_name = "Моргана"
+text = "…"
+next_line_id = "nemesis_4"
+
+[sub_resource type="Resource" id="nemesis_line_4"]
+script = ExtResource("1_line")
+line_id = "nemesis_4"
+speaker_name = "Лена"
+text = "…"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_5"
+
+[sub_resource type="Resource" id="nemesis_line_5"]
+script = ExtResource("1_line")
+line_id = "nemesis_5"
+speaker_name = "Моргана"
+text = "Ну давай, спрашивай уже."
+next_line_id = "nemesis_6"
+
+[sub_resource type="Resource" id="nemesis_line_6"]
+script = ExtResource("1_line")
+line_id = "nemesis_6"
+speaker_name = "Лена"
+text = "Король Артур…"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_7"
+
+[sub_resource type="Resource" id="nemesis_line_7"]
+script = ExtResource("1_line")
+line_id = "nemesis_7"
+speaker_name = "Моргана"
+text = "Помнишь, я говорила «спрашивай»?"
+next_line_id = "nemesis_8"
+
+[sub_resource type="Resource" id="nemesis_line_8"]
+script = ExtResource("1_line")
+line_id = "nemesis_8"
+speaker_name = "Лена"
+text = "Да, только что."
+sprite = ExtResource("nem_lena_surprised")
+next_line_id = "nemesis_9"
+
+[sub_resource type="Resource" id="nemesis_line_9"]
+script = ExtResource("1_line")
+line_id = "nemesis_9"
+speaker_name = "Моргана"
+text = "Беру свои слова назад."
+next_line_id = "nemesis_10"
+
+[sub_resource type="Resource" id="nemesis_line_10"]
+script = ExtResource("1_line")
+line_id = "nemesis_10"
+speaker_name = "Лена"
+text = "Но это важно."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_11"
+
+[sub_resource type="Resource" id="nemesis_line_11"]
+script = ExtResource("1_line")
+line_id = "nemesis_11"
+speaker_name = "Моргана"
+text = "Не вижу, с чего бы."
+next_line_id = "nemesis_12"
+
+[sub_resource type="Resource" id="nemesis_line_12"]
+script = ExtResource("1_line")
+line_id = "nemesis_12"
+speaker_name = "Лена"
+text = "Он сильный враг. Один из самых сильных, кого мы здесь встречали."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_13"
+
+[sub_resource type="Resource" id="nemesis_line_13"]
+script = ExtResource("1_line")
+line_id = "nemesis_13"
+speaker_name = "Лена"
+text = "Ему подчиняются рыцари Круглого стола и меч Экскалибур."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_14"
+
+[sub_resource type="Resource" id="nemesis_line_14"]
+script = ExtResource("1_line")
+line_id = "nemesis_14"
+speaker_name = "Лена"
+text = "Мы не сможем долго избегать столкновения."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_15"
+
+[sub_resource type="Resource" id="nemesis_line_15"]
+script = ExtResource("1_line")
+line_id = "nemesis_15"
+speaker_name = "Моргана"
+text = "Если ты беспокоишься о том, что моя рука дрогнет во время боя, то не беспокойся."
+next_line_id = "nemesis_16"
+
+[sub_resource type="Resource" id="nemesis_line_16"]
+script = ExtResource("1_line")
+line_id = "nemesis_16"
+speaker_name = "Моргана"
+text = "Кровные узы для меня ничего не значат."
+next_line_id = "nemesis_17"
+
+[sub_resource type="Resource" id="nemesis_line_17"]
+script = ExtResource("1_line")
+line_id = "nemesis_17"
+speaker_name = "Моргана"
+text = "Я устраню брата, как любого другого, кто стоит на пути."
+next_line_id = "nemesis_18"
+
+[sub_resource type="Resource" id="nemesis_line_18"]
+script = ExtResource("1_line")
+line_id = "nemesis_18"
+speaker_name = "Лена"
+text = "Но… Он брат для вас только по крови?"
+sprite = ExtResource("nem_lena_sad")
+next_line_id = "nemesis_19"
+
+[sub_resource type="Resource" id="nemesis_line_19"]
+script = ExtResource("1_line")
+line_id = "nemesis_19"
+speaker_name = "Моргана"
+text = "…"
+next_line_id = "nemesis_20"
+
+[sub_resource type="Resource" id="nemesis_line_20"]
+script = ExtResource("1_line")
+line_id = "nemesis_20"
+speaker_name = "Лена"
+text = "Вы разве не были близки в детстве?"
+sprite = ExtResource("nem_lena_sad")
+next_line_id = "nemesis_21"
+
+[sub_resource type="Resource" id="nemesis_line_21"]
+script = ExtResource("1_line")
+line_id = "nemesis_21"
+speaker_name = "Моргана"
+text = "…"
+next_line_id = "nemesis_22"
+
+[sub_resource type="Resource" id="nemesis_line_22"]
+script = ExtResource("1_line")
+line_id = "nemesis_22"
+speaker_name = "Моргана"
+text = "Чего ты хочешь?"
+next_line_id = "nemesis_23"
+
+[sub_resource type="Resource" id="nemesis_line_23"]
+script = ExtResource("1_line")
+line_id = "nemesis_23"
+speaker_name = "Моргана"
+text = "Как я и сказала, я сделаю то, что необходимо, даже если это некрасиво. Даже если мне это не нравится."
+next_line_id = "nemesis_24"
+
+[sub_resource type="Resource" id="nemesis_line_24"]
+script = ExtResource("1_line")
+line_id = "nemesis_24"
+speaker_name = "Моргана"
+text = "Я делала так всю жизнь."
+next_line_id = "nemesis_25"
+
+[sub_resource type="Resource" id="nemesis_line_25"]
+script = ExtResource("1_line")
+line_id = "nemesis_25"
+speaker_name = "Моргана"
+text = "И не тебе спрашивать у меня, готова ли я поступиться собственными чувствами ради дела!"
+next_line_id = "nemesis_26"
+
+[sub_resource type="Resource" id="nemesis_line_26"]
+script = ExtResource("1_line")
+line_id = "nemesis_26"
+speaker_name = "Лена"
+text = "Нет, я…"
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_27"
+
+[sub_resource type="Resource" id="nemesis_line_27"]
+script = ExtResource("1_line")
+line_id = "nemesis_27"
+speaker_name = "Лена"
+text = "За вас переживаю?"
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_28"
+
+[sub_resource type="Resource" id="nemesis_line_28"]
+script = ExtResource("1_line")
+line_id = "nemesis_28"
+speaker_name = "Моргана"
+text = "За меня?"
+next_line_id = "nemesis_29"
+
+[sub_resource type="Resource" id="nemesis_line_29"]
+script = ExtResource("1_line")
+line_id = "nemesis_29"
+speaker_name = "Лена"
+text = "Конечно."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_30"
+
+[sub_resource type="Resource" id="nemesis_line_30"]
+script = ExtResource("1_line")
+line_id = "nemesis_30"
+speaker_name = "Лена"
+text = "Я знаю, что вы сможете."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_31"
+
+[sub_resource type="Resource" id="nemesis_line_31"]
+script = ExtResource("1_line")
+line_id = "nemesis_31"
+speaker_name = "Лена"
+text = "Но убить важного для себя человека…"
+sprite = ExtResource("nem_lena_sad")
+next_line_id = "nemesis_32"
+
+[sub_resource type="Resource" id="nemesis_line_32"]
+script = ExtResource("1_line")
+line_id = "nemesis_32"
+speaker_name = "Лена"
+text = "Я не хочу, чтобы вы проходили через это."
+sprite = ExtResource("nem_lena_sad")
+next_line_id = "nemesis_33"
+
+[sub_resource type="Resource" id="nemesis_line_33"]
+script = ExtResource("1_line")
+line_id = "nemesis_33"
+speaker_name = "Моргана"
+text = "…"
+next_line_id = "nemesis_34"
+
+[sub_resource type="Resource" id="nemesis_line_34"]
+script = ExtResource("1_line")
+line_id = "nemesis_34"
+speaker_name = "Моргана"
+text = "Мы не были с ним так уж близки, знаешь ли."
+next_line_id = "nemesis_35"
+
+[sub_resource type="Resource" id="nemesis_line_35"]
+script = ExtResource("1_line")
+line_id = "nemesis_35"
+speaker_name = "Лена"
+text = "Да, но все же."
+sprite = ExtResource("nem_lena_sad")
+next_line_id = "nemesis_36"
+
+[sub_resource type="Resource" id="nemesis_line_36"]
+script = ExtResource("1_line")
+line_id = "nemesis_36"
+speaker_name = "Моргана"
+text = "Есть предложения?"
+next_line_id = "nemesis_37"
+
+[sub_resource type="Resource" id="nemesis_line_37"]
+script = ExtResource("1_line")
+line_id = "nemesis_37"
+speaker_name = "Лена"
+text = "Когда мы с ним встретимся в бою…"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_38"
+
+[sub_resource type="Resource" id="nemesis_line_38"]
+script = ExtResource("1_line")
+line_id = "nemesis_38"
+speaker_name = "Лена"
+text = "Можете хотя бы попробовать поговорить с ним?"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_39"
+
+[sub_resource type="Resource" id="nemesis_line_39"]
+script = ExtResource("1_line")
+line_id = "nemesis_39"
+speaker_name = "Моргана"
+text = "…"
+next_line_id = "nemesis_40"
+
+[sub_resource type="Resource" id="nemesis_line_40"]
+script = ExtResource("1_line")
+line_id = "nemesis_40"
+speaker_name = "Моргана"
+text = "Да, могу."
+next_line_id = "nemesis_41"
+
+[sub_resource type="Resource" id="nemesis_line_41"]
+script = ExtResource("1_line")
+line_id = "nemesis_41"
+speaker_name = "Лена"
+text = "Ох, спасибо вам большое!"
+sprite = ExtResource("nem_lena_smile")
+next_line_id = "nemesis_42"
+
+[sub_resource type="Resource" id="nemesis_line_42"]
+script = ExtResource("1_line")
+line_id = "nemesis_42"
+speaker_name = "Моргана"
+text = "Ты-то меня за что благодаришь? Вроде для моей же пользы об этом просишь."
+next_line_id = "nemesis_43"
+
+[sub_resource type="Resource" id="nemesis_line_43"]
+script = ExtResource("1_line")
+line_id = "nemesis_43"
+speaker_name = "Лена"
+text = "Я рада, что вы согласились!"
+sprite = ExtResource("nem_lena_smile")
+next_line_id = "nemesis_44"
+
+[sub_resource type="Resource" id="nemesis_line_44"]
+script = ExtResource("1_line")
+line_id = "nemesis_44"
+speaker_name = "Моргана"
+text = "Ладно, иди уже."
+next_line_id = "Morgan_choices_1"
+
 [resource]
 script = ExtResource("3_dialogue")
 dialogue_id = "morgan_dialogue_1"
 dialogue_name = ""
 start_line_id = "intro_1"
-lines = Array[ExtResource("1_line")]([SubResource("Resource_morgan_line_2"), SubResource("Resource_morgan_line_3"), SubResource("Resource_morgan_line_4"), SubResource("Resource_morgan_line_10"), SubResource("Resource_morgan_line_11"), SubResource("Resource_morgan_line_12"), SubResource("Resource_morgan_line_13"), SubResource("Resource_morgan_line_14"), SubResource("Resource_morgan_line_15"), SubResource("Resource_morgan_line_16"), SubResource("Resource_morgan_line_17"), SubResource("Resource_morgan_line_18"), SubResource("Resource_morgan_line_19"), SubResource("Resource_morgan_line_20"), SubResource("Resource_morgan_line_21"), SubResource("Resource_morgan_line_22"), SubResource("Resource_morgan_line_23"), SubResource("Resource_morgan_line_24"), SubResource("Resource_morgan_line_27"), SubResource("Resource_morgan_line_28"), SubResource("Resource_morgan_line_29"), SubResource("Resource_morgan_line_30"), SubResource("Resource_morgan_line_31"), SubResource("Resource_morgan_line_32"), SubResource("Resource_morgan_line_33"), SubResource("Resource_morgan_line_34"), SubResource("Resource_morgan_line_35"), SubResource("Resource_morgan_line_36"), SubResource("Resource_morgan_line_37"), SubResource("Resource_morgan_line_38"), SubResource("Resource_morgan_line_39"), SubResource("Resource_morgan_line_40"), SubResource("Resource_morgan_line_41"), SubResource("Resource_morgan_line_42"), SubResource("Resource_morgan_line_43"), SubResource("Resource_morgan_line_44"), SubResource("Resource_morgan_line_45"), SubResource("Resource_morgan_line_46"), SubResource("Resource_morgan_line_47"), SubResource("Resource_morgan_line_48"), SubResource("Resource_morgan_line_49"), SubResource("Resource_morgan_line_50"), SubResource("Resource_morgan_line_51"), SubResource("Resource_morgan_line_52"), SubResource("Resource_morgan_line_53"), SubResource("Resource_morgan_line_54"), SubResource("Resource_morgan_line_55"), SubResource("Resource_morgan_line_56"), SubResource("Resource_morgan_line_57"), SubResource("Resource_morgan_line_58"), SubResource("Resource_morgan_line_59"), SubResource("Resource_morgan_line_60"), SubResource("Resource_morgan_line_61"), SubResource("Resource_morgan_line_62"), SubResource("Resource_morgan_line_63"), SubResource("Resource_morgan_line_64"), SubResource("Resource_morgan_line_65"), SubResource("Resource_morgan_line_66"), SubResource("Resource_morgan_line_67"), SubResource("Resource_morgan_line_68"), SubResource("Resource_morgan_line_69"), SubResource("Resource_morgan_line_70"), SubResource("Resource_morgan_line_71"), SubResource("Resource_morgan_line_72"), SubResource("Resource_morgan_line_73"), SubResource("Resource_morgan_line_74"), SubResource("Resource_morgan_line_75"), SubResource("Resource_morgan_line_76"), SubResource("Resource_morgan_line_77"), SubResource("Resource_morgan_line_78"), SubResource("Resource_morgan_line_79"), SubResource("Resource_morgan_line_80"), SubResource("Resource_morgan_line_81"), SubResource("Resource_morgan_line_82"), SubResource("Resource_morgan_line_83"), SubResource("Resource_morgan_line_84"), SubResource("Resource_morgan_line_85"), SubResource("Resource_morgan_line_86"), SubResource("Resource_morgan_line_87"), SubResource("Resource_morgan_line_88"), SubResource("Resource_morgan_line_89"), SubResource("Resource_morgan_line_90"), SubResource("Resource_morgan_line_91"), SubResource("Resource_morgan_line_92"), SubResource("Resource_morgan_line_93"), SubResource("Resource_morgan_line_94"), SubResource("Resource_morgan_line_95"), SubResource("Resource_morgan_line_96"), SubResource("Resource_morgan_line_97"), SubResource("Resource_morgan_line_98"), SubResource("Resource_morgan_line_99"), SubResource("Resource_morgan_line_100"), SubResource("Resource_morgan_line_101"), SubResource("Resource_morgan_line_102"), SubResource("Resource_morgan_line_103"), SubResource("Resource_morgan_line_104"), SubResource("Resource_morgan_line_105"), SubResource("Resource_morgan_line_106"), SubResource("Resource_morgan_line_107"), SubResource("Resource_morgan_line_108"), SubResource("Resource_morgan_line_109"), SubResource("Resource_morgan_line_110"), SubResource("Resource_morgan_line_111"), SubResource("Resource_morgan_line_112"), SubResource("Resource_morgan_line_113"), SubResource("Resource_morgan_line_114"), SubResource("Resource_morgan_line_115"), SubResource("Resource_morgan_line_116"), SubResource("Resource_morgan_line_117"), SubResource("Resource_morgan_line_118"), SubResource("Resource_morgan_line_119"), SubResource("Resource_morgan_line_120"), SubResource("Resource_morgan_line_121"), SubResource("Resource_morgan_line_122"), SubResource("Resource_morgan_line_123"), SubResource("Resource_morgan_line_124"), SubResource("Resource_morgan_line_125"), SubResource("Resource_morgan_line_126"), SubResource("Resource_morgan_line_127"), SubResource("Resource_morgan_line_128"), SubResource("Resource_morgan_line_129"), SubResource("Resource_morgan_line_130"), SubResource("Resource_morgan_line_131"), SubResource("Resource_morgan_line_132")])
+lines = Array[ExtResource("1_line")]([SubResource("Resource_morgan_line_2"), SubResource("Resource_morgan_line_3"), SubResource("Resource_morgan_line_4"), SubResource("Resource_morgan_line_10"), SubResource("Resource_morgan_line_11"), SubResource("Resource_morgan_line_12"), SubResource("Resource_morgan_line_13"), SubResource("Resource_morgan_line_14"), SubResource("Resource_morgan_line_15"), SubResource("Resource_morgan_line_16"), SubResource("Resource_morgan_line_17"), SubResource("Resource_morgan_line_18"), SubResource("Resource_morgan_line_19"), SubResource("Resource_morgan_line_20"), SubResource("Resource_morgan_line_21"), SubResource("Resource_morgan_line_22"), SubResource("Resource_morgan_line_23"), SubResource("Resource_morgan_line_24"), SubResource("Resource_morgan_line_27"), SubResource("Resource_morgan_line_28"), SubResource("Resource_morgan_line_29"), SubResource("Resource_morgan_line_30"), SubResource("Resource_morgan_line_31"), SubResource("Resource_morgan_line_32"), SubResource("Resource_morgan_line_33"), SubResource("Resource_morgan_line_34"), SubResource("Resource_morgan_line_35"), SubResource("Resource_morgan_line_36"), SubResource("Resource_morgan_line_37"), SubResource("Resource_morgan_line_38"), SubResource("Resource_morgan_line_39"), SubResource("Resource_morgan_line_40"), SubResource("Resource_morgan_line_41"), SubResource("Resource_morgan_line_42"), SubResource("Resource_morgan_line_43"), SubResource("Resource_morgan_line_44"), SubResource("Resource_morgan_line_45"), SubResource("Resource_morgan_line_46"), SubResource("Resource_morgan_line_47"), SubResource("Resource_morgan_line_48"), SubResource("Resource_morgan_line_49"), SubResource("Resource_morgan_line_50"), SubResource("Resource_morgan_line_51"), SubResource("Resource_morgan_line_52"), SubResource("Resource_morgan_line_53"), SubResource("Resource_morgan_line_54"), SubResource("Resource_morgan_line_55"), SubResource("Resource_morgan_line_56"), SubResource("Resource_morgan_line_57"), SubResource("Resource_morgan_line_58"), SubResource("Resource_morgan_line_59"), SubResource("Resource_morgan_line_60"), SubResource("Resource_morgan_line_61"), SubResource("Resource_morgan_line_62"), SubResource("Resource_morgan_line_63"), SubResource("Resource_morgan_line_64"), SubResource("Resource_morgan_line_65"), SubResource("Resource_morgan_line_66"), SubResource("Resource_morgan_line_67"), SubResource("Resource_morgan_line_68"), SubResource("Resource_morgan_line_69"), SubResource("Resource_morgan_line_70"), SubResource("Resource_morgan_line_71"), SubResource("Resource_morgan_line_72"), SubResource("Resource_morgan_line_73"), SubResource("Resource_morgan_line_74"), SubResource("Resource_morgan_line_75"), SubResource("Resource_morgan_line_76"), SubResource("Resource_morgan_line_77"), SubResource("Resource_morgan_line_78"), SubResource("Resource_morgan_line_79"), SubResource("Resource_morgan_line_80"), SubResource("Resource_morgan_line_81"), SubResource("Resource_morgan_line_82"), SubResource("Resource_morgan_line_83"), SubResource("Resource_morgan_line_84"), SubResource("Resource_morgan_line_85"), SubResource("Resource_morgan_line_86"), SubResource("Resource_morgan_line_87"), SubResource("Resource_morgan_line_88"), SubResource("Resource_morgan_line_89"), SubResource("Resource_morgan_line_90"), SubResource("Resource_morgan_line_91"), SubResource("Resource_morgan_line_92"), SubResource("Resource_morgan_line_93"), SubResource("Resource_morgan_line_94"), SubResource("Resource_morgan_line_95"), SubResource("Resource_morgan_line_96"), SubResource("Resource_morgan_line_97"), SubResource("Resource_morgan_line_98"), SubResource("Resource_morgan_line_99"), SubResource("Resource_morgan_line_100"), SubResource("Resource_morgan_line_101"), SubResource("Resource_morgan_line_102"), SubResource("Resource_morgan_line_103"), SubResource("Resource_morgan_line_104"), SubResource("Resource_morgan_line_105"), SubResource("Resource_morgan_line_106"), SubResource("Resource_morgan_line_107"), SubResource("Resource_morgan_line_108"), SubResource("Resource_morgan_line_109"), SubResource("Resource_morgan_line_110"), SubResource("Resource_morgan_line_111"), SubResource("Resource_morgan_line_112"), SubResource("Resource_morgan_line_113"), SubResource("Resource_morgan_line_114"), SubResource("Resource_morgan_line_115"), SubResource("Resource_morgan_line_116"), SubResource("Resource_morgan_line_117"), SubResource("Resource_morgan_line_118"), SubResource("Resource_morgan_line_119"), SubResource("Resource_morgan_line_120"), SubResource("Resource_morgan_line_121"), SubResource("Resource_morgan_line_122"), SubResource("Resource_morgan_line_123"), SubResource("Resource_morgan_line_124"), SubResource("Resource_morgan_line_125"), SubResource("Resource_morgan_line_126"), SubResource("Resource_morgan_line_127"), SubResource("Resource_morgan_line_128"), SubResource("Resource_morgan_line_129"), SubResource("Resource_morgan_line_130"), SubResource("Resource_morgan_line_131"), SubResource("Resource_morgan_line_132"), SubResource("nemesis_line_1"), SubResource("nemesis_line_2"), SubResource("nemesis_line_3"), SubResource("nemesis_line_4"), SubResource("nemesis_line_5"), SubResource("nemesis_line_6"), SubResource("nemesis_line_7"), SubResource("nemesis_line_8"), SubResource("nemesis_line_9"), SubResource("nemesis_line_10"), SubResource("nemesis_line_11"), SubResource("nemesis_line_12"), SubResource("nemesis_line_13"), SubResource("nemesis_line_14"), SubResource("nemesis_line_15"), SubResource("nemesis_line_16"), SubResource("nemesis_line_17"), SubResource("nemesis_line_18"), SubResource("nemesis_line_19"), SubResource("nemesis_line_20"), SubResource("nemesis_line_21"), SubResource("nemesis_line_22"), SubResource("nemesis_line_23"), SubResource("nemesis_line_24"), SubResource("nemesis_line_25"), SubResource("nemesis_line_26"), SubResource("nemesis_line_27"), SubResource("nemesis_line_28"), SubResource("nemesis_line_29"), SubResource("nemesis_line_30"), SubResource("nemesis_line_31"), SubResource("nemesis_line_32"), SubResource("nemesis_line_33"), SubResource("nemesis_line_34"), SubResource("nemesis_line_35"), SubResource("nemesis_line_36"), SubResource("nemesis_line_37"), SubResource("nemesis_line_38"), SubResource("nemesis_line_39"), SubResource("nemesis_line_40"), SubResource("nemesis_line_41"), SubResource("nemesis_line_42"), SubResource("nemesis_line_43"), SubResource("nemesis_line_44")])
