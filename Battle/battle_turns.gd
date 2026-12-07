@@ -602,6 +602,9 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	else:
 		_scene._log_combat("%s не нашёл подходящего действия и пропускает ход." % monster.unit_name)
 	var _serial_at_start: int = _scene._turn_serial
+	# Бой уже покинут (смена сцены во время хода врага) — дерева нет, ждать нечего.
+	if not _scene.is_inside_tree():
+		return
 	await _scene.get_tree().create_timer(BattleScene.ENEMY_TURN_DELAY_SEC).timeout
 	if not _scene.battle_running or _serial_at_start != _scene._turn_serial:
 		return

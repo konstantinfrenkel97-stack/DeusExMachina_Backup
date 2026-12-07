@@ -48,6 +48,9 @@ func _cases(full: bool, only: String) -> Array:
 			continue
 		if LONG_TESTS.has(name) and not full:
 			continue
+		if name == "nemesis_dialogue_test":
+			cases.append_array(_nemesis_cases("res://_test/" + f))
+			continue
 		if name == "god_hub_test":
 			for g in GODS_WITH_LOCATIONS:
 				cases.append({"name": "god_hub_test[%s]" % g.get_file(), "scene": "res://_test/" + f,
@@ -58,6 +61,25 @@ func _cases(full: bool, only: String) -> Array:
 	if only != "":
 		cases = cases.filter(func(c): return str(c["name"]).contains(only))
 	return cases
+
+## Немезис-диалог проверяется у каждого бога, у которого он уже написан (есть строка
+## nemesis_1): бог и миссия 3 его локации берутся из настоящих данных — из файла диалога.
+func _nemesis_cases(scene: String) -> Array:
+	var out: Array = []
+	for g in GODS_WITH_LOCATIONS:
+		var folder: String = g.get_base_dir()
+		var path := "res://Dialogues/Gods_dialogue/%s_dialogue_1.tres" % folder
+		if not FileAccess.file_exists(path):
+			continue
+		var text := FileAccess.get_file_as_string(path)
+		if not text.contains("line_id = \"nemesis_1\""):
+			continue
+		var m := RegEx.create_from_string("id=\"nemesis_choice\"\\][\\s\\S]*?required_mission_path = \"([^\"]+)\"").search(text)
+		if m == null:
+			continue
+		out.append({"name": "nemesis_dialogue_test[%s]" % g.get_file(), "scene": scene,
+			"args": ["--god=res://Gods/%s.tres" % g, "--mission=" + m.get_string(1)]})
+	return out
 
 func _run() -> void:
 	var full := false

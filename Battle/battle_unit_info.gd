@@ -160,6 +160,8 @@ var _unhover_token: int = 0
 func _on_unit_unhovered():
 	_unhover_token += 1
 	var token := _unhover_token
+	if not _scene.is_inside_tree():
+		return
 	await _scene.get_tree().create_timer(UNHOVER_DELAY_SEC).timeout
 	if token != _unhover_token or not is_instance_valid(_scene):
 		return
