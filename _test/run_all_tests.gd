@@ -22,8 +22,9 @@ const DEFAULT_TIMEOUT_SEC := 300.0
 const GODS_WITH_LOCATIONS := ["Chernobog/Chernobog", "Danu/Danu", "Hades/Hades", "Koschei/Koschei",
 	"Loki/Loki", "Morgan/Morgan", "Odin/Odin", "Osiris/Osiris", "Poseidon/Poseidon", "Samdi/Samdi",
 	"Set/Set", "Shiva/Shiva", "Susanoo/Susanoo", "Thor/thor", "Zeus/zeus"]
-## Сцены в _test/, которые не тесты (утилиты для скриншотов) или сам раннер.
-const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot"]
+## Сцены в _test/, которые не тесты (утилиты для скриншотов), сам раннер и эталон способностей
+## (ability_golden_test запускается вручную с --record/--compare вокруг рефакторинга).
+const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ability_golden_test"]
 ## Тесты, которым нужны аргументы, или долгие.
 const LONG_TESTS := ["real_flow_test"]
 
