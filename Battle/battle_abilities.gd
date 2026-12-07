@@ -28,12 +28,19 @@ func _init(owner_scene: BattleScene) -> void:
 ##   ещё не доиграла (оценка по реальной длительности трека, _voice_line_busy_until_msec),
 ##   новая не запускается вовсе (не встаёт в очередь — просто эта конкретная попытка молчит).
 ## Само облачко/звук рисует CombatantVisual, подписанный на Combatant.voice_line_used.
-func _maybe_play_ability_voice_line(attacker: Combatant, ability: AbilityResource) -> void:
-	if attacker.is_enemy or ability.voice_lines.is_empty():
+## Стойки, у которых реплика звучит в момент самого удара (срабатывания стойки
+## на следующем ходу), а не при входе в стойку.
+const VOICE_AT_STANCE_TRIGGER := ["loki_ragnarok", "thunder_wrath"]
+
+func _maybe_play_ability_voice_line(attacker: Combatant, ability: AbilityResource, at_stance_trigger: bool = false) -> void:
+	if attacker == null or ability == null or attacker.is_enemy or ability.voice_lines.is_empty():
 		return
-	# Локи «Рагнарек»: реплика должна звучать в момент удара (_trigger_loki_ragnarok),
+	# «Рагнарек» Локи и «Гнев Бога Грома» Зевса: реплика звучит в момент удара
+	# (_trigger_loki_ragnarok/_trigger_thunder_wrath вызывают с at_stance_trigger=true),
 	# а не при входе в стойку — иначе она проигрывалась бы за ход до самой атаки.
-	if ability.stance_effect_type == "loki_ragnarok":
+	# Раньше этот же фильтр срабатывал и при вызове из _trigger_loki_ragnarok, и
+	# реплика «Рагнарека» не звучала вовсе.
+	if not at_stance_trigger and VOICE_AT_STANCE_TRIGGER.has(ability.stance_effect_type):
 		return
 	if Time.get_ticks_msec() < _scene._voice_line_busy_until_msec:
 		return

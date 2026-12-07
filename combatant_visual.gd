@@ -43,6 +43,10 @@ const VOICE_BUBBLE_FADE_DURATION := 0.4
 const VOICE_BUBBLE_TAIL_X_RATIO := 0.18
 ## Минимальный отступ от края экрана при выравнивании облака внутрь видимой области.
 const VOICE_BUBBLE_SCREEN_MARGIN := 6.0
+## Верхняя граница облака: ниже полосы очереди ходов (BattleHUD._setup_turn_order_display:
+## y=2, высота 64). Полоса рисуется в BattleUI поверх поля — облако выше неё было
+## закрыто портретами, и реплики Зевса/Тора/Чернобога (высокие спрайты) были не видны.
+const VOICE_BUBBLE_MIN_TOP := 72.0
 ## Текст и рамка облачка реплики — свои у каждого бога (фон при этом всегда чёрный).
 ## Ключ — папка бога (Gods/<Folder>/...), как в CampaignState.GOD_FOLDER_TO_LOCATION.
 const VOICE_BUBBLE_GOD_COLORS := {
@@ -813,10 +817,7 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	# (или нулевую) высоту и облачко на миг залезает на спрайт/съезжает вниз.
 	await get_tree().process_frame
 	_voice_bubble.size = _voice_bubble_margin.size
-	var tex_h := 180.0
-	if sprite.texture:
-		tex_h = sprite.texture.get_size().y * sprite.scale.y
-	var head_y := SPRITE_FEET_Y - tex_h
+	var head_y := _get_sprite_head_y()
 	# Хвостик стоит у левого края облака (VOICE_BUBBLE_TAIL_X_RATIO), поэтому облако
 	# сдвинуто вправо относительно головы ровно настолько, чтобы хвостик остался над
 	# головой юнита (там же, где раньше был центр облака).
@@ -833,6 +834,19 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	_voice_hide_tween.tween_property(_voice_bubble, "modulate:a", 0.0, VOICE_BUBBLE_FADE_DURATION)
 	_voice_hide_tween.tween_callback(func(): _voice_bubble.visible = false)
 
+## Верх видимой (непрозрачной) части спрайта в локальных координатах визуала.
+## Раньше голова считалась как SPRITE_FEET_Y минус ПОЛНАЯ высота текстуры — у
+## спрайтов с большими прозрачными полями сверху (Зевс, Тор, Чернобог) облачко
+## улетало далеко над головой, а у Зевса — вовсе за верхний край экрана.
+func _get_sprite_head_y() -> float:
+	if sprite == null or sprite.texture == null:
+		return SPRITE_FEET_Y - 180.0
+	var texture_size: Vector2 = sprite.texture.get_size()
+	var bounds := _sprite_opaque_bounds
+	if bounds.size.x <= 0.0 or bounds.size.y <= 0.0:
+		bounds = Rect2(Vector2.ZERO, texture_size)
+	return sprite.position.y + (bounds.position.y - texture_size.y * 0.5) * absf(sprite.scale.y)
+
 ## Сдвигает облако по горизонтали так, чтобы оно целиком помещалось в видимую
 ## область экрана — иначе у юнитов на крайних позициях (особенно позиция 4,
 ## ближе всего к правому краю) облако с текстом могло вылезти за экран.
@@ -846,6 +860,11 @@ func _clamp_voice_bubble_to_screen() -> void:
 		global_left = _voice_bubble.global_position.x
 	if global_left < VOICE_BUBBLE_SCREEN_MARGIN:
 		_voice_bubble.position.x += VOICE_BUBBLE_SCREEN_MARGIN - global_left
+	# И по вертикали: облако не должно уходить за верхний край экрана и под полосу
+	# очереди ходов.
+	var global_top: float = _voice_bubble.global_position.y
+	if global_top < VOICE_BUBBLE_MIN_TOP:
+		_voice_bubble.position.y += VOICE_BUBBLE_MIN_TOP - global_top
 
 func _ensure_voice_bubble() -> void:
 	if _voice_bubble != null:

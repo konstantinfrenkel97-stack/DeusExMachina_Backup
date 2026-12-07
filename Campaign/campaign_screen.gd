@@ -365,8 +365,9 @@ func _exit_tree() -> void:
 var _hidden_for_dialogue: Array = []
 
 func _on_any_dialogue_started(_dialogue_id: String) -> void:
-	if not _hidden_for_dialogue.is_empty():
-		return
+	# Без раннего выхода: если часть экрана уже спрятана (цепочка диалогов или
+	# повторный вызов из _ready), допрячем то, что успело показаться, и ДОПИШЕМ в
+	# список — ранее спрятанные узлы из списка не теряются.
 	for child in get_children():
 		if child == _campaign_background_rect:
 			continue
@@ -420,8 +421,10 @@ func _ready() -> void:
 	_map._update_tutorial_room_highlight()
 	# Диалог мог начаться ещё до подключения сигналов (или подсветка выше снова что-то
 	# показала) — экран всё равно прячется целиком.
+	# Раньше здесь список спрятанного очищался перед повторным скрытием — и всё, что
+	# спрятал диалог, начавшийся выше в этом же _ready (After_first_battle после первого
+	# боя), уже никогда не возвращалось: после диалога пропадал весь интерфейс.
 	if DialogueManager.is_active():
-		_hidden_for_dialogue.clear()
 		_on_any_dialogue_started("")
 
 

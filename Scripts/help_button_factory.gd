@@ -8,6 +8,12 @@ class_name HelpButtonFactory
 ## поэтому смена состояния (наведение/нажатие) — это подмена текстуры, а не цвета.
 
 const DIAMETER := 60.0
+## В бою кнопка меньше — внизу слева мало места, обычный размер наезжал на
+## второй ряд кнопок способностей (см. BattleMenus._setup_help_button).
+const DIAMETER_BATTLE := 40.0
+## На экране выбора богов в отряд — крупнее, рядом с большими слотами богов
+## (см. mission_select.gd, _open_mission_prep).
+const DIAMETER_SQUAD := 90.0
 
 const ICON_NORMAL := preload("res://Icons/Help/help_button_normal.png")
 const ICON_HOVER := preload("res://Icons/Help/help_button_hover.png")

@@ -289,7 +289,7 @@ func _build_prep_panel(scene) -> void:
 
 	# _prep_root пересоздаётся целиком при каждом открытии подготовки (см. _open_mission_prep) —
 	# кнопку помощи тоже создаём заново, а не пытаемся переиспользовать старую ссылку.
-	_help_button = HelpButtonFactory.create(_canvas_value(HelpButtonFactory.DIAMETER))
+	_help_button = HelpButtonFactory.create(_canvas_value(HelpButtonFactory.DIAMETER_SQUAD))
 	_help_button.pressed.connect(func(): help.show_topics())
 	_prep_root.add_child(_help_button)
 
