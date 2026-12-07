@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("6_cr")
 unit_name = "Сфинкс"
-max_hp = 84
-damage = 20
-armor = 12
+max_hp = 102
+damage = 26
+armor = 14
 initiative = 7
-accuracy = 91
-evasion = 10
-crit_chance = 0.091
+accuracy = 94
+evasion = 12
+crit_chance = 0.121
 danger_level = 7
 sprite_path = "res://Enemies/Civilization/Desert/Sphinx/Sphinx.png"
 face_sprite = "res://Enemies/Civilization/Desert/Sphinx/Sphinx_face.png"

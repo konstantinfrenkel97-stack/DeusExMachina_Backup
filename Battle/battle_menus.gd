@@ -93,11 +93,12 @@ func _setup_settings_button():
 ## Круглая золотая кнопка "?" внизу слева (у самого левого героя, позиция 4) —
 ## быстрый доступ к тем же подсказкам, что и пункт "Помощь" в меню настроек.
 func _setup_help_button() -> void:
-	var btn := HelpButtonFactory.create()
+	var btn := HelpButtonFactory.create(HelpButtonFactory.DIAMETER_BATTLE)
 	btn.name = "HelpButton"
 	var vp := _scene.get_viewport().get_visible_rect().size
 	# Отступ снизу маленький: выше заканчивается ряд "Тактика/Пропуск хода" (~y=669 при 720).
-	btn.position = Vector2(16.0, vp.y - HelpButtonFactory.DIAMETER - 4.0)
+	# Кнопка уменьшенная (DIAMETER_BATTLE), чтобы целиком помещаться под этим рядом.
+	btn.position = Vector2(16.0, vp.y - HelpButtonFactory.DIAMETER_BATTLE - 4.0)
 	btn.z_index = 200
 	btn.pressed.connect(_show_help_topics)
 	_scene.get_node("BattleUI").add_child(btn)

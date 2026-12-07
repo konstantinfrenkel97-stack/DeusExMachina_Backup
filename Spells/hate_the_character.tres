@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp_hate_character")
-icon_path = "res://Icons/spells/Hate_the_character.png"
+icon_path = "res://Icons/Spells/Hate_the_character.png"
 spell_name = "Захейтить персонажа"
 description = "Выбранный противник теряет 15 брони на 1 ход."
 fantasy_cost = 20

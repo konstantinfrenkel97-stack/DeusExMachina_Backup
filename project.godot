@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+PackLoader="*res://Scripts/pack_loader.gd"
 CombatManager="*uid://dccc5rmbihb12"
 MissionState="*res://Missions/mission_state.gd"
 CampaignState="*res://campaign_state.gd"
@@ -26,6 +27,7 @@ DialogueManager="*res://Dialogues/dialogue_manager.gd"
 GameSettings="*res://game_settings.gd"
 SceneTransition="*res://scene_transition.gd"
 MusicManager="*res://music_manager.gd"
+CursorHighlight="*res://Scripts/cursor_highlight.gd"
 
 [display]
 

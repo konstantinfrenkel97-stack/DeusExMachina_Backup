@@ -144,13 +144,27 @@ func _clear_pinned_unit_info() -> void:
 
 ## Обработчик наведения на юнит
 func _on_unit_hovered(unit: Combatant):
+	_unhover_token += 1
 	if _scene._pinned_hover_unit != null:
 		return
 	_show_unit_info_panel(unit)
 	_update_ability_target_preview(unit)
 
 ## Обработчик ухода курсора с юнита
+## Уход курсора обрабатывается с небольшой задержкой: при переходе между частями
+## одного юнита (спрайт → полоса здоровья → иконки эффектов) сразу приходит новое
+## наведение, и предпросмотр урона не гаснет и не мигает от каждого такого перехода.
+const UNHOVER_DELAY_SEC := 0.15
+var _unhover_token: int = 0
+
 func _on_unit_unhovered():
+	_unhover_token += 1
+	var token := _unhover_token
+	if not _scene.is_inside_tree():
+		return
+	await _scene.get_tree().create_timer(UNHOVER_DELAY_SEC).timeout
+	if token != _unhover_token or not is_instance_valid(_scene):
+		return
 	if _scene._hover_info_panel and _scene._pinned_hover_unit == null:
 		_scene._hover_info_panel.hide()
 	_clear_ability_target_preview()

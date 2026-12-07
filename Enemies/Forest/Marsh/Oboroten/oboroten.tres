@@ -11,7 +11,7 @@
 script = ExtResource("2_cr")
 unit_name = "Оборотень"
 max_hp = 69
-damage = 29
+damage = 23
 armor = 9
 initiative = 7
 accuracy = 87

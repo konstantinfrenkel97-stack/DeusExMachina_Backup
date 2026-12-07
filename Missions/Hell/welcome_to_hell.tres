@@ -14,4 +14,5 @@ script = ExtResource("2_r7573")
 mission_name = "Добро пожаловать в Ад"
 scenes = Array[ExtResource("1_m52cx")]([ExtResource("3_welcome"), ExtResource("4_chest"), ExtResource("5_patrol"), ExtResource("6_rest"), ExtResource("4_soul_escape")])
 location = 1
+required_god = 3
 metadata/_custom_type_script = "uid://cgfjcbn8gssac"

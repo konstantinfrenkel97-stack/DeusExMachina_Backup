@@ -15,9 +15,17 @@ const CHOICES_PANEL_WIDTH := 680.0
 const CHOICE_BUTTON_HEIGHT := 54.0
 const CHOICE_BUTTON_FONT_SIZE := 22
 const _CURSOR_TEXTURE := preload("res://Icons/Cursor/cursor.png")
-## Второй участник диалога (тот, кто говорил раньше) не исчезает, а тускнеет —
-## остаётся виден на своей стороне экрана, пока снова не заговорит.
-const SECONDARY_SPEAKER_DIM_COLOR := Color(0.40, 0.40, 0.46, 0.88)
+## Второй участник диалога (тот, кто говорил раньше) не исчезает, а затемняется —
+## остаётся виден на своей стороне экрана, пока снова не заговорит. Альфа = 1.0:
+## картинка не становится прозрачной (сквозь неё не видно фон), а умножается на
+## тёмный цвет — то же, что наложить на спрайт по его форме чёрный трафарет ~58%.
+const SECONDARY_SPEAKER_DIM_COLOR := Color(0.42, 0.42, 0.42, 1.0)
+## Монстр в диалоге — спрайт из папок врагов (res://Enemies, res://Nemesis): стоит по
+## центру экрана, предыдущий собеседник на это время скрыт, и сам монстр не остаётся
+## затемнённым «вторым собеседником» после своей реплики.
+const MONSTER_SPRITE_ROOTS: Array[String] = ["res://Enemies/", "res://Nemesis/"]
+const MAIN_MENU_SCENE := "res://main_menu.tscn"
+const _SettingsPanel := preload("res://Settings/settings_panel.gd")
 
 @onready var close_button: Button = $CloseButton
 @onready var portrait_anchor: Control = $PortraitAnchor
@@ -47,9 +55,20 @@ var _history: Array[Dictionary] = []
 var _log_button: Button = null
 var _log_overlay: Control = null
 
+# ─── Меню из диалога (кнопка «Меню» / Esc) ──────────────────────────────────
+var _menu_button: Button = null
+var _menu_overlay: Control = null
+var _settings_panel: Control = null
+
 func _ready() -> void:
 	_load_speaker_registry()
 	close_button.pressed.connect(_finish_dialogue)
+	# Курсор над кнопками диалога не меняется — остаётся игровая стрелка (как у
+	# кнопки «?», см. HelpButtonFactory). Раньше над вариантами ответа он временно
+	# заменялся системным курсором Windows. Относится и к кнопкам, что появятся позже
+	# (варианты ответа, «Журнал», «Меню», окна журнала/настроек).
+	_apply_game_cursor(self)
+	get_tree().node_added.connect(_on_tree_node_added)
 	speaker_label.custom_minimum_size = Vector2(0, SPEAKER_LINE_HEIGHT)
 	speaker_label.gui_input.connect(_on_text_gui_input)
 	body_label.gui_input.connect(_on_text_gui_input)
@@ -61,6 +80,7 @@ func _ready() -> void:
 	_setup_secondary_portrait()
 	_setup_choices_overlay()
 	_setup_log_button()
+	_setup_menu_button()
 
 func _setup_secondary_portrait() -> void:
 	_secondary_portrait_anchor = Control.new()
@@ -84,6 +104,89 @@ func _setup_log_button() -> void:
 	_log_button.size = Vector2(140.0, close_button.offset_bottom - close_button.offset_top)
 	_log_button.pressed.connect(_show_log)
 	add_child(_log_button)
+
+func _setup_menu_button() -> void:
+	_menu_button = Button.new()
+	_menu_button.name = "MenuButton"
+	_menu_button.text = "Меню"
+	_menu_button.position = Vector2(_log_button.position.x + _log_button.size.x + 16.0, close_button.offset_top)
+	_menu_button.size = Vector2(140.0, close_button.offset_bottom - close_button.offset_top)
+	_menu_button.pressed.connect(_show_menu)
+	add_child(_menu_button)
+
+## Меню поверх диалога: продолжить, настройки, выход в главное меню. Пока оно открыто,
+## реплики не листаются (см. _input/_unhandled_input).
+func _show_menu() -> void:
+	if _menu_overlay != null and is_instance_valid(_menu_overlay):
+		return
+	_close_log()
+	var overlay := ColorRect.new()
+	overlay.name = "DialogueMenu"
+	overlay.color = Color(0.0, 0.0, 0.0, 0.6)
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	overlay.z_index = 60
+	add_child(overlay)
+	_menu_overlay = overlay
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	var margin := MarginContainer.new()
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 24)
+	panel.add_child(margin)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	margin.add_child(vb)
+	var title := Label.new()
+	title.text = "Меню"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 24)
+	vb.add_child(title)
+	for entry in [["Продолжить", _close_menu], ["Настройки", _menu_settings], ["Главное меню", _menu_main_menu]]:
+		var btn := Button.new()
+		btn.text = entry[0]
+		btn.custom_minimum_size = Vector2(260, 48)
+		btn.add_theme_font_size_override("font_size", 20)
+		btn.pressed.connect(entry[1])
+		vb.add_child(btn)
+	# Правый клик по затемнению — закрыть, как и остальные оверлеи проекта.
+	overlay.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+			_close_menu()
+	)
+
+func _close_menu() -> void:
+	_close_settings()
+	if _menu_overlay != null and is_instance_valid(_menu_overlay):
+		_menu_overlay.queue_free()
+	_menu_overlay = null
+
+func _menu_settings() -> void:
+	_close_settings()
+	var panel = _SettingsPanel.new()
+	panel.z_index = 70
+	panel.close_requested.connect(_close_settings)
+	add_child(panel)
+	_settings_panel = panel
+
+func _close_settings() -> void:
+	if _settings_panel != null and is_instance_valid(_settings_panel):
+		_settings_panel.queue_free()
+	_settings_panel = null
+
+## Выход в главное меню посреди диалога: диалог закрывается без dialogue_finished
+## (чтобы не запустились цепочки «после диалога»), затем смена сцены.
+func _menu_main_menu() -> void:
+	var tree := get_tree()
+	DialogueManager.close_dialogue()
+	tree.change_scene_to_file(MAIN_MENU_SCENE)
+
+func _is_menu_open() -> bool:
+	return _menu_overlay != null and is_instance_valid(_menu_overlay)
 
 func _setup_choices_overlay() -> void:
 	var old_parent: Node = choices_container.get_parent()
@@ -126,10 +229,14 @@ func _input(event: InputEvent) -> void:
 		return
 	if _log_overlay != null and is_instance_valid(_log_overlay):
 		return
+	if _is_menu_open():
+		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if close_button.get_global_rect().has_point(event.position):
 			return
 		if _log_button != null and _log_button.get_global_rect().has_point(event.position):
+			return
+		if _menu_button != null and _menu_button.get_global_rect().has_point(event.position):
 			return
 		if _can_advance_current_line():
 			_advance()
@@ -143,9 +250,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			_close_log()
 			get_viewport().set_input_as_handled()
 		return
+	if _is_menu_open():
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+			if _settings_panel != null and is_instance_valid(_settings_panel):
+				_close_settings()
+			else:
+				_close_menu()
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
-			_finish_dialogue()
+			_show_menu()
 			get_viewport().set_input_as_handled()
 			return
 		if _can_advance_current_line() and (event.keycode == KEY_SPACE or event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER):
@@ -171,7 +286,19 @@ func _show_current_line() -> void:
 	body_label.text = Localization.t(str(line.get("text_key")), line.text)
 	if body_label.text.strip_edges() != "":
 		_history.append({"speaker": speaker_name, "text": body_label.text})
-	if line_sprite != null:
+	_apply_music_cue(line)
+	if line_sprite != null and _is_monster_sprite(line_sprite):
+		# Монстр — по центру, один на экране: предыдущий собеседник скрыт, и сам
+		# монстр не запоминается как «второй собеседник».
+		portrait_rect.texture = line_sprite
+		portrait_rect.modulate = Color.WHITE
+		portrait_rect.flip_h = is_mirrored
+		_apply_mirrored_edge_hide(portrait_rect, false)
+		_update_portrait_geometry(portrait_anchor, portrait_rect, line_sprite, is_mirrored, portrait_scale_percent, portrait_y_offset_percent, true)
+		portrait_anchor.visible = true
+		if _secondary_portrait_anchor != null:
+			_secondary_portrait_anchor.visible = false
+	elif line_sprite != null:
 		portrait_rect.texture = line_sprite
 		portrait_rect.modulate = Color.WHITE
 		portrait_rect.flip_h = is_mirrored
@@ -201,8 +328,6 @@ func _show_current_line() -> void:
 		if CampaignState.is_dialogue_choice_read(dialogue_id, choice.choice_id):
 			button.modulate.a = 0.5
 		button.pressed.connect(_on_choice_pressed.bind(choice))
-		button.mouse_entered.connect(_on_choice_button_mouse_entered)
-		button.mouse_exited.connect(_on_choice_button_mouse_exited)
 		choices_container.add_child(button)
 	if _choices_center != null:
 		_layout_choices_overlay()
@@ -275,7 +400,22 @@ func _apply_mirrored_edge_hide(rect: TextureRect, is_mirrored: bool) -> void:
 	rect.offset_bottom = 0.0
 	rect.offset_left = -MIRRORED_EDGE_HIDE if is_mirrored else 0.0
 
-func _update_portrait_geometry(anchor: Control, rect: TextureRect, texture: Texture2D, is_mirrored: bool, scale_percent: float, y_offset_percent: float = 0.0) -> void:
+func _is_monster_sprite(texture: Texture2D) -> bool:
+	if texture == null:
+		return false
+	for root in MONSTER_SPRITE_ROOTS:
+		if texture.resource_path.begins_with(root):
+			return true
+	return false
+
+func _apply_music_cue(line) -> void:
+	match int(line.get("music_cue") if line.get("music_cue") != null else 0):
+		DialogueLine.MUSIC_CUE_CAMPAIGN:
+			MusicManager.play_campaign_calm()
+		DialogueLine.MUSIC_CUE_DANGER:
+			MusicManager.play_danger()
+
+func _update_portrait_geometry(anchor: Control, rect: TextureRect, texture: Texture2D, is_mirrored: bool, scale_percent: float, y_offset_percent: float = 0.0, centered: bool = false) -> void:
 	if texture == null:
 		return
 	var tex_size := texture.get_size()
@@ -295,7 +435,9 @@ func _update_portrait_geometry(anchor: Control, rect: TextureRect, texture: Text
 	anchor.anchor_right = 0.0
 	anchor.anchor_bottom = 0.0
 	var left := -PORTRAIT_SIDE_OVERHANG
-	if is_mirrored:
+	if centered:
+		left = floor((viewport_size.x - target_width) * 0.5)
+	elif is_mirrored:
 		left = viewport_size.x - target_width + PORTRAIT_SIDE_OVERHANG
 	anchor.offset_left = left
 	anchor.offset_top = top_edge
@@ -326,14 +468,6 @@ func _on_text_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_advance()
 		get_viewport().set_input_as_handled()
-
-## Курсор над кнопками вариантов диалога всегда должен быть стандартным (не кастомной
-## стрелкой игры) — временно снимаем переопределение курсора и возвращаем при уходе мыши.
-func _on_choice_button_mouse_entered() -> void:
-	Input.set_custom_mouse_cursor(null)
-
-func _on_choice_button_mouse_exited() -> void:
-	Input.set_custom_mouse_cursor(_CURSOR_TEXTURE)
 
 func _on_choice_pressed(choice) -> void:
 	emit_signal("choice_selected", _get_dialogue_id(), choice.choice_id)
@@ -495,3 +629,15 @@ func _get_dialogue_id() -> String:
 	if _dialogue.resource_path != "":
 		return _dialogue.resource_path
 	return _dialogue.dialogue_name
+
+
+func _apply_game_cursor(node: Node) -> void:
+	if node is BaseButton:
+		(node as BaseButton).mouse_default_cursor_shape = Control.CURSOR_ARROW
+	for child in node.get_children():
+		_apply_game_cursor(child)
+
+
+func _on_tree_node_added(node: Node) -> void:
+	if node is BaseButton and is_ancestor_of(node):
+		(node as BaseButton).mouse_default_cursor_shape = Control.CURSOR_ARROW

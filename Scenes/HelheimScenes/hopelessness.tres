@@ -18,7 +18,7 @@ metadata/_custom_type_script = ExtResource("reward_script")
 script = ExtResource("stat_check_script")
 stat = 5
 stat_label = "Удача"
-difficulty = 50
+difficulty = 22
 metadata/_custom_type_script = ExtResource("stat_check_script")
 
 [sub_resource type="Resource" id="out_step_success"]

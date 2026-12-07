@@ -99,7 +99,7 @@ func _add_myth_face_to_currency_bar(parent: Node) -> void:
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		dialogue_button.add_theme_stylebox_override(state, transparent_button_style)
 	dialogue_button.focus_mode = Control.FOCUS_NONE
-	dialogue_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	dialogue_button.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 	dialogue_button.pressed.connect(_screen._story._on_myth_dialogue_button_pressed)
 	slot.add_child(dialogue_button)
 
@@ -120,7 +120,7 @@ func _add_myth_face_to_currency_bar(parent: Node) -> void:
 		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 			skip_button.add_theme_stylebox_override(state, transparent_button_style)
 		skip_button.focus_mode = Control.FOCUS_NONE
-		skip_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		skip_button.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 		skip_button.pressed.connect(_screen._story._on_skip_first_mission_button_pressed)
 		slot.add_child(skip_button)
 		_screen._myth_skip_button = skip_button

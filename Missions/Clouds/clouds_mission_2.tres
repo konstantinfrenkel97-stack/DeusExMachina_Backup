@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Missions/mission_resource.gd" id="mission_script"]
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/clouds_patrol_1.tres" id="scene_patrol"]
-[ext_resource type="Resource" path="res://Scenes/CloudsScenes/touch_the_sun.tres" id="scene_noncombat"]
+[ext_resource type="Resource" path="res://Scenes/CloudsScenes/bird_hitchhiker.tres" id="scene_noncombat"]
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/clouds_ambush.tres" id="scene_ambush"]
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/clouds_beauty.tres" id="scene_beauty"]
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/demographics_problem.tres" id="scene_combat"]

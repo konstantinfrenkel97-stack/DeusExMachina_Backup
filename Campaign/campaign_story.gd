@@ -6,6 +6,7 @@ class_name CampaignStory
 ## Выделено из campaign_screen.gd. Состояние боя/экрана и прочие методы — через `_screen.`
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
+const DOORS_SCRIPT := preload("res://Doors/doors.gd")
 var _screen: CampaignScreen
 
 func _init(owner_scene: CampaignScreen) -> void:
@@ -163,6 +164,8 @@ func _on_gates_clicked() -> void:
 				DialogueManager.dialogue_finished.disconnect(_on_before_doors_finished)
 			DialogueManager.dialogue_finished.connect(_on_before_doors_finished, Object.CONNECT_ONE_SHOT)
 			DialogueManager.show_dialogue_path(CampaignScreen.BEFORE_DOORS_DIALOGUE_PATH)
+			# Фон — карта мира World со всеми (пока закрытыми) дверями, как на экране дверей.
+			DialogueManager.set_background_node(DOORS_SCRIPT.build_world_view(_screen.get_viewport().get_visible_rect().size))
 		else:
 			_show_ask_a_god_hint()
 		return

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MissionResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_resource.gd" id="mission_script"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/wish_fulfillment.tres" id="scene_1"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/marsh_treasure_chest.tres" id="scene_2"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/man_hunt.tres" id="scene_3"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/marsh_beauty.tres" id="scene_4"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/marsh_clash.tres" id="scene_5"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/say_im_beautiful.tres" id="scene_6"]
+[ext_resource type="Resource" path="res://Scenes/MarshScenes/territory_capture.tres" id="scene_7"]
+
+[resource]
+script = ExtResource("mission_script")
+mission_name = "Топь: третья миссия"
+scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
+location = 14
+required_god = 4

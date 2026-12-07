@@ -13,20 +13,20 @@ var pending_enemy_modifiers: Array = []
 var pending_hero_modifiers: Array = []
 # Одноразовые эффекты сцен миссии, применяются в следующем бою после спавна отряда.
 var pending_mission_fantasy_delta: int = 0
-var pending_mission_hero_majesty_delta: int = 0
 var pending_mission_hero_buffs: Array = []
 var pending_mission_enemy_buffs: Array = []
 var pending_mission_target_effects: Array = []
-var pending_helheim_skip_fog_rounds: int = 0
-# Отряд получает иммунитет к урону локации "Пустыня" в следующем бою целиком
-# (см. MissionOutcome.grant_desert_immunity_next_battle).
-var pending_desert_immunity: bool = false
-# Отряд героев не получает эффект локации "Ад" в следующем бою целиком
-# (см. MissionOutcome.grant_hell_immunity_next_battle).
-var pending_hell_immunity: bool = false
-# Отряд героев не получает эффект локации "Острова" в следующем бою целиком
-# (см. MissionOutcome.grant_island_immunity_next_battle).
-var pending_island_immunity: bool = false
+# Единая очередь иммунитетов локаций, выданных в миссии и ожидающих применения. Теги:
+# "desert"/"hell"/"island" — отряд не получает эффект соответствующей локации в СЛЕДУЮЩЕМ
+# бою целиком, независимо от того, в какой локации этот бой на самом деле произойдёт (как
+# и раньше) —
+# расходуются (и очищаются из этого массива) при старте следующего боя, см.
+# Battle/battle_start.gd::_apply_pending_mission_modifiers(). "helheim_fog" — пропуск одного
+# туманного раунда Хельхейма; в отличие от трёх тегов выше НЕ расходуется при старте боя —
+# переживает бои не в Хельхейме и расходуется по одному заряду за туманный раунд (см.
+# battle_locations.gd::_location_helheim()); несколько зарядов копятся как несколько записей
+# тега в массиве. Источник: Reward.Kind.LOCATION_IMMUNITY (см. Missions/reward.gd).
+var pending_location_immunities: Array[String] = []
 # Постоянный (до конца МИССИИ, применяется в каждом бою) бонус к восстановлению фантазии
 # в начале раунда — напр. MissionOutcome.mission_fantasy_regen_per_turn_bonus. Складывается
 # с обычной регенерацией от предметов (см. battle_scene.gd).
@@ -41,8 +41,6 @@ var pending_restore_hero_hp_after_battle: bool = false
 var hero_hp_snapshot_before_battle: Dictionary = {}
 # Заклинание «Ром» в следующем бою бьёт не только выбранную цель, но и всю её команду.
 var pending_rum_spell_whole_team: bool = false
-# Эффекты, которые держатся до конца миссии и применяются в каждом бою.
-var mission_strongest_hero_buffs: Array = []
 # Баффы на весь отряд героев, до конца миссии (применяются в каждом бою). Array[BuffEntry].
 var mission_team_buffs: Array = []
 # Баффы на конкретных богов, до конца миссии (применяются в каждом бою, если бог жив).
@@ -75,20 +73,15 @@ func reset_mission():
 	pending_enemy_modifiers = []
 	pending_hero_modifiers = []
 	pending_mission_fantasy_delta = 0
-	pending_mission_hero_majesty_delta = 0
 	pending_mission_hero_buffs = []
 	pending_mission_enemy_buffs = []
 	pending_mission_target_effects = []
-	pending_helheim_skip_fog_rounds = 0
-	pending_desert_immunity = false
-	pending_hell_immunity = false
-	pending_island_immunity = false
+	pending_location_immunities = []
 	mission_fantasy_regen_per_turn = 0
 	pending_zero_hero_majesty_after_battle = false
 	pending_restore_hero_hp_after_battle = false
 	hero_hp_snapshot_before_battle = {}
 	pending_rum_spell_whole_team = false
-	mission_strongest_hero_buffs = []
 	mission_team_buffs = []
 	mission_target_buffs = []
 	is_mission_battle = false
@@ -113,20 +106,15 @@ func clear_selection():
 	pending_enemy_modifiers = []
 	pending_hero_modifiers = []
 	pending_mission_fantasy_delta = 0
-	pending_mission_hero_majesty_delta = 0
 	pending_mission_hero_buffs = []
 	pending_mission_enemy_buffs = []
 	pending_mission_target_effects = []
-	pending_helheim_skip_fog_rounds = 0
-	pending_desert_immunity = false
-	pending_hell_immunity = false
-	pending_island_immunity = false
+	pending_location_immunities = []
 	mission_fantasy_regen_per_turn = 0
 	pending_zero_hero_majesty_after_battle = false
 	pending_restore_hero_hp_after_battle = false
 	hero_hp_snapshot_before_battle = {}
 	pending_rum_spell_whole_team = false
-	mission_strongest_hero_buffs = []
 	mission_team_buffs = []
 	mission_target_buffs = []
 	selected_background = ""

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
 [ext_resource type="Script" path="res://Dialogues/dialogue_resource.gd" id="2_res"]
 [ext_resource type="Texture2D" path="res://Main_characters/Myth/Myth_Ironic.png" id="3_myth"]
+[ext_resource type="Texture2D" path="res://Main_characters/Myth/Myth_Annoyed.png" id="myth_annoyed"]
 [ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sceptical.png" id="lena_sceptical"]
 [ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_surprised.png" id="lena_surprised"]
 [ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_scared.png" id="lena_scared"]
@@ -118,7 +119,7 @@ metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
 script = ExtResource("1_line")
 speaker_name = "Миф"
 text = "Так ты не спрашивала."
-sprite = ExtResource("3_myth")
+sprite = ExtResource("myth_annoyed")
 metadata/_custom_type_script = "res://Dialogues/dialogue_line.gd"
 
 [sub_resource type="Resource" id="Resource_l17"]

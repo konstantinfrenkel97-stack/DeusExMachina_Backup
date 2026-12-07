@@ -79,30 +79,35 @@ func _end_battle(victory: bool = false) -> void:
 			_scene.get_tree().change_scene_to_file("res://main_menu.tscn")
 		)
 
+## Все боги отряда этого боя по пути .tres: и живые (heroes_team), и павшие (_hero_graveyard).
+## heroes_team НЕЛЬЗЯ сопоставлять с CombatManager.selected_heroes по индексу: погибшие из него
+## убираются (_compact_team), живые сдвигаются вперёд и меняются местами (толчки, рывки), на
+## освободившиеся клетки встают призванные юниты (Валун) — иначе HP/величие одного бога
+## записывались другому, а павшие не получали забвения.
+func _battle_heroes_by_path() -> Dictionary:
+	var out := {}
+	for unit in _scene.heroes_team + _scene._hero_graveyard:
+		var hero: Combatant = unit as Combatant
+		if hero == null or hero.is_enemy:
+			continue
+		var hero_path: String = hero.source_resource_path.strip_edges()
+		if hero_path == "" or not CombatManager.selected_heroes.has(hero_path):
+			continue
+		out[hero_path] = hero
+	return out
+
 func _sync_campaign_hero_health() -> void:
-	for i in range(_scene.heroes_team.size()):
-		if i >= CombatManager.selected_heroes.size():
-			continue
-		var hero_path: String = str(CombatManager.selected_heroes[i])
-		if hero_path.strip_edges() == "":
-			continue
-		var hero: Combatant = _scene.heroes_team[i] as Combatant
-		if hero == null:
-			continue
+	var heroes := _battle_heroes_by_path()
+	for hero_path in heroes:
+		var hero: Combatant = heroes[hero_path]
 		CampaignState.set_god_current_hp(hero_path, hero.current_hp, hero.max_hp)
 
 func _sync_mission_hero_majesty() -> void:
 	if not CombatManager.is_mission_battle:
 		return
-	for i in range(_scene.heroes_team.size()):
-		if i >= CombatManager.selected_heroes.size():
-			continue
-		var hero_path: String = str(CombatManager.selected_heroes[i]).strip_edges()
-		if hero_path == "":
-			continue
-		var hero: Combatant = _scene.heroes_team[i] as Combatant
-		if hero == null:
-			continue
+	var heroes := _battle_heroes_by_path()
+	for hero_path in heroes:
+		var hero: Combatant = heroes[hero_path]
 		MissionState.set_hero_majesty(hero_path, hero.current_majesty)
 
 ## Отмечает побеждённым любого немезида (CharacterResource.is_nemesis), который был
@@ -183,14 +188,10 @@ func _clear_post_battle_outcome_effects() -> void:
 ## сработает (packed pck на большинстве платформ доступен только на чтение), либо в
 ## редакторе необратимо испортит сам ассет забвением одной случайной партии.
 func _apply_death_fading() -> void:
-	for i in range(_scene.heroes_team.size()):
-		var hero = _scene.heroes_team[i]
-		if hero == null or hero.current_hp > 0:
-			continue
-		if i >= CombatManager.selected_heroes.size():
-			continue
-		var hero_path: String = str(CombatManager.selected_heroes[i]).strip_edges()
-		if hero_path == "" or CampaignState.is_god_dead(hero_path):
+	var heroes := _battle_heroes_by_path()
+	for hero_path in heroes:
+		var hero: Combatant = heroes[hero_path]
+		if hero.current_hp > 0 or CampaignState.is_god_dead(hero_path):
 			continue
 		var state: Dictionary = CampaignState.add_god_forgetting(hero_path, 2.0)
 		MissionState.add_hero_forgetting_gained(hero_path, 2.0)

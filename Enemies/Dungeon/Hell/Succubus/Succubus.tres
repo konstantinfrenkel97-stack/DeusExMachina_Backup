@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("6_cr")
 unit_name = "Суккуб"
-max_hp = 66
-damage = 16
+max_hp = 74
+damage = 19
 armor = 9
 initiative = 6
 accuracy = 87
 evasion = 9
-crit_chance = 0.07
+crit_chance = 0.09
 danger_level = 5
 sprite_path = "res://Enemies/Dungeon/Hell/Succubus/Succubus.png"
 face_sprite = "res://Enemies/Dungeon/Hell/Succubus/Succubus_face.png"

@@ -132,10 +132,10 @@ const LOCATION_TO_WELCOME_MISSION := {
 	"Арена": "res://Missions/Arena/welcome_to_arena.tres",
 	"Замок": "res://Missions/Castle/welcome_to_castle.tres",
 	"Корабли": "res://Missions/Ships/welcome_to_ships.tres",
-	"Горы": "res://Missions/Peaks/welcome_to_mountains.tres",
-	"Топь": "res://Missions/Marsh/welcome_to_swamp.tres",
+	"Горы": "res://Missions/Mountains/welcome_to_mountains.tres",
+	"Топь": "res://Missions/Marsh/welcome_to_marsh.tres",
 	"Сад": "res://Missions/Garden/welcome_to_garden.tres",
-	"Глубина": "res://Missions/Depth/welcome_to_depths.tres",
+	"Глубина": "res://Missions/Depths/welcome_to_depths.tres",
 	"Джунгли": "res://Missions/Jungle/welcome_to_jungle.tres",
 }
 
@@ -152,10 +152,10 @@ const LOCATION_TO_MISSION_2 := {
 	"Арена": "res://Missions/Arena/Arena_Mission_2.tres",
 	"Замок": "res://Missions/Castle/castle_mission_2.tres",
 	"Корабли": "res://Missions/Ships/ships_mission_2.tres",
-	"Горы": "res://Missions/Peaks/mountains_mission_2.tres",
+	"Горы": "res://Missions/Mountains/mountains_mission_2.tres",
 	"Топь": "res://Missions/Marsh/marsh_mission_2.tres",
 	"Сад": "res://Missions/Garden/garden_mission_2.tres",
-	"Глубина": "res://Missions/Depth/depths_mission_2.tres",
+	"Глубина": "res://Missions/Depths/depths_mission_2.tres",
 	"Джунгли": "res://Missions/Jungle/jungle_mission_2.tres",
 }
 
@@ -186,16 +186,16 @@ func location_mission_paths(location: String) -> Array[String]:
 ## → папка с врагами этой локации. Нужна, чтобы найти немезидов данной локации
 ## (CharacterResource.is_nemesis) без обращения к battle_setup.gd (сценовый скрипт).
 const LOCATION_ENEMY_DIRS := {
-	"helheim": "res://Enemies/Dungeon/Hellheim/",
+	"helheim": "res://Enemies/Dungeon/Helheim/",
 	"hell": "res://Enemies/Dungeon/Hell/",
 	"tunnels": "res://Enemies/Dungeon/Tunnels/",
 	"clouds": "res://Enemies/Sky/Clouds/",
 	"stars": "res://Enemies/Sky/Stars/",
-	"mountains": "res://Enemies/Sky/Peaks/",
+	"mountains": "res://Enemies/Sky/Mountains/",
 	"arena": "res://Enemies/Civilization/Arena/",
 	"castle": "res://Enemies/Civilization/Castle/",
 	"desert": "res://Enemies/Civilization/Desert/",
-	"depths": "res://Enemies/Sea/Depth/",
+	"depths": "res://Enemies/Sea/Depths/",
 	"island": "res://Enemies/Sea/Islands/",
 	"ships": "res://Enemies/Sea/Ships/",
 	"jungle": "res://Enemies/Forest/Jungle/",
@@ -212,9 +212,9 @@ const LOCATION_NEMESIS_DIRS := {
 	"castle": "res://Nemesis/Civilization/Castle/",
 	"desert": "res://Nemesis/Civilization/Desert/",
 	"ships": "res://Nemesis/Sea/Ships/",
-	"depths": "res://Nemesis/Sea/Depth/",
+	"depths": "res://Nemesis/Sea/Depths/",
 	"island": "res://Nemesis/Sea/Islands/",
-	"mountains": "res://Nemesis/Sky/Peaks/",
+	"mountains": "res://Nemesis/Sky/Mountains/",
 }
 
 ## Пути к CharacterResource побеждённых немезидов (бой выигран с ними во вражеской команде).
@@ -234,7 +234,7 @@ func add_permanent_enemy_accuracy_debuff(unit_name: String, amount: int) -> void
 	permanent_enemy_accuracy_debuffs[unit_name] = int(permanent_enemy_accuracy_debuffs.get(unit_name, 0)) + amount
 
 ## Постоянный (на весь остаток игры) бонус удачи (crit_chance, доли от 1.0) конкретному
-## богу по его resource_path — напр. {"res://Gods/Zeus/Zeus.tres": 0.02}. Применяется при
+## богу по его resource_path — напр. {"res://Gods/Zeus/zeus.tres": 0.02}. Применяется при
 ## создании Combatant для этого бога (см. combatant.gd::_init), так же, как бонусы
 ## экипировки — не зависит от забвения. Копится при повторных наградах одному и тому же богу.
 var permanent_god_crit_bonus: Dictionary = {}
@@ -257,6 +257,30 @@ func add_permanent_god_max_hp_bonus(god_path: String, amount: int) -> void:
 	if clean_path == "" or amount == 0:
 		return
 	permanent_god_max_hp_bonus[clean_path] = int(permanent_god_max_hp_bonus.get(clean_path, 0)) + amount
+
+## Постоянные (на весь остаток игры) баффы произвольного стата конкретному богу по его
+## resource_path — напр. {"res://Gods/Zeus/zeus.tres": [BuffEntry(DAMAGE,+5,-1), ...]}.
+## В отличие от permanent_god_crit_bonus/permanent_god_max_hp_bonus выше (которые умеют
+## только крит и макс. HP и встроены прямо в combatant.gd::_init), это ОБЩИЙ канал для
+## любого BuffEntry.Stat — применяется в КАЖДОМ бою этого бога через тот же механизм
+## баффов миссии, что и mission_target_buffs (см. Battle/battle_start.gd
+## ::_apply_pending_mission_party_effects), только навсегда и не в CombatManager, а здесь,
+## в сохраняемом состоянии кампании. Источник: HeroBuffEffect с duration=PERMANENT
+## (см. Missions/Effects/hero_buff_effect.gd). Сохраняется/загружается через SaveSystem
+## как обычные словари (BuffEntry — Resource, напрямую в JSON не кладём, см. save_system.gd).
+var permanent_god_buffs: Dictionary = {}
+
+## Добавляет постоянные баффы конкретному богу (копится списком — повторная награда не
+## заменяет старые баффы, а добавляет новые к уже имеющимся).
+func add_permanent_god_buffs(god_path: String, buffs: Array) -> void:
+	var clean_path: String = god_path.strip_edges()
+	if clean_path == "" or buffs.is_empty():
+		return
+	var list: Array = permanent_god_buffs.get(clean_path, [])
+	for buff in buffs:
+		if buff != null:
+			list.append(buff)
+	permanent_god_buffs[clean_path] = list
 
 ## Постоянные сюжетные флаги кампании (в отличие от mission_flags не сбрасываются в конце
 ## миссии): имя флага -> true. Выставляются через MissionOutcome.set_story_flag, читаются
@@ -567,6 +591,7 @@ func reset_all() -> void:
 	permanent_enemy_accuracy_debuffs.clear()
 	permanent_god_crit_bonus.clear()
 	permanent_god_max_hp_bonus.clear()
+	permanent_god_buffs.clear()
 	story_flags.clear()
 	defeated_nemeses.clear()
 	pending_nemesis_buffs.clear()

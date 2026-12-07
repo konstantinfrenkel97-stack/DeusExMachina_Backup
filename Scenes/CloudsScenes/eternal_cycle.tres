@@ -1,0 +1,219 @@
+[gd_resource type="Resource" script_class="MissionSceneResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_scene_resource.gd" id="scene_script"]
+[ext_resource type="Script" path="res://Missions/mission_choice.gd" id="choice_script"]
+[ext_resource type="Script" path="res://Missions/mission_outcome.gd" id="outcome_script"]
+[ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
+[ext_resource type="Script" path="res://Missions/formation_resource.gd" id="formation_script"]
+[ext_resource type="Script" path="res://Missions/stat_check.gd" id="stat_check_script"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="buff_script"]
+[ext_resource type="Script" path="res://Missions/unit_modifier.gd" id="unit_modifier_script"]
+[ext_resource type="Script" path="res://Missions/reward.gd" id="reward_script"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Silver_Valkerie/Silver_Valkerie.tres" id="enemy_silver"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Golden_Valkerie/Golden_Valkerie.tres" id="enemy_golden"]
+[ext_resource type="Resource" path="res://Essence/essence_chaos.tres" id="essence_chaos"]
+
+[sub_resource type="Resource" id="form_silver_x4"]
+script = ExtResource("formation_script")
+formation_name = "Вечный цикл: Серебряная валькирия ×4"
+pos1 = ExtResource("enemy_silver")
+pos2 = ExtResource("enemy_silver")
+pos3 = ExtResource("enemy_silver")
+pos4 = ExtResource("enemy_silver")
+metadata/_custom_type_script = ExtResource("formation_script")
+
+[sub_resource type="Resource" id="form_golden_silver"]
+script = ExtResource("formation_script")
+formation_name = "Вечный цикл: Золотая-Золотая-Серебряная-Серебряная"
+pos1 = ExtResource("enemy_golden")
+pos2 = ExtResource("enemy_golden")
+pos3 = ExtResource("enemy_silver")
+pos4 = ExtResource("enemy_silver")
+metadata/_custom_type_script = ExtResource("formation_script")
+
+[sub_resource type="Resource" id="form_golden_x4"]
+script = ExtResource("formation_script")
+formation_name = "Вечный цикл: Золотая валькирия ×4"
+pos1 = ExtResource("enemy_golden")
+pos2 = ExtResource("enemy_golden")
+pos3 = ExtResource("enemy_golden")
+pos4 = ExtResource("enemy_golden")
+metadata/_custom_type_script = ExtResource("formation_script")
+
+[sub_resource type="Resource" id="check_luck"]
+script = ExtResource("stat_check_script")
+stat = 5
+stat_label = "Удача"
+metadata/_custom_type_script = ExtResource("stat_check_script")
+
+[sub_resource type="Resource" id="reward_chaos"]
+script = ExtResource("reward_script")
+kind = 1
+resource = ExtResource("essence_chaos")
+metadata/_custom_type_script = ExtResource("reward_script")
+
+[sub_resource type="Resource" id="out_v1_success"]
+script = ExtResource("outcome_script")
+result_text = "Валькирии доставили вам немало проблем во время путешествий по облакам, но и их отточенное десятилетиями мастерство, и верность священному ритуалу вызывают уважение.
+
+Когда серебряный отряд проносится у вас над головами, боги в унисон ударяют своим оружием. Звон разносится по небесам.
+
+От удаляющегося отряда доносится ответный звук удара металла о металл — пугающе синхронный. После чего валькирии скрываются из виду. Молчаливый обмен уважением между отрядами воинов. Вы продолжаете путь."
+rewards = Array[ExtResource("reward_script")]([SubResource("reward_chaos")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="buff_hero_acc_minus10"]
+script = ExtResource("buff_script")
+stat = 2
+value = -10
+duration = -1
+metadata/_custom_type_script = ExtResource("buff_script")
+
+[sub_resource type="Resource" id="mod_hero_acc_minus10_all"]
+script = ExtResource("unit_modifier_script")
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_hero_acc_minus10")])
+metadata/_custom_type_script = ExtResource("unit_modifier_script")
+
+[sub_resource type="Resource" id="battle_v1_fail"]
+script = ExtResource("battle_script")
+formation = SubResource("form_silver_x4")
+hero_modifiers = Array[ExtResource("unit_modifier_script")]([SubResource("mod_hero_acc_minus10_all")])
+location_id = "clouds"
+metadata/_custom_type_script = ExtResource("battle_script")
+
+[sub_resource type="Resource" id="out_v1_fail"]
+script = ExtResource("outcome_script")
+result_text = "Валькирии доставили вам немало проблем во время путешествий по облакам, но и их отточенное десятилетиями мастерство, и верность священному ритуалу вызывают уважение.
+
+Когда серебряный отряд проносится у вас над головами, боги в унисон ударяют своим оружием, пускают молнии и волны волшебного пламени. Довольные, боги переглядываются между собой. Выглядит эффектно. Возможно, даже слишком, потому что отряд валькирий разворачивается и пикирует прямо на вас, голубовато-серебряные стрелы рассекают воздух. Похоже, ваш знак уважения не был принят."
+battle = SubResource("battle_v1_fail")
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v1"]
+script = ExtResource("choice_script")
+choice_text = "Отсалютовать хранительницам ночи"
+stat_check = SubResource("check_luck")
+success_outcome = SubResource("out_v1_success")
+failure_outcome = SubResource("out_v1_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[sub_resource type="Resource" id="check_accuracy"]
+script = ExtResource("stat_check_script")
+stat = 4
+metadata/_custom_type_script = ExtResource("stat_check_script")
+
+[sub_resource type="Resource" id="buff_hero_init_plus2"]
+script = ExtResource("buff_script")
+stat = 6
+value = 2
+duration = 1
+metadata/_custom_type_script = ExtResource("buff_script")
+
+[sub_resource type="Resource" id="mod_hero_init_plus2_all"]
+script = ExtResource("unit_modifier_script")
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_hero_init_plus2")])
+metadata/_custom_type_script = ExtResource("unit_modifier_script")
+
+[sub_resource type="Resource" id="battle_v2_success"]
+script = ExtResource("battle_script")
+formation = SubResource("form_silver_x4")
+hero_modifiers = Array[ExtResource("unit_modifier_script")]([SubResource("mod_hero_init_plus2_all")])
+location_id = "clouds"
+metadata/_custom_type_script = ExtResource("battle_script")
+
+[sub_resource type="Resource" id="out_v2_success"]
+script = ExtResource("outcome_script")
+result_text = "Валькирии были вашими противниками все то время, что вы провели среди облаков. Связь и командная работа золотых и серебряных воительниц — та еще проблема, и сейчас у вас есть возможность напасть на них в момент уязвимости, когда золотые сестры уже не придут на помощь.
+
+Вы срываетесь с места и летите наперерез крылатому клину. Валькирии не успевают отреагировать, когда вы обрушиваетесь на них с сокрушительной мощью. Их построение разбито."
+battle = SubResource("battle_v2_success")
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="battle_v2_fail"]
+script = ExtResource("battle_script")
+formation = SubResource("form_golden_silver")
+location_id = "clouds"
+metadata/_custom_type_script = ExtResource("battle_script")
+
+[sub_resource type="Resource" id="out_v2_fail"]
+script = ExtResource("outcome_script")
+result_text = "Валькирии были вашими противниками все то время, что вы провели среди облаков. Связь и командная работа золотых и серебряных воительниц — та еще проблема, и сейчас у вас есть возможность напасть на них в момент уязвимости, когда золотые сестры уже не придут на помощь.
+
+Вы срываетесь с места и бросаетесь наперерез. Ваш отряд врезается в крылатый клин, но воительницы быстро перестраиваются и начинают давать вам отпор. И когда вы уже готовитесь сокрушить упрямых лучниц, вы замечаете отряд, отливающий красным светом на золотых доспехах. Они мчатся прямо на вас оттуда, где садилось солнце."
+battle = SubResource("battle_v2_fail")
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v2"]
+script = ExtResource("choice_script")
+choice_text = "Напасть, пока их союзницы далеко"
+stat_check = SubResource("check_accuracy")
+success_outcome = SubResource("out_v2_success")
+failure_outcome = SubResource("out_v2_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[sub_resource type="Resource" id="check_initiative"]
+script = ExtResource("stat_check_script")
+stat = 1
+metadata/_custom_type_script = ExtResource("stat_check_script")
+
+[sub_resource type="Resource" id="battle_v3_success"]
+script = ExtResource("battle_script")
+formation = SubResource("form_golden_x4")
+location_id = "clouds"
+metadata/_custom_type_script = ExtResource("battle_script")
+
+[sub_resource type="Resource" id="out_v3_success"]
+script = ExtResource("outcome_script")
+result_text = "Священный ритуал валькирий — это, конечно, хорошо, но вы здесь совсем не за этим.
+
+Солнце клонится к закату, а ночью на облаках очень опасно. Вам лучше поспешить вслед за солнцем, если вы хотите успеть найти нужный вам фрагмент силы Мифа.
+
+Вы устремляетесь вперед. Воздух свистит в ушах, пока вы набираете скорость. Кажется, что даже солнце, которое вы преследуете, становится ближе; собственные возможности пьянят.
+
+Внезапно вы врезаетесь в спину крылатому отряду. Прежде чем вы успеваете объясниться, золотые валькирии перестраиваются и обрушиваются на вас."
+battle = SubResource("battle_v3_success")
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="buff_hero_init_plus3_next"]
+script = ExtResource("buff_script")
+stat = 6
+value = 3
+duration = -1
+metadata/_custom_type_script = ExtResource("buff_script")
+
+[sub_resource type="Resource" id="fx_v3_fail_init"]
+script = ExtResource("mig_fx_buff")
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_hero_init_plus3_next")])
+metadata/_custom_type_script = ExtResource("mig_fx_buff")
+
+[sub_resource type="Resource" id="out_v3_fail"]
+script = ExtResource("outcome_script")
+result_text = "Священный ритуал валькирий — это, конечно, хорошо, но вы здесь совсем не за этим.
+
+Солнце клонится к закату, а ночью на облаках очень опасно. Вам лучше поспешить вслед за солнцем, если вы хотите успеть найти нужный вам фрагмент силы Мифа.
+
+Вы устремляетесь вперед. Воздух свистит в ушах, пока вы набираете скорость. Кажется, что даже солнце, которое вы преследуете, становится ближе; собственные возможности пьянят.
+
+Но есть вещи за гранью даже божественных возможностей. Солнце неуклонно уходит за горизонт, оставляя вас в сгущающихся сумерках. Но как знать, может, гонка против светила и не пропала зря."
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx_v3_fail_init")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v3"]
+script = ExtResource("choice_script")
+choice_text = "Солнце садится, нужно ускориться"
+stat_check = SubResource("check_initiative")
+success_outcome = SubResource("out_v3_success")
+failure_outcome = SubResource("out_v3_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[resource]
+script = ExtResource("scene_script")
+scene_title = "Вечный цикл"
+body_text = "Солнце клонится к закату. Белые облака окрашены в розовый. Мягкий свет успокаивает, и боги мягко улыбаются, глядя вокруг. В конце концов, постоянный белый пейзаж может поднадоесть.
+
+Треугольник крылатых дев в золотых доспехах проносится над вами вслед за солнцем. Им навстречу вылетает клин серебряных валькирий. Они встречаются в небе, на одном уровне. Оба отряда синхронно складывают крылья и проносятся друг между другом, едва не коснувшись плечами.
+
+Золотые валькирии отправились провожать солнце, серебряные — встречать луну. Отряд последних приближается к вам прямо сейчас."
+choices = [SubResource("choice_v1"), SubResource("choice_v2"), SubResource("choice_v3")]

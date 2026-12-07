@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FormationResource" format=3 uid="uid://bnjeki4yel1n4"]
 
 [ext_resource type="Script" uid="uid://c50het7soanc1" path="res://Missions/formation_resource.gd" id="1_d5cai"]
-[ext_resource type="Resource" uid="uid://djml03da18pxx" path="res://Enemies/Dungeon/Hellheim/Banshee/banshee.tres" id="1_nswva"]
+[ext_resource type="Resource" uid="uid://djml03da18pxx" path="res://Enemies/Dungeon/Helheim/Banshee/banshee.tres" id="1_nswva"]
 
 [resource]
 script = ExtResource("1_d5cai")

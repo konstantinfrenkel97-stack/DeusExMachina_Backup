@@ -3,7 +3,7 @@ extends Control
 ## Фон — картинка локации из Mission_choice_background.
 ##
 ## Области клика (кнопки запуска миссий) НЕ рисуются руками — они определяются
-## автоматически по маске "Mission_choice_background - White/<фон>_white.png":
+## автоматически по маске "Mission_choice_background_White/<фон>_white.png":
 ## дизайнер закрашивает белым те места на копии фона, где должна быть кнопка,
 ## скрипт при загрузке сцены находит белые пятна и ставит поверх них прозрачные
 ## кнопки нужного размера в нужном месте. Трафареты выстраиваются в порядок вдоль
@@ -17,7 +17,7 @@ extends Control
 
 const DOORS_SCENE := "res://Doors/doors.tscn"
 const MISSION_SELECT_SCENE := "res://Missions/mission_select.tscn"
-const WHITE_MASK_DIR := "res://Mission_choice_background - White/"
+const WHITE_MASK_DIR := "res://Mission_choice_background_White/"
 
 # Путь к CharacterResource бога (MissionResource.get_required_god_path()) → путь к
 # короткому одностраничному диалогу "мы туда ещё не можем" — играется, если игрок
@@ -39,6 +39,7 @@ const GOD_PATH_TO_LOCKED_DIALOGUE := {
 	"res://Gods/Danu/Danu.tres": "res://Dialogues/Mission_Dialogue/mission_locked_danu.tres",
 	"res://Gods/Morgan/Morgan.tres": "res://Dialogues/Mission_Dialogue/mission_locked_morgan.tres",
 	"res://Gods/Koschei/Koschei.tres": "res://Dialogues/Mission_Dialogue/mission_locked_koschei.tres",
+	"res://Gods/Chernobog/Chernobog.tres": "res://Dialogues/Mission_Dialogue/mission_locked_chernobog.tres",
 }
 
 # Русское имя локации (как в Doors/doors.gd::LOCATIONS_CLOCKWISE) → фон выбора миссии.
@@ -252,7 +253,7 @@ func _add_click_region_button(screen_rect: Rect2, mask: BitMap, mission_path: St
 	btn.position = screen_rect.position
 	btn.size = screen_rect.size
 	btn.z_index = 50
-	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 	btn.focus_mode = Control.FOCUS_NONE
 	if mission_path != "":
 		btn.pressed.connect(_on_mission_region_pressed.bind(mission_path, prereq_mission_path))
@@ -370,7 +371,7 @@ func _build_mission_strip() -> void:
 		btn.position = center - btn.size * 0.5
 		btn.z_index = 62
 		btn.focus_mode = Control.FOCUS_NONE
-		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		btn.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 		btn.tooltip_text = "Бой с немезидом" if i == STRIP_SLOT_CENTERS.size() - 1 else "Миссия %d" % (i + 1)
 		if exists:
 			btn.pressed.connect(_on_mission_region_pressed.bind(mission_path, prereq_path))
@@ -503,6 +504,8 @@ func _go_back() -> void:
 
 ## Правый клик = назад (тот же жест, что и на экране «Ворота»).
 func _input(event: InputEvent) -> void:
+	if DialogueManager.is_active():
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		_go_back()
 		get_viewport().set_input_as_handled()

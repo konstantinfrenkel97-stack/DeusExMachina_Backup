@@ -1,0 +1,299 @@
+в Корзину: build/Godmaker.exe
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_temporary.jfif
+в Корзину: Nemesis/Sky/Phoenix/Gemini_Generated_Image_x5d4vux5d4vux5d4.jfif
+в Корзину: Nemesis/Sea/Islands/Yamatano Orochi/Yamatano_orochi_temporary.jfif
+в Корзину: Nemesis/Civilization/Castle/King_Arthur/King_Arthur.jfif
+в Корзину: Nemesis/Civilization/Desert/Anubis/Anubis.jfif
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited.png
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited.png.import
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v2.png
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v2.png.import
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v3.png
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v3.png.import
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v4.png
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v4.png.import
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v5.png
+в Корзину: Nemesis/Sea/Depth/Kraken/Kraken_edited_v5.png.import
+в Корзину: Mission_choice_background - White/Arena_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Arena_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Castle_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Castle_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/clouds_mission_choice_background.png
+в Корзину: Mission_choice_background - White/clouds_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Deep_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Deep_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Desert_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Desert_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Garden_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Garden_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Helheim_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Helheim_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/hell_mission_choice_background.png
+в Корзину: Mission_choice_background - White/hell_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/islands_mission_choice_background.png
+в Корзину: Mission_choice_background - White/islands_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Jungle_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Jungle_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Marsh_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Marsh_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Peaks_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Peaks_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Ships_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Ships_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Stars_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Stars_mission_choice_background.png.import
+в Корзину: Mission_choice_background - White/Tunnels_mission_choice_background.png
+в Корзину: Mission_choice_background - White/Tunnels_mission_choice_background.png.import
+переименовано: Nemesis/Civilization/Arena/Heraclus/Heraclus -> Nemesis/Civilization/Arena/Heraclus/Heraclus.png
+переименовано: Nemesis/Dungeon/Tunnels/Dvalin/Dvalin -> Nemesis/Dungeon/Tunnels/Dvalin/Dvalin.png
+переименовано: Nemesis/Sky/Atlantus/Atlantus -> Nemesis/Sky/Atlantus/Atlantus.png
+переименовано: Missions/Marsh/welcome_to_swamp.tres -> Missions/Marsh/welcome_to_marsh.tres
+переименовано: battle_scene.gd -> Battle/battle_scene.gd
+переименовано: battle_scene.gd.uid -> Battle/battle_scene.gd.uid
+переименовано: battle_scene.tscn -> Battle/battle_scene.tscn
+переименовано: Nemesis/Sea/Depth/Kraken/Kraken -> Nemesis/Sea/Depth/Kraken/Kraken.png
+переименовано: Missions/Peaks -> Missions/Mountains
+переименовано: Missions/Depth -> Missions/Depths
+переименовано: Enemies/Sky/Peaks -> Enemies/Sky/Mountains
+переименовано: Enemies/Sea/Depth -> Enemies/Sea/Depths
+переименовано: Enemies/Dungeon/Hellheim -> Enemies/Dungeon/Helheim
+переименовано: Nemesis/Sky/Peaks -> Nemesis/Sky/Mountains
+переименовано: Nemesis/Sea/Depth -> Nemesis/Sea/Depths
+переименовано: Scenes/DepthScenes -> Scenes/DepthsScenes
+переименовано: Mission_choice_background - White -> Mission_choice_background_White
+переименовано: Nemesis/Sea/Islands/Yamatano Orochi -> Nemesis/Sea/Islands/Yamatano_Orochi
+переименовано: Enemies/Sky/Clouds/Golden Valkerie -> Enemies/Sky/Clouds/Golden_Valkerie
+переименовано: Enemies/Sky/Clouds/Silver Valkerie -> Enemies/Sky/Clouds/Silver_Valkerie
+перенесено: tests/formation_desert_ambush.tres -> _test/
+перенесено: tests/session_verification_test.gd -> _test/
+перенесено: tests/session_verification_test.gd.uid -> _test/
+перенесено: tests/session_verification_test.tscn -> _test/
+перенесено: tests/test.tres -> _test/
+перенесено: tests/test_campaign_scene.tres -> _test/
+перенесено: tests/test_choice_battle.tres -> _test/
+перенесено: tests/test_choice_leave.tres -> _test/
+удалена пустая папка tests
+вынесено: Godot_v4.6.3-stable_win64.exe -> ..\Godot/Godot_v4.6.3-stable_win64.exe
+вынесено: Godot_v4.6.3-stable_win64_console.exe -> ..\Godot/Godot_v4.6.3-stable_win64_console.exe
+вынесено: Sounds/Curse of Strahd RUS.pdf -> ..\Godmaker_extra/Curse of Strahd RUS.pdf
+Godmaker.bat: путь к Godot -> ..\Godot\
+пути обновлены: battle_setup.gd
+пути обновлены: campaign_state.gd
+пути обновлены: Battle\battle_scene.tscn
+пути обновлены: Dialogues\Gods_dialogue\Koschei_dialogue_1.tres
+пути обновлены: Dialogues\Gods_dialogue\Poseidon_dialogue_1.tres
+пути обновлены: Dialogues\Gods_dialogue\Zeus_dialogue_1.tres
+пути обновлены: Dialogues\Introduction\Second_intro_dialogue.tres
+пути обновлены: Doors\mission_choice_screen.gd
+пути обновлены: Enemies\Dungeon\Helheim\Banshee\banshee.tres
+пути обновлены: Enemies\Dungeon\Helheim\Banshee\Банши.jpg.import
+пути обновлены: Enemies\Dungeon\Helheim\Banshee\Банши.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Banshee\Банши_face.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Banshee\Банши_nobg.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Berserk\draugr_berserk.tres
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Berserk\Драугр Берсерк.jpg.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Berserk\Драугр Берсерк.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Berserk\Драугр Берсерк_Face.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Berserk\Драугр Берсерк_nobg.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Juggernaut\Draugr_Juggernaut.tres
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Juggernaut\Драугр Джагернаут.jpg.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Juggernaut\Драугр Джагернаут.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Juggernaut\Драугр Джагернаут_Face.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_Juggernaut\Драугр Джагернаут_nobg.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_raider\Draugr_raider.tres
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_raider\Драугр Налетчик.jpg.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_raider\Драугр Налетчик.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_raider\Драугр Налетчик_Face.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Draugr_raider\Драугр Налетчик_nobg.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Indigo\indigo.tres
+пути обновлены: Enemies\Dungeon\Helheim\Indigo\Виндиго.jpg.import
+пути обновлены: Enemies\Dungeon\Helheim\Indigo\Виндиго.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Indigo\Виндиго_Face.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Indigo\Виндиго_nobg.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Jotun\jotun.tres
+пути обновлены: Enemies\Dungeon\Helheim\Jotun\Йотун.jpg.import
+пути обновлены: Enemies\Dungeon\Helheim\Jotun\Йотун.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Jotun\Йотун_Face.png.import
+пути обновлены: Enemies\Dungeon\Helheim\Jotun\Йотун_nobg.png.import
+пути обновлены: Enemies\Sea\Depths\Eel\Eel.png.import
+пути обновлены: Enemies\Sea\Depths\Eel\Eel.tres
+пути обновлены: Enemies\Sea\Depths\Eel\Eel_Face.png.import
+пути обновлены: Enemies\Sea\Depths\Mermaid_Sorceress\Mermaid_sorceress.png.import
+пути обновлены: Enemies\Sea\Depths\Mermaid_Sorceress\Mermaid_Sorceress.tres
+пути обновлены: Enemies\Sea\Depths\Mermaid_Sorceress\Mermaid_sorceress_face.png.import
+пути обновлены: Enemies\Sea\Depths\Merman_Warrior\Mermaid_warrior.png.import
+пути обновлены: Enemies\Sea\Depths\Merman_Warrior\Mermaid_warrior_Face.png.import
+пути обновлены: Enemies\Sea\Depths\Merman_Warrior\Merman_Warrior.tres
+пути обновлены: Enemies\Sea\Depths\Nanahue\Nanahue.png.import
+пути обновлены: Enemies\Sea\Depths\Nanahue\Nanahue.tres
+пути обновлены: Enemies\Sea\Depths\Nanahue\Nanahue_Face.png.import
+пути обновлены: Enemies\Sea\Depths\Sea_Witch\abyssal_curse.tres
+пути обновлены: Enemies\Sea\Depths\Sea_Witch\Curse_of_the_deep_icon.png.import
+пути обновлены: Enemies\Sea\Depths\Sea_Witch\Sea_witch.png.import
+пути обновлены: Enemies\Sea\Depths\Sea_Witch\Sea_Witch.tres
+пути обновлены: Enemies\Sea\Depths\Sea_Witch\Sea_witch_face.png.import
+пути обновлены: Enemies\Sea\Depths\Triton\Triton.png.import
+пути обновлены: Enemies\Sea\Depths\Triton\Triton.tres
+пути обновлены: Enemies\Sea\Depths\Triton\Triton_face.png.import
+пути обновлены: Enemies\Sky\Clouds\Golden_Valkerie\Golden_Valkerie.tres
+пути обновлены: Enemies\Sky\Clouds\Golden_Valkerie\Золотая валькирия.png.import
+пути обновлены: Enemies\Sky\Clouds\Golden_Valkerie\Золотая валькирия_Face.png.import
+пути обновлены: Enemies\Sky\Clouds\Silver_Valkerie\Silver_Valkerie.tres
+пути обновлены: Enemies\Sky\Clouds\Silver_Valkerie\Серебрянная валькирия.png.import
+пути обновлены: Enemies\Sky\Clouds\Silver_Valkerie\Серебрянная валькирия_Face.png.import
+пути обновлены: Enemies\Sky\Mountains\Armored_titan\Armored_titan.png.import
+пути обновлены: Enemies\Sky\Mountains\Armored_titan\armored_titan.tres
+пути обновлены: Enemies\Sky\Mountains\Armored_titan\Armored_titan_face.png.import
+пути обновлены: Enemies\Sky\Mountains\Attacking_titan\Attacking_titan.png.import
+пути обновлены: Enemies\Sky\Mountains\Attacking_titan\attacking_titan.tres
+пути обновлены: Enemies\Sky\Mountains\Attacking_titan\Attacking_titan_Face.png.import
+пути обновлены: Enemies\Sky\Mountains\Cyclopes\Cyclopes.png.import
+пути обновлены: Enemies\Sky\Mountains\Cyclopes\Cyclopes_Face.png.import
+пути обновлены: Enemies\Sky\Mountains\Cyclopes\cyclops.tres
+пути обновлены: Enemies\Sky\Mountains\Lernaean_lion\lernaean_lion.tres
+пути обновлены: Enemies\Sky\Mountains\Lernaean_lion\Lernei_lion.png.import
+пути обновлены: Enemies\Sky\Mountains\Lernaean_lion\Lernei_lion_Face.png.import
+пути обновлены: Enemies\Sky\Mountains\Oni_sorcerer\oni_sorcerer.tres
+пути обновлены: Enemies\Sky\Mountains\Oni_sorcerer\Red_Oni.png.import
+пути обновлены: Enemies\Sky\Mountains\Oni_sorcerer\Red_Oni_face.png.import
+пути обновлены: Enemies\Sky\Mountains\Oni_warrior\Blue_oni.png.import
+пути обновлены: Enemies\Sky\Mountains\Oni_warrior\Blue_oni_face.png.import
+пути обновлены: Enemies\Sky\Mountains\Oni_warrior\oni_warrior.tres
+пути обновлены: Formations_enemy\Dungeon\Helheim\all_banshee.tres
+пути обновлены: Formations_enemy\Dungeon\Helheim\All_raiders.tres
+пути обновлены: Formations_enemy\Dungeon\Helheim\ber_ber_banshee_raid.tres
+пути обновлены: Formations_enemy\Dungeon\Helheim\jug_banshee_raid.tres
+пути обновлены: Formations_enemy\Dungeon\Helheim\single_jotun.tres
+пути обновлены: Formations_enemy\Dungeon\Helheim\solo_berserk.tres
+пути обновлены: Formations_enemy\Sky\Clouds\gold_gold_silver_silver.tres
+пути обновлены: Missions\First_battle.tres
+пути обновлены: Missions\mission_scene.gd
+пути обновлены: Missions\ГАЙД_создание_сцены_миссии.md
+пути обновлены: Missions\Depths\depths_mission_2.tres
+пути обновлены: Missions\Depths\depths_mission_3.tres
+пути обновлены: Missions\Depths\welcome_to_depths.tres
+пути обновлены: Mission_choice_background_White\Arena_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Castle_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\clouds_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Deep_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Desert_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Garden_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Helheim_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\hell_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\islands_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Jungle_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Marsh_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Peaks_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Ships_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Stars_mission_choice_background_white.png.import
+пути обновлены: Mission_choice_background_White\Tunnels_mission_choice_background_white.png.import
+пути обновлены: Nemesis\Sea\Depths\Kraken\Kraken.tres
+пути обновлены: Nemesis\Sea\Depths\Kraken\Tentacle.tres
+пути обновлены: Nemesis\Sea\Islands\Yamatano_Orochi\Orochi.tres
+пути обновлены: Nemesis\Sea\Islands\Yamatano_Orochi\Yamatano_orochi.png.import
+пути обновлены: Scenes\patrol_1.tres
+пути обновлены: Scenes\Treasure_chest.tres
+пути обновлены: Scenes\CloudsScenes\clouds_clash.tres
+пути обновлены: Scenes\CloudsScenes\eternal_cycle.tres
+пути обновлены: Scenes\DepthsScenes\blood_in_water.tres
+пути обновлены: Scenes\DepthsScenes\deep_sea_tournament.tres
+пути обновлены: Scenes\DepthsScenes\depths_ambush.tres
+пути обновлены: Scenes\DepthsScenes\depths_clash.tres
+пути обновлены: Scenes\DepthsScenes\depths_patrol_1.tres
+пути обновлены: Scenes\DepthsScenes\depths_treasure_chest.tres
+пути обновлены: Scenes\DepthsScenes\pearl_magic.tres
+пути обновлены: Scenes\DepthsScenes\underwater_city.tres
+пути обновлены: Scenes\DepthsScenes\welcome_depths.tres
+пути обновлены: Scenes\HelheimScenes\circle_of_grief.tres
+пути обновлены: Scenes\HelheimScenes\descent_to_helheim.tres
+пути обновлены: Scenes\HelheimScenes\endless_fury.tres
+пути обновлены: Scenes\HelheimScenes\floating_drakkar.tres
+пути обновлены: Scenes\HelheimScenes\glacier_heart.tres
+пути обновлены: Scenes\HelheimScenes\helheim_ambush.tres
+пути обновлены: Scenes\HelheimScenes\helheim_clash.tres
+пути обновлены: Scenes\HelheimScenes\helheim_patrol_1.tres
+пути обновлены: Scenes\HelheimScenes\helheim_treasure_chest.tres
+пути обновлены: Scenes\HelheimScenes\paranoia.tres
+пути обновлены: Scenes\HelheimScenes\unstoppable_march.tres
+пути обновлены: Scenes\MountainsScenes\cyclops_trial.tres
+пути обновлены: Scenes\MountainsScenes\formation_mountains_cyclops_lion.tres
+пути обновлены: Scenes\MountainsScenes\hot_heads.tres
+пути обновлены: Scenes\MountainsScenes\killer_fauna.tres
+пути обновлены: Scenes\MountainsScenes\mountains_ambush.tres
+пути обновлены: Scenes\MountainsScenes\mountains_clash.tres
+пути обновлены: Scenes\MountainsScenes\mountains_patrol_1.tres
+пути обновлены: Scenes\MountainsScenes\mountains_treasure_chest.tres
+пути обновлены: Tools\balance_bot\balance_bot.gd
+пути обновлены: Tools\balance_bot\runs\2026-10-01_05-42-10_standard\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_05-42-10_standard\data\enemies.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-01_09-01-34_standard\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_09-01-34_standard\enemy_positions.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_09-01-34_standard\formations.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_09-01-34_standard\data\enemies.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-01_11-16-11_standard\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_11-16-11_standard\enemy_positions.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_11-16-11_standard\formations.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_11-16-11_standard\data\enemies.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-01_12-34-34_standard\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_12-34-34_standard\enemy_positions.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_12-34-34_standard\formations.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_12-34-34_standard\data\enemies.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-01_12-34-34_standard\data\enemy_strength.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-01_23-33-32_standard\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_23-33-32_standard\enemy_positions.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_23-33-32_standard\formations.json
+пути обновлены: Tools\balance_bot\runs\2026-10-01_23-33-32_standard\data\enemies.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-01_23-33-32_standard\data\enemy_strength.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_10-58-58_standard\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_10-58-58_standard\enemy_positions.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_10-58-58_standard\enemy_strength.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_10-58-58_standard\formations.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_10-58-58_standard\data\enemies.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_10-58-58_standard\data\enemy_strength.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_12-57-04_missions\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_12-57-04_missions\meta.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_12-57-04_missions\data\missions.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_12-57-04_missions\data\runs.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_13-26-34_missions\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_13-32-18_missions\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_13-32-18_missions\meta.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_13-32-18_missions\data\missions.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_13-32-18_missions\data\runs.csv
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\stages\missions_polished\job_0.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\stages\missions_polished\job_1.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\stages\missions_polished\job_2.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\stages\missions_polished\job_3.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\stages\missions_polished\job_4.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_15-26-06_missions\stages\missions_polished\job_5.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\stages\missions_random\job_0.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\stages\missions_random\job_1.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\stages\missions_random\job_2.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\stages\missions_random\job_3.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\stages\missions_random\job_4.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_16-50-24_missions\stages\missions_random\job_5.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\catalog.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\stages\values_polished_0\job_0.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\stages\values_polished_0\job_1.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\stages\values_polished_0\job_2.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\stages\values_polished_0\job_3.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\stages\values_polished_0\job_4.json
+пути обновлены: Tools\balance_bot\runs\2026-10-04_17-02-03_missions\stages\values_polished_0\job_5.json
+пути обновлены: Tools\design_sheets\project_mechanics.json
+пути обновлены: Tools\TrailerCapture\battle_capture.gd
+пути обновлены: Tools\TrailerCapture\battle_still_capture.gd
+пути обновлены: _test\ability_equiv_test.gd
+пути обновлены: _test\ability_tooltip_test.gd
+пути обновлены: _test\effect_icons_test.gd
+пути обновлены: _test\formation_desert_ambush.tres
+пути обновлены: _test\loki_voice_test.gd
+пути обновлены: _test\miss_effects_test.gd
+пути обновлены: _test\preview_blink_test.gd
+пути обновлены: _test\real_flow_test.gd
+пути обновлены: _test\session_verification_test.gd
+пути обновлены: _test\session_verification_test.tscn
+пути обновлены: _test\test_campaign_scene.tres
+пути обновлены: _test\test_choice_battle.tres
+пути обновлены: _test\voice_bubble_test.gd
+Файлов с обновлёнными путями: 219

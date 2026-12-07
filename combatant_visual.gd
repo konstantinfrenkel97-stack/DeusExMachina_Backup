@@ -18,6 +18,7 @@ const HP_BAR_HEIGHT := 14.0
 const MAJESTY_BAR_HEIGHT := 6.0
 const EFFECT_ICON_GAP := 4
 const EFFECT_ICON_BAR_GAP := 4.0
+const EFFECT_ICON_HEAD_GAP := 6.0
 # Подсветка допустимой цели при выборе способности: чуть шире HP-бара, лежит
 # прямо над ним и своей верхней частью перекрывает низ спрайта (ноги персонажа).
 const TARGET_HIGHLIGHT_HEIGHT := 28.0
@@ -43,6 +44,10 @@ const VOICE_BUBBLE_FADE_DURATION := 0.4
 const VOICE_BUBBLE_TAIL_X_RATIO := 0.18
 ## Минимальный отступ от края экрана при выравнивании облака внутрь видимой области.
 const VOICE_BUBBLE_SCREEN_MARGIN := 6.0
+## Верхняя граница облака: ниже полосы очереди ходов (BattleHUD._setup_turn_order_display:
+## y=2, высота 64). Полоса рисуется в BattleUI поверх поля — облако выше неё было
+## закрыто портретами, и реплики Зевса/Тора/Чернобога (высокие спрайты) были не видны.
+const VOICE_BUBBLE_MIN_TOP := 72.0
 ## Текст и рамка облачка реплики — свои у каждого бога (фон при этом всегда чёрный).
 ## Ключ — папка бога (Gods/<Folder>/...), как в CampaignState.GOD_FOLDER_TO_LOCATION.
 const VOICE_BUBBLE_GOD_COLORS := {
@@ -68,17 +73,17 @@ const ATTACK_FLASH_FADE_DURATION := 0.25
 ## Уменьшается вокруг прежнего центра вспышки, чтобы она не съезжала к ногам цели.
 const ATTACK_FLASH_SIZE_MULT := 0.8
 const EFFECT_ICON_PATHS := {
-	"buff": "res://icons/Buff_icon.png",
-	"debuff": "res://icons/debuff_icon.png",
-	"regeneration": "res://icons/Regeneration_icon.png",
-	"periodic_damage": "res://icons/Periodic_damage_icon.png",
-	"stance": "res://icons/Stance_Icon.png",
-	"hammer_of_lightning": "res://icons/Hammer_of_lightning_icon.png",
-	"neverending_storm": "res://icons/Neverneding_storm_icon.png",
-	"provocation_mark": "res://icons/Taunt_mark_icon.png",
-	"innocence_mark": "res://icons/Innocense_mark_icon.png",
-	"voodoo_curse": "res://icons/Vodoo_curse_icon.png",
-	"plant_poison": "res://icons/Plant_poison_icon.png",
+	"buff": "res://Icons/Buff_icon.png",
+	"debuff": "res://Icons/debuff_icon.png",
+	"regeneration": "res://Icons/Regeneration_icon.png",
+	"periodic_damage": "res://Icons/Periodic_damage_icon.png",
+	"stance": "res://Icons/Stance_Icon.png",
+	"hammer_of_lightning": "res://Icons/Hammer_of_lightning_icon.png",
+	"neverending_storm": "res://Icons/Neverneding_storm_icon.png",
+	"provocation_mark": "res://Icons/Taunt_mark_icon.png",
+	"innocence_mark": "res://Icons/Innocense_mark_icon.png",
+	"voodoo_curse": "res://Icons/Vodoo_curse_icon.png",
+	"plant_poison": "res://Icons/Plant_poison_icon.png",
 }
 const EFFECT_ICON_ORDER := [
 	"hammer_of_lightning",
@@ -120,6 +125,11 @@ func _ready():
 	input_pickable = true
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
+	# Полоса здоровья — часть юнита: курсор над ней тоже считается наведением на юнит
+	# (иначе при переходе со спрайта на полосу предпросмотр урона гас и вспыхивал заново).
+	if hp_bar != null:
+		hp_bar.mouse_entered.connect(_on_mouse_entered)
+		hp_bar.mouse_exited.connect(_on_mouse_exited)
 	# RectangleShape2D_click в combatant_visual.tscn не помечен "Local to Scene" —
 	# Godot кэширует под-ресурсы .tscn и РАЗДЕЛЯЕТ их между ВСЕМИ инстансами сцены,
 	# если явно не задублировать. Из-за этого все юниты в бою (герои и враги) делили
@@ -139,7 +149,6 @@ func _on_mouse_exited():
 
 func setup(combatant_data: Combatant):
 	data = combatant_data
-	# ÃÅ¸ÃÂ¾ÃÂ´ÃÂºÃÂ»Ã‘Å½Ã‘â€¡ÃÂ°ÃÂµÃÂ¼ Ã‘ÂÃÂ¸ÃÂ³ÃÂ½ÃÂ°ÃÂ»Ã‘â€¹ Ã‘Æ’Ã‘â‚¬ÃÂ¾ÃÂ½ÃÂ°/ÃÂ»ÃÂµÃ‘â€¡ÃÂµÃÂ½ÃÂ¸Ã‘Â ÃÂ´ÃÂ»Ã‘Â ÃÂ²Ã‘ÂÃÂ¿ÃÂ»Ã‘â€¹ÃÂ²ÃÂ°Ã‘Å½Ã‘â€°ÃÂ¸Ã‘â€¦ Ã‘â€¡ÃÂ¸Ã‘ÂÃÂµÃÂ» ÃÂ½ÃÂ°ÃÂ´ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ¾ÃÂ¼.
 	if not data.damage_taken.is_connected(_on_damage_taken):
 		data.damage_taken.connect(_on_damage_taken)
 	if not data.healed.is_connected(_on_healed):
@@ -156,14 +165,12 @@ func setup(combatant_data: Combatant):
 	if data.sprite_path != null and data.sprite_path != "":
 		sprite.texture = load(data.sprite_path)
 		
-		# Ãâ€˜ÃÂ°ÃÂ·ÃÂ¾ÃÂ²Ã‘â€¹ÃÂ¹ ÃÂ±ÃÂ¾ÃÂµÃÂ²ÃÂ¾ÃÂ¹ Ã‘ÂÃ‘â€šÃÂ°ÃÂ½ÃÂ´ÃÂ°Ã‘â‚¬Ã‘â€š: ÃÂ²Ã‘ÂÃÂµ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃ‘â€¹ ÃÂ²ÃÂ¸ÃÂ·Ã‘Æ’ÃÂ°ÃÂ»Ã‘Å’ÃÂ½ÃÂ¾ ÃÂ² 2 Ã‘â‚¬ÃÂ°ÃÂ·ÃÂ° ÃÂºÃ‘â‚¬Ã‘Æ’ÃÂ¿ÃÂ½ÃÂµÃÂµ ÃÂ¿Ã‘â‚¬ÃÂµÃÂ¶ÃÂ½ÃÂµÃÂ³ÃÂ¾ Ã‘â‚¬ÃÂ°ÃÂ·ÃÂ¼ÃÂµÃ‘â‚¬ÃÂ°.
 		var target_size := Vector2(120, 180)
 		if data.is_large:
 			target_size = Vector2(240, 360)
 		_rebuild_base_sprite_scale()
 		
 		var sprite_height: float = _get_scaled_opaque_height()
-		# ÃÂ¨ÃÂ¸Ã‘â‚¬ÃÂ¸ÃÂ½ÃÂ° ÃÂ¿ÃÂ¾ÃÂ»ÃÂ¾Ã‘ÂÃÂ¾ÃÂº/ÃÂ½ÃÂ°ÃÂ´ÃÂ¿ÃÂ¸Ã‘ÂÃÂµÃÂ¹: ÃÂ¾ÃÂ±Ã‘â€¹Ã‘â€¡ÃÂ½Ã‘â€¹ÃÂ¹ Ã‘Å½ÃÂ½ÃÂ¸Ã‘â€š Ã¢â‚¬â€ 1 ÃÂºÃÂ»ÃÂµÃ‘â€šÃÂºÃÂ° (130), ÃÂºÃ‘â‚¬Ã‘Æ’ÃÂ¿ÃÂ½Ã‘â€¹ÃÂ¹ Ã¢â‚¬â€ 2 ÃÂºÃÂ»ÃÂµÃ‘â€šÃÂºÃÂ¸ (260).
 		var bar_width = 130.0
 		if data.is_large:
 			bar_width = 260.0
@@ -173,14 +180,10 @@ func setup(combatant_data: Combatant):
 		_status_hp_height = bar_h
 		_status_majesty_height = MAJESTY_BAR_HEIGHT
 
-		# Ãâ€˜ÃÂ°ÃÂ·ÃÂ¾ÃÂ²ÃÂ°Ã‘Â ÃÂ»ÃÂ¸ÃÂ½ÃÂ¸Ã‘Â Ã‚Â«ÃÂ½ÃÂ¾ÃÂ³Ã‚Â»: ÃÂ½ÃÂ¸ÃÂ· ÃÂ¾ÃÂ±Ã‘â€¹Ã‘â€¡ÃÂ½ÃÂ¾ÃÂ³ÃÂ¾ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ° (180px) ÃÂ¿Ã‘â‚¬ÃÂ¸ Ã‘â€ ÃÂµÃÂ½Ã‘â€šÃ‘â‚¬ÃÂ¸Ã‘â‚¬ÃÂ¾ÃÂ²ÃÂ°ÃÂ½ÃÂ¸ÃÂ¸ ÃÂ² 0 = +90.
-		# Ãâ€™Ã‘ÂÃÂµ Ã‘Å½ÃÂ½ÃÂ¸Ã‘â€šÃ‘â€¹ (ÃÂ²ÃÂºÃÂ». ÃÂºÃ‘â‚¬Ã‘Æ’ÃÂ¿ÃÂ½Ã‘â€¹Ã‘â€¦) ÃÂ²Ã‘â€¹Ã‘â‚¬ÃÂ°ÃÂ²ÃÂ½ÃÂ¸ÃÂ²ÃÂ°Ã‘Å½Ã‘â€šÃ‘ÂÃ‘Â ÃÂ¿ÃÂ¾ ÃÂ½ÃÂµÃÂ¹ Ã¢â‚¬â€ Ã‘ÂÃ‘â€šÃÂ¾Ã‘ÂÃ‘â€š ÃÂ½ÃÂ° ÃÂ¾ÃÂ´ÃÂ½ÃÂ¾ÃÂ¼ Ã‘Æ’Ã‘â‚¬ÃÂ¾ÃÂ²ÃÂ½ÃÂµ,
-		# ÃÂ° HP-ÃÂ±ÃÂ°Ã‘â‚¬/ÃÂ¸ÃÂ¼Ã‘Â ÃÂºÃ‘â‚¬Ã‘Æ’ÃÂ¿ÃÂ½Ã‘â€¹Ã‘â€¦ ÃÂ½ÃÂµ Ã‘Æ’ÃÂµÃÂ·ÃÂ¶ÃÂ°Ã‘Å½Ã‘â€š ÃÂ²ÃÂ½ÃÂ¸ÃÂ· ÃÂ¾Ã‘â€šÃÂ½ÃÂ¾Ã‘ÂÃÂ¸Ã‘â€šÃÂµÃÂ»Ã‘Å’ÃÂ½ÃÂ¾ ÃÂ¼ÃÂ°ÃÂ»ÃÂµÃÂ½Ã‘Å’ÃÂºÃÂ¸Ã‘â€¦.
 		var feet_y := SPRITE_FEET_Y
 		var top_y: float = feet_y - sprite_height
 		var hp_y := HP_BAR_Y
 
-		# ÃÅ¡Ã‘â‚¬ÃÂ°Ã‘ÂÃÂ½Ã‘â€¹ÃÂ¹ ÃÂ¾ÃÂ²ÃÂµÃ‘â‚¬ÃÂ»ÃÂµÃÂ¹ ÃÂ¿ÃÂ¾ÃÂ²ÃÂµÃ‘â‚¬Ã‘â€¦ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ° ÃÂ´ÃÂ»Ã‘Â ÃÂ²Ã‘ÂÃÂ¿Ã‘â€¹Ã‘Ë†ÃÂºÃÂ¸ ÃÂ¿Ã‘â‚¬ÃÂ¸ ÃÂ¿ÃÂ¾ÃÂ»Ã‘Æ’Ã‘â€¡ÃÂµÃÂ½ÃÂ¸ÃÂ¸ Ã‘Æ’Ã‘â‚¬ÃÂ¾ÃÂ½ÃÂ°.
 		flash_sprite = Sprite2D.new()
 		flash_sprite.texture = sprite.texture
 		flash_sprite.centered = sprite.centered
@@ -190,11 +193,9 @@ func setup(combatant_data: Combatant):
 		flash_sprite.z_index = sprite.z_index + 1
 		add_child(flash_sprite)
 
-		# ÃËœÃÂ¼Ã‘Â Ã¢â‚¬â€ ÃÂ½ÃÂ°ÃÂ´ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ¾ÃÂ¼, ÃÂ¿ÃÂ¾ Ã‘Ë†ÃÂ¸Ã‘â‚¬ÃÂ¸ÃÂ½ÃÂµ bar_width (Ã‘â€šÃÂµÃÂºÃ‘ÂÃ‘â€š Ã‘â€ ÃÂµÃÂ½Ã‘â€šÃ‘â‚¬ÃÂ¸Ã‘â‚¬ÃÂ¾ÃÂ²ÃÂ°ÃÂ½)
 		name_label.position = Vector2(-bar_width * 0.5, top_y - 22)
 		name_label.size = Vector2(bar_width, label_h)
 
-		# HP ÃÂ±ÃÂ°Ã‘â‚¬ Ã¢â‚¬â€ ÃÂ½ÃÂ° Ã‘â€žÃÂ¸ÃÂºÃ‘ÂÃÂ¸Ã‘â‚¬ÃÂ¾ÃÂ²ÃÂ°ÃÂ½ÃÂ½ÃÂ¾ÃÂ¹ ÃÂ²Ã‘â€¹Ã‘ÂÃÂ¾Ã‘â€šÃÂµ ÃÂ¿ÃÂ¾ÃÂ´ ÃÂ½ÃÂ¾ÃÂ³ÃÂ°ÃÂ¼ÃÂ¸ (ÃÂ¾ÃÂ´ÃÂ¸ÃÂ½ÃÂ°ÃÂºÃÂ¾ÃÂ²ÃÂ¾ÃÂ¹ ÃÂ´ÃÂ»Ã‘Â ÃÂ²Ã‘ÂÃÂµÃ‘â€¦ Ã‘Å½ÃÂ½ÃÂ¸Ã‘â€šÃÂ¾ÃÂ²)
 		hp_bar.custom_minimum_size = Vector2(bar_width, bar_h)
 		hp_bar.size = Vector2(bar_width, bar_h)
 		hp_bar.position = Vector2(-bar_width * 0.5, hp_y)
@@ -212,7 +213,6 @@ func setup(combatant_data: Combatant):
 		hp_label.add_theme_color_override("font_outline_color", Color.BLACK)
 		hp_label.add_theme_constant_override("outline_size", 1)
 
-		# Ãâ€™ÃÂµÃÂ»ÃÂ¸Ã‘â€¡ÃÂ¸ÃÂµ Ã¢â‚¬â€ ÃÂ¿ÃÂ¾ÃÂ´ HP Ã‘â€šÃÂµÃÂºÃ‘ÂÃ‘â€šÃÂ¾ÃÂ¼ (Ã‘â€šÃÂ¾ÃÂ»Ã‘Å’ÃÂºÃÂ¾ ÃÂ´ÃÂ»Ã‘Â ÃÂ³ÃÂµÃ‘â‚¬ÃÂ¾ÃÂµÃÂ²)
 		if not data.is_enemy:
 			majesty_bar = ProgressBar.new()
 			majesty_bar.max_value = 100
@@ -221,7 +221,6 @@ func setup(combatant_data: Combatant):
 			majesty_bar.position = Vector2(-bar_width * 0.5, hp_y + bar_h)
 			majesty_bar.z_index = 10
 			majesty_bar.show_percentage = false
-			# Ãâ€˜ÃÂ»ÃÂµÃÂ´ÃÂ½ÃÂ¾-ÃÂ¶Ã‘â€˜ÃÂ»Ã‘â€šÃ‘â€¹ÃÂ¹ Ã‘â€ ÃÂ²ÃÂµÃ‘â€š ÃÂ·ÃÂ°ÃÂ»ÃÂ¸ÃÂ²ÃÂºÃÂ¸
 			var majesty_fill = StyleBoxFlat.new()
 			majesty_fill.bg_color = Color(1.0, 1.0, 0.6, 1.0)
 			majesty_fill.corner_radius_top_left = 2
@@ -229,7 +228,6 @@ func setup(combatant_data: Combatant):
 			majesty_fill.corner_radius_bottom_left = 2
 			majesty_fill.corner_radius_bottom_right = 2
 			majesty_bar.add_theme_stylebox_override("fill", majesty_fill)
-			# ÃÂ¤ÃÂ¾ÃÂ½ ÃÂ¿ÃÂ¾ÃÂ»ÃÂ¾Ã‘ÂÃÂºÃÂ¸ ÃÂ²ÃÂµÃÂ»ÃÂ¸Ã‘â€¡ÃÂ¸Ã‘Â
 			var majesty_bg = StyleBoxFlat.new()
 			majesty_bg.bg_color = Color(0.2, 0.2, 0.15, 0.6)
 			majesty_bg.corner_radius_top_left = 2
@@ -279,7 +277,6 @@ func update_visuals():
 		return
 	_refresh_runtime_sprite_scale_percent()
 		
-	# ÃÅ¾ÃÂ³ÃÂ»Ã‘Æ’Ã‘Ë†Ã‘â€˜ÃÂ½ÃÂ½Ã‘â€¹ÃÂ¹ Ã‘Å½ÃÂ½ÃÂ¸Ã‘â€š ÃÂ²ÃÂ¸ÃÂ·Ã‘Æ’ÃÂ°ÃÂ»Ã‘Å’ÃÂ½ÃÂ¾ Ã‘ÂÃÂµÃ‘â‚¬ÃÂµÃÂµÃ‘â€š ÃÂ¸ Ã‘ÂÃ‘â€šÃÂ°ÃÂ½ÃÂ¾ÃÂ²ÃÂ¸Ã‘â€šÃ‘ÂÃ‘Â ÃÂ¿ÃÂ¾ÃÂ»Ã‘Æ’ÃÂ¿Ã‘â‚¬ÃÂ¾ÃÂ·Ã‘â‚¬ÃÂ°Ã‘â€¡ÃÂ½Ã‘â€¹ÃÂ¼ (50%).
 	if data.is_stunned:
 		sprite.modulate = Color(0.5, 0.5, 0.5, 1.0)
 	else:
@@ -398,24 +395,34 @@ func _ensure_preview_overlay() -> void:
 	_preview_overlay.visible = false
 	add_child(_preview_overlay)
 
-## Медленное мигание (0.6с туда, 0.6с обратно, по кругу) — пока предпросмотр активен.
+## Мигание предпросмотра урона: один полный цикл (затухание и разгорание) в секунду.
+## Фаза берётся из глобального времени, а не от момента запуска, поэтому повторные
+## события наведения (show/clear при каждом mouse_entered) не перезапускают мигание
+## с начала и оно не дёргается чаще, чем раз в секунду.
+const PREVIEW_BLINK_PERIOD_SEC := 1.0
+
+func _preview_blink_alpha() -> float:
+	var t: float = float(Time.get_ticks_msec()) / 1000.0
+	return 0.5 - 0.35 * cos(TAU * t / PREVIEW_BLINK_PERIOD_SEC)
+
 func _start_preview_blink() -> void:
 	if _preview_overlay == null:
 		return
+	_preview_overlay.modulate.a = _preview_blink_alpha()
 	if _preview_tween != null and _preview_tween.is_valid():
 		return
-	_preview_overlay.modulate.a = 0.15
 	_preview_tween = create_tween()
 	_preview_tween.set_loops()
-	_preview_tween.tween_property(_preview_overlay, "modulate:a", 0.85, 0.6).set_trans(Tween.TRANS_SINE)
-	_preview_tween.tween_property(_preview_overlay, "modulate:a", 0.15, 0.6).set_trans(Tween.TRANS_SINE)
+	_preview_tween.tween_method(func(_v: float) -> void:
+		if _preview_overlay != null:
+			_preview_overlay.modulate.a = _preview_blink_alpha(), 0.0, 1.0, PREVIEW_BLINK_PERIOD_SEC)
 
 func _stop_preview_blink() -> void:
 	if _preview_tween != null and _preview_tween.is_valid():
 		_preview_tween.kill()
 	_preview_tween = null
 
-func _ensure_effect_icon_row(bar_width: float, hp_y: float) -> void:
+func _ensure_effect_icon_row(bar_width: float, _hp_y: float) -> void:
 	if _effect_icon_row == null:
 		_effect_icon_row = HBoxContainer.new()
 		_effect_icon_row.z_index = 12
@@ -423,9 +430,34 @@ func _ensure_effect_icon_row(bar_width: float, hp_y: float) -> void:
 		_effect_icon_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		_effect_icon_row.add_theme_constant_override("separation", EFFECT_ICON_GAP)
 		add_child(_effect_icon_row)
-	_effect_icon_row.position = Vector2(-bar_width * 0.5, hp_y - EFFECT_ICON_HEIGHT - EFFECT_ICON_BAR_GAP)
 	_effect_icon_row.custom_minimum_size = Vector2(bar_width, EFFECT_ICON_HEIGHT)
 	_effect_icon_row.size = Vector2(bar_width, EFFECT_ICON_HEIGHT)
+	_position_effect_icon_row()
+
+## Иконки баффов/дебаффов/стоек стоят НАД спрайтом (над головой), а не между ногами
+## и полосой здоровья. Не залезают под полосу очереди ходов вверху экрана.
+func _position_effect_icon_row() -> void:
+	if _effect_icon_row == null:
+		return
+	var row_w: float = _effect_icon_row.size.x
+	var head_y: float = _get_sprite_head_y()
+	# Пока юнит под курсором, спрайт увеличен (set_hover) — иконки считаем от обычного
+	# размера (расстояние от ног до головы пропорционально масштабу), чтобы не прыгали.
+	if sprite != null and _base_sprite_scale.y > 0.0 and absf(sprite.scale.y) > 0.0:
+		head_y = SPRITE_FEET_Y - (SPRITE_FEET_Y - head_y) * _base_sprite_scale.y / absf(sprite.scale.y)
+	var y: float = head_y - EFFECT_ICON_HEAD_GAP - EFFECT_ICON_HEIGHT
+	_effect_icon_row.position = Vector2(-row_w * 0.5, y)
+	if is_inside_tree():
+		var global_top: float = _effect_icon_row.global_position.y
+		if global_top < VOICE_BUBBLE_MIN_TOP:
+			_effect_icon_row.position.y += VOICE_BUBBLE_MIN_TOP - global_top
+
+## Верхний край ряда иконок эффектов, если он виден (иначе — голова спрайта):
+## облачко реплики ставится выше него, чтобы не закрывать иконки.
+func _get_effect_icons_top_y() -> float:
+	if _effect_icon_row != null and _effect_icon_row.visible and _effect_icon_row.get_child_count() > 0:
+		return minf(_effect_icon_row.position.y, _get_sprite_head_y())
+	return _get_sprite_head_y()
 
 func _refresh_effect_icons() -> void:
 	if _effect_icon_row == null or data == null:
@@ -435,6 +467,7 @@ func _refresh_effect_icons() -> void:
 		child.queue_free()
 	var entries := _build_effect_icon_entries()
 	_effect_icon_row.visible = not entries.is_empty()
+	_position_effect_icon_row()
 	for entry in entries:
 		var icon_path := str(entry.get("path", ""))
 		if icon_path == "" or not ResourceLoader.exists(icon_path):
@@ -719,13 +752,15 @@ func _apply_sprite_scale_keep_feet(new_scale: Vector2, update_collision: bool = 
 	if flash_sprite != null:
 		flash_sprite.scale = sprite.scale
 		flash_sprite.position = sprite.position
+	# Иконки эффектов — над головой; при увеличении спрайта от наведения (update_collision
+	# = false) не дёргаем их, только при настоящей смене размера.
+	if update_collision:
+		_position_effect_icon_row()
 
 ## Раньше подсвечивало активного юнита жёлтой рамкой вокруг HP-бара — убрано, мешало визуально (жёлтая линия между фоном и полосой величия).
 func set_active(active: bool) -> void:
 	pass
 
-## ÃÅ¸ÃÂ¾ÃÂ´Ã‘ÂÃÂ²ÃÂµÃ‘â€šÃÂºÃÂ° ÃÂ¿Ã‘â‚¬ÃÂ¸ ÃÂ½ÃÂ°ÃÂ²ÃÂµÃÂ´ÃÂµÃÂ½ÃÂ¸ÃÂ¸ ÃÂ½ÃÂ° ÃÂ¿ÃÂ¾Ã‘â‚¬Ã‘â€šÃ‘â‚¬ÃÂµÃ‘â€š Ã‘Å½ÃÂ½ÃÂ¸Ã‘â€šÃÂ° (ÃÂ½ÃÂ°ÃÂ¿Ã‘â‚¬ÃÂ¸ÃÂ¼ÃÂµÃ‘â‚¬, ÃÂ¸ÃÂ· ÃÂ¿ÃÂ¾ÃÂ»ÃÂ¾Ã‘ÂÃ‘â€¹ ÃÂ¾Ã‘â€¡ÃÂµÃ‘â‚¬ÃÂµÃÂ´ÃÂ¸ Ã‘â€¦ÃÂ¾ÃÂ´ÃÂ¾ÃÂ²):
-## Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€š Ã‘ÂÃÂ»ÃÂµÃÂ³ÃÂºÃÂ° Ã‘Æ’ÃÂ²ÃÂµÃÂ»ÃÂ¸Ã‘â€¡ÃÂ¸ÃÂ²ÃÂ°ÃÂµÃ‘â€šÃ‘ÂÃ‘Â ÃÂ¸ ÃÂ¿ÃÂ¾Ã‘ÂÃÂ²ÃÂ»Ã‘ÂÃÂµÃ‘â€šÃ‘ÂÃ‘Â ÃÂ¸ÃÂ¼Ã‘Â Ã¢â‚¬â€ Ã‘â€¡Ã‘â€šÃÂ¾ÃÂ±Ã‘â€¹ ÃÂ±Ã‘â€¹ÃÂ»ÃÂ¾ ÃÂ²ÃÂ¸ÃÂ´ÃÂ½ÃÂ¾, ÃÂºÃÂ¾ÃÂ³ÃÂ¾ ÃÂ²Ã‘â€¹ÃÂ±Ã‘â‚¬ÃÂ°ÃÂ»ÃÂ¸.
 func set_hover(hovered: bool) -> void:
 	if sprite == null or sprite.texture == null:
 		return
@@ -733,8 +768,6 @@ func set_hover(hovered: bool) -> void:
 	if name_label:
 		name_label.visible = hovered
 
-## ÃÅ¾ÃÂ±Ã‘â‚¬ÃÂ°ÃÂ±ÃÂ¾Ã‘â€šÃ‘â€¡ÃÂ¸ÃÂº ÃÂ¿ÃÂ¾ÃÂ»Ã‘Æ’Ã‘â€¡ÃÂµÃÂ½ÃÂ¸Ã‘Â Ã‘Æ’Ã‘â‚¬ÃÂ¾ÃÂ½ÃÂ°: ÃÂ¿ÃÂ¾ÃÂºÃÂ°ÃÂ·Ã‘â€¹ÃÂ²ÃÂ°ÃÂµÃ‘â€š ÃÂ²Ã‘ÂÃÂ¿ÃÂ»Ã‘â€¹ÃÂ²ÃÂ°Ã‘Å½Ã‘â€°ÃÂµÃÂµ Ã‘â€¡ÃÂ¸Ã‘ÂÃÂ»ÃÂ¾ ÃÂ½ÃÂ°ÃÂ´ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ¾ÃÂ¼.
-## Ãâ€¢Ã‘ÂÃÂ»ÃÂ¸ Ã‘Æ’Ã‘ÂÃ‘â€šÃÂ°ÃÂ½ÃÂ¾ÃÂ²ÃÂ»ÃÂµÃÂ½ Ã‘â€žÃÂ»ÃÂ°ÃÂ³ pending_crit Ã¢â‚¬â€ Ã‘â€¡ÃÂ¸Ã‘ÂÃÂ»ÃÂ¾ ÃÂ¾Ã‘â€šÃÂ¾ÃÂ±Ã‘â‚¬ÃÂ°ÃÂ¶ÃÂ°ÃÂµÃ‘â€šÃ‘ÂÃ‘Â ÃÂºÃÂ°ÃÂº ÃÂºÃ‘â‚¬ÃÂ¸Ã‘â€šÃÂ¸Ã‘â€¡ÃÂµÃ‘ÂÃÂºÃÂ¾ÃÂµ.
 func _on_damage_taken(amount: int) -> void:
 	if data and data.pending_crit:
 		data.pending_crit = false
@@ -742,19 +775,14 @@ func _on_damage_taken(amount: int) -> void:
 	else:
 		show_floating_number(amount, "damage")
 
-## ÃÅ¾ÃÂ±Ã‘â‚¬ÃÂ°ÃÂ±ÃÂ¾Ã‘â€šÃ‘â€¡ÃÂ¸ÃÂº ÃÂ»ÃÂµÃ‘â€¡ÃÂµÃÂ½ÃÂ¸Ã‘Â: ÃÂ·ÃÂµÃÂ»Ã‘â€˜ÃÂ½ÃÂ¾ÃÂµ ÃÂ²Ã‘ÂÃÂ¿ÃÂ»Ã‘â€¹ÃÂ²ÃÂ°Ã‘Å½Ã‘â€°ÃÂµÃÂµ Ã‘â€¡ÃÂ¸Ã‘ÂÃÂ»ÃÂ¾.
 func _on_healed(amount: int) -> void:
 	show_floating_number(amount, "heal")
 
-## ÃÅ¸ÃÂ¾ÃÂºÃÂ°ÃÂ·Ã‘â€¹ÃÂ²ÃÂ°ÃÂµÃ‘â€š ÃÂ²Ã‘ÂÃÂ¿ÃÂ»Ã‘â€¹ÃÂ²ÃÂ°Ã‘Å½Ã‘â€°ÃÂµÃÂµ Ã‘â€¡ÃÂ¸Ã‘ÂÃÂ»ÃÂ¾ ÃÂ½ÃÂ°ÃÂ´ ÃÂ³ÃÂ¾ÃÂ»ÃÂ¾ÃÂ²ÃÂ¾ÃÂ¹ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ° ÃÂ¸ ÃÂ¿ÃÂ»ÃÂ°ÃÂ²ÃÂ½ÃÂ¾ Ã‘Æ’ÃÂ±ÃÂ¸Ã‘â‚¬ÃÂ°ÃÂµÃ‘â€š ÃÂµÃÂ³ÃÂ¾.
-## kind: "damage" (ÃÂ±ÃÂµÃÂ»ÃÂ¾ÃÂµ Ã‘Â ÃÂºÃ‘â‚¬ÃÂ°Ã‘ÂÃÂ½Ã‘â€¹ÃÂ¼ ÃÂºÃÂ¾ÃÂ½Ã‘â€šÃ‘Æ’Ã‘â‚¬ÃÂ¾ÃÂ¼), "crit" (ÃÂºÃ‘â‚¬Ã‘Æ’ÃÂ¿ÃÂ½ÃÂµÃÂµ, ÃÂ¿ÃÂ¾ÃÂ»ÃÂ½ÃÂ¾Ã‘ÂÃ‘â€šÃ‘Å’Ã‘Å½ ÃÂºÃ‘â‚¬ÃÂ°Ã‘ÂÃÂ½ÃÂ¾ÃÂµ),
-## "heal" (ÃÂ·ÃÂµÃÂ»Ã‘â€˜ÃÂ½ÃÂ¾ÃÂµ, Ã‘Â ÃÂ¿ÃÂ»Ã‘Å½Ã‘ÂÃÂ¾ÃÂ¼).
 func show_floating_number(amount: int, kind: String) -> void:
 	if amount == 0 and kind != "miss":
 		return
 	var lbl = Label.new()
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# z_as_relative = false + ÃÂ²Ã‘â€¹Ã‘ÂÃÂ¾ÃÂºÃÂ¸ÃÂ¹ z_index ÃÂ³ÃÂ°Ã‘â‚¬ÃÂ°ÃÂ½Ã‘â€šÃÂ¸Ã‘â‚¬Ã‘Æ’ÃÂµÃ‘â€š ÃÂ¾Ã‘â€šÃ‘â‚¬ÃÂ¸Ã‘ÂÃÂ¾ÃÂ²ÃÂºÃ‘Æ’ ÃÂ¿ÃÂ¾ÃÂ²ÃÂµÃ‘â‚¬Ã‘â€¦ ÃÂ²Ã‘ÂÃÂµÃ‘â€¦ Ã‘ÂÃÂ»ÃÂ¾Ã‘â€˜ÃÂ² Ã‘ÂÃ‘â€ ÃÂµÃÂ½Ã‘â€¹.
 	lbl.z_as_relative = false
 	lbl.z_index = 1000
 	var font_size := 42
@@ -767,7 +795,7 @@ func show_floating_number(amount: int, kind: String) -> void:
 			col = Color(1, 1, 1, 1)
 			outline = Color(0, 0, 0, 1)
 		"crit":
-			font_size = 52  # ÃÂ½ÃÂ° ~20% ÃÂ±ÃÂ¾ÃÂ»Ã‘Å’Ã‘Ë†ÃÂµ ÃÂ±ÃÂ°ÃÂ·ÃÂ¾ÃÂ²ÃÂ¾ÃÂ³ÃÂ¾
+			font_size = 52
 			col = Color(1.0, 0.12, 0.12, 1.0)
 			outline = Color(0.35, 0.0, 0.0, 1.0)
 		"heal":
@@ -780,15 +808,12 @@ func show_floating_number(amount: int, kind: String) -> void:
 	lbl.add_theme_color_override("font_outline_color", outline)
 	lbl.add_theme_constant_override("outline_size", 8)
 	add_child(lbl)
-	# ÃÅ¸ÃÂ¾ÃÂ·ÃÂ¸Ã‘â€ ÃÂ¸Ã‘Â: ÃÂ½ÃÂ°ÃÂ´ ÃÂ³ÃÂ¾ÃÂ»ÃÂ¾ÃÂ²ÃÂ¾ÃÂ¹ Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ° (ÃÂ½ÃÂ¸ÃÂ· Ã‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ¹Ã‘â€šÃÂ° ÃÂ½ÃÂ° feet_y=90, ÃÂ²ÃÂ²ÃÂµÃ‘â‚¬Ã‘â€¦ ÃÂ½ÃÂ° ÃÂ²Ã‘â€¹Ã‘ÂÃÂ¾Ã‘â€šÃ‘Æ’ Ã‘â€šÃÂµÃÂºÃ‘ÂÃ‘â€šÃ‘Æ’Ã‘â‚¬Ã‘â€¹).
 	var tex_h := 180.0
 	if sprite.texture:
 		tex_h = sprite.texture.get_size().y * sprite.scale.y
 	var start_y := SPRITE_FEET_Y - tex_h - 30.0
 	lbl.position = Vector2(-70, start_y)
 	lbl.size = Vector2(140, 56)
-	# ÃÂÃÂ½ÃÂ¸ÃÂ¼ÃÂ°Ã‘â€ ÃÂ¸Ã‘Â: Ã‘â€¡ÃÂ¸Ã‘ÂÃÂ»ÃÂ¾ ÃÂ¿ÃÂ¾ÃÂ´ÃÂ½ÃÂ¸ÃÂ¼ÃÂ°ÃÂµÃ‘â€šÃ‘ÂÃ‘Â ÃÂ²ÃÂ²ÃÂµÃ‘â‚¬Ã‘â€¦ ÃÂ¸ ÃÂ¿ÃÂ»ÃÂ°ÃÂ²ÃÂ½ÃÂ¾ ÃÂ¸Ã‘ÂÃ‘â€¡ÃÂµÃÂ·ÃÂ°ÃÂµÃ‘â€š, ÃÂ·ÃÂ°Ã‘â€šÃÂµÃÂ¼ Ã‘Æ’ÃÂ´ÃÂ°ÃÂ»Ã‘ÂÃÂµÃ‘â€šÃ‘ÂÃ‘Â.
-	# Ãâ€ÃÂ»ÃÂ¸Ã‘â€šÃÂµÃÂ»Ã‘Å’ÃÂ½ÃÂ¾Ã‘ÂÃ‘â€šÃÂ¸ Ã‘Æ’ÃÂ²ÃÂµÃÂ»ÃÂ¸Ã‘â€¡ÃÂµÃÂ½Ã‘â€¹, Ã‘â€¡Ã‘â€šÃÂ¾ÃÂ±Ã‘â€¹ Ã‘â€¡ÃÂ¸Ã‘ÂÃÂ»ÃÂ¾ ÃÂ±Ã‘â€¹ÃÂ»ÃÂ¾ Ã‘â€¦ÃÂ¾Ã‘â‚¬ÃÂ¾Ã‘Ë†ÃÂ¾ ÃÂ·ÃÂ°ÃÂ¼ÃÂµÃ‘â€šÃÂ½ÃÂ¾.
 	var t := create_tween()
 	t.tween_property(lbl, "position:y", start_y - 60.0, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(lbl, "modulate:a", 0.0, 0.7).set_delay(0.8)
@@ -813,10 +838,7 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	# (или нулевую) высоту и облачко на миг залезает на спрайт/съезжает вниз.
 	await get_tree().process_frame
 	_voice_bubble.size = _voice_bubble_margin.size
-	var tex_h := 180.0
-	if sprite.texture:
-		tex_h = sprite.texture.get_size().y * sprite.scale.y
-	var head_y := SPRITE_FEET_Y - tex_h
+	var head_y := _get_effect_icons_top_y()
 	# Хвостик стоит у левого края облака (VOICE_BUBBLE_TAIL_X_RATIO), поэтому облако
 	# сдвинуто вправо относительно головы ровно настолько, чтобы хвостик остался над
 	# головой юнита (там же, где раньше был центр облака).
@@ -833,6 +855,19 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	_voice_hide_tween.tween_property(_voice_bubble, "modulate:a", 0.0, VOICE_BUBBLE_FADE_DURATION)
 	_voice_hide_tween.tween_callback(func(): _voice_bubble.visible = false)
 
+## Верх видимой (непрозрачной) части спрайта в локальных координатах визуала.
+## Раньше голова считалась как SPRITE_FEET_Y минус ПОЛНАЯ высота текстуры — у
+## спрайтов с большими прозрачными полями сверху (Зевс, Тор, Чернобог) облачко
+## улетало далеко над головой, а у Зевса — вовсе за верхний край экрана.
+func _get_sprite_head_y() -> float:
+	if sprite == null or sprite.texture == null:
+		return SPRITE_FEET_Y - 180.0
+	var texture_size: Vector2 = sprite.texture.get_size()
+	var bounds := _sprite_opaque_bounds
+	if bounds.size.x <= 0.0 or bounds.size.y <= 0.0:
+		bounds = Rect2(Vector2.ZERO, texture_size)
+	return sprite.position.y + (bounds.position.y - texture_size.y * 0.5) * absf(sprite.scale.y)
+
 ## Сдвигает облако по горизонтали так, чтобы оно целиком помещалось в видимую
 ## область экрана — иначе у юнитов на крайних позициях (особенно позиция 4,
 ## ближе всего к правому краю) облако с текстом могло вылезти за экран.
@@ -846,6 +881,11 @@ func _clamp_voice_bubble_to_screen() -> void:
 		global_left = _voice_bubble.global_position.x
 	if global_left < VOICE_BUBBLE_SCREEN_MARGIN:
 		_voice_bubble.position.x += VOICE_BUBBLE_SCREEN_MARGIN - global_left
+	# И по вертикали: облако не должно уходить за верхний край экрана и под полосу
+	# очереди ходов.
+	var global_top: float = _voice_bubble.global_position.y
+	if global_top < VOICE_BUBBLE_MIN_TOP:
+		_voice_bubble.position.y += VOICE_BUBBLE_MIN_TOP - global_top
 
 func _ensure_voice_bubble() -> void:
 	if _voice_bubble != null:

@@ -14,6 +14,15 @@ const BG_LIBRARY_INSIDE := "res://Background/Library_inside.png"
 const INTRO_HOLD := 1.5
 const INTRO_FADE := 1.0
 const INTRO_AFTER_FADE := 1.0
+## Заставка между первым и вторым стартовыми диалогами: затемнение до чёрного (музыка
+## меню затихает), из темноты медленно проявляется лого, пауза, лого гаснет — и сразу
+## второй диалог (вместе с ним начинается «Danger»).
+const LOGO_PATH := "res://Godmaker_Logo.png"
+const LOGO_TO_BLACK := 1.5
+const LOGO_FADE_IN := 3.0
+const LOGO_HOLD := 1.5
+const LOGO_FADE_OUT := 1.5
+const LOGO_WIDTH_RATIO := 0.55
 const MENU_BG_COLOR := Color(0.0, 0.0, 0.0, 1.0)
 const MENU_BTN_HOVER_COLOR := Color(0.02, 0.017, 0.012, 1.0)
 const MENU_BTN_PRESSED_COLOR := Color(0.045, 0.034, 0.018, 1.0)
@@ -140,10 +149,55 @@ func _start_first_dialogue(intro_layer: CanvasLayer) -> void:
 	_intro_playing = false
 
 func _on_first_dialogue_finished(_dialogue_id: String) -> void:
-	# Музыка меню уступает место «Danger» — иначе оба трека играли бы одновременно.
-	$MusicPlayer.stop()
+	_play_logo_interlude()
+
+func _play_logo_interlude() -> void:
+	_intro_playing = true
+	var layer := CanvasLayer.new()
+	layer.name = "LogoInterlude"
+	layer.layer = DialogueManager.DIALOGUE_CANVAS_LAYER - 1
+	add_child(layer)
+	# Та же картинка, что была фоном первого диалога, — затемнение идёт от неё, без скачка.
+	layer.add_child(_make_intro_background(BG_LIBRARY_INSIDE))
+	var black := ColorRect.new()
+	black.color = Color(0.0, 0.0, 0.0, 0.0)
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(black)
+	var logo := TextureRect.new()
+	logo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var side_margin: float = get_viewport().get_visible_rect().size.x * (1.0 - LOGO_WIDTH_RATIO) * 0.5
+	logo.offset_left = side_margin
+	logo.offset_right = -side_margin
+	if ResourceLoader.exists(LOGO_PATH):
+		logo.texture = load(LOGO_PATH) as Texture2D
+	logo.modulate.a = 0.0
+	layer.add_child(logo)
+	var music: AudioStreamPlayer = $MusicPlayer
+	var start_db: float = music.volume_db
+	var tween := create_tween()
+	tween.tween_property(black, "color:a", 1.0, LOGO_TO_BLACK)
+	tween.parallel().tween_property(music, "volume_db", -40.0, LOGO_TO_BLACK)
+	tween.tween_callback(func():
+		music.stop()
+		music.volume_db = start_db
+	)
+	tween.tween_property(logo, "modulate:a", 1.0, LOGO_FADE_IN)
+	tween.tween_interval(LOGO_HOLD)
+	tween.tween_property(logo, "modulate:a", 0.0, LOGO_FADE_OUT)
+	tween.tween_callback(_on_logo_interlude_finished.bind(layer))
+
+func _on_logo_interlude_finished(layer: CanvasLayer) -> void:
+	# «Danger» начинается вместе со вторым диалогом; чёрный слой убираем уже после того,
+	# как диалог (со своим фоном) появился поверх — без кадра с главным меню.
 	MusicManager.play_danger()
-	call_deferred("_play_second_dialogue")
+	_play_second_dialogue()
+	_intro_playing = false
+	if is_instance_valid(layer):
+		layer.queue_free.call_deferred()
 
 func _play_second_dialogue() -> void:
 	if ResourceLoader.exists(SECOND_DIALOGUE_PATH):

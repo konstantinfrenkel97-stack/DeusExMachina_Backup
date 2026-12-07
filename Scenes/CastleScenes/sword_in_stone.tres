@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="MissionSceneResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_scene_resource.gd" id="scene_script"]
+[ext_resource type="Script" path="res://Missions/mission_choice.gd" id="choice_script"]
+[ext_resource type="Script" path="res://Missions/mission_outcome.gd" id="outcome_script"]
+[ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
+[ext_resource type="Script" path="res://Missions/formation_resource.gd" id="formation_script"]
+[ext_resource type="Script" path="res://Missions/stat_check.gd" id="stat_check_script"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="buff_script"]
+[ext_resource type="Script" path="res://Missions/unit_modifier.gd" id="unit_modifier_script"]
+[ext_resource type="Script" path="res://Missions/reward.gd" id="reward_script"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
+[ext_resource type="Script" path="res://Missions/Effects/hero_majesty_delta_effect.gd" id="mig_fx_maj"]
+[ext_resource type="Resource" path="res://Essence/essence_strength.tres" id="essence_strength"]
+
+[sub_resource type="Resource" id="check_attack"]
+script = ExtResource("stat_check_script")
+stat = 0
+metadata/_custom_type_script = ExtResource("stat_check_script")
+
+[sub_resource type="Resource" id="reward_strength"]
+script = ExtResource("reward_script")
+kind = 1
+resource = ExtResource("essence_strength")
+metadata/_custom_type_script = ExtResource("reward_script")
+
+[sub_resource type="Resource" id="out_v1_success"]
+script = ExtResource("outcome_script")
+result_text = "Почему бы не попробовать? В конце концов, вы же могущественные боги. Хотя очередь и кажется пугающе длинной, она быстро укорачивается: все больше участников покидают ее, наблюдая за неудачами. Улюлюканье и насмешки толпы не делают ситуацию лучше. И вот очередь доходит до вас.
+
+Всей группой вы беретесь за рукоять и начинаете тянуть. Меч не просто не поддается — он даже не скрипит. Словно он является частью камня. Впрочем, будь это так, он бы и то поддался вашей силе.
+
+Происходящее ненормально. Толпа смеется над заморскими великанами. Вы же обращаетесь к тем тайным силам, что были дарованы вам по праву божественного происхождения. Слышится скрип, потом треск. Вы чувствуете, что достигаете какого-то прогресса. Даже люди вокруг замолчали. Треск, треск, треск. Еще немного, и…
+
+С треском вы падаете на землю. Булыжник ушел у вас из-под ног, и в облаке каменной пыли вы упали на жесткую мостовую. Протерев глаза, вы обнаруживаете вокруг себя каменные обломки. На земле лежит меч, все еще заточенный в массивный камень. Вам не удалось вытащить меч из булыжника. Вы раскрошили булыжник. Вы слышите звук металлических шагов. Из-за каменных обломков к вам подходит рыцарь и берет меч за рукоять. Но с весом камня ему просто не под силу поднять оружие. Он пытается присесть, но латы не позволяют. Вы слышите тихий голос из-под шлема:
+
+«Псст, вы мне не поможете?»
+
+Вы поднимаете камень с мечом и вкладываете в протянутые руки. Рыцарь с громким «Ух» принимает камень и несет туда, где на белом коне сидит мужчина в пышной фиолетовой мантии. Когда он там появился? Он спокойно смотрит на вас, словно изучая. Когда оруженосец подходит к всаднику, тот переводит взгляд на меч и, потянув за рукоять, одним плавным движением вынимает его, словно из ножен. Солнце отражается от чарующего лезвия. Толпа ревет от восторга, а всадник смотрит на вас. Вы смотрите на него. Вот он каков, король Артур.
+
+Вам известен ваш Немезис."
+rewards = Array[ExtResource("reward_script")]([SubResource("reward_strength")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="out_v1_fail"]
+script = ExtResource("outcome_script")
+result_text = "Почему бы не попробовать? В конце концов, вы же могущественные боги. Хотя очередь и кажется пугающе длинной, она быстро укорачивается: все больше участников покидают ее, наблюдая за неудачами. Улюлюканье и насмешки толпы не делают ситуацию лучше. И вот очередь доходит до вас.
+
+Всей группой вы беретесь за рукоять и начинаете тянуть. Меч не просто не поддается — он даже не скрипит. Словно он является частью камня. Впрочем, будь это так, он бы и то поддался вашей силе.
+
+Происходящее ненормально. Толпа смеется над заморскими великанами. Вы же обращаетесь к тем тайным силам, что были дарованы вам по праву божественного происхождения. Слышится скрип, потом треск. Вы чувствуете, что достигаете какого-то прогресса. Даже люди вокруг замолчали. Треск, треск, треск. Еще немного, и…
+
+«С дороги».
+
+Резкий голос выбивает вас из равновесия. Руки соскальзывают, и вы всей гурьбой валитесь на каменную кладку площади. Камни страшно жесткие. С земли вы видите закованного в латы рыцаря, который разгоняет толпу, расчищая проход для царственной фигуры на белом коне. Мужчина с проседью в волосах и пышной фиолетовой мантией на плечах окидывает вас взглядом сверху вниз. Одним движением он наклоняется, держась за шею лошади, и, не слезая, вынимает меч из камня. С мелодичным звоном оружие встречает солнечный свет. Толпа восторженно ревет, а он смотрит на вас, словно изучая. Наконец, положив меч лезвием на плечо, он направляет коня в сторону, оставляя вас лежать на земле. Король Артур.
+
+Вам известен ваш Немезис."
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v1"]
+script = ExtResource("choice_script")
+choice_text = "Попытать силы"
+stat_check = SubResource("check_attack")
+success_outcome = SubResource("out_v1_success")
+failure_outcome = SubResource("out_v1_fail")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[sub_resource type="Resource" id="fx_heal3"]
+script = ExtResource("mig_fx_hp")
+percent_delta = 3
+immediate = true
+heal_item_bonus = true
+metadata/_custom_type_script = ExtResource("mig_fx_hp")
+
+[sub_resource type="Resource" id="out_v2"]
+script = ExtResource("outcome_script")
+result_text = "Вам представляется занятное зрелище. Но вот участвовать в нем особого смысла нет. Вы садитесь на каменную скамью и просто отдыхаете, наблюдая за чудным представлением. Кого вы только не видите пытающимся вытащить меч! Впрочем, как только становится понятно, что это невозможно, смотреть становится неинтересно. Вы слегка обрабатываете раны, когда слышится звук трубы.
+
+Вам известен ваш Немезис."
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx_heal3")])
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_v2"]
+script = ExtResource("choice_script")
+choice_text = "Просто наблюдать за зрелищем"
+outcome = SubResource("out_v2")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[resource]
+script = ExtResource("scene_script")
+scene_title = "Меч в камне"
+body_text = "Толпа собралась во внутреннем дворе, напротив церкви. Из огромного булыжника торчит рукоять меча. Рядом стоит глашатай в разноцветных одеждах.
+
+«Его королевское величество Артур Пендрагон в своем благородстве дарует вам, люди, возможность повторить его невероятный подвиг. Избранный самой судьбой, он единственный смог вытащить меч из камня, доказав тем самым свое святое право на трон. Тот же, кто вытащит меч теперь, будет щедро одарен и войдет во внутренний круг короля как равный».
+
+На ваших глазах люди выстроились в цепочку, дабы бросить вызов легендарному оружию. Огромные силачи, инженеры с замысловатыми устройствами, целые группы претендентов, тянущие меч одновременно, — все валятся с камня с руками, стертыми до крови, под смех и улюлюканье толпы."
+choices = [SubResource("choice_v1"), SubResource("choice_v2")]

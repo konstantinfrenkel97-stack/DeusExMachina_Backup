@@ -25,9 +25,9 @@ signal stance_broken(stance_effect_type: String)
 
 var unit_name: String
 var source_resource_path: String = ""
-var sprite_path: String # <--- Ð­Ð¢Ð Ð¡Ð¢Ð ÐžÐšÐ ÐÐ£Ð–ÐÐ
-var face_sprite: String # ÐŸÑƒÑ‚ÑŒ Ðº ÑÐ¿Ñ€Ð°Ð¹Ñ‚Ñƒ Ð»Ð¸Ñ†Ð° (Ð´Ð»Ñ Ð¿Ð¾Ñ€Ñ‚Ñ€ÐµÑ‚Ð¾Ð² Ð² Ð¿Ð¾Ð»Ð¾ÑÐµ Ð¾Ñ‡ÐµÑ€ÐµÐ´Ð¸ Ñ…Ð¾Ð´Ð¾Ð²)
-var battle_sprite_scale_percent: float = 100.0 # Ð˜Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹ Ð¼Ð°ÑÑˆÑ‚Ð°Ð± ÑÐ¿Ñ€Ð°Ð¹Ñ‚Ð° Ð½Ð° Ð¿Ð¾Ð»Ðµ Ð±Ð¾Ñ.
+var sprite_path: String
+var face_sprite: String
+var battle_sprite_scale_percent: float = 100.0
 var battle_sprite_y_offset_percent: float = 0.0
 var max_hp: int
 var current_hp: int
@@ -72,8 +72,8 @@ const STUN_RESIST_STEPS: Array[int] = [40, 80, 100]
 const STUN_RESIST_TURNS := 2
 var stun_resist_chance: int = 0
 var stun_resist_turns: int = 0
-var pending_crit: bool = false  # Ð¤Ð»Ð°Ð³: ÑÐ»ÐµÐ´ÑƒÑŽÑ‰Ð¸Ð¹ Ð¿Ð¾Ð»ÑƒÑ‡ÐµÐ½Ð½Ñ‹Ð¹ ÑƒÑ€Ð¾Ð½ â€” ÐºÑ€Ð¸Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸Ð¹ (Ð´Ð»Ñ Ð²ÑÐ¿Ð»Ñ‹Ð²Ð°ÑŽÑ‰Ð¸Ñ… Ñ‡Ð¸ÑÐµÐ»)
-var active_stance: AbilityResource = null # Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° Ñ‚ÐµÐºÑƒÑ‰ÑƒÑŽ ÑÑ‚Ð¾Ð¹ÐºÑƒ
+var pending_crit: bool = false
+var active_stance: AbilityResource = null
 var ai_script: GDScript
 ## Взведён при первом вызове battle_scene.gd::_on_unit_killed() для этого юнита —
 ## не даёт разово-смертным пассивкам (Банши, проклятие Принцессы и т.п.) сработать
@@ -82,15 +82,15 @@ var ai_script: GDScript
 var death_processed: bool = false
 ## Перо феникса: щит от смерти использован (одноразово за бой).
 var phoenix_feather_shield_used: bool = false
-var life_charges: int = 0  # ÐšÐ¾Ñ‰ÐµÐ¹: Ð·Ð°Ñ€ÑÐ´Ñ‹ Ð¶Ð¸Ð·Ð½Ð¸ (5 Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ)
-var mission_charges: int = -1  # Â«Ð—Ð°Ñ€ÑÐ´Ñ‹ Ð¿Ð°ÑÑÐ¸Ð²ÐºÐ¸Â» Ð¸Ð· Ð¼Ð¸ÑÑÐ¸Ð¸ (-1 = Ð½Ðµ Ð·Ð°Ð´Ð°Ð½Ð¾)
-var ultimate_blocked: bool = false  # Ð‘Ð»Ð¾ÐºÐ¸Ñ€Ð¾Ð²ÐºÐ° ÑƒÐ»ÑŒÑ‚Ð¸Ð¼Ð°Ñ‚Ð¸Ð²Ð½Ð¾Ð¹ ÑÐ¿Ð¾ÑÐ¾Ð±Ð½Ð¾ÑÑ‚Ð¸ (ÐœÑ€Ð°Ñ‡Ð½Ð°Ñ ÑÐ´ÐµÐ»ÐºÐ°)
-var jaw_mark_target: Combatant = null  # Ð£Ð³Ð¾Ñ€ÑŒ: Ñ†ÐµÐ»ÑŒ Ð¾Ñ‚Ð»Ð¾Ð¶ÐµÐ½Ð½Ð¾Ð¹ Ð°Ñ‚Ð°ÐºÐ¸ Â«ÐœÐµÑ‚ÐºÐ° Ñ‡ÐµÐ»ÑŽÑÑ‚Ð¸Â»
-var moved_this_round: bool = false  # Ð¤Ð»Ð°Ð³: ÑŽÐ½Ð¸Ñ‚ Ð¿ÐµÑ€ÐµÐ¼ÐµÑ‰Ð°Ð»ÑÑ Ð² ÑÑ‚Ð¾Ð¼ Ñ€Ð°ÑƒÐ½Ð´Ðµ (Ð£Ð³Ð¾Ñ€ÑŒ Ð¸ Ð´Ñ€.)
-var griffin_first_strike_used: bool = false  # Ð“Ñ€Ð¸Ñ„Ð¾Ð½: Ð¿ÐµÑ€Ð²Ñ‹Ð¹ ÑƒÐ´Ð°Ñ€ Ð² Ñ€Ð°ÑƒÐ½Ð´Ðµ ÑƒÐ¶Ðµ ÑÑ€Ð°Ð±Ð¾Ñ‚Ð°Ð»
-var killed_by: Combatant = null  # Ð—Ð°Ð¼Ð¾Ðº: ÐºÑ‚Ð¾ ÑƒÐ±Ð¸Ð» ÑÑ‚Ð¾Ð³Ð¾ ÑŽÐ½Ð¸Ñ‚Ð° (ÐŸÑ€Ð¸Ð½Ñ†ÐµÑÑÐ°, Ð¡Ñ‚Ñ€Ð°Ð¶Ð½Ð¸Ðº)
-var has_killed_enemy: bool = false  # Ð—Ð°Ð¼Ð¾Ðº: ÑƒÐ±Ð¸Ð» Ð»Ð¸ Ð²Ñ€Ð°Ð³Ð° (ÑÐ¾ÑŽÐ·Ð½Ð¸ÐºÐ° Ð¡Ñ‚Ñ€Ð°Ð¶Ð½Ð¸ÐºÐ°)
-var has_killed_hero: bool = false  # Ð—Ð°Ð¼Ð¾Ðº: ÑƒÐ±Ð¸Ð» Ð»Ð¸ Ð³ÐµÑ€Ð¾Ñ (ÑÐ¾ÑŽÐ·Ð½Ð¸ÐºÐ° ÐŸÑ€Ð¸Ð½Ñ†ÐµÑÑÑ‹)
+var life_charges: int = 0
+var mission_charges: int = -1
+var ultimate_blocked: bool = false
+var jaw_mark_target: Combatant = null
+var moved_this_round: bool = false
+var griffin_first_strike_used: bool = false
+var killed_by: Combatant = null
+var has_killed_enemy: bool = false
+var has_killed_hero: bool = false
 
 var accuracy_modifier: int = 0
 var damage_modifier_flat: int = 0
@@ -104,14 +104,11 @@ var damage: int: get = get_damage
 var armor: int: get = get_armor
 var evasion: int: get = get_evasion
 var crit_chance: float: get = get_crit
-# ÐœÐ°ÑÑÐ¸Ð² ÑÐ»Ð¾Ð²Ð°Ñ€ÐµÐ¹: [{"effect": "str", "value": int, "duration": int}]
-# Ð•ÑÐ»Ð¸ duration == -1, ÑÑ„Ñ„ÐµÐºÑ‚ Ð´ÐµÐ¹ÑÑ‚Ð²ÑƒÐµÑ‚ Ð´Ð¾ ÐºÐ¾Ð½Ñ†Ð° Ð±Ð¾Ñ.
 var active_effects = []
 # Снимок эффектов (по ссылке), активных на начало хода юнита.
 # Используется tick_effects() для правила «ход наложения не считается»:
 # эффекты, наложенные на себя в текущем ходе, пропускают свой первый тик.
 var _turn_start_effects: Array = []
-var _thor_berserk_aura_bonus: int = 0
 
 # Экипированные предметы (ItemResource), скопированные из CharacterResource при спавне.
 var equipped_weapon: ItemResource = null
@@ -123,7 +120,7 @@ func _init(resource: CharacterResource):
 	if source_resource_path == "":
 		source_resource_path = str(resource.get_meta(CampaignState.SOURCE_PATH_META, ""))
 	unit_name = resource.unit_name
-	sprite_path = resource.sprite_path # <--- ÐŸÐ Ð˜Ð¡Ð’ÐžÐ•ÐÐ˜Ð• Ð˜Ð— Ð Ð•Ð¡Ð£Ð Ð¡Ð
+	sprite_path = resource.sprite_path
 	face_sprite = resource.face_sprite
 	battle_sprite_scale_percent = resource.battle_sprite_scale_percent
 	battle_sprite_y_offset_percent = resource.battle_sprite_y_offset_percent
@@ -155,7 +152,6 @@ func _init(resource: CharacterResource):
 	ai_script = resource.ai_script
 	if special_effect_type == "koschei_life_charges":
 		life_charges = get_max_life_charges()
-	# Ð—Ð°Ð±Ð²ÐµÐ½Ð¸Ðµ: ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ñ†ÐµÐ»Ñ‹Ð¹ ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ ÑÐ½Ð¸Ð¶Ð°ÐµÑ‚ Ð²ÑÐµ ÑÑ‚Ð°Ñ‚Ñ‹ Ð±Ð¾Ð³Ð° Ð½Ð° 10%
 	if not is_enemy and resource.forgetting_level > 0.0:
 		var fm: float = resource.get_forgetting_multiplier()
 		max_hp = maxi(1, int(max_hp * fm))
@@ -252,16 +248,15 @@ func get_max_life_charges() -> int:
 func get_accuracy() -> int: return max(0, base_accuracy + accuracy_modifier)
 func get_damage() -> int:
 	var bonus = 0
-	# Ð—Ð²Ñ‘Ð·Ð´Ñ‹ â€” Ð¡ÐºÐ¾Ñ€Ð¿Ð¸Ð¾Ð½: +5% ÑƒÑ€Ð¾Ð½Ð° Ð·Ð° ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ð´ÐµÐ±Ð°Ñ„Ñ„ Ð½Ð° ÑÐµÐ±Ðµ
 	if special_effect_type == "scorpio_debuff_damage":
 		bonus += int((base_damage + damage_modifier_flat) * 0.05 * _count_active_debuffs())
 	# Рог Нечистого: при 0 величия +20 атаки
 	if current_majesty == 0 and has_item_effect("unclean_horn_zero_majesty_buff"):
 		bonus += 20
+	bonus += get_thor_berserk_bonus()
 	var flat_damage: int = int(base_damage) + damage_modifier_flat + bonus
 	return maxi(0, int(round(float(flat_damage) * (1.0 + damage_modifier_percent / 100.0))))
 
-## Ð¡Ñ‡Ð¸Ñ‚Ð°ÐµÑ‚ ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ñ… Ð´ÐµÐ±Ð°Ñ„Ñ„Ð¾Ð² (Ð¾Ñ‚Ñ€Ð¸Ñ†Ð°Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ ÑÑ„Ñ„ÐµÐºÑ‚Ñ‹ Ð¸ Ð¿ÐµÑ€Ð¸Ð¾Ð´Ð¸Ñ‡ÐµÑÐºÐ¸Ð¹ ÑƒÑ€Ð¾Ð½).
 func _count_active_debuffs() -> int:
 	var n = 0
 	for e in active_effects:
@@ -277,6 +272,7 @@ func get_armor() -> int:
 	# Рог Нечистого: при 0 величия +15 брони
 	if current_majesty == 0 and has_item_effect("unclean_horn_zero_majesty_buff"):
 		bonus += 15
+	bonus += get_thor_berserk_bonus()
 	return base_armor + armor_modifier + bonus
 func get_evasion() -> int: return max(0, base_evasion + evasion_modifier)
 func get_forget_levels() -> float:
@@ -290,9 +286,7 @@ func add_forget(levels: float, source: String) -> void:
 	active_effects.append({"stat": "forget", "value": levels, "duration": -1, "effect_id": "forget", "source_ability": source})
 
 func get_crit() -> float:
-	# Ð—Ð°Ð±Ñ‹Ñ‚ÑŒÑ‘: -10% ÐºÑ€Ð¸Ñ‚Ð° Ð·Ð° ÐºÐ°Ð¶Ð´Ñ‹Ð¹ ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ
 	var base_val = maxf(0.0, base_crit_chance + crit_modifier - get_forget_levels() * 0.10)
-	# ÐÑÑƒÑ€Ð° Â«Ð£Ð´Ð°Ñ€ Ñ…Ð°Ð¾ÑÐ°Â»: Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ð¾Ðµ Ð¿ÐµÑ€ÐµÐ¾Ð¿Ñ€ÐµÐ´ÐµÐ»ÐµÐ½Ð¸Ðµ Ð±Ð°Ð·Ð¾Ð²Ð¾Ð¹ ÑƒÐ´Ð°Ñ‡Ð¸
 	if has_meta("asura_chaos_crit_override"):
 		var _ov_turns = int(get_meta("asura_chaos_crit_turns", 0))
 		if _ov_turns > 0:
@@ -303,10 +297,8 @@ func apply_stat_change(stat: String, amount: int):
 	var value = amount
 	if special_effect_type == "cyclops_sensitive_accuracy" and stat == "accuracy":
 		value *= 2
-	# Ð‘Ñ€Ð¾Ð½Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ñ‹Ð¹ Ñ‚Ð¸Ñ‚Ð°Ð½: Ð²ÑÐµ ÑÑ„Ñ„ÐµÐºÑ‚Ñ‹ Ð±Ñ€Ð¾Ð½Ð¸ ÑƒÐ´Ð²Ð°Ð¸Ð²Ð°ÑŽÑ‚ÑÑ
 	if special_effect_type == "titan_armor_double" and stat == "armor":
 		value *= 2
-	# ÐÑ‚Ð°ÐºÑƒÑŽÑ‰Ð¸Ð¹ Ñ‚Ð¸Ñ‚Ð°Ð½: Ð²ÑÐµ ÑÑ„Ñ„ÐµÐºÑ‚Ñ‹ ÑƒÑ€Ð¾Ð½Ð° ÑƒÐ´Ð²Ð°Ð¸Ð²Ð°ÑŽÑ‚ÑÑ
 	if special_effect_type == "titan_damage_double" and stat == "damage":
 		value *= 2
 	# Бальдр: если броня уменьшается — атака растёт на ту же величину.
@@ -333,8 +325,6 @@ func apply_stat_change(stat: String, amount: int):
 		"crit": crit_modifier += (float(value) / 100.0)
 		"initiative": initiative += value
 
-## ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÑ‚, Ð·Ð°Ð½Ð¸Ð¼Ð°ÐµÑ‚ Ð»Ð¸ ÑŽÐ½Ð¸Ñ‚ ÑƒÐºÐ°Ð·Ð°Ð½Ð½ÑƒÑŽ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ.
-## Ð”Ð»Ñ Ð¾Ð±Ñ‹Ñ‡Ð½Ñ‹Ñ… â€” Ñ‚Ð¾Ð»ÑŒÐºÐ¾ position_index. Ð”Ð»Ñ Ð±Ð¾Ð»ÑŒÑˆÐ¸Ñ… â€” Ñ‚Ð°ÐºÐ¶Ðµ position_index + 1.
 func occupies_position(pos: int) -> bool:
 	if pos == position_index:
 		return true
@@ -342,8 +332,6 @@ func occupies_position(pos: int) -> bool:
 		return true
 	return false
 
-## ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÑ‚, Ð¼Ð¾Ð¶ÐµÑ‚ Ð»Ð¸ ability Ð²Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ð´Ð°Ð½Ð½Ð¾Ð³Ð¾ ÑŽÐ½Ð¸Ñ‚Ð° ÐºÐ°Ðº Ñ†ÐµÐ»ÑŒ (ÑƒÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ targetable_positions).
-## Ð”Ð»Ñ Ð±Ð¾Ð»ÑŒÑˆÐ¸Ñ… ÑŽÐ½Ð¸Ñ‚Ð¾Ð² â€” Ð´Ð¾ÑÑ‚Ð°Ñ‚Ð¾Ñ‡Ð½Ð¾ ÑÐ¾Ð²Ð¿Ð°Ð´ÐµÐ½Ð¸Ñ Ð¿Ð¾ Ð»ÑŽÐ±Ð¾Ð¹ Ð¸Ð· Ð·Ð°Ð½Ð¸Ð¼Ð°ÐµÐ¼Ñ‹Ñ… Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¹.
 static func can_be_targeted_at(unit: Combatant, ability: AbilityResource) -> bool:
 	if ability.targetable_positions.size() > unit.position_index:
 		if ability.targetable_positions[unit.position_index]:
@@ -360,32 +348,28 @@ func get_damage_modifier(target_pos: int) -> float:
 		if target_pos == 3: return 1.5
 	return 1.0
 
-## Ð’Ñ‹Ð·Ñ‹Ð²Ð°ÐµÑ‚ÑÑ ÐºÐ¾Ð³Ð´Ð° Ð¿Ð¾ ÑÑ‚Ð¾Ð¼Ñƒ ÑŽÐ½Ð¸Ñ‚Ñƒ ÐÐÐŸÐ ÐÐ’Ð›Ð•ÐÐ Ð°Ñ‚Ð°ÐºÐ° (Ð´Ð°Ð¶Ðµ ÐµÑÐ»Ð¸ Ð¿Ñ€Ð¾Ð¼Ð°Ñ…). Ð’Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ ÑÑ‚Ñ€Ð¾ÐºÑƒ Ð»Ð¾Ð³Ð° Ð¸Ð»Ð¸ "".
 func on_targeted_by_attack() -> String:
 	return ""
 
-## Ð’Ñ‹Ð·Ñ‹Ð²Ð°ÐµÑ‚ÑÑ ÐºÐ¾Ð³Ð´Ð° Ð¿Ð¾ ÑÑ‚Ð¾Ð¼Ñƒ ÑŽÐ½Ð¸Ñ‚Ñƒ ÐŸÐžÐŸÐÐ›Ð˜ (ÑƒÑ€Ð¾Ð½ > 0). Ð’Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ ÑÑ‚Ñ€Ð¾ÐºÑƒ Ð»Ð¾Ð³Ð° Ð¸Ð»Ð¸ "".
 func on_hit_by_attack() -> String:
 	match special_effect_type:
 		"draugr_raider":
 			crit_modifier += 0.05
 			active_effects.append({"stat": "crit", "value": 5, "duration": -1, "effect_id": "draugr_raider_luck", "source_ability": "Пассивка драугра"})
-			return "[Ð”Ñ€Ð°ÑƒÐ³Ñ€-Ð½Ð°Ð»Ñ‘Ñ‚Ñ‡Ð¸Ðº] %s: +5%% Ðº ÑƒÐ´Ð°Ñ‡Ðµ (Ð¸Ñ‚Ð¾Ð³Ð¾ %d%%)" % [unit_name, int(crit_chance * 100)]
+			return "[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)" % [unit_name, int(crit_chance * 100)]
 		"draugr_juggernaut":
 			armor_modifier += 5
 			active_effects.append({"stat": "armor", "value": 5, "duration": -1, "effect_id": "draugr_juggernaut_armor", "source_ability": "Пассивка драугра"})
-			return "[Ð”Ñ€Ð°ÑƒÐ³Ñ€-Ð´Ð¶Ð°Ð³Ð³ÐµÑ€Ð½Ð°ÑƒÑ‚] %s: +5 Ð±Ñ€Ð¾Ð½Ð¸ (Ð¸Ñ‚Ð¾Ð³Ð¾ %d%%)" % [unit_name, armor]
+			return "[Драугр-джаггернаут] %s: +5 брони (итого %d%%)" % [unit_name, armor]
 		"draugr_berserker":
 			damage_modifier_flat += 5
 			active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "draugr_berserker_damage", "source_ability": "Пассивка драугра"})
-			return "[Ð”Ñ€Ð°ÑƒÐ³Ñ€-Ð±ÐµÑ€ÑÐµÑ€Ðº] %s: +5 Ð°Ñ‚Ð°ÐºÐ¸ (Ð¸Ñ‚Ð¾Ð³Ð¾ %d)" % [unit_name, damage]
+			return "[Драугр-берсерк] %s: +5 атаки (итого %d)" % [unit_name, damage]
 	return ""
 
-## Ð’Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¾Ð½Ð½Ñ‹Ð¹ Ð¸Ð½Ð´ÐµÐºÑ ÑŽÐ½Ð¸Ñ‚Ð° Ð¿Ð¾Ð·Ð°Ð´Ð¸ (position_index + 1), Ð¸Ð»Ð¸ -1 ÐµÑÐ»Ð¸ Ð½Ðµ Ð¿Ñ€Ð¸Ð¼ÐµÐ½Ð¸Ð¼Ð¾.
 func get_behind_position() -> int:
 	return position_index + 1
 
-## Ð’Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¾Ð½Ð½Ñ‹Ð¹ Ð¸Ð½Ð´ÐµÐºÑ ÑŽÐ½Ð¸Ñ‚Ð° Ð¿ÐµÑ€ÐµÐ´ (position_index - 1), Ð¸Ð»Ð¸ -1 ÐµÑÐ»Ð¸ Ð½Ðµ Ð¿Ñ€Ð¸Ð¼ÐµÐ½Ð¸Ð¼Ð¾.
 func get_front_position() -> int:
 	return position_index - 1
 
@@ -407,6 +391,7 @@ func take_damage(amount: int):
 		if has_item_effect("phoenix_feather") and not phoenix_feather_shield_used:
 			phoenix_feather_shield_used = true
 			current_hp = max_hp
+			refresh_passive_auras()
 			phoenix_feather_shield_triggered.emit()
 			return
 		# Кощей: заряды жизни — при смерти восстановить 50% HP вместо гибели, пока есть заряды.
@@ -494,13 +479,13 @@ func wait_action(): has_waited_this_round = true
 
 func get_status_report() -> String:
 	return (
-		"ÐŸÐµÑ€ÑÐ¾Ð½Ð°Ð¶: %s\n" % unit_name +
-		"Ð—Ð´Ð¾Ñ€Ð¾Ð²ÑŒÐµ: %d/%d\n" % [current_hp, max_hp] +
-		"Ð£Ñ€Ð¾Ð½: %d\n" % damage +
-		"Ð‘Ñ€Ð¾Ð½Ñ: %d\n" % armor +
-		"Ð¢Ð¾Ñ‡Ð½Ð¾ÑÑ‚ÑŒ: %d\n" % accuracy +
-		"Ð£ÐºÐ»Ð¾Ð½ÐµÐ½Ð¸Ðµ: %d\n" % evasion +
-		"ÐšÑ€Ð¸Ñ‚: %d%%" % [crit_chance * 100]
+		"Персонаж: %s\n" % unit_name +
+		"Здоровье: %d/%d\n" % [current_hp, max_hp] +
+		"Урон: %d\n" % damage +
+		"Броня: %d\n" % armor +
+		"Точность: %d\n" % accuracy +
+		"Уклонение: %d\n" % evasion +
+		"Крит: %d%%" % [crit_chance * 100]
 	)
 ## Запоминает эффекты, активные на начало хода юнита. Вызывается боевой сценой
 ## перед тем, как юнит получит возможность действовать (накладывать эффекты на себя).
@@ -526,7 +511,6 @@ func _was_active_at_turn_start(effect) -> bool:
 			return true
 	return false
 
-# Ð’Ð½ÑƒÑ‚Ñ€Ð¸ combatant.gd
 func tick_effects():
 	# Сопротивление оглушению убывает только в ходы, когда юнит НЕ оглушён.
 	if stun_resist_turns > 0 and not is_stunned:
@@ -590,42 +574,38 @@ func tick_effects():
 			i = idx + 1
 
 
-func refresh_passive_auras() -> void:
-	_refresh_thor_berserk_aura()
-
-func _refresh_thor_berserk_aura() -> void:
-	if special_effect_type != "thor_berserk":
-		_clear_thor_berserk_aura()
-		return
+## Бонус пассивки Тора «Берсерк»: +5 к атаке и броне за каждые полные 10% потерянного HP.
+## Считается ЖИВЬЁМ из текущего HP при каждом обращении к get_damage()/get_armor(), а не
+## хранится в модификаторах — поэтому всегда соответствует текущему здоровью, как бы оно ни
+## изменилось (урон, лечение, перо феникса, эффекты локаций, загрузка HP из кампании и т.д.).
+func get_thor_berserk_bonus() -> int:
+	if special_effect_type != "thor_berserk" or current_hp <= 0:
+		return 0
 	var missing_hp := maxi(0, max_hp - current_hp)
-	var bonus := int(floor((float(missing_hp) / float(maxi(1, max_hp))) * 10.0) * 5.0)
-	if bonus == _thor_berserk_aura_bonus:
-		return
-	_clear_thor_berserk_aura()
-	if bonus <= 0:
-		return
-	damage_modifier_flat += bonus
-	armor_modifier += bonus
-	_thor_berserk_aura_bonus = bonus
-	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_ability": "ÐŸÐ°ÑÑÐ¸Ð²ÐºÐ° Ð¢Ð¾Ñ€Ð°", "dispellable": false})
-	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_ability": "ÐŸÐ°ÑÑÐ¸Ð²ÐºÐ° Ð¢Ð¾Ñ€Ð°", "dispellable": false})
+	return int(floor((float(missing_hp) / float(maxi(1, max_hp))) * 10.0) * 5.0)
 
-func _clear_thor_berserk_aura() -> void:
-	if _thor_berserk_aura_bonus != 0:
-		damage_modifier_flat -= _thor_berserk_aura_bonus
-		armor_modifier -= _thor_berserk_aura_bonus
-		_thor_berserk_aura_bonus = 0
+## Синхронизирует ТОЛЬКО отображаемые записи пассивки в active_effects (иконки/подсказки) с
+## текущим бонусом. На сами статы это не влияет — они считаются в get_damage()/get_armor().
+func refresh_passive_auras() -> void:
+	_sync_thor_berserk_display()
+
+func _sync_thor_berserk_display() -> void:
 	for i in range(active_effects.size() - 1, -1, -1):
 		var effect_id = _effect_get(active_effects[i], "effect_id", "")
 		if effect_id == "thor_berserk_aura_damage" or effect_id == "thor_berserk_aura_armor":
 			active_effects.remove_at(i)
+	var bonus := get_thor_berserk_bonus()
+	if bonus <= 0:
+		return
+	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_ability": "Пассивка Тора", "dispellable": false, "display_only": true})
+	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_ability": "Пассивка Тора", "dispellable": false, "display_only": true})
+
 static func _effect_get(effect, key: String, default = null):
 	if effect is Dictionary:
 		return effect.get(key, default)
 	return default
 func enter_stance(stance: AbilityResource):
 	active_stance = stance
-	# Ð—Ð´ÐµÑÑŒ Ð¼Ð¾Ð¶Ð½Ð¾ Ð¸ÑÐ¿ÑƒÑÐºÐ°Ñ‚ÑŒ ÑÐ¸Ð³Ð½Ð°Ð», Ñ‡Ñ‚Ð¾Ð±Ñ‹ UI Ð¾Ð±Ð½Ð¾Ð²Ð¸Ð»ÑÑ (Ð¸ÐºÐ¾Ð½ÐºÐ° ÑÑ‚Ð¾Ð¹ÐºÐ¸)
 
 func break_stance():
 	var broken_effect_type := active_stance.stance_effect_type if active_stance != null else ""
@@ -688,16 +668,13 @@ func stun_resisted_text() -> String:
 func check_stance_interruption(reason: String, new_pos: int = -1):
 	if active_stance == null: return
 	
-	# ÐŸÑ€ÐµÑ€Ñ‹Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð¾ ÑÑ‚Ð°Ð½Ñƒ
 	if reason == "stun":
 		break_stance()
 		return
 		
-	# ÐŸÑ€ÐµÑ€Ñ‹Ð²Ð°Ð½Ð¸Ðµ Ð¿Ð¾ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸ÑŽ
 	if reason == "move" and new_pos != -1:
-		# ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÐµÐ¼, ÐµÑÑ‚ÑŒ Ð»Ð¸ Ð½Ð¾Ð²Ð°Ñ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ñ Ð² ÑÐ¿Ð¸ÑÐºÐµ Ñ€Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð½Ñ‹Ñ… Ð´Ð»Ñ ÑÑ‚Ð¾Ð¹ ÑÑ‚Ð¾Ð¹ÐºÐ¸
 		if new_pos < 0 or new_pos > 3 or not active_stance.usable_from_positions[new_pos]:
 			break_stance()
-			print(unit_name, " ÑÑ‚Ð¾Ð¹ÐºÐ° Ð¿Ñ€ÐµÑ€Ð²Ð°Ð½Ð° Ð¸Ð·-Ð·Ð° Ð¿ÐµÑ€ÐµÐ¼ÐµÑ‰ÐµÐ½Ð¸Ñ Ð² Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ ", new_pos)
+			print(unit_name, " стойка прервана из-за перемещения в позицию ", new_pos)
 			
-var ai_class = null # Ð¡ÑŽÐ´Ð° Ð±ÑƒÐ´ÐµÑ‚ Ð·Ð°Ð¿Ð¸ÑÑ‹Ð²Ð°Ñ‚ÑŒÑÑ ÐºÐ»Ð°ÑÑ Ð»Ð¾Ð³Ð¸ÐºÐ¸
+var ai_class = null

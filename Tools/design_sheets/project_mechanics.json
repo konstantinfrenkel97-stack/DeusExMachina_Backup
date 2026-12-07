@@ -6961,7 +6961,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Baldr/baldr.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Baldr/baldr.tres",
 			"unit_name": "Бальдр",
 			"special_effect_type": "",
 			"is_enemy": true,
@@ -6977,7 +6977,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Banshee/banshee.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Banshee/banshee.tres",
 			"unit_name": "Банши",
 			"special_effect_type": "banshee_death_debuff",
 			"is_enemy": true,
@@ -6991,7 +6991,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Banshee/dont_look.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Banshee/dont_look.tres",
 					"name": "Не смотри!",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -7041,7 +7041,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Banshee/cry_of_pain.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Banshee/cry_of_pain.tres",
 					"name": "Крик боли",
 					"description": "Описание",
 					"damage_modifier": 0.2,
@@ -7091,7 +7091,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Banshee/doomed_groan.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Banshee/doomed_groan.tres",
 					"name": "Обречённый стон",
 					"description": "Описание",
 					"damage_modifier": 0.5,
@@ -7147,7 +7147,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/draugr_berserk.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Draugr_Berserk/draugr_berserk.tres",
 			"unit_name": "Драугр берсерк",
 			"special_effect_type": "draugr_berserker",
 			"is_enemy": true,
@@ -7161,7 +7161,7 @@
 			"crit_chance": 0.15,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/mad_rush.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_Berserk/mad_rush.tres",
 					"name": "Бешеный натиск",
 					"description": "Описание",
 					"damage_modifier": 0.6,
@@ -7213,7 +7213,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/furious_crush.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_Berserk/furious_crush.tres",
 					"name": "Яростное сокрушение",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -7263,7 +7263,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_Berserk/blind_fury.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_Berserk/blind_fury.tres",
 					"name": "Слепая ярость",
 					"description": "Описание",
 					"damage_modifier": 0.8,
@@ -7316,7 +7316,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/Draugr_Juggernaut.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Draugr_Juggernaut.tres",
 			"unit_name": "Драугр джаггернаут",
 			"special_effect_type": "draugr_juggernaut",
 			"is_enemy": true,
@@ -7330,7 +7330,7 @@
 			"crit_chance": 0.15,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/shredding_cut.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/shredding_cut.tres",
 					"name": "Рассекающий удар",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -7380,7 +7380,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/Final_blow.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Final_blow.tres",
 					"name": "Добивающий удар",
 					"description": "Описание",
 					"damage_modifier": 2.0,
@@ -7428,7 +7428,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/unstoppable_advance.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/unstoppable_advance.tres",
 					"name": "Неостановимое наступление",
 					"description": "Описание",
 					"damage_modifier": 0.0,
@@ -7483,7 +7483,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Draugr_raider/Draugr_raider.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Draugr_raider/Draugr_raider.tres",
 			"unit_name": "Драугр налетчик",
 			"special_effect_type": "draugr_raider",
 			"is_enemy": true,
@@ -7497,7 +7497,7 @@
 			"crit_chance": 0.25,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_raider/double_strike.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_raider/double_strike.tres",
 					"name": "Двойной удар",
 					"description": "Описание",
 					"damage_modifier": 0.6,
@@ -7545,7 +7545,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_raider/crippling_strike.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_raider/crippling_strike.tres",
 					"name": "Калечащий удар",
 					"description": "Описание",
 					"damage_modifier": 0.7,
@@ -7595,7 +7595,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Draugr_raider/axe_through.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Draugr_raider/axe_through.tres",
 					"name": "Метание топора",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -7646,7 +7646,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Hel/hel.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Hel/hel.tres",
 			"unit_name": "Хель",
 			"special_effect_type": "",
 			"is_enemy": true,
@@ -7662,7 +7662,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Indigo/indigo.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Indigo/indigo.tres",
 			"unit_name": "Индиго",
 			"special_effect_type": "indigo_fog_evasion",
 			"is_enemy": true,
@@ -7676,7 +7676,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Indigo/hunt.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Indigo/hunt.tres",
 					"name": "Охота",
 					"description": "Описание",
 					"damage_modifier": 1.5,
@@ -7726,7 +7726,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Indigo/tear.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Indigo/tear.tres",
 					"name": "Разорвать",
 					"description": "Описание",
 					"damage_modifier": 0.6,
@@ -7776,7 +7776,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Indigo/take_trail.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Indigo/take_trail.tres",
 					"name": "Взять след",
 					"description": "Описание",
 					"damage_modifier": 0.0,
@@ -7832,7 +7832,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Dungeon/Hellheim/Jotun/jotun.tres",
+			"path": "res://Enemies/Dungeon/Helheim/Jotun/jotun.tres",
 			"unit_name": "Йотун",
 			"special_effect_type": "jotun_fog",
 			"is_enemy": true,
@@ -7846,7 +7846,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Jotun/winter_breath.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Jotun/winter_breath.tres",
 					"name": "Дыхание Зимы",
 					"description": "Описание",
 					"damage_modifier": 0.4,
@@ -7899,7 +7899,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Jotun/jotun_might.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Jotun/jotun_might.tres",
 					"name": "Мощь Йотуна",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -7949,7 +7949,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Dungeon/Hellheim/Jotun/immovable_iceberg.tres",
+					"resource_path": "res://Enemies/Dungeon/Helheim/Jotun/immovable_iceberg.tres",
 					"name": "Недвижим словно айсберг",
 					"description": "Описание",
 					"damage_modifier": 0.0,
@@ -10814,7 +10814,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sea/Depth/Eel/Eel.tres",
+			"path": "res://Enemies/Sea/Depths/Eel/Eel.tres",
 			"unit_name": "Угорь",
 			"special_effect_type": "eel_counter_stun",
 			"is_enemy": true,
@@ -10828,7 +10828,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Eel/double_bite.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Eel/double_bite.tres",
 					"name": "Двойной укус",
 					"description": "1.0 урона. Себя вперёд на 1. Метка челюсти на 1 ход: в начале следующего хода повторная атака на 100% урона.",
 					"damage_modifier": 1.0,
@@ -10878,7 +10878,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Eel/entangle.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Eel/entangle.tres",
 					"name": "Оплетание",
 					"description": "0.8 урона. Цель вперёд на 1. Сбивает стойки. Если у цели не было стойки — оглушает цель.",
 					"damage_modifier": 0.8,
@@ -10931,7 +10931,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sea/Depth/Mermaid_Sorceress/Mermaid_Sorceress.tres",
+			"path": "res://Enemies/Sea/Depths/Mermaid_Sorceress/Mermaid_Sorceress.tres",
 			"unit_name": "Русалка волшебница",
 			"special_effect_type": "mermaid_depth_heal",
 			"is_enemy": true,
@@ -10945,7 +10945,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Mermaid_Sorceress/wave_together.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Mermaid_Sorceress/wave_together.tres",
 					"name": "Вместе с волной",
 					"description": "Цель (союзник) вперёд на 1. Цель получает регенерацию 5% на 3 хода.",
 					"damage_modifier": 0.0,
@@ -10998,7 +10998,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Mermaid_Sorceress/sea_power.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Mermaid_Sorceress/sea_power.tres",
 					"name": "Сила моря",
 					"description": "Стойка: все союзники получают +20 атаки, пока активна.",
 					"damage_modifier": 0.0,
@@ -11046,7 +11046,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Mermaid_Sorceress/ocean_wrath.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Mermaid_Sorceress/ocean_wrath.tres",
 					"name": "Гнев океана",
 					"description": "1.0 урона.",
 					"damage_modifier": 1.0,
@@ -11097,7 +11097,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sea/Depth/Merman_Warrior/Merman_Warrior.tres",
+			"path": "res://Enemies/Sea/Depths/Merman_Warrior/Merman_Warrior.tres",
 			"unit_name": "Русал воин",
 			"special_effect_type": "merwarrior_move_luck",
 			"is_enemy": true,
@@ -11111,7 +11111,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Merman_Warrior/catch_in_net.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Merman_Warrior/catch_in_net.tres",
 					"name": "Поймать в сеть",
 					"description": "0.3 урона. Цель вперёд на 1, цель теряет 30 уклонения на 2 хода.",
 					"damage_modifier": 0.3,
@@ -11164,7 +11164,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Merman_Warrior/pierce_with_trident.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Merman_Warrior/pierce_with_trident.tres",
 					"name": "Пронзить трезубцем",
 					"description": "1.0 урона. Вперед на 1.",
 					"damage_modifier": 1.0,
@@ -11217,7 +11217,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sea/Depth/Nanahue/Nanahue.tres",
+			"path": "res://Enemies/Sea/Depths/Nanahue/Nanahue.tres",
 			"unit_name": "Нанауэ",
 			"special_effect_type": "nanau_bloodlust",
 			"is_enemy": true,
@@ -11231,7 +11231,7 @@
 			"crit_chance": 0.1,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Nanahue/flesh_tear.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Nanahue/flesh_tear.tres",
 					"name": "Драть плоть",
 					"description": "0.5 урона. Накладывает 0.5 периодического урона на 2 хода.",
 					"damage_modifier": 0.5,
@@ -11279,7 +11279,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Nanahue/smell_blood.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Nanahue/smell_blood.tres",
 					"name": "Учуять кровь",
 					"description": "Вперёд на 2. На 1 ход получает +30 точности и +30 удачи (крит).",
 					"damage_modifier": 0.0,
@@ -11335,7 +11335,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Nanahue/devour.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Nanahue/devour.tres",
 					"name": "Поглотить",
 					"description": "1.3 урона. Если на цели был периодический урон, он отменяется, а Нанауэ восстанавливает 30% здоровья.",
 					"damage_modifier": 1.3,
@@ -11386,7 +11386,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sea/Depth/Sea_Witch/Sea_Witch.tres",
+			"path": "res://Enemies/Sea/Depths/Sea_Witch/Sea_Witch.tres",
 			"unit_name": "Морская ведьма",
 			"special_effect_type": "seawitch_double_depth",
 			"is_enemy": true,
@@ -11400,7 +11400,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Sea_Witch/whirlpool.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Sea_Witch/whirlpool.tres",
 					"name": "Водоворот",
 					"description": "Враги меняются позициями: 1 и 4, 2 и 3. Считается как 4 перемещения для локации.",
 					"damage_modifier": 0.0,
@@ -11448,7 +11448,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Sea_Witch/abyssal_curse.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Sea_Witch/abyssal_curse.tres",
 					"name": "Глубоководное проклятие",
 					"description": "Марка на позицию врага, висит 2 хода и накладывает периодический урон 0.3 на 5 ходов.",
 					"damage_modifier": 0.0,
@@ -11496,7 +11496,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Sea_Witch/dark_deal.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Sea_Witch/dark_deal.tres",
 					"name": "Мрачная сделка",
 					"description": "Противник получает +3 инициативы на 2 хода, но не может использовать ультимативную способность 1 ход.",
 					"damage_modifier": 0.0,
@@ -11547,7 +11547,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sea/Depth/Triton/Triton.tres",
+			"path": "res://Enemies/Sea/Depths/Triton/Triton.tres",
 			"unit_name": "Тритон",
 			"special_effect_type": "triton_enemy_move_armor",
 			"is_enemy": true,
@@ -11561,7 +11561,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Triton/hoof_strike.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Triton/hoof_strike.tres",
 					"name": "Удар копыт",
 					"description": "1.0 урона. Цель назад на 3.",
 					"damage_modifier": 1.0,
@@ -11611,7 +11611,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Triton/forward_only.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Triton/forward_only.tres",
 					"name": "Только вперёд",
 					"description": "Себя вперёд на 2. +4 инициативы на 1 ход.",
 					"damage_modifier": 0.0,
@@ -11664,7 +11664,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sea/Depth/Triton/sea_cavalry.tres",
+					"resource_path": "res://Enemies/Sea/Depths/Triton/sea_cavalry.tres",
 					"name": "Морская кавалерия",
 					"description": "+20 брони и +20 атаки на 3 хода.",
 					"damage_modifier": 0.0,
@@ -14045,7 +14045,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Clouds/Golden Valkerie/Golden_Valkerie.tres",
+			"path": "res://Enemies/Sky/Clouds/Golden_Valkerie/Golden_Valkerie.tres",
 			"unit_name": "Золотая валькирия",
 			"special_effect_type": "golden_valkyrie",
 			"is_enemy": true,
@@ -14059,7 +14059,7 @@
 			"crit_chance": 0.1,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Clouds/Golden Valkerie/dawn_blade.tres",
+					"resource_path": "res://Enemies/Sky/Clouds/Golden_Valkerie/dawn_blade.tres",
 					"name": "Клинок рассвета",
 					"description": "0,8 урона. Цель двигается вперёд на 1.",
 					"damage_modifier": 0.8,
@@ -14109,7 +14109,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Clouds/Golden Valkerie/sun_ray.tres",
+					"resource_path": "res://Enemies/Sky/Clouds/Golden_Valkerie/sun_ray.tres",
 					"name": "Луч солнца",
 					"description": "1,5 урона. Двигаюсь вперёд на 1. Получаю +20 атаки на 1 ход.",
 					"damage_modifier": 1.5,
@@ -14161,7 +14161,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Clouds/Golden Valkerie/warrior_of_day.tres",
+					"resource_path": "res://Enemies/Sky/Clouds/Golden_Valkerie/warrior_of_day.tres",
 					"name": "Воин дня",
 					"description": "Стойка: +10 уклонения пока активна. В начале следующего раунда: +10 макс. HP (навсегда), +10 брони и +10 уклонения на 3 хода.",
 					"damage_modifier": 1.0,
@@ -14508,7 +14508,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Clouds/Silver Valkerie/Silver_Valkerie.tres",
+			"path": "res://Enemies/Sky/Clouds/Silver_Valkerie/Silver_Valkerie.tres",
 			"unit_name": "Серебрянная валькирия",
 			"special_effect_type": "silver_valkyrie",
 			"is_enemy": true,
@@ -14522,7 +14522,7 @@
 			"crit_chance": 0.15,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Clouds/Silver Valkerie/sunset_arrow.tres",
+					"resource_path": "res://Enemies/Sky/Clouds/Silver_Valkerie/sunset_arrow.tres",
 					"name": "Стрела заката",
 					"description": "1,5 урона. Цель теряет 20 точности на 2 хода.",
 					"damage_modifier": 1.5,
@@ -14572,7 +14572,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Clouds/Silver Valkerie/moon_ray.tres",
+					"resource_path": "res://Enemies/Sky/Clouds/Silver_Valkerie/moon_ray.tres",
 					"name": "Луч луны",
 					"description": "0,7 урона. Цель назад 1. Себя назад 1.",
 					"damage_modifier": 0.7,
@@ -14624,7 +14624,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Clouds/Silver Valkerie/warrior_of_night.tres",
+					"resource_path": "res://Enemies/Sky/Clouds/Silver_Valkerie/warrior_of_night.tres",
 					"name": "Воин ночи",
 					"description": "Стойка: +10 уклонения пока активна. В начале следующего раунда: +10 урона, +10 точности и +10 удачи на 3 хода.",
 					"damage_modifier": 1.0,
@@ -14675,7 +14675,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Armored_titan/armored_titan.tres",
+			"path": "res://Enemies/Sky/Mountains/Armored_titan/armored_titan.tres",
 			"unit_name": "Бронированный титан",
 			"special_effect_type": "titan_armor_double",
 			"is_enemy": true,
@@ -14689,7 +14689,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Armored_titan/titan_heavy_hit.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Armored_titan/titan_heavy_hit.tres",
 					"name": "Тяжелый удар",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -14737,7 +14737,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Armored_titan/titan_shoulder_push.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Armored_titan/titan_shoulder_push.tres",
 					"name": "Толчок плечом",
 					"description": "Описание",
 					"damage_modifier": 0.7,
@@ -14789,7 +14789,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Armored_titan/titan_indestructible.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Armored_titan/titan_indestructible.tres",
 					"name": "Несокрушимый",
 					"description": "Описание",
 					"damage_modifier": 0.0,
@@ -14842,7 +14842,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Atlas/atlas.tres",
+			"path": "res://Enemies/Sky/Mountains/Atlas/atlas.tres",
 			"unit_name": "Атлант",
 			"special_effect_type": "",
 			"is_enemy": true,
@@ -14858,7 +14858,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Attacking_titan/attacking_titan.tres",
+			"path": "res://Enemies/Sky/Mountains/Attacking_titan/attacking_titan.tres",
 			"unit_name": "Атакующий титан",
 			"special_effect_type": "titan_damage_double",
 			"is_enemy": true,
@@ -14872,7 +14872,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Attacking_titan/titan_stomp.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Attacking_titan/titan_stomp.tres",
 					"name": "Топот",
 					"description": "Описание",
 					"damage_modifier": 0.4,
@@ -14922,7 +14922,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Attacking_titan/titan_mighty_hit.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Attacking_titan/titan_mighty_hit.tres",
 					"name": "Могучий удар",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -14970,7 +14970,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Attacking_titan/titan_born_to_battle.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Attacking_titan/titan_born_to_battle.tres",
 					"name": "Рожденный для битвы",
 					"description": "Описание",
 					"damage_modifier": 0.0,
@@ -15021,7 +15021,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Cronos/cronos.tres",
+			"path": "res://Enemies/Sky/Mountains/Cronos/cronos.tres",
 			"unit_name": "Кронос",
 			"special_effect_type": "",
 			"is_enemy": true,
@@ -15037,7 +15037,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Cyclopes/cyclops.tres",
+			"path": "res://Enemies/Sky/Mountains/Cyclopes/cyclops.tres",
 			"unit_name": "Циклоп",
 			"special_effect_type": "cyclops_sensitive_accuracy",
 			"is_enemy": true,
@@ -15051,7 +15051,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Cyclopes/cyclops_gaze.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Cyclopes/cyclops_gaze.tres",
 					"name": "Взгляд циклопа",
 					"description": "Описание",
 					"damage_modifier": 0.2,
@@ -15104,7 +15104,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Cyclopes/cyclops_punch.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Cyclopes/cyclops_punch.tres",
 					"name": "Удар",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -15157,7 +15157,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Lernaean_lion/lernaean_lion.tres",
+			"path": "res://Enemies/Sky/Mountains/Lernaean_lion/lernaean_lion.tres",
 			"unit_name": "Лернейский лев",
 			"special_effect_type": "lion_ally_death_heal",
 			"is_enemy": true,
@@ -15171,7 +15171,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Lernaean_lion/lion_throw.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Lernaean_lion/lion_throw.tres",
 					"name": "Бросок",
 					"description": "Описание",
 					"damage_modifier": 1.4,
@@ -15221,7 +15221,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Lernaean_lion/lion_claw.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Lernaean_lion/lion_claw.tres",
 					"name": "Драть когтями",
 					"description": "Описание",
 					"damage_modifier": 0.6,
@@ -15271,7 +15271,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Lernaean_lion/lion_bite.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Lernaean_lion/lion_bite.tres",
 					"name": "Львиный укус",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -15322,7 +15322,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Oni_sorcerer/oni_sorcerer.tres",
+			"path": "res://Enemies/Sky/Mountains/Oni_sorcerer/oni_sorcerer.tres",
 			"unit_name": "Красный Они",
 			"special_effect_type": "oni_rage",
 			"is_enemy": true,
@@ -15336,7 +15336,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Oni_sorcerer/oni_flaming_beads.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Oni_sorcerer/oni_flaming_beads.tres",
 					"name": "Пылающие бусы",
 					"description": "Описание",
 					"damage_modifier": 0.7,
@@ -15386,7 +15386,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Oni_sorcerer/oni_flaming_rain.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Oni_sorcerer/oni_flaming_rain.tres",
 					"name": "Пламенный дождь",
 					"description": "Описание",
 					"damage_modifier": 0.3,
@@ -15434,7 +15434,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Oni_sorcerer/oni_fiery_palms.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Oni_sorcerer/oni_fiery_palms.tres",
 					"name": "Огненные ладони",
 					"description": "Описание",
 					"damage_modifier": 0.6,
@@ -15485,7 +15485,7 @@
 			"ultimate": null
 		},
 		{
-			"path": "res://Enemies/Sky/Peaks/Oni_warrior/oni_warrior.tres",
+			"path": "res://Enemies/Sky/Mountains/Oni_warrior/oni_warrior.tres",
 			"unit_name": "Синий Они",
 			"special_effect_type": "oni_rage",
 			"is_enemy": true,
@@ -15499,7 +15499,7 @@
 			"crit_chance": 0.05,
 			"abilities": [
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Oni_warrior/oni_crush_bones.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Oni_warrior/oni_crush_bones.tres",
 					"name": "Крошить кости",
 					"description": "Описание",
 					"damage_modifier": 1.0,
@@ -15547,7 +15547,7 @@
 					"mark_damage_type": "Physical"
 				},
 				{
-					"resource_path": "res://Enemies/Sky/Peaks/Oni_warrior/oni_head_blow.tres",
+					"resource_path": "res://Enemies/Sky/Mountains/Oni_warrior/oni_head_blow.tres",
 					"name": "По голове",
 					"description": "Описание",
 					"damage_modifier": 0.7,

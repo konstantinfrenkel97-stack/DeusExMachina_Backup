@@ -13,3 +13,4 @@ script = ExtResource("mission_script")
 mission_name = "Добро пожаловать в Замок"
 scenes = Array[ExtResource("1_5rerf")]([ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_jester")])
 location = 7
+required_god = 6

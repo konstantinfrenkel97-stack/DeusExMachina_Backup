@@ -12,7 +12,7 @@ extends Node
 
 const SAVE_DIR := "user://saves/"
 const SAVE_EXTENSION := ".json"
-const SAVE_VERSION := 3
+const SAVE_VERSION := 5
 
 
 # ════════════════════════════════════════════════════════════
@@ -122,6 +122,7 @@ func _collect_state() -> Dictionary:
 		"permanent_enemy_accuracy_debuffs": CampaignState.permanent_enemy_accuracy_debuffs.duplicate(),
 		"permanent_god_crit_bonus": CampaignState.permanent_god_crit_bonus.duplicate(),
 		"permanent_god_max_hp_bonus": CampaignState.permanent_god_max_hp_bonus.duplicate(),
+		"permanent_god_buffs": _serialize_permanent_god_buffs(CampaignState.permanent_god_buffs),
 		"story_flags": CampaignState.story_flags.duplicate(),
 		"read_dialogue_choices": CampaignState.read_dialogue_choices.duplicate(),
 	}
@@ -186,6 +187,7 @@ func _apply_state(data: Dictionary) -> void:
 	CampaignState.permanent_god_crit_bonus = (loaded_god_crit_bonus as Dictionary) if loaded_god_crit_bonus is Dictionary else {}
 	var loaded_god_max_hp_bonus: Variant = campaign.get("permanent_god_max_hp_bonus", {})
 	CampaignState.permanent_god_max_hp_bonus = (loaded_god_max_hp_bonus as Dictionary) if loaded_god_max_hp_bonus is Dictionary else {}
+	CampaignState.permanent_god_buffs = _deserialize_permanent_god_buffs(campaign.get("permanent_god_buffs", {}))
 	var loaded_story_flags: Variant = campaign.get("story_flags", {})
 	CampaignState.story_flags = (loaded_story_flags as Dictionary) if loaded_story_flags is Dictionary else {}
 	var loaded_read_dialogue_choices: Variant = campaign.get("read_dialogue_choices", {})
@@ -253,6 +255,50 @@ func _sanitize_slot_name(slot_name: String) -> String:
 	return safe
 
 
+## CampaignState.permanent_god_buffs — Dictionary[path, Array[BuffEntry]]. BuffEntry — это
+## Resource (со скриптом), JSON.stringify не умеет такое сериализовать осмысленно, поэтому
+## каждый BuffEntry превращается в простой словарь его экспортируемых полей.
+func _serialize_permanent_god_buffs(source: Dictionary) -> Dictionary:
+	var result := {}
+	for god_path in source.keys():
+		var buffs_out: Array = []
+		var buffs_in: Variant = source[god_path]
+		if buffs_in is Array:
+			for buff in buffs_in:
+				if buff is BuffEntry:
+					buffs_out.append({
+						"stat": int(buff.stat),
+						"value": int(buff.value),
+						"duration": int(buff.duration),
+						"percent_of_max_hp": bool(buff.percent_of_max_hp),
+					})
+		result[str(god_path)] = buffs_out
+	return result
+
+
+## Обратное действие к _serialize_permanent_god_buffs — восстанавливает BuffEntry-ресурсы
+## из простых словарей, прочитанных из JSON.
+func _deserialize_permanent_god_buffs(source: Variant) -> Dictionary:
+	var result := {}
+	if not (source is Dictionary):
+		return result
+	for god_path in (source as Dictionary).keys():
+		var buffs_out: Array = []
+		var buffs_in: Variant = source[god_path]
+		if buffs_in is Array:
+			for entry_value in buffs_in:
+				if entry_value is Dictionary:
+					var entry: Dictionary = entry_value
+					var buff := BuffEntry.new()
+					buff.stat = int(entry.get("stat", 0)) as BuffEntry.Stat
+					buff.value = int(entry.get("value", 0))
+					buff.duration = int(entry.get("duration", -1))
+					buff.percent_of_max_hp = bool(entry.get("percent_of_max_hp", false))
+					buffs_out.append(buff)
+		result[str(god_path)] = buffs_out
+	return result
+
+
 ## Преобразует массив (из JSON) в типизированный Array[String].
 func _to_string_array(arr: Variant) -> Array[String]:
 	var result: Array[String] = []
@@ -278,4 +324,68 @@ func _migrate_save_data(data: Variant) -> Variant:
 		normalized["campaign"] = campaign
 	if version < 3:
 		normalized["version"] = 3
+	if version < 4:
+		normalized["version"] = 4
+		var campaign4: Dictionary = normalized.get("campaign", {})
+		if not campaign4.has("permanent_god_buffs"):
+			campaign4["permanent_god_buffs"] = {}
+		normalized["campaign"] = campaign4
+	if version < 5:
+		# Код-ревью п.19: папки переименованы (Peaks→Mountains, Depth→Depths, Hellheim→Helheim,
+		# пробелы в именах → «_», battle_scene перенесён в Battle/, tests/ → _test/).
+		# Сохранения хранят res://-пути богов/миссий/предметов — переводим их на новые.
+		normalized["version"] = 5
+		normalized = _rewrite_moved_paths(normalized)
 	return normalized
+
+
+## Старые → новые префиксы путей (п.19 код-ревью). Старые пути собраны из частей
+## специально: скрипт переноса файлов заменяет пути во всех файлах проекта, и цельная
+## строка старого пути здесь тоже была бы заменена — миграция перестала бы работать.
+static func _moved_path_prefixes() -> Array:
+	var r := "res:/" + "/"
+	return [
+		[r + "Missions/" + "Peaks/", r + "Missions/Mountains/"],
+		[r + "Missions/" + "Depth/", r + "Missions/Depths/"],
+		[r + "Missions/Marsh/" + "welcome_to_swamp.tres", r + "Missions/Marsh/welcome_to_marsh.tres"],
+		[r + "Enemies/Sky/" + "Peaks/", r + "Enemies/Sky/Mountains/"],
+		[r + "Enemies/Sea/" + "Depth/", r + "Enemies/Sea/Depths/"],
+		[r + "Enemies/Dungeon/" + "Hellheim/", r + "Enemies/Dungeon/Helheim/"],
+		[r + "Nemesis/Sky/" + "Peaks/", r + "Nemesis/Sky/Mountains/"],
+		[r + "Nemesis/Sea/" + "Depth/", r + "Nemesis/Sea/Depths/"],
+		[r + "Scenes/" + "DepthScenes/", r + "Scenes/DepthsScenes/"],
+		[r + "Mission_choice_background" + " - White/", r + "Mission_choice_background_White/"],
+		[r + "Nemesis/Sea/Islands/Yamatano" + " Orochi/", r + "Nemesis/Sea/Islands/Yamatano_Orochi/"],
+		[r + "Enemies/Sky/Clouds/Golden" + " Valkerie/", r + "Enemies/Sky/Clouds/Golden_Valkerie/"],
+		[r + "Enemies/Sky/Clouds/Silver" + " Valkerie/", r + "Enemies/Sky/Clouds/Silver_Valkerie/"],
+		[r + "battle" + "_scene.tscn", r + "Battle/battle_scene.tscn"],
+		[r + "battle" + "_scene.gd", r + "Battle/battle_scene.gd"],
+		[r + "tests" + "/", r + "_test/"],
+	]
+
+
+static func _rewrite_moved_path_string(s: String) -> String:
+	if not s.begins_with("res:/" + "/"):
+		return s
+	for pair in _moved_path_prefixes():
+		if s.begins_with(pair[0]):
+			return pair[1] + s.substr(str(pair[0]).length())
+	return s
+
+
+## Рекурсивно проходит по словарям/массивам сохранения и переписывает и значения, и ключи.
+static func _rewrite_moved_paths(v: Variant) -> Variant:
+	if v is String:
+		return _rewrite_moved_path_string(v)
+	if v is Array:
+		var out_arr: Array = []
+		for item in v:
+			out_arr.append(_rewrite_moved_paths(item))
+		return out_arr
+	if v is Dictionary:
+		var out_dict: Dictionary = {}
+		for key in v.keys():
+			var new_key: Variant = _rewrite_moved_paths(key) if key is String else key
+			out_dict[new_key] = _rewrite_moved_paths(v[key])
+		return out_dict
+	return v

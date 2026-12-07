@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp03")
-icon_path = "res://Icons/spells/Tear_a_page.png"
+icon_path = "res://Icons/Spells/Tear_a_page.png"
 spell_name = "Порвать страницу"
 description = "Нанести выбранному врагу 15 чистого урона"
 fantasy_cost = 10

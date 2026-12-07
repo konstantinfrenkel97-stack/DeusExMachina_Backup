@@ -262,6 +262,7 @@ func _load_scene(scene) -> void:
 			btn.disabled = true
 		btn.pressed.connect(_on_choice_pressed.bind(choice))
 		choices_container.add_child(btn)
+		_apply_stat_check_icon_label(btn, choice)
 
 func _choice_display_text(choice) -> String:
 	var base_text: String = Localization.text_from(choice, "choice_text_key", "choice_text", str(_res_prop(choice, "choice_text", "")))
@@ -277,6 +278,77 @@ func _choice_display_text(choice) -> String:
 	if notes.is_empty():
 		return base_text
 	return "%s (%s)" % [base_text, "; ".join(notes)]
+
+
+## Характеристика проверки → значок из Icons/Stats (тот же набор, что в бою и тултипах).
+const STAT_CHECK_ICON_KEYS := {
+	StatCheck.Stat.ATTACK: "attack",
+	StatCheck.Stat.INITIATIVE: "initiative",
+	StatCheck.Stat.ARMOR: "armor",
+	StatCheck.Stat.EVASION: "evasion",
+	StatCheck.Stat.ACCURACY: "accuracy",
+	StatCheck.Stat.CRIT: "luck",
+	StatCheck.Stat.MAX_HP: "health",
+}
+const STAT_CHECK_LABEL_ICON_KEYS := {
+	"Атака": "attack", "Инициатива": "initiative", "Броня": "armor", "Уклонение": "evasion",
+	"Точность": "accuracy", "Удача": "luck", "Здоровье": "health", "Макс. HP": "health",
+	"Величие": "glory",
+}
+const STAT_CHECK_ICON_SIZE := 26
+
+func _stat_check_icon_bbcode(stat_check: StatCheck) -> String:
+	var key := str(STAT_CHECK_ICON_KEYS.get(stat_check.stat, ""))
+	# Подпись, заданная в сцене, важнее типа проверки: «Величие» рисуется значком величия.
+	var label_key := str(STAT_CHECK_LABEL_ICON_KEYS.get(stat_check.stat_label.strip_edges(), ""))
+	if label_key != "":
+		key = label_key
+	var path := str(StatIconFormatter.STAT_ICON_PATHS.get(key, ""))
+	if path == "" or not ResourceLoader.exists(path):
+		return ""
+	return "[img width=%d height=%d]%s[/img]" % [STAT_CHECK_ICON_SIZE, STAT_CHECK_ICON_SIZE, path]
+
+## В кнопке выбора с проверкой вместо названия характеристики рисуется её значок:
+## «Текст (проверка: [значок] 63%)». Сам Button не умеет картинки посреди текста,
+## поэтому поверх него кладётся RichTextLabel, а собственный текст кнопки (полный,
+## со словом — по нему кнопка считает размер, его же читают тесты) делается прозрачным.
+## Название характеристики остаётся во всплывающей подсказке кнопки.
+func _apply_stat_check_icon_label(btn: Button, choice) -> void:
+	var stat_check: StatCheck = _res_prop(choice, "stat_check", null) as StatCheck
+	if stat_check == null:
+		return
+	var icon := _stat_check_icon_bbcode(stat_check)
+	if icon == "":
+		return
+	var plain := btn.text
+	var word := "проверка: %s " % stat_check.display_stat()
+	var at := plain.rfind(word)
+	if at < 0:
+		return
+	var esc := func(t: String) -> String: return t.replace("[", "[lb]")
+	var rich: String = esc.call(plain.substr(0, at)) + "проверка: " + icon + " " + esc.call(plain.substr(at + word.length()))
+	var text_color: Color = btn.get_theme_color("font_disabled_color" if btn.disabled else "font_color")
+	var hover_color: Color = btn.get_theme_color("font_hover_color")
+	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color", "font_disabled_color", "font_outline_color"]:
+		btn.add_theme_color_override(color_name, Color(0, 0, 0, 0))
+	var label := RichTextLabel.new()
+	label.name = "ChoiceRichText"
+	label.bbcode_enabled = true
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("normal_font_size", btn.get_theme_font_size("font_size"))
+	label.add_theme_font_override("normal_font", btn.get_theme_font("font"))
+	label.add_theme_color_override("default_color", text_color)
+	label.text = "[center]%s[/center]" % rich
+	btn.add_child(label)
+	btn.tooltip_text = "Проверка: %s" % stat_check.display_stat()
+	# Цвет текста при наведении — как у обычных кнопок выбора.
+	if not btn.disabled:
+		btn.mouse_entered.connect(func(): label.add_theme_color_override("default_color", hover_color))
+		btn.mouse_exited.connect(func(): label.add_theme_color_override("default_color", text_color))
 
 
 func _stat_check_success_percent(stat_check: StatCheck) -> int:
@@ -379,6 +451,7 @@ func _apply_outcome_effects(outcome) -> void:
 		_grant_and_record_reward(reward)
 	_rest_counter_forced_failure = false
 	_apply_outcome_mission_effects(outcome)
+	_apply_effects(outcome)
 	if bool(_res_prop(outcome, "end_mission_as_failure", false)) or _rest_counter_forced_failure:
 		_finish_mission(false, true)
 		return
@@ -400,30 +473,27 @@ func _apply_outcome_effects(outcome) -> void:
 		get_tree().reload_current_scene()
 		return
 	_advance_or_finish_mission()
+## Новая структурированная система эффектов (см. Missions/Effects/mission_effect.gd).
+## Применяется ПОСЛЕ всех legacy-полей (_apply_outcome_mission_effects выше) — порядок не
+## важен на практике (эффекты не читают состояние друг друга), но так новые эффекты видно
+## последними в редакторе/логах при отладке. Сам диспетчер не знает НИЧЕГО о конкретных видах
+## эффектов — каждый сам решает, что ему делать, в своём apply(). Добавление нового вида
+## эффекта НЕ требует правки этой функции.
+func _apply_effects(outcome) -> void:
+	var effect_list: Array = _array_prop(outcome, "effects")
+	for effect in effect_list:
+		if effect is MissionEffect:
+			effect.apply()
+
 func _apply_outcome_mission_effects(outcome) -> void:
 	var set_flag: String = str(_res_prop(outcome, "set_mission_flag", ""))
 	if set_flag != "":
 		MissionState.mission_flags[set_flag] = true
-	var heal_percent: int = int(_res_prop(outcome, "hero_heal_percent", 0))
-	if heal_percent != 0:
-		_apply_team_mission_heal_percent(heal_percent)
 	var forgetting_delta: float = float(_res_prop(outcome, "hero_forgetting_delta", 0.0))
 	if forgetting_delta != 0.0:
 		_apply_forgetting_to_mission_heroes(forgetting_delta)
 	if bool(_res_prop(outcome, "rum_spell_whole_team_next_battle", false)):
 		CombatManager.pending_rum_spell_whole_team = true
-	var random_hero_buffs: Array = _array_prop(outcome, "target_random_hero_buffs")
-	if not random_hero_buffs.is_empty():
-		_apply_random_or_preferred_hero_buffs(random_hero_buffs, _res_prop(outcome, "target_random_hero_preferred_god", null))
-	var random_hp_delta: int = int(_res_prop(outcome, "random_hero_hp_percent_delta", 0))
-	if random_hp_delta != 0:
-		_apply_random_mission_hero_hp_delta(random_hp_delta)
-	var team_hp_delta: int = int(_res_prop(outcome, "hero_hp_percent_delta", 0))
-	if team_hp_delta != 0:
-		_apply_team_mission_hero_hp_delta(team_hp_delta)
-	var team_hp_flat_delta: int = int(_res_prop(outcome, "hero_hp_flat_delta", 0))
-	if team_hp_flat_delta != 0:
-		_apply_team_mission_hero_hp_flat_delta(team_hp_flat_delta)
 	var fantasy_delta: int = int(_res_prop(outcome, "fantasy_delta", 0))
 	if fantasy_delta != 0:
 		CombatManager.pending_mission_fantasy_delta += fantasy_delta
@@ -433,9 +503,6 @@ func _apply_outcome_mission_effects(outcome) -> void:
 	var max_fantasy_bonus_delta: int = int(_res_prop(outcome, "max_fantasy_bonus_delta", 0))
 	if max_fantasy_bonus_delta != 0:
 		CampaignState.library_max_fantasy_bonus = maxi(0, CampaignState.library_max_fantasy_bonus + max_fantasy_bonus_delta)
-	var majesty_delta: int = int(_res_prop(outcome, "hero_majesty_delta", 0))
-	if majesty_delta != 0:
-		MissionState.add_majesty_to_selected_heroes(majesty_delta)
 	var perm_debuff_unit: String = str(_res_prop(outcome, "permanent_enemy_debuff_unit_name", ""))
 	var perm_debuff_accuracy: int = int(_res_prop(outcome, "permanent_enemy_debuff_accuracy", 0))
 	if perm_debuff_unit != "" and perm_debuff_accuracy != 0:
@@ -469,67 +536,12 @@ func _apply_outcome_mission_effects(outcome) -> void:
 			if ha_hp_amount == 0:
 				ha_hp_amount = 1 if ha_hp_delta > 0 else -1
 			CampaignState.set_god_current_hp(ha_path_2, CampaignState.get_god_current_hp(ha_path_2) + ha_hp_amount, ha_max_hp)
-	var immediate_target_god: Resource = _res_prop(outcome, "target_god_immediate", null) as Resource
-	if immediate_target_god != null:
-		var immediate_target_path: String = str(_res_prop(immediate_target_god, "resource_path", ""))
-		if immediate_target_path != "" and not CampaignState.is_god_dead(immediate_target_path):
-			var immediate_hp_delta: int = int(_res_prop(outcome, "target_god_immediate_hp_percent_delta", 0))
-			var immediate_majesty_delta: int = int(_res_prop(outcome, "target_god_immediate_majesty_delta", 0))
-			if immediate_hp_delta != 0:
-				var immediate_max_hp: int = CampaignState.get_god_max_hp(immediate_target_path)
-				var immediate_hp_amount: int = int(round(float(immediate_max_hp) * float(immediate_hp_delta) / 100.0))
-				if immediate_hp_amount == 0:
-					immediate_hp_amount = 1 if immediate_hp_delta > 0 else -1
-				CampaignState.set_god_current_hp(immediate_target_path, CampaignState.get_god_current_hp(immediate_target_path) + immediate_hp_amount, immediate_max_hp)
-			if immediate_majesty_delta != 0:
-				MissionState.add_hero_majesty(immediate_target_path, immediate_majesty_delta)
-	var hero_buffs_until_mission_end: bool = bool(_res_prop(outcome, "hero_buffs_until_mission_end", false))
-	for buff in _array_prop(outcome, "hero_buffs"):
-		if buff != null:
-			if hero_buffs_until_mission_end:
-				CombatManager.mission_team_buffs.append(buff)
-			else:
-				CombatManager.pending_mission_hero_buffs.append(buff)
-	for buff in _array_prop(outcome, "enemy_buffs"):
-		if buff != null:
-			CombatManager.pending_mission_enemy_buffs.append(buff)
-	for buff in _array_prop(outcome, "strongest_hero_buffs"):
-		if buff != null:
-			CombatManager.mission_strongest_hero_buffs.append(buff)
-	if bool(_res_prop(outcome, "skip_helheim_fog_first_round", false)):
-		CombatManager.pending_helheim_skip_fog_rounds += 1
-	if bool(_res_prop(outcome, "grant_desert_immunity_next_battle", false)):
-		CombatManager.pending_desert_immunity = true
-	if bool(_res_prop(outcome, "grant_hell_immunity_next_battle", false)):
-		CombatManager.pending_hell_immunity = true
-	if bool(_res_prop(outcome, "grant_island_immunity_next_battle", false)):
-		CombatManager.pending_island_immunity = true
 	var fantasy_regen_bonus: int = int(_res_prop(outcome, "mission_fantasy_regen_per_turn_bonus", 0))
 	if fantasy_regen_bonus != 0:
 		CombatManager.mission_fantasy_regen_per_turn += fantasy_regen_bonus
 	var check_difficulty_delta: int = int(_res_prop(outcome, "next_check_difficulty_delta", 0))
 	if check_difficulty_delta != 0:
 		MissionState.pending_check_difficulty_delta += check_difficulty_delta
-	var target_god: Resource = _res_prop(outcome, "target_god", null) as Resource
-	if target_god != null:
-		var target_path: String = str(_res_prop(target_god, "resource_path", ""))
-		if target_path != "":
-			var target_buffs: Array = _array_prop(outcome, "target_buffs")
-			var target_buffs_until_mission_end: bool = bool(_res_prop(outcome, "target_buffs_until_mission_end", false))
-			var target_hp_delta: int = int(_res_prop(outcome, "target_current_hp_percent_delta", 0))
-			var target_majesty_delta: int = int(_res_prop(outcome, "target_majesty_delta", 0))
-			if target_hp_delta != 0 or target_majesty_delta != 0 or (not target_buffs_until_mission_end and target_buffs.size() > 0):
-				CombatManager.pending_mission_target_effects.append({
-					"resource_path": target_path,
-					"current_hp_percent_delta": target_hp_delta,
-					"majesty_delta": target_majesty_delta,
-					"buffs": ([] if target_buffs_until_mission_end else target_buffs)
-				})
-			if target_buffs_until_mission_end and target_buffs.size() > 0:
-				CombatManager.mission_target_buffs.append({
-					"resource_path": target_path,
-					"buffs": target_buffs
-				})
 	var nemesis_god: Resource = _res_prop(outcome, "nemesis_buff_god", null) as Resource
 	var nemesis_majesty: int = int(_res_prop(outcome, "nemesis_buff_majesty", 0))
 	var nemesis_stat_entry: Resource = _res_prop(outcome, "nemesis_buff_stat", null) as Resource
@@ -598,76 +610,6 @@ func _apply_rest_counter_effects(outcome) -> void:
 	elif bool(_res_prop(outcome, "rest_counter_reset", false)):
 		MissionState.rest_counter = 0
 
-func _apply_random_mission_hero_hp_delta(percent_delta: int) -> void:
-	var candidates: Array[String] = []
-	for hero_path in CombatManager.mission_heroes:
-		var path: String = str(hero_path).strip_edges()
-		if path == "" or CombatManager.mission_dead_heroes.has(path):
-			continue
-		if CampaignState.get_god_current_hp(path) <= 0:
-			continue
-		candidates.append(path)
-	if candidates.is_empty():
-		return
-	var target_path: String = candidates[randi_range(0, candidates.size() - 1)]
-	var max_hp: int = CampaignState.get_god_max_hp(target_path)
-	var delta: int = int(round(float(max_hp) * float(percent_delta) / 100.0))
-	if delta == 0:
-		delta = 1 if percent_delta > 0 else -1
-	CampaignState.set_god_current_hp(target_path, CampaignState.get_god_current_hp(target_path) + delta, max_hp)
-
-## Немедленно лечит/ранит ВСЮ команду миссии на percent% от max HP каждого (см.
-## MissionOutcome.hero_heal_percent) — исходы вроде "Передышка"/"Подлатать раны" без
-## приложенного боя. Раньше это откладывалось до следующего боя
-## (CombatManager.pending_mission_hero_heal_percent + battle_scene.gd), из-за чего
-## полоска HP на экране миссии не менялась сразу после выбора, а если следующего боя
-## в миссии больше не было — эффект вообще пропадал бесследно. Камень с мордочкой
-## (см. Items/Weapons/Rare/stone_face.tres) даёт +2% — как и было задумано, это
-## "вне-боевое" лечение.
-func _apply_team_mission_heal_percent(percent: int) -> void:
-	for hero_path in CombatManager.mission_heroes:
-		var path: String = str(hero_path).strip_edges()
-		if path == "" or CombatManager.mission_dead_heroes.has(path):
-			continue
-		if CampaignState.get_god_current_hp(path) <= 0:
-			continue
-		var effective_percent := percent
-		if CampaignState.god_has_item_effect(path, "stone_face_bonus_heal"):
-			effective_percent += 2
-		var max_hp: int = CampaignState.get_god_max_hp(path)
-		var delta: int = int(round(float(max_hp) * float(effective_percent) / 100.0))
-		if delta == 0:
-			delta = 1 if effective_percent > 0 else -1
-		CampaignState.set_god_current_hp(path, CampaignState.get_god_current_hp(path) + delta, max_hp)
-
-## Немедленно меняет HP ВСЕХ живых богов миссии на percent_delta% от их max HP каждого
-## (см. MissionOutcome.hero_hp_percent_delta). Применяется сразу (напр. ожог от лавы вне боя).
-func _apply_team_mission_hero_hp_delta(percent_delta: int) -> void:
-	for hero_path in CombatManager.mission_heroes:
-		var path: String = str(hero_path).strip_edges()
-		if path == "" or CombatManager.mission_dead_heroes.has(path):
-			continue
-		if CampaignState.get_god_current_hp(path) <= 0:
-			continue
-		var max_hp: int = CampaignState.get_god_max_hp(path)
-		var delta: int = int(round(float(max_hp) * float(percent_delta) / 100.0))
-		if delta == 0:
-			delta = 1 if percent_delta > 0 else -1
-		CampaignState.set_god_current_hp(path, CampaignState.get_god_current_hp(path) + delta, max_hp)
-
-## Как _apply_team_mission_hero_hp_delta(), но ФИКСИРОВАННЫМ числом очков HP на
-## каждого бога, а не в процентах (см. MissionOutcome.hero_hp_flat_delta).
-func _apply_team_mission_hero_hp_flat_delta(flat_delta: int) -> void:
-	for hero_path in CombatManager.mission_heroes:
-		var path: String = str(hero_path).strip_edges()
-		if path == "" or CombatManager.mission_dead_heroes.has(path):
-			continue
-		if CampaignState.get_god_current_hp(path) <= 0:
-			continue
-		var max_hp: int = CampaignState.get_god_max_hp(path)
-		CampaignState.set_god_current_hp(path, CampaignState.get_god_current_hp(path) + flat_delta, max_hp)
-
-## Немедленно меняет уровень забвения у всех живых богов миссии (см.
 ## Путь бога ТЕКУЩЕГО отряда миссии с наибольшей ТЕКУЩЕЙ бронёй (с учётом уровня,
 ## экипировки и забвения — как она была бы у него в бою прямо сейчас). При равенстве —
 ## первый по порядку в MissionState.selected_heroes. "" если в отряде никого живого нет.
@@ -687,6 +629,7 @@ func _hero_with_highest_armor() -> String:
 			best_path = hero_path
 	return best_path
 
+## Немедленно меняет уровень забвения у всех живых богов миссии (см.
 ## MissionOutcome.hero_forgetting_delta). Не привязано к следующему бою —
 ## применяется сразу, чтобы работать и когда миссия оканчивается поражением.
 func _apply_forgetting_to_mission_heroes(amount: float) -> void:
@@ -697,38 +640,10 @@ func _apply_forgetting_to_mission_heroes(amount: float) -> void:
 		CampaignState.add_god_forgetting(clean_path, amount)
 		MissionState.add_hero_forgetting_gained(clean_path, amount)
 
-## Баффы одному случайному живому богу отряда миссии на весь оставшийся отряд миссии
-## (см. MissionOutcome.target_random_hero_buffs). Если preferred_god задан и он есть
-## в отряде — выбирается именно он вместо случайного бога.
-func _apply_random_or_preferred_hero_buffs(buffs: Array, preferred_god) -> void:
-	if buffs.is_empty():
-		return
-	var candidates: Array[String] = []
-	for hero_path in CombatManager.mission_heroes:
-		var path: String = str(hero_path).strip_edges()
-		if path == "" or CombatManager.mission_dead_heroes.has(path):
-			continue
-		if CampaignState.get_god_current_hp(path) <= 0:
-			continue
-		candidates.append(path)
-	if candidates.is_empty():
-		return
-	var target_path: String = ""
-	if preferred_god != null:
-		var preferred_path: String = str(_res_prop(preferred_god, "resource_path", "")).strip_edges()
-		if preferred_path != "" and candidates.has(preferred_path):
-			target_path = preferred_path
-	if target_path == "":
-		target_path = candidates[randi_range(0, candidates.size() - 1)]
-	CombatManager.mission_target_buffs.append({
-		"resource_path": target_path,
-		"buffs": buffs,
-	})
-
 func _launch_battle(battle, outcome = null) -> void:
 	_prepare_direct_battle(battle)
 	_arm_post_battle_effects(outcome)
-	SceneTransition.change_scene_with_fade("res://battle_scene.tscn")
+	SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 
 ## Постбоевые эффекты ИМЕННО этого боя (см. MissionOutcome.zero_hero_majesty_after_battle /
 ## restore_hero_hp_to_pre_battle_after_battle, battle_scene.gd::_return_to_mission_after_battle).
@@ -769,21 +684,28 @@ func _prepare_direct_battle(battle) -> void:
 		CombatManager.pending_location_id = location_id
 	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(location_id)
 	CombatManager.is_mission_battle = true
-	_apply_forgetting_to_selected_heroes()
 
-## Вступительная миссия не должна наказывать забвением — это ознакомительный бой.
+## Забвение за миссию: +MISSION_FORGETTING каждому богу отряда ОДИН раз — когда миссия
+## заканчивается (победой, поражением или уходом), а не за каждый бой: «растёт на 0.5 за
+## каждую миссию» (character_resource.gd). Павшие в этой миссии (CombatManager.mission_dead_heroes)
+## его не получают — им уже начислено 2 за гибель (battle_outcome.gd::_apply_death_fading), и
+## миссию они заканчивают ровно с +2. Вступительная миссия — ознакомительная, без забвения.
+const MISSION_FORGETTING := 0.5
 const _FIRST_BATTLE_MISSION_PATH := "res://Missions/First_battle.tres"
+var _mission_end_forgetting_applied := false
 
-func _apply_forgetting_to_selected_heroes() -> void:
-	if MissionState.current_mission != null and MissionState.current_mission.resource_path == _FIRST_BATTLE_MISSION_PATH:
+func _apply_mission_end_forgetting() -> void:
+	if _mission_end_forgetting_applied:
 		return
-	for hero_path in CombatManager.selected_heroes:
-		if hero_path.strip_edges() == "":
+	_mission_end_forgetting_applied = true
+	if MissionState.current_mission == null or MissionState.current_mission.resource_path == _FIRST_BATTLE_MISSION_PATH:
+		return
+	for hero_path in MissionState.selected_heroes:
+		var clean_path: String = str(hero_path).strip_edges()
+		if clean_path == "" or CampaignState.is_god_dead(clean_path) or CombatManager.mission_dead_heroes.has(clean_path):
 			continue
-		if CampaignState.is_god_dead(hero_path):
-			continue
-		CampaignState.add_god_forgetting(hero_path, 0.5)
-		MissionState.add_hero_forgetting_gained(hero_path, 0.5)
+		CampaignState.add_god_forgetting(clean_path, MISSION_FORGETTING)
+		MissionState.add_hero_forgetting_gained(clean_path, MISSION_FORGETTING)
 
 func _prepare_legacy_direct_battle(formation) -> void:
 	CombatManager.selected_heroes = ["", "", "", ""]
@@ -797,7 +719,6 @@ func _prepare_legacy_direct_battle(formation) -> void:
 		for i in range(min(4, enemies.size())):
 			CombatManager.selected_enemies[i] = enemies[i]
 	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(CombatManager.pending_location_id)
-	_apply_forgetting_to_selected_heroes()
 func _handle_legacy(choice) -> void:
 	var effects := str(_res_prop(choice, "effects", ""))
 	if effects.strip_edges() != "":
@@ -810,14 +731,14 @@ func _handle_legacy(choice) -> void:
 		_apply_mission_location()
 		CombatManager.is_mission_battle = true
 		_prepare_legacy_direct_battle(formation)
-		SceneTransition.change_scene_with_fade("res://battle_scene.tscn")
+		SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 		return
 	if bool(_res_prop(choice, "launch_battle", false)):
 		MissionState.next_scene_after_battle = next_scene
 		_apply_mission_location()
 		CombatManager.is_mission_battle = true
 		_prepare_legacy_direct_battle(formation)
-		SceneTransition.change_scene_with_fade("res://battle_scene.tscn")
+		SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 		return
 	if next_scene != null:
 		MissionState.set_current_scene(next_scene)
@@ -853,6 +774,7 @@ func _advance_or_finish_mission() -> void:
 ## завершения). show_summary=false — тихий выход без итоговых экранов (сейчас
 ## только при добровольном выходе из миссии кнопкой «Назад»).
 func _finish_mission(victory: bool = true, show_summary: bool = true) -> void:
+	_apply_mission_end_forgetting()
 	var return_path := MissionState.return_scene_path.strip_edges()
 	if return_path == "":
 		return_path = "res://Campaign/campaign_screen.tscn"
@@ -1070,7 +992,7 @@ func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, 
 		bars_col.add_child(forgetting_label)
 
 ## "2" вместо "2.0", "2.5" как есть — забвение копится и полуцелыми шагами (0.5 за
-## переход между боями), и целыми (2.0 за смерть/сдачу), незачем всегда показывать ".0".
+## миссию), и целыми (2.0 за смерть/сдачу), незачем всегда показывать ".0".
 func _format_forgetting_amount(amount: float) -> String:
 	if is_equal_approx(amount, roundf(amount)):
 		return str(int(round(amount)))

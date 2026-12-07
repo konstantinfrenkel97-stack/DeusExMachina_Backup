@@ -10,13 +10,13 @@
 [resource]
 script = ExtResource("6_cr")
 unit_name = "Асура"
-max_hp = 94
-damage = 22
+max_hp = 106
+damage = 26
 armor = 14
 initiative = 8
 accuracy = 93
 evasion = 12
-crit_chance = 0.105
+crit_chance = 0.125
 danger_level = 8
 sprite_path = "res://Enemies/Forest/Jungle/Asura/Asura.png"
 face_sprite = "res://Enemies/Forest/Jungle/Asura/Asura_face.png"

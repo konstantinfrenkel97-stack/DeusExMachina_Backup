@@ -32,5 +32,9 @@ effect_durations = Dictionary[String, int]({
 "enemy_debuff_accuracy": 3
 })
 ability_marker = "osiris_scorching_light"
+hit_dot_attack_ratio = 0.3
+hit_dot_duration = 3
+hit_dot_only_on_landed = true
+hit_dot_extendable = true
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_scorching_light_1"), SubResource("voice_scorching_light_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"

@@ -8,6 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://cl8wacfrih2fj" path="res://Main_characters/Lena/Lena_smile_1.png" id="5_w7xkg"]
 [ext_resource type="Texture2D" uid="uid://bq5671vbp3ry4" path="res://Main_characters/Lena/Lena_smile_2.png" id="6_i182q"]
 [ext_resource type="Texture2D" uid="uid://c41xe23xeeys3" path="res://Main_characters/Lena/Lena_sad.png" id="7_fjepl"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_grumpy.png" id="nem_lena_grumpy"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_neutral.png" id="nem_lena_neutral"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_scared.png" id="nem_lena_scared"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_sceptical.png" id="nem_lena_sceptical"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_smile_1.png" id="nem_lena_smile"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_surprised.png" id="nem_lena_surprised"]
 
 [sub_resource type="Resource" id="Resource_saamu"]
 script = ExtResource("1_q2cd5")
@@ -67,7 +73,7 @@ next_line_id = "new_world_1"
 [sub_resource type="Resource" id="Resource_g0gqv"]
 script = ExtResource("2_jhc6r")
 choice_id = "help"
-choice_text = "Ваша помощь"
+choice_text = "Твоя помощь"
 next_line_id = "help_1"
 
 [sub_resource type="Resource" id="Resource_f6ms1"]
@@ -81,13 +87,19 @@ required_mission_path = "res://Missions/Desert/welcome_to_desert.tres"
 script = ExtResource("2_jhc6r")
 choice_id = "nemesis"
 choice_text = "Немезис"
-next_line_id = "Osiris_choices_1"
+next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Desert/desert_mission_3.tres"
+
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_jhc6r")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
 
 [sub_resource type="Resource" id="Resource_7gdbg"]
 script = ExtResource("1_q2cd5")
 line_id = "Osiris_choices_1"
-choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_i182q"), SubResource("Resource_fjepl"), SubResource("Resource_306vl"), SubResource("Resource_g0gqv"), SubResource("Resource_f6ms1"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_i182q"), SubResource("Resource_fjepl"), SubResource("Resource_306vl"), SubResource("Resource_g0gqv"), SubResource("Resource_f6ms1"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_p7d2k"]
 script = ExtResource("1_q2cd5")
@@ -177,10 +189,16 @@ choice_id = "set"
 choice_text = "Сете"
 next_line_id = "set_1"
 
+[sub_resource type="Resource" id="Resource_back_to_questions"]
+script = ExtResource("2_jhc6r")
+choice_id = "back_to_questions"
+choice_text = "Вернуться к вопросам"
+next_line_id = "Osiris_choices_1"
+
 [sub_resource type="Resource" id="Resource_hoixb"]
 script = ExtResource("1_q2cd5")
 line_id = "opinion_start"
-choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_x7utc")])
+choices = Array[ExtResource("2_jhc6r")]([SubResource("Resource_x7utc"), SubResource("Resource_back_to_questions")])
 
 [sub_resource type="Resource" id="Resource_63n5v"]
 script = ExtResource("1_q2cd5")
@@ -736,9 +754,260 @@ text = "А что вы думаете о..."
 sprite = ExtResource("4_ph06d")
 next_line_id = "opinion_start"
 
+[sub_resource type="Resource" id="nemesis_line_1"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_1"
+speaker_name = "Лена"
+text = "Анубис."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_2"
+
+[sub_resource type="Resource" id="nemesis_line_2"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_2"
+speaker_name = "Осирис"
+text = "Да, бог смерти."
+next_line_id = "nemesis_3"
+
+[sub_resource type="Resource" id="nemesis_line_3"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_3"
+speaker_name = "Лена"
+text = "Меня немного пугает перспектива сражения с богом смерти."
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_4"
+
+[sub_resource type="Resource" id="nemesis_line_4"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_4"
+speaker_name = "Осирис"
+text = "И правильно, он очень силен."
+next_line_id = "nemesis_5"
+
+[sub_resource type="Resource" id="nemesis_line_5"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_5"
+speaker_name = "Лена"
+text = "Даже вы это признаете?"
+sprite = ExtResource("nem_lena_surprised")
+next_line_id = "nemesis_6"
+
+[sub_resource type="Resource" id="nemesis_line_6"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_6"
+speaker_name = "Осирис"
+text = "Я не говорю, что он сильнее, чем я."
+next_line_id = "nemesis_7"
+
+[sub_resource type="Resource" id="nemesis_line_7"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_7"
+speaker_name = "Осирис"
+text = "По иерархии я стою выше него, как царь царей и бог богов."
+next_line_id = "nemesis_8"
+
+[sub_resource type="Resource" id="nemesis_line_8"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_8"
+speaker_name = "Осирис"
+text = "И все же он силен."
+next_line_id = "nemesis_9"
+
+[sub_resource type="Resource" id="nemesis_line_9"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_9"
+speaker_name = "Осирис"
+text = "Но не это делает его опасным."
+next_line_id = "nemesis_10"
+
+[sub_resource type="Resource" id="nemesis_line_10"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_10"
+speaker_name = "Лена"
+text = "Что-то похуже магии владыки смерти?"
+sprite = ExtResource("nem_lena_scared")
+next_line_id = "nemesis_11"
+
+[sub_resource type="Resource" id="nemesis_line_11"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_11"
+speaker_name = "Осирис"
+text = "Да. Вера в правоту закона."
+next_line_id = "nemesis_12"
+
+[sub_resource type="Resource" id="nemesis_line_12"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_12"
+speaker_name = "Лена"
+text = "Ну… Как будто для бога это неплохая черта."
+sprite = ExtResource("nem_lena_sceptical")
+next_line_id = "nemesis_13"
+
+[sub_resource type="Resource" id="nemesis_line_13"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_13"
+speaker_name = "Осирис"
+text = "На первый взгляд."
+next_line_id = "nemesis_14"
+
+[sub_resource type="Resource" id="nemesis_line_14"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_14"
+speaker_name = "Осирис"
+text = "Когда-то я им восхищался. Считал, что его твердость духа — пример, на который я, как верховный царь, должен ориентироваться."
+next_line_id = "nemesis_15"
+
+[sub_resource type="Resource" id="nemesis_line_15"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_15"
+speaker_name = "Лена"
+text = "Основа гражданско-правового общества, да."
+sprite = ExtResource("nem_lena_smile")
+next_line_id = "nemesis_16"
+
+[sub_resource type="Resource" id="nemesis_line_16"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_16"
+speaker_name = "Осирис"
+text = "Не понял, что ты сейчас промямлила, смертная."
+next_line_id = "nemesis_17"
+
+[sub_resource type="Resource" id="nemesis_line_17"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_17"
+speaker_name = "Лена"
+text = "Не обращай внимания, продолжай."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_18"
+
+[sub_resource type="Resource" id="nemesis_line_18"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_18"
+speaker_name = "Осирис"
+text = "Царь должен в первую очередь думать о подданных, а не о правилах."
+next_line_id = "nemesis_19"
+
+[sub_resource type="Resource" id="nemesis_line_19"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_19"
+speaker_name = "Осирис"
+text = "Закон должен служить людям, а не люди закону."
+next_line_id = "nemesis_20"
+
+[sub_resource type="Resource" id="nemesis_line_20"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_20"
+speaker_name = "Осирис"
+text = "Анубис считает по-другому."
+next_line_id = "nemesis_21"
+
+[sub_resource type="Resource" id="nemesis_line_21"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_21"
+speaker_name = "Лена"
+text = "Он будет выполнять правила, даже если они бессмысленны, да?"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_22"
+
+[sub_resource type="Resource" id="nemesis_line_22"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_22"
+speaker_name = "Осирис"
+text = "Воистину."
+next_line_id = "nemesis_23"
+
+[sub_resource type="Resource" id="nemesis_line_23"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_23"
+speaker_name = "Осирис"
+text = "С точки зрения законов мира мертвых, погибшие не могут возвращаться к жизни."
+next_line_id = "nemesis_24"
+
+[sub_resource type="Resource" id="nemesis_line_24"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_24"
+speaker_name = "Осирис"
+text = "Его не волнует, как я вернулся и хорошо ли это для страны."
+next_line_id = "nemesis_25"
+
+[sub_resource type="Resource" id="nemesis_line_25"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_25"
+speaker_name = "Осирис"
+text = "Единственное, что имеет значение, — правильность."
+next_line_id = "nemesis_26"
+
+[sub_resource type="Resource" id="nemesis_line_26"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_26"
+speaker_name = "Лена"
+text = "Ну да, я понимаю, что это перебор."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_27"
+
+[sub_resource type="Resource" id="nemesis_line_27"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_27"
+speaker_name = "Лена"
+text = "Но ведь правитель должен подчиняться закону."
+sprite = ExtResource("nem_lena_sceptical")
+next_line_id = "nemesis_28"
+
+[sub_resource type="Resource" id="nemesis_line_28"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_28"
+speaker_name = "Осирис"
+text = "Он должен уважать закон. Но не должен подчиняться никому."
+next_line_id = "nemesis_29"
+
+[sub_resource type="Resource" id="nemesis_line_29"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_29"
+speaker_name = "Осирис"
+text = "Его видение и есть главный закон."
+next_line_id = "nemesis_30"
+
+[sub_resource type="Resource" id="nemesis_line_30"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_30"
+speaker_name = "Лена"
+text = "А мне казалось, мы на одной волне."
+sprite = ExtResource("nem_lena_grumpy")
+next_line_id = "nemesis_31"
+
+[sub_resource type="Resource" id="nemesis_line_31"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_31"
+speaker_name = "Осирис"
+text = "Что ты там снова мямлишь?"
+next_line_id = "nemesis_32"
+
+[sub_resource type="Resource" id="nemesis_line_32"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_32"
+speaker_name = "Лена"
+text = "Нет, ничего."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_33"
+
+[sub_resource type="Resource" id="nemesis_line_33"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_33"
+speaker_name = "Лена"
+text = "Надеюсь, мы одолеем его без особых проблем."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_34"
+
+[sub_resource type="Resource" id="nemesis_line_34"]
+script = ExtResource("1_q2cd5")
+line_id = "nemesis_34"
+speaker_name = "Осирис"
+text = "Воистину."
+next_line_id = "Osiris_choices_1"
+
 [resource]
 script = ExtResource("3_3awsx")
 dialogue_id = "osiris_dialogue_1"
 dialogue_name = ""
 start_line_id = "intro_1"
-lines = Array[ExtResource("1_q2cd5")]([SubResource("Resource_saamu"), SubResource("Resource_q8f8q"), SubResource("Resource_v7and"), SubResource("Resource_ph06d"), SubResource("Resource_w7xkg"), SubResource("Resource_7gdbg"), SubResource("Resource_p7d2k"), SubResource("Resource_n0lch"), SubResource("Resource_rwgtm"), SubResource("Resource_rd8lk"), SubResource("Resource_mj3xg"), SubResource("Resource_p4c4l"), SubResource("Resource_mxe2j"), SubResource("Resource_1lew1"), SubResource("Resource_es5gi"), SubResource("Resource_moa46"), SubResource("Resource_mqede"), SubResource("Resource_hoixb"), SubResource("Resource_63n5v"), SubResource("Resource_rtw0h"), SubResource("Resource_6oi6m"), SubResource("Resource_7nmhq"), SubResource("Resource_2xy5i"), SubResource("Resource_uddyk"), SubResource("Resource_h40h8"), SubResource("Resource_pa4le"), SubResource("Resource_v3n2h"), SubResource("Resource_k436w"), SubResource("Resource_0rjls"), SubResource("Resource_cqytq"), SubResource("Resource_xrw2m"), SubResource("Resource_ypcsn"), SubResource("Resource_buw3v"), SubResource("Resource_o3ces"), SubResource("Resource_konea"), SubResource("Resource_3qgwh"), SubResource("Resource_pcylv"), SubResource("Resource_ueh1m"), SubResource("Resource_bn3po"), SubResource("Resource_g8gyb"), SubResource("Resource_tlyft"), SubResource("Resource_irf16"), SubResource("Resource_l1vgx"), SubResource("Resource_18db8"), SubResource("Resource_6pw5m"), SubResource("Resource_tbwhg"), SubResource("Resource_m6k2i"), SubResource("Resource_7jehs"), SubResource("Resource_y5akp"), SubResource("Resource_c43nq"), SubResource("Resource_2tygj"), SubResource("Resource_22b32"), SubResource("Resource_m8ssc"), SubResource("Resource_hboov"), SubResource("Resource_fb3q1"), SubResource("Resource_tug3k"), SubResource("Resource_syxmb"), SubResource("Resource_6el6l"), SubResource("Resource_hruq4"), SubResource("Resource_lbvlj"), SubResource("Resource_3py4a"), SubResource("Resource_0av0a"), SubResource("Resource_hr5uh"), SubResource("Resource_jikp1"), SubResource("Resource_fo5ax"), SubResource("Resource_xvit0"), SubResource("Resource_h0qjp"), SubResource("Resource_6ontp"), SubResource("Resource_xidmo"), SubResource("Resource_xu46e"), SubResource("Resource_cexs6"), SubResource("Resource_m3qem"), SubResource("Resource_1ex0t"), SubResource("Resource_6c0e0"), SubResource("Resource_wcrln"), SubResource("Resource_mqcjq"), SubResource("Resource_i2b54"), SubResource("Resource_m7h7d"), SubResource("Resource_d165i"), SubResource("Resource_mpcbd"), SubResource("Resource_6txrl"), SubResource("Resource_anxis"), SubResource("Resource_b7q8p"), SubResource("Resource_toedy"), SubResource("Resource_4iell"), SubResource("Resource_k2loh"), SubResource("Resource_lsj08"), SubResource("Resource_ticvo"), SubResource("Resource_lb4fi"), SubResource("Resource_vnqpc"), SubResource("Resource_g6osf"), SubResource("Resource_o11tg"), SubResource("Resource_q2cd5")])
+lines = Array[ExtResource("1_q2cd5")]([SubResource("Resource_saamu"), SubResource("Resource_q8f8q"), SubResource("Resource_v7and"), SubResource("Resource_ph06d"), SubResource("Resource_w7xkg"), SubResource("Resource_7gdbg"), SubResource("Resource_p7d2k"), SubResource("Resource_n0lch"), SubResource("Resource_rwgtm"), SubResource("Resource_rd8lk"), SubResource("Resource_mj3xg"), SubResource("Resource_p4c4l"), SubResource("Resource_mxe2j"), SubResource("Resource_1lew1"), SubResource("Resource_es5gi"), SubResource("Resource_moa46"), SubResource("Resource_mqede"), SubResource("Resource_hoixb"), SubResource("Resource_63n5v"), SubResource("Resource_rtw0h"), SubResource("Resource_6oi6m"), SubResource("Resource_7nmhq"), SubResource("Resource_2xy5i"), SubResource("Resource_uddyk"), SubResource("Resource_h40h8"), SubResource("Resource_pa4le"), SubResource("Resource_v3n2h"), SubResource("Resource_k436w"), SubResource("Resource_0rjls"), SubResource("Resource_cqytq"), SubResource("Resource_xrw2m"), SubResource("Resource_ypcsn"), SubResource("Resource_buw3v"), SubResource("Resource_o3ces"), SubResource("Resource_konea"), SubResource("Resource_3qgwh"), SubResource("Resource_pcylv"), SubResource("Resource_ueh1m"), SubResource("Resource_bn3po"), SubResource("Resource_g8gyb"), SubResource("Resource_tlyft"), SubResource("Resource_irf16"), SubResource("Resource_l1vgx"), SubResource("Resource_18db8"), SubResource("Resource_6pw5m"), SubResource("Resource_tbwhg"), SubResource("Resource_m6k2i"), SubResource("Resource_7jehs"), SubResource("Resource_y5akp"), SubResource("Resource_c43nq"), SubResource("Resource_2tygj"), SubResource("Resource_22b32"), SubResource("Resource_m8ssc"), SubResource("Resource_hboov"), SubResource("Resource_fb3q1"), SubResource("Resource_tug3k"), SubResource("Resource_syxmb"), SubResource("Resource_6el6l"), SubResource("Resource_hruq4"), SubResource("Resource_lbvlj"), SubResource("Resource_3py4a"), SubResource("Resource_0av0a"), SubResource("Resource_hr5uh"), SubResource("Resource_jikp1"), SubResource("Resource_fo5ax"), SubResource("Resource_xvit0"), SubResource("Resource_h0qjp"), SubResource("Resource_6ontp"), SubResource("Resource_xidmo"), SubResource("Resource_xu46e"), SubResource("Resource_cexs6"), SubResource("Resource_m3qem"), SubResource("Resource_1ex0t"), SubResource("Resource_6c0e0"), SubResource("Resource_wcrln"), SubResource("Resource_mqcjq"), SubResource("Resource_i2b54"), SubResource("Resource_m7h7d"), SubResource("Resource_d165i"), SubResource("Resource_mpcbd"), SubResource("Resource_6txrl"), SubResource("Resource_anxis"), SubResource("Resource_b7q8p"), SubResource("Resource_toedy"), SubResource("Resource_4iell"), SubResource("Resource_k2loh"), SubResource("Resource_lsj08"), SubResource("Resource_ticvo"), SubResource("Resource_lb4fi"), SubResource("Resource_vnqpc"), SubResource("Resource_g6osf"), SubResource("Resource_o11tg"), SubResource("Resource_q2cd5"), SubResource("nemesis_line_1"), SubResource("nemesis_line_2"), SubResource("nemesis_line_3"), SubResource("nemesis_line_4"), SubResource("nemesis_line_5"), SubResource("nemesis_line_6"), SubResource("nemesis_line_7"), SubResource("nemesis_line_8"), SubResource("nemesis_line_9"), SubResource("nemesis_line_10"), SubResource("nemesis_line_11"), SubResource("nemesis_line_12"), SubResource("nemesis_line_13"), SubResource("nemesis_line_14"), SubResource("nemesis_line_15"), SubResource("nemesis_line_16"), SubResource("nemesis_line_17"), SubResource("nemesis_line_18"), SubResource("nemesis_line_19"), SubResource("nemesis_line_20"), SubResource("nemesis_line_21"), SubResource("nemesis_line_22"), SubResource("nemesis_line_23"), SubResource("nemesis_line_24"), SubResource("nemesis_line_25"), SubResource("nemesis_line_26"), SubResource("nemesis_line_27"), SubResource("nemesis_line_28"), SubResource("nemesis_line_29"), SubResource("nemesis_line_30"), SubResource("nemesis_line_31"), SubResource("nemesis_line_32"), SubResource("nemesis_line_33"), SubResource("nemesis_line_34")])

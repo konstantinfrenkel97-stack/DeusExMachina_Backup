@@ -1,4 +1,4 @@
-﻿# Localization workflow
+# Localization workflow
 
 1. Keep writing Russian text in the usual resource fields.
 2. When a text needs translation, add a stable key next to it, for example `god.thor.name` or `dialogue.thor_summon.001.text`.

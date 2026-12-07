@@ -80,6 +80,41 @@ class_name AbilityResource
 # Если пусто — используется name способности.
 @export var ability_marker: String = ""
 
+@export_group("Стандартные эффекты удара")
+# Данные-описание типовых эффектов, которые раньше были только inline-кодом по ability_marker
+# в Battle/battle_abilities.gd. Если поле задано — эффект применяет общий обработчик
+# BattleAbilities._apply_standard_hit_dot()/_apply_standard_crit_stun(), а старая ветка
+# по маркеру пропускается (она сохранена и включается BattleAbilities.use_standard_mechanisms = false).
+
+# Периодический урон по цели после удара: доля урона атакующего и/или доля макс. HP цели.
+@export var hit_dot_attack_ratio: float = 0.0
+@export var hit_dot_target_max_hp_ratio: float = 0.0
+# Длительность в ходах (0 = эффекта нет).
+@export var hit_dot_duration: int = 0
+# Только если удар попал (иначе накладывается и при промахе — как в части старых веток).
+@export var hit_dot_only_on_landed: bool = false
+# Только при критическом ударе (обрабатывается в блоке крита, как «Танец клинков»).
+@export var hit_dot_only_on_crit: bool = false
+# Учитывать бонус к периодическому урону атакующего (с округлением round, как у Орочи).
+@export var hit_dot_apply_periodic_bonus: bool = false
+# Длительность проходит через _compute_effect_duration (Кикимора/Самди/Шляпа Самди...).
+@export var hit_dot_extendable: bool = false
+# Минимум 1 урона за тик (иначе при 0 эффект не накладывается).
+@export var hit_dot_min_one: bool = false
+# Мучитель: союзники атакующего регенерируют от наложенного периодического урона.
+@export var hit_dot_tormentor_regen: bool = false
+
+# Оглушение цели при критическом ударе (0 = нет).
+@export var crit_stun_turns: int = 0
+# Источник оглушения (пусто = name способности).
+@export var crit_stun_source: String = ""
+
+func has_standard_hit_dot() -> bool:
+	return hit_dot_duration > 0 and (hit_dot_attack_ratio > 0.0 or hit_dot_target_max_hp_ratio > 0.0)
+
+func has_standard_crit_stun() -> bool:
+	return crit_stun_turns > 0
+
 @export_group("Mark (позиционная марка)")
 # 0 = нет марки, 1 = одноразовая (once), 2 = многоходовая (persistent)
 @export_enum("None", "Once", "Persistent") var mark_type_int: int = 0

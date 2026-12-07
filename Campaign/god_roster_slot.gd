@@ -73,7 +73,7 @@ func _ready() -> void:
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		_dialogue_button.add_theme_stylebox_override(state, transparent_button_style)
 	_dialogue_button.focus_mode = Control.FOCUS_NONE
-	_dialogue_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_dialogue_button.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 	_dialogue_button.visible = false
 	_dialogue_button.pressed.connect(_on_dialogue_button_pressed)
 	add_child(_dialogue_button)

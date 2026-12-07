@@ -39,8 +39,8 @@ func _location_helheim():
 		_scene._hud._swap_background("")
 
 	# Йотун: удваивает шанс тумана, пока жив хотя бы 1 йотун
-	if CombatManager.pending_helheim_skip_fog_rounds > 0:
-		CombatManager.pending_helheim_skip_fog_rounds -= 1
+	if CombatManager.pending_location_immunities.has("helheim_fog"):
+		CombatManager.pending_location_immunities.erase("helheim_fog")  # снимает только 1 заряд
 		_scene._log_combat("[" + "Хельхейм" + "] " + "Туман не появляется в этот раунд.")
 		return
 
@@ -210,6 +210,7 @@ func _location_desert():
 				var actual_hero_dmg = int(min(hero_dmg, hero.current_hp - 1))
 				if actual_hero_dmg > 0:
 					hero.current_hp = maxi(hero.current_hp - actual_hero_dmg, 1)
+					hero.refresh_passive_auras()
 					hero.damage_taken.emit(actual_hero_dmg)
 				_scene._log_combat("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d" % [hero.unit_name, actual_hero_dmg, hp_before, hero.current_hp])
 	if not ra_protects_enemies:
@@ -219,6 +220,7 @@ func _location_desert():
 				var actual_enemy_dmg = int(min(5, enemy.current_hp - 1))
 				if actual_enemy_dmg > 0:
 					enemy.current_hp = maxi(enemy.current_hp - actual_enemy_dmg, 1)
+					enemy.refresh_passive_auras()
 					enemy.damage_taken.emit(actual_enemy_dmg)
 				_scene._log_combat("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d" % [enemy.unit_name, actual_enemy_dmg, hp_before, enemy.current_hp])
 	else:

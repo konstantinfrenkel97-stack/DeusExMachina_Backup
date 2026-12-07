@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dutn5fch4d8b5" path="res://Missions/unit_modifier.gd" id="3_cy1b3"]
 [ext_resource type="Resource" uid="uid://bqpn7xwxwr3uw" path="res://Enemies/Forest/Marsh/Kikimora/kikimora.tres" id="4_tx01b"]
 [ext_resource type="Resource" uid="uid://cdkp8u3tg21uk" path="res://Enemies/Dungeon/Hell/Hellhound/hellhound.tres" id="5_gjoyp"]
-[ext_resource type="Resource" uid="uid://24uwmv5i3use" path="res://Enemies/Dungeon/Hellheim/Draugr_raider/Draugr_raider.tres" id="6_fbafn"]
+[ext_resource type="Resource" uid="uid://24uwmv5i3use" path="res://Enemies/Dungeon/Helheim/Draugr_raider/Draugr_raider.tres" id="6_fbafn"]
 [ext_resource type="Resource" uid="uid://hbur4mg1bd3k" path="res://Enemies/Forest/Garden/Flower_fairy/flower_fairy.tres" id="7_gn0rn"]
 [ext_resource type="Script" uid="uid://c50het7soanc1" path="res://Missions/formation_resource.gd" id="8_xqaqt"]
 [ext_resource type="Script" uid="uid://dnsytfvxq1dxf" path="res://Missions/battle_config.gd" id="9_l3nxd"]

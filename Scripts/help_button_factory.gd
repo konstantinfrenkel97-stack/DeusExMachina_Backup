@@ -7,7 +7,13 @@ class_name HelpButtonFactory
 ## глянцевый золотой значок с объёмной фаской и тенью, а не плоский StyleBoxFlat,
 ## поэтому смена состояния (наведение/нажатие) — это подмена текстуры, а не цвета.
 
-const DIAMETER := 40.0
+const DIAMETER := 60.0
+## В бою кнопка меньше — внизу слева мало места, обычный размер наезжал на
+## второй ряд кнопок способностей (см. BattleMenus._setup_help_button).
+const DIAMETER_BATTLE := 40.0
+## На экране выбора богов в отряд — крупнее, рядом с большими слотами богов
+## (см. mission_select.gd, _open_mission_prep).
+const DIAMETER_SQUAD := 90.0
 
 const ICON_NORMAL := preload("res://Icons/Help/help_button_normal.png")
 const ICON_HOVER := preload("res://Icons/Help/help_button_hover.png")
@@ -21,7 +27,8 @@ static func create(diameter: float = DIAMETER) -> Button:
 	btn.custom_minimum_size = Vector2(diameter, diameter)
 	btn.size = Vector2(diameter, diameter)
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# Курсор над кнопкой не меняется (остаётся игровая стрелка).
+	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
 	btn.tooltip_text = "Подсказки"
 	btn.clip_contents = true
 	btn.expand_icon = true

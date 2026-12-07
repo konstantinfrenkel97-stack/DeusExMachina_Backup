@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp_rum")
-icon_path = "res://Icons/spells/Rum.png"
+icon_path = "res://Icons/Spells/Rum.png"
 spell_name = "Ром"
 description = "Даёт -20 точности, но +20 удачи. Можно применить на союзника или врага."
 fantasy_cost = 0

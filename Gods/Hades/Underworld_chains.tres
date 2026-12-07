@@ -21,11 +21,12 @@ metadata/_custom_type_script = ExtResource("2_vl")
 script = ExtResource("1_ch")
 icon_path = "uid://c0r58o8e5wblk"
 name = "Цепи преисподней"
-description = "Наносит 70% урона и снижает инициативу цели."
+description = "Наносит 70% урона, притягивает цель вперёд на 1 и снижает её инициативу."
 damage_modifier = 0.7
-effect_types = Array[String](["target_debuff_initiative"])
+effect_types = Array[String](["target_pull_forward", "target_debuff_initiative"])
 effect_values = Dictionary[String, int]({
-"target_debuff_initiative": 4
+"target_debuff_initiative": 4,
+"target_pull_forward": 1
 })
 effect_durations = Dictionary[String, int]({
 "target_debuff_initiative": 3

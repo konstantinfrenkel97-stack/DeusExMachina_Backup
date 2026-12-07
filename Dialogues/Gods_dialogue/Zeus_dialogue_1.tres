@@ -36,7 +36,7 @@ next_line_id = "open_door_1"
 [sub_resource type="Resource" id="Resource_zeus_choice_5"]
 script = ExtResource("2_choice")
 choice_id = "opinion"
-choice_text = "Отношение к богам"
+choice_text = "Мнение о богах"
 next_line_id = "opinion_start"
 
 [sub_resource type="Resource" id="Resource_zeus_choice_6"]
@@ -56,19 +56,25 @@ script = ExtResource("2_choice")
 choice_id = "chosen_world"
 choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
-required_mission_path = "res://Missions/Peaks/welcome_to_mountains.tres"
+required_mission_path = "res://Missions/Mountains/welcome_to_mountains.tres"
 
 [sub_resource type="Resource" id="nemesis_choice"]
 script = ExtResource("2_choice")
 choice_id = "nemesis"
 choice_text = "Немезис"
 next_line_id = "nemesis_1"
-required_mission_path = "res://Missions/Peaks/mountains_mission_3.tres"
+required_mission_path = "res://Missions/Mountains/mountains_mission_3.tres"
+
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_choice")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
 
 [sub_resource type="Resource" id="Resource_zeus_line_9"]
 script = ExtResource("1_line")
 line_id = "Zeus_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_zeus_choice_4"), SubResource("Resource_zeus_choice_5"), SubResource("Resource_zeus_choice_6"), SubResource("Resource_zeus_choice_7"), SubResource("Resource_zeus_choice_8"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_zeus_choice_4"), SubResource("Resource_zeus_choice_5"), SubResource("Resource_zeus_choice_6"), SubResource("Resource_zeus_choice_7"), SubResource("Resource_zeus_choice_8"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_zeus_line_10"]
 script = ExtResource("1_line")
@@ -177,10 +183,16 @@ choice_id = "hades"
 choice_text = "Аиду"
 next_line_id = "opinion_hades_1"
 
+[sub_resource type="Resource" id="Resource_back_to_questions"]
+script = ExtResource("2_choice")
+choice_id = "back_to_questions"
+choice_text = "Вернуться к вопросам"
+next_line_id = "Zeus_choices_1"
+
 [sub_resource type="Resource" id="Resource_zeus_line_25"]
 script = ExtResource("1_line")
 line_id = "opinion_choices"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_zeus_choice_23"), SubResource("Resource_zeus_choice_24")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_zeus_choice_23"), SubResource("Resource_zeus_choice_24"), SubResource("Resource_back_to_questions")])
 
 [sub_resource type="Resource" id="Resource_zeus_line_26"]
 script = ExtResource("1_line")

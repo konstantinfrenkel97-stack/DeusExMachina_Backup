@@ -10,6 +10,7 @@ signal dialogue_choice_selected(dialogue_id: String, choice_id: String)
 var _player = null
 var _player_layer: CanvasLayer = null
 var _bg_texture: TextureRect = null
+var _bg_node: Control = null
 var _dim_layer: ColorRect = null
 # Небольшое затемнение фона под диалогом (что бы ни было позади — экран кампании,
 # бой и т.п.) — как отдельный слой, ниже картинки диалога и самого проигрывателя.
@@ -78,10 +79,28 @@ func _set_background(bg_path: String) -> void:
 	_player_layer.add_child(_bg_texture)
 	_player_layer.move_child(_bg_texture, 0)
 
+## Фон диалога из готового узла (а не одной картинки) — например, карта мира со
+## всеми дверями для Before_doors. Вызывать после show_dialogue*(): узел кладётся
+## под проигрыватель и затемнение и удаляется вместе с диалогом.
+func set_background_node(node: Control) -> void:
+	_clear_background()
+	if node == null:
+		return
+	if _player_layer == null or not is_instance_valid(_player_layer):
+		node.queue_free()
+		return
+	_bg_node = node
+	_bg_node.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_player_layer.add_child(_bg_node)
+	_player_layer.move_child(_bg_node, 0)
+
 func _clear_background() -> void:
 	if _bg_texture != null and is_instance_valid(_bg_texture):
 		_bg_texture.queue_free()
 	_bg_texture = null
+	if _bg_node != null and is_instance_valid(_bg_node):
+		_bg_node.queue_free()
+	_bg_node = null
 
 func is_active() -> bool:
 	return _player != null and is_instance_valid(_player)
@@ -118,4 +137,4 @@ func _dialogue_id(dialogue) -> String:
 		return dialogue.dialogue_id
 	if dialogue.resource_path != "":
 		return dialogue.resource_path
-	return dialogue.dialogue_name
+	return dialogue.dialogue_name

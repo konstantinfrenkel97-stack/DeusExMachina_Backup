@@ -44,20 +44,21 @@ next_line_id = "opinion_start"
 [sub_resource type="Resource" id="Resource_yo2r4"]
 script = ExtResource("2_ndmco")
 choice_id = "why_help"
-choice_text = "Почему помогает"
+choice_text = "Твоя помощь"
 next_line_id = "why_help_1"
 
 [sub_resource type="Resource" id="Resource_83qwo"]
 script = ExtResource("2_ndmco")
 choice_id = "new_world"
-choice_text = "Как тебе новый мир?"
+choice_text = "Новый мир"
 next_line_id = "new_world_1"
 
 [sub_resource type="Resource" id="Resource_ccity"]
 script = ExtResource("2_ndmco")
 choice_id = "tunnels_world"
-choice_text = "Мир тоннелей"
+choice_text = "Выбранный мир"
 next_line_id = "tunnels_1"
+required_mission_path = "res://Missions/Tunnels/welcome_to_tunnels.tres"
 
 [sub_resource type="Resource" id="nemesis_choice"]
 script = ExtResource("2_ndmco")
@@ -66,10 +67,16 @@ choice_text = "Немезис"
 next_line_id = "Thor_choices_1"
 required_mission_path = "res://Missions/Tunnels/tunnels_mission_3.tres"
 
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_ndmco")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
+
 [sub_resource type="Resource" id="Resource_emsjh"]
 script = ExtResource("1_ccp7y")
 line_id = "Thor_choices_1"
-choices = Array[ExtResource("2_ndmco")]([SubResource("Resource_ifp4b"), SubResource("Resource_vsu5k"), SubResource("Resource_yo2r4"), SubResource("Resource_83qwo"), SubResource("Resource_ccity"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_ndmco")]([SubResource("Resource_ifp4b"), SubResource("Resource_vsu5k"), SubResource("Resource_83qwo"), SubResource("Resource_yo2r4"), SubResource("Resource_ccity"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_1f62f"]
 script = ExtResource("1_ccp7y")
@@ -153,8 +160,14 @@ next_line_id = "loki_1"
 [sub_resource type="Resource" id="Resource_oif08"]
 script = ExtResource("2_ndmco")
 choice_id = "opinion_odin"
-choice_text = "Один"
+choice_text = "Одине"
 next_line_id = "odin_1"
+
+[sub_resource type="Resource" id="Resource_back_to_questions"]
+script = ExtResource("2_ndmco")
+choice_id = "back_to_questions"
+choice_text = "Вернуться к вопросам"
+next_line_id = "Thor_choices_1"
 
 [sub_resource type="Resource" id="Resource_bhxxq"]
 script = ExtResource("1_ccp7y")
@@ -162,7 +175,7 @@ line_id = "opinion_start"
 speaker_name = "Лена"
 text = "Что ты думаешь о…"
 sprite = ExtResource("3_8ew8v")
-choices = Array[ExtResource("2_ndmco")]([SubResource("Resource_5880u"), SubResource("Resource_oif08")])
+choices = Array[ExtResource("2_ndmco")]([SubResource("Resource_5880u"), SubResource("Resource_oif08"), SubResource("Resource_back_to_questions")])
 
 [sub_resource type="Resource" id="Resource_pgunh"]
 script = ExtResource("1_ccp7y")

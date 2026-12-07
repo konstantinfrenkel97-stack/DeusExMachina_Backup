@@ -34,8 +34,8 @@ majesty_gain = 30
 target_type = "Ally"
 effect_types = Array[String](["ally_pull_porward", "ally_buff_initiative", "ally_buff_accuracy"])
 effect_values = Dictionary[String, int]({
-"ally_buff_accuracy": 15,
-"ally_buff_initiative": 2,
+"ally_buff_accuracy": 20,
+"ally_buff_initiative": 3,
 "ally_pull_porward": 2
 })
 effect_durations = Dictionary[String, int]({

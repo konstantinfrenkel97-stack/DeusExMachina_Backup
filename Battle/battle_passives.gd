@@ -314,6 +314,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 	if enemies.is_empty():
 		return
 	_scene._log_combat("⚡ %s обрушивает Гнев Бога Грома — 5 ударов!" % attacker.unit_name)
+	_scene._abilities._maybe_play_ability_voice_line(attacker, attacker.active_stance, true)
 	for i in range(5):
 		if _scene._outcome._check_battle_end():
 			return
@@ -526,7 +527,7 @@ func _trigger_loki_ragnarok(attacker: Combatant):
 		_scene._log_combat("🔥 [Локи] Рагнарек! Двойной крит, но целей нет.")
 		return
 	_scene._log_combat("🔥 [Локи] Рагнарек! Все враги получают урон, крит x2!")
-	_scene._abilities._maybe_play_ability_voice_line(attacker, attacker.active_stance)
+	_scene._abilities._maybe_play_ability_voice_line(attacker, attacker.active_stance, true)
 	for target in enemies:
 		if _scene._outcome._check_battle_end():
 			return

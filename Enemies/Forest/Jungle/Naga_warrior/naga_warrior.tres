@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_ab"]
 [ext_resource type="Script" uid="uid://ekjhs6prhc1" path="res://Enemy_logic/naga_warrior_logic.gd" id="2_ai"]
-[ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_Warrior/cobra_throw.tres" id="3_a1"]
-[ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_Warrior/tail_strike.tres" id="4_a2"]
-[ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_Warrior/jungle_dance.tres" id="5_a3"]
+[ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_warrior/cobra_throw.tres" id="3_a1"]
+[ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_warrior/tail_strike.tres" id="4_a2"]
+[ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_warrior/jungle_dance.tres" id="5_a3"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="6_cr"]
 
 [resource]

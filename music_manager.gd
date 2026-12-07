@@ -164,6 +164,16 @@ func play_campaign() -> void:
 	_mission_non_battle_position = 0.0
 	_set_stream(CAMPAIGN_MUSIC, 0.0)
 
+## Обычная музыка помещения с комнатами прямо сейчас, даже в фазе «Danger» — для
+## стартовых диалогов: после смены фона World → Campaign_Background звучит музыка
+## кампании, а Danger возвращается репликой с music_cue «Опасность» (play_danger).
+func play_campaign_calm() -> void:
+	_danger_active = false
+	_mission_non_battle_path = ""
+	_mission_non_battle_position = 0.0
+	if not _is_playing(CAMPAIGN_MUSIC):
+		_set_stream(CAMPAIGN_MUSIC, 0.0)
+
 func stop_campaign() -> void:
 	if _keep_danger():
 		return

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bfu365plvlb5v" path="res://Main_characters/Lena/Lena_surprised.png" id="4_ihhtc"]
 [ext_resource type="Texture2D" uid="uid://duogyyhwd3igs" path="res://Main_characters/Lena/Lena_sceptical.png" id="6_1kxfw"]
 [ext_resource type="Texture2D" uid="uid://c41xe23xeeys3" path="res://Main_characters/Lena/Lena_sad.png" id="7_4pld4"]
+[ext_resource type="Texture2D" uid="uid://2awxn6uwcnkk" path="res://Main_characters/Myth/Myth_Annoyed.png" id="8_myth_annoyed"]
 
 [sub_resource type="Resource" id="Resource_smmrj"]
 script = ExtResource("1_00guh")
@@ -25,6 +26,7 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
 text = "Эй! Где вся моя эссенция?!"
+sprite = ExtResource("8_myth_annoyed")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_mmbyd"]
@@ -83,15 +85,12 @@ text = "Это ты называешь \"решить проблему\"?"
 sprite = ExtResource("6_1kxfw")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
-[sub_resource type="Resource" id="Resource_8bsj5"]
-script = ExtResource("1_00guh")
-metadata/_custom_type_script = "uid://bdppjbkvrapob"
-
 [sub_resource type="Resource" id="Resource_a6woe"]
 script = ExtResource("1_00guh")
 speaker_name = "Миф"
 text = "Ты много критикуешь и мало восхищаешься!
 А я, между прочим, придумал, как вернуть тебя в твой мир!"
+sprite = ExtResource("8_myth_annoyed")
 metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [sub_resource type="Resource" id="Resource_yakcf"]
@@ -223,5 +222,5 @@ metadata/_custom_type_script = "uid://bdppjbkvrapob"
 
 [resource]
 script = ExtResource("2_tmhle")
-lines = Array[ExtResource("1_00guh")]([SubResource("Resource_smmrj"), SubResource("Resource_de5tl"), SubResource("Resource_gms3i"), SubResource("Resource_mmbyd"), SubResource("Resource_ihhtc"), SubResource("Resource_1w7c0"), SubResource("Resource_1kxfw"), SubResource("Resource_4pld4"), SubResource("Resource_epmp5"), SubResource("Resource_wnc3n"), SubResource("Resource_0gi5y"), SubResource("Resource_8bsj5"), SubResource("Resource_a6woe"), SubResource("Resource_yakcf"), SubResource("Resource_gmuiq"), SubResource("Resource_krjok"), SubResource("Resource_4bd5j"), SubResource("Resource_lui73"), SubResource("Resource_2ur6v"), SubResource("Resource_wke8l"), SubResource("Resource_xwuxp"), SubResource("Resource_afxtj"), SubResource("Resource_l5cmy"), SubResource("Resource_fsu1d"), SubResource("Resource_t88vg"), SubResource("Resource_af7xv"), SubResource("Resource_8yri7"), SubResource("Resource_6qook"), SubResource("Resource_hglkd"), SubResource("Resource_fx0yv"), SubResource("Resource_quig6")])
+lines = Array[ExtResource("1_00guh")]([SubResource("Resource_smmrj"), SubResource("Resource_de5tl"), SubResource("Resource_gms3i"), SubResource("Resource_mmbyd"), SubResource("Resource_ihhtc"), SubResource("Resource_1w7c0"), SubResource("Resource_1kxfw"), SubResource("Resource_4pld4"), SubResource("Resource_epmp5"), SubResource("Resource_wnc3n"), SubResource("Resource_0gi5y"), SubResource("Resource_a6woe"), SubResource("Resource_yakcf"), SubResource("Resource_gmuiq"), SubResource("Resource_krjok"), SubResource("Resource_4bd5j"), SubResource("Resource_lui73"), SubResource("Resource_2ur6v"), SubResource("Resource_wke8l"), SubResource("Resource_xwuxp"), SubResource("Resource_afxtj"), SubResource("Resource_l5cmy"), SubResource("Resource_fsu1d"), SubResource("Resource_t88vg"), SubResource("Resource_af7xv"), SubResource("Resource_8yri7"), SubResource("Resource_6qook"), SubResource("Resource_hglkd"), SubResource("Resource_fx0yv"), SubResource("Resource_quig6")])
 metadata/_custom_type_script = "uid://c3g5x3dcif30x"

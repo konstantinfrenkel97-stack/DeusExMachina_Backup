@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MissionResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_resource.gd" id="mission_script"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/hot_heads.tres" id="scene_1"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/mountains_treasure_chest.tres" id="scene_2"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/eternal_prisoner.tres" id="scene_3"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/mountains_beauty.tres" id="scene_4"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/mountains_clash.tres" id="scene_5"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/cyclops_trial.tres" id="scene_6"]
+[ext_resource type="Resource" path="res://Scenes/MountainsScenes/heavens_wrath.tres" id="scene_7"]
+
+[resource]
+script = ExtResource("mission_script")
+mission_name = "Горы: третья миссия"
+scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
+location = 5
+required_god = 15

@@ -165,6 +165,9 @@ func _layout_campaign_bottom_bar(viewport_size: Vector2, top: float) -> void:
 		_screen._help_button.position = Vector2(16.0, top - HelpButtonFactory.DIAMETER - 10.0)
 
 func _campaign_room_input_is_blocked() -> bool:
+	# Пока идёт диалог, комнаты за ним не реагируют на клики.
+	if DialogueManager.is_active():
+		return true
 	if _screen._active_tutorial_hints > 0:
 		return true
 	if _screen._creation_overlay != null and is_instance_valid(_screen._creation_overlay):

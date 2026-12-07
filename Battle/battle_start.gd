@@ -21,12 +21,19 @@ func _apply_pending_mission_modifiers() -> void:
 	_apply_battle_start_item_effects()
 	_scene._rum_spell_whole_team_active = CombatManager.pending_rum_spell_whole_team
 	CombatManager.pending_rum_spell_whole_team = false
-	_scene.desert_immune_this_battle = CombatManager.pending_desert_immunity
-	CombatManager.pending_desert_immunity = false
-	_scene.hell_immune_this_battle = CombatManager.pending_hell_immunity
-	CombatManager.pending_hell_immunity = false
-	_scene.island_immune_this_battle = CombatManager.pending_island_immunity
-	CombatManager.pending_island_immunity = false
+	# Иммунитеты локаций (единая очередь, см. CombatManager.pending_location_immunities).
+	# "desert"/"hell"/"island" расходуются целиком в начале КАЖДОГО следующего боя,
+	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
+	# сюда не входит — он не привязан к старту боя и живёт в массиве до тех пор, пока его не
+	# заберёт battle_locations.gd::_location_helheim() в бою, где локация реально Хельхейм.
+	_scene.desert_immune_this_battle = CombatManager.pending_location_immunities.has("desert")
+	_scene.hell_immune_this_battle = CombatManager.pending_location_immunities.has("hell")
+	_scene.island_immune_this_battle = CombatManager.pending_location_immunities.has("island")
+	var _kept_immunities: Array[String] = []
+	for _tag in CombatManager.pending_location_immunities:
+		if _tag == "helheim_fog":
+			_kept_immunities.append(_tag)
+	CombatManager.pending_location_immunities = _kept_immunities
 	CombatManager.pending_enemy_modifiers = []
 	CombatManager.pending_hero_modifiers = []
 
@@ -153,12 +160,6 @@ func _apply_battle_start_item_effects() -> void:
 			hero.active_effects.append({"stat": "damage", "value": 20, "duration": 1, "effect_id": "druidic_potion_of_strength", "source_ability": "Друидическое зелье силы"})
 
 func _apply_pending_mission_party_effects() -> void:
-	var majesty_delta: int = int(CombatManager.pending_mission_hero_majesty_delta)
-	if majesty_delta != 0:
-		for unit_value in _scene.heroes_team:
-			var hero: Combatant = unit_value as Combatant
-			if hero != null and hero.current_hp > 0:
-				hero.modify_majesty(majesty_delta)
 	var fantasy_delta: int = int(CombatManager.pending_mission_fantasy_delta)
 	if fantasy_delta != 0:
 		_scene.current_fantasy = clampi(_scene.current_fantasy + fantasy_delta, 0, _scene.max_fantasy)
@@ -177,11 +178,6 @@ func _apply_pending_mission_party_effects() -> void:
 			if enemy != null and enemy.current_hp > 0:
 				_apply_mission_buff(buff, enemy)
 	_apply_pending_mission_target_effects()
-	var strongest: Combatant = _get_strongest_attack_hero()
-	if strongest != null:
-		for buff in CombatManager.mission_strongest_hero_buffs:
-			if buff != null:
-				_apply_mission_buff(buff, strongest)
 	# Баффы на весь отряд, действующие до конца миссии (не очищаются здесь — применяются в каждом бою).
 	for buff in CombatManager.mission_team_buffs:
 		if buff == null:
@@ -205,8 +201,19 @@ func _apply_pending_mission_party_effects() -> void:
 		for buff in (entry_raw_buffs if entry_raw_buffs is Array else []):
 			if buff != null:
 				_apply_mission_buff(buff, entry_hero)
+	# Постоянные (на весь остаток игры) баффы конкретных богов — CampaignState.permanent_god_buffs
+	# (см. Missions/Effects/hero_buff_effect.gd, duration=PERMANENT). В отличие от
+	# mission_target_buffs/mission_team_buffs выше, НИКОГДА не очищаются здесь и не привязаны
+	# к текущей миссии — применяются в КАЖДОМ бою этого бога, пока игра не началась заново.
+	for god_path in CampaignState.permanent_god_buffs.keys():
+		var permanent_hero: Combatant = _find_hero_by_resource_path(str(god_path))
+		if permanent_hero == null or permanent_hero.current_hp <= 0:
+			continue
+		var permanent_buffs_raw = CampaignState.permanent_god_buffs[god_path]
+		for buff in (permanent_buffs_raw if permanent_buffs_raw is Array else []):
+			if buff != null:
+				_apply_mission_buff(buff, permanent_hero)
 	CombatManager.pending_mission_fantasy_delta = 0
-	CombatManager.pending_mission_hero_majesty_delta = 0
 	CombatManager.pending_mission_hero_buffs = []
 	CombatManager.pending_mission_enemy_buffs = []
 	CombatManager.pending_mission_target_effects = []
@@ -247,18 +254,6 @@ func _find_hero_by_resource_path(path: String) -> Combatant:
 			return hero
 	return null
 
-func _get_strongest_attack_hero() -> Combatant:
-	var best: Combatant = null
-	var best_damage: int = -999999
-	for unit_value in _scene.heroes_team:
-		var hero: Combatant = unit_value as Combatant
-		if hero == null or hero.current_hp <= 0:
-			continue
-		if hero.damage > best_damage:
-			best = hero
-			best_damage = hero.damage
-	return best
-
 func _apply_modifier_list(mods: Array, team: Array) -> void:
 	for m in mods:
 		if m == null:
@@ -274,8 +269,10 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 			if int(m.max_hp_delta) != 0:
 				unit.max_hp = maxi(1, unit.max_hp + int(m.max_hp_delta))
 				unit.current_hp = maxi(1, unit.current_hp + int(m.max_hp_delta))
+				unit.refresh_passive_auras()
 			if int(m.hp_percent) > 0:
 				unit.current_hp = maxi(1, int(unit.max_hp * int(m.hp_percent) / 100.0))
+				unit.refresh_passive_auras()
 			if int(m.passive_charges) >= 0:
 				unit.mission_charges = int(m.passive_charges)
 			for b in m.buffs:
@@ -346,6 +343,7 @@ func _spawn_teams_from_resources():
 			# явно из исходного пути выбора.
 			hero.source_resource_path = hero_path
 			hero.current_hp = clampi(CampaignState.get_god_current_hp(hero_path), 0, hero.max_hp)
+			hero.refresh_passive_auras()
 			if CombatManager.is_mission_battle:
 				hero.current_majesty = MissionState.get_hero_majesty(hero_path)
 			hero.is_enemy = false

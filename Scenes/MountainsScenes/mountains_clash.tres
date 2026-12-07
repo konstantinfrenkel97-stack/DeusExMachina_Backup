@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MissionSceneResource" format=3]
+
+[ext_resource type="Script" path="res://Missions/mission_scene_resource.gd" id="scene_script"]
+[ext_resource type="Script" path="res://Missions/mission_choice.gd" id="choice_script"]
+[ext_resource type="Script" path="res://Missions/mission_outcome.gd" id="outcome_script"]
+[ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
+[ext_resource type="Script" path="res://Missions/formation_resource.gd" id="formation_script"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Mountains/Oni_warrior/oni_warrior.tres" id="enemy_1"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Mountains/Cyclopes/cyclops.tres" id="enemy_2"]
+
+[sub_resource type="Resource" id="form_clash"]
+script = ExtResource("formation_script")
+formation_name = "Столкновение: Синий они - Циклоп"
+pos1 = ExtResource("enemy_1")
+pos2 = ExtResource("enemy_2")
+metadata/_custom_type_script = ExtResource("formation_script")
+
+[sub_resource type="Resource" id="battle_clash"]
+script = ExtResource("battle_script")
+formation = SubResource("form_clash")
+location_id = "mountains"
+metadata/_custom_type_script = ExtResource("battle_script")
+
+[sub_resource type="Resource" id="out_clash"]
+script = ExtResource("outcome_script")
+result_text = "Противники выстраиваются в боевой порядок: крепкие бойцы выходят вперед, остальные держатся за их спинами. Вы отвечаете тем же. Бой неизбежен."
+battle = SubResource("battle_clash")
+metadata/_custom_type_script = ExtResource("outcome_script")
+
+[sub_resource type="Resource" id="choice_clash"]
+script = ExtResource("choice_script")
+choice_text = "В бой!"
+outcome = SubResource("out_clash")
+metadata/_custom_type_script = ExtResource("choice_script")
+
+[resource]
+script = ExtResource("scene_script")
+scene_title = "Столкновение"
+body_text = "Вы выходите из-за поворота и почти лицом к лицу сталкиваетесь с вражеским отрядом. На мгновение обе стороны замирают, оценивая друг друга. Отступать уже поздно."
+choices = [SubResource("choice_clash")]
