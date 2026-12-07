@@ -23,12 +23,12 @@ func _sort_spells_for_battle_ui() -> void:
 		return a.resource_path < b.resource_path
 	)
 
-func _load_spells() -> void:
+func load_spells() -> void:
 	_state.available_spells.clear()
 	_collect_spells_from_dir("res://Spells")
 	_sort_spells_for_battle_ui()
 	_setup_spell_panel()
-	_update_spell_ui()
+	update_spell_ui()
 
 func _collect_spells_from_dir(dir_path: String) -> void:
 	var dir := DirAccess.open(dir_path)
@@ -141,7 +141,7 @@ func _setup_spell_panel():
 		_apply_spell_button_base_style(btn)
 		_set_spell_button_content(btn, spell, cost, false)
 		btn.tooltip_text = "%s\nСтоимость: %d фантазии\nТип цели: %s" % [spell.get_display_description(), cost, DataTables.get_target_type_name(spell.target_type)]
-		btn.pressed.connect(_on_spell_clicked.bind(i))
+		btn.pressed.connect(on_spell_clicked.bind(i))
 		if spell.spell_name == "Ром":
 			rum_column.add_child(btn)
 		else:
@@ -157,7 +157,7 @@ func _setup_spell_panel():
 	ui_layer.add_child(panel_bg)
 
 	# Позиционирование: Ром отдельной кнопкой слева, остальные заклинания в 2 ряда по 4.
-	var spell_top := _scene._hud._get_bottom_controls_top()
+	var spell_top := _scene._hud.get_bottom_controls_top()
 	var columns := 4
 	var has_rum := false
 	for spell in _state.available_spells:
@@ -201,7 +201,7 @@ func _set_spell_button_content(button: Button, spell: SpellResource, cost: int, 
 		button.text = "%s (%d)" % [spell.get_display_name(), cost]
 
 ## Обновление состояния UI заклинаний
-func _update_spell_ui():
+func update_spell_ui():
 	if not _scene._fantasy_label:
 		return
 	_scene._fantasy_label.text = "%d / %d" % [_state.current_fantasy, _state.max_fantasy]
@@ -217,7 +217,7 @@ func _update_spell_ui():
 		btn.tooltip_text = "%s\nСтоимость: %d фантазии\nТип цели: %s" % [spell.get_display_description(), cost, DataTables.get_target_type_name(spell.target_type)]
 
 ## Обработка клика по кнопке заклинания
-func _on_spell_clicked(spell_index: int):
+func on_spell_clicked(spell_index: int):
 	if _scene._is_battle_paused():
 		return
 	if spell_index < 0 or spell_index >= _state.available_spells.size():
@@ -250,9 +250,9 @@ func _on_spell_clicked(spell_index: int):
 
 	# Self-заклинание применяется мгновенно
 	if spell.target_type == "Self":
-		_apply_spell_to_target(_state.active_unit, spell)
-		_deduct_spell(spell)
-		_update_spell_ui()
+		apply_spell_to_target(_state.active_unit, spell)
+		deduct_spell(spell)
+		update_spell_ui()
 		return
 
 	# All_Enemies / All_Allies — применяем ко всем
@@ -260,9 +260,9 @@ func _on_spell_clicked(spell_index: int):
 		var team = _state.enemies_team if spell.target_type == "All_Enemies" else _state.heroes_team
 		for unit in team:
 			if unit and unit.current_hp > 0:
-				_apply_spell_to_target(unit, spell)
-		_deduct_spell(spell)
-		_update_spell_ui()
+				apply_spell_to_target(unit, spell)
+		deduct_spell(spell)
+		update_spell_ui()
 		_scene.events.visuals_changed.emit()
 		return
 
@@ -270,15 +270,15 @@ func _on_spell_clicked(spell_index: int):
 	_scene._waiting_for_spell_target = true
 	_scene._selected_spell = spell
 	_scene._set_status("Выберите цель для заклинания: %s" % spell.get_display_name())
-	_scene._targeting._update_target_highlights()
+	_scene._targeting.update_target_highlights()
 
 ## Применение эффектов заклинания к одной цели
-func _apply_spell_to_target(target: Combatant, spell: SpellResource):
+func apply_spell_to_target(target: Combatant, spell: SpellResource):
 	# ═══ Замок — Инквизитор: иммунитет к заклинаниям ═══
 	if target.special_effect_type == "inquisitor_spell_immune":
 		_scene.events.add_log("🛡️ %s: иммунитет к заклинаниям — «%s» рассеян!" % [target.unit_name, spell.spell_name])
 		return
-	var voodoo_effect_snapshot: Array = _scene._passives._snapshot_active_effects()
+	var voodoo_effect_snapshot: Array = _scene._passives.snapshot_active_effects()
 	# Обработка эффектов заклинания
 	for effect in spell.effect_types:
 		var val: int = spell.effect_values.get(effect, 0)
@@ -288,13 +288,13 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 			_scene.events.add_log("⚡ Перечитать: битва начнётся заново в тех же условиях.")
 			_restart_battle_from_spell.call_deferred()
 		elif effect == "periodic_damage":
-			var _spell_dot_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, true)
+			var _spell_dot_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			var _spell_dot_val = int(round(val * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
 			target.active_effects.append({"stat": "periodic_damage", "value": _spell_dot_val, "duration": _spell_dot_duration, "source_ability": spell.spell_name})
 			_scene.events.add_log("⚡ %s: %s получает %d периодического урона на %d ход(ов)." % [spell.spell_name, target.unit_name, _spell_dot_val, _spell_dot_duration])
 		elif effect == "periodic_damage_percent":
 			var _pct_dot_val = int(round(int(target.max_hp * val / 100.0) * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
-			var _pct_dot_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, true)
+			var _pct_dot_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			if _pct_dot_val > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _pct_dot_val, "duration": _pct_dot_duration, "source_ability": spell.spell_name})
 				_scene.events.add_log("⚡ %s: %s получает %d периодического урона (%d%% от макс. HP) на %d ход(ов)." % [spell.spell_name, target.unit_name, _pct_dot_val, val, _pct_dot_duration])
@@ -306,17 +306,17 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 				_scene.events.add_log("⚡ %s: %s восстанавливает %d HP (%d%% от макс). HP: %d → %d" % [spell.spell_name, target.unit_name, _heal_amount, val, _heal_hp_before, target.current_hp])
 		elif effect == "pull_forward":
 			var old_pos = target.position_index
-			_scene._field._apply_shift_effect(target, -val, _state.is_player_hero(target))
+			_scene._field.apply_shift_effect(target, -val, _state.is_player_hero(target))
 			_scene.events.add_log("⚡ %s: %s притягивается вперёд (линия %d → %d)." % [spell.spell_name, target.unit_name, old_pos + 1, target.position_index + 1])
 		elif effect == "push_back":
 			var old_pos = target.position_index
-			_scene._field._apply_shift_effect(target, val, _state.is_player_hero(target))
+			_scene._field.apply_shift_effect(target, val, _state.is_player_hero(target))
 			_scene.events.add_log("⚡ %s: %s отталкивается назад (линия %d → %d)." % [spell.spell_name, target.unit_name, old_pos + 1, target.position_index + 1])
 		elif effect.contains("buff") or effect.contains("debuff"):
 			# Общий обработчик баффов/дебаффов для заклинаний
-			var stat = _scene.effects._extract_stat_name(effect)
+			var stat = _scene.effects.extract_stat_name(effect)
 			if effect.contains("debuff"):
-				var spell_debuff_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, true)
+				var spell_debuff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 				target.apply_stat_change(stat, -val)
 				target.active_effects.append({"stat": stat, "value": -val, "duration": spell_debuff_duration, "source_ability": spell.spell_name})
 				# Локация: Сад — при дебаффе на союзника
@@ -326,13 +326,13 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 					_scene.events.add_log("  → [Сад] +15 чистого урона при дебаффе. HP: %d → %d" % [hp_before_g, target.current_hp])
 				_scene.events.add_log("⚡ %s: %s: -%d к %s на %d ход(ов)." % [spell.spell_name, target.unit_name, val, stat, spell_debuff_duration])
 			elif effect.contains("buff"):
-				if _scene.effects._block_buff_for_hopeless_stance(target):
+				if _scene.effects.block_buff_for_hopeless_stance(target):
 					return
-				var spell_buff_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, false)
+				var spell_buff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, false)
 				target.apply_stat_change(stat, val)
 				target.active_effects.append({"stat": stat, "value": val, "duration": spell_buff_duration, "source_ability": spell.spell_name})
 				_scene.events.add_log("⚡ %s: %s: +%d к %s на %d ход(ов)." % [spell.spell_name, target.unit_name, val, stat, spell_buff_duration])
-				_scene.effects._check_pegasus_ally_buff(target)
+				_scene.effects.check_pegasus_ally_buff(target)
 	
 	# Матрос: пассивка sailor_rum_heal — восстанавливает 10% HP при получении заклинания «Ром»
 	if spell.spell_name == "Ром" and target.special_effect_type == "sailor_rum_heal":
@@ -351,7 +351,7 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 				var _mp_pct = 0.20 if hero.has_item_effect("morgan_double_passive_dot") else 0.10
 				var mp_dmg = int(target.max_hp * _mp_pct)
 				if mp_dmg > 0:
-					var _mp_duration = _scene._abilities._compute_effect_duration(hero, target, 2, true)
+					var _mp_duration = _scene._abilities.compute_effect_duration(hero, target, 2, true)
 					target.active_effects.append({"stat": "periodic_damage", "value": mp_dmg, "duration": _mp_duration, "source_ability": "Пассивка Морганы"})
 					_scene.events.add_log("🌙 [Моргана] %s получает %d периодического урона на %d хода от пассивки." % [target.unit_name, mp_dmg, _mp_duration])
 				break
@@ -363,17 +363,17 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 			_scene.events.add_log("⚡ %s: %s получает %d урона (%s)." % [spell.spell_name, target.unit_name, spell.flat_damage, spell.damage_type])
 			if target.current_hp <= 0:
 				_scene.events.add_log("☠ %s погибает от заклинания %s!" % [target.unit_name, spell.spell_name])
-				_scene._unit_events._on_unit_killed(target)
-				_scene._field._compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
+				_scene._unit_events.on_unit_killed(target)
+				_scene._field.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 				if bool(spell.get_meta("refund_on_kill", false)):
 					_state.pending_spell_refund = true
 					_scene.events.add_log("⚡ %s: враг повержен — можно применить ещё одно заклинание в этот ход!" % spell.spell_name)
-				_scene._outcome._check_battle_end()
+				_scene._outcome.check_battle_end()
 		else:
 			_scene.events.add_log("⚡ %s: %s неуязвим — урон поглощён." % [spell.spell_name, target.unit_name])
 
 	var voodoo_log: Array = []
-	_scene._passives._propagate_new_voodoo_debuffs(voodoo_effect_snapshot, voodoo_log)
+	_scene._passives.propagate_new_voodoo_debuffs(voodoo_effect_snapshot, voodoo_log)
 	for line in voodoo_log:
 		_scene.events.add_log(line)
 	_scene.events.visuals_changed.emit()
@@ -382,8 +382,8 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 func _restart_battle_from_spell() -> void:
 	_scene.get_tree().reload_current_scene()
 
-func _deduct_spell(spell: SpellResource):
-	_scene._info._clear_pinned_unit_info()
+func deduct_spell(spell: SpellResource):
+	_scene._info.clear_pinned_unit_info()
 	_scene.events.ability_banner.emit(spell.get_display_name())
 	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 	_state.current_fantasy = maxi(_state.current_fantasy - cost, 0)

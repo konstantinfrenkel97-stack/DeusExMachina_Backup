@@ -101,7 +101,7 @@ func _bot_request_turn(serial: int) -> void:
 		_waiting_for_spell_target = false
 		selected_ability = null
 		_selected_spell = null
-		_turns._on_skip_turn_pressed()
+		_turns.on_skip_turn_pressed()
 
 
 func _bot_on_battle_end(outcome: String) -> void:
@@ -363,7 +363,7 @@ class BotField extends BattleField:
 
 	func _update_all_visuals():
 		# Единственная логическая часть оригинала — пересчёт пассивных аур.
-		_scene._passives._refresh_passive_auras_for_all_units()
+		_scene._passives.refresh_passive_auras_for_all_units()
 
 	func _sync_visual_positions():
 		pass

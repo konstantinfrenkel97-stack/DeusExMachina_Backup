@@ -270,23 +270,23 @@ func _ready():
 	marks = BattleMarks.new(self)
 	locations = BattleLocations.new(self)
 	effects = BattleEffects.new(self)
-	_hud._create_background_node()
+	_hud.create_background_node()
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
-	_hud._apply_background()
-	_start._spawn_teams_from_resources()
-	_hud._connect_ui_buttons()
-	_spells._load_spells()
-	_info._setup_hover_info_panel()
-	_hud._setup_ability_banner()
-	_hud._setup_turn_order_display()
-	_menus._setup_settings_button()
-	_menus._setup_combat_log_toggle_button()
-	_menus._setup_help_button()
+	_hud.apply_background()
+	_start.spawn_teams_from_resources()
+	_hud.connect_ui_buttons()
+	_spells.load_spells()
+	_info.setup_hover_info_panel()
+	_hud.setup_ability_banner()
+	_hud.setup_turn_order_display()
+	_menus.setup_settings_button()
+	_menus.setup_combat_log_toggle_button()
+	_menus.setup_help_button()
 	# Добавляется последней, чтобы гарантированно оказаться выше полосы очереди ходов
 	# и прочих элементов верхней панели при наведении мыши (порядок узлов = порядок хит-теста).
-	_hud._setup_location_door_icon()
+	_hud.setup_location_door_icon()
 	if ability_panel:
-		_hud._hide_ability_controls()
+		_hud.hide_ability_controls()
 	current_round = 0
 	# Инициализация лимита заклинаний для локации
 	max_spells_per_round = 2 if CombatManager.can_cast_two_spells() else 1
@@ -294,17 +294,17 @@ func _ready():
 	if CombatManager.selected_location_id != "":
 		var effect_name = DataTables.get_battle_effect_name(CombatManager.selected_location_id)
 		_log_combat("⚔ Локация: %s" % effect_name)
-		_menus._show_location_visited_hint_if_needed(CombatManager.selected_location_id)
+		_menus.show_location_visited_hint_if_needed(CombatManager.selected_location_id)
 		# Боевая музыка локации — только для боёв внутри миссии (см. MusicManager);
 		# возврат к non_battle треку миссии — в _exit_tree() ниже.
 		if CombatManager.is_mission_battle:
 			MusicManager.play_battle(CombatManager.selected_location_id)
-	locations._location_mountains_label()
-	_start._apply_pending_mission_modifiers()
-	_passives._init_orochi_pool()
-	Combatant.shared_death_shield_provider = _passives._try_shared_death_shield
-	_turns._start_new_round()
-	_menus._show_battle_intro_tutorial_if_needed()
+	locations.location_mountains_label()
+	_start.apply_pending_mission_modifiers()
+	_passives.init_orochi_pool()
+	Combatant.shared_death_shield_provider = _passives.try_shared_death_shield
+	_turns.start_new_round()
+	_menus.show_battle_intro_tutorial_if_needed()
 
 ## Пока хотя бы одна подсказка на экране ИЛИ доигрывает звук/вспышка способности —
 ## игра буквально на паузе (иначе враги продолжали ходить/анимации крутились под
@@ -353,18 +353,18 @@ func _input(event: InputEvent):
 	if DialogueManager.is_active():
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-		if _menus._handle_help_back():
+		if _menus.handle_help_back():
 			get_viewport().set_input_as_handled()
 			return
-		_targeting._cancel_selection()
+		_targeting.cancel_selection()
 
 func _on_viewport_size_changed() -> void:
-	_hud._fit_background()
-	_hud._position_bottom_backdrop()
-	_hud._position_bottom_ui_controls()
-	_field._sync_status_bar_positions()
-	_info._position_hover_info_panel()
-	_menus._position_combat_log_toggle_button()
+	_hud.fit_background()
+	_hud.position_bottom_backdrop()
+	_hud.position_bottom_ui_controls()
+	_field.sync_status_bar_positions()
+	_info.position_hover_info_panel()
+	_menus.position_combat_log_toggle_button()
 
 const BACKGROUND_FRAME_RATIO := 798.0 / 1972.0
 
@@ -400,7 +400,7 @@ func _process(_delta: float) -> void:
 		sig += "%s:%d:%d;%s" % [str(m.get("team", "")), int(m.get("position", -1)), int(m.get("rounds_left", 0)), str(m.get("icon", null).resource_path if m.get("icon", null) != null else "")]
 	if sig != _marks_signature:
 		_marks_signature = sig
-		_hud._update_marks_display()
+		_hud.update_marks_display()
 
 ## Сокращает имя юнита до 12 символов (для компактной полосы очереди ходов).
 func _short_unit_name(full_name: String) -> String:
@@ -494,7 +494,7 @@ const ATTACK_SFX_VOLUME_SCALE_WITH_VOICE := 0.7
 const THUNDER_WRATH_HIT_GAP_SEC := 0.5
 
 ## _has_provocation/_has_innocence/_remove_effect_id перенесены в battle_effects.gd
-## (BattleEffects) — см. effects._has_provocation() и т.п.
+## (BattleEffects) — см. effects.has_provocation() и т.п.
 func _has_effect_id(unit: Combatant, effect_id: String) -> bool:
 	return state.has_effect_id(unit, effect_id)
 
@@ -535,7 +535,7 @@ func _is_unit_invulnerable(unit: Combatant) -> bool:
 			return true
 	return false
 
-## _steal_buffs_from_to перенесена в battle_effects.gd (см. effects._steal_buffs_from_to()).
+## _steal_buffs_from_to перенесена в battle_effects.gd (см. effects.steal_buffs_from_to()).
 
 ## Иконка открытой двери локации для верхнего правого угла экрана боя.
 const LOCATION_DOOR_ICON_OPEN := {

@@ -68,11 +68,11 @@ func _ready() -> void:
 	if battle.active_unit != wanted:
 		battle.active_unit = wanted
 		battle.waiting_for_player = true
-		battle._hud._show_player_interface(wanted)
-		battle._hud._update_turn_order_display()
+		battle._hud.show_player_interface(wanted)
+		battle._hud.update_turn_order_display()
 	if shot.info_enemy >= 0:
 		var unit: Combatant = battle.enemies_team[shot.info_enemy]
-		battle._info._show_unit_info_panel(unit)
+		battle._info.show_unit_info_panel(unit)
 		battle._pinned_hover_unit = unit
 	print("Trailer still '%s': active %s after %d frames" % [_shot_name(), battle.active_unit.unit_name, frames])
 	for u in battle.heroes_team + battle.enemies_team:

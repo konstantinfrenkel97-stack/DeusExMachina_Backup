@@ -48,7 +48,7 @@ func _run():
 	print("ABILITY ", scn.selected_ability.name, " waiting_for_target=", scn.waiting_for_target)
 	var enemy = null
 	for e in scn.enemies_team: if e != null and e.current_hp > 0: enemy = e; break
-	var vis = scn._field._find_visual_for_unit(enemy, scn.enemy_visuals)
+	var vis = scn._field.find_visual_for_unit(enemy, scn.enemy_visuals)
 	var center: Vector2 = vis.get_global_transform_with_canvas() * vis.sprite.position
 	var samples: Array[float] = []
 	var start := Time.get_ticks_msec()

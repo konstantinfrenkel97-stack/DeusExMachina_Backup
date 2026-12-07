@@ -83,14 +83,14 @@ func _run():
 			scn.active_unit = loki
 			if ab.is_stance:
 				loki.enter_stance(ab) if loki.has_method("enter_stance") else null
-				scn._abilities._use_ability(loki, target, ab)
+				scn._abilities.use_ability(loki, target, ab)
 				for k in 30: _sample(scn); await get_tree().process_frame
 				# срабатывание стойки на следующем ходу
 				if loki.active_stance == ab:
-					scn._passives._trigger_loki_ragnarok(loki)
+					scn._passives.trigger_loki_ragnarok(loki)
 					loki.break_stance()
 			else:
-				scn._abilities._use_ability(loki, target, ab)
+				scn._abilities.use_ability(loki, target, ab)
 			var t1 := Time.get_ticks_msec()
 			var wait_ms := 3500 if not REALISTIC else randi_range(300, 1500)
 			while Time.get_ticks_msec() - t1 < wait_ms:

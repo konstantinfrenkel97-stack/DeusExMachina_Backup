@@ -14,7 +14,7 @@ var _state: BattleState:
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
-func _create_background_node():
+func create_background_node():
 	if _scene.has_node("Background"):
 		var existing: Node = _scene.get_node("Background")
 		if existing is Sprite2D:
@@ -34,7 +34,7 @@ func _create_background_node():
 
 func _create_bottom_backdrop() -> void:
 	if _scene._bottom_backdrop != null:
-		_position_bottom_backdrop()
+		position_bottom_backdrop()
 		return
 	if _scene.has_node("BottomBlackBackdrop"):
 		var root_existing: Node = _scene.get_node("BottomBlackBackdrop")
@@ -55,9 +55,9 @@ func _create_bottom_backdrop() -> void:
 	_scene._bottom_backdrop.color = Color(0.09, 0.11, 0.20, 1.0)
 	_scene._bottom_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scene._bottom_backdrop.z_index = -90
-	_position_bottom_backdrop()
+	position_bottom_backdrop()
 
-func _position_bottom_backdrop() -> void:
+func position_bottom_backdrop() -> void:
 	if _scene._bottom_backdrop == null:
 		return
 	var vp_size: Vector2 = _scene.get_viewport_rect().size
@@ -65,7 +65,7 @@ func _position_bottom_backdrop() -> void:
 	_scene._bottom_backdrop.position = Vector2(0.0, frame_h)
 	_scene._bottom_backdrop.size = Vector2(vp_size.x, maxf(0.0, vp_size.y - frame_h))
 
-func _apply_background():
+func apply_background():
 	if _scene._bg_sprite == null:
 		return
 	var bg_path: String = _resolve_location_background_path(CombatManager.selected_background)
@@ -74,7 +74,7 @@ func _apply_background():
 	var tex = load(bg_path)
 	if tex:
 		_scene._bg_sprite.texture = tex
-		_fit_background()
+		fit_background()
 
 func _resolve_location_background_path(path: String) -> String:
 	var cleaned := path.strip_edges()
@@ -99,18 +99,18 @@ func _resolve_location_background_path(path: String) -> String:
 		"book": return "res://Background/Book_background.png"
 		_: return ""
 
-func _swap_background(tex_path: String):
+func swap_background(tex_path: String):
 	if _scene._bg_sprite == null:
 		return
 	if tex_path == "":
-		_apply_background()
+		apply_background()
 		return
 	var tex = load(tex_path)
 	if tex:
 		_scene._bg_sprite.texture = tex
-		_fit_background()
+		fit_background()
 
-func _fit_background():
+func fit_background():
 	if _scene._bg_sprite == null or _scene._bg_sprite.texture == null:
 		return
 	var vp_size: Vector2 = _scene.get_viewport_rect().size
@@ -123,25 +123,25 @@ func _fit_background():
 	_scene._bg_sprite.centered = false
 	_scene._bg_sprite.position = Vector2.ZERO
 	_scene._bg_sprite.scale = Vector2(frame_w / float(tex_w), frame_h / float(tex_h))
-	_position_bottom_backdrop()
+	position_bottom_backdrop()
 
 # ══════════════════════════════════════════════
 #  UI: КНОПКИ И СОЕДИНЕНИЯ
 # ══════════════════════════════════════════════
 
-func _connect_ui_buttons():
+func connect_ui_buttons():
 	_setup_ability_slot_buttons()
 	for i in range(_scene.slots.size()):
-		_scene.slots[i].pressed.connect(_scene._targeting._on_ability_clicked.bind(i))
-	_scene.slot_ult.pressed.connect(_scene._targeting._on_ultimate_clicked)
-	_scene.tactical_button.pressed.connect(_scene._turns._on_wait_button_pressed)
-	_scene.skip_turn_button.pressed.connect(_scene._turns._on_skip_turn_pressed)
+		_scene.slots[i].pressed.connect(_scene._targeting.on_ability_clicked.bind(i))
+	_scene.slot_ult.pressed.connect(_scene._targeting.on_ultimate_clicked)
+	_scene.tactical_button.pressed.connect(_scene._turns.on_wait_button_pressed)
+	_scene.skip_turn_button.pressed.connect(_scene._turns.on_skip_turn_pressed)
 
 func _setup_ability_slot_buttons() -> void:
 	_scene.ability_panel.columns = 5
 	_scene.ability_panel.add_theme_constant_override("h_separation", int(BattleScene.ABILITY_BUTTON_GAP))
 	_scene.ability_panel.add_theme_constant_override("v_separation", int(BattleScene.ABILITY_BUTTON_GAP))
-	_scene.ability_panel.position = Vector2(16.0, _get_bottom_controls_top())
+	_scene.ability_panel.position = Vector2(16.0, get_bottom_controls_top())
 	_scene.ability_panel.size = Vector2(BattleScene.ABILITY_ICON_BUTTON_SIZE.x * 5.0 + BattleScene.ABILITY_BUTTON_GAP * 4.0, BattleScene.ABILITY_ICON_BUTTON_SIZE.y)
 	for button in _scene.slots:
 		_apply_ability_button_base_style(button)
@@ -156,7 +156,7 @@ func _setup_ability_actions_row() -> void:
 		_scene.get_node("BattleUI").add_child(_scene._ability_actions_row)
 	_move_button_to_actions_row(_scene.tactical_button)
 	_move_button_to_actions_row(_scene.skip_turn_button)
-	_scene._ability_actions_row.position = Vector2(16.0, _get_bottom_controls_top() + BattleScene.ABILITY_ICON_BUTTON_SIZE.y + BattleScene.ABILITY_BUTTON_GAP)
+	_scene._ability_actions_row.position = Vector2(16.0, get_bottom_controls_top() + BattleScene.ABILITY_ICON_BUTTON_SIZE.y + BattleScene.ABILITY_BUTTON_GAP)
 	_scene._ability_actions_row.size = Vector2(BattleScene.ACTION_BUTTON_SIZE.x * 2.0 + BattleScene.ABILITY_BUTTON_GAP, BattleScene.ACTION_BUTTON_SIZE.y)
 
 func _move_button_to_actions_row(button: Button) -> void:
@@ -188,27 +188,27 @@ func _apply_ability_button_base_style(button: Button) -> void:
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 	button.clip_text = true
 
-func _get_bottom_status_top() -> float:
+func get_bottom_status_top() -> float:
 	return floor(_scene.get_viewport_rect().size.x * BattleScene.BACKGROUND_FRAME_RATIO)
 
 func _get_bottom_ui_top() -> float:
-	return _get_bottom_status_top() + BattleScene.BOTTOM_UI_MARGIN
+	return get_bottom_status_top() + BattleScene.BOTTOM_UI_MARGIN
 
-func _get_bottom_controls_top() -> float:
-	return _get_bottom_status_top() + BattleScene.BOTTOM_STATUS_STRIP_HEIGHT
+func get_bottom_controls_top() -> float:
+	return get_bottom_status_top() + BattleScene.BOTTOM_STATUS_STRIP_HEIGHT
 
 func _show_ability_controls() -> void:
 	_scene.ability_panel.show()
 	if _scene._ability_actions_row:
 		_scene._ability_actions_row.show()
 
-func _hide_ability_controls() -> void:
+func hide_ability_controls() -> void:
 	_scene.ability_panel.hide()
 	if _scene._ability_actions_row:
 		_scene._ability_actions_row.hide()
 
-func _position_bottom_ui_controls() -> void:
-	var controls_top: float = _get_bottom_controls_top()
+func position_bottom_ui_controls() -> void:
+	var controls_top: float = get_bottom_controls_top()
 	if _scene.ability_panel:
 		_scene.ability_panel.position = Vector2(16.0, controls_top)
 		_scene.ability_panel.size = Vector2(BattleScene.ABILITY_ICON_BUTTON_SIZE.x * 5.0 + BattleScene.ABILITY_BUTTON_GAP * 4.0, BattleScene.ABILITY_ICON_BUTTON_SIZE.y)
@@ -216,7 +216,7 @@ func _position_bottom_ui_controls() -> void:
 		_scene._ability_actions_row.position = Vector2(16.0, controls_top + BattleScene.ABILITY_ICON_BUTTON_SIZE.y + BattleScene.ABILITY_BUTTON_GAP)
 		_scene._ability_actions_row.size = Vector2(BattleScene.ACTION_BUTTON_SIZE.x * 2.0 + BattleScene.ABILITY_BUTTON_GAP, BattleScene.ACTION_BUTTON_SIZE.y)
 
-func _show_player_interface(god: Combatant):
+func show_player_interface(god: Combatant):
 	_scene.waiting_for_target = false
 	_scene.selected_ability = null
 	var pos_label = " (линия %d)" % (god.position_index + 1)
@@ -227,11 +227,11 @@ func _show_player_interface(god: Combatant):
 	for i in range(4):
 		if i < god.active_abilities.size() and god.active_abilities[i] != null:
 			var ability = god.active_abilities[i]
-			_set_ability_button_content(_scene.slots[i], ability)
-			_scene.slots[i].tooltip_text = _scene._info._get_ability_tooltip(ability, god)
+			set_ability_button_content(_scene.slots[i], ability)
+			_scene.slots[i].tooltip_text = _scene._info.get_ability_tooltip(ability, god)
 			_scene.slots[i].rich_tooltip_text = _scene.slots[i].tooltip_text
 			_scene.slots[i].show()
-			_scene.slots[i].disabled = not _scene._targeting._is_ability_usable(god, ability)
+			_scene.slots[i].disabled = not _scene._targeting.is_ability_usable(god, ability)
 			if not _scene.slots[i].disabled:
 				has_usable_ability = true
 		else:
@@ -240,11 +240,11 @@ func _show_player_interface(god: Combatant):
 			_scene.slots[i].tooltip_text = ""
 			_scene.slots[i].hide()
 	if god.ultimate_ability and (god.active_abilities.is_empty() or god.ultimate_ability != god.active_abilities[0]):
-		_set_ability_button_content(_scene.slot_ult, god.ultimate_ability)
-		_scene.slot_ult.tooltip_text = _scene._info._get_ability_tooltip(god.ultimate_ability, god)
+		set_ability_button_content(_scene.slot_ult, god.ultimate_ability)
+		_scene.slot_ult.tooltip_text = _scene._info.get_ability_tooltip(god.ultimate_ability, god)
 		_scene.slot_ult.rich_tooltip_text = _scene.slot_ult.tooltip_text
 		_scene.slot_ult.show()
-		_scene.slot_ult.disabled = not _scene._targeting._is_ability_usable(god, god.ultimate_ability)
+		_scene.slot_ult.disabled = not _scene._targeting.is_ability_usable(god, god.ultimate_ability)
 		if not _scene.slot_ult.disabled:
 			has_usable_ability = true
 	else:
@@ -262,25 +262,25 @@ func _show_player_interface(god: Combatant):
 	# Панель заклинаний
 	if _scene._spell_panel:
 		_scene._spell_panel.show()
-		_scene._spells._update_spell_ui()
+		_scene._spells.update_spell_ui()
 	
 	_scene._set_status("")
 
 ## Пересчёт доступности кнопок способностей по текущей позиции/величию бога.
 ## Вызывается при любом изменении состояния боя (движение, заклинания, величие).
-func _refresh_ability_buttons_availability(god: Combatant) -> void:
+func refresh_ability_buttons_availability(god: Combatant) -> void:
 	if god == null or _scene.ability_panel == null:
 		return
 	for i in range(4):
 		if i < god.active_abilities.size() and god.active_abilities[i] != null:
 			var ability: AbilityResource = god.active_abilities[i]
 			if _scene.slots[i].is_visible_in_tree():
-				_scene.slots[i].disabled = not _scene._targeting._is_ability_usable(god, ability)
+				_scene.slots[i].disabled = not _scene._targeting.is_ability_usable(god, ability)
 	if god.ultimate_ability and (god.active_abilities.is_empty() or god.ultimate_ability != god.active_abilities[0]):
 		if _scene.slot_ult.is_visible_in_tree():
-			_scene.slot_ult.disabled = not _scene._targeting._is_ability_usable(god, god.ultimate_ability)
+			_scene.slot_ult.disabled = not _scene._targeting.is_ability_usable(god, god.ultimate_ability)
 
-func _set_ability_button_content(button: Button, ability: AbilityResource) -> void:
+func set_ability_button_content(button: Button, ability: AbilityResource) -> void:
 	if button.get_script() == null:
 		button.set_script(BattleScene.STAT_ICON_TOOLTIP_BUTTON_SCRIPT)
 	var icon := ability.get_icon_texture()
@@ -290,7 +290,7 @@ func _set_ability_button_content(button: Button, ability: AbilityResource) -> vo
 ## Создаёт крупный баннер названия способности вверху по центру экрана.
 ## Текст не перехватывает клики (mouse_filter = IGNORE), поверх него
 ## рисуется чёрная обводка для читаемости на любом фоне.
-func _setup_ability_banner():
+func setup_ability_banner():
 	_scene._ability_banner = Label.new()
 	_scene._ability_banner.name = "AbilityBanner"
 	# Растягиваем на весь экран, текст центрируем по горизонтали и прижимаем к верху.
@@ -311,7 +311,7 @@ func _setup_ability_banner():
 
 ## Показывает название способности крупным текстом вверху экрана.
 ## Текст держится дольше, затем плавно исчезает.
-func _show_ability_banner(ability_name: String) -> void:
+func show_ability_banner(ability_name: String) -> void:
 	if _scene._ability_banner == null or ability_name == "":
 		return
 	_scene._ability_banner.text = ability_name
@@ -326,7 +326,7 @@ func _show_ability_banner(ability_name: String) -> void:
 
 ## Создаёт полосу очереди ходов в самом верху экрана: портреты-лица юнитов.
 ## Наведение на портрет подсвечивает соответствующего юнита на поле боя.
-func _setup_turn_order_display():
+func setup_turn_order_display():
 	_scene._turn_order_row = HBoxContainer.new()
 	_scene._turn_order_row.name = "TurnOrderRow"
 	_scene._turn_order_row.position = Vector2(0, 2)
@@ -338,7 +338,7 @@ func _setup_turn_order_display():
 	_scene.get_node("BattleUI").add_child(_scene._turn_order_row)
 
 ## Перерисовывает иконки активных марок — каждая ровно над своей позицией на поле.
-func _update_marks_display():
+func update_marks_display():
 	for n in _scene._mark_nodes:
 		if is_instance_valid(n):
 			var mark_parent: Node = n.get_parent()
@@ -365,7 +365,7 @@ func _update_marks_display():
 		var marked_team: Array = _state.heroes_team if team == "ally" else _state.enemies_team
 		if pos < marked_team.size():
 			marked_unit = marked_team[pos]
-		var marked_visual: Node2D = _scene._field._find_visual_for_unit(marked_unit, _scene.hero_visuals if team == "ally" else _scene.enemy_visuals)
+		var marked_visual: Node2D = _scene._field.find_visual_for_unit(marked_unit, _scene.hero_visuals if team == "ally" else _scene.enemy_visuals)
 		var mark_x: float = marked_visual.global_position.x if marked_visual != null else anchor.global_position.x
 		var sprite := Sprite2D.new()
 		sprite.texture = icon_tex
@@ -395,7 +395,7 @@ func _update_marks_display():
 			_scene._mark_nodes.append(lbl)
 
 ## Обновляет полосу очереди: портреты юнитов; текущий ходящий — крупнее с маркером ▶.
-func _update_turn_order_display():
+func update_turn_order_display():
 	if _scene._turn_order_row == null:
 		return
 	# Портреты пересоздаются — гасим возможную «залипшую» подсветку наведения на поле.
@@ -465,22 +465,22 @@ func _make_turn_portrait(u: Combatant, is_active: bool) -> Control:
 
 ## Наведение на портрет в полосе очереди — подсветить юнита на поле боя.
 func _on_turn_portrait_hovered(u: Combatant) -> void:
-	var vis = _scene._field._find_visual_for_unit(u, _scene.hero_visuals)
+	var vis = _scene._field.find_visual_for_unit(u, _scene.hero_visuals)
 	if vis == null:
-		vis = _scene._field._find_visual_for_unit(u, _scene.enemy_visuals)
+		vis = _scene._field.find_visual_for_unit(u, _scene.enemy_visuals)
 	if vis:
 		vis.set_hover(true)
 
 ## Уход курсора с портрета — снять подсветку с юнита на поле боя.
 func _on_turn_portrait_unhovered(u: Combatant) -> void:
-	var vis = _scene._field._find_visual_for_unit(u, _scene.hero_visuals)
+	var vis = _scene._field.find_visual_for_unit(u, _scene.hero_visuals)
 	if vis == null:
-		vis = _scene._field._find_visual_for_unit(u, _scene.enemy_visuals)
+		vis = _scene._field.find_visual_for_unit(u, _scene.enemy_visuals)
 	if vis:
 		vis.set_hover(false)
 
 ## Создаёт иконку двери текущей локации (верхний правый угол) с подсказкой её правил при наведении.
-func _setup_location_door_icon():
+func setup_location_door_icon():
 	var loc_id: String = CombatManager.selected_location_id
 	var icon_path: String = str(BattleScene.LOCATION_DOOR_ICON_OPEN.get(loc_id, ""))
 	if icon_path == "" or not ResourceLoader.exists(icon_path):

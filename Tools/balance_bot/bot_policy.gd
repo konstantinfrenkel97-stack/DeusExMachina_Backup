@@ -140,15 +140,15 @@ func take_turn(scene) -> void:
 	var pick := _choose(cands)
 	var c: Dictionary = cands[pick]
 	if int(c["slot"]) < 0:
-		scene._targeting._on_ultimate_clicked()
+		scene._targeting.on_ultimate_clicked()
 	else:
-		scene._targeting._on_ability_clicked(int(c["slot"]))
+		scene._targeting.on_ability_clicked(int(c["slot"]))
 	if _turn_open(scene, hero) and scene.waiting_for_target and c["target"] != null:
 		# Марка на позицию ставится мимо _use_ability — отмечаем применение для статистики сами.
 		var is_mark: bool = c["ability"].target_type == "Position"
 		if is_mark:
 			scene._bot_begin_action(hero, c["ability"])
-		scene._targeting._on_unit_selected(c["target"])
+		scene._targeting.on_unit_selected(c["target"])
 		if is_mark:
 			scene._bot_end_action()
 
@@ -191,12 +191,12 @@ func _ability_candidates(scene, hero: Combatant, ctx: Dictionary) -> Array:
 	var out: Array = []
 	for i in range(mini(4, hero.active_abilities.size())):
 		var ab: AbilityResource = hero.active_abilities[i]
-		if ab == null or not scene._targeting._is_ability_usable(hero, ab):
+		if ab == null or not scene._targeting.is_ability_usable(hero, ab):
 			continue
 		_add_candidates(out, scene, hero, ab, i, ctx)
 	var ult: AbilityResource = hero.ultimate_ability
 	if ult != null and (hero.active_abilities.is_empty() or ult != hero.active_abilities[0]) \
-			and not _ultimate_blocked(hero) and scene._targeting._is_ability_usable(hero, ult):
+			and not _ultimate_blocked(hero) and scene._targeting.is_ability_usable(hero, ult):
 		_add_candidates(out, scene, hero, ult, -1, ctx)
 	return out
 
@@ -266,7 +266,7 @@ func _pick_target(scene, hero: Combatant, ab: AbilityResource, ally_variant: Str
 			var best = null
 			var best_score := -INF
 			for e in _living_unique(scene.enemies_team):
-				if not scene._targeting._can_user_target_unit(hero, e, ab):
+				if not scene._targeting.can_user_target_unit(hero, e, ab):
 					continue
 				var s := _enemy_target_score(hero, e, ab)
 				if s > best_score:
@@ -276,7 +276,7 @@ func _pick_target(scene, hero: Combatant, ab: AbilityResource, ally_variant: Str
 		"Ally":
 			var valid: Array = []
 			for a in _living_unique(scene.heroes_team):
-				if scene._targeting._can_user_target_unit(hero, a, ab):
+				if scene._targeting.can_user_target_unit(hero, a, ab):
 					valid.append(a)
 			if valid.is_empty():
 				return null
@@ -297,11 +297,11 @@ func _random_target(scene, hero: Combatant, ab: AbilityResource):
 	match ab.target_type:
 		"Enemy":
 			for e in _living_unique(scene.enemies_team):
-				if scene._targeting._can_user_target_unit(hero, e, ab):
+				if scene._targeting.can_user_target_unit(hero, e, ab):
 					pool.append(e)
 		"Ally":
 			for a in _living_unique(scene.heroes_team):
-				if scene._targeting._can_user_target_unit(hero, a, ab):
+				if scene._targeting.can_user_target_unit(hero, a, ab):
 					pool.append(a)
 		"Position":
 			pool = _living_unique(scene.heroes_team if ab.mark_target_team == "ally" else scene.enemies_team)
@@ -375,9 +375,9 @@ func _maybe_cast_spell(scene, hero: Combatant) -> void:
 	if pick == 0:
 		return
 	var c: Dictionary = cands[pick]
-	scene._spells._on_spell_clicked(int(c["idx"]))
+	scene._spells.on_spell_clicked(int(c["idx"]))
 	if scene._waiting_for_spell_target and c["target"] != null:
-		scene._targeting._on_unit_selected(c["target"])
+		scene._targeting.on_unit_selected(c["target"])
 	# Цель не подошла (позиция и т.п.) — снимаем выбор, ход продолжается.
 	if scene._waiting_for_spell_target:
 		scene._waiting_for_spell_target = false
@@ -401,13 +401,13 @@ func _pick_spell_target(scene, hero: Combatant, sp: SpellResource):
 		var side: Array = scene.heroes_team if sp.target_type == "Ally" else scene.enemies_team
 		if sp.target_type in ["Enemy", "Any", "Ally"]:
 			for u in _living_unique(side):
-				if scene._targeting._can_target_unit_for_spell(sp, u):
+				if scene._targeting.can_target_unit_for_spell(sp, u):
 					valid.append(u)
 		return valid[_rng.randi_range(0, valid.size() - 1)] if not valid.is_empty() else null
 	match sp.target_type:
 		"Enemy", "Any":
 			for e in _living_unique(scene.enemies_team):
-				if scene._targeting._can_target_unit_for_spell(sp, e):
+				if scene._targeting.can_target_unit_for_spell(sp, e):
 					valid.append(e)
 			if valid.is_empty():
 				return null
@@ -426,7 +426,7 @@ func _pick_spell_target(scene, hero: Combatant, sp: SpellResource):
 			return _most_dangerous(valid)
 		"Ally":
 			for a in _living_unique(scene.heroes_team):
-				if scene._targeting._can_target_unit_for_spell(sp, a):
+				if scene._targeting.can_target_unit_for_spell(sp, a):
 					valid.append(a)
 			if valid.is_empty():
 				return null

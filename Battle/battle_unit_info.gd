@@ -15,14 +15,14 @@ func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 ## Создаёт панель информации о юните (показывается при наведении)
-func _setup_hover_info_panel():
+func setup_hover_info_panel():
 	# Статус-строка — чисто показательный элемент: не должна перехватывать клики
 	# по юнитам (иначе её полоса 16..700 x 268..300 перекрывает Area2D передних врагов).
 	if _scene.status_label:
 		_scene.status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# === Панель наведения на юнитов ===
 	_scene._hover_info_panel = PanelContainer.new()
-	_position_hover_info_panel()
+	position_hover_info_panel()
 	_scene._hover_info_panel.z_index = 100
 	# Панель и текст НЕ перехватывают клики (mouse_filter IGNORE).
 	# Иначе панель 440..1200 x 16..320 перекрывает передний ряд врагов (Йотун в Pos1
@@ -36,7 +36,7 @@ func _setup_hover_info_panel():
 	# заданный size — при длинном описании (пассивка + стойка + бафы) панель
 	# вылезала за нижний край экрана. Оборачиваем в ScrollContainer: сам лейбл
 	# по-прежнему растёт под контент, но видимая область ограничена размером
-	# скролл-контейнера (задаётся в _position_hover_info_panel), а всё, что не
+	# скролл-контейнера (задаётся в position_hover_info_panel), а всё, что не
 	# влезло, доступно прокруткой, а не обрезкой за пределами экрана.
 	_scene._hover_label = RichTextLabel.new()
 	_scene._hover_label.bbcode_enabled = true
@@ -59,7 +59,7 @@ func _setup_hover_info_panel():
 	_scene._hover_info_panel.hide()
 
 ## Обработчик наведения на юнита
-func _position_hover_info_panel() -> void:
+func position_hover_info_panel() -> void:
 	if _scene._hover_info_panel == null:
 		return
 	var viewport_size := _scene.get_viewport_rect().size
@@ -67,7 +67,7 @@ func _position_hover_info_panel() -> void:
 	if _scene._ability_actions_row != null:
 		left_block_width = maxf(left_block_width, _scene._ability_actions_row.size.x)
 	var panel_left := 16.0 + left_block_width + 16.0
-	var panel_top := _scene._hud._get_bottom_controls_top()
+	var panel_top := _scene._hud.get_bottom_controls_top()
 	var panel_right := viewport_size.x - 16.0
 	if _scene._spell_panel != null:
 		panel_right = minf(panel_right, _scene._spell_panel.offset_left - 16.0)
@@ -96,10 +96,10 @@ func _position_hover_info_panel() -> void:
 		_scene._hover_ability_grid.custom_minimum_size = Vector2(ability_grid_width, content_height)
 		_scene._hover_ability_grid.size = _scene._hover_ability_grid.custom_minimum_size
 
-func _show_unit_info_panel(unit: Combatant) -> void:
+func show_unit_info_panel(unit: Combatant) -> void:
 	if _scene._hover_info_panel == null or _scene._hover_label == null or unit == null:
 		return
-	_position_hover_info_panel()
+	position_hover_info_panel()
 	_scene._hover_label.text = _get_unit_hover_text(unit)
 	_rebuild_hover_ability_buttons(unit)
 	_scene._hover_info_panel.show()
@@ -128,29 +128,29 @@ func _rebuild_hover_ability_buttons(unit: Combatant) -> void:
 		var ability := abilities[i]
 		var btn: Button = BattleScene.STAT_ICON_TOOLTIP_BUTTON_SCRIPT.new()
 		_apply_hover_ability_button_style(btn)
-		_scene._hud._set_ability_button_content(btn, ability)
+		_scene._hud.set_ability_button_content(btn, ability)
 		if unit.is_enemy and i < BattleScene.ENEMY_ABILITY_ICON_PATHS.size():
 			var enemy_icon_path := str(BattleScene.ENEMY_ABILITY_ICON_PATHS[i])
 			if ResourceLoader.exists(enemy_icon_path):
 				btn.icon = load(enemy_icon_path) as Texture2D
 				btn.text = ""
-		btn.tooltip_text = _get_ability_tooltip(ability, unit)
+		btn.tooltip_text = get_ability_tooltip(ability, unit)
 		btn.rich_tooltip_text = btn.tooltip_text
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_filter = Control.MOUSE_FILTER_STOP
 		_scene._hover_ability_grid.add_child(btn)
 
-func _clear_pinned_unit_info() -> void:
+func clear_pinned_unit_info() -> void:
 	_scene._pinned_hover_unit = null
 	if _scene._hover_info_panel != null:
 		_scene._hover_info_panel.hide()
 
 ## Обработчик наведения на юнит
-func _on_unit_hovered(unit: Combatant):
+func on_unit_hovered(unit: Combatant):
 	_unhover_token += 1
 	if _scene._pinned_hover_unit != null:
 		return
-	_show_unit_info_panel(unit)
+	show_unit_info_panel(unit)
 	_update_ability_target_preview(unit)
 
 ## Обработчик ухода курсора с юнита
@@ -160,7 +160,7 @@ func _on_unit_hovered(unit: Combatant):
 const UNHOVER_DELAY_SEC := 0.15
 var _unhover_token: int = 0
 
-func _on_unit_unhovered():
+func on_unit_unhovered():
 	_unhover_token += 1
 	var token := _unhover_token
 	if not _scene.is_inside_tree():
@@ -170,7 +170,7 @@ func _on_unit_unhovered():
 		return
 	if _scene._hover_info_panel and _scene._pinned_hover_unit == null:
 		_scene._hover_info_panel.hide()
-	_clear_ability_target_preview()
+	clear_ability_target_preview()
 
 ## Предпросмотр цели способности при наведении: для ВСЕХ юнитов, которые реально
 ## получат эффект выбранной способности (с учётом All_Enemies/All_Allies и
@@ -180,14 +180,14 @@ func _on_unit_unhovered():
 ## перенаправления атаки (метка невинности/сатир/провокация) — превью показывает
 ## НАМЕРЕННУЮ цель игрока, а не то, что может произойти после случайного ролла.
 func _update_ability_target_preview(hovered: Combatant) -> void:
-	_clear_ability_target_preview()
+	clear_ability_target_preview()
 	if not _scene.waiting_for_target or _scene.selected_ability == null or _state.active_unit == null:
 		return
 	if hovered == null or hovered.current_hp <= 0:
 		return
 	if _scene.selected_ability.target_type == "Self" or _scene.selected_ability.target_type == "Position":
 		return
-	if not _scene._targeting._can_user_target_unit(_state.active_unit, hovered, _scene.selected_ability):
+	if not _scene._targeting.can_user_target_unit(_state.active_unit, hovered, _scene.selected_ability):
 		return
 	var deals_damage: bool = _scene.selected_ability.damage_modifier > 0 and _scene.selected_ability.stance_effect_type != "filibuster_double_hit" and _scene.selected_ability.stance_effect_type != "bombardment_stance"
 	for target_value in _resolve_preview_targets(_scene.selected_ability, _state.active_unit, hovered):
@@ -197,9 +197,9 @@ func _update_ability_target_preview(hovered: Combatant) -> void:
 		var enemy_side: bool = target.is_enemy != _state.active_unit.is_enemy
 		if not deals_damage and not enemy_side:
 			continue
-		var vis = _scene._field._find_visual_for_unit(target, _scene.hero_visuals)
+		var vis = _scene._field.find_visual_for_unit(target, _scene.hero_visuals)
 		if vis == null:
-			vis = _scene._field._find_visual_for_unit(target, _scene.enemy_visuals)
+			vis = _scene._field.find_visual_for_unit(target, _scene.enemy_visuals)
 		if vis == null or not vis.has_method("show_target_preview"):
 			continue
 		var hit_chance: float = 1.0
@@ -211,7 +211,7 @@ func _update_ability_target_preview(hovered: Combatant) -> void:
 		vis.show_target_preview(hit_chance, predicted_damage)
 		_scene._preview_active_visuals.append(vis)
 
-func _clear_ability_target_preview() -> void:
+func clear_ability_target_preview() -> void:
 	for vis in _scene._preview_active_visuals:
 		if is_instance_valid(vis) and vis.has_method("clear_target_preview"):
 			vis.clear_target_preview()
@@ -222,7 +222,7 @@ func _clear_ability_target_preview() -> void:
 ## случайных эффектов перенаправления (см. комментарий у _update_ability_target_preview).
 func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, defender: Combatant) -> Array:
 	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
-		return _scene._targeting._get_all_targets(ability, attacker)
+		return _scene._targeting.get_all_targets(ability, attacker)
 	var targets: Array = [defender]
 	if ability.extra_targets_count > 0:
 		var team = _state.enemies_team if defender.is_enemy else _state.heroes_team
@@ -266,7 +266,7 @@ func _get_unit_hover_text(unit: Combatant) -> String:
 	return "\n".join(lines)
 
 ## Формирует текст тултипа для способности (обычный текст, без BBCode)
-func _get_ability_tooltip(ability: AbilityResource, user: Combatant) -> String:
+func get_ability_tooltip(ability: AbilityResource, user: Combatant) -> String:
 	var lines: Array[String] = []
 	lines.append("=== %s ===" % ability.get_display_name())
 	var ability_description: String = ability.get_display_description().strip_edges()

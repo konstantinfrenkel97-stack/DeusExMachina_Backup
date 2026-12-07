@@ -91,7 +91,7 @@ func _run() -> void:
 			for k in 20: await get_tree().process_frame
 			if not cs._battle_ending:
 				print("BATTLE won (штатный _end_battle(true))")
-				cs._outcome._end_battle(true)
+				cs._outcome.end_battle(true)
 			await _wait(func(): return not (get_tree().current_scene is BattleScene), 10.0)
 			continue
 		if cs.has_method("_apply_outcome_effects"):

@@ -11,33 +11,33 @@ func _init(owner_scene: BattleScene) -> void:
 
 func connect_to(events: BattleEvents) -> void:
 	events.log_line.connect(_scene._log_combat)
-	events.visuals_changed.connect(_scene._field._update_all_visuals)
-	events.marks_changed.connect(_scene._hud._update_marks_display)
-	events.turn_order_changed.connect(_scene._hud._update_turn_order_display)
-	events.active_highlight_changed.connect(_scene._field._update_active_highlight)
-	events.ability_banner.connect(_scene._hud._show_ability_banner)
-	events.attack_missed.connect(_scene._field._show_miss_popup)
+	events.visuals_changed.connect(_scene._field.update_all_visuals)
+	events.marks_changed.connect(_scene._hud.update_marks_display)
+	events.turn_order_changed.connect(_scene._hud.update_turn_order_display)
+	events.active_highlight_changed.connect(_scene._field.update_active_highlight)
+	events.ability_banner.connect(_scene._hud.show_ability_banner)
+	events.attack_missed.connect(_scene._field.show_miss_popup)
 	events.attack_effects.connect(_play_attack_effects)
 	events.attack_sfx.connect(_play_attack_sfx)
 	events.attack_flash.connect(_show_attack_flash)
-	events.unit_visual_removed.connect(_scene._field._remove_visual_for_unit)
-	events.unit_visual_needed.connect(_scene._field._ensure_visual_for_unit)
-	events.background_changed.connect(_scene._hud._swap_background)
+	events.unit_visual_removed.connect(_scene._field.remove_visual_for_unit)
+	events.unit_visual_needed.connect(_scene._field.ensure_visual_for_unit)
+	events.background_changed.connect(_scene._hud.swap_background)
 	events.unit_spawned.connect(_on_unit_spawned)
 	events.status_text.connect(_scene._set_status)
-	events.player_turn_started.connect(_scene._hud._show_player_interface)
-	events.unit_info_cleared.connect(_scene._info._clear_pinned_unit_info)
+	events.player_turn_started.connect(_scene._hud.show_player_interface)
+	events.unit_info_cleared.connect(_scene._info.clear_pinned_unit_info)
 	events.targeting_cleared.connect(_on_targeting_cleared)
 
 func _on_unit_spawned(unit: Combatant, position_node: String, is_hero_side: bool, index: int) -> void:
 	if not _scene.has_node(position_node):
 		push_error("Узел не найден: " + position_node)
 		return
-	_scene._field._create_visual(unit, position_node, _scene.hero_visuals if is_hero_side else _scene.enemy_visuals, index)
+	_scene._field.create_visual(unit, position_node, _scene.hero_visuals if is_hero_side else _scene.enemy_visuals, index)
 
 func _on_targeting_cleared() -> void:
-	_scene._targeting._update_target_highlights()
-	_scene._info._clear_ability_target_preview()
+	_scene._targeting.update_target_highlights()
+	_scene._info.clear_ability_target_preview()
 	if _scene._spell_panel:
 		_scene._spell_panel.hide()
 
@@ -91,9 +91,9 @@ func _play_attack_sfx(ability: AbilityResource) -> void:
 func _show_attack_flash(ability: AbilityResource, target: Combatant) -> void:
 	if ability == null or ability.attack_effect_texture == null or target == null:
 		return
-	var visual = _scene._field._find_visual_for_unit(target, _scene.hero_visuals)
+	var visual = _scene._field.find_visual_for_unit(target, _scene.hero_visuals)
 	if visual == null:
-		visual = _scene._field._find_visual_for_unit(target, _scene.enemy_visuals)
+		visual = _scene._field.find_visual_for_unit(target, _scene.enemy_visuals)
 	if visual == null or not visual.has_method("show_attack_effect_flash"):
 		return
 	visual.show_attack_effect_flash(ability.attack_effect_texture, ability.attack_effect_scale)

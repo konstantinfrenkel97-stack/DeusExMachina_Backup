@@ -29,7 +29,7 @@ func _init(scene: BattleScene) -> void:
 
 # ─── 1) ХЕЛЬХЕЙМ ─────────────────────────────────────────────
 # 30% шанс туманного раунда. Сменяется фон, герои получают -20 урона на 1 раунд.
-func _location_helheim():
+func location_helheim():
 	if CombatManager.selected_location_id != "helheim":
 		if _state.is_fog_round:
 			_state.is_fog_round = false
@@ -85,7 +85,7 @@ func _location_helheim():
 
 # ─── 2) ТАРТАР ───────────────────────────────────────────────
 # Боги теряют 5 величия, игрок теряет 5 маны каждый раунд.
-func _location_hell():
+func location_hell():
 	if CombatManager.selected_location_id != "hell":
 		return
 	if _state.hell_immune_this_battle:
@@ -100,7 +100,7 @@ func _location_hell():
 
 # ─── 3) ТОННЕЛИ ──────────────────────────────────────────────
 # Если текущая броня выше 50%, регенерация 7% на 1 ход.
-func _location_tunnels():
+func location_tunnels():
 	if CombatManager.selected_location_id != "tunnels":
 		return
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -118,7 +118,7 @@ func _location_tunnels():
 
 # ─── 5) ЗВЁЗДЫ ───────────────────────────────────────────────
 # Враги получают бонусы по позициям: 0=+10 брони, 1=реген 10%, 2=+10% удачи, 3=+10 урона.
-func _location_stars():
+func location_stars():
 	if CombatManager.selected_location_id != "stars":
 		return
 	# Удаляем старые баффы Звёзд
@@ -142,13 +142,13 @@ func _location_stars():
 			continue
 		match i:
 			0: # +10 брони
-				_scene.effects._apply_buff_to_unit(unit, "armor", 10, -1, "stars_bonus", "Звёзды")
+				_scene.effects.apply_buff_to_unit(unit, "armor", 10, -1, "stars_bonus", "Звёзды")
 			1: # регенерация 10%
 				unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": -1, "effect_id": "stars_bonus", "source_ability": "Звёзды"})
 			2: # +10% крит (удача)
-				_scene.effects._apply_buff_to_unit(unit, "crit", 10, -1, "stars_bonus", "Звёзды")
+				_scene.effects.apply_buff_to_unit(unit, "crit", 10, -1, "stars_bonus", "Звёзды")
 			3: # +10 урона
-				_scene.effects._apply_buff_to_unit(unit, "damage", 10, -1, "stars_bonus", "Звёзды")
+				_scene.effects.apply_buff_to_unit(unit, "damage", 10, -1, "stars_bonus", "Звёзды")
 	# ═══ Звёзды — Весы: союзники на соседних клетках получают звёздный бафф Весов ═══
 	for li in range(_state.enemies_team.size()):
 		var _lib_u = _state.enemies_team[li]
@@ -158,29 +158,29 @@ func _location_stars():
 			if _adj >= 0 and _adj < _state.enemies_team.size():
 				var _adj_u = _state.enemies_team[_adj]
 				if _adj_u != null and _adj_u.current_hp > 0 and _adj_u != _lib_u:
-					_apply_star_cell_buff(_adj_u, li, -1)
+					apply_star_cell_buff(_adj_u, li, -1)
 					_scene.events.add_log("⚖️ [Весы] %s делится звёздным баффом клетки %d с %s." % [_lib_u.unit_name, li + 1, _adj_u.unit_name])
 
 
 # Применяет звёздный бонус клетки (0=броня,1=реген,2=крит,3=урон) юниту как бафф на duration ходов.
-func _apply_star_cell_buff(unit: Combatant, pos_index: int, duration: int):
+func apply_star_cell_buff(unit: Combatant, pos_index: int, duration: int):
 	if unit == null or unit.current_hp <= 0:
 		return
-	var _sc_duration = _scene._abilities._compute_effect_duration(unit, unit, duration, false)
+	var _sc_duration = _scene._abilities.compute_effect_duration(unit, unit, duration, false)
 	match pos_index:
 		0:
-			_scene.effects._apply_buff_to_unit(unit, "armor", 10, _sc_duration, "stars_bonus", "Звёзды")
+			_scene.effects.apply_buff_to_unit(unit, "armor", 10, _sc_duration, "stars_bonus", "Звёзды")
 		1:
 			unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": _sc_duration, "effect_id": "stars_bonus", "source_ability": "Звёзды"})
 		2:
-			_scene.effects._apply_buff_to_unit(unit, "crit", 10, _sc_duration, "stars_bonus", "Звёзды")
+			_scene.effects.apply_buff_to_unit(unit, "crit", 10, _sc_duration, "stars_bonus", "Звёзды")
 		3:
-			_scene.effects._apply_buff_to_unit(unit, "damage", 10, _sc_duration, "stars_bonus", "Звёзды")
+			_scene.effects.apply_buff_to_unit(unit, "damage", 10, _sc_duration, "stars_bonus", "Звёзды")
 
 
 # ─── 6) ГОРЫ ─────────────────────────────────────────────────
 # Только флейвор текст — выводится при старте боя (в _ready).
-func _location_mountains_label():
+func location_mountains_label():
 	if CombatManager.selected_location_id != "mountains":
 		return
 	_scene.events.add_log("⛰ [Горы] Разрежённый воздух и грохот далёких обвалов — здесь правит сила, а не хитрость.")
@@ -194,11 +194,11 @@ func _location_mountains_label():
 # ─── 9) ПУСТЫНЯ ──────────────────────────────────────────────
 # В начале раунда все (герои и враги) получают 5 чистого урона.
 # Жрец Ра защищает всех союзников-врагов от урона локации.
-func _location_desert():
+func location_desert():
 	if CombatManager.selected_location_id != "desert":
 		return
 	# Жрец Ра: пока он жив, его союзники не получают урон от локации
-	var ra_protects_enemies = _scene.effects._has_special_on_team(_state.enemies_team, "ra_no_location_damage")
+	var ra_protects_enemies = _scene.effects.has_special_on_team(_state.enemies_team, "ra_no_location_damage")
 	# «Слава солнцу»: пока жив Жрец Ра со стойкой — урон Пустыни по героям удвоен
 	var sun_glory = _state.ra_sun_glory_active and ra_protects_enemies
 	var hero_dmg = 10 if sun_glory else 5
@@ -231,7 +231,7 @@ func _location_desert():
 
 
 # ─── 10) ГЛУБИНА — надпись в начале раунда ────────────────────
-func _location_depths_label():
+func location_depths_label():
 	if CombatManager.selected_location_id != "depths":
 		return
 	if _state.current_round % 2 == 1:
@@ -240,7 +240,7 @@ func _location_depths_label():
 		_scene.events.add_log("🌊 [Глубина] Спокойные воды — смена позиции: восстановление 10%% HP.")
 
 # ─── 10) ГЛУБИНА — эффект при перемещении ────────────────────
-func _location_depths_on_move(target: Combatant):
+func location_depths_on_move(target: Combatant):
 	if CombatManager.selected_location_id != "depths":
 		return
 	if _state.current_round % 2 == 1:
@@ -248,7 +248,7 @@ func _location_depths_on_move(target: Combatant):
 		var _dep_eff = _apply_depths_effect_on_unit(target, 20, 0)
 		for line in _dep_eff:
 			_scene.events.add_log(line)
-		if target.current_hp <= 0 and _scene._outcome._check_battle_end():
+		if target.current_hp <= 0 and _scene._outcome.check_battle_end():
 			return
 	else:
 		# Чётный: Спокойные воды — восстановление 10% HP
@@ -280,9 +280,9 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 		lines.append("🌊 [Глубина] Бурные потоки: %s получает %d чистого урона при смене позиции%s. HP: %d → %d" % [target.unit_name, dmg, " (x2)" if doubled else "", hp_b, target.current_hp])
 		if target.current_hp <= 0:
 			lines.append("  → %s повержен водами Глубины!" % target.unit_name)
-			_scene._unit_events._on_unit_killed(target)
+			_scene._unit_events.on_unit_killed(target)
 			var team = _state.heroes_team if not target.is_enemy else _state.enemies_team
-			_scene._field._compact_team(team)
+			_scene._field.compact_team(team)
 	else:
 		var h = heal * (2 if doubled else 1)
 		var hp_b = target.current_hp
@@ -293,7 +293,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 
 # ─── 11) ОСТРОВ ──────────────────────────────────────────────
 # Каждый ход герои получают -1 инициативу (до 0).
-func _location_island():
+func location_island():
 	if CombatManager.selected_location_id != "island":
 		return
 	if _state.island_immune_this_battle:
@@ -318,7 +318,7 @@ func _location_island():
 # Бог на первой позиции получает -1 инициативу и -5 брони (суммируется, пока стоит).
 # Утопленница «Вниз»: помечает жертву — покинув позицию 1, она держит дебафф ещё N ходов,
 # а вернувшись до истечения этого срока, продолжает копить стек, а не начинает заново.
-func _location_swamp():
+func location_swamp():
 	if CombatManager.selected_location_id != "swamp":
 		# Очистка при смене локации
 		if _state.swamp_tracked_unit != null:
@@ -350,7 +350,7 @@ func _location_swamp():
 		if _departing != null and _departing != first_hero and _departing != _state.swamp_grace_unit:
 			var _extend_val = _get_effect_value(_departing, "utoplennitsa_swamp_extend")
 			if _extend_val > 0 and _state.swamp_grace_unit == null:
-				_scene.effects._remove_effect_id(_departing, "utoplennitsa_swamp_extend")
+				_scene.effects.remove_effect_id(_departing, "utoplennitsa_swamp_extend")
 				_state.swamp_grace_unit = _departing
 				_state.swamp_grace_turns_left = _extend_val
 				_scene.events.add_log("🌿 [Топь/Утопленница] %s покидает первую позицию — дебафф Топи держится ещё %d ход(ов)." % [_departing.unit_name, _extend_val])
@@ -404,15 +404,15 @@ func _location_swamp():
 
 	# Водяной: если противник получает эффект локации 3 хода подряд — стан
 	if _state.swamp_consecutive_rounds >= 3:
-		if _scene.effects._has_special_on_team(_state.enemies_team, "vodyanoy_location_stun"):
+		if _scene.effects.has_special_on_team(_state.enemies_team, "vodyanoy_location_stun"):
 			var _vd_caster: Combatant = null
 			for _vd_u in _state.enemies_team:
 				if _vd_u and _vd_u.current_hp > 0 and _vd_u.special_effect_type == "vodyanoy_location_stun":
 					_vd_caster = _vd_u
 					break
-			var _vd_stun_duration = _scene._abilities._compute_effect_duration(_vd_caster, first_hero, 1, true)
+			var _vd_stun_duration = _scene._abilities.compute_effect_duration(_vd_caster, first_hero, 1, true)
 			if first_hero.apply_stun(_vd_stun_duration, "Болотное царство (Водяной)"):
-				_scene._passives._notify_stun_applied(first_hero)
+				_scene._passives.notify_stun_applied(first_hero)
 				_scene.events.add_log("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!" % first_hero.unit_name)
 			else:
 				_scene.events.add_log("🌿 [Водяной] " + first_hero.stun_resisted_text())

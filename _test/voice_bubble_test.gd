@@ -37,13 +37,13 @@ func _run():
 	print("VIEWPORT ", vp)
 	for u in scn.heroes_team:
 		if u == null: continue
-		var vis = scn._field._find_visual_for_unit(u, scn.hero_visuals)
+		var vis = scn._field.find_visual_for_unit(u, scn.hero_visuals)
 		var abilities: Array = []
 		for ab in u.active_abilities: if ab != null and not ab.voice_lines.is_empty(): abilities.append(ab)
 		if u.ultimate_ability != null and not u.ultimate_ability.voice_lines.is_empty(): abilities.append(u.ultimate_ability)
 		for ab in abilities:
 			scn._voice_line_busy_until_msec = 0
-			scn._abilities._maybe_play_ability_voice_line(u, ab)
+			scn._abilities.maybe_play_ability_voice_line(u, ab)
 			for k in 4: await get_tree().process_frame
 			var b = vis._voice_bubble
 			var shown: bool = b != null and b.visible and b.is_visible_in_tree()
@@ -69,13 +69,13 @@ func _run():
 		for ab in u.active_abilities + [u.ultimate_ability]:
 			if ab == null or not ab.is_stance: continue
 			if ab.stance_effect_type != "thunder_wrath" and ab.stance_effect_type != "loki_ragnarok": continue
-			var vis = scn._field._find_visual_for_unit(u, scn.hero_visuals)
+			var vis = scn._field.find_visual_for_unit(u, scn.hero_visuals)
 			for e in scn.enemies_team: if e != null: e.current_hp = e.max_hp
 			scn._voice_line_busy_until_msec = 0
 			if vis._voice_bubble: vis._voice_bubble.visible = false
 			u.enter_stance(ab)
-			if ab.stance_effect_type == "thunder_wrath": scn._passives._trigger_thunder_wrath(u)
-			else: scn._passives._trigger_loki_ragnarok(u)
+			if ab.stance_effect_type == "thunder_wrath": scn._passives.trigger_thunder_wrath(u)
+			else: scn._passives.trigger_loki_ragnarok(u)
 			for k in 4: await get_tree().process_frame
 			var shown2: bool = vis._voice_bubble != null and vis._voice_bubble.visible
 			print("STANCE TRIGGER %s %s bubble_shown=%s text='%s'" % [u.unit_name, ab.name, shown2, vis._voice_bubble_label.text if vis._voice_bubble_label else ""])

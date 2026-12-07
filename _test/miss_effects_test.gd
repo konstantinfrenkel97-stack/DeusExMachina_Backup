@@ -147,7 +147,7 @@ func _case(mk: String, ap: String, op: String) -> void:
 ## (строка «промахивается» после метки ##CAST##), который _use_ability пишет через _log_combat.
 func _cast_missed(scn, owner: Combatant, target: Combatant, ab: AbilityResource) -> bool:
 	scn._log_combat("##CAST##")
-	scn._abilities._use_ability(owner, target, ab)
+	scn._abilities.use_ability(owner, target, ab)
 	var lines: Array = scn._combat_log_lines
 	var i: int = lines.size() - 1
 	_any_miss = false

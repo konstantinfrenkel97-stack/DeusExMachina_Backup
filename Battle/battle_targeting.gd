@@ -15,7 +15,7 @@ func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 ## Отмена любого текущего выбора и возврат к панели действий игрока.
-func _cancel_selection() -> void:
+func cancel_selection() -> void:
 	var had_selection = _scene.waiting_for_target or _scene._waiting_for_spell_target or _scene._waiting_for_ultimate_target or _scene.selected_mark_position >= 0
 	_scene.waiting_for_target = false
 	_scene._waiting_for_ultimate_target = false
@@ -24,26 +24,26 @@ func _cancel_selection() -> void:
 	_scene._selected_spell = null
 	_scene.selected_mark_position = -1
 	if had_selection:
-		_update_target_highlights()
-		_scene._info._clear_ability_target_preview()
+		update_target_highlights()
+		_scene._info.clear_ability_target_preview()
 	if _state.active_unit and _scene.waiting_for_player:
-		_scene._hud._show_player_interface(_state.active_unit)
+		_scene._hud.show_player_interface(_state.active_unit)
 	elif had_selection:
 		_scene._set_status("")
 
 ## Золотой трон: снижает стоимость «Узурпировать» на 20 величия.
-func _effective_majesty_cost(user: Combatant, ability: AbilityResource) -> int:
+func effective_majesty_cost(user: Combatant, ability: AbilityResource) -> int:
 	var cost = ability.majesty_cost
 	if ability.ability_marker == "set_usurp" and user.has_item_effect("set_throne_usurp_discount"):
 		cost = maxi(0, cost - 20)
 	return cost
 
-func _is_ability_usable(user: Combatant, ability: AbilityResource) -> bool:
+func is_ability_usable(user: Combatant, ability: AbilityResource) -> bool:
 	if ability == null:
 		return false
 	if not user.can_use_ability_from_position(ability):
 		return false
-	if ability.majesty_cost > 0 and user.current_majesty < _effective_majesty_cost(user, ability):
+	if ability.majesty_cost > 0 and user.current_majesty < effective_majesty_cost(user, ability):
 		return false
 	if ability.ability_marker == "set_usurp":
 		return _has_set_usurp_target(user, ability)
@@ -51,7 +51,7 @@ func _is_ability_usable(user: Combatant, ability: AbilityResource) -> bool:
 		return true
 	return _find_valid_target(ability) != null
 
-func _on_ability_clicked(ability_index: int):
+func on_ability_clicked(ability_index: int):
 	if _scene._is_battle_paused():
 		return
 	if _state.active_unit == null:
@@ -62,51 +62,51 @@ func _on_ability_clicked(ability_index: int):
 	_scene.selected_ability = _state.active_unit.active_abilities[ability_index]
 	if _scene.selected_ability == null:
 		return
-	if not _is_ability_usable(_state.active_unit, _scene.selected_ability):
+	if not is_ability_usable(_state.active_unit, _scene.selected_ability):
 		return
 	
 	if _scene.selected_ability.target_type == "Self":
-		_scene._abilities._use_ability(_state.active_unit, _state.active_unit, _scene.selected_ability)
-		_scene._hud._hide_ability_controls()
+		_scene._abilities.use_ability(_state.active_unit, _state.active_unit, _scene.selected_ability)
+		_scene._hud.hide_ability_controls()
 		_scene._set_status("")
-		_scene._turns._finish_unit_turn(_state.active_unit)
+		_scene._turns.finish_unit_turn(_state.active_unit)
 		return
 	
 	if _scene.selected_ability.target_type == "Position":
 		# Марка ставится на позицию, которую выберет игрок.
 		_scene.waiting_for_target = true
-		_scene._hud._hide_ability_controls()
+		_scene._hud.hide_ability_controls()
 		_scene._set_status("Выберите позицию для марки: " + _scene.selected_ability.get_display_name())
-		_update_target_highlights()
-		_scene._menus._show_battle_targeting_tutorial_if_needed()
+		update_target_highlights()
+		_scene._menus.show_battle_targeting_tutorial_if_needed()
 		return
 	
 	if _scene.selected_ability.target_type == "All_Enemies" or _scene.selected_ability.target_type == "All_Allies":
 		var target = _find_valid_target(_scene.selected_ability)
 		if target:
-			_scene._abilities._use_ability(_state.active_unit, target, _scene.selected_ability)
-			_scene._hud._hide_ability_controls()
+			_scene._abilities.use_ability(_state.active_unit, target, _scene.selected_ability)
+			_scene._hud.hide_ability_controls()
 			_scene._set_status("")
-			_scene._turns._finish_unit_turn(_state.active_unit)
+			_scene._turns.finish_unit_turn(_state.active_unit)
 		return
 	
 	_scene.waiting_for_target = true
-	_scene._hud._hide_ability_controls()
+	_scene._hud.hide_ability_controls()
 	_scene._set_status("Выберите цель для: " + _scene.selected_ability.get_display_name())
-	_update_target_highlights()
-	_scene._menus._show_battle_targeting_tutorial_if_needed()
+	update_target_highlights()
+	_scene._menus.show_battle_targeting_tutorial_if_needed()
 
-func _on_unit_selected(target: Combatant):
+func on_unit_selected(target: Combatant):
 	if _scene._is_battle_paused():
 		return
 	if target != null:
 		_scene._pinned_hover_unit = target
-		_scene._info._show_unit_info_panel(target)
+		_scene._info.show_unit_info_panel(target)
 	if _state.active_unit == null or not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	# === Выбор цели для заклинания ===
 	if _scene._waiting_for_spell_target and _scene._selected_spell != null:
-		var can_target = _can_target_unit_for_spell(_scene._selected_spell, target)
+		var can_target = can_target_unit_for_spell(_scene._selected_spell, target)
 		if can_target:
 			if _state.rum_spell_whole_team_active and _scene._selected_spell.spell_name == "Ром":
 				# Чарка рома взята с собой: заклинание бьёт не только цель, но и всю её команду.
@@ -114,15 +114,15 @@ func _on_unit_selected(target: Combatant):
 				for rum_unit_value in rum_team:
 					var rum_unit: Combatant = rum_unit_value as Combatant
 					if rum_unit != null and rum_unit.current_hp > 0:
-						_scene._spells._apply_spell_to_target(rum_unit, _scene._selected_spell)
+						_scene._spells.apply_spell_to_target(rum_unit, _scene._selected_spell)
 			else:
-				_scene._spells._apply_spell_to_target(target, _scene._selected_spell)
-			_scene._spells._deduct_spell(_scene._selected_spell)
-			_scene._spells._update_spell_ui()
+				_scene._spells.apply_spell_to_target(target, _scene._selected_spell)
+			_scene._spells.deduct_spell(_scene._selected_spell)
+			_scene._spells.update_spell_ui()
 			_scene._waiting_for_spell_target = false
 			_scene._selected_spell = null
 			_scene._set_status("")
-			_update_target_highlights()
+			update_target_highlights()
 		else:
 			_scene._set_status("Нельзя выбрать эту цель для заклинания: %s" % _scene._selected_spell.get_display_name())
 		return
@@ -141,36 +141,36 @@ func _on_unit_selected(target: Combatant):
 			_scene._set_status("Марку можно поставить только на живого юнита нужной команды.")
 			return
 		_scene.waiting_for_target = false
-		_scene._info._clear_ability_target_preview()
+		_scene._info.clear_ability_target_preview()
 		var mark_ab := _scene.selected_ability
 		_scene.selected_ability = null
-		_scene._hud._hide_ability_controls()
+		_scene._hud.hide_ability_controls()
 		_scene._set_status("")
 		_scene.marks.place_mark(_state.active_unit, mark_ab, target.position_index)
-		_scene._hud._update_marks_display()
-		_scene._turns._finish_unit_turn(_state.active_unit)
+		_scene._hud.update_marks_display()
+		_scene._turns.finish_unit_turn(_state.active_unit)
 		return
 	
-	if not _can_user_target_unit(_state.active_unit, target, _scene.selected_ability):
+	if not can_user_target_unit(_state.active_unit, target, _scene.selected_ability):
 		_scene._set_status("Эту цель нельзя выбрать для " + _scene.selected_ability.get_display_name())
 		return
 	
 	_scene.waiting_for_target = false
-	_scene._info._clear_ability_target_preview()
+	_scene._info.clear_ability_target_preview()
 	var used_ability := _scene.selected_ability
 	_scene.selected_ability = null
-	_scene._hud._hide_ability_controls()
+	_scene._hud.hide_ability_controls()
 	_scene._set_status("")
 	if _scene._waiting_for_ultimate_target:
 		_scene._waiting_for_ultimate_target = false
-		_state.active_unit.modify_majesty(-_effective_majesty_cost(_state.active_unit, used_ability))
-		_scene._abilities._use_ability(_state.active_unit, target, used_ability)
+		_state.active_unit.modify_majesty(-effective_majesty_cost(_state.active_unit, used_ability))
+		_scene._abilities.use_ability(_state.active_unit, target, used_ability)
 		_restore_usurped_ultimate_after_use(_state.active_unit, used_ability)
 	else:
-		_scene._abilities._use_ability(_state.active_unit, target, used_ability)
-	_scene._turns._finish_unit_turn(_state.active_unit)
+		_scene._abilities.use_ability(_state.active_unit, target, used_ability)
+	_scene._turns.finish_unit_turn(_state.active_unit)
 
-func _on_ultimate_clicked():
+func on_ultimate_clicked():
 	if _scene._is_battle_paused():
 		return
 	if _state.active_unit == null or _state.active_unit.ultimate_ability == null:
@@ -187,30 +187,30 @@ func _on_ultimate_clicked():
 		_scene._log_combat("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!" % _state.active_unit.unit_name)
 		return
 	var ultimate := _state.active_unit.ultimate_ability
-	if not _is_ability_usable(_state.active_unit, ultimate):
+	if not is_ability_usable(_state.active_unit, ultimate):
 		return
 	if _ultimate_requires_manual_target(ultimate):
 		_scene.selected_ability = ultimate
 		_scene.waiting_for_target = true
 		_scene._waiting_for_ultimate_target = true
-		_scene._hud._hide_ability_controls()
+		_scene._hud.hide_ability_controls()
 		_scene._set_status("Выберите цель для ульты: " + ultimate.name)
-		_update_target_highlights()
+		update_target_highlights()
 		return
 	var target = _find_valid_target(ultimate)
 	if target:
-		_scene._hud._hide_ability_controls()
-		_state.active_unit.modify_majesty(-_effective_majesty_cost(_state.active_unit, ultimate))
-		_scene._abilities._use_ability(_state.active_unit, target, ultimate)
+		_scene._hud.hide_ability_controls()
+		_state.active_unit.modify_majesty(-effective_majesty_cost(_state.active_unit, ultimate))
+		_scene._abilities.use_ability(_state.active_unit, target, ultimate)
 		_restore_usurped_ultimate_after_use(_state.active_unit, ultimate)
-		_scene._turns._finish_unit_turn(_state.active_unit)
+		_scene._turns.finish_unit_turn(_state.active_unit)
 
 func _ultimate_requires_manual_target(ability: AbilityResource) -> bool:
 	return ability.target_type == "Enemy" or ability.target_type == "Ally"
 
-## Проверка допустимости цели для заклинания (вынесена из _on_unit_selected,
+## Проверка допустимости цели для заклинания (вынесена из on_unit_selected,
 ## чтобы одной и той же логикой пользовались и разрешение выбора, и подсветка целей).
-func _can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool:
+func can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool:
 	if target == null or target.current_hp <= 0:
 		return false
 	var can_target = false
@@ -233,7 +233,7 @@ func _can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool
 			can_target = false
 	return can_target
 
-func _can_user_target_unit(user: Combatant, target: Combatant, ability: AbilityResource) -> bool:
+func can_user_target_unit(user: Combatant, target: Combatant, ability: AbilityResource) -> bool:
 	if user == null or target == null or ability == null or target.current_hp <= 0:
 		return false
 	if ability.target_type == "Enemy" and target.is_enemy == user.is_enemy:
@@ -257,7 +257,7 @@ func _has_set_usurp_target(user: Combatant, ability: AbilityResource) -> bool:
 ## Подсвечивает допустимые цели (красным — врагов, синим — союзников) во время выбора
 ## цели способности/ульты/заклинания, до того как игрок применит выбор. Снимает
 ## подсветку со всех, если сейчас цель не выбирается.
-func _update_target_highlights() -> void:
+func update_target_highlights() -> void:
 	var mode := ""
 	if _scene.waiting_for_target and _scene.selected_ability != null and _state.active_unit != null:
 		mode = "ability"
@@ -277,9 +277,9 @@ func _update_target_highlights() -> void:
 					else:
 						is_valid = _state.is_on_enemies_team(unit)
 				else:
-					is_valid = _can_user_target_unit(_state.active_unit, unit, _scene.selected_ability)
+					is_valid = can_user_target_unit(_state.active_unit, unit, _scene.selected_ability)
 			else:
-				is_valid = _can_target_unit_for_spell(_scene._selected_spell, unit)
+				is_valid = can_target_unit_for_spell(_scene._selected_spell, unit)
 			if is_valid:
 				highlight = "enemy" if unit.is_enemy else "ally"
 		if v.has_method("set_target_highlight"):
@@ -296,7 +296,7 @@ func _restore_usurped_ultimate_after_use(unit: Combatant, used_ultimate: Ability
 
 func _find_valid_target(ability: AbilityResource) -> Combatant:
 	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
-		var all_targets = _get_all_targets(ability)
+		var all_targets = get_all_targets(ability)
 		return all_targets[0] if all_targets.size() > 0 else null
 	
 	if ability.target_type == "Self":
@@ -317,7 +317,7 @@ func _can_target_unit(target: Combatant, ability: AbilityResource) -> bool:
 			return false
 	return Combatant.can_be_targeted_at(target, ability)
 
-func _get_all_targets(ability: AbilityResource, attacker: Combatant = null) -> Array:
+func get_all_targets(ability: AbilityResource, attacker: Combatant = null) -> Array:
 	var targets = []
 	var is_enemy_target = (ability.target_type == "Enemy" or ability.target_type == "All_Enemies")
 	var team: Array

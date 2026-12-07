@@ -14,7 +14,7 @@ var _state: BattleState:
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
-func _check_battle_end() -> bool:
+func check_battle_end() -> bool:
 	var heroes_alive = false
 	var enemies_alive = false
 	
@@ -38,7 +38,7 @@ func _check_battle_end() -> bool:
 		else:
 			_scene.events.status_text.emit("Поражение! Все герои мертвы. Возврат в главное меню...")
 		_scene.events.add_log("Поражение: все герои мертвы.")
-		_end_battle(false)
+		end_battle(false)
 		return true
 
 	if not enemies_alive:
@@ -51,14 +51,14 @@ func _check_battle_end() -> bool:
 		else:
 			_scene.events.status_text.emit("Победа! Все враги повержены. Возврат в главное меню...")
 		_scene.events.add_log("Победа: все враги повержены.")
-		_end_battle(true)
+		end_battle(true)
 		return true
 		
 	return false
 
 ## Завершает бой: короткая пауза (чтобы игрок увидел результат) и возврат в главное меню.
 ## Предохранитель _battle_ending гарантирует, что переход запланирован ровно один раз.
-func _end_battle(victory: bool = false) -> void:
+func end_battle(victory: bool = false) -> void:
 	if _state.battle_ending:
 		return
 	_state.battle_ending = true

@@ -15,7 +15,7 @@ func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 ## Применяет модификаторы боя миссии (HP%, заряды пассивки, баффы) к врагам и героям.
-func _apply_pending_mission_modifiers() -> void:
+func apply_pending_mission_modifiers() -> void:
 	_apply_modifier_list(CombatManager.pending_enemy_modifiers, _state.enemies_team)
 	_apply_modifier_list(CombatManager.pending_hero_modifiers, _state.heroes_team)
 	_apply_pending_mission_party_effects()
@@ -263,7 +263,7 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 			continue
 		var targets: Array = []
 		if int(m.target_position) <= 0:
-			targets = _scene._field._get_living_team_members(team)
+			targets = _scene._field.get_living_team_members(team)
 		else:
 			var idx := int(m.target_position) - 1
 			if idx >= 0 and idx < team.size() and team[idx] != null and team[idx].current_hp > 0:
@@ -331,7 +331,7 @@ func _apply_mission_buff(b, unit: Combatant) -> void:
 			effect_stat = "majesty_regen"
 	unit.active_effects.append({"stat": effect_stat, "value": val, "duration": dur, "source_ability": "Заклинание"})
 
-func _spawn_teams_from_resources():
+func spawn_teams_from_resources():
 	# Загружаем героев
 	for i in range(4):
 		var hero_path = CombatManager.selected_heroes[i]
@@ -352,13 +352,13 @@ func _spawn_teams_from_resources():
 			hero.is_enemy = false
 			hero.position_index = i
 			_state.heroes_team[i] = hero
-			hero.damage_taken.connect(_scene._unit_events._on_unit_damaged.bind(hero))
-			hero.healed.connect(_scene._unit_events._on_unit_healed.bind(hero))
-			hero.died.connect(_scene._unit_events._on_unit_died.bind(hero))
-			hero.phoenix_feather_shield_triggered.connect(_scene._unit_events._on_phoenix_shield_triggered.bind(hero))
-			hero.koschei_life_shield_triggered.connect(_scene._unit_events._on_koschei_life_shield_triggered.bind(hero))
-			hero.immortal_death_shield_triggered.connect(_scene._unit_events._on_immortal_death_shield_triggered.bind(hero))
-			hero.stance_broken.connect(_scene._unit_events._on_unit_stance_broken.bind(hero))
+			hero.damage_taken.connect(_scene._unit_events.on_unit_damaged.bind(hero))
+			hero.healed.connect(_scene._unit_events.on_unit_healed.bind(hero))
+			hero.died.connect(_scene._unit_events.on_unit_died.bind(hero))
+			hero.phoenix_feather_shield_triggered.connect(_scene._unit_events.on_phoenix_shield_triggered.bind(hero))
+			hero.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(hero))
+			hero.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(hero))
+			hero.stance_broken.connect(_scene._unit_events.on_unit_stance_broken.bind(hero))
 			
 			_scene.events.unit_spawned.emit(hero, "HeroPositions/Pos" + str(i + 1), true, i)
 
@@ -374,19 +374,19 @@ func _spawn_teams_from_resources():
 			if _perm_debuff != 0:
 				enemy.accuracy_modifier += _perm_debuff
 			_state.enemies_team[i] = enemy
-			enemy.damage_taken.connect(_scene._unit_events._on_unit_damaged.bind(enemy))
-			enemy.died.connect(_scene._unit_events._on_unit_died.bind(enemy))
-			enemy.phoenix_feather_shield_triggered.connect(_scene._unit_events._on_phoenix_shield_triggered.bind(enemy))
-			enemy.koschei_life_shield_triggered.connect(_scene._unit_events._on_koschei_life_shield_triggered.bind(enemy))
-			enemy.immortal_death_shield_triggered.connect(_scene._unit_events._on_immortal_death_shield_triggered.bind(enemy))
-			enemy.stance_broken.connect(_scene._unit_events._on_unit_stance_broken.bind(enemy))
+			enemy.damage_taken.connect(_scene._unit_events.on_unit_damaged.bind(enemy))
+			enemy.died.connect(_scene._unit_events.on_unit_died.bind(enemy))
+			enemy.phoenix_feather_shield_triggered.connect(_scene._unit_events.on_phoenix_shield_triggered.bind(enemy))
+			enemy.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(enemy))
+			enemy.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(enemy))
+			enemy.stance_broken.connect(_scene._unit_events.on_unit_stance_broken.bind(enemy))
 			
 			_scene.events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)
 	
-	_scene._field._compact_team(_state.heroes_team)
-	_scene._field._compact_team(_state.enemies_team)
+	_scene._field.compact_team(_state.heroes_team)
+	_scene._field.compact_team(_state.enemies_team)
 	_trigger_battle_start_passives()
-	_scene._passives._apply_kappa_auras()
+	_scene._passives.apply_kappa_auras()
 	_scene.events.visuals_changed.emit()
 
 func _trigger_battle_start_passives():
@@ -409,4 +409,4 @@ func _trigger_battle_start_passives():
 			break
 	
 	# Сирена: +10 уклонения за каждого живого союзника
-	_scene._passives._apply_siren_evasion_auras()
+	_scene._passives.apply_siren_evasion_auras()

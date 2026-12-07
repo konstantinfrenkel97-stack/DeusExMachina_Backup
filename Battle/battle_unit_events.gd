@@ -15,19 +15,19 @@ func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 ## Наносит урон цели и помечает его критическим (для всплывающих чисел), если is_crit.
-func _deal_damage(target: Combatant, amount: int, is_crit: bool = false) -> void:
+func deal_damage(target: Combatant, amount: int, is_crit: bool = false) -> void:
 	if is_crit:
 		target.pending_crit = true
 	target.take_damage(amount)
 	# Шива «Карма»: отражение и копирование дебаффов обрабатываются в блоке реакций _use_ability
 
 ## Красная вспышка на спрайте юнита, получившего урон.
-func _on_unit_damaged(_amount: int, unit: Combatant):
+func on_unit_damaged(_amount: int, unit: Combatant):
 	if unit == null:
 		return
-	var vis = _scene._field._find_visual_for_unit(unit, _scene.hero_visuals)
+	var vis = _scene._field.find_visual_for_unit(unit, _scene.hero_visuals)
 	if vis == null:
-		vis = _scene._field._find_visual_for_unit(unit, _scene.enemy_visuals)
+		vis = _scene._field.find_visual_for_unit(unit, _scene.enemy_visuals)
 	if vis != null:
 		vis.flash_damage()
 	_track_mission_damage_stats(unit, _amount)
@@ -48,39 +48,39 @@ func _track_mission_damage_stats(unit: Combatant, amount: int) -> void:
 
 ## Учёт исцеления за миссию (см. MissionState.hero_battle_stats) — только для героев,
 ## считаем прямо на исцелённом боге (кто вылечил — не различаем, как и с уроном выше).
-func _on_unit_healed(amount: int, unit: Combatant) -> void:
+func on_unit_healed(amount: int, unit: Combatant) -> void:
 	if not CombatManager.is_mission_battle or unit == null or amount <= 0:
 		return
 	if not unit.is_enemy and unit.source_resource_path != "":
 		MissionState.add_hero_damage_healed(unit.source_resource_path, amount)
 
 ## Подстраховка на случай, если какой-то конкретный источник урона забудет вручную
-## вызвать _on_unit_killed()/_compact_team()/_check_battle_end() (см. Combatant.died,
+## вызвать on_unit_killed()/_compact_team()/_check_battle_end() (см. Combatant.died,
 ## эмитится один раз при первом падении HP до 0). Намеренно НЕ вызывает
 ## _compact_team()/_check_battle_end() отсюда — died эмитится синхронно изнутри
 ## take_damage(), а вызывающий код по всему файлу часто ещё держит в работе
 ## индексы/итераторы по heroes_team/enemies_team, которые компоновка команды
-## могла бы сломать. _on_unit_killed() же безопасен: он не меняет сами массивы
+## могла бы сломать. on_unit_killed() же безопасен: он не меняет сами массивы
 ## команд, только очередь ходов, визуал и «кладбище» — и теперь идемпотентен.
-func _on_unit_died(unit: Combatant) -> void:
-	_on_unit_killed(unit)
+func on_unit_died(unit: Combatant) -> void:
+	on_unit_killed(unit)
 
-func _on_phoenix_shield_triggered(unit: Combatant) -> void:
+func on_phoenix_shield_triggered(unit: Combatant) -> void:
 	_scene.events.add_log("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!" % unit.unit_name)
 	_scene.events.visuals_changed.emit()
 
-func _on_koschei_life_shield_triggered(unit: Combatant) -> void:
+func on_koschei_life_shield_triggered(unit: Combatant) -> void:
 	_scene.events.add_log("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d." % [unit.unit_name, unit.life_charges, unit.current_hp])
 	_scene.events.visuals_changed.emit()
 
-func _on_immortal_death_shield_triggered(unit: Combatant) -> void:
+func on_immortal_death_shield_triggered(unit: Combatant) -> void:
 	_scene.events.add_log("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!" % [unit.unit_name, unit.current_hp])
 	_scene.events.visuals_changed.emit()
 
 ## Стойки, чей эффект наложен не только на самого юнита, а на всю его команду —
 ## при прерывании/окончании стойки эффект нужно снять со всех, не только с юнита,
 ## у которого была стойка (combatant.gd::break_stance() снимает только свои эффекты).
-func _on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void:
+func on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void:
 	if stance_effect_type == "duna_harmony":
 		var team: Array = _state.enemies_team if unit.is_enemy else _state.heroes_team
 		for ally in team:
@@ -89,7 +89,7 @@ func _on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void
 		_scene.events.visuals_changed.emit()
 
 ## Вызывается при смерти юнита. Обрабатывает пассивки, зависящие от убийства.
-func _on_unit_killed(victim: Combatant, log_lines: Array = []):
+func on_unit_killed(victim: Combatant, log_lines: Array = []):
 	# Идемпотентность: обычный код и подстраховка через сигнал died могут оба
 	# попытаться обработать одну и ту же смерть — разово-смертные пассивки
 	# (Банши, проклятие Принцессы и т.п.) не должны сработать дважды.
@@ -180,7 +180,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 				log_lines.append(msg2)
 			else:
 				_scene.events.add_log(msg2)
-			_scene._spells._update_spell_ui()
+			_scene._spells.update_spell_ui()
 	
 	# ═══ Лернейский лев: при смерти союзника — полностью восстановить HP ═══
 	var victim_team = _state.enemies_team if victim.is_enemy else _state.heroes_team
@@ -248,7 +248,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			graveyard.erase(revived)
 			# Сначала компактируем команду: мёртвая жертва покинет свой слот,
 			# освободив место для воскрешённого (исключает коллизию позиций).
-			_scene._field._compact_team(victim_team)
+			_scene._field.compact_team(victim_team)
 			# Помещаем воскрешённого в первый свободный слот
 			if not victim_team.has(revived):
 				for slot in range(victim_team.size()):

@@ -336,7 +336,7 @@ func _test_cannon_position_damage() -> void:
 	var chain := [t1, t2, t3]
 	var expected := [150, 120, 90]
 	var hp_before: Array = chain.map(func(t): return t.current_hp)
-	scene._abilities._use_ability(cannon, t1, ability)
+	scene._abilities.use_ability(cannon, t1, ability)
 	for i in range(chain.size()):
 		var dealt: int = hp_before[i] - chain[i].current_hp
 		_check("Пушка: цель %d по цепочке -> урон %d%% (%d)" % [i + 1, expected[i], expected[i]], dealt == expected[i],
@@ -360,7 +360,7 @@ func _test_kikimora_debuff_duration() -> void:
 	scene.enemies_team = [attacker_plain, null, null, null]
 	scene.heroes_team = [null, null, null, null]
 	var target1 := _new_combatant("Цель 1", 100, 20, 10, 80, 10, 0.05, "", false)
-	scene.effects._apply_effect_to_target(attacker_plain, target1, "target_debuff_armor", ability)
+	scene.effects.apply_effect_to_target(attacker_plain, target1, "target_debuff_armor", ability)
 	var dur1 = target1.active_effects.back().get("duration", -99) if not target1.active_effects.is_empty() else -99
 	_check("Кикимора: без неё в команде длительность дебаффа = 2", dur1 == 2, "получено %s" % str(dur1))
 
@@ -369,7 +369,7 @@ func _test_kikimora_debuff_duration() -> void:
 	var attacker2 := _new_combatant("Атакующий (с Кикиморой)", 100, 20, 5, 80, 10, 0.05, "", true)
 	scene.enemies_team = [attacker2, kikimora, null, null]
 	var target2 := _new_combatant("Цель 2", 100, 20, 10, 80, 10, 0.05, "", false)
-	scene.effects._apply_effect_to_target(attacker2, target2, "target_debuff_armor", ability)
+	scene.effects.apply_effect_to_target(attacker2, target2, "target_debuff_armor", ability)
 	var dur2 = target2.active_effects.back().get("duration", -99) if not target2.active_effects.is_empty() else -99
 	_check("Кикимора: с ней в команде атакующего длительность дебаффа = 3 (на 1 больше)", dur2 == 3, "получено %s" % str(dur2))
 
@@ -383,7 +383,7 @@ func _test_pegasus_ally_buff() -> void:
 	var ally := _new_combatant("Союзник Пегаса", 100, 15, 10, 80, 10, 0.05, "", false)
 	scene.heroes_team = [pegasus, ally, null, null]
 	var dmg_before := pegasus.damage
-	scene.effects._check_pegasus_ally_buff(ally)
+	scene.effects.check_pegasus_ally_buff(ally)
 	_check("Пегас: получает +5 атаки при ЛЮБОМ баффе союзника", pegasus.damage == dmg_before + 5,
 		"было %d, стало %d" % [dmg_before, pegasus.damage])
 
@@ -399,12 +399,12 @@ func _test_oboroten_round3() -> void:
 	var dmg_before := oboroten.damage
 	var eva_before := oboroten.evasion
 	var crit_before := oboroten.crit_chance
-	scene._passives._apply_oboroten_round3_power()
+	scene._passives.apply_oboroten_round3_power()
 	_check("Оборотень: +30 урона/уклонения/удачи применяется",
 		oboroten.damage == dmg_before + 30 and oboroten.evasion == eva_before + 30 and absf(oboroten.crit_chance - (crit_before + 0.30)) < 0.001,
 		"damage=%d evasion=%d crit=%f" % [oboroten.damage, oboroten.evasion, oboroten.crit_chance])
 	# Повторный вызов не должен повторно применять бонус
-	scene._passives._apply_oboroten_round3_power()
+	scene._passives.apply_oboroten_round3_power()
 	_check("Оборотень: повторный вызов НЕ дублирует бонус (идемпотентность)", oboroten.damage == dmg_before + 30,
 		"получено %d (ожидалось %d)" % [oboroten.damage, dmg_before + 30])
 
@@ -421,9 +421,9 @@ func _test_swamp_location() -> void:
 	scene._swamp_tracked_unit = null
 	scene._swamp_consecutive_rounds = 0
 
-	scene.locations._location_swamp()
-	scene.locations._location_swamp()
-	scene.locations._location_swamp()
+	scene.locations.location_swamp()
+	scene.locations.location_swamp()
+	scene.locations.location_swamp()
 
 	var stack_entry = null
 	for e in hero.active_effects:
@@ -442,7 +442,7 @@ func _test_swamp_location() -> void:
 	scene.enemies_team = [vodyanoy, null, null, null]
 	scene._swamp_tracked_unit = null
 	scene._swamp_consecutive_rounds = 0
-	scene.locations._location_swamp()
-	scene.locations._location_swamp()
-	scene.locations._location_swamp()
+	scene.locations.location_swamp()
+	scene.locations.location_swamp()
+	scene.locations.location_swamp()
 	_check("Топь + Водяной: после 3 раундов подряд герой оглушён", hero2.is_stunned)

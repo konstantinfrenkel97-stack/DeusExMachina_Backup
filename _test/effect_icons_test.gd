@@ -35,7 +35,7 @@ func _run():
 			if ab == null: continue
 			var tgt = u if ab.target_type == "Self" or ab.target_type == "All_Allies" or ab.target_type == "Ally" else enemy
 			scn._voice_line_busy_until_msec = 1 << 40
-			scn._abilities._use_ability(u, tgt, ab)
+			scn._abilities.use_ability(u, tgt, ab)
 			for k in 3: await get_tree().process_frame
 			if enemy.current_hp <= 0: enemy.current_hp = enemy.max_hp
 			if ab.is_stance: break
@@ -45,7 +45,7 @@ func _run():
 	for pair in [[scn.heroes_team, scn.hero_visuals], [scn.enemies_team, scn.enemy_visuals]]:
 		for u in pair[0]:
 			if u == null: continue
-			var vis = scn._field._find_visual_for_unit(u, pair[1])
+			var vis = scn._field.find_visual_for_unit(u, pair[1])
 			var row = vis._effect_icon_row
 			var n: int = row.get_child_count() if row else 0
 			if n == 0 or not row.visible:

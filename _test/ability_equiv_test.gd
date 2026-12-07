@@ -137,7 +137,7 @@ func _casts(scn, c: Array) -> Dictionary:
 		var before_dots := _count(target, "periodic_damage")
 		var was_stunned: bool = target.is_stunned
 		var hp_before: int = target.current_hp
-		scn._abilities._use_ability(owner, target, ab)
+		scn._abilities.use_ability(owner, target, ab)
 		cov.casts += 1
 		if target.current_hp < hp_before: cov.hits += 1
 		if target.current_hp <= 0: cov.deaths += 1

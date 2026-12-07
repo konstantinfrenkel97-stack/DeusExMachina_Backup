@@ -37,10 +37,10 @@ func _ready() -> void:
 	battle.battle_running = true
 	battle.active_unit = zeus
 	battle.waiting_for_player = true
-	battle._hud._show_player_interface(zeus)
-	battle._targeting._on_ability_clicked(0)
+	battle._hud.show_player_interface(zeus)
+	battle._targeting.on_ability_clicked(0)
 	await get_tree().create_timer(0.55, true, false, true).timeout
-	battle._targeting._on_unit_selected(target)
+	battle._targeting.on_unit_selected(target)
 
 	await get_tree().create_timer(2.3, true, false, true).timeout
 	get_tree().quit()

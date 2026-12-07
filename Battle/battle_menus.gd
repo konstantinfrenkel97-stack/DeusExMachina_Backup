@@ -19,8 +19,8 @@ func _init(owner_scene: BattleScene) -> void:
 ## TutorialTexts.battle_intro_hints(). Одноразово, флаг не сбрасывается.
 ## Вторая часть той же обучающей последовательности (цели/линии, характеристики,
 ## величие) показывается позже, при первом выборе способности — см.
-## _show_battle_targeting_tutorial_if_needed().
-func _show_battle_intro_tutorial_if_needed() -> void:
+## show_battle_targeting_tutorial_if_needed().
+func show_battle_intro_tutorial_if_needed() -> void:
 	if not BattleScene.BATTLE_TUTORIALS_ENABLED:
 		return
 	if CampaignState.battle_tutorial_intro_shown:
@@ -31,7 +31,7 @@ func _show_battle_intro_tutorial_if_needed() -> void:
 ## Вторая часть обучающей последовательности первого боя — при первом выборе
 ## способности, требующей ручного выбора цели (обычная цель или позиция для
 ## марки): цели/линии, характеристики, величие. См. TutorialTexts.battle_targeting_hints().
-func _show_battle_targeting_tutorial_if_needed() -> void:
+func show_battle_targeting_tutorial_if_needed() -> void:
 	if not BattleScene.BATTLE_TUTORIALS_ENABLED:
 		return
 	if CampaignState.battle_tutorial_targeting_shown:
@@ -47,7 +47,7 @@ func _show_battle_targeting_tutorial_if_needed() -> void:
 ## — тогда battle_tutorial_intro_shown ещё false, и эта подсказка откладывается
 ## до следующего реального боя за дверью, вместо того чтобы наложиться на
 ## обучающую последовательность первого боя).
-func _show_location_visited_hint_if_needed(location_id: String) -> void:
+func show_location_visited_hint_if_needed(location_id: String) -> void:
 	if not BattleScene.BATTLE_TUTORIALS_ENABLED:
 		return
 	if not CampaignState.battle_tutorial_intro_shown:
@@ -77,7 +77,7 @@ func _show_blocking_tutorial_sequence(steps: Array, final_button_text: String = 
 	TutorialHint.show_sequence(_scene, steps, final_button_text, func(): _scene._adjust_tutorial_hint_count(-1))
 
 ## Создаёт кнопку-шестерёнку (верхний левый угол) с меню: «Настройки» и «Сдаться».
-func _setup_settings_button():
+func setup_settings_button():
 	var mb = MenuButton.new()
 	mb.name = "SettingsButton"
 	mb.text = "⚙"
@@ -95,7 +95,7 @@ func _setup_settings_button():
 
 ## Круглая золотая кнопка "?" внизу слева (у самого левого героя, позиция 4) —
 ## быстрый доступ к тем же подсказкам, что и пункт "Помощь" в меню настроек.
-func _setup_help_button() -> void:
+func setup_help_button() -> void:
 	var btn := HelpButtonFactory.create(HelpButtonFactory.DIAMETER_BATTLE)
 	btn.name = "HelpButton"
 	var vp := _scene.get_viewport().get_visible_rect().size
@@ -352,7 +352,7 @@ func _make_help_overlay() -> Control:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.z_index = 1000
 	_scene.get_node("BattleUI").add_child(overlay)
-	BackInputCatcher.attach(overlay, _handle_help_back)
+	BackInputCatcher.attach(overlay, handle_help_back)
 	return overlay
 
 func _make_help_panel(parent: Control) -> PanelContainer:
@@ -375,7 +375,7 @@ func _make_help_root(panel: PanelContainer) -> VBoxContainer:
 	margin.add_child(root)
 	return root
 
-func _handle_help_back() -> bool:
+func handle_help_back() -> bool:
 	if _scene._help_overlay == null or not is_instance_valid(_scene._help_overlay):
 		return false
 	if _scene._help_showing_topic:
@@ -390,7 +390,7 @@ func _clear_help_overlay() -> void:
 	_scene._help_overlay = null
 	_scene._help_showing_topic = false
 
-func _setup_combat_log_toggle_button() -> void:
+func setup_combat_log_toggle_button() -> void:
 	var ui_layer: Node = _scene.get_node_or_null("BattleUI")
 	if ui_layer == null:
 		return
@@ -421,9 +421,9 @@ func _apply_combat_log_collapsed_state() -> void:
 		_scene.combat_log_panel.visible = not _scene._combat_log_collapsed
 	if _scene._combat_log_toggle_button:
 		_scene._combat_log_toggle_button.text = "Лог +" if _scene._combat_log_collapsed else "Лог -"
-		_position_combat_log_toggle_button()
+		position_combat_log_toggle_button()
 
-func _position_combat_log_toggle_button() -> void:
+func position_combat_log_toggle_button() -> void:
 	if _scene._combat_log_toggle_button == null:
 		return
 	if _scene._combat_log_collapsed or _scene.combat_log_panel == null:
@@ -445,14 +445,14 @@ func _do_surrender() -> void:
 	_state.battle_running = false
 	_scene.waiting_for_player = false
 	_state.active_unit = null
-	_scene._field._update_active_highlight()
+	_scene._field.update_active_highlight()
 	if CombatManager.is_mission_battle:
 		_apply_surrender_forgetting()
 		_scene._set_status("Поражение! Отряд сдался. Возврат в главное меню...")
 		_scene._log_combat("Игрок сдался. Бой окончен.")
 	else:
 		_scene._log_combat("Игрок сдался. Бой окончен.")
-	_scene._outcome._end_battle(false)
+	_scene._outcome.end_battle(false)
 
 ## Сдача — не просто побег: весь ЖИВОЙ отряд миссии получает забвение за то, что бросил
 ## бой (столько же, сколько получает погибший в бою герой — см. _apply_death_fading()).

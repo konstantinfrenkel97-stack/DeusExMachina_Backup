@@ -185,7 +185,7 @@ func _battle(c: Dictionary) -> Array:
 		var target: Combatant = _pick_target(ab, owner, own_team, other_team, k)
 		seed(9000 + k)
 		scn._combat_log_lines.clear()
-		scn._abilities._use_ability(owner, target, ab)
+		scn._abilities.use_ability(owner, target, ab)
 		trace.append(_state(scn) + " ## " + "\n".join(scn._combat_log_lines))
 		if k % 3 == 2:
 			seed(9500 + k)

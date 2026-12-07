@@ -14,8 +14,8 @@ var _state: BattleState:
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
-func _start_new_round():
-	if _scene._outcome._check_battle_end():
+func start_new_round():
+	if _scene._outcome.check_battle_end():
 		return
 
 
@@ -31,7 +31,7 @@ func _start_new_round():
 	for unit_aq in _state.heroes_team + _state.enemies_team:
 		if unit_aq and unit_aq.current_hp > 0 and unit_aq.special_effect_type == "aquarius_no_move_attack":
 			if _state.current_round > 0 and not unit_aq.moved_this_round:
-				_scene.effects._apply_buff_to_unit(unit_aq, "damage", 15, -1, "aquarius_no_move_attack", "Пассивка")
+				_scene.effects.apply_buff_to_unit(unit_aq, "damage", 15, -1, "aquarius_no_move_attack", "Пассивка")
 				_scene.events.add_log("💧 [Водолей] %s: +15 урона за отсутствие перемещений (навсегда)." % unit_aq.unit_name)
 
 	# ═══ Сад — Альрауне: каждый ход восстанавливает 30% здоровья; периодический урон отключает пассивку ═══
@@ -121,7 +121,7 @@ func _start_new_round():
 	# ═══ Артефакт «Красивый камень»: свободное место в отряде героев — призыв Булыжника ═══
 	for hero_bs in _state.heroes_team:
 		if hero_bs and hero_bs.current_hp > 0 and hero_bs.has_item_effect("beautiful_stone_summon_boulder"):
-			_scene._passives._summon_beautiful_stone_boulder()
+			_scene._passives.summon_beautiful_stone_boulder()
 			break
 
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -139,7 +139,7 @@ func _start_new_round():
 		if unit_cb.has_meta("cerberus_three_active"):
 			unit_cb.actions_per_round = int(unit_cb.get_meta("cerberus_base_actions", 1))
 			unit_cb.remove_meta("cerberus_three_active")
-			_scene.effects._remove_effect_id(unit_cb, "cerberus_three_headed")
+			_scene.effects.remove_effect_id(unit_cb, "cerberus_three_headed")
 		if unit_cb.has_meta("cerberus_three_pending"):
 			unit_cb.remove_meta("cerberus_three_pending")
 			unit_cb.set_meta("cerberus_base_actions", unit_cb.actions_per_round)
@@ -149,9 +149,9 @@ func _start_new_round():
 
 	# Тик марок: сбрасываем triggered_units, уменьшаем rounds_left
 	_scene.marks.tick()
-	_scene._passives._apply_kappa_auras()
-	_scene._passives._apply_siren_evasion_auras()
-	_scene._passives._apply_mentor_accuracy_auras()
+	_scene._passives.apply_kappa_auras()
+	_scene._passives.apply_siren_evasion_auras()
+	_scene._passives.apply_mentor_accuracy_auras()
 	
 	# Шива: в начале раунда базовая удача принимает случайное значение от 0 до 30%
 	# (Дамару поднимает верхнюю границу до 50%)
@@ -225,11 +225,11 @@ func _start_new_round():
 	_state.current_round += 1
 	# Новичок: благословлённый (метка Арены) превращается на 1 ход раньше обычного.
 	if _state.current_round == 2:
-		_scene._passives._apply_novice_transformation("novice_transformation_blessed")
+		_scene._passives.apply_novice_transformation("novice_transformation_blessed")
 	# Новичок: на 3-м раунде превращается в Гладиатора/Гоплита
 	if _state.current_round == 3:
-		_scene._passives._apply_novice_transformation()
-		_scene._passives._apply_oboroten_round3_power()
+		_scene._passives.apply_novice_transformation()
+		_scene._passives.apply_oboroten_round3_power()
 	_build_turn_order()
 	
 	if _state.turn_order.is_empty():
@@ -238,17 +238,17 @@ func _start_new_round():
 	_scene.events.add_log("--- Раунд %d ---" % _state.current_round)
 	
 	# ═══ ЭФФЕКТЫ ЛОКАЦИЙ (начало раунда) ═══
-	_scene.locations._location_helheim()
-	_scene.locations._location_hell()
-	_scene.locations._location_tunnels()
-	_scene.locations._location_desert()
-	_scene.locations._location_stars()
-	_scene.locations._location_depths_label()
-	_scene.locations._location_island()
-	_scene.locations._location_swamp()
+	_scene.locations.location_helheim()
+	_scene.locations.location_hell()
+	_scene.locations.location_tunnels()
+	_scene.locations.location_desert()
+	_scene.locations.location_stars()
+	_scene.locations.location_depths_label()
+	_scene.locations.location_island()
+	_scene.locations.location_swamp()
 	_scene.events.visuals_changed.emit()
 	
-	if _scene._outcome._check_battle_end():
+	if _scene._outcome.check_battle_end():
 		return
 	
 	_next_turn.call_deferred()
@@ -277,7 +277,7 @@ func _build_turn_order():
 		for _i in range(maxi(copies, 0)):
 			_state.turn_order.append(u)
 
-func _recalculate_turn_order():
+func recalculate_turn_order():
 	_build_turn_order()
 	_state.turn_order = _state.turn_order.filter(func(u): return not u.has_acted_this_round)
 
@@ -293,9 +293,9 @@ func _next_turn():
 			break
 	
 	if _state.turn_order.is_empty():
-		if _scene._outcome._check_battle_end():
+		if _scene._outcome.check_battle_end():
 			return
-		_start_new_round()
+		start_new_round()
 		return
 	
 	_state.active_unit = _state.turn_order.pop_front()
@@ -318,9 +318,9 @@ func _next_turn():
 			_scene.events.add_log("🦈 [Метка челюсти] %s наносит %d урона %s. HP: %d → %d" % [_state.active_unit.unit_name, _jm_dmg, _jm_target.unit_name, _jm_hp_b, _jm_target.current_hp])
 			if _jm_target.current_hp <= 0:
 				_scene.events.add_log("  → %s повержен меткой челюсти!" % _jm_target.unit_name)
-				_scene._unit_events._on_unit_killed(_jm_target)
+				_scene._unit_events.on_unit_killed(_jm_target)
 				var _jm_team = _state.heroes_team if not _jm_target.is_enemy else _state.enemies_team
-				_scene._field._compact_team(_jm_team)
+				_scene._field.compact_team(_jm_team)
 	
 	# Триггер стойки может сам закончить бой (последний противник погиб) — тогда
 	# _check_battle_end() обнуляет active_unit, поэтому стойку снимаем через локальную ссылку.
@@ -329,22 +329,22 @@ func _next_turn():
 	if _state.active_unit.active_stance != null:
 		var set = _state.active_unit.active_stance.stance_effect_type
 		if set == "thunder_wrath":
-			_scene._passives._trigger_thunder_wrath(_state.active_unit)
+			_scene._passives.trigger_thunder_wrath(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "indigo_hunt_stance":
-			_scene._passives._trigger_indigo_hunt_stance(_state.active_unit)
+			_scene._passives.trigger_indigo_hunt_stance(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "filibuster_double_hit":
-			_scene._passives._trigger_filibuster_double_hit(_state.active_unit)
+			_scene._passives.trigger_filibuster_double_hit(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "bombardment_stance":
-			_scene._passives._trigger_bombardment_stance(_state.active_unit)
+			_scene._passives.trigger_bombardment_stance(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "set_true_king":
-			_scene._passives._trigger_set_true_king(_state.active_unit)
+			_scene._passives.trigger_set_true_king(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "loki_ragnarok":
-			_scene._passives._trigger_loki_ragnarok(_state.active_unit)
+			_scene._passives.trigger_loki_ragnarok(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "koschei_immortal":
 			# Бафф (броня + провокация) ставится при касте и держится, пока активна стойка;
@@ -352,26 +352,26 @@ func _next_turn():
 			turn_unit.break_stance()
 		elif set == "odin_foresight":
 			# Не прерываем стойку — баффы обновляются каждый ход, пока её не собьют движением/станом.
-			_scene._passives._refresh_odin_foresight_aura(_state.active_unit)
+			_scene._passives.refresh_odin_foresight_aura(_state.active_unit)
 		elif set == "oni_flaming_rain":
-			_scene._passives._trigger_oni_flaming_rain(_state.active_unit)
+			_scene._passives.trigger_oni_flaming_rain(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "titan_indestructible":
 			turn_unit.break_stance()
 		elif set == "titan_born_to_battle":
-			_scene._passives._trigger_titan_born_to_battle(_state.active_unit)
+			_scene._passives.trigger_titan_born_to_battle(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "immortal_my_battle_not_over":
-			_scene._passives._trigger_immortal_my_battle_not_over(_state.active_unit)
+			_scene._passives.trigger_immortal_my_battle_not_over(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "sphinx_statue_form":
-			_scene._passives._trigger_sphinx_statue_form(_state.active_unit)
+			_scene._passives.trigger_sphinx_statue_form(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "scarab_bury_in_sand":
-			_scene._passives._trigger_scarab_bury_in_sand(_state.active_unit)
+			_scene._passives.trigger_scarab_bury_in_sand(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "ra_sun_glory":
-			_scene._passives._trigger_ra_sun_glory(_state.active_unit)
+			_scene._passives.trigger_ra_sun_glory(_state.active_unit)
 			turn_unit.break_stance()
 		elif set == "nightmare_unforgettable":
 			# Кошмар: в начале след хода получает щит от смерти (эффект на 1 ход)
@@ -455,9 +455,9 @@ func _next_turn():
 				if _ds_target.current_hp <= 0:
 					_scene.events.add_log("  → %s повержен смертельным ударом!" % _ds_target.unit_name)
 					_ds_target.killed_by = _state.active_unit
-					_scene._unit_events._on_unit_killed(_ds_target)
+					_scene._unit_events.on_unit_killed(_ds_target)
 					var _ds_team = _state.heroes_team if not _ds_target.is_enemy else _state.enemies_team
-					_scene._field._compact_team(_ds_team)
+					_scene._field.compact_team(_ds_team)
 			turn_unit.break_stance()
 		# ═══ Замок — Волшебник: «Армагеддон» — 0.8 урона всем остальным юнитам ═══
 		elif set == "wizard_armageddon":
@@ -470,9 +470,9 @@ func _next_turn():
 					if _ag_unit.current_hp <= 0:
 						_scene.events.add_log("  → %s повержен Армагеддоном!" % _ag_unit.unit_name)
 						_ag_unit.killed_by = _state.active_unit
-						_scene._unit_events._on_unit_killed(_ag_unit)
+						_scene._unit_events.on_unit_killed(_ag_unit)
 						var _ag_team = _state.heroes_team if not _ag_unit.is_enemy else _state.enemies_team
-						_scene._field._compact_team(_ag_team)
+						_scene._field.compact_team(_ag_team)
 			turn_unit.break_stance()
 		# ═══ Замок — простые UntilNextTurn стойки: просто сброс ═══
 		elif set == "princess_in_trouble":
@@ -501,15 +501,15 @@ func _next_turn():
 					if _gc_foe.current_hp <= 0:
 						_scene.events.add_log("  → %s повержен обрушенным потолком!" % _gc_foe.unit_name)
 						_gc_foe.killed_by = _state.active_unit
-						_scene._unit_events._on_unit_killed(_gc_foe)
+						_scene._unit_events.on_unit_killed(_gc_foe)
 						var _gc_team = _state.heroes_team if not _gc_foe.is_enemy else _state.enemies_team
-						_scene._field._compact_team(_gc_team)
+						_scene._field.compact_team(_gc_team)
 			turn_unit.break_stance()
 		
 		# === Кентавр: «Подавляющий обстрел» — враг получивший ход, получает урон ===
 	if _turn_aborted():
 		return
-	_scene._passives._trigger_centaur_suppressive_fire(_state.active_unit)
+	_scene._passives.trigger_centaur_suppressive_fire(_state.active_unit)
 	if _turn_aborted():
 		return
 	if _state.active_unit.current_hp <= 0:
@@ -517,7 +517,7 @@ func _next_turn():
 		return
 
 	# === Оборотень: «Засада» — следующий враг, совершивший действие, получает урон ===
-	_scene._passives._trigger_oboroten_ambush(_state.active_unit)
+	_scene._passives.trigger_oboroten_ambush(_state.active_unit)
 	if _turn_aborted():
 		return
 	if _state.active_unit.current_hp <= 0:
@@ -535,13 +535,13 @@ func _next_turn():
 		return
 	
 	# === Neverending Storm: удар 60% за каждую метку в начале хода ===
-	_scene._passives._trigger_storm_marks(_state.active_unit)
+	_scene._passives.trigger_storm_marks(_state.active_unit)
 	if _turn_aborted():
 		return
 	
 	# === Посейдон: лечение за каждый уникальный бафф в начале хода ===
 	if _state.active_unit.special_effect_type == "poseidon_buff_heal":
-		_scene._passives._trigger_poseidon_heal(_state.active_unit)
+		_scene._passives.trigger_poseidon_heal(_state.active_unit)
 
 	# ═══ Перо феникса: -5% максимального здоровья в начале хода носителя ═══
 	if _state.active_unit.has_item_effect("phoenix_feather") and _state.active_unit.current_hp > 0:
@@ -563,7 +563,7 @@ func _next_turn():
 
 	if _state.active_unit.is_stunned:
 		_scene.events.add_log("%s оглушён и пропускает ход." % _state.active_unit.unit_name)
-		_finish_unit_turn.call_deferred(_state.active_unit)
+		finish_unit_turn.call_deferred(_state.active_unit)
 		return
 
 	# Снимок эффектов на начало хода: эффекты, наложенные на себя в этом ходе,
@@ -596,12 +596,12 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	if monster.current_hp <= 0:
 		_next_turn.call_deferred()
 		return
-	var decision = _scene._ai._get_ai_decision(monster)
+	var decision = _scene._ai.get_ai_decision(monster)
 	if decision.has("ability") and decision.ability and decision.has("target") and decision.target:
 		var _used_ability: AbilityResource = decision.ability
 		if _used_ability.majesty_cost > 0:
-			monster.modify_majesty(-_scene._targeting._effective_majesty_cost(monster, _used_ability))
-		_scene._abilities._use_ability(monster, decision.target, _used_ability)
+			monster.modify_majesty(-_scene._targeting.effective_majesty_cost(monster, _used_ability))
+		_scene._abilities.use_ability(monster, decision.target, _used_ability)
 	else:
 		_scene.events.add_log("%s не нашёл подходящего действия и пропускает ход." % monster.unit_name)
 	var _serial_at_start: int = _state.turn_serial
@@ -611,33 +611,33 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	await _scene.get_tree().create_timer(BattleScene.ENEMY_TURN_DELAY_SEC).timeout
 	if not _state.battle_running or _serial_at_start != _state.turn_serial:
 		return
-	_finish_unit_turn(monster)
+	finish_unit_turn(monster)
 
-func _on_wait_button_pressed():
+func on_wait_button_pressed():
 	if _scene._is_battle_paused():
 		return
 	if _state.active_unit == null or _state.active_unit.has_acted_this_round:
 		return
 	if not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
-	_scene._info._clear_pinned_unit_info()
-	_scene._hud._hide_ability_controls()
+	_scene._info.clear_pinned_unit_info()
+	_scene._hud.hide_ability_controls()
 	_defer_active_unit_turn()
 	_scene.waiting_for_player = false
 	_scene.waiting_for_target = false
 	_scene.selected_ability = null
 	_next_turn.call_deferred()
 
-func _on_skip_turn_pressed():
+func on_skip_turn_pressed():
 	if _scene._is_battle_paused():
 		return
 	if _state.active_unit == null:
 		return
 	if not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
-	_scene._hud._hide_ability_controls()
+	_scene._hud.hide_ability_controls()
 	_scene.events.add_log("%s пропускает ход." % _state.active_unit.unit_name)
-	_finish_unit_turn(_state.active_unit)
+	finish_unit_turn(_state.active_unit)
 
 func _defer_active_unit_turn():
 	var unit = _state.active_unit
@@ -662,7 +662,7 @@ func _defer_active_unit_turn():
 		unit.unit_name, insert_at + 1, _state.turn_order.size()
 	])
 
-func _finish_unit_turn(unit: Combatant):
+func finish_unit_turn(unit: Combatant):
 	_scene.events.unit_info_cleared.emit()
 	if unit == null:
 		_scene.waiting_for_player = false
@@ -676,8 +676,8 @@ func _finish_unit_turn(unit: Combatant):
 	unit.tick_effects()
 	if unit.current_hp <= 0:
 		_scene.events.add_log("☠ %s погибает от периодического урона в конце хода." % unit.unit_name)
-		_scene._unit_events._on_unit_killed(unit)
-		_scene._field._compact_team(_state.heroes_team if not unit.is_enemy else _state.enemies_team)
+		_scene._unit_events.on_unit_killed(unit)
+		_scene._field.compact_team(_state.heroes_team if not unit.is_enemy else _state.enemies_team)
 	# ═══ Трезубец Посейдона: в конце хода +7 к случайной характеристике на 1 ход ═══
 	if unit.current_hp > 0 and unit.has_item_effect("poseidon_trident_end_turn_buff"):
 		var _pt_stats = ["damage", "armor", "accuracy", "evasion", "initiative"]
@@ -699,7 +699,7 @@ func _finish_unit_turn(unit: Combatant):
 	if unit.current_hp > 0 and unit.special_effect_type == "duna_heal_damage" and _state.duna_turn_heal > 0:
 		var _dh_buff = int(_state.duna_turn_heal / 2)
 		if _dh_buff > 0:
-			var _dh_duration = _scene._abilities._compute_effect_duration(unit, unit, 3, false)
+			var _dh_duration = _scene._abilities.compute_effect_duration(unit, unit, 3, false)
 			unit.apply_stat_change("damage", _dh_buff)
 			unit.active_effects.append({"stat": "damage", "value": _dh_buff, "duration": _dh_duration, "effect_id": "duna_heal_damage", "source_ability": "Пассивка Дану"})
 			_scene.events.add_log("🌿 [Дану] %s восстановила %d HP за ход → +%d урона на %d хода." % [unit.unit_name, _state.duna_turn_heal, _dh_buff, _dh_duration])
@@ -716,6 +716,6 @@ func _finish_unit_turn(unit: Combatant):
 	_scene._waiting_for_spell_target = false
 	_scene._selected_spell = null
 	_scene.events.targeting_cleared.emit()
-	if _scene._outcome._check_battle_end():
+	if _scene._outcome.check_battle_end():
 		return
 	_next_turn.call_deferred()

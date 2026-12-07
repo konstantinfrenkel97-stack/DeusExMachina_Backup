@@ -400,7 +400,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	# ---- победа штатным кодом и возврат в миссию
 	for e in scn.enemies_team:
 		if e != null: e.current_hp = 0
-	scn._outcome._check_battle_end()
+	scn._outcome.check_battle_end()
 	Engine.time_scale = 20.0
 	var back = await _wait_scene(func(): return get_tree().current_scene != null and get_tree().current_scene.has_method("_apply_outcome_effects"), 8.0)
 	Engine.time_scale = 1.0
