@@ -206,86 +206,65 @@ func _campaign_section_at_position(position: Vector2) -> String:
 		return ""
 	return str(room["section"])
 
-func _campaign_room_at_position(position: Vector2) -> Dictionary:
+## Комнаты храма в порядке приоритета: section, маска подсветки, рамка для подписи
+## (в долях фона). Индекс комнаты = номер в карте попаданий ROOMS_HITMAP_PATH.
+const ROOMS := [
+	{"section": "Бесконечная библиотека", "mask": "res://Background/Campaign_Hover_library.png", "rect": Rect2(0.008328, 0.079060, 0.137418, 0.758547)},
+	{"section": "Колодец памяти", "mask": "res://Background/Campaign_Hover_memory_well.png", "rect": Rect2(0.162403, 0.115385, 0.124331, 0.696581)},
+	{"section": "Алтарь восхваления", "mask": "res://Background/Campaign_Hover_altar.png", "rect": Rect2(0.297442, 0.129274, 0.114813, 0.736111)},
+	{"section": "Ворота", "mask": "res://Background/Campaign_Hover_gates.png", "rect": Rect2(0.377751, 0.049145, 0.249851, 0.949786)},
+	{"section": "Сад творения", "mask": "res://Background/Campaign_Hover_creation_garden.png", "rect": Rect2(0.584771, 0.137821, 0.132064, 0.727564)},
+	{"section": "Залы декораций", "mask": "res://Background/Campaign_Hover_decoration_halls.png", "rect": Rect2(0.713861, 0.119658, 0.124331, 0.682692)},
+	{"section": "Весы переосмысления", "mask": "res://Background/Campaign_Hover_scales.png", "rect": Rect2(0.855443, 0.084402, 0.135634, 0.754274)},
+]
+
+## Карта попаданий по комнатам: картинка размером с фон (1681x935), в каждом пикселе —
+## номер комнаты × ROOMS_HITMAP_STEP (0 — не комната). Собрана из прежних контуров комнат
+## (campaign_room_defs.gd), пересечённых с непрозрачными пикселями масок подсветки, поэтому
+## зона клика/наведения совпадает с прежней. Чтобы изменить зону комнаты — перерисовать
+## этот PNG (оттенок серого = номер комнаты × 32). Импортируется как Image, без сжатия.
+const ROOMS_HITMAP_PATH := "res://Background/Campaign_Rooms_Hitmap.png"
+const ROOMS_HITMAP_STEP := 32.0
+
+var _rooms_hitmap: Image = null
+var _hover_textures: Dictionary = {}
+## Размер фона, для которого уже расставлена подпись наведения (смена размера окна → пересчёт).
+var _hover_display_size := Vector2.ZERO
+
+func _get_rooms_hitmap() -> Image:
+	if _rooms_hitmap == null:
+		_rooms_hitmap = load(ROOMS_HITMAP_PATH) as Image
+		if _rooms_hitmap != null and _rooms_hitmap.is_compressed():
+			_rooms_hitmap.decompress()
+	return _rooms_hitmap
+
+## Номер комнаты (индекс в ROOMS) под точкой экрана или -1. Одно чтение пикселя.
+func _campaign_room_index_at_position(position: Vector2) -> int:
 	var bg_size: Vector2 = _get_campaign_background_display_size()
 	if position.x < 0.0 or position.y < 0.0 or position.x > bg_size.x or position.y > bg_size.y:
+		return -1
+	var hitmap := _get_rooms_hitmap()
+	if hitmap == null or bg_size.x <= 0.0 or bg_size.y <= 0.0:
+		return -1
+	var map_size := hitmap.get_size()
+	var px := clampi(int(position.x / bg_size.x * map_size.x), 0, map_size.x - 1)
+	var py := clampi(int(position.y / bg_size.y * map_size.y), 0, map_size.y - 1)
+	var index := int(roundf(hitmap.get_pixel(px, py).r * 255.0 / ROOMS_HITMAP_STEP)) - 1
+	return index if index >= 0 and index < ROOMS.size() else -1
+
+func _campaign_room_at_position(position: Vector2) -> Dictionary:
+	var index := _campaign_room_index_at_position(position)
+	if index < 0:
 		return {}
-	for room in CampaignRoomDefs.rooms():
-		var polygon: PackedVector2Array = _campaign_room_polygon(room, bg_size)
-		if not _campaign_point_in_polygon(position, polygon):
-			continue
-		var mask_path: String = str(room.get("mask", ""))
-		if mask_path != "" and not _campaign_mask_contains_point(mask_path, position, bg_size):
-			continue
-		return {"section": str(room["section"]), "rect": _campaign_polygon_bounds(polygon), "polygon": polygon, "mask": mask_path}
-	return {}
+	var room: Dictionary = ROOMS[index]
+	var bg_size: Vector2 = _get_campaign_background_display_size()
+	var r: Rect2 = room["rect"]
+	return {"section": str(room["section"]), "rect": Rect2(r.position * bg_size, r.size * bg_size), "mask": str(room["mask"])}
 
-## Возвращает Image маски подсветки комнаты (с кэшированием — маска грузится
-## и разжимается только один раз за сессию).
-func _get_room_mask_image(mask_path: String) -> Image:
-	if mask_path == "":
-		return null
-	if _screen._campaign_room_mask_images.has(mask_path):
-		return _screen._campaign_room_mask_images[mask_path]
-	var image: Image = null
-	var texture := load(mask_path) as Texture2D
-	if texture != null:
-		image = texture.get_image()
-		if image != null and image.is_compressed():
-			image.decompress()
-	_screen._campaign_room_mask_images[mask_path] = image
-	return image
-
-## Точная проверка: попадает ли точка не просто в грубый многоугольник комнаты,
-## а именно в непрозрачный пиксель самой картинки-маски (Campaign_Hover_*.png).
-## Так кликабельная/наводимая зона совпадает с тем, что реально подсвечивается
-## белым на экране, а не с более широким контуром _campaign_room_polygon.
-func _campaign_mask_contains_point(mask_path: String, position: Vector2, bg_size: Vector2) -> bool:
-	var image := _get_room_mask_image(mask_path)
-	if image == null or bg_size.x <= 0.0 or bg_size.y <= 0.0:
-		return true
-	var image_size := image.get_size()
-	if image_size.x <= 0 or image_size.y <= 0:
-		return true
-	var px := clampi(int(position.x / bg_size.x * image_size.x), 0, image_size.x - 1)
-	var py := clampi(int(position.y / bg_size.y * image_size.y), 0, image_size.y - 1)
-	return image.get_pixel(px, py).a > 0.05
-
-func _campaign_room_polygon(room: Dictionary, bg_size: Vector2) -> PackedVector2Array:
-	var points := PackedVector2Array()
-	var source_points: Array = room["points"]
-	for source_point in source_points:
-		var normalized_point: Vector2 = source_point
-		points.append(Vector2(normalized_point.x * bg_size.x, normalized_point.y * bg_size.y))
-	return points
-
-func _campaign_polygon_bounds(polygon: PackedVector2Array) -> Rect2:
-	if polygon.is_empty():
-		return Rect2()
-	var min_pos: Vector2 = polygon[0]
-	var max_pos: Vector2 = polygon[0]
-	for point in polygon:
-		min_pos.x = min(min_pos.x, point.x)
-		min_pos.y = min(min_pos.y, point.y)
-		max_pos.x = max(max_pos.x, point.x)
-		max_pos.y = max(max_pos.y, point.y)
-	return Rect2(min_pos, max_pos - min_pos)
-
-func _campaign_point_in_polygon(point: Vector2, polygon: PackedVector2Array) -> bool:
-	if polygon.size() < 3:
-		return false
-	var inside := false
-	var j: int = polygon.size() - 1
-	for i in range(polygon.size()):
-		var current: Vector2 = polygon[i]
-		var previous: Vector2 = polygon[j]
-		var crosses_y: bool = (current.y > point.y) != (previous.y > point.y)
-		if crosses_y:
-			var edge_x: float = (previous.x - current.x) * (point.y - current.y) / (previous.y - current.y) + current.x
-			if point.x < edge_x:
-				inside = not inside
-		j = i
-	return inside
+func _hover_texture(mask_path: String) -> Texture2D:
+	if not _hover_textures.has(mask_path):
+		_hover_textures[mask_path] = load(mask_path) as Texture2D
+	return _hover_textures[mask_path]
 
 func _update_campaign_hover(position: Vector2) -> void:
 	if _screen._campaign_room_hit_layer == null or not is_instance_valid(_screen._campaign_room_hit_layer):
@@ -302,9 +281,14 @@ func _update_campaign_hover(position: Vector2) -> void:
 		_clear_campaign_hover()
 		return
 	var section: String = str(room["section"])
+	var display_size := _get_campaign_background_display_size()
+	if section == _screen._campaign_hover_section and display_size == _hover_display_size \
+			and _screen._campaign_hover_fill.visible and _screen._campaign_hover_label_panel.visible:
+		return
+	_hover_display_size = display_size
 	_screen._campaign_hover_section = section
 	_screen._campaign_hover_fill.visible = true
-	_screen._campaign_hover_fill.texture = load(str(room.get("mask", ""))) as Texture2D
+	_screen._campaign_hover_fill.texture = _hover_texture(str(room.get("mask", "")))
 	var room_rect: Rect2 = room.get("rect", Rect2())
 	var bg_size: Vector2 = _get_campaign_background_display_size()
 	_screen._campaign_hover_label.text = section
@@ -351,7 +335,7 @@ func _tutorial_highlighted_room_section() -> String:
 	return section
 
 func _room_mask_path(section: String) -> String:
-	for room in CampaignRoomDefs.rooms():
+	for room in ROOMS:
 		if str(room.get("section", "")) == section:
 			return str(room.get("mask", ""))
 	return ""

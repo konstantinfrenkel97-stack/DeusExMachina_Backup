@@ -53,6 +53,9 @@ func _ready() -> void:
 	body_label.bbcode_enabled = true
 	_update_location_background()
 	_prepare_layout()
+	CampaignState.god_state_changed.connect(_queue_hero_bars_refresh)
+	CampaignState.roster_changed.connect(_queue_hero_bars_refresh)
+	MissionState.hero_majesty_changed.connect(_queue_hero_bars_refresh)
 	_build_mission_heroes_row()
 	# Бой (последний в миссии) только что решил её исход — сразу показываем экран
 	# победы/поражения вместо обычной сцены (см. battle_scene.gd::_return_to_mission_
@@ -168,7 +171,19 @@ func _build_mission_heroes_row() -> void:
 		_heroes_row.add_child(hero_box)
 	_refresh_mission_hero_bars()
 
-func _process(_delta: float) -> void:
+## Полоски HP/величия отряда обновляются по сигналам, а не каждый кадр: каждое чтение
+## максимума HP грузит CharacterResource с duplicate(true). Несколько сигналов подряд
+## (например, урон всему отряду) сливаются в одно обновление в конце кадра.
+var _hero_bars_refresh_queued := false
+
+func _queue_hero_bars_refresh(_path: String = "") -> void:
+	if _hero_bars_refresh_queued:
+		return
+	_hero_bars_refresh_queued = true
+	_flush_hero_bars_refresh.call_deferred()
+
+func _flush_hero_bars_refresh() -> void:
+	_hero_bars_refresh_queued = false
 	_refresh_mission_hero_bars()
 
 func _make_mission_hp_bar() -> ProgressBar:

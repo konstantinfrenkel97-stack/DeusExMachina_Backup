@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b68kicpvtl3bx"
+path="res://.godot/imported/Campaign_Rooms_Hitmap.png-e5e670b4c7e9e437c76ef2b36923a5b7.image"
+
+[deps]
+
+source_file="res://Background/Campaign_Rooms_Hitmap.png"
+dest_files=["res://.godot/imported/Campaign_Rooms_Hitmap.png-e5e670b4c7e9e437c76ef2b36923a5b7.image"]
+
+[params]
+

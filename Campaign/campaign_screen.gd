@@ -166,7 +166,6 @@ var _campaign_bottom_bar: ColorRect
 var _help_button: Button
 var _campaign_pages_label: Label
 var _campaign_hover_section: String = ""
-var _campaign_room_mask_images: Dictionary = {}
 ## Обучающая система: постоянно мигающий силуэт единственно доступной сейчас
 ## комнаты (см. _tutorial_locked_room_section()/_update_tutorial_room_highlight()),
 ## и счётчик открытых сейчас TutorialHint-подсказок (блокирует клики по комнатам,
@@ -471,8 +470,20 @@ func _notification(what: int) -> void:
 		_map._layout_campaign_map.call_deferred()
 
 
+## Наведение на комнаты пересчитывается, только когда что-то поменялось: курсор сдвинулся,
+## под ним сменился элемент интерфейса или открылся/закрылся оверлей (тогда подсветка
+## гаснет и без движения мыши). В покое кадр стоит несколько сравнений.
+var _hover_key: Array = []
+
 func _process(_delta: float) -> void:
-	_map._update_campaign_hover(get_viewport().get_mouse_position())
+	var viewport := get_viewport()
+	var hovered := viewport.gui_get_hovered_control()
+	var key: Array = [viewport.get_mouse_position(), viewport.get_visible_rect().size,
+		hovered.get_instance_id() if hovered != null else 0, _map._campaign_room_input_is_blocked()]
+	if key == _hover_key:
+		return
+	_hover_key = key
+	_map._update_campaign_hover(key[0])
 
 
 ## Кнопка-раздел кампании (Ворота, Колодец памяти, и т.д.).

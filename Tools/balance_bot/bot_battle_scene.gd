@@ -65,10 +65,6 @@ func install_bot_modules(policy, max_rounds: int, log_enabled: bool) -> void:
 	_spells = BotSpells.new(self)
 
 
-func _process(_delta: float) -> void:
-	pass
-
-
 func _log_combat(message: String):
 	if bot_log_enabled:
 		bot_log.append(message)

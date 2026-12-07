@@ -295,20 +295,6 @@ func _set_status(text: String):
 	if status_label:
 		status_label.text = text
 
-var _marks_signature := ""
-
-func _process(_delta: float) -> void:
-	# Гарантированная синхронизация иконок марок: перерисовка при любом изменении
-	# (установка/удаление/истечение/перезапись) независимо от точки вызова.
-	if marks == null:
-		return
-	var sig := ""
-	for m in marks.position_marks:
-		sig += "%s:%d:%d;%s" % [str(m.get("team", "")), int(m.get("position", -1)), int(m.get("rounds_left", 0)), str(m.get("icon", null).resource_path if m.get("icon", null) != null else "")]
-	if sig != _marks_signature:
-		_marks_signature = sig
-		_hud.update_marks_display()
-
 ## Сокращает имя юнита до 12 символов (для компактной полосы очереди ходов).
 func _short_unit_name(full_name: String) -> String:
 	if full_name.length() > 12:

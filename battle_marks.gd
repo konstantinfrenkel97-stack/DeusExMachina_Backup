@@ -77,6 +77,7 @@ func add_position_mark(mark: Dictionary) -> void:
 		if m.get("team", "") == team and m.get("position", -1) == pos:
 			position_marks.remove_at(i)
 	position_marks.append(mark)
+	_scene.events.marks_changed.emit()
 
 
 func get_unit_at_mark(mark: Dictionary) -> Combatant:
@@ -246,6 +247,9 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 
 
 func tick() -> void:
+	if not position_marks.is_empty():
+		# Счётчики раундов на иконках меняются — перерисовать.
+		_scene.events.marks_changed.emit()
 	var i = 0
 	while i < position_marks.size():
 		var mark = position_marks[i]
@@ -269,6 +273,7 @@ func trigger_once_for_caster(caster: Combatant) -> void:
 				_scene.events.add_log("⚑ Одноразовая марка срабатывает на позиции %d!" % (mark["position"] + 1))
 				apply_mark_to_unit(mark, target)
 			position_marks.remove_at(i)
+			_scene.events.marks_changed.emit()
 		else:
 			i += 1
 

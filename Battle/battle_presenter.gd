@@ -15,7 +15,7 @@ func _init(owner_scene: BattleScene) -> void:
 func connect_to(events: BattleEvents) -> void:
 	events.log_line.connect(_scene._log_combat)
 	events.visuals_changed.connect(func(): _scene._field.update_all_visuals())
-	events.marks_changed.connect(func(): _scene._hud.update_marks_display())
+	events.marks_changed.connect(_queue_marks_refresh)
 	events.turn_order_changed.connect(func(): _scene._hud.update_turn_order_display())
 	events.active_highlight_changed.connect(func(): _scene._field.update_active_highlight())
 	events.ability_banner.connect(func(ability_name: String): _scene._hud.show_ability_banner(ability_name))
@@ -31,6 +31,22 @@ func connect_to(events: BattleEvents) -> void:
 	events.player_turn_started.connect(func(unit: Combatant): _scene._hud.show_player_interface(unit))
 	events.unit_info_cleared.connect(func(): _scene._info.clear_pinned_unit_info())
 	events.targeting_cleared.connect(_on_targeting_cleared)
+
+## Иконки марок перерисовываются один раз в конце кадра, сколько бы изменений марок
+## ни случилось за действие (раньше — сравнение «подписи» всех марок каждый кадр).
+## Все изменения position_marks идут через BattleMarks и сообщают marks_changed.
+var _marks_refresh_queued := false
+
+func _queue_marks_refresh() -> void:
+	if _marks_refresh_queued:
+		return
+	_marks_refresh_queued = true
+	_flush_marks_refresh.call_deferred()
+
+func _flush_marks_refresh() -> void:
+	_marks_refresh_queued = false
+	if is_instance_valid(_scene) and _scene.is_inside_tree():
+		_scene._hud.update_marks_display()
 
 func _on_unit_spawned(unit: Combatant, position_node: String, is_hero_side: bool, index: int) -> void:
 	if not _scene.has_node(position_node):

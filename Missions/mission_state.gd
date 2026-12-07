@@ -20,6 +20,9 @@ var last_completed_mission_path: String = ""
 ## Тем же приёмом, что last_completed_mission_path — намеренно НЕ сбрасывается в
 ## clear_mission_run(), читается и сбрасывается экраном кампании.
 var pending_campaign_dialogue_path: String = ""
+## Величие героя в текущей миссии изменилось (path == "" — сброшено у всех).
+signal hero_majesty_changed(hero_path: String)
+
 var hero_majesty: Dictionary = {}
 var granted_rewards: Array[Dictionary] = []
 ## Одноразовая скидка сложности для СЛЕДУЮЩЕЙ проверки характеристики в миссии.
@@ -66,6 +69,7 @@ func start_mission(mission_res: MissionResource, heroes: Array[String]) -> bool:
 		var clean_path: String = str(hero_path).strip_edges()
 		if clean_path != "":
 			hero_majesty[clean_path] = 0
+	hero_majesty_changed.emit("")
 	requested_mission_path = mission_res.resource_path
 	return current_scene != null
 
@@ -98,6 +102,7 @@ func set_hero_majesty(hero_path: String, value: int) -> void:
 	if clean_path == "":
 		return
 	hero_majesty[clean_path] = clampi(value, 0, 100)
+	hero_majesty_changed.emit(clean_path)
 
 func add_hero_majesty(hero_path: String, delta: int) -> void:
 	set_hero_majesty(hero_path, get_hero_majesty(hero_path) + delta)

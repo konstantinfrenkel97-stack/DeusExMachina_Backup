@@ -257,6 +257,7 @@ func add_permanent_god_max_hp_bonus(god_path: String, amount: int) -> void:
 	if clean_path == "" or amount == 0:
 		return
 	permanent_god_max_hp_bonus[clean_path] = int(permanent_god_max_hp_bonus.get(clean_path, 0)) + amount
+	god_state_changed.emit(clean_path)
 
 ## Постоянные (на весь остаток игры) баффы произвольного стата конкретному богу по его
 ## resource_path — напр. {"res://Gods/Zeus/zeus.tres": [BuffEntry(DAMAGE,+5,-1), ...]}.
