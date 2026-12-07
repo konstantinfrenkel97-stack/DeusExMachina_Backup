@@ -7,6 +7,9 @@ class_name BattleField
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -21,7 +24,7 @@ func _create_visual(combatant: Combatant, path: String, visuals_array: Array, in
 	visuals_array[index] = vis
 
 func _apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
-	var team = _scene.heroes_team if is_hero else _scene.enemies_team
+	var team = _state.heroes_team if is_hero else _state.enemies_team
 	var members = _get_living_team_members(team)
 	var idx = members.find(target)
 	if idx < 0:
@@ -47,7 +50,7 @@ func _apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	_apply_member_order_to_team(team, members)
 	target.check_stance_interruption("move", target.position_index)
 	# Посейдон: «Штиль» — при движении противника 70% урона
-	for enemy in _scene.heroes_team + _scene.enemies_team:
+	for enemy in _state.heroes_team + _state.enemies_team:
 		if enemy != null and enemy.current_hp > 0 and enemy != target:
 			if enemy.active_stance != null and enemy.active_stance.stance_effect_type == "poseidon_calm":
 				var _is_enemy_of_mover = (enemy.is_enemy != target.is_enemy)
@@ -59,7 +62,7 @@ func _apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 						if target.current_hp <= 0:
 							_scene._log_combat("  → %s повержен Штилем!" % target.unit_name)
 							_scene._unit_events._on_unit_killed(target)
-							_compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
+							_compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 							_scene._outcome._check_battle_end()
 						break
 	_scene.marks.check_on_move(target)
@@ -128,7 +131,7 @@ func _on_unit_moved(target: Combatant):
 		target.apply_stat_change("crit", 10)
 		target.active_effects.append({"stat": "crit", "value": 10, "duration": 1, "effect_id": "merwarrior_move_luck", "source_ability": "Пассивка Русала"})
 	# Тритон: когда враг двигается — -10 брони на 1 ход
-	var _tr_team = _scene.enemies_team if not target.is_enemy else _scene.heroes_team
+	var _tr_team = _state.enemies_team if not target.is_enemy else _state.heroes_team
 	for _triton in _tr_team:
 		if _triton and _triton.current_hp > 0 and _triton.special_effect_type == "triton_enemy_move_armor":
 			target.apply_stat_change("armor", -10)
@@ -146,7 +149,7 @@ func _on_unit_moved(target: Combatant):
 					_scene._log_combat("  → %s повержен!" % target.unit_name)
 					target.killed_by = _wc_u
 					_scene._unit_events._on_unit_killed(target)
-					var _wc_team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
+					var _wc_team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
 					_compact_team(_wc_team)
 					_scene._passives._apply_kappa_auras()
 			break
@@ -154,7 +157,7 @@ func _on_unit_moved(target: Combatant):
 ## Морская ведьма: «Водоворот» — разворот позиций противников (1↔4, 2↔3), считается 4 перемещениями для локации.
 func _swap_enemy_positions(caster: Combatant) -> Array[String]:
 	var lines: Array[String] = []
-	var team = _scene.heroes_team if caster.is_enemy else _scene.enemies_team
+	var team = _state.heroes_team if caster.is_enemy else _state.enemies_team
 	var members = _get_living_team_members(team)
 	if members.size() < 2:
 		return lines
@@ -189,8 +192,8 @@ func _update_all_visuals():
 	_scene._hud._update_marks_display()
 	# Доступность способностей зависит от текущей позиции/величия — обновляем
 	# кнопки активного бога при любом изменении (движение заклинанием и т.п.).
-	if _scene.waiting_for_player and _scene.active_unit != null:
-		_scene._hud._refresh_ability_buttons_availability(_scene.active_unit)
+	if _scene.waiting_for_player and _state.active_unit != null:
+		_scene._hud._refresh_ability_buttons_availability(_state.active_unit)
 
 ## Подсветка HP-бара юнита, чей сейчас ход (снимает подсветку с остальных).
 func _sync_status_bar_positions() -> void:
@@ -202,7 +205,7 @@ func _sync_status_bar_positions() -> void:
 func _update_active_highlight():
 	for v in _scene.hero_visuals + _scene.enemy_visuals:
 		if v:
-			v.set_active(v.data != null and v.data == _scene.active_unit)
+			v.set_active(v.data != null and v.data == _state.active_unit)
 	# Обновляем полосу очереди ходов (текущий ходящий подсвечивается).
 	_scene._hud._update_turn_order_display()
 
@@ -213,8 +216,8 @@ func _sync_visual_positions():
 	var placed_heroes: Dictionary = {}
 	var placed_enemies: Dictionary = {}
 	for i in range(4):
-		if _scene.heroes_team[i]:
-			var u = _scene.heroes_team[i]
+		if _state.heroes_team[i]:
+			var u = _state.heroes_team[i]
 			if not placed_heroes.has(u):
 				placed_heroes[u] = true
 				var vis = _find_visual_for_unit(u, _scene.hero_visuals)
@@ -222,8 +225,8 @@ func _sync_visual_positions():
 				# Герои идут справа налево: центр между этим и следующим слотом = -70px.
 				if u.is_large:
 					vis.position = Vector2(-70, 0)
-		if _scene.enemies_team[i]:
-			var u = _scene.enemies_team[i]
+		if _state.enemies_team[i]:
+			var u = _state.enemies_team[i]
 			if not placed_enemies.has(u):
 				placed_enemies[u] = true
 				var vis = _find_visual_for_unit(u, _scene.enemy_visuals)

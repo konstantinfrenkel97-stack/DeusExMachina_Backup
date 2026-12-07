@@ -7,6 +7,9 @@ class_name BattlePassives
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -15,7 +18,7 @@ func _init(owner_scene: BattleScene) -> void:
 ## Вызывается в начале каждого хода и после перемещений.
 func _apply_kappa_auras():
 	# Сначала сбрасываем все ауры Каппы (они пересчитываются каждый раз)
-	for unit in _scene.heroes_team + _scene.enemies_team:
+	for unit in _state.heroes_team + _state.enemies_team:
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
@@ -29,7 +32,7 @@ func _apply_kappa_auras():
 				i += 1
 	
 	# Накладываем заново от живых Каппа-юнитов
-	for team in [_scene.heroes_team, _scene.enemies_team]:
+	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
@@ -55,7 +58,7 @@ func _apply_kappa_auras():
 ## Сирена: +10 уклонения за каждого живого союзника (пересчитывается)
 func _apply_siren_evasion_auras():
 	# Сначала снимаем старые ауры Сирены
-	for unit in _scene.heroes_team + _scene.enemies_team:
+	for unit in _state.heroes_team + _state.enemies_team:
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
@@ -68,7 +71,7 @@ func _apply_siren_evasion_auras():
 				i += 1
 	
 	# Накладываем заново от живых Сирен
-	for team in [_scene.heroes_team, _scene.enemies_team]:
+	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
@@ -89,7 +92,7 @@ func _apply_siren_evasion_auras():
 ## Наставник: все союзники получают +15 точности, пока Наставник жив (пересчитывается)
 func _apply_mentor_accuracy_auras():
 	# Сначала снимаем старые ауры Наставника
-	for unit in _scene.heroes_team + _scene.enemies_team:
+	for unit in _state.heroes_team + _state.enemies_team:
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
@@ -101,7 +104,7 @@ func _apply_mentor_accuracy_auras():
 			else:
 				i += 1
 	# Накладываем заново от живых Наставников
-	for team in [_scene.heroes_team, _scene.enemies_team]:
+	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
@@ -115,7 +118,7 @@ func _apply_mentor_accuracy_auras():
 func _trigger_centaur_suppressive_fire(active_unit: Combatant):
 	if active_unit == null or active_unit.current_hp <= 0:
 		return
-	var foe_team = _scene.heroes_team if active_unit.is_enemy else _scene.enemies_team
+	var foe_team = _state.heroes_team if active_unit.is_enemy else _state.enemies_team
 	for foe in foe_team:
 		if foe == null or foe.current_hp <= 0 or foe.active_stance == null:
 			continue
@@ -132,7 +135,7 @@ func _trigger_centaur_suppressive_fire(active_unit: Combatant):
 				if active_unit.current_hp <= 0:
 					_scene.events.add_log("  → %s повержен (%s)!" % [active_unit.unit_name, _sf_name])
 					_scene._unit_events._on_unit_killed(active_unit)
-					var _sf_team = _scene.heroes_team if active_unit.is_enemy == false else _scene.enemies_team
+					var _sf_team = _state.heroes_team if active_unit.is_enemy == false else _state.enemies_team
 					_scene._field._compact_team(_sf_team)
 					_apply_kappa_auras()
 			break  # срабатывает только один Кентавр за ход
@@ -143,7 +146,7 @@ func _trigger_centaur_suppressive_fire(active_unit: Combatant):
 func _trigger_oboroten_ambush(active_unit: Combatant):
 	if active_unit == null or active_unit.current_hp <= 0:
 		return
-	var foe_team = _scene.heroes_team if active_unit.is_enemy else _scene.enemies_team
+	var foe_team = _state.heroes_team if active_unit.is_enemy else _state.enemies_team
 	for foe in foe_team:
 		if foe == null or foe.current_hp <= 0 or foe.active_stance == null:
 			continue
@@ -156,7 +159,7 @@ func _trigger_oboroten_ambush(active_unit: Combatant):
 				if active_unit.current_hp <= 0:
 					_scene.events.add_log("  → %s повержен засадой оборотня!" % active_unit.unit_name)
 					_scene._unit_events._on_unit_killed(active_unit)
-					var _oa_team = _scene.heroes_team if not active_unit.is_enemy else _scene.enemies_team
+					var _oa_team = _state.heroes_team if not active_unit.is_enemy else _state.enemies_team
 					_scene._field._compact_team(_oa_team)
 					_apply_kappa_auras()
 			foe.break_stance()
@@ -167,7 +170,7 @@ func _trigger_oboroten_ambush(active_unit: Combatant):
 ## они превращаются на 2-м раунде, на 1 ход раньше обычных новичков (см. вызов ниже).
 func _apply_novice_transformation(target_type: String = "novice_transformation"):
 	var _nt_log: Array[String] = []
-	for team in [_scene.heroes_team, _scene.enemies_team]:
+	for team in [_state.heroes_team, _state.enemies_team]:
 		for i in range(team.size()):
 			var unit = team[i]
 			if unit == null or unit.current_hp <= 0:
@@ -215,7 +218,7 @@ func _apply_novice_transformation(target_type: String = "novice_transformation")
 
 ## Оборотень: начиная с 3-го раунда получает +30 уклонения, +30 удачи, +30 урона (единоразово, до конца боя)
 func _apply_oboroten_round3_power():
-	for team in [_scene.heroes_team, _scene.enemies_team]:
+	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
@@ -240,7 +243,7 @@ func _apply_oboroten_round3_power():
 #  ПРИЗЫВ ВАЛУНА (Туннели — Шаман)
 # ══════════════════════════════════════════════
 func _summon_boulder(summoner: Combatant, log_lines: Array):
-	var team = _scene.enemies_team if summoner.is_enemy else _scene.heroes_team
+	var team = _state.enemies_team if summoner.is_enemy else _state.heroes_team
 	var pos_prefix = "EnemyPositions" if summoner.is_enemy else "HeroPositions"
 	var empty_pos = -1
 	for i in range(4):
@@ -277,7 +280,7 @@ func _summon_boulder(summoner: Combatant, log_lines: Array):
 func _summon_beautiful_stone_boulder() -> void:
 	var empty_pos = -1
 	for i in range(4):
-		if _scene.heroes_team[i] == null:
+		if _state.heroes_team[i] == null:
 			empty_pos = i
 			break
 	if empty_pos == -1:
@@ -290,7 +293,7 @@ func _summon_beautiful_stone_boulder() -> void:
 	var boulder = Combatant.new(res)
 	boulder.is_enemy = false
 	boulder.position_index = empty_pos
-	_scene.heroes_team[empty_pos] = boulder
+	_state.heroes_team[empty_pos] = boulder
 	boulder.damage_taken.connect(_scene._unit_events._on_unit_damaged.bind(boulder))
 	boulder.died.connect(_scene._unit_events._on_unit_died.bind(boulder))
 	boulder.phoenix_feather_shield_triggered.connect(_scene._unit_events._on_phoenix_shield_triggered.bind(boulder))
@@ -309,7 +312,7 @@ func _summon_beautiful_stone_boulder() -> void:
 # ══════════════════════════════════════════════
 
 func _trigger_thunder_wrath(attacker: Combatant):
-	var enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
 		return
 	_scene.events.add_log("⚡ %s обрушивает Гнев Бога Грома — 5 ударов!" % attacker.unit_name)
@@ -317,7 +320,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 	for i in range(5):
 		if _scene._outcome._check_battle_end():
 			return
-		enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
+		enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
 		if enemies.is_empty():
 			break
 		var target: Combatant = enemies[randi() % enemies.size()]
@@ -340,7 +343,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
+			var team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
 			_scene._field._compact_team(team)
 		_scene.events.visuals_changed.emit()
 		if i < 4:
@@ -348,7 +351,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 	_scene.events.visuals_changed.emit()
 
 func _trigger_indigo_hunt_stance(attacker: Combatant):
-	var enemies = _scene._field._get_living_team_members(_scene.heroes_team)  # attacker is enemy
+	var enemies = _scene._field._get_living_team_members(_state.heroes_team)  # attacker is enemy
 	if enemies.is_empty():
 		return
 	
@@ -377,7 +380,7 @@ func _trigger_indigo_hunt_stance(attacker: Combatant):
 	if target.current_hp <= 0:
 		_scene.events.add_log("  → %s повержен!" % target.unit_name)
 		_scene._unit_events._on_unit_killed(target)
-		var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
+		var team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
 		_scene._field._compact_team(team)
 	_scene.events.visuals_changed.emit()
 
@@ -404,7 +407,7 @@ func _remove_indigo_trail_buffs(unit: Combatant, log_lines: Array):
 ## Флибустьер: стойка «Я знаю, что делаю» — 2 удара по случайным врагам
 ## с использованием параметров стойки (damage_modifier). Не промахивается.
 func _trigger_filibuster_double_hit(attacker: Combatant):
-	var enemies = _scene._field._get_living_team_members(_scene.heroes_team)  # attacker is enemy
+	var enemies = _scene._field._get_living_team_members(_state.heroes_team)  # attacker is enemy
 	if enemies.is_empty():
 		return
 	var stance = attacker.active_stance
@@ -412,7 +415,7 @@ func _trigger_filibuster_double_hit(attacker: Combatant):
 	for i in range(2):
 		if _scene._outcome._check_battle_end():
 			return
-		enemies = _scene._field._get_living_team_members(_scene.heroes_team)
+		enemies = _scene._field._get_living_team_members(_state.heroes_team)
 		if enemies.is_empty():
 			break
 		var target: Combatant = enemies[randi() % enemies.size()]
@@ -429,14 +432,14 @@ func _trigger_filibuster_double_hit(attacker: Combatant):
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team
+			var team = _state.heroes_team
 			_scene._field._compact_team(team)
 	_scene.events.visuals_changed.emit()
 
 ## Матрос с бомбой: стойка «Бомбардировка» — 4 удара по случайным врагам
 ## с использованием параметров стойки (damage_modifier = 0.5).
 func _trigger_bombardment_stance(attacker: Combatant):
-	var enemies = _scene._field._get_living_team_members(_scene.heroes_team)  # attacker is enemy
+	var enemies = _scene._field._get_living_team_members(_state.heroes_team)  # attacker is enemy
 	if enemies.is_empty():
 		return
 	var stance = attacker.active_stance
@@ -444,7 +447,7 @@ func _trigger_bombardment_stance(attacker: Combatant):
 	for i in range(4):
 		if _scene._outcome._check_battle_end():
 			return
-		enemies = _scene._field._get_living_team_members(_scene.heroes_team)
+		enemies = _scene._field._get_living_team_members(_state.heroes_team)
 		if enemies.is_empty():
 			break
 		var target: Combatant = enemies[randi() % enemies.size()]
@@ -461,14 +464,14 @@ func _trigger_bombardment_stance(attacker: Combatant):
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team
+			var team = _state.heroes_team
 			_scene._field._compact_team(team)
 	_scene.events.visuals_changed.emit()
 
 func _redirect_majesty_to_set_true_king(unit: Combatant, amount: int, log_lines: Array) -> bool:
 	if unit == null or amount <= 0 or unit.current_hp <= 0 or unit.is_enemy:
 		return false
-	var team = _scene.heroes_team if not unit.is_enemy else _scene.enemies_team
+	var team = _state.heroes_team if not unit.is_enemy else _state.enemies_team
 	for set_unit in team:
 		if set_unit == null or set_unit == unit or set_unit.current_hp <= 0:
 			continue
@@ -490,7 +493,7 @@ func _redirect_majesty_to_set_true_king(unit: Combatant, amount: int, log_lines:
 ## duration=-1 (навсегда, без снятия при разрыве стойки) — теперь они честно живут 1 ход
 ## и обновляются заново, пока стойка держится, а без обновления сами истекают.
 func _refresh_odin_foresight_aura(attacker: Combatant) -> void:
-	var _team = _scene.heroes_team if not attacker.is_enemy else _scene.enemies_team
+	var _team = _state.heroes_team if not attacker.is_enemy else _state.enemies_team
 	var _fe_duration = _scene._abilities._compute_effect_duration(attacker, attacker, 1, false)
 	for ally in _team:
 		if ally == null or ally.current_hp <= 0:
@@ -521,7 +524,7 @@ func _trigger_loki_ragnarok(attacker: Combatant):
 	var _rg_duration = _scene._abilities._compute_effect_duration(attacker, attacker, 1, false)
 	attacker.active_effects.append({"stat": "crit_modifier", "value": _rg_cur, "duration": _rg_duration, "effect_id": "loki_ragnarok_crit", "source_ability": "Рагнарек"})
 	_scene.events.add_log("🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%." % [int(_rg_cur * 100), int(attacker.crit_chance * 100)])
-	var enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
 		_scene.events.add_log("🔥 [Локи] Рагнарек! Двойной крит, но целей нет.")
 		return
@@ -541,7 +544,7 @@ func _trigger_loki_ragnarok(attacker: Combatant):
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
+			var team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
 			_scene._field._compact_team(team)
 	_scene.events.visuals_changed.emit()
 
@@ -580,13 +583,13 @@ func _trigger_ra_sun_glory(unit: Combatant):
 	if not unit.is_large:
 		_scene._field._apply_shift_effect(unit, 2, _scene._is_player_hero(unit))
 	# +10 уклонения себе и всем живым союзникам на 2 хода
-	var team = _scene.enemies_team if unit.is_enemy else _scene.heroes_team
+	var team = _state.enemies_team if unit.is_enemy else _state.heroes_team
 	for ally in team:
 		if ally and ally.current_hp > 0:
 			ally.apply_stat_change("evasion", 10)
 			ally.active_effects.append({"stat": "evasion", "value": 10, "duration": 2, "effect_id": "ra_sun_glory_evasion", "source_ability": "Слава солнцу"})
 	# Урон Пустыни по врагам удваивается, пока благословение активно
-	_scene._ra_sun_glory_active = true
+	_state.ra_sun_glory_active = true
 	_scene.events.add_log("☀️ [Жрец Ра] %s: Слава солнцу! Союзники +10 уклонения, урон Пустыни по врагам удвоен." % unit.unit_name)
 	_scene.events.visuals_changed.emit()
 
@@ -607,7 +610,7 @@ func _trigger_sphinx_statue_form(unit: Combatant):
 func _trigger_scarab_bury_in_sand(unit: Combatant):
 	unit.apply_stat_change("evasion", 40)
 	unit.active_effects.append({"stat": "evasion", "value": 40, "duration": 1, "effect_id": "scarab_bury_evasion", "source_ability": "Зарыться в песок"})
-	var enemy_side = _scene.enemies_team if _scene._is_player_hero(unit) else _scene.heroes_team
+	var enemy_side = _state.enemies_team if _scene._is_player_hero(unit) else _state.heroes_team
 	var live = _scene._field._get_living_team_members(enemy_side)
 	if not live.is_empty():
 		var target = live[randi() % live.size()]
@@ -673,7 +676,7 @@ func _resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Arr
 
 ## Красный Они: «Пламенный дождь» — 5 огненных ударов по случайным врагам (0.3x урон каждый).
 func _trigger_oni_flaming_rain(unit: Combatant):
-	var enemy_side = _scene.enemies_team if _scene._is_player_hero(unit) else _scene.heroes_team
+	var enemy_side = _state.enemies_team if _scene._is_player_hero(unit) else _state.heroes_team
 	var mult = unit.active_stance.damage_modifier if unit.active_stance != null else 0.3
 	_scene.events.add_log("🌧️ [Они] Пламенный дождь! 5 огненных ударов по случайным врагам.")
 	for i in range(5):
@@ -698,7 +701,7 @@ func _trigger_oni_flaming_rain(unit: Combatant):
 
 ## Атакующий титан: «Рождённый для битвы» — следующим ходом 80% урона по позициям 1-2 врагов.
 func _trigger_titan_born_to_battle(unit: Combatant):
-	var enemy_team = _scene.enemies_team if _scene._is_player_hero(unit) else _scene.heroes_team
+	var enemy_team = _state.enemies_team if _scene._is_player_hero(unit) else _state.heroes_team
 	var targets = []
 	for t in enemy_team:
 		if t and t.current_hp > 0 and (t.position_index == 0 or t.position_index == 1):
@@ -744,7 +747,7 @@ func _should_trigger_thor_hammer_of_lightning(attacker: Combatant, ability: Abil
 	return ability.target_type == "Enemy" or ability.target_type == "All_Enemies"
 
 func _trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[String]) -> void:
-	var enemy_team: Array = _scene.enemies_team if not attacker.is_enemy else _scene.heroes_team
+	var enemy_team: Array = _state.enemies_team if not attacker.is_enemy else _state.heroes_team
 	var pure_damage: int = maxi(1, int(attacker.damage * 0.05))
 	# Один звук молнии на весь проц (не на каждого врага), но вспышка — на КАЖДОМ
 	# враге, все одновременно (без паузы между ними, в отличие от Гнева Бога Грома).
@@ -777,14 +780,14 @@ func _trigger_storm_marks(attacker: Combatant):
 			mark_count += 1
 	if mark_count == 0:
 		return
-	var enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
 		return
 	_scene.events.add_log("⛈ Вечная буря Зевса — %d удар(ов) молнией!" % mark_count)
 	for i in range(mark_count):
 		if _scene._outcome._check_battle_end():
 			return
-		enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
+		enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
 		if enemies.is_empty():
 			break
 		var target: Combatant = enemies[randi() % enemies.size()]
@@ -803,7 +806,7 @@ func _trigger_storm_marks(attacker: Combatant):
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
+			var team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
 			_scene._field._compact_team(team)
 		_scene.events.visuals_changed.emit()
 		# Та же пауза между ударами, что и у Гнева Бога Грома (THUNDER_WRATH_HIT_GAP_SEC) —
@@ -818,7 +821,7 @@ func _trigger_storm_marks(attacker: Combatant):
 
 ## Валькирии: распространение баффа на противоположный тип валькирий.
 func _propagate_valkyrie_buff(source: Combatant, source_type: String, target_type: String, stat: String, value: int, duration: int, log_lines: Array):
-	var team = _scene.enemies_team if source.is_enemy else _scene.heroes_team
+	var team = _state.enemies_team if source.is_enemy else _state.heroes_team
 	for v in team:
 		if v and v.current_hp > 0 and v != source and v.special_effect_type == target_type:
 			v.apply_stat_change(stat, value)
@@ -831,58 +834,58 @@ func _propagate_valkyrie_buff(source: Combatant, source_type: String, target_typ
 ## _check_pegasus_ally_buff перенесена в battle_effects.gd (см. effects._check_pegasus_ally_buff()).
 
 func _refresh_passive_auras_for_all_units() -> void:
-	for unit in _scene.heroes_team + _scene.enemies_team:
+	for unit in _state.heroes_team + _state.enemies_team:
 		if unit != null:
 			unit.refresh_passive_auras()
 	_sync_kraken_passive()
 
 func _orochi_alive_on_field() -> bool:
-	for e in _scene.enemies_team:
+	for e in _state.enemies_team:
 		if e != null and e.current_hp > 0 and e.special_effect_type == "orochi_shared_shields":
 			return true
 	return false
 
 ## В начале боя, если у врагов есть Орочи, пул щитов смерти = 8 (это и максимум).
 func _init_orochi_pool() -> void:
-	for e in _scene.enemies_team:
+	for e in _state.enemies_team:
 		if e != null and e.special_effect_type == "orochi_shared_shields":
 			_set_orochi_shields(BattleScene.OROCHI_MAX_SHIELDS)
 			return
 
 func _set_orochi_shields(value: int) -> void:
-	_scene._orochi_death_shields = clampi(value, 0, BattleScene.OROCHI_MAX_SHIELDS)
+	_state.orochi_death_shields = clampi(value, 0, BattleScene.OROCHI_MAX_SHIELDS)
 	var seen: Dictionary = {}
-	for e in _scene.enemies_team:
+	for e in _state.enemies_team:
 		if e == null or seen.has(e) or e.special_effect_type != "orochi_shared_shields":
 			continue
 		seen[e] = true
-		e.set_meta("orochi_shields", _scene._orochi_death_shields)
+		e.set_meta("orochi_shields", _state.orochi_death_shields)
 		_scene.effects._remove_effect_id(e, "orochi_death_shields")
-		e.active_effects.append({"stat": "trigger_marker", "value": _scene._orochi_death_shields, "duration": -1, "effect_id": "orochi_death_shields", "source_ability": "Щиты смерти", "dispellable": false})
+		e.active_effects.append({"stat": "trigger_marker", "value": _state.orochi_death_shields, "duration": -1, "effect_id": "orochi_death_shields", "source_ability": "Щиты смерти", "dispellable": false})
 
 ## Обработчик Combatant.shared_death_shield_provider: смертельный урон союзнику Орочи тратит
 ## один общий щит — юнит восстанавливает полное HP и теряет накопленное величие.
 func _try_shared_death_shield(unit: Combatant) -> bool:
-	if unit == null or not unit.is_enemy or _scene._orochi_death_shields <= 0:
+	if unit == null or not unit.is_enemy or _state.orochi_death_shields <= 0:
 		return false
 	if unit.special_effect_type != "orochi_shared_shields" and not _orochi_alive_on_field():
 		return false
-	_set_orochi_shields(_scene._orochi_death_shields - 1)
+	_set_orochi_shields(_state.orochi_death_shields - 1)
 	unit.current_hp = unit.max_hp
 	var _lost_majesty: int = unit.current_majesty
 	unit.current_majesty = 0
-	_scene.events.add_log("🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d." % [unit.unit_name, unit.current_hp, _lost_majesty, _scene._orochi_death_shields])
+	_scene.events.add_log("🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d." % [unit.unit_name, unit.current_hp, _lost_majesty, _state.orochi_death_shields])
 	_scene.events.visuals_changed.emit()
 	return true
 
 # ═══ Кракен: +20 брони и уклонения за каждого живого союзника ═══
 func _sync_kraken_passive() -> void:
 	var seen: Dictionary = {}
-	for unit in _scene.enemies_team + _scene.heroes_team:
+	for unit in _state.enemies_team + _state.heroes_team:
 		if unit == null or seen.has(unit) or unit.special_effect_type != "kraken_stats_per_ally":
 			continue
 		seen[unit] = true
-		var team: Array = _scene.enemies_team if unit.is_enemy else _scene.heroes_team
+		var team: Array = _state.enemies_team if unit.is_enemy else _state.heroes_team
 		var counted: Dictionary = {}
 		var allies := 0
 		if unit.current_hp > 0:
@@ -905,7 +908,7 @@ func _sync_kraken_passive() -> void:
 
 ## Живые щупальца кракена в команде этого юнита.
 func _living_tentacles(of_unit: Combatant) -> Array:
-	var team: Array = _scene.enemies_team if of_unit.is_enemy else _scene.heroes_team
+	var team: Array = _state.enemies_team if of_unit.is_enemy else _state.heroes_team
 	var out: Array = []
 	for u in team:
 		if u != null and u.current_hp > 0 and u.special_effect_type == "kraken_tentacle" and not out.has(u):
@@ -936,7 +939,7 @@ func _trigger_poseidon_heal(unit: Combatant):
 
 ## Медуза: при оглушении любого юнита — лечится на 15% HP.
 func _notify_stun_applied(stunned_unit: Combatant):
-	for team in [_scene.heroes_team, _scene.enemies_team]:
+	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
 			if unit and unit.current_hp > 0 and unit.special_effect_type == "medusa_stun_heal":
 				var heal_amount = int(unit.max_hp * 0.15)
@@ -963,7 +966,7 @@ func _lava_boar_thorns_percent(unit: Combatant) -> int:
 func _snapshot_active_effects() -> Array:
 	var snapshot: Array = []
 	var seen_units: Dictionary = {}
-	for unit in _scene.heroes_team + _scene.enemies_team:
+	for unit in _state.heroes_team + _state.enemies_team:
 		if unit != null and not seen_units.has(unit):
 			seen_units[unit] = true
 			snapshot.append({"unit": unit, "effects": unit.active_effects.duplicate(false)})

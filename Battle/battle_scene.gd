@@ -64,8 +64,15 @@ const STAT_ICON_TOOLTIPS := {
 @onready var combat_log = $BattleUI/CombatLogPanel/CombatLog
 
 
-var heroes_team = [null, null, null, null]
-var enemies_team = [null, null, null, null]
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики локаций) —
+## Battle/battle_state.gd. Поля ниже — переходники для старого внешнего кода.
+var state: BattleState = BattleState.new()
+var heroes_team:
+	get: return state.heroes_team
+	set(v): state.heroes_team = v
+var enemies_team:
+	get: return state.enemies_team
+	set(v): state.enemies_team = v
 var hero_visuals = [null, null, null, null]
 var enemy_visuals = [null, null, null, null]
 
@@ -85,18 +92,29 @@ const BATTLE_TUTORIALS_ENABLED := false
 # (сам оверлей уже блокирует клики визуально, это — защита от _input()/правого
 # клика, который идёт мимо обычной GUI-системы кликов Control).
 var _active_tutorial_hints: int = 0
-# Для паузы HERO_TO_ENEMY_TURN_DELAY_SEC — true, если последний закончивший ход
-# юнит был героем (см. _next_turn()); сбрасывается в false, как только пауза
-# перед следующим враждебным ходом использована.
-var _last_turn_was_hero: bool = false
+var _last_turn_was_hero: bool:
+	get: return state.last_turn_was_hero
+	set(v): state.last_turn_was_hero = v
 
-var turn_order = []
-var active_unit: Combatant = null
-var current_round: int = 1
+var turn_order:
+	get: return state.turn_order
+	set(v): state.turn_order = v
+var active_unit: Combatant:
+	get: return state.active_unit
+	set(v): state.active_unit = v
+var current_round: int:
+	get: return state.current_round
+	set(v): state.current_round = v
 var waiting_for_player: bool = false
-var battle_running: bool = true
-var _battle_ending: bool = false  # Предохранитель: возврат в меню запланирован ровно один раз
-var wait_counter: int = 0
+var battle_running: bool:
+	get: return state.battle_running
+	set(v): state.battle_running = v
+var _battle_ending: bool:
+	get: return state.battle_ending
+	set(v): state.battle_ending = v
+var wait_counter: int:
+	get: return state.wait_counter
+	set(v): state.wait_counter = v
 
 # Панель информации при наведении на юнита
 var _hover_info_panel: PanelContainer
@@ -107,29 +125,41 @@ var _hover_ability_grid: GridContainer
 var _pinned_hover_unit: Combatant = null
 
 # ═══ Система заклинаний (очки фантазии) ═══
-var max_fantasy: int = 20
-var current_fantasy: int = 20
-var available_spells: Array[SpellResource] = []
-var spells_used_this_round: int = 0
-var max_spells_per_round: int = 1
-var _pending_spell_refund: bool = false  # Вырвать страницу (ур. 2): убийство возвращает использование заклинания
+var max_fantasy: int:
+	get: return state.max_fantasy
+	set(v): state.max_fantasy = v
+var current_fantasy: int:
+	get: return state.current_fantasy
+	set(v): state.current_fantasy = v
+var available_spells: Array[SpellResource]:
+	get: return state.available_spells
+	set(v): state.available_spells = v
+var spells_used_this_round: int:
+	get: return state.spells_used_this_round
+	set(v): state.spells_used_this_round = v
+var max_spells_per_round: int:
+	get: return state.max_spells_per_round
+	set(v): state.max_spells_per_round = v
+var _pending_spell_refund: bool:
+	get: return state.pending_spell_refund
+	set(v): state.pending_spell_refund = v
 var _spell_panel: Control
 var _fantasy_label: Label
 var _spell_buttons: Array[Button] = []
 var _waiting_for_spell_target: bool = false
 var _selected_spell: SpellResource = null
-## Если true (см. CombatManager.pending_rum_spell_whole_team) — заклинание «Ром»
-## в этом бою применяется не только к выбранной цели, но и ко всей её команде.
-var _rum_spell_whole_team_active: bool = false
-## Если true (тег "desert" в CombatManager.pending_location_immunities) — отряд героев не получает
-## урон локации "Пустыня" в этом бою целиком (см. battle_locations.gd::_location_desert()).
-var desert_immune_this_battle: bool = false
-## Если true (тег "hell" в CombatManager.pending_location_immunities) — отряд героев не получает
-## эффект локации "Ад" в этом бою целиком (см. battle_locations.gd::_location_hell()).
-var hell_immune_this_battle: bool = false
-## Если true (тег "island" в CombatManager.pending_location_immunities) — отряд героев не получает
-## эффект локации "Острова" в этом бою целиком (см. battle_locations.gd::_location_island()).
-var island_immune_this_battle: bool = false
+var _rum_spell_whole_team_active: bool:
+	get: return state.rum_spell_whole_team_active
+	set(v): state.rum_spell_whole_team_active = v
+var desert_immune_this_battle: bool:
+	get: return state.desert_immune_this_battle
+	set(v): state.desert_immune_this_battle = v
+var hell_immune_this_battle: bool:
+	get: return state.hell_immune_this_battle
+	set(v): state.hell_immune_this_battle = v
+var island_immune_this_battle: bool:
+	get: return state.island_immune_this_battle
+	set(v): state.island_immune_this_battle = v
 
 # ═══ Баннер названия способности/заклинания (крупный текст сверху экрана) ═══
 var _ability_banner: Label
@@ -175,19 +205,39 @@ var events: BattleEvents
 var _presenter: BattlePresenter
 
 # ═══ Состояние локационных эффектов ═══
-var _is_fog_round: bool = false                  # Хельхейм: текущий раунд туманный
+var _is_fog_round: bool:
+	get: return state.is_fog_round
+	set(v): state.is_fog_round = v
 var _bg_sprite: Sprite2D = null                  # Узел бэкграунда (самый нижний слой)
 var _bottom_backdrop: ColorRect = null              # Область под полем боя (в цвет интерфейса)
-var _swamp_tracked_unit: Combatant = null        # Топь: юнит на первой позиции
-var _swamp_consecutive_rounds: int = 0           # Топь: сколько ходов подряд юнит под эффектом локации (для пассивки Водяного)
-var _swamp_grace_unit: Combatant = null          # Топь/Утопленница: юнит покинул позицию 1, но дебафф ещё держится
-var _swamp_grace_turns_left: int = 0             # Топь/Утопленница: сколько ходов осталось до полного снятия
+var _swamp_tracked_unit: Combatant:
+	get: return state.swamp_tracked_unit
+	set(v): state.swamp_tracked_unit = v
+var _swamp_consecutive_rounds: int:
+	get: return state.swamp_consecutive_rounds
+	set(v): state.swamp_consecutive_rounds = v
+var _swamp_grace_unit: Combatant:
+	get: return state.swamp_grace_unit
+	set(v): state.swamp_grace_unit = v
+var _swamp_grace_turns_left: int:
+	get: return state.swamp_grace_turns_left
+	set(v): state.swamp_grace_turns_left = v
 
-var _ra_sun_glory_active: bool = false           # Жрец Ра: «Слава солнцу» — урон Пустыни по врагам x2
-var _enemy_graveyard: Array = []                 # Погибшие враги (для воскрешения Жрецом Анубиса)
-var _hero_graveyard: Array = []                  # Погибшие герои (для воскрешения)
-var _heroes_died_this_round: bool = false        # Замок: Рыцарь «Отважный удар»
-var _enemies_died_this_round: bool = false       # Замок: Рыцарь «Отважный удар»
+var _ra_sun_glory_active: bool:
+	get: return state.ra_sun_glory_active
+	set(v): state.ra_sun_glory_active = v
+var _enemy_graveyard: Array:
+	get: return state.enemy_graveyard
+	set(v): state.enemy_graveyard = v
+var _hero_graveyard: Array:
+	get: return state.hero_graveyard
+	set(v): state.hero_graveyard = v
+var _heroes_died_this_round: bool:
+	get: return state.heroes_died_this_round
+	set(v): state.heroes_died_this_round = v
+var _enemies_died_this_round: bool:
+	get: return state.enemies_died_this_round
+	set(v): state.enemies_died_this_round = v
 
 func _init() -> void:
 	_menus = BattleMenus.new(self)
@@ -325,11 +375,12 @@ func _get_unit_at_position(team: Array, pos: int) -> Combatant:
 		return team[pos]
 	return null
 
-var _duna_turn_heal: int = 0
-# Номер текущего хода (растёт с каждым ходом любого юнита). Асинхронный ход врага сверяет его
-# после паузы: у юнита с несколькими ходами за раунд «устаревший» вызов завершения прошлого
-# хода иначе закрыл бы его следующий ход раньше времени.
-var _turn_serial: int = 0
+var _duna_turn_heal: int:
+	get: return state.duna_turn_heal
+	set(v): state.duna_turn_heal = v
+var _turn_serial: int:
+	get: return state.turn_serial
+	set(v): state.turn_serial = v
 
 func _is_player_hero(unit: Combatant) -> bool:
 	return not unit.is_enemy
@@ -458,7 +509,9 @@ func _has_effect_id(unit: Combatant, effect_id: String) -> bool:
 
 # ═══ Яматано Орочи: общий пул щитов смерти команды ═══
 const OROCHI_MAX_SHIELDS := 8
-var _orochi_death_shields: int = 0
+var _orochi_death_shields: int:
+	get: return state.orochi_death_shields
+	set(v): state.orochi_death_shields = v
 
 func show_unit_stats(unit: Combatant):
 	_log_combat("─── %s ───" % unit.unit_name)

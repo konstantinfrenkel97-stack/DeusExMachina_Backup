@@ -7,6 +7,9 @@ class_name BattleMenus
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -439,9 +442,9 @@ func _surrender() -> void:
 	_do_surrender()
 
 func _do_surrender() -> void:
-	_scene.battle_running = false
+	_state.battle_running = false
 	_scene.waiting_for_player = false
-	_scene.active_unit = null
+	_state.active_unit = null
 	_scene._field._update_active_highlight()
 	if CombatManager.is_mission_battle:
 		_apply_surrender_forgetting()
@@ -456,7 +459,7 @@ func _do_surrender() -> void:
 ## Погибших к этому моменту героев не трогаем: им уже начислит своё _apply_death_fading(),
 ## вызываемый следом из _end_battle() — иначе штраф удвоился бы.
 func _apply_surrender_forgetting() -> void:
-	for hero_value in _scene.heroes_team:
+	for hero_value in _state.heroes_team:
 		var hero: Combatant = hero_value as Combatant
 		if hero == null or hero.current_hp <= 0:
 			continue

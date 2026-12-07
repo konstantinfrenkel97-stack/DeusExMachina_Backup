@@ -7,6 +7,9 @@ class_name BattleUnitInfo
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -178,20 +181,20 @@ func _on_unit_unhovered():
 ## НАМЕРЕННУЮ цель игрока, а не то, что может произойти после случайного ролла.
 func _update_ability_target_preview(hovered: Combatant) -> void:
 	_clear_ability_target_preview()
-	if not _scene.waiting_for_target or _scene.selected_ability == null or _scene.active_unit == null:
+	if not _scene.waiting_for_target or _scene.selected_ability == null or _state.active_unit == null:
 		return
 	if hovered == null or hovered.current_hp <= 0:
 		return
 	if _scene.selected_ability.target_type == "Self" or _scene.selected_ability.target_type == "Position":
 		return
-	if not _scene._targeting._can_user_target_unit(_scene.active_unit, hovered, _scene.selected_ability):
+	if not _scene._targeting._can_user_target_unit(_state.active_unit, hovered, _scene.selected_ability):
 		return
 	var deals_damage: bool = _scene.selected_ability.damage_modifier > 0 and _scene.selected_ability.stance_effect_type != "filibuster_double_hit" and _scene.selected_ability.stance_effect_type != "bombardment_stance"
-	for target_value in _resolve_preview_targets(_scene.selected_ability, _scene.active_unit, hovered):
+	for target_value in _resolve_preview_targets(_scene.selected_ability, _state.active_unit, hovered):
 		var target: Combatant = target_value as Combatant
 		if target == null or target.current_hp <= 0:
 			continue
-		var enemy_side: bool = target.is_enemy != _scene.active_unit.is_enemy
+		var enemy_side: bool = target.is_enemy != _state.active_unit.is_enemy
 		if not deals_damage and not enemy_side:
 			continue
 		var vis = _scene._field._find_visual_for_unit(target, _scene.hero_visuals)
@@ -200,11 +203,11 @@ func _update_ability_target_preview(hovered: Combatant) -> void:
 		if vis == null or not vis.has_method("show_target_preview"):
 			continue
 		var hit_chance: float = 1.0
-		if not (deals_damage and _scene.active_unit.has_item_effect("baal_eye_never_miss")):
-			hit_chance = CombatCalculator.get_hit_chance(_scene.active_unit.accuracy, target.evasion)
+		if not (deals_damage and _state.active_unit.has_item_effect("baal_eye_never_miss")):
+			hit_chance = CombatCalculator.get_hit_chance(_state.active_unit.accuracy, target.evasion)
 		var predicted_damage: int = 0
 		if deals_damage:
-			predicted_damage = CombatCalculator.preview_ability_damage(_scene.active_unit, target, _scene.selected_ability)
+			predicted_damage = CombatCalculator.preview_ability_damage(_state.active_unit, target, _scene.selected_ability)
 		vis.show_target_preview(hit_chance, predicted_damage)
 		_scene._preview_active_visuals.append(vis)
 
@@ -222,7 +225,7 @@ func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, def
 		return _scene._targeting._get_all_targets(ability, attacker)
 	var targets: Array = [defender]
 	if ability.extra_targets_count > 0:
-		var team = _scene.enemies_team if defender.is_enemy else _scene.heroes_team
+		var team = _state.enemies_team if defender.is_enemy else _state.heroes_team
 		for i in range(ability.extra_targets_count):
 			var next_pos = defender.position_index + i + 1
 			for unit in team:

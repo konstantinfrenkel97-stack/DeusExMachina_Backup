@@ -7,6 +7,9 @@ class_name BattleTargeting
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -23,8 +26,8 @@ func _cancel_selection() -> void:
 	if had_selection:
 		_update_target_highlights()
 		_scene._info._clear_ability_target_preview()
-	if _scene.active_unit and _scene.waiting_for_player:
-		_scene._hud._show_player_interface(_scene.active_unit)
+	if _state.active_unit and _scene.waiting_for_player:
+		_scene._hud._show_player_interface(_state.active_unit)
 	elif had_selection:
 		_scene._set_status("")
 
@@ -51,22 +54,22 @@ func _is_ability_usable(user: Combatant, ability: AbilityResource) -> bool:
 func _on_ability_clicked(ability_index: int):
 	if _scene._is_battle_paused():
 		return
-	if _scene.active_unit == null:
+	if _state.active_unit == null:
 		return
-	if not _scene.waiting_for_player or not _scene._is_player_hero(_scene.active_unit):
+	if not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
 		return
 	_scene._waiting_for_ultimate_target = false
-	_scene.selected_ability = _scene.active_unit.active_abilities[ability_index]
+	_scene.selected_ability = _state.active_unit.active_abilities[ability_index]
 	if _scene.selected_ability == null:
 		return
-	if not _is_ability_usable(_scene.active_unit, _scene.selected_ability):
+	if not _is_ability_usable(_state.active_unit, _scene.selected_ability):
 		return
 	
 	if _scene.selected_ability.target_type == "Self":
-		_scene._abilities._use_ability(_scene.active_unit, _scene.active_unit, _scene.selected_ability)
+		_scene._abilities._use_ability(_state.active_unit, _state.active_unit, _scene.selected_ability)
 		_scene._hud._hide_ability_controls()
 		_scene._set_status("")
-		_scene._turns._finish_unit_turn(_scene.active_unit)
+		_scene._turns._finish_unit_turn(_state.active_unit)
 		return
 	
 	if _scene.selected_ability.target_type == "Position":
@@ -81,10 +84,10 @@ func _on_ability_clicked(ability_index: int):
 	if _scene.selected_ability.target_type == "All_Enemies" or _scene.selected_ability.target_type == "All_Allies":
 		var target = _find_valid_target(_scene.selected_ability)
 		if target:
-			_scene._abilities._use_ability(_scene.active_unit, target, _scene.selected_ability)
+			_scene._abilities._use_ability(_state.active_unit, target, _scene.selected_ability)
 			_scene._hud._hide_ability_controls()
 			_scene._set_status("")
-			_scene._turns._finish_unit_turn(_scene.active_unit)
+			_scene._turns._finish_unit_turn(_state.active_unit)
 		return
 	
 	_scene.waiting_for_target = true
@@ -99,15 +102,15 @@ func _on_unit_selected(target: Combatant):
 	if target != null:
 		_scene._pinned_hover_unit = target
 		_scene._info._show_unit_info_panel(target)
-	if _scene.active_unit == null or not _scene.waiting_for_player or not _scene._is_player_hero(_scene.active_unit):
+	if _state.active_unit == null or not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
 		return
 	# === Выбор цели для заклинания ===
 	if _scene._waiting_for_spell_target and _scene._selected_spell != null:
 		var can_target = _can_target_unit_for_spell(_scene._selected_spell, target)
 		if can_target:
-			if _scene._rum_spell_whole_team_active and _scene._selected_spell.spell_name == "Ром":
+			if _state.rum_spell_whole_team_active and _scene._selected_spell.spell_name == "Ром":
 				# Чарка рома взята с собой: заклинание бьёт не только цель, но и всю её команду.
-				var rum_team: Array = _scene.enemies_team if target.is_enemy else _scene.heroes_team
+				var rum_team: Array = _state.enemies_team if target.is_enemy else _state.heroes_team
 				for rum_unit_value in rum_team:
 					var rum_unit: Combatant = rum_unit_value as Combatant
 					if rum_unit != null and rum_unit.current_hp > 0:
@@ -143,12 +146,12 @@ func _on_unit_selected(target: Combatant):
 		_scene.selected_ability = null
 		_scene._hud._hide_ability_controls()
 		_scene._set_status("")
-		_scene.marks.place_mark(_scene.active_unit, mark_ab, target.position_index)
+		_scene.marks.place_mark(_state.active_unit, mark_ab, target.position_index)
 		_scene._hud._update_marks_display()
-		_scene._turns._finish_unit_turn(_scene.active_unit)
+		_scene._turns._finish_unit_turn(_state.active_unit)
 		return
 	
-	if not _can_user_target_unit(_scene.active_unit, target, _scene.selected_ability):
+	if not _can_user_target_unit(_state.active_unit, target, _scene.selected_ability):
 		_scene._set_status("Эту цель нельзя выбрать для " + _scene.selected_ability.get_display_name())
 		return
 	
@@ -160,31 +163,31 @@ func _on_unit_selected(target: Combatant):
 	_scene._set_status("")
 	if _scene._waiting_for_ultimate_target:
 		_scene._waiting_for_ultimate_target = false
-		_scene.active_unit.modify_majesty(-_effective_majesty_cost(_scene.active_unit, used_ability))
-		_scene._abilities._use_ability(_scene.active_unit, target, used_ability)
-		_restore_usurped_ultimate_after_use(_scene.active_unit, used_ability)
+		_state.active_unit.modify_majesty(-_effective_majesty_cost(_state.active_unit, used_ability))
+		_scene._abilities._use_ability(_state.active_unit, target, used_ability)
+		_restore_usurped_ultimate_after_use(_state.active_unit, used_ability)
 	else:
-		_scene._abilities._use_ability(_scene.active_unit, target, used_ability)
-	_scene._turns._finish_unit_turn(_scene.active_unit)
+		_scene._abilities._use_ability(_state.active_unit, target, used_ability)
+	_scene._turns._finish_unit_turn(_state.active_unit)
 
 func _on_ultimate_clicked():
 	if _scene._is_battle_paused():
 		return
-	if _scene.active_unit == null or _scene.active_unit.ultimate_ability == null:
+	if _state.active_unit == null or _state.active_unit.ultimate_ability == null:
 		return
-	if not _scene.waiting_for_player or not _scene._is_player_hero(_scene.active_unit):
+	if not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
 		return
 	# ═══ Мрачная сделка: блокировка ультимативной способности ═══
 	var _ub_blocked = false
-	for _ub_e in _scene.active_unit.active_effects:
+	for _ub_e in _state.active_unit.active_effects:
 		if Combatant._effect_get(_ub_e, "effect_id", "") == "ultimate_blocked":
 			_ub_blocked = true
 			break
 	if _ub_blocked:
-		_scene._log_combat("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!" % _scene.active_unit.unit_name)
+		_scene._log_combat("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!" % _state.active_unit.unit_name)
 		return
-	var ultimate := _scene.active_unit.ultimate_ability
-	if not _is_ability_usable(_scene.active_unit, ultimate):
+	var ultimate := _state.active_unit.ultimate_ability
+	if not _is_ability_usable(_state.active_unit, ultimate):
 		return
 	if _ultimate_requires_manual_target(ultimate):
 		_scene.selected_ability = ultimate
@@ -197,10 +200,10 @@ func _on_ultimate_clicked():
 	var target = _find_valid_target(ultimate)
 	if target:
 		_scene._hud._hide_ability_controls()
-		_scene.active_unit.modify_majesty(-_effective_majesty_cost(_scene.active_unit, ultimate))
-		_scene._abilities._use_ability(_scene.active_unit, target, ultimate)
-		_restore_usurped_ultimate_after_use(_scene.active_unit, ultimate)
-		_scene._turns._finish_unit_turn(_scene.active_unit)
+		_state.active_unit.modify_majesty(-_effective_majesty_cost(_state.active_unit, ultimate))
+		_scene._abilities._use_ability(_state.active_unit, target, ultimate)
+		_restore_usurped_ultimate_after_use(_state.active_unit, ultimate)
+		_scene._turns._finish_unit_turn(_state.active_unit)
 
 func _ultimate_requires_manual_target(ability: AbilityResource) -> bool:
 	return ability.target_type == "Enemy" or ability.target_type == "Ally"
@@ -245,7 +248,7 @@ func _can_user_target_unit(user: Combatant, target: Combatant, ability: AbilityR
 func _has_set_usurp_target(user: Combatant, ability: AbilityResource) -> bool:
 	if user == null:
 		return false
-	var team: Array = _scene.enemies_team if user.is_enemy else _scene.heroes_team
+	var team: Array = _state.enemies_team if user.is_enemy else _state.heroes_team
 	for unit in team:
 		if unit and unit != user and unit.current_hp > 0 and unit.ultimate_ability != null and _can_target_unit(unit, ability):
 			return true
@@ -256,7 +259,7 @@ func _has_set_usurp_target(user: Combatant, ability: AbilityResource) -> bool:
 ## подсветку со всех, если сейчас цель не выбирается.
 func _update_target_highlights() -> void:
 	var mode := ""
-	if _scene.waiting_for_target and _scene.selected_ability != null and _scene.active_unit != null:
+	if _scene.waiting_for_target and _scene.selected_ability != null and _state.active_unit != null:
 		mode = "ability"
 	elif _scene._waiting_for_spell_target and _scene._selected_spell != null:
 		mode = "spell"
@@ -274,7 +277,7 @@ func _update_target_highlights() -> void:
 					else:
 						is_valid = _scene._is_on_enemies_team(unit)
 				else:
-					is_valid = _can_user_target_unit(_scene.active_unit, unit, _scene.selected_ability)
+					is_valid = _can_user_target_unit(_state.active_unit, unit, _scene.selected_ability)
 			else:
 				is_valid = _can_target_unit_for_spell(_scene._selected_spell, unit)
 			if is_valid:
@@ -297,9 +300,9 @@ func _find_valid_target(ability: AbilityResource) -> Combatant:
 		return all_targets[0] if all_targets.size() > 0 else null
 	
 	if ability.target_type == "Self":
-		return _scene.active_unit
+		return _state.active_unit
 	
-	var team = _scene.enemies_team if (ability.target_type == "Enemy" or ability.target_type == "All_Enemies") else _scene.heroes_team
+	var team = _state.enemies_team if (ability.target_type == "Enemy" or ability.target_type == "All_Enemies") else _state.heroes_team
 	for unit in team:
 		if unit and unit.current_hp > 0 and _can_target_unit(unit, ability):
 			return unit
@@ -321,12 +324,12 @@ func _get_all_targets(ability: AbilityResource, attacker: Combatant = null) -> A
 	if attacker != null:
 		# Команда определяется относительно атакующего
 		if is_enemy_target:
-			team = _scene.heroes_team if attacker.is_enemy else _scene.enemies_team
+			team = _state.heroes_team if attacker.is_enemy else _state.enemies_team
 		else:
-			team = _scene.enemies_team if attacker.is_enemy else _scene.heroes_team
+			team = _state.enemies_team if attacker.is_enemy else _state.heroes_team
 	else:
 		# Перспектива игрока (героя)
-		team = _scene.enemies_team if is_enemy_target else _scene.heroes_team
+		team = _state.enemies_team if is_enemy_target else _state.heroes_team
 	for u in team:
 		if u and u.current_hp > 0 and _can_target_unit(u, ability):
 			targets.append(u)

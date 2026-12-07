@@ -7,28 +7,31 @@ class_name BattleStart
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 ## Применяет модификаторы боя миссии (HP%, заряды пассивки, баффы) к врагам и героям.
 func _apply_pending_mission_modifiers() -> void:
-	_apply_modifier_list(CombatManager.pending_enemy_modifiers, _scene.enemies_team)
-	_apply_modifier_list(CombatManager.pending_hero_modifiers, _scene.heroes_team)
+	_apply_modifier_list(CombatManager.pending_enemy_modifiers, _state.enemies_team)
+	_apply_modifier_list(CombatManager.pending_hero_modifiers, _state.heroes_team)
 	_apply_pending_mission_party_effects()
 	_apply_pending_nemesis_buffs()
 	_apply_pending_nemesis_enemy_effects()
 	_apply_battle_start_item_effects()
-	_scene._rum_spell_whole_team_active = CombatManager.pending_rum_spell_whole_team
+	_state.rum_spell_whole_team_active = CombatManager.pending_rum_spell_whole_team
 	CombatManager.pending_rum_spell_whole_team = false
 	# Иммунитеты локаций (единая очередь, см. CombatManager.pending_location_immunities).
 	# "desert"/"hell"/"island" расходуются целиком в начале КАЖДОГО следующего боя,
 	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
 	# сюда не входит — он не привязан к старту боя и живёт в массиве до тех пор, пока его не
 	# заберёт battle_locations.gd::_location_helheim() в бою, где локация реально Хельхейм.
-	_scene.desert_immune_this_battle = CombatManager.pending_location_immunities.has("desert")
-	_scene.hell_immune_this_battle = CombatManager.pending_location_immunities.has("hell")
-	_scene.island_immune_this_battle = CombatManager.pending_location_immunities.has("island")
+	_state.desert_immune_this_battle = CombatManager.pending_location_immunities.has("desert")
+	_state.hell_immune_this_battle = CombatManager.pending_location_immunities.has("hell")
+	_state.island_immune_this_battle = CombatManager.pending_location_immunities.has("island")
 	var _kept_immunities: Array[String] = []
 	for _tag in CombatManager.pending_location_immunities:
 		if _tag == "helheim_fog":
@@ -51,7 +54,7 @@ func _apply_pending_nemesis_buffs() -> void:
 	if next_nemesis_path == "":
 		return
 	var fighting_nemesis := false
-	for enemy_value in _scene.enemies_team:
+	for enemy_value in _state.enemies_team:
 		var enemy: Combatant = enemy_value as Combatant
 		if enemy != null and enemy.source_resource_path == next_nemesis_path:
 			fighting_nemesis = true
@@ -95,7 +98,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 	if next_nemesis_path == "":
 		return
 	var nemesis_unit: Combatant = null
-	for enemy in _scene.enemies_team:
+	for enemy in _state.enemies_team:
 		if enemy != null and enemy.source_resource_path == next_nemesis_path:
 			nemesis_unit = enemy
 			break
@@ -120,7 +123,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 						nemesis_unit.take_damage(_nhp_dmg)
 						_scene.events.add_log("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d" % [nemesis_unit.unit_name, _nhp_dmg, int(value), _nhp_before, nemesis_unit.current_hp])
 			"others_hp_percent":
-				for other in _scene.enemies_team:
+				for other in _state.enemies_team:
 					if other != null and other != nemesis_unit and other.current_hp > 0:
 						var _ohp_dmg: int = int(other.max_hp * value / 100.0)
 						if _ohp_dmg > 0:
@@ -129,7 +132,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 							_scene.events.add_log("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d" % [other.unit_name, _ohp_dmg, int(value), _ohp_before, other.current_hp])
 			"voodoo_curse_random_except_nemesis":
 				var candidates: Array = []
-				for other in _scene.enemies_team:
+				for other in _state.enemies_team:
 					if other != null and other != nemesis_unit and other.current_hp > 0 and not cursed_targets.has(other):
 						candidates.append(other)
 				if not candidates.is_empty() and nemesis_unit.current_hp > 0:
@@ -151,7 +154,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 ## общего движка эффектов — каждый обрабатывается отдельной проверкой has_item_effect(),
 ## как и все остальные (см. соседние вызовы по всему файлу).
 func _apply_battle_start_item_effects() -> void:
-	for unit_value in _scene.heroes_team:
+	for unit_value in _state.heroes_team:
 		var hero: Combatant = unit_value as Combatant
 		if hero == null or hero.current_hp <= 0:
 			continue
@@ -162,18 +165,18 @@ func _apply_battle_start_item_effects() -> void:
 func _apply_pending_mission_party_effects() -> void:
 	var fantasy_delta: int = int(CombatManager.pending_mission_fantasy_delta)
 	if fantasy_delta != 0:
-		_scene.current_fantasy = clampi(_scene.current_fantasy + fantasy_delta, 0, _scene.max_fantasy)
+		_state.current_fantasy = clampi(_state.current_fantasy + fantasy_delta, 0, _state.max_fantasy)
 	for buff in CombatManager.pending_mission_hero_buffs:
 		if buff == null:
 			continue
-		for unit_value in _scene.heroes_team:
+		for unit_value in _state.heroes_team:
 			var hero: Combatant = unit_value as Combatant
 			if hero != null and hero.current_hp > 0:
 				_apply_mission_buff(buff, hero)
 	for buff in CombatManager.pending_mission_enemy_buffs:
 		if buff == null:
 			continue
-		for unit_value in _scene.enemies_team:
+		for unit_value in _state.enemies_team:
 			var enemy: Combatant = unit_value as Combatant
 			if enemy != null and enemy.current_hp > 0:
 				_apply_mission_buff(buff, enemy)
@@ -182,7 +185,7 @@ func _apply_pending_mission_party_effects() -> void:
 	for buff in CombatManager.mission_team_buffs:
 		if buff == null:
 			continue
-		for unit_value in _scene.heroes_team:
+		for unit_value in _state.heroes_team:
 			var team_buff_hero: Combatant = unit_value as Combatant
 			if team_buff_hero != null and team_buff_hero.current_hp > 0:
 				_apply_mission_buff(buff, team_buff_hero)
@@ -248,7 +251,7 @@ func _apply_pending_mission_target_effects() -> void:
 				_apply_mission_buff(buff, target)
 
 func _find_hero_by_resource_path(path: String) -> Combatant:
-	for unit_value in _scene.heroes_team:
+	for unit_value in _state.heroes_team:
 		var hero: Combatant = unit_value as Combatant
 		if hero != null and hero.source_resource_path == path:
 			return hero
@@ -348,7 +351,7 @@ func _spawn_teams_from_resources():
 				hero.current_majesty = MissionState.get_hero_majesty(hero_path)
 			hero.is_enemy = false
 			hero.position_index = i
-			_scene.heroes_team[i] = hero
+			_state.heroes_team[i] = hero
 			hero.damage_taken.connect(_scene._unit_events._on_unit_damaged.bind(hero))
 			hero.healed.connect(_scene._unit_events._on_unit_healed.bind(hero))
 			hero.died.connect(_scene._unit_events._on_unit_died.bind(hero))
@@ -370,7 +373,7 @@ func _spawn_teams_from_resources():
 			var _perm_debuff: int = int(CampaignState.permanent_enemy_accuracy_debuffs.get(enemy.unit_name, 0))
 			if _perm_debuff != 0:
 				enemy.accuracy_modifier += _perm_debuff
-			_scene.enemies_team[i] = enemy
+			_state.enemies_team[i] = enemy
 			enemy.damage_taken.connect(_scene._unit_events._on_unit_damaged.bind(enemy))
 			enemy.died.connect(_scene._unit_events._on_unit_died.bind(enemy))
 			enemy.phoenix_feather_shield_triggered.connect(_scene._unit_events._on_phoenix_shield_triggered.bind(enemy))
@@ -380,26 +383,26 @@ func _spawn_teams_from_resources():
 			
 			_scene.events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)
 	
-	_scene._field._compact_team(_scene.heroes_team)
-	_scene._field._compact_team(_scene.enemies_team)
+	_scene._field._compact_team(_state.heroes_team)
+	_scene._field._compact_team(_state.enemies_team)
 	_trigger_battle_start_passives()
 	_scene._passives._apply_kappa_auras()
 	_scene.events.visuals_changed.emit()
 
 func _trigger_battle_start_passives():
-	for hero in _scene.heroes_team:
+	for hero in _state.heroes_team:
 		if hero and hero.special_effect_type == "osiris_majesty_aura":
 			# Золотой саркофаг: удваивает величие от пассивки Осириса (15 → 30).
 			var _osiris_aura_val = 30 if hero.has_item_effect("osiris_sarcophagus_double_aura") else 15
 			_scene.events.add_log("✨ [Осирис] Все союзники получают %d величия." % _osiris_aura_val)
-			for ally in _scene.heroes_team:
+			for ally in _state.heroes_team:
 				if ally and ally.current_hp > 0:
 					ally.modify_majesty(_osiris_aura_val)
 	
 	# Капитан: все другие союзники получают +2 инициативы
-	for unit in _scene.enemies_team:
+	for unit in _state.enemies_team:
 		if unit and unit.current_hp > 0 and unit.special_effect_type == "captain_ally_initiative":
-			for ally in _scene.enemies_team:
+			for ally in _state.enemies_team:
 				if ally and ally.current_hp > 0 and ally != unit:
 					ally.initiative += 2
 			_scene.events.add_log("🏴‍☠️ [Капитан] %s: все союзники получают +2 инициативы." % unit.unit_name)

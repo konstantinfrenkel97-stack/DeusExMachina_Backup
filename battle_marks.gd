@@ -22,6 +22,9 @@ var position_marks: Array = []
 # (_log_combat, _on_unit_killed, _compact_team, _check_battle_end,
 #  _apply_effect_to_unit, _update_all_visuals и т.д.).
 var _scene: BattleScene  # типизировано: парсер Godot проверяет каждое обращение к сцене
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 
 func _init(scene: BattleScene) -> void:
@@ -77,7 +80,7 @@ func add_position_mark(mark: Dictionary) -> void:
 
 
 func get_unit_at_mark(mark: Dictionary) -> Combatant:
-	var team = _scene.heroes_team if mark["team"] == "ally" else _scene.enemies_team
+	var team = _state.heroes_team if mark["team"] == "ally" else _state.enemies_team
 	var pos = mark["position"]
 	if pos >= 0 and pos < team.size() and team[pos] and team[pos].current_hp > 0:
 		return team[pos]
@@ -89,7 +92,7 @@ func get_unit_at_mark(mark: Dictionary) -> Combatant:
 func apply_voodoo_mark(caster: Combatant, target: Combatant, rounds: int) -> void:
 	if caster == null or target == null or target.current_hp <= 0:
 		return
-	var _v_team = _scene.enemies_team if target.is_enemy else _scene.heroes_team
+	var _v_team = _state.enemies_team if target.is_enemy else _state.heroes_team
 	var _linked: Combatant = null
 	for _linked_pos in range(target.position_index + 1, _v_team.size()):
 		var _candidate = _v_team[_linked_pos]
@@ -124,7 +127,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен маркой!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team if not target.is_enemy else _scene.enemies_team
+			var team = _state.heroes_team if not target.is_enemy else _state.enemies_team
 			_scene._field._compact_team(team)
 			if _scene._outcome._check_battle_end():
 				return
@@ -160,7 +163,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		if target.current_hp <= 0:
 			_scene.events.add_log("  → %s повержен гильотиной!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var _dg_team = _scene.heroes_team if target.is_enemy else _scene.enemies_team
+			var _dg_team = _state.heroes_team if target.is_enemy else _state.enemies_team
 			_scene._field._compact_team(_dg_team)
 	# Асура: «Чёрная полоса» — persistent марка, -20 удачи пока активна
 	elif mark["effect_type"] == "asura_streak_debuff":
@@ -188,7 +191,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 	elif mark["effect_type"] == "copy_location_effect":
 		if CombatManager.selected_location_id == "swamp":
 			var _bt_ut_count = 0
-			for _bt_u in (_scene.enemies_team if not target.is_enemy else _scene.heroes_team):
+			for _bt_u in (_state.enemies_team if not target.is_enemy else _state.heroes_team):
 				if _bt_u and _bt_u.current_hp > 0 and _bt_u.special_effect_type == "utoplennitsa_location_amplify":
 					_bt_ut_count += 1
 			var _bt_mult = 1.0 + 0.05 * _bt_ut_count

@@ -22,6 +22,9 @@ class_name BattleEffects
 #  _is_player_hero, _notify_stun_applied, _deal_damage, _on_unit_killed,
 #  _compact_team, _check_battle_end, _is_fog_round и т.д.).
 var _scene: BattleScene  # типизировано: парсер Godot проверяет каждое обращение к сцене
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 
 func _init(scene: BattleScene) -> void:
@@ -61,7 +64,7 @@ func _has_special_on_team(team: Array, effect_type: String) -> bool:
 func _check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 	if buffed_unit == null:
 		return
-	var team = _scene.enemies_team if buffed_unit.is_enemy else _scene.heroes_team
+	var team = _state.enemies_team if buffed_unit.is_enemy else _state.heroes_team
 	for pegasus in team:
 		if pegasus and pegasus.current_hp > 0 and pegasus != buffed_unit and pegasus.special_effect_type == "pegasus_ally_buff":
 			pegasus.apply_stat_change("damage", 5)
@@ -196,7 +199,7 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 		target.active_effects.append({"stat": "regeneration", "value": val, "duration": regen_duration, "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
 		return "%s получает регенерацию (%d HP) на %d ход(ов)." % [target.unit_name, val, regen_duration]
 	elif effect == "self_fog_accuracy":
-		if _scene._is_fog_round:
+		if _state.is_fog_round:
 			var fog_duration = _scene._abilities._compute_effect_duration(attacker, target, duration, false)
 			target.apply_stat_change("accuracy", val)
 			target.active_effects.append({"stat": "accuracy", "value": val, "duration": fog_duration, "effect_id": "self_fog_accuracy", "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
@@ -300,7 +303,7 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 				garden_note = " [Сад] +15 чистого урона при дебаффе. HP: %d → %d" % [hp_before_g, target.current_hp]
 
 			# ═══ Цветочная фея / Фея шипов: реакция на дебафф на противнике ═══
-			var _ft_foe_team = _scene.enemies_team if not target.is_enemy else _scene.heroes_team
+			var _ft_foe_team = _state.enemies_team if not target.is_enemy else _state.heroes_team
 			if _has_special_on_team(_ft_foe_team, "flower_fairy_debuff_evasion"):
 				for _ff_ally in _ft_foe_team:
 					if _ff_ally and _ff_ally.current_hp > 0:
@@ -425,7 +428,7 @@ func _steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
 func _apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int) -> void:
 	if caster == null or dot_value <= 0:
 		return
-	var team = _scene.enemies_team if caster.is_enemy else _scene.heroes_team
+	var team = _state.enemies_team if caster.is_enemy else _state.heroes_team
 	for _t_u in team:
 		if _t_u != null and _t_u.current_hp > 0 and _t_u.special_effect_type == "tormentor_dot_regen":
 			_t_u.active_effects.append({"stat": "regeneration", "value": dot_value, "duration": dot_duration, "effect_id": "tormentor_regen", "source_ability": "Пассивка Мучителя"})
@@ -440,7 +443,7 @@ func _apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int
 ## и _apply_spell_to_target(); раньше проверка была только в _apply_buff_to_unit(),
 ## и большинство баффов (через effect_types способностей и заклинания) её не проходили.
 func _block_buff_for_hopeless_stance(target: Combatant) -> bool:
-	var enemy_team_of_target = _scene.heroes_team if target.is_enemy else _scene.enemies_team
+	var enemy_team_of_target = _state.heroes_team if target.is_enemy else _state.enemies_team
 	for u in enemy_team_of_target:
 		if u != null and u.current_hp > 0 and u.active_stance != null:
 			if u.active_stance.stance_effect_type == "chernobog_no_hope":
@@ -451,7 +454,7 @@ func _block_buff_for_hopeless_stance(target: Combatant) -> bool:
 					if target.current_hp <= 0:
 						_scene.events.add_log("  → %s повержен эффектом «Надежды нет»!" % target.unit_name)
 						_scene._unit_events._on_unit_killed(target)
-						_scene._field._compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
+						_scene._field._compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 						_scene._outcome._check_battle_end()
 				else:
 					_scene.events.add_log("  → [Надежды нет] %s не может получить бафф (промах)." % target.unit_name)
@@ -465,7 +468,7 @@ func _block_buff_for_hopeless_stance(target: Combatant) -> bool:
 				if target.current_hp <= 0:
 					_scene.events.add_log("  → %s повержен эффектом «Оставь надежду»!" % target.unit_name)
 					_scene._unit_events._on_unit_killed(target)
-					_scene._field._compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
+					_scene._field._compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 					_scene._outcome._check_battle_end()
 				return true
 	return false
@@ -475,7 +478,7 @@ func _apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: 
 	if target == null or target.current_hp <= 0:
 		return
 	var is_buff = value > 0 and stat in ["accuracy", "damage", "armor", "evasion", "crit", "initiative"]
-	var team = _scene.enemies_team if target.is_enemy else _scene.heroes_team
+	var team = _state.enemies_team if target.is_enemy else _state.heroes_team
 	# Нага монах: «Часть вселенной» — при получении баффа союзником, +7 удачи 1 ход + heal 7%
 	if is_buff:
 		for _nu_u in team:

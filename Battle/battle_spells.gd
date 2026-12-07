@@ -7,12 +7,15 @@ class_name BattleSpells
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 func _sort_spells_for_battle_ui() -> void:
-	_scene.available_spells.sort_custom(func(a: SpellResource, b: SpellResource) -> bool:
+	_state.available_spells.sort_custom(func(a: SpellResource, b: SpellResource) -> bool:
 		if a.spell_name == "Ром" and b.spell_name != "Ром":
 			return true
 		if b.spell_name == "Ром" and a.spell_name != "Ром":
@@ -21,7 +24,7 @@ func _sort_spells_for_battle_ui() -> void:
 	)
 
 func _load_spells() -> void:
-	_scene.available_spells.clear()
+	_state.available_spells.clear()
 	_collect_spells_from_dir("res://Spells")
 	_sort_spells_for_battle_ui()
 	_setup_spell_panel()
@@ -43,7 +46,7 @@ func _collect_spells_from_dir(dir_path: String) -> void:
 		elif file_name.ends_with(".tres") or file_name.ends_with(".res"):
 			var spell := load(path) as SpellResource
 			if spell != null and _is_spell_available_for_location(spell):
-				_scene.available_spells.append(_apply_spell_upgrade_discount(spell))
+				_state.available_spells.append(_apply_spell_upgrade_discount(spell))
 		file_name = dir.get_next()
 	dir.list_dir_end()
 
@@ -52,7 +55,7 @@ func _is_spell_available_for_location(spell: SpellResource) -> bool:
 	if required_location == "" or required_location == CombatManager.selected_location_id:
 		return true
 	# Чарка вечного рома: позволяет использовать заклинание «Ром» в любой локации.
-	for _rum_hero in _scene.heroes_team:
+	for _rum_hero in _state.heroes_team:
 		if _rum_hero and _rum_hero.current_hp > 0 and _rum_hero.has_item_effect("eternal_rum_cup_anywhere"):
 			return true
 	return false
@@ -131,9 +134,9 @@ func _setup_spell_panel():
 
 	# Кнопки заклинаний: Ром отдельно слева, остальные справа в сетке 4 колонки.
 	_scene._spell_buttons.clear()
-	for i in range(_scene.available_spells.size()):
+	for i in range(_state.available_spells.size()):
 		var btn = Button.new()
-		var spell: SpellResource = _scene.available_spells[i]
+		var spell: SpellResource = _state.available_spells[i]
 		var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 		_apply_spell_button_base_style(btn)
 		_set_spell_button_content(btn, spell, cost, false)
@@ -157,11 +160,11 @@ func _setup_spell_panel():
 	var spell_top := _scene._hud._get_bottom_controls_top()
 	var columns := 4
 	var has_rum := false
-	for spell in _scene.available_spells:
+	for spell in _state.available_spells:
 		if spell.spell_name == "Ром":
 			has_rum = true
 			break
-	var grid_count := _scene.available_spells.size() - (1 if has_rum else 0)
+	var grid_count := _state.available_spells.size() - (1 if has_rum else 0)
 	var rows := int(ceil(float(maxi(grid_count, 1)) / float(columns)))
 	var grid_width := BattleScene.ABILITY_ICON_BUTTON_SIZE.x * float(columns) + BattleScene.ABILITY_BUTTON_GAP * float(columns - 1)
 	var rum_width := BattleScene.ABILITY_ICON_BUTTON_SIZE.x + BattleScene.ABILITY_BUTTON_GAP if has_rum else 0.0
@@ -201,37 +204,37 @@ func _set_spell_button_content(button: Button, spell: SpellResource, cost: int, 
 func _update_spell_ui():
 	if not _scene._fantasy_label:
 		return
-	_scene._fantasy_label.text = "%d / %d" % [_scene.current_fantasy, _scene.max_fantasy]
+	_scene._fantasy_label.text = "%d / %d" % [_state.current_fantasy, _state.max_fantasy]
 	for i in range(_scene._spell_buttons.size()):
-		if i >= _scene.available_spells.size():
+		if i >= _state.available_spells.size():
 			break
-		var spell: SpellResource = _scene.available_spells[i]
+		var spell: SpellResource = _state.available_spells[i]
 		var btn: Button = _scene._spell_buttons[i]
 		var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
-		var not_enough: bool = _scene.current_fantasy < cost
-		btn.disabled = _scene.spells_used_this_round >= _scene.max_spells_per_round or not_enough
-		_set_spell_button_content(btn, spell, cost, _scene.spells_used_this_round >= _scene.max_spells_per_round)
+		var not_enough: bool = _state.current_fantasy < cost
+		btn.disabled = _state.spells_used_this_round >= _state.max_spells_per_round or not_enough
+		_set_spell_button_content(btn, spell, cost, _state.spells_used_this_round >= _state.max_spells_per_round)
 		btn.tooltip_text = "%s\nСтоимость: %d фантазии\nТип цели: %s" % [spell.get_display_description(), cost, DataTables.get_target_type_name(spell.target_type)]
 
 ## Обработка клика по кнопке заклинания
 func _on_spell_clicked(spell_index: int):
 	if _scene._is_battle_paused():
 		return
-	if spell_index < 0 or spell_index >= _scene.available_spells.size():
+	if spell_index < 0 or spell_index >= _state.available_spells.size():
 		return
-	var spell: SpellResource = _scene.available_spells[spell_index]
+	var spell: SpellResource = _state.available_spells[spell_index]
 
 	# Сброс режима выбора цели для способности (игрок переключился на заклинание)
 	_scene.waiting_for_target = false
 	_scene.selected_ability = null
 
-	if _scene.spells_used_this_round >= _scene.max_spells_per_round:
+	if _state.spells_used_this_round >= _state.max_spells_per_round:
 		_scene._set_status("Заклинание уже использовано максимальное число раз в этом раунде.")
 		return
 	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 	# ═══ Замок — Рыцарь: все заклинания стоят +2 за каждого живого Рыцаря ═══
 	var _knight_extra = 0
-	for _ke in _scene.enemies_team:
+	for _ke in _state.enemies_team:
 		if _ke and _ke.current_hp > 0 and _ke.special_effect_type == "knight_spell_cost_increase":
 			_knight_extra += 2
 			# Стойка «Сила превыше магии»: ещё +2 дополнительно
@@ -241,20 +244,20 @@ func _on_spell_clicked(spell_index: int):
 					break
 	if _knight_extra > 0:
 		cost += _knight_extra
-	if _scene.current_fantasy < cost:
+	if _state.current_fantasy < cost:
 		_scene._set_status("Недостаточно очков фантазии для %s (нужно: %d⚛)." % [spell.get_display_name(), cost])
 		return
 
 	# Self-заклинание применяется мгновенно
 	if spell.target_type == "Self":
-		_apply_spell_to_target(_scene.active_unit, spell)
+		_apply_spell_to_target(_state.active_unit, spell)
 		_deduct_spell(spell)
 		_update_spell_ui()
 		return
 
 	# All_Enemies / All_Allies — применяем ко всем
 	if spell.target_type == "All_Enemies" or spell.target_type == "All_Allies":
-		var team = _scene.enemies_team if spell.target_type == "All_Enemies" else _scene.heroes_team
+		var team = _state.enemies_team if spell.target_type == "All_Enemies" else _state.heroes_team
 		for unit in team:
 			if unit and unit.current_hp > 0:
 				_apply_spell_to_target(unit, spell)
@@ -285,13 +288,13 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 			_scene.events.add_log("⚡ Перечитать: битва начнётся заново в тех же условиях.")
 			_restart_battle_from_spell.call_deferred()
 		elif effect == "periodic_damage":
-			var _spell_dot_duration = _scene._abilities._compute_effect_duration(_scene.active_unit, target, duration, true)
-			var _spell_dot_val = int(round(val * (1.0 + _scene.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
+			var _spell_dot_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, true)
+			var _spell_dot_val = int(round(val * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
 			target.active_effects.append({"stat": "periodic_damage", "value": _spell_dot_val, "duration": _spell_dot_duration, "source_ability": spell.spell_name})
 			_scene.events.add_log("⚡ %s: %s получает %d периодического урона на %d ход(ов)." % [spell.spell_name, target.unit_name, _spell_dot_val, _spell_dot_duration])
 		elif effect == "periodic_damage_percent":
-			var _pct_dot_val = int(round(int(target.max_hp * val / 100.0) * (1.0 + _scene.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
-			var _pct_dot_duration = _scene._abilities._compute_effect_duration(_scene.active_unit, target, duration, true)
+			var _pct_dot_val = int(round(int(target.max_hp * val / 100.0) * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
+			var _pct_dot_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, true)
 			if _pct_dot_val > 0:
 				target.active_effects.append({"stat": "periodic_damage", "value": _pct_dot_val, "duration": _pct_dot_duration, "source_ability": spell.spell_name})
 				_scene.events.add_log("⚡ %s: %s получает %d периодического урона (%d%% от макс. HP) на %d ход(ов)." % [spell.spell_name, target.unit_name, _pct_dot_val, val, _pct_dot_duration])
@@ -313,7 +316,7 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 			# Общий обработчик баффов/дебаффов для заклинаний
 			var stat = _scene.effects._extract_stat_name(effect)
 			if effect.contains("debuff"):
-				var spell_debuff_duration = _scene._abilities._compute_effect_duration(_scene.active_unit, target, duration, true)
+				var spell_debuff_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, true)
 				target.apply_stat_change(stat, -val)
 				target.active_effects.append({"stat": stat, "value": -val, "duration": spell_debuff_duration, "source_ability": spell.spell_name})
 				# Локация: Сад — при дебаффе на союзника
@@ -325,7 +328,7 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 			elif effect.contains("buff"):
 				if _scene.effects._block_buff_for_hopeless_stance(target):
 					return
-				var spell_buff_duration = _scene._abilities._compute_effect_duration(_scene.active_unit, target, duration, false)
+				var spell_buff_duration = _scene._abilities._compute_effect_duration(_state.active_unit, target, duration, false)
 				target.apply_stat_change(stat, val)
 				target.active_effects.append({"stat": stat, "value": val, "duration": spell_buff_duration, "source_ability": spell.spell_name})
 				_scene.events.add_log("⚡ %s: %s: +%d к %s на %d ход(ов)." % [spell.spell_name, target.unit_name, val, stat, spell_buff_duration])
@@ -342,7 +345,7 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 
 	# Моргана: пассивка — при использовании заклинания на врага, наложить 10% периодического урона на 2 хода
 	if target.is_enemy:
-		for hero in _scene.heroes_team:
+		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0 and hero.special_effect_type == "morgan_spell_periodic":
 				# Жезл тьмы: удваивает урон от пассивки Морганы.
 				var _mp_pct = 0.20 if hero.has_item_effect("morgan_double_passive_dot") else 0.10
@@ -361,9 +364,9 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 			if target.current_hp <= 0:
 				_scene.events.add_log("☠ %s погибает от заклинания %s!" % [target.unit_name, spell.spell_name])
 				_scene._unit_events._on_unit_killed(target)
-				_scene._field._compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
+				_scene._field._compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 				if bool(spell.get_meta("refund_on_kill", false)):
-					_scene._pending_spell_refund = true
+					_state.pending_spell_refund = true
 					_scene.events.add_log("⚡ %s: враг повержен — можно применить ещё одно заклинание в этот ход!" % spell.spell_name)
 				_scene._outcome._check_battle_end()
 		else:
@@ -383,29 +386,29 @@ func _deduct_spell(spell: SpellResource):
 	_scene._info._clear_pinned_unit_info()
 	_scene.events.ability_banner.emit(spell.get_display_name())
 	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
-	_scene.current_fantasy = maxi(_scene.current_fantasy - cost, 0)
-	_scene.spells_used_this_round += 1
-	if _scene._pending_spell_refund:
-		_scene._pending_spell_refund = false
-		_scene.spells_used_this_round = maxi(0, _scene.spells_used_this_round - 1)
-	_scene.events.add_log("⚡ Заклинание «%s» использовано (стоимость: %d⚛). Фантазия: %d/%d." % [spell.spell_name, cost, _scene.current_fantasy, _scene.max_fantasy])
+	_state.current_fantasy = maxi(_state.current_fantasy - cost, 0)
+	_state.spells_used_this_round += 1
+	if _state.pending_spell_refund:
+		_state.pending_spell_refund = false
+		_state.spells_used_this_round = maxi(0, _state.spells_used_this_round - 1)
+	_scene.events.add_log("⚡ Заклинание «%s» использовано (стоимость: %d⚛). Фантазия: %d/%d." % [spell.spell_name, cost, _state.current_fantasy, _state.max_fantasy])
 	# ═══ Экскалибур: +1 к атаке до конца боя за каждую единицу потраченной фантазии ═══
 	if cost > 0:
-		for _exc_hero in _scene.heroes_team:
+		for _exc_hero in _state.heroes_team:
 			if _exc_hero and _exc_hero.current_hp > 0 and _exc_hero.has_item_effect("excalibur_fantasy_spent_damage"):
 				_exc_hero.apply_stat_change("damage", cost)
 				_scene.events.add_log("⚔ [Экскалибур] %s: +%d урона (потрачена фантазия)." % [_exc_hero.unit_name, cost])
 	# ═══ Маска шута: +1% удачи до конца боя за каждую единицу потраченной фантазии ═══
 	if cost > 0:
-		for _jm_hero in _scene.heroes_team:
+		for _jm_hero in _state.heroes_team:
 			if _jm_hero and _jm_hero.current_hp > 0 and _jm_hero.has_item_effect("jesters_mask_fantasy_spent_luck"):
 				_jm_hero.apply_stat_change("crit", cost)
 				_scene.events.add_log("🎭 [Маска шута] %s: +%d%% удачи (потрачена фантазия)." % [_jm_hero.unit_name, cost])
 	# ═══ Замок — Волшебник: восстановление HP = потраченной фантазии ═══
-	if _scene.active_unit and _scene.active_unit.current_hp > 0 and _scene.active_unit.special_effect_type == "wizard_fantasy_heal":
-		var _wh_hp_b = _scene.active_unit.current_hp
-		_scene.active_unit.apply_stat_change("hp", cost)
-		_scene.events.add_log("  → [Волшебник] %s восстанавливает %d HP за потраченную фантазию (%d → %d)." % [_scene.active_unit.unit_name, cost, _wh_hp_b, _scene.active_unit.current_hp])
+	if _state.active_unit and _state.active_unit.current_hp > 0 and _state.active_unit.special_effect_type == "wizard_fantasy_heal":
+		var _wh_hp_b = _state.active_unit.current_hp
+		_state.active_unit.apply_stat_change("hp", cost)
+		_scene.events.add_log("  → [Волшебник] %s восстанавливает %d HP за потраченную фантазию (%d → %d)." % [_state.active_unit.unit_name, cost, _wh_hp_b, _state.active_unit.current_hp])
 		_scene.events.visuals_changed.emit()
 
 # ══════════════════════════════════════════════════════════════

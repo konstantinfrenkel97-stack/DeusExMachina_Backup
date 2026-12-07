@@ -18,6 +18,9 @@ class_name BattleLocations
 # (_log_combat, _check_battle_end, _compact_team, _on_unit_killed,
 #  _apply_buff_to_unit, _compute_effect_duration, _has_special_on_team и т.д.).
 var _scene: BattleScene  # типизировано: парсер Godot проверяет каждое обращение к сцене
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 
 func _init(scene: BattleScene) -> void:
@@ -28,14 +31,14 @@ func _init(scene: BattleScene) -> void:
 # 30% шанс туманного раунда. Сменяется фон, герои получают -20 урона на 1 раунд.
 func _location_helheim():
 	if CombatManager.selected_location_id != "helheim":
-		if _scene._is_fog_round:
-			_scene._is_fog_round = false
+		if _state.is_fog_round:
+			_state.is_fog_round = false
 			_scene.events.background_changed.emit("")
 		return
 
 	# Восстанавливаем фон после предыдущего туманного раунда
-	if _scene._is_fog_round:
-		_scene._is_fog_round = false
+	if _state.is_fog_round:
+		_state.is_fog_round = false
 		_scene.events.background_changed.emit("")
 
 	# Йотун: удваивает шанс тумана, пока жив хотя бы 1 йотун
@@ -45,7 +48,7 @@ func _location_helheim():
 		return
 
 	var fog_chance := 0.30
-	for unit in _scene.enemies_team:
+	for unit in _state.enemies_team:
 		if unit and unit.current_hp > 0 and unit.special_effect_type == "jotun_fog":
 			fog_chance = 0.60
 			break
@@ -53,7 +56,7 @@ func _location_helheim():
 	# Бросок тумана
 	var fog_roll = randf()
 	if fog_roll < fog_chance:
-		_scene._is_fog_round = true
+		_state.is_fog_round = true
 		# Сменить фон на туманный
 		if CombatManager.selected_fog_background != "":
 			_scene.events.background_changed.emit(CombatManager.selected_fog_background)
@@ -61,7 +64,7 @@ func _location_helheim():
 		_scene.events.add_log("🌫 [Хельхейм] ТУМАННЫЙ РАУНД!%s Герои получают -20 к урону на этот ход." % fog_chance_text)
 		_scene._set_status("🌫 ТУМАННЫЙ РАУНД! Все герои получают -20 к урону.")
 		# Дебафф -20 урона на всех живых героев (не врагов)
-		for hero in _scene.heroes_team:
+		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				hero.apply_stat_change("damage", -20)
 				hero.active_effects.append({
@@ -70,7 +73,7 @@ func _location_helheim():
 					"source_ability": "Хельхейм"
 				})
 		# Индиго: +25 уклонения в туманный раунд
-		for enemy in _scene.enemies_team:
+		for enemy in _state.enemies_team:
 			if enemy and enemy.current_hp > 0 and enemy.special_effect_type == "indigo_fog_evasion":
 				enemy.apply_stat_change("evasion", 25)
 				enemy.active_effects.append({
@@ -85,14 +88,14 @@ func _location_helheim():
 func _location_hell():
 	if CombatManager.selected_location_id != "hell":
 		return
-	if _scene.hell_immune_this_battle:
+	if _state.hell_immune_this_battle:
 		_scene.events.add_log("🔥 [Ад] Отряд не слышит нашёптывания ада в этот раз.")
 		return
-	for hero in _scene.heroes_team:
+	for hero in _state.heroes_team:
 		if hero and hero.current_hp > 0:
 			hero.modify_majesty(-5)
-	_scene.current_fantasy = maxi(_scene.current_fantasy - 5, 0)
-	_scene.events.add_log("🔥 [Ад] Все боги теряют 5 величия. Игрок теряет 5 фантазии. Фантазия: %d/%d" % [_scene.current_fantasy, _scene.max_fantasy])
+	_state.current_fantasy = maxi(_state.current_fantasy - 5, 0)
+	_scene.events.add_log("🔥 [Ад] Все боги теряют 5 величия. Игрок теряет 5 фантазии. Фантазия: %d/%d" % [_state.current_fantasy, _state.max_fantasy])
 
 
 # ─── 3) ТОННЕЛИ ──────────────────────────────────────────────
@@ -100,7 +103,7 @@ func _location_hell():
 func _location_tunnels():
 	if CombatManager.selected_location_id != "tunnels":
 		return
-	for unit in _scene.heroes_team + _scene.enemies_team:
+	for unit in _state.heroes_team + _state.enemies_team:
 		if unit and unit.current_hp > 0:
 			if unit.armor > 50:
 				unit.active_effects.append({
@@ -119,7 +122,7 @@ func _location_stars():
 	if CombatManager.selected_location_id != "stars":
 		return
 	# Удаляем старые баффы Звёзд
-	for unit in _scene.enemies_team:
+	for unit in _state.enemies_team:
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
@@ -133,8 +136,8 @@ func _location_stars():
 			else:
 				i += 1
 	# Накладываем новые баффы по позициям
-	for i in range(_scene.enemies_team.size()):
-		var unit = _scene.enemies_team[i]
+	for i in range(_state.enemies_team.size()):
+		var unit = _state.enemies_team[i]
 		if unit == null or unit.current_hp <= 0:
 			continue
 		match i:
@@ -147,13 +150,13 @@ func _location_stars():
 			3: # +10 урона
 				_scene.effects._apply_buff_to_unit(unit, "damage", 10, -1, "stars_bonus", "Звёзды")
 	# ═══ Звёзды — Весы: союзники на соседних клетках получают звёздный бафф Весов ═══
-	for li in range(_scene.enemies_team.size()):
-		var _lib_u = _scene.enemies_team[li]
+	for li in range(_state.enemies_team.size()):
+		var _lib_u = _state.enemies_team[li]
 		if _lib_u == null or _lib_u.current_hp <= 0 or _lib_u.special_effect_type != "libra_adjacent_buff":
 			continue
 		for _adj in [li - 1, li + 1]:
-			if _adj >= 0 and _adj < _scene.enemies_team.size():
-				var _adj_u = _scene.enemies_team[_adj]
+			if _adj >= 0 and _adj < _state.enemies_team.size():
+				var _adj_u = _state.enemies_team[_adj]
 				if _adj_u != null and _adj_u.current_hp > 0 and _adj_u != _lib_u:
 					_apply_star_cell_buff(_adj_u, li, -1)
 					_scene.events.add_log("⚖️ [Весы] %s делится звёздным баффом клетки %d с %s." % [_lib_u.unit_name, li + 1, _adj_u.unit_name])
@@ -195,16 +198,16 @@ func _location_desert():
 	if CombatManager.selected_location_id != "desert":
 		return
 	# Жрец Ра: пока он жив, его союзники не получают урон от локации
-	var ra_protects_enemies = _scene.effects._has_special_on_team(_scene.enemies_team, "ra_no_location_damage")
+	var ra_protects_enemies = _scene.effects._has_special_on_team(_state.enemies_team, "ra_no_location_damage")
 	# «Слава солнцу»: пока жив Жрец Ра со стойкой — урон Пустыни по героям удвоен
-	var sun_glory = _scene._ra_sun_glory_active and ra_protects_enemies
+	var sun_glory = _state.ra_sun_glory_active and ra_protects_enemies
 	var hero_dmg = 10 if sun_glory else 5
 	if sun_glory:
 		_scene.events.add_log("☀ [Пустыня] Слава солнцу: герои получают удвоенный зной (%d)." % hero_dmg)
-	if _scene.desert_immune_this_battle:
+	if _state.desert_immune_this_battle:
 		_scene.events.add_log("☀ [Пустыня] Отряд защищён от зноя — запасы воды из оазиса.")
 	else:
-		for hero in _scene.heroes_team:
+		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				var hp_before = hero.current_hp
 				var actual_hero_dmg = int(min(hero_dmg, hero.current_hp - 1))
@@ -214,7 +217,7 @@ func _location_desert():
 					hero.damage_taken.emit(actual_hero_dmg)
 				_scene.events.add_log("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d" % [hero.unit_name, actual_hero_dmg, hp_before, hero.current_hp])
 	if not ra_protects_enemies:
-		for enemy in _scene.enemies_team:
+		for enemy in _state.enemies_team:
 			if enemy and enemy.current_hp > 0:
 				var hp_before = enemy.current_hp
 				var actual_enemy_dmg = int(min(5, enemy.current_hp - 1))
@@ -231,7 +234,7 @@ func _location_desert():
 func _location_depths_label():
 	if CombatManager.selected_location_id != "depths":
 		return
-	if _scene.current_round % 2 == 1:
+	if _state.current_round % 2 == 1:
 		_scene.events.add_log("🌊 [Глубина] Бурные потоки — смена позиции: 20 чистого урона.")
 	else:
 		_scene.events.add_log("🌊 [Глубина] Спокойные воды — смена позиции: восстановление 10%% HP.")
@@ -240,7 +243,7 @@ func _location_depths_label():
 func _location_depths_on_move(target: Combatant):
 	if CombatManager.selected_location_id != "depths":
 		return
-	if _scene.current_round % 2 == 1:
+	if _state.current_round % 2 == 1:
 		# Нечётный: Бурные потоки — 20 чистого урона
 		var _dep_eff = _apply_depths_effect_on_unit(target, 20, 0)
 		for line in _dep_eff:
@@ -261,7 +264,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 	var lines: Array[String] = []
 	if target == null or target.current_hp <= 0:
 		return lines
-	var is_raging = (_scene.current_round % 2 == 1)
+	var is_raging = (_state.current_round % 2 == 1)
 	var doubled = target.special_effect_type == "seawitch_double_depth"
 	# Русалка-волшебница: вместо урона от Бурных потоков союзники лечатся на столько же
 	if is_raging and target.special_effect_type == "mermaid_depth_heal":
@@ -278,7 +281,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 		if target.current_hp <= 0:
 			lines.append("  → %s повержен водами Глубины!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
-			var team = _scene.heroes_team if not target.is_enemy else _scene.enemies_team
+			var team = _state.heroes_team if not target.is_enemy else _state.enemies_team
 			_scene._field._compact_team(team)
 	else:
 		var h = heal * (2 if doubled else 1)
@@ -293,10 +296,10 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 func _location_island():
 	if CombatManager.selected_location_id != "island":
 		return
-	if _scene.island_immune_this_battle:
+	if _state.island_immune_this_battle:
 		_scene.events.add_log("🏝 [Остров] Отряд собран и не поддаётся неге островов в этот раз.")
 		return
-	for hero in _scene.heroes_team:
+	for hero in _state.heroes_team:
 		if hero and hero.current_hp > 0 and hero.initiative > 0:
 			hero.initiative = maxi(hero.initiative - 1, 0)
 			_scene.events.add_log("🏝 [Остров] %s: инициатива снижена до %d." % [hero.unit_name, hero.initiative])
@@ -318,62 +321,62 @@ func _location_island():
 func _location_swamp():
 	if CombatManager.selected_location_id != "swamp":
 		# Очистка при смене локации
-		if _scene._swamp_tracked_unit != null:
-			_remove_swamp_debuff(_scene._swamp_tracked_unit)
-			_scene._swamp_tracked_unit = null
-		if _scene._swamp_grace_unit != null:
-			_remove_swamp_debuff(_scene._swamp_grace_unit)
-			_scene._swamp_grace_unit = null
-			_scene._swamp_grace_turns_left = 0
+		if _state.swamp_tracked_unit != null:
+			_remove_swamp_debuff(_state.swamp_tracked_unit)
+			_state.swamp_tracked_unit = null
+		if _state.swamp_grace_unit != null:
+			_remove_swamp_debuff(_state.swamp_grace_unit)
+			_state.swamp_grace_unit = null
+			_state.swamp_grace_turns_left = 0
 		return
 
 	# Кто стоит на первой позиции?
-	var first_hero = _scene.heroes_team[0] if _scene.heroes_team.size() > 0 and _scene.heroes_team[0] != null and _scene.heroes_team[0].current_hp > 0 else null
+	var first_hero = _state.heroes_team[0] if _state.heroes_team.size() > 0 and _state.heroes_team[0] != null and _state.heroes_team[0].current_hp > 0 else null
 
 	# Тикаем грацию для юнита, который уже покинул позицию 1, но помечен Утопленницей
-	if _scene._swamp_grace_unit != null and _scene._swamp_grace_unit != first_hero:
-		if _scene._swamp_grace_unit.current_hp <= 0:
-			_scene._swamp_grace_unit = null
-			_scene._swamp_grace_turns_left = 0
+	if _state.swamp_grace_unit != null and _state.swamp_grace_unit != first_hero:
+		if _state.swamp_grace_unit.current_hp <= 0:
+			_state.swamp_grace_unit = null
+			_state.swamp_grace_turns_left = 0
 		else:
-			_scene._swamp_grace_turns_left -= 1
-			if _scene._swamp_grace_turns_left <= 0:
-				_scene.events.add_log("🌿 [Топь] %s: время действия эффекта Топи истекло — дебафф снят." % _scene._swamp_grace_unit.unit_name)
-				_remove_swamp_debuff(_scene._swamp_grace_unit)
-				_scene._swamp_grace_unit = null
+			_state.swamp_grace_turns_left -= 1
+			if _state.swamp_grace_turns_left <= 0:
+				_scene.events.add_log("🌿 [Топь] %s: время действия эффекта Топи истекло — дебафф снят." % _state.swamp_grace_unit.unit_name)
+				_remove_swamp_debuff(_state.swamp_grace_unit)
+				_state.swamp_grace_unit = null
 
-	if first_hero != _scene._swamp_tracked_unit:
-		var _departing = _scene._swamp_tracked_unit
-		if _departing != null and _departing != first_hero and _departing != _scene._swamp_grace_unit:
+	if first_hero != _state.swamp_tracked_unit:
+		var _departing = _state.swamp_tracked_unit
+		if _departing != null and _departing != first_hero and _departing != _state.swamp_grace_unit:
 			var _extend_val = _get_effect_value(_departing, "utoplennitsa_swamp_extend")
-			if _extend_val > 0 and _scene._swamp_grace_unit == null:
+			if _extend_val > 0 and _state.swamp_grace_unit == null:
 				_scene.effects._remove_effect_id(_departing, "utoplennitsa_swamp_extend")
-				_scene._swamp_grace_unit = _departing
-				_scene._swamp_grace_turns_left = _extend_val
+				_state.swamp_grace_unit = _departing
+				_state.swamp_grace_turns_left = _extend_val
 				_scene.events.add_log("🌿 [Топь/Утопленница] %s покидает первую позицию — дебафф Топи держится ещё %d ход(ов)." % [_departing.unit_name, _extend_val])
 			else:
 				_remove_swamp_debuff(_departing)
-		if first_hero != null and first_hero == _scene._swamp_grace_unit:
+		if first_hero != null and first_hero == _state.swamp_grace_unit:
 			# Вернулся, пока действовала грация — стек не теряется, грация снимается.
-			_scene._swamp_grace_unit = null
-			_scene._swamp_grace_turns_left = 0
+			_state.swamp_grace_unit = null
+			_state.swamp_grace_turns_left = 0
 			_scene.events.add_log("🌿 [Топь] %s вернулся на первую позицию до истечения — накопленный стек сохранён." % first_hero.unit_name)
-		_scene._swamp_tracked_unit = first_hero
-		_scene._swamp_consecutive_rounds = 0
+		_state.swamp_tracked_unit = first_hero
+		_state.swamp_consecutive_rounds = 0
 
 	if first_hero == null:
 		return
 
 	# Утопленница: за каждую живую Утопленницу в команде эффект локации усиливается на 5%
 	var _ut_count = 0
-	for _ut_u in _scene.enemies_team:
+	for _ut_u in _state.enemies_team:
 		if _ut_u and _ut_u.current_hp > 0 and _ut_u.special_effect_type == "utoplennitsa_location_amplify":
 			_ut_count += 1
 	var _swamp_mult = 1.0 + 0.05 * _ut_count
 	var _armor_step = int(round(5 * _swamp_mult))
 	var _evasion_step = int(round(5 * _swamp_mult))
 
-	_scene._swamp_consecutive_rounds += 1
+	_state.swamp_consecutive_rounds += 1
 
 	first_hero.initiative = maxi(first_hero.initiative - 1, 0)
 	first_hero.apply_stat_change("armor", -_armor_step)
@@ -400,10 +403,10 @@ func _location_swamp():
 	])
 
 	# Водяной: если противник получает эффект локации 3 хода подряд — стан
-	if _scene._swamp_consecutive_rounds >= 3:
-		if _scene.effects._has_special_on_team(_scene.enemies_team, "vodyanoy_location_stun"):
+	if _state.swamp_consecutive_rounds >= 3:
+		if _scene.effects._has_special_on_team(_state.enemies_team, "vodyanoy_location_stun"):
 			var _vd_caster: Combatant = null
-			for _vd_u in _scene.enemies_team:
+			for _vd_u in _state.enemies_team:
 				if _vd_u and _vd_u.current_hp > 0 and _vd_u.special_effect_type == "vodyanoy_location_stun":
 					_vd_caster = _vd_u
 					break
@@ -413,7 +416,7 @@ func _location_swamp():
 				_scene.events.add_log("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!" % first_hero.unit_name)
 			else:
 				_scene.events.add_log("🌿 [Водяной] " + first_hero.stun_resisted_text())
-		_scene._swamp_consecutive_rounds = 0
+		_state.swamp_consecutive_rounds = 0
 
 ## Возвращает value эффекта с данным effect_id на юните (0, если такого эффекта нет).
 func _get_effect_value(unit: Combatant, effect_id: String) -> int:

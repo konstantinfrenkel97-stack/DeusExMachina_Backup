@@ -7,6 +7,9 @@ class_name BattleHud
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -359,7 +362,7 @@ func _update_marks_display():
 		if icon_tex == null:
 			continue
 		var marked_unit: Combatant = null
-		var marked_team: Array = _scene.heroes_team if team == "ally" else _scene.enemies_team
+		var marked_team: Array = _state.heroes_team if team == "ally" else _state.enemies_team
 		if pos < marked_team.size():
 			marked_unit = marked_team[pos]
 		var marked_visual: Node2D = _scene._field._find_visual_for_unit(marked_unit, _scene.hero_visuals if team == "ally" else _scene.enemy_visuals)
@@ -402,11 +405,11 @@ func _update_turn_order_display():
 	for child in _scene._turn_order_row.get_children():
 		child.queue_free()
 	# Порядок: текущий ходящий первым, затем оставшиеся (живые, ещё не ходившие).
-	if _scene.active_unit != null and _scene.active_unit.current_hp > 0 and _scene.active_unit.turn_open and not _scene.active_unit.has_acted_this_round:
-		_add_turn_portrait(_scene.active_unit, true)
+	if _state.active_unit != null and _state.active_unit.current_hp > 0 and _state.active_unit.turn_open and not _state.active_unit.has_acted_this_round:
+		_add_turn_portrait(_state.active_unit, true)
 	# Юнит с несколькими ходами повторяется в полосе столько раз, сколько ходов у него осталось
 	# (в том числе ближайшие ходы того, кто ходит сейчас).
-	for u in _scene.turn_order:
+	for u in _state.turn_order:
 		if u != null and u.current_hp > 0 and not u.has_acted_this_round:
 			_add_turn_portrait(u, false)
 

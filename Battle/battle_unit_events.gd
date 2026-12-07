@@ -7,6 +7,9 @@ class_name BattleUnitEvents
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -40,8 +43,8 @@ func _track_mission_damage_stats(unit: Combatant, amount: int) -> void:
 		return
 	if not unit.is_enemy and unit.source_resource_path != "":
 		MissionState.add_hero_damage_taken(unit.source_resource_path, amount)
-	elif unit.is_enemy and _scene.active_unit != null and not _scene.active_unit.is_enemy and _scene.active_unit.source_resource_path != "":
-		MissionState.add_hero_damage_dealt(_scene.active_unit.source_resource_path, amount)
+	elif unit.is_enemy and _state.active_unit != null and not _state.active_unit.is_enemy and _state.active_unit.source_resource_path != "":
+		MissionState.add_hero_damage_dealt(_state.active_unit.source_resource_path, amount)
 
 ## Учёт исцеления за миссию (см. MissionState.hero_battle_stats) — только для героев,
 ## считаем прямо на исцелённом боге (кто вылечил — не различаем, как и с уроном выше).
@@ -79,7 +82,7 @@ func _on_immortal_death_shield_triggered(unit: Combatant) -> void:
 ## у которого была стойка (combatant.gd::break_stance() снимает только свои эффекты).
 func _on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void:
 	if stance_effect_type == "duna_harmony":
-		var team: Array = _scene.enemies_team if unit.is_enemy else _scene.heroes_team
+		var team: Array = _state.enemies_team if unit.is_enemy else _state.heroes_team
 		for ally in team:
 			if ally:
 				ally._strip_effects_by_source("В гармонии с природой")
@@ -95,9 +98,9 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 	victim.death_processed = true
 	# Замок: трекинг смертей в этом раунде (Рыцарь «Отважный удар»)
 	if victim.is_enemy:
-		_scene._enemies_died_this_round = true
+		_state.enemies_died_this_round = true
 	else:
-		_scene._heroes_died_this_round = true
+		_state.heroes_died_this_round = true
 
 	# Замок: отметить убийцу (Стражник, Принцесса)
 	if victim.killed_by != null and victim.killed_by.current_hp > 0:
@@ -127,23 +130,23 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			_scene.events.add_log(_pmsg)
 
 	# Очистка локации Топь
-	if victim == _scene._swamp_tracked_unit:
-		_scene._swamp_tracked_unit = null
-	if victim == _scene._swamp_grace_unit:
-		_scene._swamp_grace_unit = null
-		_scene._swamp_grace_turns_left = 0
+	if victim == _state.swamp_tracked_unit:
+		_state.swamp_tracked_unit = null
+	if victim == _state.swamp_grace_unit:
+		_state.swamp_grace_unit = null
+		_state.swamp_grace_turns_left = 0
 	
 	# Записываем погибшего в «кладбище» его команды (для воскрешения Жрецом Анубиса)
 	if victim.is_enemy:
-		if not _scene._enemy_graveyard.has(victim):
-			_scene._enemy_graveyard.append(victim)
+		if not _state.enemy_graveyard.has(victim):
+			_state.enemy_graveyard.append(victim)
 	else:
-		if not _scene._hero_graveyard.has(victim):
-			_scene._hero_graveyard.append(victim)
+		if not _state.hero_graveyard.has(victim):
+			_state.hero_graveyard.append(victim)
 
 	# Банши: при смерти все герои получают +20 к урону на 1 ход
 	if victim.is_enemy and victim.special_effect_type == "banshee_death_debuff":
-		for hero in _scene.heroes_team:
+		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				hero.apply_stat_change("damage", 20)
 				hero.active_effects.append({
@@ -156,7 +159,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 		else:
 			_scene.events.add_log(banshee_msg)
 	
-	var opposing_team = _scene.heroes_team if victim.is_enemy else _scene.enemies_team
+	var opposing_team = _state.heroes_team if victim.is_enemy else _state.enemies_team
 	for ally in opposing_team:
 		if ally and ally.current_hp > 0 and ally.special_effect_type == "set_kill_majesty":
 			ally.modify_majesty(20)
@@ -171,8 +174,8 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			var _hades_gain = 6
 			if victim.killed_by == ally and ally.has_item_effect("hades_helm_self_kill_double"):
 				_hades_gain = 12
-			_scene.current_fantasy = mini(_scene.max_fantasy, _scene.current_fantasy + _hades_gain)
-			var msg2 = "  → [Аид] %s восстанавливает %d фантазии за смерть врага (итого: %d)." % [ally.unit_name, _hades_gain, _scene.current_fantasy]
+			_state.current_fantasy = mini(_state.max_fantasy, _state.current_fantasy + _hades_gain)
+			var msg2 = "  → [Аид] %s восстанавливает %d фантазии за смерть врага (итого: %d)." % [ally.unit_name, _hades_gain, _state.current_fantasy]
 			if log_lines.size() > 0:
 				log_lines.append(msg2)
 			else:
@@ -180,7 +183,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			_scene._spells._update_spell_ui()
 	
 	# ═══ Лернейский лев: при смерти союзника — полностью восстановить HP ═══
-	var victim_team = _scene.enemies_team if victim.is_enemy else _scene.heroes_team
+	var victim_team = _state.enemies_team if victim.is_enemy else _state.heroes_team
 	for ally in victim_team:
 		if ally and ally.current_hp > 0 and ally != victim and ally.special_effect_type == "lion_ally_death_heal":
 			var _hp_before_lion = ally.current_hp
@@ -231,7 +234,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 
 	# ═══ Жрец Анубиса: при смерти воскрешает мёртвого союзника с полным HP ═══
 	if victim.special_effect_type == "anubis_resurrect":
-		var graveyard = _scene._enemy_graveyard if victim.is_enemy else _scene._hero_graveyard
+		var graveyard = _state.enemy_graveyard if victim.is_enemy else _state.hero_graveyard
 		var revived: Combatant = null
 		for dead_ally in graveyard:
 			if dead_ally != victim:
@@ -263,7 +266,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 	# Арт погибшего убирается со сцены, чтобы он не перекрывал живых юнитов.
 	_scene.events.unit_visual_removed.emit(victim)
 	# Убираем погибшего из очереди ходов и обновляем полосу.
-	_scene.turn_order = _scene.turn_order.filter(func(u): return u != victim)
+	_state.turn_order = _state.turn_order.filter(func(u): return u != victim)
 	_scene.events.turn_order_changed.emit()
 
 ## Проверяет, есть ли живой юнит с указанной пассивкой в команде

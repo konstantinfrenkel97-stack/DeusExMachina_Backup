@@ -7,6 +7,9 @@ class_name BattleOutcome
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
 var _scene: BattleScene
+## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
+var _state: BattleState:
+	get: return _scene.state
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -15,20 +18,20 @@ func _check_battle_end() -> bool:
 	var heroes_alive = false
 	var enemies_alive = false
 	
-	for h in _scene.heroes_team:
+	for h in _state.heroes_team:
 		if h and h.current_hp > 0:
 			heroes_alive = true
 			break
 			
-	for e in _scene.enemies_team:
+	for e in _state.enemies_team:
 		if e and e.current_hp > 0:
 			enemies_alive = true
 			break
 			
 	if not heroes_alive:
-		_scene.battle_running = false
+		_state.battle_running = false
 		_scene.waiting_for_player = false
-		_scene.active_unit = null
+		_state.active_unit = null
 		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
 			_scene._set_status("Поражение! Миссия провалена. Возврат в главное меню...")
@@ -39,9 +42,9 @@ func _check_battle_end() -> bool:
 		return true
 
 	if not enemies_alive:
-		_scene.battle_running = false
+		_state.battle_running = false
 		_scene.waiting_for_player = false
-		_scene.active_unit = null
+		_state.active_unit = null
 		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
 			_scene._set_status("Победа! Все враги повержены. Переход к следующей сцене миссии...")
@@ -56,9 +59,9 @@ func _check_battle_end() -> bool:
 ## Завершает бой: короткая пауза (чтобы игрок увидел результат) и возврат в главное меню.
 ## Предохранитель _battle_ending гарантирует, что переход запланирован ровно один раз.
 func _end_battle(victory: bool = false) -> void:
-	if _scene._battle_ending:
+	if _state.battle_ending:
 		return
-	_scene._battle_ending = true
+	_state.battle_ending = true
 	_sync_campaign_hero_health()
 	_sync_mission_hero_majesty()
 	if victory:
@@ -86,7 +89,7 @@ func _end_battle(victory: bool = false) -> void:
 ## записывались другому, а павшие не получали забвения.
 func _battle_heroes_by_path() -> Dictionary:
 	var out := {}
-	for unit in _scene.heroes_team + _scene._hero_graveyard:
+	for unit in _state.heroes_team + _state.hero_graveyard:
 		var hero: Combatant = unit as Combatant
 		if hero == null or hero.is_enemy:
 			continue
@@ -113,7 +116,7 @@ func _sync_mission_hero_majesty() -> void:
 ## Отмечает побеждённым любого немезида (CharacterResource.is_nemesis), который был
 ## в команде врагов этого выигранного боя.
 func _mark_defeated_nemeses() -> void:
-	for enemy_value in _scene.enemies_team:
+	for enemy_value in _state.enemies_team:
 		var enemy: Combatant = enemy_value as Combatant
 		if enemy != null and enemy.is_nemesis and enemy.source_resource_path != "":
 			CampaignState.mark_nemesis_defeated(enemy.source_resource_path)
