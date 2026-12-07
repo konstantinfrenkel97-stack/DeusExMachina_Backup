@@ -137,4 +137,4 @@ func _dialogue_id(dialogue) -> String:
 		return dialogue.dialogue_id
 	if dialogue.resource_path != "":
 		return dialogue.resource_path
-	return dialogue.dialogue_name
+	return dialogue.dialogue_name
