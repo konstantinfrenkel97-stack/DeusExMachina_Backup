@@ -70,7 +70,7 @@ func _check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 			if log_lines != null:
 				log_lines.append(_pg_line)
 			else:
-				_scene._log_combat(_pg_line)
+				_scene.events.add_log(_pg_line)
 			break
 
 
@@ -375,7 +375,7 @@ func _dispel_effects(target: Combatant, type: String):
 			target.active_effects.remove_at(i)
 		else:
 			i += 1
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Снимает с юнита все дебаффы указанного стата (например, "accuracy").
 ## Используется эффектом dispel_accuracy_debuffs (способность «Мотивация» Капитана).
@@ -390,7 +390,7 @@ func _dispel_stat_debuffs(target: Combatant, stat_name: String):
 			target.active_effects.remove_at(i)
 		else:
 			i += 1
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Краб-коллектор: перенос всех баффов с source на dest (без изменения длительности).
 func _steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
@@ -416,7 +416,7 @@ func _steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
 			stolen += 1
 		else:
 			i += 1
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 	if stolen > 0:
 		return "%s крадёт %d бафф(ов) у %s." % [dest.unit_name, stolen, source.unit_name]
 	return "%s: нет баффов для кражи у %s." % [dest.unit_name, source.unit_name]
@@ -429,7 +429,7 @@ func _apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int
 	for _t_u in team:
 		if _t_u != null and _t_u.current_hp > 0 and _t_u.special_effect_type == "tormentor_dot_regen":
 			_t_u.active_effects.append({"stat": "regeneration", "value": dot_value, "duration": dot_duration, "effect_id": "tormentor_regen", "source_ability": "Пассивка Мучителя"})
-			_scene._log_combat("⛓ [Мучитель] %s получает регенерацию %d%% на %d ход(ов) за наложение DoT союзником." % [_t_u.unit_name, dot_value, dot_duration])
+			_scene.events.add_log("⛓ [Мучитель] %s получает регенерацию %d%% на %d ход(ов) за наложение DoT союзником." % [_t_u.unit_name, dot_value, dot_duration])
 	return
 
 ## Чернобог «Надежды нет» / Дьявол «Оставь надежду»: если у цели в команде противников
@@ -447,23 +447,23 @@ func _block_buff_for_hopeless_stance(target: Combatant) -> bool:
 				var d = CombatCalculator.calculate_fixed_damage(u, target, 0.8)
 				if d.is_hit:
 					_scene._unit_events._deal_damage(target, d.final_damage, d.is_crit)
-					_scene._log_combat("  → [Надежды нет] %s не может получить бафф! Получает %d урона." % [target.unit_name, d.final_damage])
+					_scene.events.add_log("  → [Надежды нет] %s не может получить бафф! Получает %d урона." % [target.unit_name, d.final_damage])
 					if target.current_hp <= 0:
-						_scene._log_combat("  → %s повержен эффектом «Надежды нет»!" % target.unit_name)
+						_scene.events.add_log("  → %s повержен эффектом «Надежды нет»!" % target.unit_name)
 						_scene._unit_events._on_unit_killed(target)
 						_scene._field._compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
 						_scene._outcome._check_battle_end()
 				else:
-					_scene._log_combat("  → [Надежды нет] %s не может получить бафф (промах)." % target.unit_name)
+					_scene.events.add_log("  → [Надежды нет] %s не может получить бафф (промах)." % target.unit_name)
 				return true
 			elif u.active_stance.stance_effect_type == "devil_abandon_hope":
 				var dd = CombatCalculator.calculate_fixed_damage(u, target, 0.15)
 				if dd.is_hit:
 					_scene._unit_events._deal_damage(target, dd.final_damage, dd.is_crit)
 				target.modify_majesty(-10)
-				_scene._log_combat("  → [Оставь надежду] %s не может получить бафф! Получает %d урона, -10 величия." % [target.unit_name, dd.final_damage])
+				_scene.events.add_log("  → [Оставь надежду] %s не может получить бафф! Получает %d урона, -10 величия." % [target.unit_name, dd.final_damage])
 				if target.current_hp <= 0:
-					_scene._log_combat("  → %s повержен эффектом «Оставь надежду»!" % target.unit_name)
+					_scene.events.add_log("  → %s повержен эффектом «Оставь надежду»!" % target.unit_name)
 					_scene._unit_events._on_unit_killed(target)
 					_scene._field._compact_team(_scene.heroes_team if not target.is_enemy else _scene.enemies_team)
 					_scene._outcome._check_battle_end()

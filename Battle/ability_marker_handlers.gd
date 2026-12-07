@@ -259,7 +259,7 @@ func _thor_hammer_strike(ctx: AbilityContext) -> void:
 			_scene._passives._apply_kappa_auras()
 			if _scene._outcome._check_battle_end():
 				for line in ctx.log_lines:
-					_scene._log_combat(line)
+					_scene.events.add_log(line)
 				ctx.abort = true
 				return
 	else:
@@ -301,7 +301,7 @@ func _set_tear_apart(ctx: AbilityContext) -> void:
 				_scene._passives._apply_kappa_auras()
 				if _scene._outcome._check_battle_end():
 					for line in ctx.log_lines:
-						_scene._log_combat(line)
+						_scene.events.add_log(line)
 					ctx.abort = true
 					return
 		else:
@@ -956,7 +956,7 @@ func _shiva_fist_flurry(ctx: AbilityContext) -> void:
 			var _ff_team = _scene.heroes_team if not t.is_enemy else _scene.enemies_team
 			_scene._field._compact_team(_ff_team)
 			enemies.erase(t)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 # ═══ Шива: «Доверься судьбе» — лечение = (30 - fate)% (fate сохранён в meta при резке урона) ═══
 func _shiva_trust_fate(ctx: AbilityContext) -> void:
@@ -993,7 +993,7 @@ func _shiva_avatar(ctx: AbilityContext) -> void:
 				ctx.log_lines.append("  → [Аватара] Восстановление %d%% HP (%d)." % [c["value"], _av_heal])
 	ctx.log_lines.append("  → [Аватара] %s: вперёд 2, 2 случайных эффекта на 3 хода." % ctx.attacker.unit_name)
 	_scene.marks.check_on_move(ctx.attacker)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 # ═══ Чернобог: «Я и есть боль» — -7% HP себе, +1 цель, 0.2 DoT 3 хода ═══
 func _chernobog_i_am_pain(ctx: AbilityContext) -> void:
@@ -1045,7 +1045,7 @@ func _chernobog_triumph_evil(ctx: AbilityContext) -> void:
 		_scene._passives._apply_kappa_auras()
 		if _scene._outcome._check_battle_end():
 			for line in ctx.log_lines:
-				_scene._log_combat(line)
+				_scene.events.add_log(line)
 			ctx.abort = true
 			return
 
@@ -1063,7 +1063,7 @@ func _duna_life_celebration(ctx: AbilityContext) -> void:
 	ctx.target.apply_stat_change("armor", 10)
 	ctx.target.active_effects.append({"stat":"armor","value":10,"duration":-1,"effect_id":"duna_life","source_ability":"Торжество жизни"})
 	ctx.log_lines.append("  → [Торжество жизни] %s: полное HP, +10 урона/удачи/брони навсегда." % ctx.target.unit_name)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 # ═══ Дану: «Поглощение жизни» — союзник с наименьшим здоровьем (включая саму Дану)
 # восстанавливает 50% от нанесённого урона ═══
@@ -1081,7 +1081,7 @@ func _duna_life_steal(ctx: AbilityContext) -> void:
 		if ctx.attacker.special_effect_type == "duna_heal_damage":
 			_scene._duna_turn_heal += maxi(0, _ls_ally.current_hp - _ls_before)
 		ctx.log_lines.append("  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона)." % [_ls_ally.unit_name, heal])
-		_scene._field._update_all_visuals()
+		_scene.events.visuals_changed.emit()
 
 # ═══ Один: «Последняя битва» — снять все баффы с союзников и противников; за каждый бафф +7 урона до конца боя ═══
 func _odin_last_battle(ctx: AbilityContext) -> void:
@@ -1101,7 +1101,7 @@ func _odin_last_battle(ctx: AbilityContext) -> void:
 				u.active_effects.append({"stat": "damage", "value": buff_count * 7, "duration": -1, "effect_id": "odin_last_battle", "source_ability": "Последняя битва"})
 				ctx.log_lines.append("  → [Последняя битва] %s: снято %d баффов, +%d урона." % [u.unit_name, buff_count, buff_count * 7])
 	ctx.log_lines.append("  → [Последняя битва] Все баффы сняты со всех юнитов.")
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 # ═══ Один: «Отец богов» — текущий союзник +1 инициативы и +10 брони на 2 хода (цикл по All_Allies) ═══
 func _odin_father_of_gods(ctx: AbilityContext) -> void:
@@ -1149,7 +1149,7 @@ func _duna_root_protection(ctx: AbilityContext) -> void:
 	ctx.target.active_effects.append({"stat": "armor", "value": _rp_bonus, "duration": _rp_cast_duration, "effect_id": "root_protection", "source_ability": "Защита из корней"})
 	ctx.target.active_effects.append({"stat": "trigger_marker", "value": 40, "duration": _rp_cast_duration, "effect_id": "root_thorns", "source_ability": "Защита из корней"})
 	ctx.log_lines.append("  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода)." % [ctx.target.unit_name, _rp_bonus, _rp_cast_duration])
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 # ═══ Угорь: «Оплетание» — сбивает стойку; если стойки не было — оглушает ═══
 func _eel_entangle(ctx: AbilityContext) -> void:

@@ -52,7 +52,7 @@ func place_mark(caster: Combatant, ability: AbilityResource, position_override: 
 	add_position_mark(mark)
 	if not caster.is_enemy and ability.majesty_gain > 0:
 		caster.modify_majesty(ability.majesty_gain)
-	_scene._log_combat("%s накладывает марку на позицию %d (%s)." % [
+	_scene.events.add_log("%s накладывает марку на позицию %d (%s)." % [
 		caster.unit_name, mark_position + 1, ability.mark_target_team
 	])
 	var target = get_unit_at_mark(mark)
@@ -61,7 +61,7 @@ func place_mark(caster: Combatant, ability: AbilityResource, position_override: 
 	if target and mark["type"] == "persistent":
 		apply_mark_to_unit(mark, target, true)
 		mark["triggered_units_this_round"].append(target)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 
 ## Размещает марку, удалив предыдущие на той же позиции (команда + позиция).
@@ -99,9 +99,9 @@ func apply_voodoo_mark(caster: Combatant, target: Combatant, rounds: int) -> voi
 	var _vd_duration = _scene._abilities._compute_effect_duration(caster, target, maxi(1, rounds), true)
 	target.active_effects.append({"stat": "voodoo_marked", "value": 0, "duration": _vd_duration, "effect_id": "voodoo_marked", "source_ability": "Кукла вуду", "linked": _linked})
 	if _linked != null:
-		_scene._log_combat("  [Кукла вуду] %s связан с %s: 50%% урона и дебаффы переходят связанному." % [target.unit_name, _linked.unit_name])
+		_scene.events.add_log("  [Кукла вуду] %s связан с %s: 50%% урона и дебаффы переходят связанному." % [target.unit_name, _linked.unit_name])
 	else:
-		_scene._log_combat("  [Кукла вуду] %s помечен (позади никого нет)." % target.unit_name)
+		_scene.events.add_log("  [Кукла вуду] %s помечен (позади никого нет)." % target.unit_name)
 
 
 func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool = false) -> void:
@@ -118,11 +118,11 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			final_dmg = CombatCalculator.apply_armor(raw, target.armor)
 		var hp_before = target.current_hp
 		target.take_damage(final_dmg)
-		_scene._log_combat("%s получает %d урона от марки. HP: %d → %d" % [
+		_scene.events.add_log("%s получает %d урона от марки. HP: %d → %d" % [
 			target.unit_name, final_dmg, hp_before, target.current_hp
 		])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен маркой!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен маркой!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var team = _scene.heroes_team if not target.is_enemy else _scene.enemies_team
 			_scene._field._compact_team(team)
@@ -132,16 +132,16 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 	# Эффект
 	if mark["effect_type"] == "seawitch_curse_dot":
 		target.active_effects.append({"stat": "periodic_damage", "value": mark["effect_value"], "duration": mark["effect_duration"], "source_ability": "Глубоководное проклятие"})
-		_scene._log_combat("%s %s получает периодический урон (%d) от марки проклятия на %d ходов." % [log_prefix, target.unit_name, mark["effect_value"], mark["effect_duration"]])
+		_scene.events.add_log("%s %s получает периодический урон (%d) от марки проклятия на %d ходов." % [log_prefix, target.unit_name, mark["effect_value"], mark["effect_duration"]])
 	elif mark["effect_type"] == "inquisitor_auto_da_fe_dot":
 		# Замок — Инквизитор «Аутодафе»: при входе в меченую клетку — периодический урон
 		target.active_effects.append({"stat": "periodic_damage", "value": mark["effect_value"], "duration": mark["effect_duration"], "source_ability": "Аутодафе"})
-		_scene._log_combat("%s %s получает периодический урон (%d) от марки Аутодафе на %d ходов." % [log_prefix, target.unit_name, mark["effect_value"], mark["effect_duration"]])
+		_scene.events.add_log("%s %s получает периодический урон (%d) от марки Аутодафе на %d ходов." % [log_prefix, target.unit_name, mark["effect_value"], mark["effect_duration"]])
 	# Один: «Стая воронов» — после атаки меченого врага союзник-владелец получает +15 точности
 	elif mark["effect_type"] == "raven_mark_accuracy":
 		var _rm_duration = _scene._abilities._compute_effect_duration(caster, target, maxi(1, mark["rounds_left"]), true)
 		target.active_effects.append({"stat": "raven_marked", "value": 0, "duration": _rm_duration, "effect_id": "raven_marked", "source_ability": "Стая воронов", "owner": caster})
-		_scene._log_combat("%s %s помечен вороном: при его атаке союзник получит +15 точности." % [log_prefix, target.unit_name])
+		_scene.events.add_log("%s %s помечен вороном: при его атаке союзник получит +15 точности." % [log_prefix, target.unit_name])
 	# Самди: «Кукла вуду» — связать цель с юнитом позади (50% урона переходит на него)
 	elif mark["effect_type"] == "ally_buff_evasion":
 		var _rg_duration = _scene._abilities._compute_effect_duration(caster, target, mark["effect_duration"], false)
@@ -149,16 +149,16 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		target.active_effects.append({"stat": "evasion", "value": mark["effect_value"], "duration": _rg_duration, "effect_id": "osiris_rays_of_glory", "source_ability": "Лучи славы"})
 		# Осирис уже получает величие через обычный majesty_gain (place_mark) — сама марка даёт то же количество союзнику под ней.
 		target.modify_majesty(int(mark.get("majesty_gain", 15)))
-		_scene._log_combat("%s %s получает +%d уклонения и величие от Лучей славы на %d ход(ов)." % [log_prefix, target.unit_name, mark["effect_value"], _rg_duration])
+		_scene.events.add_log("%s %s получает +%d уклонения и величие от Лучей славы на %d ход(ов)." % [log_prefix, target.unit_name, mark["effect_value"], _rg_duration])
 	# Дьявол: «Адская гильотина» — once-марка, наносит 1.0 урона + 0.5 уровней забвения
 	elif mark["effect_type"] == "devil_guillotine":
 		var _dg_dmg = caster.damage
 		var _dg_hp_b = target.current_hp
 		target.take_damage(_dg_dmg)
 		target.add_forget(0.5, "Адская гильотина")
-		_scene._log_combat("%s [Адская гильотина] %s получает %d урона и 0.5 уровней забвения. HP: %d → %d" % [log_prefix, target.unit_name, _dg_dmg, _dg_hp_b, target.current_hp])
+		_scene.events.add_log("%s [Адская гильотина] %s получает %d урона и 0.5 уровней забвения. HP: %d → %d" % [log_prefix, target.unit_name, _dg_dmg, _dg_hp_b, target.current_hp])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен гильотиной!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен гильотиной!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var _dg_team = _scene.heroes_team if target.is_enemy else _scene.enemies_team
 			_scene._field._compact_team(_dg_team)
@@ -166,7 +166,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 	elif mark["effect_type"] == "asura_streak_debuff":
 		target.apply_stat_change("crit", -mark["effect_value"])
 		target.active_effects.append({"stat": "crit", "value": -mark["effect_value"], "duration": maxi(1, mark["rounds_left"]), "effect_id": "asura_streak_debuff", "source_ability": "Чёрная полоса"})
-		_scene._log_combat("%s %s: чёрная полоса (-%d удачи) на %d ход(ов)." % [log_prefix, target.unit_name, mark["effect_value"], maxi(1, mark["rounds_left"])])
+		_scene.events.add_log("%s %s: чёрная полоса (-%d удачи) на %d ход(ов)." % [log_prefix, target.unit_name, mark["effect_value"], maxi(1, mark["rounds_left"])])
 	elif mark["effect_type"] == "voodoo_mark":
 		apply_voodoo_mark(caster, target, mark["rounds_left"])
 	# Чернобог: «Ужас без конца» -10 броня/удача/уклонение, +15 атака/точность (обновление, без стэка)
@@ -183,7 +183,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			for p in _eh_pack:
 				target.apply_stat_change(p[0], p[1])
 				target.active_effects.append({"stat": p[0], "value": p[1], "duration": _eh_dur, "effect_id": _eh_id, "source_ability": "Ужас без конца"})
-		_scene._log_combat("%s %s: ужас без конца (-10 броня/удача/уклонение, +15 атака/точность) на %d ходов." % [log_prefix, target.unit_name, _eh_dur])
+		_scene.events.add_log("%s %s: ужас без конца (-10 броня/удача/уклонение, +15 атака/точность) на %d ходов." % [log_prefix, target.unit_name, _eh_dur])
 	# Водяной: «Болотное царство» — копирует эффект локации (Топь) на отмеченную цель на 1 ход (обновляется, пока висит марка)
 	elif mark["effect_type"] == "copy_location_effect":
 		if CombatManager.selected_location_id == "swamp":
@@ -200,9 +200,9 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			var _bt_duration = _scene._abilities._compute_effect_duration(caster, target, 1, true)
 			target.active_effects.append({"stat": "armor", "value": -_bt_armor, "duration": _bt_duration, "effect_id": "bolotnoe_tsarstvo_mark", "source_ability": "Болотное царство"})
 			target.active_effects.append({"stat": "evasion", "value": -_bt_evasion, "duration": _bt_duration, "effect_id": "bolotnoe_tsarstvo_mark", "source_ability": "Болотное царство"})
-			_scene._log_combat("%s %s: болотное царство копирует эффект Топи (-1 инициатива, -%d брони, -%d уклонения)." % [log_prefix, target.unit_name, _bt_armor, _bt_evasion])
+			_scene.events.add_log("%s %s: болотное царство копирует эффект Топи (-1 инициатива, -%d брони, -%d уклонения)." % [log_prefix, target.unit_name, _bt_armor, _bt_evasion])
 		else:
-			_scene._log_combat("%s %s: болотное царство активно, но эффект локации Топь не действует здесь." % [log_prefix, target.unit_name])
+			_scene.events.add_log("%s %s: болотное царство активно, но эффект локации Топь не действует здесь." % [log_prefix, target.unit_name])
 	# Мумия: «Древнее проклятие» — метка на позиции, -2 урон/-2 броня до конца боя тому, кто на ней стоит
 	elif mark["effect_type"] == "mummy_ancient_curse_mark":
 		var _mc_id = "mummy_ancient_curse_mark"
@@ -216,7 +216,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			target.apply_stat_change("armor", -_mc_val)
 			target.active_effects.append({"stat": "damage", "value": -_mc_val, "duration": -1, "effect_id": _mc_id, "source_ability": "Древнее проклятие"})
 			target.active_effects.append({"stat": "armor", "value": -_mc_val, "duration": -1, "effect_id": _mc_id, "source_ability": "Древнее проклятие"})
-		_scene._log_combat("%s %s: древнее проклятие (-%d урона, -%d брони) до конца боя." % [log_prefix, target.unit_name, int(mark["effect_value"]), int(mark["effect_value"])])
+		_scene.events.add_log("%s %s: древнее проклятие (-%d урона, -%d брони) до конца боя." % [log_prefix, target.unit_name, int(mark["effect_value"]), int(mark["effect_value"])])
 	# Дану: «Защита из корней» (безопасность — марочный вариант, если марка размещена на союзнике)
 	elif mark["effect_type"] == "root_protection":
 		var _rp_bonus = int(target.base_armor * 0.2)
@@ -224,7 +224,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		var _rp_duration = _scene._abilities._compute_effect_duration(caster, target, maxi(1, mark["rounds_left"]), false)
 		target.active_effects.append({"stat": "armor", "value": _rp_bonus, "duration": _rp_duration, "effect_id": "root_protection", "source_ability": "Защита из корней"})
 		target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": _rp_duration, "effect_id": "root_thorns", "source_ability": "Защита из корней"})
-		_scene._log_combat("%s %s: +%d брони, шипы 40%%." % [log_prefix, target.unit_name, _rp_bonus])
+		_scene.events.add_log("%s %s: +%d брони, шипы 40%%." % [log_prefix, target.unit_name, _rp_bonus])
 	elif mark["effect_type"] != "":
 		var fake_ab = AbilityResource.new()
 		# effect_values/effect_durations — типизированные Dictionary[String, int],
@@ -237,9 +237,9 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		fake_ab.effect_durations = _mk_durs
 		var note = _scene.effects._apply_effect_to_target(caster, target, mark["effect_type"], fake_ab)
 		if note != "":
-			_scene._log_combat("%s %s" % [log_prefix, note])
+			_scene.events.add_log("%s %s" % [log_prefix, note])
 
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 
 func tick() -> void:
@@ -250,7 +250,7 @@ func tick() -> void:
 		if mark["type"] == "persistent":
 			mark["rounds_left"] -= 1
 			if mark["rounds_left"] <= 0:
-				_scene._log_combat("Марка на позиции %d истекла." % (mark["position"] + 1))
+				_scene.events.add_log("Марка на позиции %d истекла." % (mark["position"] + 1))
 				position_marks.remove_at(i)
 				continue
 		i += 1
@@ -263,7 +263,7 @@ func trigger_once_for_caster(caster: Combatant) -> void:
 		if mark["type"] == "once" and mark["caster"] == caster:
 			var target = get_unit_at_mark(mark)
 			if target:
-				_scene._log_combat("⚑ Одноразовая марка срабатывает на позиции %d!" % (mark["position"] + 1))
+				_scene.events.add_log("⚑ Одноразовая марка срабатывает на позиции %d!" % (mark["position"] + 1))
 				apply_mark_to_unit(mark, target)
 			position_marks.remove_at(i)
 		else:
@@ -280,7 +280,7 @@ func trigger_persistent_for_unit(unit: Combatant) -> void:
 		if unit in mark["triggered_units_this_round"]:
 			continue
 		mark["triggered_units_this_round"].append(unit)
-		_scene._log_combat("⚑ Марка на позиции %d срабатывает на %s!" % [mark["position"] + 1, unit.unit_name])
+		_scene.events.add_log("⚑ Марка на позиции %d срабатывает на %s!" % [mark["position"] + 1, unit.unit_name])
 		apply_mark_to_unit(mark, unit)
 
 
@@ -293,5 +293,5 @@ func check_on_move(unit: Combatant) -> void:
 		if unit in mark["triggered_units_this_round"]:
 			continue
 		mark["triggered_units_this_round"].append(unit)
-		_scene._log_combat("⚑ Марка на позиции %d срабатывает на вошедшего %s!" % [mark["position"] + 1, unit.unit_name])
+		_scene.events.add_log("⚑ Марка на позиции %d срабатывает на вошедшего %s!" % [mark["position"] + 1, unit.unit_name])
 		apply_mark_to_unit(mark, unit)

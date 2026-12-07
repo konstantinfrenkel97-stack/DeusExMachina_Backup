@@ -75,84 +75,11 @@ func _maybe_play_ability_voice_line(attacker: Combatant, ability: AbilityResourc
 	_scene._voice_line_busy_until_msec = Time.get_ticks_msec() + int(maxf(length_sec, 0.6) * 1000.0)
 	attacker.voice_line_used.emit(voice_line.text, voice_line.audio)
 
-func _ensure_attack_sfx_players() -> void:
-	if not _scene._attack_sfx_players.is_empty():
-		return
-	for i in range(BattleScene.ATTACK_SFX_PLAYER_POOL_SIZE):
-		var p := AudioStreamPlayer.new()
-		p.bus = "SFX"
-		_scene.add_child(p)
-		_scene._attack_sfx_players.append(p)
-
-func _get_attack_sfx_volume_db(ability: AbilityResource) -> float:
-	var scale: float = BattleScene.ATTACK_SFX_VOLUME_SCALE
-	if not ability.voice_lines.is_empty():
-		scale *= BattleScene.ATTACK_SFX_VOLUME_SCALE_WITH_VOICE
-	return ability.attack_sfx_volume_db + linear_to_db(scale)
-
-## Проигрывает ability.attack_sfx (звук удара) — вызывается ровно в момент, когда
-## способность реально бьёт по цели, а не когда игрок нажал на неё. Небольшой пул
-## AudioStreamPlayer (не один on) — чтобы быстрые серии ударов (Гнев Бога Грома,
-## Нескончаемый шторм) не обрывали звук друг друга, доигрывая только последний.
-## Пока звук не доиграет (с учётом attack_sfx_max_length) — бой на паузе, см.
-## _adjust_attack_effect_count()/_is_battle_paused().
-func _play_ability_attack_sfx(ability: AbilityResource) -> void:
-	if ability == null or ability.attack_sfx == null:
-		return
-	_ensure_attack_sfx_players()
-	var player: AudioStreamPlayer = _scene._attack_sfx_players[_scene._next_attack_sfx_player_idx]
-	_scene._next_attack_sfx_player_idx = (_scene._next_attack_sfx_player_idx + 1) % _scene._attack_sfx_players.size()
-	player.stream = ability.attack_sfx
-	player.volume_db = _get_attack_sfx_volume_db(ability)
-	player.play()
-	var sound_length: float = ability.attack_sfx.get_length()
-	var truncated: bool = ability.attack_sfx_max_length > 0.0
-	if truncated:
-		sound_length = minf(sound_length, ability.attack_sfx_max_length)
-	_scene._adjust_attack_effect_count(1)
-	# RealTimeWait, не create_timer(ignore_time_scale=true) — этот параметр движка
-	# ломается ровно при time_scale=0.0 (проверено: запрошенные 300ms срабатывали
-	# за ~8ms), а именно это значение держит пауза, которую сам же этот таймер и
-	# обслуживает. См. Scripts/real_time_wait.gd.
-	await RealTimeWait.wait(_scene, sound_length)
-	if truncated and is_instance_valid(player) and player.stream == ability.attack_sfx:
-		player.stop()
-	_scene._adjust_attack_effect_count(-1)
-
-## Показывает только вспышку (без звука) на визуале target — см.
-## CombatantVisual.show_attack_effect_flash: каждый вызов создаёт СВОЮ независимую
-## вспышку (не делят один узел), поэтому и повторные удары по одной и той же цели
-## (Гнев Бога Грома, Нескончаемый шторм), и удары по разным целям одновременно
-## (Молот молнии Тора по всем врагам) — у каждого своя отдельная анимация. Пока
-## вспышка не доиграет — бой на паузе (см. _adjust_attack_effect_count() выше).
-func _show_ability_attack_flash(ability: AbilityResource, target: Combatant) -> void:
-	if ability == null or ability.attack_effect_texture == null or target == null:
-		return
-	var visual = _scene._field._find_visual_for_unit(target, _scene.hero_visuals)
-	if visual == null:
-		visual = _scene._field._find_visual_for_unit(target, _scene.enemy_visuals)
-	if visual == null or not visual.has_method("show_attack_effect_flash"):
-		return
-	visual.show_attack_effect_flash(ability.attack_effect_texture, ability.attack_effect_scale)
-	_scene._adjust_attack_effect_count(1)
-	await RealTimeWait.wait(_scene, BattleScene.ATTACK_FLASH_TOTAL_DURATION)
-	_scene._adjust_attack_effect_count(-1)
-
-## Проигрывает звук И вспышку способности в момент, когда она реально бьёт по
-## target — удобный вызов для обычного одиночного удара. Для случаев вроде Молота
-## молнии Тора (один звук на всю серию, но вспышка на каждом враге) звук и вспышки
-## запускаются отдельно через _play_ability_attack_sfx()/_show_ability_attack_flash().
-func _play_ability_attack_effects(ability: AbilityResource, target: Combatant) -> void:
-	if ability == null:
-		return
-	_play_ability_attack_sfx(ability)
-	_show_ability_attack_flash(ability, target)
-
 func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResource):
 	attacker.refresh_passive_auras()
 	if defender != null:
 		defender.refresh_passive_auras()
-	_scene._hud._show_ability_banner(ability.get_display_name())
+	_scene.events.ability_banner.emit(ability.get_display_name())
 	_maybe_play_ability_voice_line(attacker, ability)
 	var log_lines: Array[String] = []
 	log_lines.append("%s использует «%s»." % [attacker.unit_name, ability.name])
@@ -356,7 +283,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			
 			if not dmg_result.is_hit:
 				attack_landed = false
-				_scene._field._show_miss_popup(target)
+				_scene.events.attack_missed.emit(target)
 				log_lines.append("  → %s промахивается по %s." % [attacker.unit_name, target.unit_name])
 				# ═══ Цербер (пассивка «Большой»): промах атакой — 15 чистого урона себе ═══
 				if attacker.special_effect_type == "cerberus_miss_self_damage" and attacker.current_hp > 0:
@@ -372,7 +299,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					var _refl_miss_result = CombatCalculator.calculate_fixed_damage(target, attacker, 0.4)
 					if _refl_miss_result.is_hit:
 						var _refl_miss_hp_b = attacker.current_hp
-						_play_ability_attack_effects(target.active_stance, attacker)
+						_scene.events.attack_effects.emit(target.active_stance, attacker)
 						attacker.take_damage(_refl_miss_result.final_damage)
 						log_lines.append("  → [Отражение] %s контратакует %s на %d урона. HP: %d → %d" % [target.unit_name, attacker.unit_name, _refl_miss_result.final_damage, _refl_miss_hp_b, attacker.current_hp])
 						if attacker.current_hp <= 0:
@@ -502,7 +429,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 				# Флаг крита для всплывающего числа (крупнее и полностью красное).
 				if is_crit:
 					target.pending_crit = true
-				_play_ability_attack_effects(ability, target)
+				_scene.events.attack_effects.emit(ability, target)
 				target.take_damage(final_damage)
 				total_damage_dealt += final_damage
 				if final_damage > 0:
@@ -534,7 +461,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 							_scene._field._compact_team(_scene.heroes_team if not attacker.is_enemy else _scene.enemies_team)
 							if _scene._outcome._check_battle_end():
 								for line in log_lines:
-									_scene._log_combat(line)
+									_scene.events.add_log(line)
 								return
 					if attacker.current_hp > 0:
 						for _km_eff in target.active_effects:
@@ -555,7 +482,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					var _refl_result = CombatCalculator.calculate_fixed_damage(target, attacker, 0.4)
 					if _refl_result.is_hit:
 						var _refl_hp_b = attacker.current_hp
-						_play_ability_attack_effects(target.active_stance, attacker)
+						_scene.events.attack_effects.emit(target.active_stance, attacker)
 						attacker.take_damage(_refl_result.final_damage)
 						log_lines.append("  → [Отражение] %s контратакует %s на %d урона. HP: %d → %d" % [target.unit_name, attacker.unit_name, _refl_result.final_damage, _refl_hp_b, attacker.current_hp])
 						if attacker.current_hp <= 0:
@@ -564,7 +491,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 							_scene._field._compact_team(_scene.heroes_team if not attacker.is_enemy else _scene.enemies_team)
 							if _scene._outcome._check_battle_end():
 								for line in log_lines:
-									_scene._log_combat(line)
+									_scene.events.add_log(line)
 								return
 				# Самди «Кукла вуду»: связанный (позади) юнит получает 50% урона и копии дебаффов меченой цели
 				if final_damage > 0:
@@ -594,7 +521,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 									_scene._field._compact_team(_scene.heroes_team if not attacker.is_enemy else _scene.enemies_team)
 									if _scene._outcome._check_battle_end():
 										for line in log_lines:
-											_scene._log_combat(line)
+											_scene.events.add_log(line)
 										return
 							break
 				# Один «Стая воронов»: атаковавший меченую позицию получает +15 точности (1 ход)
@@ -681,7 +608,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 						_scene._field._compact_team(_gs_team)
 						if _scene._outcome._check_battle_end():
 							for line in log_lines:
-								_scene._log_combat(line)
+								_scene.events.add_log(line)
 							return
 				# ═══ Птица: при смерти от атаки наносит 0,8 урона убийце ═══
 				if final_damage > 0 and target.current_hp <= 0 and target.special_effect_type == "bird_death_damage" and attacker.current_hp > 0:
@@ -696,7 +623,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 						_scene._field._compact_team(_bd_team)
 						if _scene._outcome._check_battle_end():
 							for line in log_lines:
-								_scene._log_combat(line)
+								_scene.events.add_log(line)
 							return
 				
 				# Джаггернаут и берсерк — только при реальном уроне
@@ -988,7 +915,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			
 			if _scene._outcome._check_battle_end():
 				for line in log_lines:
-					_scene._log_combat(line)
+					_scene.events.add_log(line)
 				return
 			
 		# Эффекты/дебаффы и снос стоек применяются только при попадании
@@ -1177,7 +1104,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 		# Гном-кузнец: «Ковать железо» не наносит урона, поэтому единственный момент
 		# для звука/вспышки удара молотом — сам вход в стойку (удар по наковальне).
 		if ability.stance_effect_type == "smith_forge":
-			_play_ability_attack_effects(ability, attacker)
+			_scene.events.attack_effects.emit(ability, attacker)
 		# Новичок: «Я только учусь» — +30 уклонения, пока активна стойка
 		if ability.stance_effect_type == "novice_training":
 			attacker.apply_stat_change("evasion", 30)
@@ -1247,7 +1174,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 					ally.active_effects.append({"stat":"trigger_marker","value":0,"duration":-1,"effect_id":"duna_harmony_immune","source_ability":"В гармонии с природой"})
 			log_lines.append("  → [В гармонии с природой] %s: назад 1. Союзники иммунны к негативным эффектам." % attacker.unit_name)
 			_scene.marks.check_on_move(attacker)
-			_scene._field._update_all_visuals()
+			_scene.events.visuals_changed.emit()
 		# Шива: «Карма» — противник получает 50% урона + копирует дебаффы
 		elif ability.stance_effect_type == "shiva_karma":
 			log_lines.append("  → [Карма] %s: противники получают 50%% урона и копируют дебаффы." % attacker.unit_name)
@@ -1262,7 +1189,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			_scene._field._apply_shift_effect(attacker, -2, _scene._is_player_hero(attacker))
 			log_lines.append("  → [Цикл разрушения] %s: вперёд 2. При действии врага — 0.7 урона. Крит — повтор." % attacker.unit_name)
 			_scene.marks.check_on_move(attacker)
-			_scene._field._update_all_visuals()
+			_scene.events.visuals_changed.emit()
 		# ═══ Индиго: при использовании Охоты/Разорвать — снять все стаки «Взять след» ═══
 	if ability.name == "Охота" or ability.name == "Разорвать":
 		_scene._passives._remove_indigo_trail_buffs(attacker, log_lines)
@@ -1316,10 +1243,10 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			_pos_mark["triggered_units_this_round"].append(defender)
 				
 	_scene._passives._propagate_new_voodoo_debuffs(voodoo_effect_snapshot, log_lines)
-	_scene._hud._update_marks_display()
-	_scene._field._update_all_visuals()
+	_scene.events.marks_changed.emit()
+	_scene.events.visuals_changed.emit()
 	for line in log_lines:
-		_scene._log_combat(line)
+		_scene.events.add_log(line)
 
 ## Централизованный расчёт итоговой длительности НОВОГО баффа/дебаффа с учётом пассивок,
 ## которые её продлевают. Единственная точка входа для этой логики — использовать её
@@ -1399,7 +1326,7 @@ func _compute_effect_duration(attacker: Combatant, target: Combatant, base_durat
 					if _sh_dmg > 0:
 						var _sh_hp_before = target.current_hp
 						target.take_damage(_sh_dmg)
-						_scene._log_combat("🎩 [Шляпа Самди] %s получает %d урона за дебафф. HP: %d → %d" % [target.unit_name, _sh_dmg, _sh_hp_before, target.current_hp])
+						_scene.events.add_log("🎩 [Шляпа Самди] %s получает %d урона за дебафф. HP: %d → %d" % [target.unit_name, _sh_dmg, _sh_hp_before, target.current_hp])
 					break
 			# ═══ Цветок кикиморы: владелец восстанавливает 3% HP каждый раз, получая дебафф ═══
 			if target.current_hp > 0 and target.has_item_effect("kikimora_flower_heal_on_debuff"):
@@ -1407,7 +1334,7 @@ func _compute_effect_duration(attacker: Combatant, target: Combatant, base_durat
 				if _kf_heal > 0:
 					var _kf_hp_before = target.current_hp
 					target.apply_stat_change("hp", _kf_heal)
-					_scene._log_combat("🌸 [Цветок кикиморы] %s восстанавливает %d HP от дебаффа. HP: %d → %d" % [target.unit_name, _kf_heal, _kf_hp_before, target.current_hp])
+					_scene.events.add_log("🌸 [Цветок кикиморы] %s восстанавливает %d HP от дебаффа. HP: %d → %d" % [target.unit_name, _kf_heal, _kf_hp_before, target.current_hp])
 	return duration
 
 ## _apply_effect_to_target() и _extract_stat_name() перенесены в battle_effects.gd

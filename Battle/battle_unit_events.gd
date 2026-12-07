@@ -63,16 +63,16 @@ func _on_unit_died(unit: Combatant) -> void:
 	_on_unit_killed(unit)
 
 func _on_phoenix_shield_triggered(unit: Combatant) -> void:
-	_scene._log_combat("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!" % unit.unit_name)
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!" % unit.unit_name)
+	_scene.events.visuals_changed.emit()
 
 func _on_koschei_life_shield_triggered(unit: Combatant) -> void:
-	_scene._log_combat("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d." % [unit.unit_name, unit.life_charges, unit.current_hp])
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d." % [unit.unit_name, unit.life_charges, unit.current_hp])
+	_scene.events.visuals_changed.emit()
 
 func _on_immortal_death_shield_triggered(unit: Combatant) -> void:
-	_scene._log_combat("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!" % [unit.unit_name, unit.current_hp])
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!" % [unit.unit_name, unit.current_hp])
+	_scene.events.visuals_changed.emit()
 
 ## Стойки, чей эффект наложен не только на самого юнита, а на всю его команду —
 ## при прерывании/окончании стойки эффект нужно снять со всех, не только с юнита,
@@ -83,7 +83,7 @@ func _on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void
 		for ally in team:
 			if ally:
 				ally._strip_effects_by_source("В гармонии с природой")
-		_scene._field._update_all_visuals()
+		_scene.events.visuals_changed.emit()
 
 ## Вызывается при смерти юнита. Обрабатывает пассивки, зависящие от убийства.
 func _on_unit_killed(victim: Combatant, log_lines: Array = []):
@@ -124,7 +124,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 		if log_lines.size() > 0:
 			log_lines.append(_pmsg)
 		else:
-			_scene._log_combat(_pmsg)
+			_scene.events.add_log(_pmsg)
 
 	# Очистка локации Топь
 	if victim == _scene._swamp_tracked_unit:
@@ -154,7 +154,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 		if log_lines.size() > 0:
 			log_lines.append(banshee_msg)
 		else:
-			_scene._log_combat(banshee_msg)
+			_scene.events.add_log(banshee_msg)
 	
 	var opposing_team = _scene.heroes_team if victim.is_enemy else _scene.enemies_team
 	for ally in opposing_team:
@@ -164,7 +164,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			if log_lines.size() > 0:
 				log_lines.append(msg)
 			else:
-				_scene._log_combat(msg)
+				_scene.events.add_log(msg)
 		# Аид: +6 очков фантазии за смерть противника
 		if ally and ally.current_hp > 0 and ally.special_effect_type == "hades_kill_fantasy":
 			# Шлем Аида: удваивает эффект пассивки, если противника убил сам Аид.
@@ -176,7 +176,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			if log_lines.size() > 0:
 				log_lines.append(msg2)
 			else:
-				_scene._log_combat(msg2)
+				_scene.events.add_log(msg2)
 			_scene._spells._update_spell_ui()
 	
 	# ═══ Лернейский лев: при смерти союзника — полностью восстановить HP ═══
@@ -189,7 +189,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			if log_lines.size() > 0:
 				log_lines.append(_msg_lion)
 			else:
-				_scene._log_combat(_msg_lion)
+				_scene.events.add_log(_msg_lion)
 
 	# ═══ Золотой скарабей: при смерти исцелить остальных союзников на 15% HP ═══
 	if victim.special_effect_type == "scarab_death_heal_allies":
@@ -203,7 +203,7 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 					if log_lines.size() > 0:
 						log_lines.append(_msg)
 					else:
-						_scene._log_combat(_msg)
+						_scene.events.add_log(_msg)
 
 	# ═══ Краб-коллектор: при смерти копирует свои баффы всем союзникам ═══
 	if victim.special_effect_type == "crab_collector_death_copy":
@@ -226,8 +226,8 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 				if log_lines.size() > 0:
 					log_lines.append(_cmsg)
 				else:
-					_scene._log_combat(_cmsg)
-		_scene._field._update_all_visuals()
+					_scene.events.add_log(_cmsg)
+		_scene.events.visuals_changed.emit()
 
 	# ═══ Жрец Анубиса: при смерти воскрешает мёртвого союзника с полным HP ═══
 	if victim.special_effect_type == "anubis_resurrect":
@@ -257,14 +257,14 @@ func _on_unit_killed(victim: Combatant, log_lines: Array = []):
 			if log_lines.size() > 0:
 				log_lines.append(_msg)
 			else:
-				_scene._log_combat(_msg)
-			_scene._field._ensure_visual_for_unit(revived)
-			_scene._field._update_all_visuals()
+				_scene.events.add_log(_msg)
+			_scene.events.unit_visual_needed.emit(revived)
+			_scene.events.visuals_changed.emit()
 	# Арт погибшего убирается со сцены, чтобы он не перекрывал живых юнитов.
-	_scene._field._remove_visual_for_unit(victim)
+	_scene.events.unit_visual_removed.emit(victim)
 	# Убираем погибшего из очереди ходов и обновляем полосу.
 	_scene.turn_order = _scene.turn_order.filter(func(u): return u != victim)
-	_scene._hud._update_turn_order_display()
+	_scene.events.turn_order_changed.emit()
 
 ## Проверяет, есть ли живой юнит с указанной пассивкой в команде
 ## _has_special_on_team перенесена в battle_effects.gd (см. effects._has_special_on_team()).

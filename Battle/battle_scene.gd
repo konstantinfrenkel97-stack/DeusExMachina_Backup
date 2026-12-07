@@ -170,6 +170,9 @@ var _field: BattleField
 var _unit_events: BattleUnitEvents
 var _outcome: BattleOutcome
 var _spells: BattleSpells
+## Шина событий боя: логика сообщает, презентер показывает (код-ревью п.4).
+var events: BattleEvents
+var _presenter: BattlePresenter
 
 # ═══ Состояние локационных эффектов ═══
 var _is_fog_round: bool = false                  # Хельхейм: текущий раунд туманный
@@ -200,6 +203,9 @@ func _init() -> void:
 	_unit_events = BattleUnitEvents.new(self)
 	_outcome = BattleOutcome.new(self)
 	_spells = BattleSpells.new(self)
+	events = BattleEvents.new()
+	_presenter = BattlePresenter.new(self)
+	_presenter.connect_to(events)
 
 func _ready():
 	randomize()

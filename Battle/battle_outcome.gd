@@ -29,12 +29,12 @@ func _check_battle_end() -> bool:
 		_scene.battle_running = false
 		_scene.waiting_for_player = false
 		_scene.active_unit = null
-		_scene._field._update_active_highlight()
+		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
 			_scene._set_status("Поражение! Миссия провалена. Возврат в главное меню...")
 		else:
 			_scene._set_status("Поражение! Все герои мертвы. Возврат в главное меню...")
-		_scene._log_combat("Поражение: все герои мертвы.")
+		_scene.events.add_log("Поражение: все герои мертвы.")
 		_end_battle(false)
 		return true
 
@@ -42,12 +42,12 @@ func _check_battle_end() -> bool:
 		_scene.battle_running = false
 		_scene.waiting_for_player = false
 		_scene.active_unit = null
-		_scene._field._update_active_highlight()
+		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
 			_scene._set_status("Победа! Все враги повержены. Переход к следующей сцене миссии...")
 		else:
 			_scene._set_status("Победа! Все враги повержены. Возврат в главное меню...")
-		_scene._log_combat("Победа: все враги повержены.")
+		_scene.events.add_log("Победа: все враги повержены.")
 		_end_battle(true)
 		return true
 		
@@ -200,7 +200,7 @@ func _apply_death_fading() -> void:
 			CombatManager.mission_dead_heroes.append(hero_path)
 		# Расходуемые артефакты сгорают сразу при смерти владельца в миссии.
 		for item_name in CampaignState.consume_single_mission_items(hero_path):
-			_scene._log_combat("%s: «%s» сгорает вместе с гибелью владельца." % [hero.unit_name, item_name])
+			_scene.events.add_log("%s: «%s» сгорает вместе с гибелью владельца." % [hero.unit_name, item_name])
 		if not is_dead:
 			CampaignState.set_god_current_hp(hero_path, CampaignState.get_god_max_hp(hero_path))
 		print("[Смерть] %s → забвение %.1f%s" % [

@@ -72,12 +72,12 @@ func _apply_pending_nemesis_buffs() -> void:
 		var majesty_delta: int = int(entry.get("majesty_delta", 0))
 		if majesty_delta != 0:
 			hero.modify_majesty(majesty_delta)
-			_scene._log_combat("✨ [Немезис] %s: %+d величия за грядущую встречу с немезидом." % [hero.unit_name, majesty_delta])
+			_scene.events.add_log("✨ [Немезис] %s: %+d величия за грядущую встречу с немезидом." % [hero.unit_name, majesty_delta])
 		var buff_stat: int = int(entry.get("buff_stat", -1))
 		if buff_stat >= 0:
 			var buff_duration: int = int(entry.get("buff_duration", -1))
 			_apply_mission_buff({"stat": buff_stat, "value": int(entry.get("buff_value", 0)), "duration": buff_duration}, hero)
-			_scene._log_combat("✨ [Немезис] %s получает бафф перед встречей с немезидом." % hero.unit_name)
+			_scene.events.add_log("✨ [Немезис] %s получает бафф перед встречей с немезидом." % hero.unit_name)
 		consumed.append(entry)
 	for entry in consumed:
 		CampaignState.pending_nemesis_buffs.erase(entry)
@@ -118,7 +118,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 					if _nhp_dmg > 0:
 						var _nhp_before: int = nemesis_unit.current_hp
 						nemesis_unit.take_damage(_nhp_dmg)
-						_scene._log_combat("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d" % [nemesis_unit.unit_name, _nhp_dmg, int(value), _nhp_before, nemesis_unit.current_hp])
+						_scene.events.add_log("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d" % [nemesis_unit.unit_name, _nhp_dmg, int(value), _nhp_before, nemesis_unit.current_hp])
 			"others_hp_percent":
 				for other in _scene.enemies_team:
 					if other != null and other != nemesis_unit and other.current_hp > 0:
@@ -126,7 +126,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 						if _ohp_dmg > 0:
 							var _ohp_before: int = other.current_hp
 							other.take_damage(_ohp_dmg)
-							_scene._log_combat("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d" % [other.unit_name, _ohp_dmg, int(value), _ohp_before, other.current_hp])
+							_scene.events.add_log("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d" % [other.unit_name, _ohp_dmg, int(value), _ohp_before, other.current_hp])
 			"voodoo_curse_random_except_nemesis":
 				var candidates: Array = []
 				for other in _scene.enemies_team:
@@ -139,12 +139,12 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 			"nemesis_stat":
 				if nemesis_unit.current_hp > 0:
 					_apply_mission_buff({"stat": int(entry.get("stat", 0)), "value": int(value), "duration": int(entry.get("duration", -1))}, nemesis_unit)
-					_scene._log_combat("⚡ [Немезис] %s начинает бой с изменённой характеристикой (%+d)." % [nemesis_unit.unit_name, int(value)])
+					_scene.events.add_log("⚡ [Немезис] %s начинает бой с изменённой характеристикой (%+d)." % [nemesis_unit.unit_name, int(value)])
 		consumed.append(entry)
 	for entry in consumed:
 		CampaignState.pending_nemesis_enemy_effects.erase(entry)
 	if not consumed.is_empty():
-		_scene._field._update_all_visuals()
+		_scene.events.visuals_changed.emit()
 
 ## Друидическое зелье силы (Items/Trinkets/Rare/druidic_potion_of_strength.tres):
 ## носитель получает +20 атаки на первый раунд боя. У предметов в этом проекте нет
@@ -282,7 +282,7 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 				unit.special_effect_type = ""
 			if bool(m.bless_early_transform) and unit.special_effect_type == "novice_transformation":
 				unit.special_effect_type = "novice_transformation_blessed"
-				_scene._log_combat("✨ [Благословение] %s получает благословение от своего кумира." % unit.unit_name)
+				_scene.events.add_log("✨ [Благословение] %s получает благословение от своего кумира." % unit.unit_name)
 
 ## Бафф миссии на юнита (по enum BuffEntry.Stat: 0=урон,1=удача,2=точность,3=уклонение,4=броня,5=крит,6=инициатива,7=стан,8=регенерация,9=периодический урон,10=величие за ход).
 ## b — либо ресурс BuffEntry, либо словарь {"stat","value","duration"} (напр. из pending_nemesis_buffs).
@@ -357,11 +357,7 @@ func _spawn_teams_from_resources():
 			hero.immortal_death_shield_triggered.connect(_scene._unit_events._on_immortal_death_shield_triggered.bind(hero))
 			hero.stance_broken.connect(_scene._unit_events._on_unit_stance_broken.bind(hero))
 			
-			var pos_node_name = "HeroPositions/Pos" + str(i + 1)
-			if _scene.has_node(pos_node_name):
-				_scene._field._create_visual(hero, pos_node_name, _scene.hero_visuals, i)
-			else:
-				push_error("Узел не найден: " + pos_node_name)
+			_scene.events.unit_spawned.emit(hero, "HeroPositions/Pos" + str(i + 1), true, i)
 
 	# Загружаем врагов
 	for i in range(4):
@@ -382,24 +378,20 @@ func _spawn_teams_from_resources():
 			enemy.immortal_death_shield_triggered.connect(_scene._unit_events._on_immortal_death_shield_triggered.bind(enemy))
 			enemy.stance_broken.connect(_scene._unit_events._on_unit_stance_broken.bind(enemy))
 			
-			var pos_node_name = "EnemyPositions/Pos" + str(i + 1)
-			if _scene.has_node(pos_node_name):
-				_scene._field._create_visual(enemy, pos_node_name, _scene.enemy_visuals, i)
-			else:
-				push_error("Узел не найден: " + pos_node_name)
+			_scene.events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)
 	
 	_scene._field._compact_team(_scene.heroes_team)
 	_scene._field._compact_team(_scene.enemies_team)
 	_trigger_battle_start_passives()
 	_scene._passives._apply_kappa_auras()
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 func _trigger_battle_start_passives():
 	for hero in _scene.heroes_team:
 		if hero and hero.special_effect_type == "osiris_majesty_aura":
 			# Золотой саркофаг: удваивает величие от пассивки Осириса (15 → 30).
 			var _osiris_aura_val = 30 if hero.has_item_effect("osiris_sarcophagus_double_aura") else 15
-			_scene._log_combat("✨ [Осирис] Все союзники получают %d величия." % _osiris_aura_val)
+			_scene.events.add_log("✨ [Осирис] Все союзники получают %d величия." % _osiris_aura_val)
 			for ally in _scene.heroes_team:
 				if ally and ally.current_hp > 0:
 					ally.modify_majesty(_osiris_aura_val)
@@ -410,7 +402,7 @@ func _trigger_battle_start_passives():
 			for ally in _scene.enemies_team:
 				if ally and ally.current_hp > 0 and ally != unit:
 					ally.initiative += 2
-			_scene._log_combat("🏴‍☠️ [Капитан] %s: все союзники получают +2 инициативы." % unit.unit_name)
+			_scene.events.add_log("🏴‍☠️ [Капитан] %s: все союзники получают +2 инициативы." % unit.unit_name)
 			break
 	
 	# Сирена: +10 уклонения за каждого живого союзника

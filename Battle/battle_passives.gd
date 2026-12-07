@@ -84,7 +84,7 @@ func _apply_siren_evasion_auras():
 					"stat": "evasion", "value": aura_val, "duration": -1,
 					"effect_id": "siren_ally_evasion", "source_ability": "Сирена"
 				})
-				_scene._log_combat("🧜‍♀️ [Сирена] %s: +%d уклонения (%d союзников)." % [unit.unit_name, aura_val, alive_count])
+				_scene.events.add_log("🧜‍♀️ [Сирена] %s: +%d уклонения (%d союзников)." % [unit.unit_name, aura_val, alive_count])
 
 ## Наставник: все союзники получают +15 точности, пока Наставник жив (пересчитывается)
 func _apply_mentor_accuracy_auras():
@@ -128,9 +128,9 @@ func _trigger_centaur_suppressive_fire(active_unit: Combatant):
 			if _sf_dmg > 0:
 				var _sf_hp_before = active_unit.current_hp
 				active_unit.take_damage(_sf_dmg)
-				_scene._log_combat("%s [%s] %s наносит %d урона %s за действие. HP: %d → %d" % ["🐕" if _sf_is_dog else "🏹", _sf_name, foe.unit_name, _sf_dmg, active_unit.unit_name, _sf_hp_before, active_unit.current_hp])
+				_scene.events.add_log("%s [%s] %s наносит %d урона %s за действие. HP: %d → %d" % ["🐕" if _sf_is_dog else "🏹", _sf_name, foe.unit_name, _sf_dmg, active_unit.unit_name, _sf_hp_before, active_unit.current_hp])
 				if active_unit.current_hp <= 0:
-					_scene._log_combat("  → %s повержен (%s)!" % [active_unit.unit_name, _sf_name])
+					_scene.events.add_log("  → %s повержен (%s)!" % [active_unit.unit_name, _sf_name])
 					_scene._unit_events._on_unit_killed(active_unit)
 					var _sf_team = _scene.heroes_team if active_unit.is_enemy == false else _scene.enemies_team
 					_scene._field._compact_team(_sf_team)
@@ -152,9 +152,9 @@ func _trigger_oboroten_ambush(active_unit: Combatant):
 			if _oa_dmg > 0:
 				var _oa_hp_before = active_unit.current_hp
 				active_unit.take_damage(_oa_dmg)
-				_scene._log_combat("🐺 [Засада] %s наносит %d урона %s (150%% атаки). HP: %d → %d" % [foe.unit_name, _oa_dmg, active_unit.unit_name, _oa_hp_before, active_unit.current_hp])
+				_scene.events.add_log("🐺 [Засада] %s наносит %d урона %s (150%% атаки). HP: %d → %d" % [foe.unit_name, _oa_dmg, active_unit.unit_name, _oa_hp_before, active_unit.current_hp])
 				if active_unit.current_hp <= 0:
-					_scene._log_combat("  → %s повержен засадой оборотня!" % active_unit.unit_name)
+					_scene.events.add_log("  → %s повержен засадой оборотня!" % active_unit.unit_name)
 					_scene._unit_events._on_unit_killed(active_unit)
 					var _oa_team = _scene.heroes_team if not active_unit.is_enemy else _scene.enemies_team
 					_scene._field._compact_team(_oa_team)
@@ -201,14 +201,14 @@ func _apply_novice_transformation(target_type: String = "novice_transformation")
 			new_unit.immortal_death_shield_triggered.connect(_scene._unit_events._on_immortal_death_shield_triggered.bind(new_unit))
 			new_unit.stance_broken.connect(_scene._unit_events._on_unit_stance_broken.bind(new_unit))
 			# Удаляем визуал старого Новичка
-			_scene._field._remove_visual_for_unit(unit)
+			_scene.events.unit_visual_removed.emit(unit)
 			# Заменяем слот команды
 			team[i] = new_unit
 			# Создаём визуал новому юниту
-			_scene._field._ensure_visual_for_unit(new_unit)
+			_scene.events.unit_visual_needed.emit(new_unit)
 			_nt_log.append("🔄 [Трансформация] %s (линия %d) превращается в %s (+20%% HP/урон/точность)!" % [unit.unit_name, pos + 1, form_name])
 	for line in _nt_log:
-		_scene._log_combat(line)
+		_scene.events.add_log(line)
 	if not _nt_log.is_empty():
 		_apply_kappa_auras()
 		_apply_mentor_accuracy_auras()
@@ -234,14 +234,13 @@ func _apply_oboroten_round3_power():
 			unit.active_effects.append({"stat": "evasion", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_ability": "Пассивка Оборотня"})
 			unit.active_effects.append({"stat": "crit", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_ability": "Пассивка Оборотня"})
 			unit.active_effects.append({"stat": "damage", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_ability": "Пассивка Оборотня"})
-			_scene._log_combat("🐺 [Оборотень] %s: с 3-го раунда +30 уклонения, +30 удачи, +30 урона." % unit.unit_name)
+			_scene.events.add_log("🐺 [Оборотень] %s: с 3-го раунда +30 уклонения, +30 удачи, +30 урона." % unit.unit_name)
 
 # ══════════════════════════════════════════════
 #  ПРИЗЫВ ВАЛУНА (Туннели — Шаман)
 # ══════════════════════════════════════════════
 func _summon_boulder(summoner: Combatant, log_lines: Array):
 	var team = _scene.enemies_team if summoner.is_enemy else _scene.heroes_team
-	var visuals = _scene.enemy_visuals if summoner.is_enemy else _scene.hero_visuals
 	var pos_prefix = "EnemyPositions" if summoner.is_enemy else "HeroPositions"
 	var empty_pos = -1
 	for i in range(4):
@@ -269,8 +268,8 @@ func _summon_boulder(summoner: Combatant, log_lines: Array):
 	# Создать визуал
 	var pos_node_name = pos_prefix + "/Pos" + str(empty_pos + 1)
 	if _scene.has_node(pos_node_name):
-		_scene._field._create_visual(boulder, pos_node_name, visuals, empty_pos)
-	_scene._field._update_all_visuals()
+		_scene.events.unit_spawned.emit(boulder, pos_node_name, not summoner.is_enemy, empty_pos)
+	_scene.events.visuals_changed.emit()
 	_scene._turns._recalculate_turn_order()
 	log_lines.append("  → [Каменная стена] Призван Валун на позицию %d!" % (empty_pos + 1))
 
@@ -300,10 +299,10 @@ func _summon_beautiful_stone_boulder() -> void:
 	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_ability": "Красивый камень"})
 	var pos_node_name = "HeroPositions/Pos" + str(empty_pos + 1)
 	if _scene.has_node(pos_node_name):
-		_scene._field._create_visual(boulder, pos_node_name, _scene.hero_visuals, empty_pos)
-	_scene._field._update_all_visuals()
+		_scene.events.unit_spawned.emit(boulder, pos_node_name, true, empty_pos)
+	_scene.events.visuals_changed.emit()
 	_scene._turns._recalculate_turn_order()
-	_scene._log_combat("🪨 [Красивый камень] Призван союзный Булыжник на позицию %d!" % (empty_pos + 1))
+	_scene.events.add_log("🪨 [Красивый камень] Призван союзный Булыжник на позицию %d!" % (empty_pos + 1))
 
 # ══════════════════════════════════════════════
 #  РАУНДЫ И ОЧЕРЕДЬ ХОДОВ
@@ -313,7 +312,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 	var enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
 	if enemies.is_empty():
 		return
-	_scene._log_combat("⚡ %s обрушивает Гнев Бога Грома — 5 ударов!" % attacker.unit_name)
+	_scene.events.add_log("⚡ %s обрушивает Гнев Бога Грома — 5 ударов!" % attacker.unit_name)
 	_scene._abilities._maybe_play_ability_voice_line(attacker, attacker.active_stance, true)
 	for i in range(5):
 		if _scene._outcome._check_battle_end():
@@ -324,7 +323,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 		var target: Combatant = enemies[randi() % enemies.size()]
 		var dmg_result = CombatCalculator.calculate_fixed_damage(attacker, target, 0.3)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  [Удар %d] → Промах по %s." % [i + 1, target.unit_name])
+			_scene.events.add_log("  [Удар %d] → Промах по %s." % [i + 1, target.unit_name])
 			if i < 4:
 				# ignore_time_scale=true — иначе этот таймер сам встаёт на паузу,
 				# которую держит звук/вспышка предыдущего удара (Engine.time_scale=0
@@ -332,21 +331,21 @@ func _trigger_thunder_wrath(attacker: Combatant):
 				# на секунды вместо задуманных THUNDER_WRATH_HIT_GAP_SEC.
 				await RealTimeWait.wait(_scene, BattleScene.THUNDER_WRATH_HIT_GAP_SEC)
 			continue
-		_scene._abilities._play_ability_attack_effects(attacker.active_stance, target)
+		_scene.events.attack_effects.emit(attacker.active_stance, target)
 		_scene._unit_events._deal_damage(target, dmg_result.final_damage, dmg_result.is_crit)
 		var crit_text = " (крит!)" if dmg_result.is_crit else ""
-		_scene._log_combat("  [Удар %d] → %s получает %d урона%s. HP: %d → %d" % [
+		_scene.events.add_log("  [Удар %d] → %s получает %d урона%s. HP: %d → %d" % [
 			i + 1, target.unit_name, dmg_result.final_damage, crit_text, dmg_result.hp_before, target.current_hp
 		])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
 			_scene._field._compact_team(team)
-		_scene._field._update_all_visuals()
+		_scene.events.visuals_changed.emit()
 		if i < 4:
 			await RealTimeWait.wait(_scene, BattleScene.THUNDER_WRATH_HIT_GAP_SEC)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 func _trigger_indigo_hunt_stance(attacker: Combatant):
 	var enemies = _scene._field._get_living_team_members(_scene.heroes_team)  # attacker is enemy
@@ -365,22 +364,22 @@ func _trigger_indigo_hunt_stance(attacker: Combatant):
 	var dmg_result = CombatCalculator.calculate_ability_damage(attacker, target, attacker.active_stance)
 	
 	if not dmg_result.is_hit:
-		_scene._log_combat("  → %s (стойка Охота) промахивается по %s." % [attacker.unit_name, target.unit_name])
+		_scene.events.add_log("  → %s (стойка Охота) промахивается по %s." % [attacker.unit_name, target.unit_name])
 		return
 	
 	_scene._unit_events._deal_damage(target, dmg_result.final_damage, dmg_result.is_crit)
 	var crit_text = " (крит!)" if dmg_result.is_crit else ""
-	_scene._log_combat("  → %s (стойка Охота) наносит %d урона%s %s. HP: %d → %d" % [
+	_scene.events.add_log("  → %s (стойка Охота) наносит %d урона%s %s. HP: %d → %d" % [
 		attacker.unit_name, dmg_result.final_damage, crit_text, target.unit_name,
 		dmg_result.hp_before, target.current_hp
 	])
 	
 	if target.current_hp <= 0:
-		_scene._log_combat("  → %s повержен!" % target.unit_name)
+		_scene.events.add_log("  → %s повержен!" % target.unit_name)
 		_scene._unit_events._on_unit_killed(target)
 		var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
 		_scene._field._compact_team(team)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Индиго: снимает все стаки «Взять след» (эффекты с source_ability == "Взять след"),
 ## reversing stat changes.
@@ -409,7 +408,7 @@ func _trigger_filibuster_double_hit(attacker: Combatant):
 	if enemies.is_empty():
 		return
 	var stance = attacker.active_stance
-	_scene._log_combat("🗡️ %s (стойка «Я знаю, что делаю») наносит 2 удара!" % attacker.unit_name)
+	_scene.events.add_log("🗡️ %s (стойка «Я знаю, что делаю») наносит 2 удара!" % attacker.unit_name)
 	for i in range(2):
 		if _scene._outcome._check_battle_end():
 			return
@@ -419,20 +418,20 @@ func _trigger_filibuster_double_hit(attacker: Combatant):
 		var target: Combatant = enemies[randi() % enemies.size()]
 		var dmg_result = CombatCalculator.calculate_forced_hit_damage(attacker, target, stance)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  [Удар %d] → Промах по %s." % [i + 1, target.unit_name])
+			_scene.events.add_log("  [Удар %d] → Промах по %s." % [i + 1, target.unit_name])
 			continue
 		_scene._unit_events._deal_damage(target, dmg_result.final_damage, dmg_result.is_crit)
 		var crit_text = " (крит!)" if dmg_result.is_crit else ""
-		_scene._log_combat("  [Удар %d] → %s получает %d урона%s. HP: %d → %d" % [
+		_scene.events.add_log("  [Удар %d] → %s получает %d урона%s. HP: %d → %d" % [
 			i + 1, target.unit_name, dmg_result.final_damage, crit_text,
 			dmg_result.hp_before, target.current_hp
 		])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var team = _scene.heroes_team
 			_scene._field._compact_team(team)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Матрос с бомбой: стойка «Бомбардировка» — 4 удара по случайным врагам
 ## с использованием параметров стойки (damage_modifier = 0.5).
@@ -441,7 +440,7 @@ func _trigger_bombardment_stance(attacker: Combatant):
 	if enemies.is_empty():
 		return
 	var stance = attacker.active_stance
-	_scene._log_combat("💥 %s (стойка «Бомбардировка») обрушивает 4 удара!" % attacker.unit_name)
+	_scene.events.add_log("💥 %s (стойка «Бомбардировка») обрушивает 4 удара!" % attacker.unit_name)
 	for i in range(4):
 		if _scene._outcome._check_battle_end():
 			return
@@ -451,20 +450,20 @@ func _trigger_bombardment_stance(attacker: Combatant):
 		var target: Combatant = enemies[randi() % enemies.size()]
 		var dmg_result = CombatCalculator.calculate_ability_damage(attacker, target, stance)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  [Удар %d] → Промах по %s." % [i + 1, target.unit_name])
+			_scene.events.add_log("  [Удар %d] → Промах по %s." % [i + 1, target.unit_name])
 			continue
 		_scene._unit_events._deal_damage(target, dmg_result.final_damage, dmg_result.is_crit)
 		var crit_text = " (крит!)" if dmg_result.is_crit else ""
-		_scene._log_combat("  [Удар %d] → %s получает %d урона%s. HP: %d → %d" % [
+		_scene.events.add_log("  [Удар %d] → %s получает %d урона%s. HP: %d → %d" % [
 			i + 1, target.unit_name, dmg_result.final_damage, crit_text,
 			dmg_result.hp_before, target.current_hp
 		])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var team = _scene.heroes_team
 			_scene._field._compact_team(team)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 func _redirect_majesty_to_set_true_king(unit: Combatant, amount: int, log_lines: Array) -> bool:
 	if unit == null or amount <= 0 or unit.current_hp <= 0 or unit.is_enemy:
@@ -508,11 +507,11 @@ func _refresh_odin_foresight_aura(attacker: Combatant) -> void:
 		ally.active_effects.append({"stat": "evasion", "value": 20, "duration": _fe_duration, "effect_id": "odin_foresight_ev", "source_ability": "Предвидеть"})
 		ally.apply_stat_change("crit", 15)
 		ally.active_effects.append({"stat": "crit", "value": 15, "duration": _fe_duration, "effect_id": "odin_foresight_cr", "source_ability": "Предвидеть"})
-	_scene._log_combat("  → [Предвидеть] Все союзники: +20 уклонения, +15 удачи на %d ход(ов)." % _fe_duration)
+	_scene.events.add_log("  → [Предвидеть] Все союзники: +20 уклонения, +15 удачи на %d ход(ов)." % _fe_duration)
 
 func _trigger_set_true_king(unit: Combatant):
-	_scene._log_combat("👑 [Сет] Настоящий король: стойка завершена.")
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("👑 [Сет] Настоящий король: стойка завершена.")
+	_scene.events.visuals_changed.emit()
 
 ## Локи: «Рагнарек» — все враги получают 0.5x урон, текущий шанс крита удваивается на 1 ход.
 func _trigger_loki_ragnarok(attacker: Combatant):
@@ -521,30 +520,30 @@ func _trigger_loki_ragnarok(attacker: Combatant):
 	attacker.crit_modifier += _rg_cur
 	var _rg_duration = _scene._abilities._compute_effect_duration(attacker, attacker, 1, false)
 	attacker.active_effects.append({"stat": "crit_modifier", "value": _rg_cur, "duration": _rg_duration, "effect_id": "loki_ragnarok_crit", "source_ability": "Рагнарек"})
-	_scene._log_combat("🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%." % [int(_rg_cur * 100), int(attacker.crit_chance * 100)])
+	_scene.events.add_log("🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%." % [int(_rg_cur * 100), int(attacker.crit_chance * 100)])
 	var enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
 	if enemies.is_empty():
-		_scene._log_combat("🔥 [Локи] Рагнарек! Двойной крит, но целей нет.")
+		_scene.events.add_log("🔥 [Локи] Рагнарек! Двойной крит, но целей нет.")
 		return
-	_scene._log_combat("🔥 [Локи] Рагнарек! Все враги получают урон, крит x2!")
+	_scene.events.add_log("🔥 [Локи] Рагнарек! Все враги получают урон, крит x2!")
 	_scene._abilities._maybe_play_ability_voice_line(attacker, attacker.active_stance, true)
 	for target in enemies:
 		if _scene._outcome._check_battle_end():
 			return
 		var dmg_result = CombatCalculator.calculate_fixed_damage(attacker, target, 0.5)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  → Промах по %s." % target.unit_name)
+			_scene.events.add_log("  → Промах по %s." % target.unit_name)
 			continue
 		_scene._unit_events._deal_damage(target, dmg_result.final_damage, dmg_result.is_crit)
 		var crit_text = " (крит!)" if dmg_result.is_crit else ""
-		_scene._log_combat("  → %s получает %d урона%s. HP: %d → %d" % [
+		_scene.events.add_log("  → %s получает %d урона%s. HP: %d → %d" % [
 			target.unit_name, dmg_result.final_damage, crit_text, dmg_result.hp_before, target.current_hp])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
 			_scene._field._compact_team(team)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Кощей: «Неубиваемый» — +30 брони на 1 ход + метка провокации (весь эффект).
 func _trigger_koschei_immortal(unit: Combatant):
@@ -552,8 +551,8 @@ func _trigger_koschei_immortal(unit: Combatant):
 	unit.apply_stat_change("armor", 30)
 	unit.active_effects.append({"stat": "armor", "value": 30, "duration": _ki_duration, "effect_id": "koschei_immortal_armor", "source_ability": "Неубиваемый"})
 	unit.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": _ki_duration, "effect_id": "provocation_mark", "source_ability": "Неубиваемый"})
-	_scene._log_combat("💀 [Кощей] Неубиваемый! +30 брони и метка провокации на %d ход(ов)." % _ki_duration)
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("💀 [Кощей] Неубиваемый! +30 брони и метка провокации на %d ход(ов)." % _ki_duration)
+	_scene.events.visuals_changed.emit()
 
 ## Бессмертный: «Мой бой не окончен» — восстановить щит смерти (если утрачен), иначе 20 периодического урона на 2 хода.
 func _trigger_immortal_my_battle_not_over(unit: Combatant):
@@ -569,11 +568,11 @@ func _trigger_immortal_my_battle_not_over(unit: Combatant):
 				unit.active_effects.remove_at(i)
 			else:
 				i += 1
-		_scene._log_combat("🛡️ [Бессмертный] %s: «Мой бой не окончен» — щит смерти восстановлен!" % unit.unit_name)
+		_scene.events.add_log("🛡️ [Бессмертный] %s: «Мой бой не окончен» — щит смерти восстановлен!" % unit.unit_name)
 	else:
 		unit.active_effects.append({"stat": "periodic_damage", "value": 20, "duration": 2, "source_ability": "Мой бой не окончен"})
-		_scene._log_combat("🛡️ [Бессмертный] %s: щит ещё цел — получает 20 периодического урона на 2 хода." % unit.unit_name)
-	_scene._field._update_all_visuals()
+		_scene.events.add_log("🛡️ [Бессмертный] %s: щит ещё цел — получает 20 периодического урона на 2 хода." % unit.unit_name)
+	_scene.events.visuals_changed.emit()
 
 ## Жрец Ра: «Слава солнцу» — отступить на 2 линии, союзники +10 уклонения, урон Пустыни по врагам x2.
 func _trigger_ra_sun_glory(unit: Combatant):
@@ -588,8 +587,8 @@ func _trigger_ra_sun_glory(unit: Combatant):
 			ally.active_effects.append({"stat": "evasion", "value": 10, "duration": 2, "effect_id": "ra_sun_glory_evasion", "source_ability": "Слава солнцу"})
 	# Урон Пустыни по врагам удваивается, пока благословение активно
 	_scene._ra_sun_glory_active = true
-	_scene._log_combat("☀️ [Жрец Ра] %s: Слава солнцу! Союзники +10 уклонения, урон Пустыни по врагам удвоен." % unit.unit_name)
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("☀️ [Жрец Ра] %s: Слава солнцу! Союзники +10 уклонения, урон Пустыни по врагам удвоен." % unit.unit_name)
+	_scene.events.visuals_changed.emit()
 
 ## Сфинкс: «Облик статуи» — +30 брони и восстановление 20% HP.
 func _trigger_sphinx_statue_form(unit: Combatant):
@@ -599,10 +598,10 @@ func _trigger_sphinx_statue_form(unit: Combatant):
 	if heal > 0:
 		var hp_before = unit.current_hp
 		unit.apply_stat_change("hp", heal)
-		_scene._log_combat("🗿 [Сфинкс] %s: Облик статуи! +30 брони, восстановление %d HP (%d → %d)." % [unit.unit_name, heal, hp_before, unit.current_hp])
+		_scene.events.add_log("🗿 [Сфинкс] %s: Облик статуи! +30 брони, восстановление %d HP (%d → %d)." % [unit.unit_name, heal, hp_before, unit.current_hp])
 	else:
-		_scene._log_combat("🗿 [Сфинкс] %s: Облик статуи! +30 брони." % unit.unit_name)
-	_scene._field._update_all_visuals()
+		_scene.events.add_log("🗿 [Сфинкс] %s: Облик статуи! +30 брони." % unit.unit_name)
+	_scene.events.visuals_changed.emit()
 
 ## Золотой скарабей: «Зарыться в песок» — +40% уклонения, случайный враг получает 0.4 урона и -15 точности на 1 ход.
 func _trigger_scarab_bury_in_sand(unit: Combatant):
@@ -615,21 +614,21 @@ func _trigger_scarab_bury_in_sand(unit: Combatant):
 		var dmg_result = CombatCalculator.calculate_fixed_damage(unit, target, 0.4)
 		if dmg_result.is_hit:
 			target.take_damage(dmg_result.final_damage)
-			_scene._log_combat("🪲 [Скарабей] %s: +40%% уклонения. %s получает %d урона из песка. HP: %d → %d" % [
+			_scene.events.add_log("🪲 [Скарабей] %s: +40%% уклонения. %s получает %d урона из песка. HP: %d → %d" % [
 				unit.unit_name, target.unit_name, dmg_result.final_damage, dmg_result.hp_before, target.current_hp])
 			if target.current_hp <= 0:
-				_scene._log_combat("  → %s повержен!" % target.unit_name)
+				_scene.events.add_log("  → %s повержен!" % target.unit_name)
 				_scene._unit_events._on_unit_killed(target)
 				_scene._field._compact_team(enemy_side)
 		else:
-			_scene._log_combat("🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s." % [unit.unit_name, target.unit_name])
+			_scene.events.add_log("🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s." % [unit.unit_name, target.unit_name])
 		if target.current_hp > 0:
 			target.apply_stat_change("accuracy", -15)
 			target.active_effects.append({"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_ability": "Зарыться в песок"})
-			_scene._log_combat("  → %s: -15 точности на 1 ход." % target.unit_name)
+			_scene.events.add_log("  → %s: -15 точности на 1 ход." % target.unit_name)
 	else:
-		_scene._log_combat("🪲 [Скарабей] %s зарывается в песок: +40%% уклонения." % unit.unit_name)
-	_scene._field._update_all_visuals()
+		_scene.events.add_log("🪲 [Скарабей] %s зарывается в песок: +40%% уклонения." % unit.unit_name)
+	_scene.events.visuals_changed.emit()
 
 ## Сфинкс: разрешение «Загадки». Меченый (тот, кто ранил/сдвинул сфинкса) получает
 ## 90% своего макс. HP как чистый урон, а сфинкс исцеляется на 10% своего макс. HP. Метка снимается.
@@ -650,7 +649,7 @@ func _resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Arr
 	if log_lines.size() > 0:
 		log_lines.append(_msg)
 	else:
-		_scene._log_combat(_msg)
+		_scene.events.add_log(_msg)
 	# Сфинкс исцеляется на 10% своего макс. HP
 	if sphinx != null and sphinx.current_hp > 0:
 		var heal = int(sphinx.max_hp * 0.10)
@@ -661,22 +660,22 @@ func _resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Arr
 			if log_lines.size() > 0:
 				log_lines.append(_msg2)
 			else:
-				_scene._log_combat(_msg2)
+				_scene.events.add_log(_msg2)
 	# Если меченый погиб — корректно обрабатываем смерть
 	if marked.current_hp <= 0:
 		var _msg3 = "  → %s повержен Загадкой Сфинкса!" % marked.unit_name
 		if log_lines.size() > 0:
 			log_lines.append(_msg3)
 		else:
-			_scene._log_combat(_msg3)
+			_scene.events.add_log(_msg3)
 		_scene._unit_events._on_unit_killed(marked, log_lines)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Красный Они: «Пламенный дождь» — 5 огненных ударов по случайным врагам (0.3x урон каждый).
 func _trigger_oni_flaming_rain(unit: Combatant):
 	var enemy_side = _scene.enemies_team if _scene._is_player_hero(unit) else _scene.heroes_team
 	var mult = unit.active_stance.damage_modifier if unit.active_stance != null else 0.3
-	_scene._log_combat("🌧️ [Они] Пламенный дождь! 5 огненных ударов по случайным врагам.")
+	_scene.events.add_log("🌧️ [Они] Пламенный дождь! 5 огненных ударов по случайным врагам.")
 	for i in range(5):
 		if _scene._outcome._check_battle_end():
 			break
@@ -686,16 +685,16 @@ func _trigger_oni_flaming_rain(unit: Combatant):
 		var target = live[randi() % live.size()]
 		var dmg_result = CombatCalculator.calculate_fixed_damage(unit, target, mult)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  → Удар #%d: промах по %s." % [i + 1, target.unit_name])
+			_scene.events.add_log("  → Удар #%d: промах по %s." % [i + 1, target.unit_name])
 			continue
 		target.take_damage(dmg_result.final_damage)
-		_scene._log_combat("  → Удар #%d: %s получает %d урона. HP: %d → %d" % [
+		_scene.events.add_log("  → Удар #%d: %s получает %d урона. HP: %d → %d" % [
 			i + 1, target.unit_name, dmg_result.final_damage, dmg_result.hp_before, target.current_hp])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			_scene._field._compact_team(enemy_side)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 ## Атакующий титан: «Рождённый для битвы» — следующим ходом 80% урона по позициям 1-2 врагов.
 func _trigger_titan_born_to_battle(unit: Combatant):
@@ -705,25 +704,25 @@ func _trigger_titan_born_to_battle(unit: Combatant):
 		if t and t.current_hp > 0 and (t.position_index == 0 or t.position_index == 1):
 			targets.append(t)
 	if targets.is_empty():
-		_scene._log_combat("⚔️ [Титан] Рождённый для битвы! Но целей на позициях 1-2 нет.")
-		_scene._field._update_all_visuals()
+		_scene.events.add_log("⚔️ [Титан] Рождённый для битвы! Но целей на позициях 1-2 нет.")
+		_scene.events.visuals_changed.emit()
 		return
-	_scene._log_combat("⚔️ [Титан] Рождённый для битвы! 80% урона по позициям 1-2.")
+	_scene.events.add_log("⚔️ [Титан] Рождённый для битвы! 80% урона по позициям 1-2.")
 	for target in targets:
 		if _scene._outcome._check_battle_end():
 			break
 		var dmg_result = CombatCalculator.calculate_fixed_damage(unit, target, 0.8)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  → Промах по %s." % target.unit_name)
+			_scene.events.add_log("  → Промах по %s." % target.unit_name)
 			continue
 		target.take_damage(dmg_result.final_damage)
-		_scene._log_combat("  → %s получает %d урона. HP: %d → %d" % [
+		_scene.events.add_log("  → %s получает %d урона. HP: %d → %d" % [
 			target.unit_name, dmg_result.final_damage, dmg_result.hp_before, target.current_hp])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			_scene._field._compact_team(enemy_team)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 func _trigger_thor_fight_me_heal(unit: Combatant) -> String:
 	if unit == null or unit.current_hp <= 0:
@@ -749,11 +748,11 @@ func _trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Str
 	var pure_damage: int = maxi(1, int(attacker.damage * 0.05))
 	# Один звук молнии на весь проц (не на каждого врага), но вспышка — на КАЖДОМ
 	# враге, все одновременно (без паузы между ними, в отличие от Гнева Бога Грома).
-	_scene._abilities._play_ability_attack_sfx(attacker.ultimate_ability)
+	_scene.events.attack_sfx.emit(attacker.ultimate_ability)
 	for enemy in enemy_team.duplicate():
 		if enemy == null or enemy.current_hp <= 0:
 			continue
-		_scene._abilities._show_ability_attack_flash(attacker.ultimate_ability, enemy)
+		_scene.events.attack_flash.emit(attacker.ultimate_ability, enemy)
 		var hp_before: int = enemy.current_hp
 		enemy.take_damage(pure_damage)
 		log_lines.append("  → [Hammer_of_lightning] %s получает %d чистого урона (%d → %d)." % [enemy.unit_name, pure_damage, hp_before, enemy.current_hp])
@@ -781,7 +780,7 @@ func _trigger_storm_marks(attacker: Combatant):
 	var enemies = _scene._field._get_living_team_members(_scene.enemies_team if _scene._is_player_hero(attacker) else _scene.heroes_team)
 	if enemies.is_empty():
 		return
-	_scene._log_combat("⛈ Вечная буря Зевса — %d удар(ов) молнией!" % mark_count)
+	_scene.events.add_log("⛈ Вечная буря Зевса — %d удар(ов) молнией!" % mark_count)
 	for i in range(mark_count):
 		if _scene._outcome._check_battle_end():
 			return
@@ -791,27 +790,27 @@ func _trigger_storm_marks(attacker: Combatant):
 		var target: Combatant = enemies[randi() % enemies.size()]
 		var dmg_result = CombatCalculator.calculate_fixed_damage(attacker, target, 0.6)
 		if not dmg_result.is_hit:
-			_scene._log_combat("  [Молния %d] → Промах по %s." % [i + 1, target.unit_name])
+			_scene.events.add_log("  [Молния %d] → Промах по %s." % [i + 1, target.unit_name])
 			if i < mark_count - 1:
 				await RealTimeWait.wait(_scene, BattleScene.THUNDER_WRATH_HIT_GAP_SEC)
 			continue
-		_scene._abilities._play_ability_attack_effects(attacker.ultimate_ability, target)
+		_scene.events.attack_effects.emit(attacker.ultimate_ability, target)
 		_scene._unit_events._deal_damage(target, dmg_result.final_damage, dmg_result.is_crit)
 		var crit_text = " (крит!)" if dmg_result.is_crit else ""
-		_scene._log_combat("  [Молния %d] → %s получает %d урона%s. HP: %d → %d" % [
+		_scene.events.add_log("  [Молния %d] → %s получает %d урона%s. HP: %d → %d" % [
 			i + 1, target.unit_name, dmg_result.final_damage, crit_text, dmg_result.hp_before, target.current_hp
 		])
 		if target.current_hp <= 0:
-			_scene._log_combat("  → %s повержен!" % target.unit_name)
+			_scene.events.add_log("  → %s повержен!" % target.unit_name)
 			_scene._unit_events._on_unit_killed(target)
 			var team = _scene.heroes_team if target.is_enemy == false else _scene.enemies_team
 			_scene._field._compact_team(team)
-		_scene._field._update_all_visuals()
+		_scene.events.visuals_changed.emit()
 		# Та же пауза между ударами, что и у Гнева Бога Грома (THUNDER_WRATH_HIT_GAP_SEC) —
 		# без неё все удары этой способности тоже били бы визуально одновременно.
 		if i < mark_count - 1:
 			await RealTimeWait.wait(_scene, BattleScene.THUNDER_WRATH_HIT_GAP_SEC)
-	_scene._field._update_all_visuals()
+	_scene.events.visuals_changed.emit()
 
 # ═══ Система позиционных марок перенесена в battle_marks.gd (класс BattleMarks) ═══
 # Логика и состояние марок инкапсулированы в объекте `marks` (см. _ready() и battle_marks.gd).
@@ -872,8 +871,8 @@ func _try_shared_death_shield(unit: Combatant) -> bool:
 	unit.current_hp = unit.max_hp
 	var _lost_majesty: int = unit.current_majesty
 	unit.current_majesty = 0
-	_scene._log_combat("🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d." % [unit.unit_name, unit.current_hp, _lost_majesty, _scene._orochi_death_shields])
-	_scene._field._update_all_visuals()
+	_scene.events.add_log("🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d." % [unit.unit_name, unit.current_hp, _lost_majesty, _scene._orochi_death_shields])
+	_scene.events.visuals_changed.emit()
 	return true
 
 # ═══ Кракен: +20 брони и уклонения за каждого живого союзника ═══
@@ -931,7 +930,7 @@ func _trigger_poseidon_heal(unit: Combatant):
 	var heal_amount = int(unit.max_hp * 0.05 * buff_count)
 	var hp_before = unit.current_hp
 	unit.apply_stat_change("hp", heal_amount)
-	_scene._log_combat("🔱 [Посейдон] %s лечится за %d уникальных баффов: +%d HP (%d → %d)" % [
+	_scene.events.add_log("🔱 [Посейдон] %s лечится за %d уникальных баффов: +%d HP (%d → %d)" % [
 		unit.unit_name, buff_count, heal_amount, hp_before, unit.current_hp
 	])
 
@@ -944,7 +943,7 @@ func _notify_stun_applied(stunned_unit: Combatant):
 				if heal_amount > 0:
 					var hp_before = unit.current_hp
 					unit.apply_stat_change("hp", heal_amount)
-					_scene._log_combat("🐍 [Медуза] %s поглощает чьё-то оцепенение: +%d HP (%d → %d)." % [
+					_scene.events.add_log("🐍 [Медуза] %s поглощает чьё-то оцепенение: +%d HP (%d → %d)." % [
 						unit.unit_name, heal_amount, hp_before, unit.current_hp])
 
 ## Лавовый кабан: текущий процент отскока урона (10% база + 5% за каждый стак горячего сердца).
