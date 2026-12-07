@@ -1,4 +1,4 @@
-﻿extends Node
+extends Node
 
 signal language_changed(locale: String)
 

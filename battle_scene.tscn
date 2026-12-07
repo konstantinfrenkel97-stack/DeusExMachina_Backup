@@ -46,7 +46,7 @@ offset_bottom = 260.0
 [node name="CombatLog" type="RichTextLabel" parent="BattleUI/CombatLogPanel" unique_id=-447676240]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Ð›Ð¾Ð³ Ð±Ð¾Ñ:
+text = "Лог боя:
 "
 scroll_following = true
 
@@ -80,8 +80,8 @@ layout_mode = 2
 
 [node name="TacticalButton" type="Button" parent="BattleUI/AbilityPanel" unique_id=265176981]
 layout_mode = 2
-text = "Ð–Ð´Ð°Ñ‚ÑŒ"
+text = "Ждать"
 
 [node name="SkipTurnButton" type="Button" parent="BattleUI/AbilityPanel" unique_id=265176982]
 layout_mode = 2
-text = "ÐŸÑ€Ð¾Ð¿ÑƒÑÑ‚Ð¸Ñ‚ÑŒ Ñ…Ð¾Ð´"
+text = "Пропустить ход"
