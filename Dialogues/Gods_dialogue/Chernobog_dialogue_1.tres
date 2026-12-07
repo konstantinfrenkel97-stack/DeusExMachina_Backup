@@ -76,10 +76,16 @@ choice_text = "Немезис"
 next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Clouds/clouds_mission_3.tres"
 
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_choice")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
+
 [sub_resource type="Resource" id="Resource_cb_L4"]
 script = ExtResource("1_line")
 line_id = "Chernobog_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_cb_C1"), SubResource("Resource_cb_C2"), SubResource("Resource_cb_C3"), SubResource("Resource_cb_C4"), SubResource("Resource_cb_C5"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_cb_C1"), SubResource("Resource_cb_C2"), SubResource("Resource_cb_C4"), SubResource("Resource_cb_C3"), SubResource("Resource_cb_C5"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_cb_L5"]
 script = ExtResource("1_line")

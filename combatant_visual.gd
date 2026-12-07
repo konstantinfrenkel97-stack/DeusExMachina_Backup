@@ -124,6 +124,11 @@ func _ready():
 	input_pickable = true
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
+	# Полоса здоровья — часть юнита: курсор над ней тоже считается наведением на юнит
+	# (иначе при переходе со спрайта на полосу предпросмотр урона гас и вспыхивал заново).
+	if hp_bar != null:
+		hp_bar.mouse_entered.connect(_on_mouse_entered)
+		hp_bar.mouse_exited.connect(_on_mouse_exited)
 	# RectangleShape2D_click в combatant_visual.tscn не помечен "Local to Scene" —
 	# Godot кэширует под-ресурсы .tscn и РАЗДЕЛЯЕТ их между ВСЕМИ инстансами сцены,
 	# если явно не задублировать. Из-за этого все юниты в бою (герои и враги) делили
@@ -402,17 +407,27 @@ func _ensure_preview_overlay() -> void:
 	_preview_overlay.visible = false
 	add_child(_preview_overlay)
 
-## Медленное мигание (0.6с туда, 0.6с обратно, по кругу) — пока предпросмотр активен.
+## Мигание предпросмотра урона: один полный цикл (затухание и разгорание) в секунду.
+## Фаза берётся из глобального времени, а не от момента запуска, поэтому повторные
+## события наведения (show/clear при каждом mouse_entered) не перезапускают мигание
+## с начала и оно не дёргается чаще, чем раз в секунду.
+const PREVIEW_BLINK_PERIOD_SEC := 1.0
+
+func _preview_blink_alpha() -> float:
+	var t: float = float(Time.get_ticks_msec()) / 1000.0
+	return 0.5 - 0.35 * cos(TAU * t / PREVIEW_BLINK_PERIOD_SEC)
+
 func _start_preview_blink() -> void:
 	if _preview_overlay == null:
 		return
+	_preview_overlay.modulate.a = _preview_blink_alpha()
 	if _preview_tween != null and _preview_tween.is_valid():
 		return
-	_preview_overlay.modulate.a = 0.15
 	_preview_tween = create_tween()
 	_preview_tween.set_loops()
-	_preview_tween.tween_property(_preview_overlay, "modulate:a", 0.85, 0.6).set_trans(Tween.TRANS_SINE)
-	_preview_tween.tween_property(_preview_overlay, "modulate:a", 0.15, 0.6).set_trans(Tween.TRANS_SINE)
+	_preview_tween.tween_method(func(_v: float) -> void:
+		if _preview_overlay != null:
+			_preview_overlay.modulate.a = _preview_blink_alpha(), 0.0, 1.0, PREVIEW_BLINK_PERIOD_SEC)
 
 func _stop_preview_blink() -> void:
 	if _preview_tween != null and _preview_tween.is_valid():

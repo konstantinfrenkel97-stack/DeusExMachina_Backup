@@ -294,6 +294,8 @@ func _exit_tree() -> void:
 func _input(event: InputEvent):
 	if _is_battle_paused():
 		return
+	if DialogueManager.is_active():
+		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		if _menus._handle_help_back():
 			get_viewport().set_input_as_handled()

@@ -63,6 +63,12 @@ var _settings_panel: Control = null
 func _ready() -> void:
 	_load_speaker_registry()
 	close_button.pressed.connect(_finish_dialogue)
+	# Курсор над кнопками диалога не меняется — остаётся игровая стрелка (как у
+	# кнопки «?», см. HelpButtonFactory). Раньше над вариантами ответа он временно
+	# заменялся системным курсором Windows. Относится и к кнопкам, что появятся позже
+	# (варианты ответа, «Журнал», «Меню», окна журнала/настроек).
+	_apply_game_cursor(self)
+	get_tree().node_added.connect(_on_tree_node_added)
 	speaker_label.custom_minimum_size = Vector2(0, SPEAKER_LINE_HEIGHT)
 	speaker_label.gui_input.connect(_on_text_gui_input)
 	body_label.gui_input.connect(_on_text_gui_input)
@@ -322,8 +328,6 @@ func _show_current_line() -> void:
 		if CampaignState.is_dialogue_choice_read(dialogue_id, choice.choice_id):
 			button.modulate.a = 0.5
 		button.pressed.connect(_on_choice_pressed.bind(choice))
-		button.mouse_entered.connect(_on_choice_button_mouse_entered)
-		button.mouse_exited.connect(_on_choice_button_mouse_exited)
 		choices_container.add_child(button)
 	if _choices_center != null:
 		_layout_choices_overlay()
@@ -464,14 +468,6 @@ func _on_text_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_advance()
 		get_viewport().set_input_as_handled()
-
-## Курсор над кнопками вариантов диалога всегда должен быть стандартным (не кастомной
-## стрелкой игры) — временно снимаем переопределение курсора и возвращаем при уходе мыши.
-func _on_choice_button_mouse_entered() -> void:
-	Input.set_custom_mouse_cursor(null)
-
-func _on_choice_button_mouse_exited() -> void:
-	Input.set_custom_mouse_cursor(_CURSOR_TEXTURE)
 
 func _on_choice_pressed(choice) -> void:
 	emit_signal("choice_selected", _get_dialogue_id(), choice.choice_id)
@@ -633,3 +629,15 @@ func _get_dialogue_id() -> String:
 	if _dialogue.resource_path != "":
 		return _dialogue.resource_path
 	return _dialogue.dialogue_name
+
+
+func _apply_game_cursor(node: Node) -> void:
+	if node is BaseButton:
+		(node as BaseButton).mouse_default_cursor_shape = Control.CURSOR_ARROW
+	for child in node.get_children():
+		_apply_game_cursor(child)
+
+
+func _on_tree_node_added(node: Node) -> void:
+	if node is BaseButton and is_ancestor_of(node):
+		(node as BaseButton).mouse_default_cursor_shape = Control.CURSOR_ARROW

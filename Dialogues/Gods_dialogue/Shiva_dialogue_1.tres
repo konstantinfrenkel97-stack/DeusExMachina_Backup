@@ -74,10 +74,16 @@ choice_text = "Немезис"
 next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Jungle/jungle_mission_3.tres"
 
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_choice")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
+
 [sub_resource type="Resource" id="Resource_shiva_line_10"]
 script = ExtResource("1_line")
 line_id = "Shiva_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_shiva_choice_5"), SubResource("Resource_shiva_choice_6"), SubResource("Resource_shiva_choice_7"), SubResource("Resource_shiva_choice_8"), SubResource("Resource_shiva_choice_9"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_shiva_choice_5"), SubResource("Resource_shiva_choice_6"), SubResource("Resource_shiva_choice_7"), SubResource("Resource_shiva_choice_8"), SubResource("Resource_shiva_choice_9"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_shiva_line_11"]
 script = ExtResource("1_line")
@@ -279,10 +285,16 @@ choice_id = "samdi"
 choice_text = "Самди"
 next_line_id = "opinion_samdi_1"
 
+[sub_resource type="Resource" id="Resource_back_to_questions"]
+script = ExtResource("2_choice")
+choice_id = "back_to_questions"
+choice_text = "Вернуться к вопросам"
+next_line_id = "Shiva_choices_1"
+
 [sub_resource type="Resource" id="Resource_shiva_line_38"]
 script = ExtResource("1_line")
 line_id = "opinion_choices"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_shiva_choice_36"), SubResource("Resource_shiva_choice_37")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_shiva_choice_36"), SubResource("Resource_shiva_choice_37"), SubResource("Resource_back_to_questions")])
 
 [sub_resource type="Resource" id="Resource_shiva_line_39"]
 script = ExtResource("1_line")

@@ -14,4 +14,4 @@ script = ExtResource("mission_script")
 mission_name = "Ад: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
 location = 1
-required_god = 0
+required_god = 3

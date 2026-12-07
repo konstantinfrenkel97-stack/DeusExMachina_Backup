@@ -556,6 +556,10 @@ func _input(event: InputEvent) -> void:
 			_story._debug_skip_first_battle()
 			get_viewport().set_input_as_handled()
 			return
+	# Пока идёт диалог, весь интерфейс кампании за ним заблокирован: ESC/ПКМ/клики
+	# обрабатывает только сам диалог (DialogueManager, слой поверх экрана).
+	if DialogueManager.is_active():
+		return
 	## ESC: закрывает открытый оверлей/попап (тот же приоритет, что и ПКМ ниже),
 	## а если ничего не открыто — открывает главное меню (как кнопка "☰ Меню").
 	if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed and not event.echo:

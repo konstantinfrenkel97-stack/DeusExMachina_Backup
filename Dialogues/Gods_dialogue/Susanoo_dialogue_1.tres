@@ -68,7 +68,7 @@ next_line_id = "help_1"
 [sub_resource type="Resource" id="Resource_io2bu"]
 script = ExtResource("2_75813")
 choice_id = "new_world"
-choice_text = "Как тебе новый мир?"
+choice_text = "Новый мир"
 next_line_id = "new_world_1"
 
 [sub_resource type="Resource" id="Resource_qtvl0"]
@@ -85,10 +85,16 @@ choice_text = "Немезис"
 next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Islands/islands_mission_3.tres"
 
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_75813")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
+
 [sub_resource type="Resource" id="Resource_dcufe"]
 script = ExtResource("1_6hpy2")
 line_id = "Susanoo_choices_1"
-choices = Array[ExtResource("2_75813")]([SubResource("Resource_yg7ly"), SubResource("Resource_wjest"), SubResource("Resource_v5nmq"), SubResource("Resource_io2bu"), SubResource("Resource_qtvl0"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_75813")]([SubResource("Resource_yg7ly"), SubResource("Resource_wjest"), SubResource("Resource_io2bu"), SubResource("Resource_v5nmq"), SubResource("Resource_qtvl0"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_67jjh"]
 script = ExtResource("1_6hpy2")
@@ -161,13 +167,19 @@ choice_id = "opinion_samdi"
 choice_text = "Самди"
 next_line_id = "samdi_1"
 
+[sub_resource type="Resource" id="Resource_back_to_questions"]
+script = ExtResource("2_75813")
+choice_id = "back_to_questions"
+choice_text = "Вернуться к вопросам"
+next_line_id = "Susanoo_choices_1"
+
 [sub_resource type="Resource" id="Resource_f6ois"]
 script = ExtResource("1_6hpy2")
 line_id = "opinion_start"
 speaker_name = "Лена"
 text = "Послушай, а что ты думаешь о…"
 sprite = ExtResource("5_yg7ly")
-choices = Array[ExtResource("2_75813")]([SubResource("Resource_q3etc"), SubResource("Resource_07l6w")])
+choices = Array[ExtResource("2_75813")]([SubResource("Resource_q3etc"), SubResource("Resource_07l6w"), SubResource("Resource_back_to_questions")])
 
 [sub_resource type="Resource" id="Resource_744gm"]
 script = ExtResource("1_6hpy2")

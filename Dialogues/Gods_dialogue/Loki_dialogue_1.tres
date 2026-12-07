@@ -65,7 +65,7 @@ required_mission_path = "res://Missions/Helheim/helheim_mission_3.tres"
 [sub_resource type="Resource" id="Resource_c_opinion"]
 script = ExtResource("2_choice")
 choice_id = "opinion"
-choice_text = "Отношение к богам"
+choice_text = "Мнение о богах"
 next_line_id = "opinion_start"
 
 [sub_resource type="Resource" id="Resource_c_new_world"]
@@ -94,10 +94,16 @@ speaker_name = "Лена"
 text = "А как вы относитесь к…"
 next_line_id = "ohub"
 
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_choice")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
+
 [sub_resource type="Resource" id="Resource_hub"]
 script = ExtResource("1_line")
 line_id = "hub"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_c_open_door"), SubResource("Resource_c_opinion"), SubResource("Resource_c_new_world"), SubResource("Resource_c_help"), SubResource("Resource_c_chosen_world"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_c_open_door"), SubResource("Resource_c_opinion"), SubResource("Resource_c_new_world"), SubResource("Resource_c_help"), SubResource("Resource_c_chosen_world"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_l004"]
 script = ExtResource("1_line")
@@ -381,7 +387,7 @@ script = ExtResource("1_line")
 line_id = "o22"
 speaker_name = "Локи"
 text = "Вот твой ответ."
-next_line_id = "ohub"
+next_line_id = "hub"
 
 [sub_resource type="Resource" id="Resource_l042"]
 script = ExtResource("1_line")
@@ -571,7 +577,7 @@ script = ExtResource("1_line")
 line_id = "t26"
 speaker_name = "Локи"
 text = "Как и все."
-next_line_id = "ohub"
+next_line_id = "hub"
 
 [sub_resource type="Resource" id="Resource_l068"]
 script = ExtResource("1_line")

@@ -67,10 +67,16 @@ choice_text = "Немезис"
 next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Arena/Arena_Mission_3.tres"
 
+[sub_resource type="Resource" id="Resource_end_dialogue"]
+script = ExtResource("2_choice")
+choice_id = "end_dialogue"
+choice_text = "Завершить диалог"
+end_dialogue = true
+
 [sub_resource type="Resource" id="Resource_set_line_9"]
 script = ExtResource("1_line")
 line_id = "Set_choices_1"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_set_choice_4"), SubResource("Resource_set_choice_5"), SubResource("Resource_set_choice_6"), SubResource("Resource_set_choice_7"), SubResource("Resource_set_choice_8"), SubResource("nemesis_choice")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_set_choice_4"), SubResource("Resource_set_choice_5"), SubResource("Resource_set_choice_6"), SubResource("Resource_set_choice_7"), SubResource("Resource_set_choice_8"), SubResource("nemesis_choice"), SubResource("Resource_end_dialogue")])
 
 [sub_resource type="Resource" id="Resource_set_line_10"]
 script = ExtResource("1_line")
@@ -218,10 +224,16 @@ choice_id = "opinion_osiris"
 choice_text = "Осирису"
 next_line_id = "opinion_osiris_1"
 
+[sub_resource type="Resource" id="Resource_back_to_questions"]
+script = ExtResource("2_choice")
+choice_id = "back_to_questions"
+choice_text = "Вернуться к вопросам"
+next_line_id = "Set_choices_1"
+
 [sub_resource type="Resource" id="Resource_set_line_30"]
 script = ExtResource("1_line")
 line_id = "opinion_choices"
-choices = Array[ExtResource("2_choice")]([SubResource("Resource_set_choice_29")])
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_set_choice_29"), SubResource("Resource_back_to_questions")])
 
 [sub_resource type="Resource" id="Resource_set_line_31"]
 script = ExtResource("1_line")

@@ -551,6 +551,8 @@ func _on_god_gui_input(event: InputEvent, button_index: int) -> void:
 		_drop_drag_at_mouse()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if DialogueManager.is_active():
+		return
 	if _selected_scene != null and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		_cancel_mission_selection()
 		get_viewport().set_input_as_handled()

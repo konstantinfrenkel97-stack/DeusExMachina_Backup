@@ -155,6 +155,8 @@ func _go_back() -> void:
 
 ## Правый клик = назад.
 func _input(event: InputEvent) -> void:
+	if DialogueManager.is_active():
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		_go_back()
 		get_viewport().set_input_as_handled()

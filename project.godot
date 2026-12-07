@@ -27,6 +27,7 @@ DialogueManager="*res://Dialogues/dialogue_manager.gd"
 GameSettings="*res://game_settings.gd"
 SceneTransition="*res://scene_transition.gd"
 MusicManager="*res://music_manager.gd"
+CursorHighlight="*res://Scripts/cursor_highlight.gd"
 
 [display]
 
