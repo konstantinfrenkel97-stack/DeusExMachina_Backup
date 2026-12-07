@@ -24,6 +24,7 @@ func connect_to(events: BattleEvents) -> void:
 	events.unit_visual_needed.connect(_scene._field._ensure_visual_for_unit)
 	events.background_changed.connect(_scene._hud._swap_background)
 	events.unit_spawned.connect(_on_unit_spawned)
+	events.status_text.connect(_scene._set_status)
 	events.player_turn_started.connect(_scene._hud._show_player_interface)
 	events.unit_info_cleared.connect(_scene._info._clear_pinned_unit_info)
 	events.targeting_cleared.connect(_on_targeting_cleared)

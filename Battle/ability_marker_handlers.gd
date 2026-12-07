@@ -285,7 +285,7 @@ func _susanoo_sword_dance(ctx: AbilityContext) -> void:
 func _set_tear_apart(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var buff_count = _scene._count_buffs_on_unit(ctx.target)
+	var buff_count = _state.count_buffs_on_unit(ctx.target)
 	var tear_hits := 0
 	for repeat_i in range(buff_count):
 		if ctx.target.current_hp <= 0:
@@ -351,10 +351,10 @@ func _loki_trickster_dance(ctx: AbilityContext) -> void:
 	# Двинуть себя вперёд на 1
 	if not ctx.attacker.is_large:
 		var _td_old = ctx.attacker.position_index
-		_scene._field._apply_shift_effect(ctx.attacker, -1, _scene._is_player_hero(ctx.attacker))
+		_scene._field._apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
 		ctx.log_lines.append("  → [Танец бога обмана] %s: вперёд 1 (линия %d → %d)." % [ctx.attacker.unit_name, _td_old + 1, ctx.attacker.position_index + 1])
 	# Каждый враг -10 удачи; за каждого врага +10 удачи на 2 хода
-	var trick_enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(ctx.attacker) else _state.heroes_team)
+	var trick_enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
 	var trick_count = 0
 	var _ltd_debuff_duration = 2
 	for trick_target in trick_enemies:
@@ -421,7 +421,7 @@ func _hades_soul_catcher(ctx: AbilityContext) -> void:
 func _morgan_sleep(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed):
 		return
-	var sleep_debuffs = _scene._count_debuffs_on_unit(ctx.target)
+	var sleep_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if sleep_debuffs >= 3 and ctx.target.current_hp > 0:
 		var _sl_stun_duration = _ab._compute_effect_duration(ctx.attacker, ctx.target, 1, true)
 		if ctx.target.apply_stun(_sl_stun_duration, "Усыпление"):
@@ -440,7 +440,7 @@ func _morgan_secret_magic(ctx: AbilityContext) -> void:
 func _morgan_dark_dominion(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed):
 		return
-	var dd_debuffs = _scene._count_debuffs_on_unit(ctx.target)
+	var dd_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if dd_debuffs > 0:
 		var dd_dmg = int(ctx.target.max_hp * 0.03 * dd_debuffs)
 		var dd_duration = _ab._compute_effect_duration(ctx.attacker, ctx.target, 5, true)
@@ -487,7 +487,7 @@ func _titan_mighty_hit(ctx: AbilityContext) -> void:
 func _immortal_sand_step(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
 		var _ss_old = ctx.attacker.position_index
-		_scene._field._apply_shift_effect(ctx.attacker, -1, _scene._is_player_hero(ctx.attacker))
+		_scene._field._apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
 		ctx.log_lines.append("  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d." % [ctx.attacker.unit_name, _ss_old + 1, ctx.attacker.position_index + 1])
 	ctx.attacker.apply_stat_change("evasion", 20)
 	ctx.attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": 2, "effect_id": "immortal_sand_step", "source_ability": "Двигаться вместе с песком"})
@@ -499,7 +499,7 @@ func _anubis_scarab_wave(ctx: AbilityContext) -> void:
 		return
 	if not ctx.target.is_large:
 		var _sw_old = ctx.target.position_index
-		_scene._field._apply_shift_effect(ctx.target, 2, _scene._is_player_hero(ctx.target))
+		_scene._field._apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
 		ctx.log_lines.append("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d." % [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1])
 	var _sw_pdmg = int(ctx.target.max_hp * 0.10)
 	if _sw_pdmg > 0:
@@ -895,7 +895,7 @@ func _eel_double_bite(ctx: AbilityContext) -> void:
 func _poseidon_trident_strike(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed):
 		return
-	var buff_count = _scene._count_buffs_on_unit(ctx.attacker)
+	var buff_count = _state.count_buffs_on_unit(ctx.attacker)
 	var bonus_dmg = int(ctx.attacker.damage * 0.05 * buff_count)
 	if bonus_dmg > 0 and ctx.target.current_hp > 0:
 		ctx.target.take_damage(bonus_dmg)
@@ -936,7 +936,7 @@ func _samdi_voodoo(ctx: AbilityContext) -> void:
 
 # ═══ Шива: «Шквал кулаков» — 3 случайным противникам ═══
 func _shiva_fist_flurry(ctx: AbilityContext) -> void:
-	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(ctx.attacker) else _state.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
 	# 3 РАЗНЫХ случайных противника (если их достаточно) — без повторов, пока пул не исчерпан.
 	var _ff_pool = enemies.duplicate()
 	_ff_pool.shuffle()
@@ -972,7 +972,7 @@ func _shiva_trust_fate(ctx: AbilityContext) -> void:
 
 # ═══ Шива: «Аватара» — вперёд 2 + 2 случайных из 6 вариантов на 3 хода ═══
 func _shiva_avatar(ctx: AbilityContext) -> void:
-	_scene._field._apply_shift_effect(ctx.attacker, -2, _scene._is_player_hero(ctx.attacker))
+	_scene._field._apply_shift_effect(ctx.attacker, -2, _state.is_player_hero(ctx.attacker))
 	# 6 вариантов: stat-баффы и «лечение 10% HP» как полноценный вариант
 	var _av_choices = [
 		{"type": "stat", "stat": "damage", "value": 10},
@@ -1171,7 +1171,7 @@ func _eel_entangle(ctx: AbilityContext) -> void:
 func _knight_banish_evil(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _be_buffs = _scene._count_buffs_on_unit(ctx.target)
+	var _be_buffs = _state.count_buffs_on_unit(ctx.target)
 	_scene.effects._dispel_effects(ctx.target, "buff")
 	ctx.log_lines.append("  → [Изгнать зло] Снято %d бафф(ов) с %s." % [_be_buffs, ctx.target.unit_name])
 	if _be_buffs > 2 and not ctx.target.is_stunned:
@@ -1224,7 +1224,7 @@ func _inquisitor_auto_da_fe(ctx: AbilityContext) -> void:
 func _inquisitor_confession(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _cf_debuffs = _scene._count_debuffs_on_unit(ctx.target)
+	var _cf_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	_scene.effects._dispel_effects(ctx.target, "debuff")
 	if _cf_debuffs > 0:
 		var _cf_heal = int(ctx.target.max_hp * 0.05 * _cf_debuffs)
@@ -1418,7 +1418,7 @@ func _virgo_starfall(ctx: AbilityContext) -> void:
 func _virgo_innocent_touch(ctx: AbilityContext) -> void:
 	if not (ctx._stars_run_once):
 		return
-	var _it_count = _scene._count_buffs_on_unit(ctx.attacker)
+	var _it_count = _state.count_buffs_on_unit(ctx.attacker)
 	_scene.effects._dispel_effects(ctx.attacker, "buff")
 	var _it_bonus = _it_count * 10
 	if _it_bonus > 0:
@@ -1585,7 +1585,7 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 	ctx.attacker.take_damage(_bal_self_dmg)
 	ctx.log_lines.append("  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d" % [ctx.attacker.unit_name, _bal_self_dmg, _bal_hp_before, ctx.attacker.current_hp])
 	if ctx.attacker.current_hp > 0:
-		var _bal_debuff_count = _scene._count_debuffs_on_unit(ctx.attacker)
+		var _bal_debuff_count = _state.count_debuffs_on_unit(ctx.attacker)
 		_scene.effects._dispel_effects(ctx.attacker, "debuff")
 		if _bal_debuff_count > 0:
 			var _bal_dmg_each = 5 * _bal_debuff_count
@@ -1611,7 +1611,7 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 
 # Сирена: «На дно» — +0.5 множитель урона за каждый дебафф на цели
 func _dmg_siren_to_the_bottom(ctx: AbilityContext) -> void:
-	var debuff_count = _scene._count_debuffs_on_unit(ctx.target)
+	var debuff_count = _state.count_debuffs_on_unit(ctx.target)
 	if debuff_count > 0:
 		var bonus = int(ctx.attacker.damage * 0.5 * debuff_count)
 		ctx.final_damage += bonus
@@ -1620,7 +1620,7 @@ func _dmg_siren_to_the_bottom(ctx: AbilityContext) -> void:
 # ════ АД: модификаторы урона пассивок Hell ════
 # Суккуб: «Ласка кнута» — +0.1 урона за каждый дебафф на цели
 func _dmg_succubus_whip(ctx: AbilityContext) -> void:
-	var _sw_debuffs = _scene._count_debuffs_on_unit(ctx.target)
+	var _sw_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if _sw_debuffs > 0:
 		var _sw_bonus = int(ctx.raw_damage * 0.1 * _sw_debuffs)
 		ctx.final_damage += _sw_bonus
@@ -1642,7 +1642,7 @@ func _dmg_rakshasa_vicious_strike(ctx: AbilityContext) -> void:
 	ctx.log_lines.append("  → [Злобный удар] Урон чистый (удача цели %d%% < 10%%)." % int(ctx.target.crit_chance * 100))
 
 func _dmg_kirin_heaven_descent(ctx: AbilityContext) -> void:
-	var _hd_buffs = _scene._count_buffs_on_unit(ctx.target)
+	var _hd_buffs = _state.count_buffs_on_unit(ctx.target)
 	if _hd_buffs > 0:
 		var _hd_bonus = int(ctx.raw_damage * 0.10 * _hd_buffs)
 		ctx.final_damage += _hd_bonus
@@ -1665,7 +1665,7 @@ func _dmg_koschei_needle_tip(ctx: AbilityContext) -> void:
 
 # ═══ Аид: «Прах к праху» — +10% урона за каждый дебафф на цели ═══
 func _dmg_hades_ash_to_ash(ctx: AbilityContext) -> void:
-	var debuff_cnt = _scene._count_debuffs_on_unit(ctx.target)
+	var debuff_cnt = _state.count_debuffs_on_unit(ctx.target)
 	if debuff_cnt > 0:
 		var ash_bonus = int(ctx.raw_damage * 0.10 * debuff_cnt)
 		ctx.final_damage += ash_bonus
@@ -1722,7 +1722,7 @@ func _dmg_immortal_eastern_blade(ctx: AbilityContext) -> void:
 
 # ═══ Мумия: «Пагубное касание» — +0.2 за каждый дебафф на цели ═══
 func _dmg_mummy_corrupting_touch(ctx: AbilityContext) -> void:
-	var _ct_debuffs = _scene._count_debuffs_on_unit(ctx.target)
+	var _ct_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if _ct_debuffs > 0:
 		var _ct_bonus = int(ctx.attacker.damage * 0.2 * _ct_debuffs)
 		ctx.final_damage += _ct_bonus

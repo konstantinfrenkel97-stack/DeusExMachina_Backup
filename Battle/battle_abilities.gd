@@ -323,7 +323,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 
 				# ═══ Топь — Леший: наносит дополнительный урон за каждый дебафф на цели ═══
 				if attacker.special_effect_type == "leshy_damage_per_debuff":
-					var _lsh_debuffs = _scene._count_debuffs_on_unit(target)
+					var _lsh_debuffs = _state.count_debuffs_on_unit(target)
 					if _lsh_debuffs > 0:
 						var _lsh_bonus = int(raw_damage * 0.1 * _lsh_debuffs)
 						if _lsh_bonus > 0:
@@ -1170,7 +1170,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			_scene._passives._refresh_odin_foresight_aura(attacker)
 		# Дану: «В гармонии с природой» — назад 1, союзники иммунны к дебаффам
 		elif ability.stance_effect_type == "duna_harmony":
-			_scene._field._apply_shift_effect(attacker, 1, _scene._is_player_hero(attacker))
+			_scene._field._apply_shift_effect(attacker, 1, _state.is_player_hero(attacker))
 			var _hteam = _state.heroes_team if not attacker.is_enemy else _state.enemies_team
 			for ally in _hteam:
 				if ally and ally.current_hp > 0:
@@ -1189,7 +1189,7 @@ func _use_ability(attacker: Combatant, defender: Combatant, ability: AbilityReso
 			log_lines.append("  → [Штиль] %s: при движении противника — 70%% урона." % attacker.unit_name)
 		# Шива: «Цикл разрушения» — реакция на действие + крит повтор + вперёд 2
 		elif ability.stance_effect_type == "shiva_destruction_cycle":
-			_scene._field._apply_shift_effect(attacker, -2, _scene._is_player_hero(attacker))
+			_scene._field._apply_shift_effect(attacker, -2, _state.is_player_hero(attacker))
 			log_lines.append("  → [Цикл разрушения] %s: вперёд 2. При действии врага — 0.7 урона. Крит — повтор." % attacker.unit_name)
 			_scene.marks.check_on_move(attacker)
 			_scene.events.visuals_changed.emit()

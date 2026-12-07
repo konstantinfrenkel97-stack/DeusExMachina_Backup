@@ -34,9 +34,9 @@ func _check_battle_end() -> bool:
 		_state.active_unit = null
 		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
-			_scene._set_status("Поражение! Миссия провалена. Возврат в главное меню...")
+			_scene.events.status_text.emit("Поражение! Миссия провалена. Возврат в главное меню...")
 		else:
-			_scene._set_status("Поражение! Все герои мертвы. Возврат в главное меню...")
+			_scene.events.status_text.emit("Поражение! Все герои мертвы. Возврат в главное меню...")
 		_scene.events.add_log("Поражение: все герои мертвы.")
 		_end_battle(false)
 		return true
@@ -47,9 +47,9 @@ func _check_battle_end() -> bool:
 		_state.active_unit = null
 		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
-			_scene._set_status("Победа! Все враги повержены. Переход к следующей сцене миссии...")
+			_scene.events.status_text.emit("Победа! Все враги повержены. Переход к следующей сцене миссии...")
 		else:
-			_scene._set_status("Победа! Все враги повержены. Возврат в главное меню...")
+			_scene.events.status_text.emit("Победа! Все враги повержены. Возврат в главное меню...")
 		_scene.events.add_log("Победа: все враги повержены.")
 		_end_battle(true)
 		return true

@@ -38,7 +38,7 @@ func _apply_kappa_auras():
 				continue
 			match unit.special_effect_type:
 				"kappa_warrior":
-					var behind = _scene._get_unit_at_position(team, unit.position_index + 1)
+					var behind = _state.get_unit_at_position(team, unit.position_index + 1)
 					if behind:
 						var aura_val = 10
 						behind.apply_stat_change("armor", aura_val)
@@ -47,7 +47,7 @@ func _apply_kappa_auras():
 							"duration": -1, "effect_id": "kappa_warrior_aura"
 						})
 				"kappa_shaman":
-					var front = _scene._get_unit_at_position(team, unit.position_index - 1)
+					var front = _state.get_unit_at_position(team, unit.position_index - 1)
 					if front:
 						front.apply_stat_change("armor", 10)
 						front.active_effects.append({
@@ -312,7 +312,7 @@ func _summon_beautiful_stone_boulder() -> void:
 # ══════════════════════════════════════════════
 
 func _trigger_thunder_wrath(attacker: Combatant):
-	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
 		return
 	_scene.events.add_log("⚡ %s обрушивает Гнев Бога Грома — 5 ударов!" % attacker.unit_name)
@@ -320,7 +320,7 @@ func _trigger_thunder_wrath(attacker: Combatant):
 	for i in range(5):
 		if _scene._outcome._check_battle_end():
 			return
-		enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
+		enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 		if enemies.is_empty():
 			break
 		var target: Combatant = enemies[randi() % enemies.size()]
@@ -524,7 +524,7 @@ func _trigger_loki_ragnarok(attacker: Combatant):
 	var _rg_duration = _scene._abilities._compute_effect_duration(attacker, attacker, 1, false)
 	attacker.active_effects.append({"stat": "crit_modifier", "value": _rg_cur, "duration": _rg_duration, "effect_id": "loki_ragnarok_crit", "source_ability": "Рагнарек"})
 	_scene.events.add_log("🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%." % [int(_rg_cur * 100), int(attacker.crit_chance * 100)])
-	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
 		_scene.events.add_log("🔥 [Локи] Рагнарек! Двойной крит, но целей нет.")
 		return
@@ -581,7 +581,7 @@ func _trigger_immortal_my_battle_not_over(unit: Combatant):
 func _trigger_ra_sun_glory(unit: Combatant):
 	# Отступление на 2 линии назад
 	if not unit.is_large:
-		_scene._field._apply_shift_effect(unit, 2, _scene._is_player_hero(unit))
+		_scene._field._apply_shift_effect(unit, 2, _state.is_player_hero(unit))
 	# +10 уклонения себе и всем живым союзникам на 2 хода
 	var team = _state.enemies_team if unit.is_enemy else _state.heroes_team
 	for ally in team:
@@ -610,7 +610,7 @@ func _trigger_sphinx_statue_form(unit: Combatant):
 func _trigger_scarab_bury_in_sand(unit: Combatant):
 	unit.apply_stat_change("evasion", 40)
 	unit.active_effects.append({"stat": "evasion", "value": 40, "duration": 1, "effect_id": "scarab_bury_evasion", "source_ability": "Зарыться в песок"})
-	var enemy_side = _state.enemies_team if _scene._is_player_hero(unit) else _state.heroes_team
+	var enemy_side = _state.enemies_team if _state.is_player_hero(unit) else _state.heroes_team
 	var live = _scene._field._get_living_team_members(enemy_side)
 	if not live.is_empty():
 		var target = live[randi() % live.size()]
@@ -676,7 +676,7 @@ func _resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Arr
 
 ## Красный Они: «Пламенный дождь» — 5 огненных ударов по случайным врагам (0.3x урон каждый).
 func _trigger_oni_flaming_rain(unit: Combatant):
-	var enemy_side = _state.enemies_team if _scene._is_player_hero(unit) else _state.heroes_team
+	var enemy_side = _state.enemies_team if _state.is_player_hero(unit) else _state.heroes_team
 	var mult = unit.active_stance.damage_modifier if unit.active_stance != null else 0.3
 	_scene.events.add_log("🌧️ [Они] Пламенный дождь! 5 огненных ударов по случайным врагам.")
 	for i in range(5):
@@ -701,7 +701,7 @@ func _trigger_oni_flaming_rain(unit: Combatant):
 
 ## Атакующий титан: «Рождённый для битвы» — следующим ходом 80% урона по позициям 1-2 врагов.
 func _trigger_titan_born_to_battle(unit: Combatant):
-	var enemy_team = _state.enemies_team if _scene._is_player_hero(unit) else _state.heroes_team
+	var enemy_team = _state.enemies_team if _state.is_player_hero(unit) else _state.heroes_team
 	var targets = []
 	for t in enemy_team:
 		if t and t.current_hp > 0 and (t.position_index == 0 or t.position_index == 1):
@@ -730,7 +730,7 @@ func _trigger_titan_born_to_battle(unit: Combatant):
 func _trigger_thor_fight_me_heal(unit: Combatant) -> String:
 	if unit == null or unit.current_hp <= 0:
 		return ""
-	if not _scene._has_effect_id(unit, "thor_fight_me_heal"):
+	if not _state.has_effect_id(unit, "thor_fight_me_heal"):
 		return ""
 	var heal_amount: int = maxi(1, int(unit.max_hp * 0.07))
 	var hp_before: int = unit.current_hp
@@ -740,7 +740,7 @@ func _trigger_thor_fight_me_heal(unit: Combatant) -> String:
 func _should_trigger_thor_hammer_of_lightning(attacker: Combatant, ability: AbilityResource) -> bool:
 	if attacker == null or ability == null:
 		return false
-	if not _scene._has_effect_id(attacker, "thor_hammer_of_lightning"):
+	if not _state.has_effect_id(attacker, "thor_hammer_of_lightning"):
 		return false
 	if ability.ability_marker == "thor_hammer_of_lightning":
 		return false
@@ -780,14 +780,14 @@ func _trigger_storm_marks(attacker: Combatant):
 			mark_count += 1
 	if mark_count == 0:
 		return
-	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
+	var enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
 		return
 	_scene.events.add_log("⛈ Вечная буря Зевса — %d удар(ов) молнией!" % mark_count)
 	for i in range(mark_count):
 		if _scene._outcome._check_battle_end():
 			return
-		enemies = _scene._field._get_living_team_members(_state.enemies_team if _scene._is_player_hero(attacker) else _state.heroes_team)
+		enemies = _scene._field._get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 		if enemies.is_empty():
 			break
 		var target: Combatant = enemies[randi() % enemies.size()]

@@ -62,7 +62,7 @@ func _location_helheim():
 			_scene.events.background_changed.emit(CombatManager.selected_fog_background)
 		var fog_chance_text = " (шанс %d%% — живёт Йотун!)" % int(fog_chance * 100) if fog_chance > 0.30 else ""
 		_scene.events.add_log("🌫 [Хельхейм] ТУМАННЫЙ РАУНД!%s Герои получают -20 к урону на этот ход." % fog_chance_text)
-		_scene._set_status("🌫 ТУМАННЫЙ РАУНД! Все герои получают -20 к урону.")
+		_scene.events.status_text.emit("🌫 ТУМАННЫЙ РАУНД! Все герои получают -20 к урону.")
 		# Дебафф -20 урона на всех живых героев (не врагов)
 		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:

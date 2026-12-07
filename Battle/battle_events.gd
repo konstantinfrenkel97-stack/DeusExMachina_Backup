@@ -43,6 +43,8 @@ signal player_turn_started(unit: Combatant)
 signal unit_info_cleared
 ## Выбор цели закончен — убрать подсветку целей, превью урона, панель заклинаний.
 signal targeting_cleared
+## Строка состояния внизу экрана («Ход: …», «Победа!» и т.п.).
+signal status_text(text: String)
 ## Локация сменила фон боя.
 signal background_changed(texture_path: String)
 

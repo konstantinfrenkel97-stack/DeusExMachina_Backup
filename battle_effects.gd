@@ -111,7 +111,7 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 		if mover.is_large and not attacker.is_large:
 			return "%s — слишком велик, чтобы его сдвинуть!" % mover.unit_name
 		var old_pos = mover.position_index
-		_scene._field._apply_shift_effect(mover, -val, _scene._is_player_hero(mover))
+		_scene._field._apply_shift_effect(mover, -val, _state.is_player_hero(mover))
 		return "%s продвигается вперёд: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 	elif effect.ends_with("push_back"):
 		var mover = attacker if effect.begins_with("self_") else target
@@ -120,7 +120,7 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 		if mover.is_large and not attacker.is_large:
 			return "%s — слишком велик, чтобы его сдвинуть!" % mover.unit_name
 		var old_pos = mover.position_index
-		_scene._field._apply_shift_effect(mover, val, _scene._is_player_hero(mover))
+		_scene._field._apply_shift_effect(mover, val, _state.is_player_hero(mover))
 		return "%s отталкивается назад: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
 	elif effect.ends_with("pull_forward") or effect.ends_with("pull_porward"):
@@ -130,7 +130,7 @@ func _apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Str
 		if mover.is_large and not attacker.is_large:
 			return "%s — слишком велик, чтобы его сдвинуть!" % mover.unit_name
 		var old_pos = mover.position_index
-		_scene._field._apply_shift_effect(mover, -val, _scene._is_player_hero(mover))
+		_scene._field._apply_shift_effect(mover, -val, _state.is_player_hero(mover))
 		return "%s притягивается вперёд: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
 	elif effect == "periodic_damage":

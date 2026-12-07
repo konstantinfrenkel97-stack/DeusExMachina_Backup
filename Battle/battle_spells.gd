@@ -306,11 +306,11 @@ func _apply_spell_to_target(target: Combatant, spell: SpellResource):
 				_scene.events.add_log("⚡ %s: %s восстанавливает %d HP (%d%% от макс). HP: %d → %d" % [spell.spell_name, target.unit_name, _heal_amount, val, _heal_hp_before, target.current_hp])
 		elif effect == "pull_forward":
 			var old_pos = target.position_index
-			_scene._field._apply_shift_effect(target, -val, _scene._is_player_hero(target))
+			_scene._field._apply_shift_effect(target, -val, _state.is_player_hero(target))
 			_scene.events.add_log("⚡ %s: %s притягивается вперёд (линия %d → %d)." % [spell.spell_name, target.unit_name, old_pos + 1, target.position_index + 1])
 		elif effect == "push_back":
 			var old_pos = target.position_index
-			_scene._field._apply_shift_effect(target, val, _scene._is_player_hero(target))
+			_scene._field._apply_shift_effect(target, val, _state.is_player_hero(target))
 			_scene.events.add_log("⚡ %s: %s отталкивается назад (линия %d → %d)." % [spell.spell_name, target.unit_name, old_pos + 1, target.position_index + 1])
 		elif effect.contains("buff") or effect.contains("debuff"):
 			# Общий обработчик баффов/дебаффов для заклинаний

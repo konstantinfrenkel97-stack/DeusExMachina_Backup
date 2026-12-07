@@ -570,7 +570,7 @@ func _next_turn():
 	# не должны терять длительность за ход наложения (правило «ход наложения не считается»).
 	_state.active_unit.snapshot_turn_start_effects()
 
-	if _scene._is_player_hero(_state.active_unit):
+	if _state.is_player_hero(_state.active_unit):
 		_state.last_turn_was_hero = true
 		_scene.waiting_for_player = true
 		_scene.events.player_turn_started.emit(_state.active_unit)
@@ -618,7 +618,7 @@ func _on_wait_button_pressed():
 		return
 	if _state.active_unit == null or _state.active_unit.has_acted_this_round:
 		return
-	if not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
+	if not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	_scene._info._clear_pinned_unit_info()
 	_scene._hud._hide_ability_controls()
@@ -633,7 +633,7 @@ func _on_skip_turn_pressed():
 		return
 	if _state.active_unit == null:
 		return
-	if not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
+	if not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	_scene._hud._hide_ability_controls()
 	_scene.events.add_log("%s пропускает ход." % _state.active_unit.unit_name)

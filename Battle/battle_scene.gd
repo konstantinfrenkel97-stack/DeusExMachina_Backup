@@ -369,11 +369,7 @@ func _on_viewport_size_changed() -> void:
 const BACKGROUND_FRAME_RATIO := 798.0 / 1972.0
 
 func _get_unit_at_position(team: Array, pos: int) -> Combatant:
-	if pos < 0 or pos > 3:
-		return null
-	if team[pos] and team[pos].current_hp > 0:
-		return team[pos]
-	return null
+	return state.get_unit_at_position(team, pos)
 
 var _duna_turn_heal: int:
 	get: return state.duna_turn_heal
@@ -383,10 +379,10 @@ var _turn_serial: int:
 	set(v): state.turn_serial = v
 
 func _is_player_hero(unit: Combatant) -> bool:
-	return not unit.is_enemy
+	return state.is_player_hero(unit)
 
 func _is_on_enemies_team(unit: Combatant) -> bool:
-	return unit.is_enemy
+	return state.is_on_enemies_team(unit)
 
 func _set_status(text: String):
 	if status_label:
@@ -500,12 +496,7 @@ const THUNDER_WRATH_HIT_GAP_SEC := 0.5
 ## _has_provocation/_has_innocence/_remove_effect_id перенесены в battle_effects.gd
 ## (BattleEffects) — см. effects._has_provocation() и т.п.
 func _has_effect_id(unit: Combatant, effect_id: String) -> bool:
-	if unit == null:
-		return false
-	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == effect_id:
-			return true
-	return false
+	return state.has_effect_id(unit, effect_id)
 
 # ═══ Яматано Орочи: общий пул щитов смерти команды ═══
 const OROCHI_MAX_SHIELDS := 8
@@ -531,33 +522,11 @@ func spawn_unit(unit: Combatant, sprite_path: String, spawn_pos: Vector2, _is_he
 
 ## Считает количество уникальных дебаффов на юните (для «На дно» Сирены).
 func _count_debuffs_on_unit(unit: Combatant) -> int:
-	var debuff_sources = {}
-	for eff in unit.active_effects:
-		var val = Combatant._effect_get(eff, "value", 0)
-		if val < 0:
-			var src = Combatant._effect_get(eff, "source_ability", "")
-			var eid = Combatant._effect_get(eff, "effect_id", "")
-			var key = src if src != "" else eid
-			if key != "":
-				debuff_sources[key] = true
-			else:
-				debuff_sources[Combatant._effect_get(eff, "stat", "")] = true
-	return debuff_sources.size()
+	return state.count_debuffs_on_unit(unit)
 
 ## Считает количество уникальных баффов на юните.
 func _count_buffs_on_unit(unit: Combatant) -> int:
-	var buff_sources = {}
-	for eff in unit.active_effects:
-		var val = Combatant._effect_get(eff, "value", 0)
-		if val > 0:
-			var src = Combatant._effect_get(eff, "source_ability", "")
-			var eid = Combatant._effect_get(eff, "effect_id", "")
-			var key = src if src != "" else eid
-			if key != "":
-				buff_sources[key] = true
-			else:
-				buff_sources[Combatant._effect_get(eff, "stat", "")] = true
-	return buff_sources.size()
+	return state.count_buffs_on_unit(unit)
 
 ## Проверяет, есть ли на юните эффект неуязвимости.
 func _is_unit_invulnerable(unit: Combatant) -> bool:

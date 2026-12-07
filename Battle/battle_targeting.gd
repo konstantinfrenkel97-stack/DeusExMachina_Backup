@@ -56,7 +56,7 @@ func _on_ability_clicked(ability_index: int):
 		return
 	if _state.active_unit == null:
 		return
-	if not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
+	if not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	_scene._waiting_for_ultimate_target = false
 	_scene.selected_ability = _state.active_unit.active_abilities[ability_index]
@@ -102,7 +102,7 @@ func _on_unit_selected(target: Combatant):
 	if target != null:
 		_scene._pinned_hover_unit = target
 		_scene._info._show_unit_info_panel(target)
-	if _state.active_unit == null or not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
+	if _state.active_unit == null or not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	# === Выбор цели для заклинания ===
 	if _scene._waiting_for_spell_target and _scene._selected_spell != null:
@@ -134,9 +134,9 @@ func _on_unit_selected(target: Combatant):
 	if _scene.selected_ability.target_type == "Position":
 		var side_ok := false
 		if _scene.selected_ability.mark_target_team == "ally":
-			side_ok = _scene._is_player_hero(target)
+			side_ok = _state.is_player_hero(target)
 		else:
-			side_ok = _scene._is_on_enemies_team(target)
+			side_ok = _state.is_on_enemies_team(target)
 		if not side_ok or target.current_hp <= 0:
 			_scene._set_status("Марку можно поставить только на живого юнита нужной команды.")
 			return
@@ -175,7 +175,7 @@ func _on_ultimate_clicked():
 		return
 	if _state.active_unit == null or _state.active_unit.ultimate_ability == null:
 		return
-	if not _scene.waiting_for_player or not _scene._is_player_hero(_state.active_unit):
+	if not _scene.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	# ═══ Мрачная сделка: блокировка ультимативной способности ═══
 	var _ub_blocked = false
@@ -218,9 +218,9 @@ func _can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool
 		# «Ром» и аналогичные — можно на любого живого юнита
 		can_target = true
 	else:
-		if spell.target_type == "Enemy" and _scene._is_on_enemies_team(target):
+		if spell.target_type == "Enemy" and _state.is_on_enemies_team(target):
 			can_target = true
-		if spell.target_type == "Ally" and _scene._is_player_hero(target):
+		if spell.target_type == "Ally" and _state.is_player_hero(target):
 			can_target = true
 	if can_target:
 		var tp = spell.targetable_positions
@@ -273,9 +273,9 @@ func _update_target_highlights() -> void:
 			if mode == "ability":
 				if _scene.selected_ability.target_type == "Position":
 					if _scene.selected_ability.mark_target_team == "ally":
-						is_valid = _scene._is_player_hero(unit)
+						is_valid = _state.is_player_hero(unit)
 					else:
-						is_valid = _scene._is_on_enemies_team(unit)
+						is_valid = _state.is_on_enemies_team(unit)
 				else:
 					is_valid = _can_user_target_unit(_state.active_unit, unit, _scene.selected_ability)
 			else:
