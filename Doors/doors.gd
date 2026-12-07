@@ -55,8 +55,57 @@ const LOCATION_DOORS_OPEN := {
 }
 
 
+const DOOR_SIZE := Vector2(92, 110)
+
 func _ready() -> void:
 	_build_locations()
+
+
+## Центр двери с индексом i: овал (шире по горизонтали, чтобы 15 дверей не наезжали
+## друг на друга), равноудалённо по часовой, 0 = самая верхняя локация.
+static func door_center(i: int, vp: Vector2) -> Vector2:
+	var center := vp * 0.5
+	var rx := vp.x * 0.42
+	var ry := vp.y * 0.36
+	var theta := TAU / float(LOCATIONS_CLOCKWISE.size()) * float(i)
+	return Vector2(center.x + rx * sin(theta), center.y - ry * cos(theta))
+
+
+## Картинка двери локации с учётом того, открыта ли она.
+static func door_texture_path(loc: String) -> String:
+	var door_path: String = LOCATION_DOORS.get(loc, "")
+	if CampaignState.is_location_opened(loc):
+		door_path = LOCATION_DOORS_OPEN.get(loc, door_path)
+	return door_path
+
+
+## Неинтерактивная копия экрана дверей (карта мира World + все 15 дверей на своих
+## местах) — фон для диалогов, например Before_doors (см. CampaignStory._on_gates_clicked).
+static func build_world_view(vp: Vector2) -> Control:
+	var root := Control.new()
+	root.name = "WorldWithDoors"
+	root.size = vp
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg := TextureRect.new()
+	bg.texture = load("res://Background/World.png") as Texture2D
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bg)
+	for i in range(LOCATIONS_CLOCKWISE.size()):
+		var path := door_texture_path(LOCATIONS_CLOCKWISE[i])
+		if path == "":
+			continue
+		var door := TextureRect.new()
+		door.texture = load(path) as Texture2D
+		door.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		door.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		door.size = DOOR_SIZE
+		door.position = door_center(i, vp) - DOOR_SIZE * 0.5
+		door.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(door)
+	return root
 
 
 func _build_locations() -> void:
@@ -70,16 +119,10 @@ func _build_locations() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	var center := vp * 0.5
-	# Овал (эллипс): шире по горизонтали, чтобы 15 дверей не наезжали друг на друга.
-	var rx := vp.x * 0.42
-	var ry := vp.y * 0.36
 	var count := LOCATIONS_CLOCKWISE.size()
-	var step := TAU / float(count) # равноудалённое расположение
 	for i in range(count):
 		var loc := LOCATIONS_CLOCKWISE[i]
-		var theta := step * float(i) # 0 = самая верхняя локация, далее по часовой
-		var pos := Vector2(center.x + rx * sin(theta), center.y - ry * cos(theta))
+		var pos := door_center(i, vp)
 		var btn := Button.new()
 		btn.text = "" # только иконка-дверь, без текста
 		btn.tooltip_text = loc
@@ -87,11 +130,9 @@ func _build_locations() -> void:
 		btn.expand_icon = true
 		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
-		btn.custom_minimum_size = Vector2(92, 110)
+		btn.custom_minimum_size = DOOR_SIZE
 		btn.position = pos - btn.custom_minimum_size * 0.5
-		var door_path: String = LOCATION_DOORS.get(loc, "")
-		if CampaignState.is_location_opened(loc):
-			door_path = LOCATION_DOORS_OPEN.get(loc, door_path)
+		var door_path := door_texture_path(loc)
 		if door_path != "":
 			btn.icon = load(door_path) as Texture2D
 		btn.pressed.connect(_on_location_selected.bind(loc))
