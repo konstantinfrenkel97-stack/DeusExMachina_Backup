@@ -11,14 +11,31 @@ var _screen: CampaignScreen
 func _init(owner_scene: CampaignScreen) -> void:
 	_screen = owner_scene
 
-## Колодец памяти: выбор бога из ростера + две платные (500 мыслей) операции
-## над ним — полное исцеление ("Забыть боль") и снятие 1 уровня забвения
-## ("Вспомнить прошлое").
+## Колодец памяти. Порядок как в Саду творения: сверху кнопки-вкладки операций
+## («Забыть боль» / «Вспомнить прошлое»), под ними — что делает выбранная операция.
+## Сначала игрок выбирает, ЧТО забыть, и только потом — бога из ростера и подтверждает.
+const MODE_NONE := -1
+const MODE_FORGET_PAIN := 0
+const MODE_REMEMBER_PAST := 1
+const MODE_TITLES := ["Забыть боль", "Вспомнить прошлое"]
+
+var _mode: int = MODE_NONE
+
+func _mode_description(mode: int) -> String:
+	match mode:
+		MODE_FORGET_PAIN:
+			return "Бог забывает полученные раны: здоровье полностью восстанавливается.\nСтоимость — %d мыслей." % CampaignScreen.MEMORY_WELL_COST
+		MODE_REMEMBER_PAST:
+			return "Бог вспоминает, кем был: забвение уменьшается на 1 уровень.\nСтоимость — %d мыслей." % CampaignScreen.MEMORY_WELL_COST
+	return "Выберите, что забыть"
+
 func _show_memory_well_window() -> void:
 	_close_memory_well_window()
 	_screen._memory_well_selected_god_path = ""
-	# Обучение забвению: сразу выбран бог, с которого нужно снять забвение.
+	_mode = MODE_NONE
+	# Обучение забвению: сразу выбрана операция и бог, с которого нужно снять забвение.
 	if _forgetting_tutorial_active():
+		_mode = MODE_REMEMBER_PAST
 		_screen._memory_well_selected_god_path = _screen._story._forgetting_tutorial_target_god()
 
 	_screen._memory_well_overlay = Control.new()
@@ -44,39 +61,15 @@ func _show_memory_well_window() -> void:
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 28)
-	margin.add_theme_constant_override("margin_right", 28)
-	margin.add_theme_constant_override("margin_top", 22)
-	margin.add_theme_constant_override("margin_bottom", 24)
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		margin.add_theme_constant_override(side, 18)
 	panel.add_child(margin)
-
-	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 16)
-	margin.add_child(root)
-
-	var title := Label.new()
-	title.text = "Колодец памяти"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 26)
-	root.add_child(title)
-
-	var back_btn := _screen._scales._make_scales_button("Назад", Vector2(120, 40))
-	back_btn.add_theme_font_size_override("font_size", 16)
-	back_btn.pressed.connect(_close_memory_well_window)
-	root.add_child(back_btn)
-
-	var hint := Label.new()
-	hint.text = "Выберите бога"
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 15)
-	hint.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
-	root.add_child(hint)
 
 	_screen._memory_well_body = VBoxContainer.new()
 	_screen._memory_well_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_screen._memory_well_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_screen._memory_well_body.add_theme_constant_override("separation", 14)
-	root.add_child(_screen._memory_well_body)
+	_screen._memory_well_body.add_theme_constant_override("separation", 12)
+	margin.add_child(_screen._memory_well_body)
 	_refresh_memory_well_window()
 
 func _close_memory_well_window() -> void:
@@ -92,18 +85,68 @@ func _on_memory_well_background_input(event: InputEvent) -> void:
 		if viewport != null:
 			viewport.set_input_as_handled()
 
-func _refresh_memory_well_window() -> void:
-	if _screen._memory_well_body == null or not is_instance_valid(_screen._memory_well_body):
+func _select_mode(mode: int) -> void:
+	if _forgetting_tutorial_active() and mode != MODE_REMEMBER_PAST:
 		return
-	for child in _screen._memory_well_body.get_children():
+	_mode = mode
+	_refresh_memory_well_window()
+
+func _refresh_memory_well_window() -> void:
+	var body := _screen._memory_well_body
+	if body == null or not is_instance_valid(body):
+		return
+	for child in body.get_children():
+		body.remove_child(child)
 		child.queue_free()
 
+	var title := Label.new()
+	title.text = "Колодец памяти"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 26)
+	body.add_child(title)
+
+	# Кнопки операций сверху — тем же видом, что вкладки «Бог / Артефакт» в Саду творения.
+	var tabs: Array = []
+	for i in MODE_TITLES.size():
+		tabs.append({"text": MODE_TITLES[i], "callback": _select_mode.bind(i)})
+	var tab_row: HBoxContainer = _screen._tabs._add_room_tab_bar(body, tabs, _mode)
+	tab_row.name = "MemoryWellModeTabs"
+	if _forgetting_tutorial_active():
+		var forget_tab := tab_row.get_child(MODE_FORGET_PAIN) as Button
+		forget_tab.disabled = true
+		forget_tab.tooltip_text = "Сначала снимите забвение: «Вспомнить прошлое»"
+
+	# Под кнопками — что делает выбранная команда.
+	var desc := Label.new()
+	desc.name = "MemoryWellModeDescription"
+	desc.text = _mode_description(_mode)
+	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.add_theme_font_size_override("font_size", 16)
+	if _mode == MODE_NONE:
+		desc.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
+	body.add_child(desc)
+
+	if _mode == MODE_NONE:
+		var spacer := Control.new()
+		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		body.add_child(spacer)
+		body.add_child(_make_back_button())
+		return
+
+	var hint := Label.new()
+	hint.text = "Выберите бога"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 15)
+	hint.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
+	body.add_child(hint)
+
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 300)
+	scroll.custom_minimum_size = Vector2(0, 240)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	_screen._memory_well_body.add_child(scroll)
+	body.add_child(scroll)
 
 	var grid := GridContainer.new()
 	grid.columns = 4
@@ -127,28 +170,32 @@ func _refresh_memory_well_window() -> void:
 		info_label.text = "%s — Здоровье: %d / %d, Забвение: %.1f / 5.0" % [
 			res.unit_name if res != null else "?", cur_hp, max_hp, forgetting
 		]
-	_screen._memory_well_body.add_child(info_label)
+	body.add_child(info_label)
 
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation", 18)
-	_screen._memory_well_body.add_child(actions)
+	body.add_child(actions)
+	actions.add_child(_make_back_button())
 
-	var forget_pain_btn := _screen._scales._make_scales_button("Забыть боль\n%d мыслей" % CampaignScreen.MEMORY_WELL_COST, Vector2(260.0, 84.0))
-	var forget_pain_error := _memory_well_forget_pain_error()
-	forget_pain_btn.disabled = forget_pain_error != ""
-	forget_pain_btn.tooltip_text = forget_pain_error
-	forget_pain_btn.pressed.connect(_memory_well_forget_pain)
-	actions.add_child(forget_pain_btn)
-
-	var remember_past_btn := _screen._scales._make_scales_button("Вспомнить прошлое\n%d мыслей" % CampaignScreen.MEMORY_WELL_COST, Vector2(260.0, 84.0))
-	var remember_past_error := _memory_well_remember_past_error()
-	remember_past_btn.disabled = remember_past_error != ""
-	remember_past_btn.tooltip_text = remember_past_error
-	remember_past_btn.pressed.connect(_memory_well_remember_past)
-	actions.add_child(remember_past_btn)
+	var confirm_btn := _screen._scales._make_scales_button("%s\n%d мыслей" % [MODE_TITLES[_mode], CampaignScreen.MEMORY_WELL_COST], Vector2(260.0, 70.0))
+	confirm_btn.name = "MemoryWellConfirm"
+	var error := _memory_well_forget_pain_error() if _mode == MODE_FORGET_PAIN else _memory_well_remember_past_error()
+	confirm_btn.disabled = error != ""
+	confirm_btn.tooltip_text = error
+	confirm_btn.pressed.connect(_memory_well_forget_pain if _mode == MODE_FORGET_PAIN else _memory_well_remember_past)
+	actions.add_child(confirm_btn)
 	if _forgetting_tutorial_active():
-		_blink_button(remember_past_btn)
+		_blink_button(confirm_btn)
+
+func _make_back_button() -> Button:
+	var back_btn := _screen._scales._make_scales_button("Назад", Vector2(120, 40))
+	back_btn.name = "MemoryWellBack"
+	back_btn.add_theme_font_size_override("font_size", 16)
+	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	back_btn.pressed.connect(_close_memory_well_window)
+	return back_btn
 
 func _forgetting_tutorial_active() -> bool:
 	return CampaignState.forgetting_tutorial_stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE

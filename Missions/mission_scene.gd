@@ -262,6 +262,7 @@ func _load_scene(scene) -> void:
 			btn.disabled = true
 		btn.pressed.connect(_on_choice_pressed.bind(choice))
 		choices_container.add_child(btn)
+		_apply_stat_check_icon_label(btn, choice)
 
 func _choice_display_text(choice) -> String:
 	var base_text: String = Localization.text_from(choice, "choice_text_key", "choice_text", str(_res_prop(choice, "choice_text", "")))
@@ -277,6 +278,77 @@ func _choice_display_text(choice) -> String:
 	if notes.is_empty():
 		return base_text
 	return "%s (%s)" % [base_text, "; ".join(notes)]
+
+
+## Характеристика проверки → значок из Icons/Stats (тот же набор, что в бою и тултипах).
+const STAT_CHECK_ICON_KEYS := {
+	StatCheck.Stat.ATTACK: "attack",
+	StatCheck.Stat.INITIATIVE: "initiative",
+	StatCheck.Stat.ARMOR: "armor",
+	StatCheck.Stat.EVASION: "evasion",
+	StatCheck.Stat.ACCURACY: "accuracy",
+	StatCheck.Stat.CRIT: "luck",
+	StatCheck.Stat.MAX_HP: "health",
+}
+const STAT_CHECK_LABEL_ICON_KEYS := {
+	"Атака": "attack", "Инициатива": "initiative", "Броня": "armor", "Уклонение": "evasion",
+	"Точность": "accuracy", "Удача": "luck", "Здоровье": "health", "Макс. HP": "health",
+	"Величие": "glory",
+}
+const STAT_CHECK_ICON_SIZE := 26
+
+func _stat_check_icon_bbcode(stat_check: StatCheck) -> String:
+	var key := str(STAT_CHECK_ICON_KEYS.get(stat_check.stat, ""))
+	# Подпись, заданная в сцене, важнее типа проверки: «Величие» рисуется значком величия.
+	var label_key := str(STAT_CHECK_LABEL_ICON_KEYS.get(stat_check.stat_label.strip_edges(), ""))
+	if label_key != "":
+		key = label_key
+	var path := str(StatIconFormatter.STAT_ICON_PATHS.get(key, ""))
+	if path == "" or not ResourceLoader.exists(path):
+		return ""
+	return "[img width=%d height=%d]%s[/img]" % [STAT_CHECK_ICON_SIZE, STAT_CHECK_ICON_SIZE, path]
+
+## В кнопке выбора с проверкой вместо названия характеристики рисуется её значок:
+## «Текст (проверка: [значок] 63%)». Сам Button не умеет картинки посреди текста,
+## поэтому поверх него кладётся RichTextLabel, а собственный текст кнопки (полный,
+## со словом — по нему кнопка считает размер, его же читают тесты) делается прозрачным.
+## Название характеристики остаётся во всплывающей подсказке кнопки.
+func _apply_stat_check_icon_label(btn: Button, choice) -> void:
+	var stat_check: StatCheck = _res_prop(choice, "stat_check", null) as StatCheck
+	if stat_check == null:
+		return
+	var icon := _stat_check_icon_bbcode(stat_check)
+	if icon == "":
+		return
+	var plain := btn.text
+	var word := "проверка: %s " % stat_check.display_stat()
+	var at := plain.rfind(word)
+	if at < 0:
+		return
+	var esc := func(t: String) -> String: return t.replace("[", "[lb]")
+	var rich: String = esc.call(plain.substr(0, at)) + "проверка: " + icon + " " + esc.call(plain.substr(at + word.length()))
+	var text_color: Color = btn.get_theme_color("font_disabled_color" if btn.disabled else "font_color")
+	var hover_color: Color = btn.get_theme_color("font_hover_color")
+	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color", "font_disabled_color", "font_outline_color"]:
+		btn.add_theme_color_override(color_name, Color(0, 0, 0, 0))
+	var label := RichTextLabel.new()
+	label.name = "ChoiceRichText"
+	label.bbcode_enabled = true
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("normal_font_size", btn.get_theme_font_size("font_size"))
+	label.add_theme_font_override("normal_font", btn.get_theme_font("font"))
+	label.add_theme_color_override("default_color", text_color)
+	label.text = "[center]%s[/center]" % rich
+	btn.add_child(label)
+	btn.tooltip_text = "Проверка: %s" % stat_check.display_stat()
+	# Цвет текста при наведении — как у обычных кнопок выбора.
+	if not btn.disabled:
+		btn.mouse_entered.connect(func(): label.add_theme_color_override("default_color", hover_color))
+		btn.mouse_exited.connect(func(): label.add_theme_color_override("default_color", text_color))
 
 
 func _stat_check_success_percent(stat_check: StatCheck) -> int:

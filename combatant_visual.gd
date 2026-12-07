@@ -18,6 +18,7 @@ const HP_BAR_HEIGHT := 14.0
 const MAJESTY_BAR_HEIGHT := 6.0
 const EFFECT_ICON_GAP := 4
 const EFFECT_ICON_BAR_GAP := 4.0
+const EFFECT_ICON_HEAD_GAP := 6.0
 # Подсветка допустимой цели при выборе способности: чуть шире HP-бара, лежит
 # прямо над ним и своей верхней частью перекрывает низ спрайта (ноги персонажа).
 const TARGET_HIGHLIGHT_HEIGHT := 28.0
@@ -434,7 +435,7 @@ func _stop_preview_blink() -> void:
 		_preview_tween.kill()
 	_preview_tween = null
 
-func _ensure_effect_icon_row(bar_width: float, hp_y: float) -> void:
+func _ensure_effect_icon_row(bar_width: float, _hp_y: float) -> void:
 	if _effect_icon_row == null:
 		_effect_icon_row = HBoxContainer.new()
 		_effect_icon_row.z_index = 12
@@ -442,9 +443,34 @@ func _ensure_effect_icon_row(bar_width: float, hp_y: float) -> void:
 		_effect_icon_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		_effect_icon_row.add_theme_constant_override("separation", EFFECT_ICON_GAP)
 		add_child(_effect_icon_row)
-	_effect_icon_row.position = Vector2(-bar_width * 0.5, hp_y - EFFECT_ICON_HEIGHT - EFFECT_ICON_BAR_GAP)
 	_effect_icon_row.custom_minimum_size = Vector2(bar_width, EFFECT_ICON_HEIGHT)
 	_effect_icon_row.size = Vector2(bar_width, EFFECT_ICON_HEIGHT)
+	_position_effect_icon_row()
+
+## Иконки баффов/дебаффов/стоек стоят НАД спрайтом (над головой), а не между ногами
+## и полосой здоровья. Не залезают под полосу очереди ходов вверху экрана.
+func _position_effect_icon_row() -> void:
+	if _effect_icon_row == null:
+		return
+	var row_w: float = _effect_icon_row.size.x
+	var head_y: float = _get_sprite_head_y()
+	# Пока юнит под курсором, спрайт увеличен (set_hover) — иконки считаем от обычного
+	# размера (расстояние от ног до головы пропорционально масштабу), чтобы не прыгали.
+	if sprite != null and _base_sprite_scale.y > 0.0 and absf(sprite.scale.y) > 0.0:
+		head_y = SPRITE_FEET_Y - (SPRITE_FEET_Y - head_y) * _base_sprite_scale.y / absf(sprite.scale.y)
+	var y: float = head_y - EFFECT_ICON_HEAD_GAP - EFFECT_ICON_HEIGHT
+	_effect_icon_row.position = Vector2(-row_w * 0.5, y)
+	if is_inside_tree():
+		var global_top: float = _effect_icon_row.global_position.y
+		if global_top < VOICE_BUBBLE_MIN_TOP:
+			_effect_icon_row.position.y += VOICE_BUBBLE_MIN_TOP - global_top
+
+## Верхний край ряда иконок эффектов, если он виден (иначе — голова спрайта):
+## облачко реплики ставится выше него, чтобы не закрывать иконки.
+func _get_effect_icons_top_y() -> float:
+	if _effect_icon_row != null and _effect_icon_row.visible and _effect_icon_row.get_child_count() > 0:
+		return minf(_effect_icon_row.position.y, _get_sprite_head_y())
+	return _get_sprite_head_y()
 
 func _refresh_effect_icons() -> void:
 	if _effect_icon_row == null or data == null:
@@ -454,6 +480,7 @@ func _refresh_effect_icons() -> void:
 		child.queue_free()
 	var entries := _build_effect_icon_entries()
 	_effect_icon_row.visible = not entries.is_empty()
+	_position_effect_icon_row()
 	for entry in entries:
 		var icon_path := str(entry.get("path", ""))
 		if icon_path == "" or not ResourceLoader.exists(icon_path):
@@ -738,6 +765,10 @@ func _apply_sprite_scale_keep_feet(new_scale: Vector2, update_collision: bool = 
 	if flash_sprite != null:
 		flash_sprite.scale = sprite.scale
 		flash_sprite.position = sprite.position
+	# Иконки эффектов — над головой; при увеличении спрайта от наведения (update_collision
+	# = false) не дёргаем их, только при настоящей смене размера.
+	if update_collision:
+		_position_effect_icon_row()
 
 ## Раньше подсвечивало активного юнита жёлтой рамкой вокруг HP-бара — убрано, мешало визуально (жёлтая линия между фоном и полосой величия).
 func set_active(active: bool) -> void:
@@ -832,7 +863,7 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	# (или нулевую) высоту и облачко на миг залезает на спрайт/съезжает вниз.
 	await get_tree().process_frame
 	_voice_bubble.size = _voice_bubble_margin.size
-	var head_y := _get_sprite_head_y()
+	var head_y := _get_effect_icons_top_y()
 	# Хвостик стоит у левого края облака (VOICE_BUBBLE_TAIL_X_RATIO), поэтому облако
 	# сдвинуто вправо относительно головы ровно настолько, чтобы хвостик остался над
 	# головой юнита (там же, где раньше был центр облака).
