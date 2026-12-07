@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://dvpdwqc5nh1vu" path="res://Missions/mission_outcome.gd" id="outcome_script"]
 [ext_resource type="Script" uid="uid://dgj8xyl3mmptl" path="res://Missions/mission_scene_resource.gd" id="scene_script"]
 [ext_resource type="Script" uid="uid://cbv7uofemtg3y" path="res://Missions/stat_check.gd" id="stat_check_script"]
-[ext_resource type="Resource" uid="uid://dp5jiorrrac21" path="res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/Draugr_Juggernaut.tres" id="enemy_1"]
-[ext_resource type="Resource" uid="uid://24uwmv5i3use" path="res://Enemies/Dungeon/Hellheim/Draugr_raider/Draugr_raider.tres" id="enemy_2"]
+[ext_resource type="Resource" uid="uid://dp5jiorrrac21" path="res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Draugr_Juggernaut.tres" id="enemy_1"]
+[ext_resource type="Resource" uid="uid://24uwmv5i3use" path="res://Enemies/Dungeon/Helheim/Draugr_raider/Draugr_raider.tres" id="enemy_2"]
 [ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
 

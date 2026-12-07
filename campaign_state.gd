@@ -132,10 +132,10 @@ const LOCATION_TO_WELCOME_MISSION := {
 	"Арена": "res://Missions/Arena/welcome_to_arena.tres",
 	"Замок": "res://Missions/Castle/welcome_to_castle.tres",
 	"Корабли": "res://Missions/Ships/welcome_to_ships.tres",
-	"Горы": "res://Missions/Peaks/welcome_to_mountains.tres",
-	"Топь": "res://Missions/Marsh/welcome_to_swamp.tres",
+	"Горы": "res://Missions/Mountains/welcome_to_mountains.tres",
+	"Топь": "res://Missions/Marsh/welcome_to_marsh.tres",
 	"Сад": "res://Missions/Garden/welcome_to_garden.tres",
-	"Глубина": "res://Missions/Depth/welcome_to_depths.tres",
+	"Глубина": "res://Missions/Depths/welcome_to_depths.tres",
 	"Джунгли": "res://Missions/Jungle/welcome_to_jungle.tres",
 }
 
@@ -152,10 +152,10 @@ const LOCATION_TO_MISSION_2 := {
 	"Арена": "res://Missions/Arena/Arena_Mission_2.tres",
 	"Замок": "res://Missions/Castle/castle_mission_2.tres",
 	"Корабли": "res://Missions/Ships/ships_mission_2.tres",
-	"Горы": "res://Missions/Peaks/mountains_mission_2.tres",
+	"Горы": "res://Missions/Mountains/mountains_mission_2.tres",
 	"Топь": "res://Missions/Marsh/marsh_mission_2.tres",
 	"Сад": "res://Missions/Garden/garden_mission_2.tres",
-	"Глубина": "res://Missions/Depth/depths_mission_2.tres",
+	"Глубина": "res://Missions/Depths/depths_mission_2.tres",
 	"Джунгли": "res://Missions/Jungle/jungle_mission_2.tres",
 }
 
@@ -186,16 +186,16 @@ func location_mission_paths(location: String) -> Array[String]:
 ## → папка с врагами этой локации. Нужна, чтобы найти немезидов данной локации
 ## (CharacterResource.is_nemesis) без обращения к battle_setup.gd (сценовый скрипт).
 const LOCATION_ENEMY_DIRS := {
-	"helheim": "res://Enemies/Dungeon/Hellheim/",
+	"helheim": "res://Enemies/Dungeon/Helheim/",
 	"hell": "res://Enemies/Dungeon/Hell/",
 	"tunnels": "res://Enemies/Dungeon/Tunnels/",
 	"clouds": "res://Enemies/Sky/Clouds/",
 	"stars": "res://Enemies/Sky/Stars/",
-	"mountains": "res://Enemies/Sky/Peaks/",
+	"mountains": "res://Enemies/Sky/Mountains/",
 	"arena": "res://Enemies/Civilization/Arena/",
 	"castle": "res://Enemies/Civilization/Castle/",
 	"desert": "res://Enemies/Civilization/Desert/",
-	"depths": "res://Enemies/Sea/Depth/",
+	"depths": "res://Enemies/Sea/Depths/",
 	"island": "res://Enemies/Sea/Islands/",
 	"ships": "res://Enemies/Sea/Ships/",
 	"jungle": "res://Enemies/Forest/Jungle/",
@@ -212,9 +212,9 @@ const LOCATION_NEMESIS_DIRS := {
 	"castle": "res://Nemesis/Civilization/Castle/",
 	"desert": "res://Nemesis/Civilization/Desert/",
 	"ships": "res://Nemesis/Sea/Ships/",
-	"depths": "res://Nemesis/Sea/Depth/",
+	"depths": "res://Nemesis/Sea/Depths/",
 	"island": "res://Nemesis/Sea/Islands/",
-	"mountains": "res://Nemesis/Sky/Peaks/",
+	"mountains": "res://Nemesis/Sky/Mountains/",
 }
 
 ## Пути к CharacterResource побеждённых немезидов (бой выигран с ними во вражеской команде).

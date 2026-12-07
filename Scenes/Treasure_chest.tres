@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dutn5fch4d8b5" path="res://Missions/unit_modifier.gd" id="1_8q3kb"]
 [ext_resource type="Script" uid="uid://c50het7soanc1" path="res://Missions/formation_resource.gd" id="2_867g4"]
-[ext_resource type="Resource" uid="uid://dp5jiorrrac21" path="res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/Draugr_Juggernaut.tres" id="3_skxn1"]
-[ext_resource type="Resource" uid="uid://24uwmv5i3use" path="res://Enemies/Dungeon/Hellheim/Draugr_raider/Draugr_raider.tres" id="4_iqmk5"]
-[ext_resource type="Resource" uid="uid://djml03da18pxx" path="res://Enemies/Dungeon/Hellheim/Banshee/banshee.tres" id="5_ev8fa"]
+[ext_resource type="Resource" uid="uid://dp5jiorrrac21" path="res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Draugr_Juggernaut.tres" id="3_skxn1"]
+[ext_resource type="Resource" uid="uid://24uwmv5i3use" path="res://Enemies/Dungeon/Helheim/Draugr_raider/Draugr_raider.tres" id="4_iqmk5"]
+[ext_resource type="Resource" uid="uid://djml03da18pxx" path="res://Enemies/Dungeon/Helheim/Banshee/banshee.tres" id="5_ev8fa"]
 [ext_resource type="Script" uid="uid://dnsytfvxq1dxf" path="res://Missions/battle_config.gd" id="6_st5dx"]
 [ext_resource type="Script" uid="uid://dvpdwqc5nh1vu" path="res://Missions/mission_outcome.gd" id="7_e2327"]
 [ext_resource type="Script" uid="uid://fn4cj3u8rsvt" path="res://Missions/reward.gd" id="8_3f4iy"]

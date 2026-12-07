@@ -18,13 +18,13 @@ const HEROES := ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res:
 # ability, владелец, сторона владельца, остальные бойцы его стороны (реальные юниты,
 # включая тех, чьи пассивки влияют на механизм: Кикимора/Самди — длительность, Мучитель — реген)
 var CASES := [
-	["res://Nemesis/Sea/Islands/Yamatano Orochi/snake_bite.tres", "res://Nemesis/Sea/Islands/Yamatano Orochi/Orochi.tres", "enemy", []],
+	["res://Nemesis/Sea/Islands/Yamatano_Orochi/snake_bite.tres", "res://Nemesis/Sea/Islands/Yamatano_Orochi/Orochi.tres", "enemy", []],
 	["res://Gods/Osiris/Scorching_light.tres", "res://Gods/Osiris/Osiris.tres", "hero", ["res://Gods/Samdi/Samdi.tres", "res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres"]],
 	["res://Enemies/Sky/Stars/Scorpio/poison_sting.tres", "res://Enemies/Sky/Stars/Scorpio/scorpio.tres", "enemy", ["res://Enemies/Forest/Marsh/Kikimora/kikimora.tres"]],
 	["res://Enemies/Dungeon/Hell/Hellhound/teeth.tres", "res://Enemies/Dungeon/Hell/Hellhound/hellhound.tres", "enemy", ["res://Enemies/Dungeon/Hell/Tormentor/Tormentor.tres"]],
 	["res://Enemies/Dungeon/Tunnels/Dwarf_smith/forge_flame.tres", "res://Enemies/Dungeon/Tunnels/Dwarf_smith/dwarf_smith.tres", "enemy", ["res://Enemies/Dungeon/Hell/Tormentor/Tormentor.tres"]],
-	["res://Enemies/Sky/Peaks/Oni_sorcerer/oni_fiery_palms.tres", "res://Enemies/Sky/Peaks/Oni_sorcerer/oni_sorcerer.tres", "enemy", []],
-	["res://Enemies/Sea/Depth/Nanahue/flesh_tear.tres", "res://Enemies/Sea/Depth/Nanahue/Nanahue.tres", "enemy", []],
+	["res://Enemies/Sky/Mountains/Oni_sorcerer/oni_fiery_palms.tres", "res://Enemies/Sky/Mountains/Oni_sorcerer/oni_sorcerer.tres", "enemy", []],
+	["res://Enemies/Sea/Depths/Nanahue/flesh_tear.tres", "res://Enemies/Sea/Depths/Nanahue/Nanahue.tres", "enemy", []],
 	["res://Enemies/Civilization/Castle/Jester/poison_dagger.tres", "res://Enemies/Civilization/Castle/Jester/Jester.tres", "enemy", []],
 	["res://Enemies/Forest/Garden/Thorn_fairy/itching_powder.tres", "res://Enemies/Forest/Garden/Thorn_fairy/thorn_fairy.tres", "enemy", []],
 	["res://Enemies/Civilization/Arena/Gladiator/blade_dance.tres", "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "enemy", []],
@@ -93,7 +93,7 @@ func _battle(c: Array) -> Dictionary:
 	var es: Array[String] = ["", "", "", ""]
 	for i in enemies.size(): es[i] = enemies[i]
 	CombatManager.selected_enemies = es
-	get_tree().change_scene_to_file("res://battle_scene.tscn")
+	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 6000:
 		await get_tree().process_frame

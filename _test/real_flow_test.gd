@@ -10,11 +10,11 @@ extends Node
 var SQUAD := ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Poseidon/Poseidon.tres"]
 const MISSION_BY_DIR := {
 	"ArenaScenes": "res://Missions/Arena/Arena_Mission_2.tres", "CastleScenes": "res://Missions/Castle/castle_mission_2.tres",
-	"CloudsScenes": "res://Missions/Clouds/clouds_mission_2.tres", "DepthScenes": "res://Missions/Depth/depths_mission_2.tres",
+	"CloudsScenes": "res://Missions/Clouds/clouds_mission_2.tres", "DepthsScenes": "res://Missions/Depths/depths_mission_2.tres",
 	"DesertScenes": "res://Missions/Desert/desert_mission_2.tres", "GardenScenes": "res://Missions/Garden/garden_mission_2.tres",
 	"HelheimScenes": "res://Missions/Helheim/helheim_mission_2.tres", "HellScenes": "res://Missions/Hell/hell_mission_2.tres",
 	"IslandsScenes": "res://Missions/Islands/islands_mission_2.tres", "JungleScenes": "res://Missions/Jungle/jungle_mission_2.tres",
-	"MarshScenes": "res://Missions/Marsh/marsh_mission_2.tres", "MountainsScenes": "res://Missions/Peaks/mountains_mission_2.tres",
+	"MarshScenes": "res://Missions/Marsh/marsh_mission_2.tres", "MountainsScenes": "res://Missions/Mountains/mountains_mission_2.tres",
 	"ShipsScenes": "res://Missions/Ships/ships_mission_2.tres", "StarsScenes": "res://Missions/Stars/stars_mission_2.tres",
 	"TunnelsScenes": "res://Missions/Tunnels/tunnels_mission_2.tres", "Scenes": "res://Missions/Stars/stars_mission_2.tres",
 }

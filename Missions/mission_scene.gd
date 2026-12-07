@@ -643,7 +643,7 @@ func _apply_forgetting_to_mission_heroes(amount: float) -> void:
 func _launch_battle(battle, outcome = null) -> void:
 	_prepare_direct_battle(battle)
 	_arm_post_battle_effects(outcome)
-	SceneTransition.change_scene_with_fade("res://battle_scene.tscn")
+	SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 
 ## Постбоевые эффекты ИМЕННО этого боя (см. MissionOutcome.zero_hero_majesty_after_battle /
 ## restore_hero_hp_to_pre_battle_after_battle, battle_scene.gd::_return_to_mission_after_battle).
@@ -731,14 +731,14 @@ func _handle_legacy(choice) -> void:
 		_apply_mission_location()
 		CombatManager.is_mission_battle = true
 		_prepare_legacy_direct_battle(formation)
-		SceneTransition.change_scene_with_fade("res://battle_scene.tscn")
+		SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 		return
 	if bool(_res_prop(choice, "launch_battle", false)):
 		MissionState.next_scene_after_battle = next_scene
 		_apply_mission_location()
 		CombatManager.is_mission_battle = true
 		_prepare_legacy_direct_battle(formation)
-		SceneTransition.change_scene_with_fade("res://battle_scene.tscn")
+		SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 		return
 	if next_scene != null:
 		MissionState.set_current_scene(next_scene)

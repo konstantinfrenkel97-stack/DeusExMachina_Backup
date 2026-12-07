@@ -5,8 +5,8 @@
 [ext_resource type="Script" path="res://Missions/mission_outcome.gd" id="outcome_script"]
 [ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
 [ext_resource type="Script" path="res://Missions/formation_resource.gd" id="formation_script"]
-[ext_resource type="Resource" path="res://Enemies/Sky/Peaks/Oni_warrior/oni_warrior.tres" id="enemy_1"]
-[ext_resource type="Resource" path="res://Enemies/Sky/Peaks/Cyclopes/cyclops.tres" id="enemy_2"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Mountains/Oni_warrior/oni_warrior.tres" id="enemy_1"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Mountains/Cyclopes/cyclops.tres" id="enemy_2"]
 
 [sub_resource type="Resource" id="form_clash"]
 script = ExtResource("formation_script")

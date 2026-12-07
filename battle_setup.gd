@@ -28,16 +28,16 @@ const SETUP_ACCENT_DISABLED := Color(0.83, 0.72, 0.45, 0.4)
 const SETUP_SCREEN_BG_COLOR := Color(0.035, 0.042, 0.075, 1.0)
 
 const LOCATIONS := [
-	{"name":"Хельхейм", "category":"Подземелье", "description":"Без описания", "id":"helheim", "background":"res://Background/Helheim.png", "fog":"res://Background/Helheim_fog.png", "enemy_dir":"res://Enemies/Dungeon/Hellheim/", "door":"res://Doors/Helheim_door.png", "door_open":"res://Doors/Helheim_door_open.png"},
+	{"name":"Хельхейм", "category":"Подземелье", "description":"Без описания", "id":"helheim", "background":"res://Background/Helheim.png", "fog":"res://Background/Helheim_fog.png", "enemy_dir":"res://Enemies/Dungeon/Helheim/", "door":"res://Doors/Helheim_door.png", "door_open":"res://Doors/Helheim_door_open.png"},
 	{"name":"Ад", "category":"Подземелье", "description":"Без описания", "id":"hell", "background":"res://Background/Hell.png", "fog":"", "enemy_dir":"res://Enemies/Dungeon/Hell/", "door":"res://Doors/Hell_Door (1).png", "door_open":"res://Doors/Hell_door_Open (1).png"},
 	{"name":"Тоннели", "category":"Подземелье", "description":"Без описания", "id":"tunnels", "background":"res://Background/Tunnels.png", "fog":"", "enemy_dir":"res://Enemies/Dungeon/Tunnels/", "door":"res://Doors/Tunnels_door.png", "door_open":"res://Doors/tunnels_door_open.png"},
 	{"name":"Облака", "category":"Небо", "description":"Без описания", "id":"clouds", "background":"res://Background/Clouds.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Clouds/", "door":"res://Doors/Clouds_door.png", "door_open":"res://Doors/Clouds_door_open.png"},
 	{"name":"Звезды", "category":"Небо", "description":"Без описания", "id":"stars", "background":"res://Background/Stars.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Stars/", "door":"res://Doors/Stars_door.png", "door_open":"res://Doors/Starts_door_open.png"},
-	{"name":"Горы", "category":"Небо", "description":"Без описания", "id":"mountains", "background":"res://Background/Peaks.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Peaks/", "door":"res://Doors/Peaks_door.png", "door_open":"res://Doors/Peaks_door_open.png"},
+	{"name":"Горы", "category":"Небо", "description":"Без описания", "id":"mountains", "background":"res://Background/Peaks.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Mountains/", "door":"res://Doors/Peaks_door.png", "door_open":"res://Doors/Peaks_door_open.png"},
 	{"name":"Арена", "category":"Цивилизация", "description":"Без описания", "id":"arena", "background":"res://Background/Arena.png", "fog":"", "enemy_dir":"res://Enemies/Civilization/Arena/", "door":"res://Doors/Arena_door (1).png", "door_open":"res://Doors/Arena_door_open.png"},
 	{"name":"Замок", "category":"Цивилизация", "description":"Без описания", "id":"castle", "background":"res://Background/Castle.png", "fog":"", "enemy_dir":"res://Enemies/Civilization/Castle/", "door":"res://Doors/Castle_door (1).png", "door_open":"res://Doors/Castle_door_open.png"},
 	{"name":"Пустыня", "category":"Цивилизация", "description":"Без описания", "id":"desert", "background":"res://Background/Desert.png", "fog":"", "enemy_dir":"res://Enemies/Civilization/Desert/", "door":"res://Doors/Desert_door.png", "door_open":"res://Doors/Desert_door_open.png"},
-	{"name":"Глубина", "category":"Море", "description":"Без описания", "id":"depths", "background":"res://Background/Deep.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Depth/", "door":"res://Doors/Depth_door.png", "door_open":"res://Doors/Depth_door_open.png"},
+	{"name":"Глубина", "category":"Море", "description":"Без описания", "id":"depths", "background":"res://Background/Deep.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Depths/", "door":"res://Doors/Depth_door.png", "door_open":"res://Doors/Depth_door_open.png"},
 	{"name":"Остров", "category":"Море", "description":"Без описания", "id":"island", "background":"res://Background/Islands.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Islands/", "door":"res://Doors/islands_door.png", "door_open":"res://Doors/Islands_door_open.png"},
 	{"name":"Корабли", "category":"Море", "description":"Без описания", "id":"ships", "background":"res://Background/Ships.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Ships/", "door":"res://Doors/Ships_door.png", "door_open":"res://Doors/Ships_door_open.png"},
 	{"name":"Джунгли", "category":"Лес", "description":"Без описания", "id":"jungle", "background":"res://Background/Jungle.png", "fog":"", "enemy_dir":"res://Enemies/Forest/Jungle/", "door":"res://Doors/Jungle_door.png", "door_open":"res://Doors/Jungle_door_open.png"},
@@ -722,7 +722,7 @@ func _on_start_battle_pressed() -> void:
 		CombatManager.mission_heroes_set = true
 	# Забвение за миссию начисляется один раз в её конце (mission_scene.gd::_apply_mission_end_forgetting),
 	# не за каждый бой.
-	get_tree().change_scene_to_file("res://battle_scene.tscn")
+	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")

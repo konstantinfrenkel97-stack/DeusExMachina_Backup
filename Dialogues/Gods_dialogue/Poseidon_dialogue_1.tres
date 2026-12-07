@@ -60,14 +60,14 @@ script = ExtResource("2_choice")
 choice_id = "chosen_world"
 choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
-required_mission_path = "res://Missions/Depth/welcome_to_depths.tres"
+required_mission_path = "res://Missions/Depths/welcome_to_depths.tres"
 
 [sub_resource type="Resource" id="nemesis_choice"]
 script = ExtResource("2_choice")
 choice_id = "nemesis"
 choice_text = "Немезис"
 next_line_id = "Poseidon_choices_1"
-required_mission_path = "res://Missions/Depth/depths_mission_3.tres"
+required_mission_path = "res://Missions/Depths/depths_mission_3.tres"
 
 [sub_resource type="Resource" id="Resource_end_dialogue"]
 script = ExtResource("2_choice")

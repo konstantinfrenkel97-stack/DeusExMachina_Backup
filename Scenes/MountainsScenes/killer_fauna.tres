@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://Missions/buff_entry.gd" id="6_buff"]
 [ext_resource type="Script" path="res://Missions/stat_check.gd" id="7_statcheck"]
 [ext_resource type="Script" path="res://Missions/formation_resource.gd" id="8_formation"]
-[ext_resource type="Resource" path="res://Enemies/Sky/Peaks/Lernaean_lion/lernaean_lion.tres" id="9_lion"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Mountains/Lernaean_lion/lernaean_lion.tres" id="9_lion"]
 [ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
 

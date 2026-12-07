@@ -12,7 +12,7 @@ extends Node
 
 const SAVE_DIR := "user://saves/"
 const SAVE_EXTENSION := ".json"
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 
 
 # ════════════════════════════════════════════════════════════
@@ -330,4 +330,62 @@ func _migrate_save_data(data: Variant) -> Variant:
 		if not campaign4.has("permanent_god_buffs"):
 			campaign4["permanent_god_buffs"] = {}
 		normalized["campaign"] = campaign4
+	if version < 5:
+		# Код-ревью п.19: папки переименованы (Peaks→Mountains, Depth→Depths, Hellheim→Helheim,
+		# пробелы в именах → «_», battle_scene перенесён в Battle/, tests/ → _test/).
+		# Сохранения хранят res://-пути богов/миссий/предметов — переводим их на новые.
+		normalized["version"] = 5
+		normalized = _rewrite_moved_paths(normalized)
 	return normalized
+
+
+## Старые → новые префиксы путей (п.19 код-ревью). Старые пути собраны из частей
+## специально: скрипт переноса файлов заменяет пути во всех файлах проекта, и цельная
+## строка старого пути здесь тоже была бы заменена — миграция перестала бы работать.
+static func _moved_path_prefixes() -> Array:
+	var r := "res:/" + "/"
+	return [
+		[r + "Missions/" + "Peaks/", r + "Missions/Mountains/"],
+		[r + "Missions/" + "Depth/", r + "Missions/Depths/"],
+		[r + "Missions/Marsh/" + "welcome_to_swamp.tres", r + "Missions/Marsh/welcome_to_marsh.tres"],
+		[r + "Enemies/Sky/" + "Peaks/", r + "Enemies/Sky/Mountains/"],
+		[r + "Enemies/Sea/" + "Depth/", r + "Enemies/Sea/Depths/"],
+		[r + "Enemies/Dungeon/" + "Hellheim/", r + "Enemies/Dungeon/Helheim/"],
+		[r + "Nemesis/Sky/" + "Peaks/", r + "Nemesis/Sky/Mountains/"],
+		[r + "Nemesis/Sea/" + "Depth/", r + "Nemesis/Sea/Depths/"],
+		[r + "Scenes/" + "DepthScenes/", r + "Scenes/DepthsScenes/"],
+		[r + "Mission_choice_background" + " - White/", r + "Mission_choice_background_White/"],
+		[r + "Nemesis/Sea/Islands/Yamatano" + " Orochi/", r + "Nemesis/Sea/Islands/Yamatano_Orochi/"],
+		[r + "Enemies/Sky/Clouds/Golden" + " Valkerie/", r + "Enemies/Sky/Clouds/Golden_Valkerie/"],
+		[r + "Enemies/Sky/Clouds/Silver" + " Valkerie/", r + "Enemies/Sky/Clouds/Silver_Valkerie/"],
+		[r + "battle" + "_scene.tscn", r + "Battle/battle_scene.tscn"],
+		[r + "battle" + "_scene.gd", r + "Battle/battle_scene.gd"],
+		[r + "tests" + "/", r + "_test/"],
+	]
+
+
+static func _rewrite_moved_path_string(s: String) -> String:
+	if not s.begins_with("res:/" + "/"):
+		return s
+	for pair in _moved_path_prefixes():
+		if s.begins_with(pair[0]):
+			return pair[1] + s.substr(str(pair[0]).length())
+	return s
+
+
+## Рекурсивно проходит по словарям/массивам сохранения и переписывает и значения, и ключи.
+static func _rewrite_moved_paths(v: Variant) -> Variant:
+	if v is String:
+		return _rewrite_moved_path_string(v)
+	if v is Array:
+		var out_arr: Array = []
+		for item in v:
+			out_arr.append(_rewrite_moved_paths(item))
+		return out_arr
+	if v is Dictionary:
+		var out_dict: Dictionary = {}
+		for key in v.keys():
+			var new_key: Variant = _rewrite_moved_paths(key) if key is String else key
+			out_dict[new_key] = _rewrite_moved_paths(v[key])
+		return out_dict
+	return v

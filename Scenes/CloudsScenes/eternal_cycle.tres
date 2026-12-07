@@ -11,8 +11,8 @@
 [ext_resource type="Script" path="res://Missions/reward.gd" id="reward_script"]
 [ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
-[ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Silver Valkerie/Silver_Valkerie.tres" id="enemy_silver"]
-[ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Golden Valkerie/Golden_Valkerie.tres" id="enemy_golden"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Silver_Valkerie/Silver_Valkerie.tres" id="enemy_silver"]
+[ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Golden_Valkerie/Golden_Valkerie.tres" id="enemy_golden"]
 [ext_resource type="Resource" path="res://Essence/essence_chaos.tres" id="essence_chaos"]
 
 [sub_resource type="Resource" id="form_silver_x4"]

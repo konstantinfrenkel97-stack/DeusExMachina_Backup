@@ -3,7 +3,7 @@ extends Control
 ## Фон — картинка локации из Mission_choice_background.
 ##
 ## Области клика (кнопки запуска миссий) НЕ рисуются руками — они определяются
-## автоматически по маске "Mission_choice_background - White/<фон>_white.png":
+## автоматически по маске "Mission_choice_background_White/<фон>_white.png":
 ## дизайнер закрашивает белым те места на копии фона, где должна быть кнопка,
 ## скрипт при загрузке сцены находит белые пятна и ставит поверх них прозрачные
 ## кнопки нужного размера в нужном месте. Трафареты выстраиваются в порядок вдоль
@@ -17,7 +17,7 @@ extends Control
 
 const DOORS_SCENE := "res://Doors/doors.tscn"
 const MISSION_SELECT_SCENE := "res://Missions/mission_select.tscn"
-const WHITE_MASK_DIR := "res://Mission_choice_background - White/"
+const WHITE_MASK_DIR := "res://Mission_choice_background_White/"
 
 # Путь к CharacterResource бога (MissionResource.get_required_god_path()) → путь к
 # короткому одностраничному диалогу "мы туда ещё не можем" — играется, если игрок

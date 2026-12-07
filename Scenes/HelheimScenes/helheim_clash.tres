@@ -5,10 +5,10 @@
 [ext_resource type="Script" path="res://Missions/mission_outcome.gd" id="outcome_script"]
 [ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
 [ext_resource type="Script" path="res://Missions/formation_resource.gd" id="formation_script"]
-[ext_resource type="Resource" path="res://Enemies/Dungeon/Hellheim/Draugr_Juggernaut/Draugr_Juggernaut.tres" id="enemy_1"]
-[ext_resource type="Resource" path="res://Enemies/Dungeon/Hellheim/Draugr_Berserk/draugr_berserk.tres" id="enemy_2"]
-[ext_resource type="Resource" path="res://Enemies/Dungeon/Hellheim/Draugr_raider/Draugr_raider.tres" id="enemy_3"]
-[ext_resource type="Resource" path="res://Enemies/Dungeon/Hellheim/Banshee/banshee.tres" id="enemy_4"]
+[ext_resource type="Resource" path="res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Draugr_Juggernaut.tres" id="enemy_1"]
+[ext_resource type="Resource" path="res://Enemies/Dungeon/Helheim/Draugr_Berserk/draugr_berserk.tres" id="enemy_2"]
+[ext_resource type="Resource" path="res://Enemies/Dungeon/Helheim/Draugr_raider/Draugr_raider.tres" id="enemy_3"]
+[ext_resource type="Resource" path="res://Enemies/Dungeon/Helheim/Banshee/banshee.tres" id="enemy_4"]
 
 [sub_resource type="Resource" id="form_clash"]
 script = ExtResource("formation_script")

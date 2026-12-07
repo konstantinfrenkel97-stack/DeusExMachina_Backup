@@ -79,7 +79,7 @@ func _case(mk: String, ap: String, op: String) -> void:
 	var es: Array[String] = ["", "", "", ""]
 	for i in enemies.size(): es[i] = enemies[i]
 	CombatManager.selected_enemies = es
-	get_tree().change_scene_to_file("res://battle_scene.tscn")
+	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 6000:
 		await get_tree().process_frame

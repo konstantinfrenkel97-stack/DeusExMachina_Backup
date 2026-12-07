@@ -67,7 +67,7 @@ script = ExtResource("2_choice")
 choice_id = "chosen_world"
 choice_text = "Выбранный мир"
 next_line_id = "chosen_world_1"
-required_mission_path = "res://Missions/Marsh/welcome_to_swamp.tres"
+required_mission_path = "res://Missions/Marsh/welcome_to_marsh.tres"
 
 [sub_resource type="Resource" id="nemesis_choice"]
 script = ExtResource("2_choice")
