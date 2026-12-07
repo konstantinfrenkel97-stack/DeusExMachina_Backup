@@ -9,24 +9,27 @@ var _scene: BattleScene
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
+## Модули сцены (_hud, _field, _info) вызываются через лямбды, а не привязанными
+## Callable: так событие попадает в тот модуль, который стоит в сцене на момент события —
+## бот баланса подменяет модули своими подклассами уже после _init сцены.
 func connect_to(events: BattleEvents) -> void:
 	events.log_line.connect(_scene._log_combat)
-	events.visuals_changed.connect(_scene._field.update_all_visuals)
-	events.marks_changed.connect(_scene._hud.update_marks_display)
-	events.turn_order_changed.connect(_scene._hud.update_turn_order_display)
-	events.active_highlight_changed.connect(_scene._field.update_active_highlight)
-	events.ability_banner.connect(_scene._hud.show_ability_banner)
-	events.attack_missed.connect(_scene._field.show_miss_popup)
+	events.visuals_changed.connect(func(): _scene._field.update_all_visuals())
+	events.marks_changed.connect(func(): _scene._hud.update_marks_display())
+	events.turn_order_changed.connect(func(): _scene._hud.update_turn_order_display())
+	events.active_highlight_changed.connect(func(): _scene._field.update_active_highlight())
+	events.ability_banner.connect(func(ability_name: String): _scene._hud.show_ability_banner(ability_name))
+	events.attack_missed.connect(func(target: Combatant): _scene._field.show_miss_popup(target))
 	events.attack_effects.connect(_play_attack_effects)
 	events.attack_sfx.connect(_play_attack_sfx)
 	events.attack_flash.connect(_show_attack_flash)
-	events.unit_visual_removed.connect(_scene._field.remove_visual_for_unit)
-	events.unit_visual_needed.connect(_scene._field.ensure_visual_for_unit)
-	events.background_changed.connect(_scene._hud.swap_background)
+	events.unit_visual_removed.connect(func(unit: Combatant): _scene._field.remove_visual_for_unit(unit))
+	events.unit_visual_needed.connect(func(unit: Combatant): _scene._field.ensure_visual_for_unit(unit))
+	events.background_changed.connect(func(texture_path: String): _scene._hud.swap_background(texture_path))
 	events.unit_spawned.connect(_on_unit_spawned)
 	events.status_text.connect(_scene._set_status)
-	events.player_turn_started.connect(_scene._hud.show_player_interface)
-	events.unit_info_cleared.connect(_scene._info.clear_pinned_unit_info)
+	events.player_turn_started.connect(func(unit: Combatant): _scene._hud.show_player_interface(unit))
+	events.unit_info_cleared.connect(func(): _scene._info.clear_pinned_unit_info())
 	events.targeting_cleared.connect(_on_targeting_cleared)
 
 func _on_unit_spawned(unit: Combatant, position_node: String, is_hero_side: bool, index: int) -> void:

@@ -150,7 +150,7 @@ func _battle(c: Dictionary) -> Array:
 	var seeder := func(n: Node) -> void:
 		if n is BattleScene:
 			seed(12345)
-			n.ready.connect(func(): n.battle_running = false, CONNECT_ONE_SHOT)
+			n.ready.connect(func(): n.state.battle_running = false, CONNECT_ONE_SHOT)
 	get_tree().node_added.connect(seeder)
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
@@ -161,10 +161,10 @@ func _battle(c: Dictionary) -> Array:
 	if not (scn is BattleScene):
 		_f("%s: battle_scene не загрузился" % c.owner); return []
 	# Дальше всё синхронно в одном кадре: ход ИИ и таймеры не вмешиваются.
-	scn.battle_running = false
+	scn.state.battle_running = false
 	var ab: AbilityResource = load(c.ability)
-	var own_team: Array = scn.heroes_team if c.hero else scn.enemies_team
-	var other_team: Array = scn.enemies_team if c.hero else scn.heroes_team
+	var own_team: Array = scn.state.heroes_team if c.hero else scn.state.enemies_team
+	var other_team: Array = scn.state.enemies_team if c.hero else scn.state.heroes_team
 	var owner: Combatant = null
 	for u in own_team:
 		if u != null and u.source_resource_path == c.owner: owner = u; break
@@ -172,12 +172,12 @@ func _battle(c: Dictionary) -> Array:
 		_f("%s: владелец не найден в бою" % c.owner); return []
 	# Шива: удача случайна в начале каждого раунда (battle_turns._start_new_round) — момент
 	# этого броска зависит от кадров загрузки; фиксируем одинаково для обоих прогонов.
-	for u in scn.heroes_team + scn.enemies_team:
+	for u in scn.state.heroes_team + scn.state.enemies_team:
 		if u != null and u.unit_name == "Шива":
 			u.base_crit_chance = 0.15
 	var trace: Array = [_state(scn)]
 	for k in casts:
-		for u in scn.heroes_team + scn.enemies_team:
+		for u in scn.state.heroes_team + scn.state.enemies_team:
 			if u != null:
 				u.current_hp = u.max_hp
 				if k % 2 == 0: u.is_stunned = false
@@ -189,10 +189,10 @@ func _battle(c: Dictionary) -> Array:
 		trace.append(_state(scn) + " ## " + "\n".join(scn._combat_log_lines))
 		if k % 3 == 2:
 			seed(9500 + k)
-			for u in scn.heroes_team + scn.enemies_team:
+			for u in scn.state.heroes_team + scn.state.enemies_team:
 				if u != null and u.current_hp > 0: u.trigger_periodic_damage_now()
 			trace.append(_state(scn))
-	scn.battle_running = false
+	scn.state.battle_running = false
 	return trace
 
 func _pick_target(ab: AbilityResource, owner: Combatant, own_team: Array, other_team: Array, k: int) -> Combatant:
@@ -209,7 +209,7 @@ func _pick_target(ab: AbilityResource, owner: Combatant, own_team: Array, other_
 
 func _state(scn) -> String:
 	var parts: Array = []
-	for side in [scn.heroes_team, scn.enemies_team]:
+	for side in [scn.state.heroes_team, scn.state.enemies_team]:
 		for u in side:
 			if u == null: parts.append("-"); continue
 			var d := {}

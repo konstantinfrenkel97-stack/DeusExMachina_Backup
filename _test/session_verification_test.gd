@@ -238,7 +238,7 @@ func _test_battle_marks() -> void:
 
 	CombatManager.selected_location_id = "swamp"
 	var hero_swamp := _new_combatant("Герой (в Топи)", 100, 20, 20, 80, 10, 0.05, "", false)
-	scene.enemies_team = [caster, null, null, null]
+	scene.state.enemies_team = [caster, null, null, null]
 	scene.marks.apply_mark_to_unit(vod_mark, hero_swamp, true)
 	_check("Водяной: в Топи марка снимает -5 брони и -5 уклонения (без Утопленниц)",
 		hero_swamp.armor == 15 and hero_swamp.evasion == 5,
@@ -247,7 +247,7 @@ func _test_battle_marks() -> void:
 	# Утопленница усиливает эффект на 5% за штуку
 	var utop1 := _new_combatant("Утопленница 1", 50, 10, 5, 70, 5, 0.05, "utoplennitsa_location_amplify", true)
 	var utop2 := _new_combatant("Утопленница 2", 50, 10, 5, 70, 5, 0.05, "utoplennitsa_location_amplify", true)
-	scene.enemies_team = [caster, utop1, utop2, null]
+	scene.state.enemies_team = [caster, utop1, utop2, null]
 	var hero_swamp2 := _new_combatant("Герой (в Топи, 2 Утопленницы)", 100, 20, 20, 80, 10, 0.05, "", false)
 	scene.marks.apply_mark_to_unit(vod_mark, hero_swamp2, true)
 	# 5 * (1 + 0.05*2) = 5.5 -> round -> 6
@@ -323,7 +323,7 @@ func _test_cannon_position_damage() -> void:
 	cannon.position_index = 0
 	var ability := _new_ability(1.0, true, "Physical")  # never_miss -> детерминированный урон
 	ability.extra_targets_count = 2
-	scene.enemies_team = [cannon, null, null, null]
+	scene.state.enemies_team = [cannon, null, null, null]
 
 	var t1 := _new_combatant("Цель 1 в цепочке", 999, 0, 0, 0, 0, 0.0, "", false)
 	t1.position_index = 0
@@ -331,7 +331,7 @@ func _test_cannon_position_damage() -> void:
 	t2.position_index = 1
 	var t3 := _new_combatant("Цель 3 в цепочке", 999, 0, 0, 0, 0, 0.0, "", false)
 	t3.position_index = 2
-	scene.heroes_team = [t1, t2, t3, null]
+	scene.state.heroes_team = [t1, t2, t3, null]
 
 	var chain := [t1, t2, t3]
 	var expected := [150, 120, 90]
@@ -357,8 +357,8 @@ func _test_kikimora_debuff_duration() -> void:
 
 	# Без Кикиморы в команде — duration остаётся 2
 	var attacker_plain := _new_combatant("Атакующий (без Кикиморы)", 100, 20, 5, 80, 10, 0.05, "", true)
-	scene.enemies_team = [attacker_plain, null, null, null]
-	scene.heroes_team = [null, null, null, null]
+	scene.state.enemies_team = [attacker_plain, null, null, null]
+	scene.state.heroes_team = [null, null, null, null]
 	var target1 := _new_combatant("Цель 1", 100, 20, 10, 80, 10, 0.05, "", false)
 	scene.effects.apply_effect_to_target(attacker_plain, target1, "target_debuff_armor", ability)
 	var dur1 = target1.active_effects.back().get("duration", -99) if not target1.active_effects.is_empty() else -99
@@ -367,7 +367,7 @@ func _test_kikimora_debuff_duration() -> void:
 	# С Кикиморой в той же команде, что и атакующий — duration должна стать 3
 	var kikimora := _new_combatant("Кикимора", 80, 15, 5, 80, 10, 0.05, "kikimora_extended_debuffs", true)
 	var attacker2 := _new_combatant("Атакующий (с Кикиморой)", 100, 20, 5, 80, 10, 0.05, "", true)
-	scene.enemies_team = [attacker2, kikimora, null, null]
+	scene.state.enemies_team = [attacker2, kikimora, null, null]
 	var target2 := _new_combatant("Цель 2", 100, 20, 10, 80, 10, 0.05, "", false)
 	scene.effects.apply_effect_to_target(attacker2, target2, "target_debuff_armor", ability)
 	var dur2 = target2.active_effects.back().get("duration", -99) if not target2.active_effects.is_empty() else -99
@@ -381,7 +381,7 @@ func _test_kikimora_debuff_duration() -> void:
 func _test_pegasus_ally_buff() -> void:
 	var pegasus := _new_combatant("Пегас", 100, 20, 10, 80, 10, 0.05, "pegasus_ally_buff", false)
 	var ally := _new_combatant("Союзник Пегаса", 100, 15, 10, 80, 10, 0.05, "", false)
-	scene.heroes_team = [pegasus, ally, null, null]
+	scene.state.heroes_team = [pegasus, ally, null, null]
 	var dmg_before := pegasus.damage
 	scene.effects.check_pegasus_ally_buff(ally)
 	_check("Пегас: получает +5 атаки при ЛЮБОМ баффе союзника", pegasus.damage == dmg_before + 5,
@@ -394,8 +394,8 @@ func _test_pegasus_ally_buff() -> void:
 
 func _test_oboroten_round3() -> void:
 	var oboroten := _new_combatant("Оборотень", 100, 20, 10, 80, 10, 0.05, "oboroten_round3_power", true)
-	scene.enemies_team = [oboroten, null, null, null]
-	scene.heroes_team = [null, null, null, null]
+	scene.state.enemies_team = [oboroten, null, null, null]
+	scene.state.heroes_team = [null, null, null, null]
 	var dmg_before := oboroten.damage
 	var eva_before := oboroten.evasion
 	var crit_before := oboroten.crit_chance
@@ -416,10 +416,10 @@ func _test_oboroten_round3() -> void:
 func _test_swamp_location() -> void:
 	CombatManager.selected_location_id = "swamp"
 	var hero := _new_combatant("Герой в Топи", 200, 20, 30, 80, 30, 0.05, "", false)
-	scene.heroes_team = [hero, null, null, null]
-	scene.enemies_team = [null, null, null, null]
-	scene._swamp_tracked_unit = null
-	scene._swamp_consecutive_rounds = 0
+	scene.state.heroes_team = [hero, null, null, null]
+	scene.state.enemies_team = [null, null, null, null]
+	scene.state.swamp_tracked_unit = null
+	scene.state.swamp_consecutive_rounds = 0
 
 	scene.locations.location_swamp()
 	scene.locations.location_swamp()
@@ -438,10 +438,10 @@ func _test_swamp_location() -> void:
 	# Теперь с Водяным в команде — на 3-й раунд подряд должен оглушить
 	var hero2 := _new_combatant("Герой в Топи (с Водяным)", 200, 20, 30, 80, 30, 0.05, "", false)
 	var vodyanoy := _new_combatant("Водяной", 100, 25, 5, 80, 5, 0.05, "vodyanoy_location_stun", true)
-	scene.heroes_team = [hero2, null, null, null]
-	scene.enemies_team = [vodyanoy, null, null, null]
-	scene._swamp_tracked_unit = null
-	scene._swamp_consecutive_rounds = 0
+	scene.state.heroes_team = [hero2, null, null, null]
+	scene.state.enemies_team = [vodyanoy, null, null, null]
+	scene.state.swamp_tracked_unit = null
+	scene.state.swamp_consecutive_rounds = 0
 	scene.locations.location_swamp()
 	scene.locations.location_swamp()
 	scene.locations.location_swamp()

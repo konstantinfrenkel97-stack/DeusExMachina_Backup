@@ -30,13 +30,13 @@ func _run():
 	var idx := -1
 	for attempt in 8:
 		t0 = Time.get_ticks_msec()
-		while not (scn.waiting_for_player and scn.active_unit != null and scn._is_player_hero(scn.active_unit)) and Time.get_ticks_msec() - t0 < 30000:
+		while not (scn.waiting_for_player and scn.state.active_unit != null and scn._is_player_hero(scn.state.active_unit)) and Time.get_ticks_msec() - t0 < 30000:
 			await get_tree().process_frame
 		for k in 10: await get_tree().process_frame
-		print("ACTIVE ", scn.active_unit.unit_name)
+		print("ACTIVE ", scn.state.active_unit.unit_name)
 		for i in scn.slots.size():
 			var b = scn.slots[i]
-			var ab = scn.active_unit.active_abilities[i] if i < scn.active_unit.active_abilities.size() else null
+			var ab = scn.state.active_unit.active_abilities[i] if i < scn.state.active_unit.active_abilities.size() else null
 			if b.visible and not b.disabled and ab != null and ab.damage_modifier > 0 and ab.target_type == "Enemy":
 				idx = i; break
 		if idx >= 0: break
@@ -47,7 +47,7 @@ func _run():
 	await get_tree().process_frame
 	print("ABILITY ", scn.selected_ability.name, " waiting_for_target=", scn.waiting_for_target)
 	var enemy = null
-	for e in scn.enemies_team: if e != null and e.current_hp > 0: enemy = e; break
+	for e in scn.state.enemies_team: if e != null and e.current_hp > 0: enemy = e; break
 	var vis = scn._field.find_visual_for_unit(enemy, scn.enemy_visuals)
 	var center: Vector2 = vis.get_global_transform_with_canvas() * vis.sprite.position
 	var samples: Array[float] = []

@@ -354,10 +354,10 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	stats.battles += 1
 	# состав боя: враги (HP/макс.) и баффы миссии на богах — для сверки со сценарием сцены
 	var en: Array = []
-	for e in scn.enemies_team:
+	for e in scn.state.enemies_team:
 		if e != null: en.append("%s %d/%d" % [e.unit_name, e.current_hp, e.max_hp])
 	var hb := {}
-	for h in scn.heroes_team:
+	for h in scn.state.heroes_team:
 		if h == null: continue
 		for ae in h.active_effects:
 			if ae is Dictionary and ae.get("source_ability", "") == "Заклинание":
@@ -370,14 +370,14 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	for t in ["desert", "hell", "island"]:
 		if CombatManager.pending_location_immunities.has(t): _f(tag + ": иммунитет " + t + " не израсходован при старте боя")
 	var spell_on_enemies := 0
-	for e in scn.enemies_team:
+	for e in scn.state.enemies_team:
 		if e == null: continue
 		for ae in e.active_effects:
 			if ae is Dictionary and ae.get("source_ability", "") == "Заклинание": spell_on_enemies += 1
 	var alive_enemies := 0
-	for e in scn.enemies_team: if e != null and e.current_hp > 0: alive_enemies += 1
+	for e in scn.state.enemies_team: if e != null and e.current_hp > 0: alive_enemies += 1
 	if int(exp.enemy) > 0 and spell_on_enemies < int(exp.enemy): _f("%s: на врагах %d баффов миссии, ожидалось не меньше %d" % [tag, spell_on_enemies, int(exp.enemy)])
-	for h in scn.heroes_team:
+	for h in scn.state.heroes_team:
 		if h == null: continue
 		var n_spell := 0
 		for ae in h.active_effects:
@@ -398,7 +398,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 			h.apply_stat_change("hp", h.max_hp)
 			if h.get_thor_berserk_bonus() != 0: _f(tag + ": бонус Тора не исчез при полном HP")
 	# ---- победа штатным кодом и возврат в миссию
-	for e in scn.enemies_team:
+	for e in scn.state.enemies_team:
 		if e != null: e.current_hp = 0
 	scn._outcome.check_battle_end()
 	Engine.time_scale = 20.0

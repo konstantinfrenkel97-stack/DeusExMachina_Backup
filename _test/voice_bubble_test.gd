@@ -32,10 +32,10 @@ func _run():
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
 	for k in 60: await get_tree().process_frame
-	scn.battle_running = false
+	scn.state.battle_running = false
 	var vp: Vector2 = scn.get_viewport().get_visible_rect().size
 	print("VIEWPORT ", vp)
-	for u in scn.heroes_team:
+	for u in scn.state.heroes_team:
 		if u == null: continue
 		var vis = scn._field.find_visual_for_unit(u, scn.hero_visuals)
 		var abilities: Array = []
@@ -64,13 +64,13 @@ func _run():
 			for p in _voice_players(scn): p.stop()
 			if b: b.visible = false
 	# Срабатывание стоек: реплика должна прозвучать в момент удара.
-	for u in scn.heroes_team:
+	for u in scn.state.heroes_team:
 		if u == null: continue
 		for ab in u.active_abilities + [u.ultimate_ability]:
 			if ab == null or not ab.is_stance: continue
 			if ab.stance_effect_type != "thunder_wrath" and ab.stance_effect_type != "loki_ragnarok": continue
 			var vis = scn._field.find_visual_for_unit(u, scn.hero_visuals)
-			for e in scn.enemies_team: if e != null: e.current_hp = e.max_hp
+			for e in scn.state.enemies_team: if e != null: e.current_hp = e.max_hp
 			scn._voice_line_busy_until_msec = 0
 			if vis._voice_bubble: vis._voice_bubble.visible = false
 			u.enter_stance(ab)

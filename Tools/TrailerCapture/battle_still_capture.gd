@@ -64,18 +64,18 @@ func _ready() -> void:
 	while not battle.waiting_for_player and frames < 300:
 		await get_tree().process_frame
 		frames += 1
-	var wanted: Combatant = battle.heroes_team[shot.active_hero]
-	if battle.active_unit != wanted:
-		battle.active_unit = wanted
+	var wanted: Combatant = battle.state.heroes_team[shot.active_hero]
+	if battle.state.active_unit != wanted:
+		battle.state.active_unit = wanted
 		battle.waiting_for_player = true
 		battle._hud.show_player_interface(wanted)
 		battle._hud.update_turn_order_display()
 	if shot.info_enemy >= 0:
-		var unit: Combatant = battle.enemies_team[shot.info_enemy]
+		var unit: Combatant = battle.state.enemies_team[shot.info_enemy]
 		battle._info.show_unit_info_panel(unit)
 		battle._pinned_hover_unit = unit
-	print("Trailer still '%s': active %s after %d frames" % [_shot_name(), battle.active_unit.unit_name, frames])
-	for u in battle.heroes_team + battle.enemies_team:
+	print("Trailer still '%s': active %s after %d frames" % [_shot_name(), battle.state.active_unit.unit_name, frames])
+	for u in battle.state.heroes_team + battle.state.enemies_team:
 		print("  %s %d/%d" % [u.unit_name, u.current_hp, u.max_hp])
 
 	await get_tree().create_timer(shot.settle, true, false, true).timeout

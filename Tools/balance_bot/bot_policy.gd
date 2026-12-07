@@ -125,7 +125,7 @@ func _apply_gradient(decision: Dictionary, advantage: float) -> void:
 # ══════════════════════════════════════════════
 
 func take_turn(scene) -> void:
-	var hero: Combatant = scene.active_unit
+	var hero: Combatant = scene.state.active_unit
 	if hero == null or hero.is_enemy:
 		return
 	scene.bot_note_hero_action(hero)
@@ -154,20 +154,20 @@ func take_turn(scene) -> void:
 
 
 func _turn_open(scene, hero: Combatant) -> bool:
-	return scene.battle_running and scene.waiting_for_player and scene.active_unit == hero
+	return scene.state.battle_running and scene.waiting_for_player and scene.state.active_unit == hero
 
 
 func _context(scene, hero: Combatant) -> Dictionary:
 	var hp := 0
 	var max_hp := 0
-	for h in _living_unique(scene.heroes_team):
+	for h in _living_unique(scene.state.heroes_team):
 		hp += h.current_hp
 		max_hp += h.max_hp
 	return {
 		"team_missing": 1.0 - float(hp) / float(maxi(max_hp, 1)),
 		"self_missing": 1.0 - float(hero.current_hp) / float(maxi(hero.max_hp, 1)),
-		"enemies_alive": float(_living_unique(scene.enemies_team).size()) / 4.0,
-		"first_round": 1.0 if scene.current_round <= 1 else 0.0,
+		"enemies_alive": float(_living_unique(scene.state.enemies_team).size()) / 4.0,
+		"first_round": 1.0 if scene.state.current_round <= 1 else 0.0,
 	}
 
 
@@ -252,7 +252,7 @@ func _is_killable(scene, hero: Combatant, ab: AbilityResource, target) -> bool:
 	if ab.target_type == "Enemy" and target != null:
 		return CombatCalculator.preview_ability_damage(hero, target, ab) >= target.current_hp
 	if ab.target_type == "All_Enemies":
-		for e in _living_unique(scene.enemies_team):
+		for e in _living_unique(scene.state.enemies_team):
 			if CombatCalculator.preview_ability_damage(hero, e, ab) >= e.current_hp:
 				return true
 	return false
@@ -265,7 +265,7 @@ func _pick_target(scene, hero: Combatant, ab: AbilityResource, ally_variant: Str
 		"Enemy":
 			var best = null
 			var best_score := -INF
-			for e in _living_unique(scene.enemies_team):
+			for e in _living_unique(scene.state.enemies_team):
 				if not scene._targeting.can_user_target_unit(hero, e, ab):
 					continue
 				var s := _enemy_target_score(hero, e, ab)
@@ -275,7 +275,7 @@ func _pick_target(scene, hero: Combatant, ab: AbilityResource, ally_variant: Str
 			return best
 		"Ally":
 			var valid: Array = []
-			for a in _living_unique(scene.heroes_team):
+			for a in _living_unique(scene.state.heroes_team):
 				if scene._targeting.can_user_target_unit(hero, a, ab):
 					valid.append(a)
 			if valid.is_empty():
@@ -283,11 +283,11 @@ func _pick_target(scene, hero: Combatant, ab: AbilityResource, ally_variant: Str
 			return _most_dangerous(valid) if ally_variant == "strong" else _lowest_hp_frac(valid)
 		"Position":
 			if ab.mark_target_team == "ally":
-				var allies := _living_unique(scene.heroes_team)
+				var allies := _living_unique(scene.state.heroes_team)
 				if allies.is_empty():
 					return null
 				return _most_dangerous(allies) if ally_variant == "strong" else _lowest_hp_frac(allies)
-			return _most_dangerous(_living_unique(scene.enemies_team))
+			return _most_dangerous(_living_unique(scene.state.enemies_team))
 	return null
 
 
@@ -296,15 +296,15 @@ func _random_target(scene, hero: Combatant, ab: AbilityResource):
 	var pool: Array = []
 	match ab.target_type:
 		"Enemy":
-			for e in _living_unique(scene.enemies_team):
+			for e in _living_unique(scene.state.enemies_team):
 				if scene._targeting.can_user_target_unit(hero, e, ab):
 					pool.append(e)
 		"Ally":
-			for a in _living_unique(scene.heroes_team):
+			for a in _living_unique(scene.state.heroes_team):
 				if scene._targeting.can_user_target_unit(hero, a, ab):
 					pool.append(a)
 		"Position":
-			pool = _living_unique(scene.heroes_team if ab.mark_target_team == "ally" else scene.enemies_team)
+			pool = _living_unique(scene.state.heroes_team if ab.mark_target_team == "ally" else scene.state.enemies_team)
 	return pool[_rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else null
 
 
@@ -344,17 +344,17 @@ func _most_dangerous(units: Array):
 # ══════════════════════════════════════════════
 
 func _maybe_cast_spell(scene, hero: Combatant) -> void:
-	if scene.spells_used_this_round >= scene.max_spells_per_round:
+	if scene.state.spells_used_this_round >= scene.state.max_spells_per_round:
 		return
 	var ctx := _context(scene, hero)
-	var fantasy_frac := float(scene.current_fantasy) / float(maxi(scene.max_fantasy, 1))
+	var fantasy_frac := float(scene.state.current_fantasy) / float(maxi(scene.state.max_fantasy, 1))
 	var cands: Array = [{"key": "", "idx": -1, "target": null, "feats": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}]
-	for i in range(scene.available_spells.size()):
-		var sp: SpellResource = scene.available_spells[i]
+	for i in range(scene.state.available_spells.size()):
+		var sp: SpellResource = scene.state.available_spells[i]
 		if _spell_excluded(sp):
 			continue
 		var cost := int(sp.fantasy_cost * CombatManager.get_spell_cost_multiplier())
-		if scene.current_fantasy < cost:
+		if scene.state.current_fantasy < cost:
 			continue
 		var target = _pick_spell_target(scene, hero, sp)
 		if _spell_needs_target(sp) and target == null:
@@ -398,7 +398,7 @@ func _spell_needs_target(sp: SpellResource) -> bool:
 func _pick_spell_target(scene, hero: Combatant, sp: SpellResource):
 	var valid: Array = []
 	if mode == "random":
-		var side: Array = scene.heroes_team if sp.target_type == "Ally" else scene.enemies_team
+		var side: Array = scene.state.heroes_team if sp.target_type == "Ally" else scene.state.enemies_team
 		if sp.target_type in ["Enemy", "Any", "Ally"]:
 			for u in _living_unique(side):
 				if scene._targeting.can_target_unit_for_spell(sp, u):
@@ -406,7 +406,7 @@ func _pick_spell_target(scene, hero: Combatant, sp: SpellResource):
 		return valid[_rng.randi_range(0, valid.size() - 1)] if not valid.is_empty() else null
 	match sp.target_type:
 		"Enemy", "Any":
-			for e in _living_unique(scene.enemies_team):
+			for e in _living_unique(scene.state.enemies_team):
 				if scene._targeting.can_target_unit_for_spell(sp, e):
 					valid.append(e)
 			if valid.is_empty():
@@ -425,7 +425,7 @@ func _pick_spell_target(scene, hero: Combatant, sp: SpellResource):
 				return armored
 			return _most_dangerous(valid)
 		"Ally":
-			for a in _living_unique(scene.heroes_team):
+			for a in _living_unique(scene.state.heroes_team):
 				if scene._targeting.can_target_unit_for_spell(sp, a):
 					valid.append(a)
 			if valid.is_empty():

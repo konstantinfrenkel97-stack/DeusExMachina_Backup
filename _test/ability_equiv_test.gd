@@ -109,14 +109,14 @@ func _battle(c: Array) -> Dictionary:
 	BattleAbilities.use_standard_mechanisms = true
 	var new_run := _casts(scn, c)
 	if old_run.is_empty() or new_run.is_empty(): return {}
-	scn.battle_running = false
+	scn.state.battle_running = false
 	await get_tree().process_frame
 	return {"old": old_run, "new": new_run}
 
 func _casts(scn, c: Array) -> Dictionary:
 	var ab: AbilityResource = load(c[0])
-	var owner_team: Array = scn.heroes_team if c[2] == "hero" else scn.enemies_team
-	var other_team: Array = scn.enemies_team if c[2] == "hero" else scn.heroes_team
+	var owner_team: Array = scn.state.heroes_team if c[2] == "hero" else scn.state.enemies_team
+	var other_team: Array = scn.state.enemies_team if c[2] == "hero" else scn.state.heroes_team
 	var owner: Combatant = null
 	for u in owner_team:
 		if u != null and u.source_resource_path == c[1]: owner = u; break
@@ -133,6 +133,10 @@ func _casts(scn, c: Array) -> Dictionary:
 		var target: Combatant = targets[k % targets.size()]
 		target.current_hp = target.max_hp
 		if k % 2 == 0 and target.is_stunned: target.is_stunned = false
+		# Реплики богов зависят от реального времени (пауза после прошлой реплики) и при
+		# этом тратят randf()/randi() — блокируем их, иначе ряд случайных чисел у «старого»
+		# и «нового» прогона расходится в зависимости от загрузки машины.
+		scn._voice_line_busy_until_msec = 1 << 62
 		seed(7000 + k)
 		var before_dots := _count(target, "periodic_damage")
 		var was_stunned: bool = target.is_stunned
@@ -155,9 +159,9 @@ func _casts(scn, c: Array) -> Dictionary:
 ## Полное состояние боя: все script-переменные сцены и каждого бойца (массивы/словари — копии).
 func _save(scn) -> Dictionary:
 	var units := {}
-	for u in scn.heroes_team + scn.enemies_team:
+	for u in scn.state.heroes_team + scn.state.enemies_team:
 		if u != null and not units.has(u): units[u] = _props(u)
-	return {"scene": _props(scn), "units": units}
+	return {"scene": _props(scn), "state": _props(scn.state), "units": units}
 
 func _props(o: Object) -> Dictionary:
 	var d := {}
@@ -169,6 +173,7 @@ func _props(o: Object) -> Dictionary:
 
 func _restore(scn, saved: Dictionary) -> void:
 	for k in saved.scene: _assign(scn, k, saved.scene[k])
+	for k in saved.state: _assign(scn.state, k, saved.state[k])
 	for u in saved.units:
 		for k in saved.units[u]: _assign(u, k, saved.units[u][k])
 
@@ -191,7 +196,7 @@ func _crit_count(scn) -> int:
 
 func _state(scn) -> String:
 	var parts: Array = []
-	for side in [scn.heroes_team, scn.enemies_team]:
+	for side in [scn.state.heroes_team, scn.state.enemies_team]:
 		for u in side:
 			if u == null: parts.append("-"); continue
 			var effs: Array = []

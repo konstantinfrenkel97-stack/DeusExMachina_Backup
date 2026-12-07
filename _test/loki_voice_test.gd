@@ -64,23 +64,23 @@ func _run():
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
 	for k in 30: await get_tree().process_frame
-	scn.battle_running = false
+	scn.state.battle_running = false
 	var loki: Combatant = null
-	for u in scn.heroes_team: if u != null and u.unit_name == "Локи": loki = u
+	for u in scn.state.heroes_team: if u != null and u.unit_name == "Локи": loki = u
 	for ab in loki.active_abilities + [loki.ultimate_ability]:
 		if ab == null: continue
 		for vl in ab.voice_lines: text_by_stream[vl.audio.resource_path] = vl.text
 	for rep in (3 if not REALISTIC else 12):
 		for ab in loki.active_abilities + [loki.ultimate_ability]:
 			if ab == null: continue
-			for e in scn.enemies_team: if e != null: e.current_hp = e.max_hp
+			for e in scn.state.enemies_team: if e != null: e.current_hp = e.max_hp
 			loki.current_hp = loki.max_hp
 			var target: Combatant = null
-			for e in scn.enemies_team: if e != null and e.current_hp > 0: target = e; break
+			for e in scn.state.enemies_team: if e != null and e.current_hp > 0: target = e; break
 			if not REALISTIC:
 				scn._voice_line_busy_until_msec = 0
 				scn._voice_line_first_cast_seen.clear()
-			scn.active_unit = loki
+			scn.state.active_unit = loki
 			if ab.is_stance:
 				loki.enter_stance(ab) if loki.has_method("enter_stance") else null
 				scn._abilities.use_ability(loki, target, ab)

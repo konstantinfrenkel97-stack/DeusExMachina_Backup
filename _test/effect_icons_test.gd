@@ -25,11 +25,11 @@ func _run():
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
 	for k in 60: await get_tree().process_frame
-	scn.battle_running = false
+	scn.state.battle_running = false
 	var enemy = null
-	for e in scn.enemies_team: if e != null: enemy = e; break
+	for e in scn.state.enemies_team: if e != null: enemy = e; break
 	# каждый герой применяет все свои способности (стойки/баффы/дебаффы появятся сами)
-	for u in scn.heroes_team:
+	for u in scn.state.heroes_team:
 		if u == null: continue
 		for ab in u.active_abilities:
 			if ab == null: continue
@@ -42,7 +42,7 @@ func _run():
 	for k in 30: await get_tree().process_frame
 	await RealTimeWait.wait(self, 2.5)
 	var tested_tooltip := false
-	for pair in [[scn.heroes_team, scn.hero_visuals], [scn.enemies_team, scn.enemy_visuals]]:
+	for pair in [[scn.state.heroes_team, scn.hero_visuals], [scn.state.enemies_team, scn.enemy_visuals]]:
 		for u in pair[0]:
 			if u == null: continue
 			var vis = scn._field.find_visual_for_unit(u, pair[1])

@@ -88,13 +88,13 @@ func _case(mk: String, ap: String, op: String) -> void:
 		print("NOBATTLE ", mk); return
 	var ab: AbilityResource = load(ap)
 	var owner: Combatant = null
-	for u in scn.heroes_team + scn.enemies_team:
+	for u in scn.state.heroes_team + scn.state.enemies_team:
 		if u != null and u.source_resource_path == op: owner = u; break
 	if owner == null:
 		print("NOOWNERINBATTLE ", mk); return
 	var tt := str(ab.target_type).to_lower()
 	var ally_target := tt.find("ally") >= 0 or tt.find("allies") >= 0 or tt.find("self") >= 0 or tt.find("союз") >= 0
-	var pool: Array = (scn.heroes_team if owner.is_enemy else scn.enemies_team) if not ally_target else (scn.enemies_team if owner.is_enemy else scn.heroes_team)
+	var pool: Array = (scn.state.heroes_team if owner.is_enemy else scn.state.enemies_team) if not ally_target else (scn.state.enemies_team if owner.is_enemy else scn.state.heroes_team)
 	var targets: Array = []
 	for u in pool: if u != null and u.current_hp > 0 and (u != owner or ally_target): targets.append(u)
 	if targets.is_empty():
@@ -140,7 +140,7 @@ func _case(mk: String, ap: String, op: String) -> void:
 	_restore(scn, saved)
 	print("RESULT %-26s hits=%2d misses=%2d | попадания совпали: %s | цель менялась при промахе: было %2d, стало %d" % [
 		mk, st.hits, st.misses, "да" if st.hit_diff == 0 else "НЕТ (%d)" % st.hit_diff, st.old_changed_on_miss, st.new_changed_on_miss])
-	scn.battle_running = false
+	scn.state.battle_running = false
 	await get_tree().process_frame
 
 ## Применение через настоящий _use_ability; промах определяется по журналу боя
@@ -172,7 +172,7 @@ func _list(root: String) -> Array:
 
 func _save(scn) -> Dictionary:
 	var units := {}
-	for u in scn.heroes_team + scn.enemies_team:
+	for u in scn.state.heroes_team + scn.state.enemies_team:
 		if u != null and not units.has(u): units[u] = _props(u)
 	return {"scene": _props(scn), "marks": _props(scn.marks), "units": units}
 
@@ -207,7 +207,7 @@ func _unit(u: Combatant) -> String:
 
 func _state(scn) -> String:
 	var parts: Array = []
-	for side in [scn.heroes_team, scn.enemies_team]:
+	for side in [scn.state.heroes_team, scn.state.enemies_team]:
 		for u in side:
 			parts.append("-" if u == null else _unit(u))
 	var marks: Array = []
