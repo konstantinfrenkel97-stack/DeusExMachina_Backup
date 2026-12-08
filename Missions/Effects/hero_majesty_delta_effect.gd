@@ -35,3 +35,10 @@ func apply() -> void:
 			"majesty_delta": delta,
 			"buffs": [],
 		})
+
+
+func describe() -> Array[Dictionary]:
+	if delta == 0:
+		return []
+	var when := "" if immediate else ", в следующем бою"
+	return [{"icon": MissionEffect.STAT_ICONS.glory, "text": "%s величия — %s%s" % [MissionEffect.signed(delta), target_text(), when]}]

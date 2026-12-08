@@ -148,6 +148,7 @@ script = ExtResource("reward_script")
 kind = 3
 resource = ExtResource("thoughts")
 amount = 250
+title = "Осколок истины девы"
 metadata/_custom_type_script = ExtResource("reward_script")
 
 [sub_resource type="Resource" id="out_v3"]
@@ -178,9 +179,7 @@ result_text = "Один сел на край зеленого света и св
 
 Он приземляется рядом. Там, где раньше была пустота и паутина звездных нитей, теперь привычная зеленая дорога. На ней стоит дева и смотрит на вас.
 
-Вы оставляете ее и двигаетесь дальше. По пути Один гордо показывает, что было на листе бумаги. Там грубая карта звездного неба. Он не дает никаких пояснений.
-
-В награду вы получаете «Осколок истины девы» (250 мыслей)."
+Вы оставляете ее и двигаетесь дальше. По пути Один гордо показывает, что было на листе бумаги. Там грубая карта звездного неба. Он не дает никаких пояснений."
 battle = SubResource("battle_plain")
 rewards = Array[ExtResource("reward_script")]([SubResource("reward_thoughts_250")])
 metadata/_custom_type_script = ExtResource("outcome_script")

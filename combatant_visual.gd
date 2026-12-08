@@ -18,7 +18,11 @@ const HP_BAR_HEIGHT := 14.0
 const MAJESTY_BAR_HEIGHT := 6.0
 const EFFECT_ICON_GAP := 4
 const EFFECT_ICON_BAR_GAP := 4.0
-const EFFECT_ICON_HEAD_GAP := 6.0
+## Иконки эффектов рисуются поверх спрайтов всех юнитов (но под интерфейсом боя):
+## z_index не относительный — соседний крупный спрайт их тоже не перекрывает.
+const EFFECT_ICON_Z := 50
+const _EffectIconButton := preload("res://stat_icon_tooltip_button.gd")
+const _StatIcons := preload("res://Scripts/stat_icon_formatter.gd")
 # Подсветка допустимой цели при выборе способности: чуть шире HP-бара, лежит
 # прямо над ним и своей верхней частью перекрывает низ спрайта (ноги персонажа).
 const TARGET_HIGHLIGHT_HEIGHT := 28.0
@@ -47,7 +51,11 @@ const VOICE_BUBBLE_SCREEN_MARGIN := 6.0
 ## Верхняя граница облака: ниже полосы очереди ходов (BattleHUD._setup_turn_order_display:
 ## y=2, высота 64). Полоса рисуется в BattleUI поверх поля — облако выше неё было
 ## закрыто портретами, и реплики Зевса/Тора/Чернобога (высокие спрайты) были не видны.
-const VOICE_BUBBLE_MIN_TOP := 72.0
+## Не выше нижнего края баннера названия способности (HUD, offset_top 38 + шрифт 46):
+## баннер лежит в слое интерфейса поверх поля боя и закрывал облачка богов в середине
+## строя (видны оставались только крайние — Локи, Один).
+const VOICE_BUBBLE_MIN_TOP := 112.0
+const VOICE_BUBBLE_GROUP := &"voice_bubble_units"
 ## Текст и рамка облачка реплики — свои у каждого бога (фон при этом всегда чёрный).
 ## Ключ — папка бога (Gods/<Folder>/...), как в CampaignState.GOD_FOLDER_TO_LOCATION.
 const VOICE_BUBBLE_GOD_COLORS := {
@@ -140,12 +148,33 @@ func _ready():
 	if collision_shape != null and collision_shape.shape != null:
 		collision_shape.shape = collision_shape.shape.duplicate()
 
+## Курсор над юнитом (спрайт/полоса здоровья) и над его иконкой эффекта. Пока курсор на
+## иконке, юнит «не наведён»: показывается подсказка эффекта, а не карточка персонажа.
+var _mouse_in_unit := false
+var _mouse_on_effect_icon := false
+var _hover_emitted := false
+
 func _on_mouse_entered():
-	if data:
-		unit_hovered.emit(data)
+	_mouse_in_unit = true
+	_update_unit_hover()
 
 func _on_mouse_exited():
-	unit_unhovered.emit()
+	_mouse_in_unit = false
+	_update_unit_hover()
+
+func _on_effect_icon_mouse(entered: bool) -> void:
+	_mouse_on_effect_icon = entered
+	_update_unit_hover()
+
+func _update_unit_hover() -> void:
+	var want := _mouse_in_unit and not _mouse_on_effect_icon and data != null
+	if want == _hover_emitted:
+		return
+	_hover_emitted = want
+	if want:
+		unit_hovered.emit(data)
+	else:
+		unit_unhovered.emit()
 
 func setup(combatant_data: Combatant):
 	data = combatant_data
@@ -425,8 +454,9 @@ func _stop_preview_blink() -> void:
 func _ensure_effect_icon_row(bar_width: float, _hp_y: float) -> void:
 	if _effect_icon_row == null:
 		_effect_icon_row = HBoxContainer.new()
-		_effect_icon_row.z_index = 12
-		_effect_icon_row.mouse_filter = Control.MOUSE_FILTER_PASS
+		_effect_icon_row.z_as_relative = false
+		_effect_icon_row.z_index = EFFECT_ICON_Z
+		_effect_icon_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_effect_icon_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		_effect_icon_row.add_theme_constant_override("separation", EFFECT_ICON_GAP)
 		add_child(_effect_icon_row)
@@ -434,29 +464,17 @@ func _ensure_effect_icon_row(bar_width: float, _hp_y: float) -> void:
 	_effect_icon_row.size = Vector2(bar_width, EFFECT_ICON_HEIGHT)
 	_position_effect_icon_row()
 
-## Иконки баффов/дебаффов/стоек стоят НАД спрайтом (над головой), а не между ногами
-## и полосой здоровья. Не залезают под полосу очереди ходов вверху экрана.
+## Иконки баффов/дебаффов/стоек — сразу над полосой здоровья (как было изначально), по
+## слою — поверх спрайта (EFFECT_ICON_Z), по наведению — приоритетнее юнита.
 func _position_effect_icon_row() -> void:
 	if _effect_icon_row == null:
 		return
 	var row_w: float = _effect_icon_row.size.x
-	var head_y: float = _get_sprite_head_y()
-	# Пока юнит под курсором, спрайт увеличен (set_hover) — иконки считаем от обычного
-	# размера (расстояние от ног до головы пропорционально масштабу), чтобы не прыгали.
-	if sprite != null and _base_sprite_scale.y > 0.0 and absf(sprite.scale.y) > 0.0:
-		head_y = SPRITE_FEET_Y - (SPRITE_FEET_Y - head_y) * _base_sprite_scale.y / absf(sprite.scale.y)
-	var y: float = head_y - EFFECT_ICON_HEAD_GAP - EFFECT_ICON_HEIGHT
-	_effect_icon_row.position = Vector2(-row_w * 0.5, y)
-	if is_inside_tree():
-		var global_top: float = _effect_icon_row.global_position.y
-		if global_top < VOICE_BUBBLE_MIN_TOP:
-			_effect_icon_row.position.y += VOICE_BUBBLE_MIN_TOP - global_top
+	var hp_y: float = hp_bar.position.y if hp_bar != null else HP_BAR_Y
+	_effect_icon_row.position = Vector2(-row_w * 0.5, hp_y - EFFECT_ICON_HEIGHT - EFFECT_ICON_BAR_GAP)
 
-## Верхний край ряда иконок эффектов, если он виден (иначе — голова спрайта):
-## облачко реплики ставится выше него, чтобы не закрывать иконки.
+## Облачко реплики ставится над головой (иконки эффектов теперь у полосы здоровья).
 func _get_effect_icons_top_y() -> float:
-	if _effect_icon_row != null and _effect_icon_row.visible and _effect_icon_row.get_child_count() > 0:
-		return minf(_effect_icon_row.position.y, _get_sprite_head_y())
 	return _get_sprite_head_y()
 
 func _refresh_effect_icons() -> void:
@@ -475,15 +493,31 @@ func _refresh_effect_icons() -> void:
 		var texture := load(icon_path) as Texture2D
 		if texture == null:
 			continue
-		var icon := TextureRect.new()
-		icon.texture = texture
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(EFFECT_ICON_HEIGHT, EFFECT_ICON_HEIGHT)
-		icon.size = Vector2(EFFECT_ICON_HEIGHT, EFFECT_ICON_HEIGHT)
-		icon.mouse_filter = Control.MOUSE_FILTER_STOP
-		icon.tooltip_text = str(entry.get("tooltip", ""))
-		_effect_icon_row.add_child(icon)
+		_effect_icon_row.add_child(_make_effect_icon(texture, str(entry.get("tooltip", ""))))
+	if not _effect_icon_row.get_children().any(func(c): return c.is_hovered()):
+		_mouse_on_effect_icon = false
+
+## Иконка эффекта: картинка на тёмной подложке с рамкой (видна на любом спрайте и фоне),
+## подсказка с иконками характеристик всплывает сразу (stat_icon_tooltip_button.gd).
+func _make_effect_icon(texture: Texture2D, tooltip_bbcode: String) -> Button:
+	var icon := Button.new()
+	icon.set_script(_EffectIconButton)
+	icon.icon = texture
+	icon.expand_icon = true
+	icon.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	icon.focus_mode = Control.FOCUS_NONE
+	icon.mouse_filter = Control.MOUSE_FILTER_STOP
+	icon.custom_minimum_size = Vector2(EFFECT_ICON_HEIGHT, EFFECT_ICON_HEIGHT)
+	icon.size = Vector2(EFFECT_ICON_HEIGHT, EFFECT_ICON_HEIGHT)
+	# Без подложки (владелец: «убери чёрный квадрат») — только сама иконка.
+	var box := StyleBoxEmpty.new()
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		icon.add_theme_stylebox_override(state, box)
+	icon.set("rich_tooltip_text", tooltip_bbcode)
+	icon.set("rich_tooltip_is_bbcode", true)
+	icon.mouse_entered.connect(_on_effect_icon_mouse.bind(true))
+	icon.mouse_exited.connect(_on_effect_icon_mouse.bind(false))
+	return icon
 
 func _build_effect_icon_entries() -> Array[Dictionary]:
 	var grouped := {}
@@ -495,11 +529,11 @@ func _build_effect_icon_entries() -> Array[Dictionary]:
 			grouped[category] = []
 		grouped[category].append(_format_effect_tooltip_line(effect))
 	if data.active_stance != null:
-		grouped["stance"] = [_format_stance_tooltip_line(data.active_stance)]
+		grouped["stance"] = [_StatIcons.format_text(_format_stance_tooltip_line(data.active_stance))]
 	if data.special_effect_type == "satyr_redirect":
 		if not grouped.has("innocence_mark"):
 			grouped["innocence_mark"] = []
-		grouped["innocence_mark"].append("Метка невинности: 50% шанс перенаправить атаку на случайного союзника.")
+		grouped["innocence_mark"].append("[b]Метка невинности[/b]: 50% шанс перенаправить атаку на случайного союзника.")
 	var entries: Array[Dictionary] = []
 	for category in EFFECT_ICON_ORDER:
 		if not grouped.has(category):
@@ -540,6 +574,8 @@ func _get_effect_icon_category(effect) -> String:
 		return "buff"
 	return ""
 
+## Строка подсказки эффекта (BBCode): название, ТОЧНОЕ значение — иконка характеристики и
+## число (+15 [иконка атаки]), длительность. Для меток без числа — их описание.
 func _format_effect_tooltip_line(effect) -> String:
 	var stat := str(Combatant._effect_get(effect, "stat", "effect"))
 	var effect_id := str(Combatant._effect_get(effect, "effect_id", ""))
@@ -547,15 +583,41 @@ func _format_effect_tooltip_line(effect) -> String:
 	var value := int(Combatant._effect_get(effect, "value", 0))
 	var duration := int(Combatant._effect_get(effect, "duration", 0))
 	var title := source
-	if title == "":
+	# source_ability иногда хранит служебный id (thor_fight_me) — его не показываем.
+	if title == "" or _looks_like_internal_id(title):
 		title = _effect_title(effect_id, stat)
-	var description := DataTables.describe_active_effect(effect_id, stat, value, source)
-	if description == "":
-		description = _effect_value_text(stat, value)
+	var description := ""
+	var stat_icon := _StatIcons.stat_icon_bbcode(_stat_icon_key(stat))
+	if stat_icon != "" and value != 0:
+		description = "%s %s" % [("+%d" % value) if value > 0 else str(value), stat_icon]
+	else:
+		description = DataTables.describe_active_effect(effect_id, stat, value, source)
+		if description == "":
+			description = _effect_value_text(stat, value)
+		description = _StatIcons.format_text(description)
+		# «Метка провокации: Метка провокации: …» — не повторяем заголовок
+		if description.begins_with(title + ":"):
+			description = description.substr(title.length() + 1).strip_edges()
+	var line := "[b]%s[/b]: %s" % [_StatIcons.escape_bbcode_text(title), description.strip_edges().trim_suffix(".")]
 	var duration_text := _effect_duration_text(effect_id, duration)
-	if duration_text == "":
-		return "%s: %s" % [title, description]
-	return "%s: %s, %s" % [title, description, duration_text]
+	if duration_text != "":
+		line += ", " + duration_text
+	return line
+
+func _looks_like_internal_id(text: String) -> bool:
+	return text.contains("_") and text == text.to_lower() and not text.contains(" ")
+
+## Характеристика эффекта → ключ иконки (Scripts/stat_icon_formatter.gd). "" — иконки нет.
+func _stat_icon_key(stat: String) -> String:
+	match stat:
+		"damage", "attack": return "attack"
+		"armor": return "armor"
+		"accuracy": return "accuracy"
+		"evasion": return "evasion"
+		"crit", "crit_chance", "luck": return "luck"
+		"initiative": return "initiative"
+		"hp", "max_hp": return "health"
+	return ""
 
 func _format_stance_tooltip_line(stance: AbilityResource) -> String:
 	var details := "Стойка: %s" % stance.name
@@ -614,6 +676,11 @@ func _effect_title(effect_id: String, stat: String) -> String:
 		"ultimate_blocked": return "Блокировка ульты"
 		"sphinx_riddle": return "Загадка Сфинкса"
 		_:
+			# Общие эффекты способностей (self_buff_damage, target_debuff_armor…)
+			if effect_id.contains("_debuff_"):
+				return "Ослабление"
+			if effect_id.contains("_buff_"):
+				return "Усиление"
 			if effect_id != "":
 				return effect_id.capitalize().replace("_", " ")
 			return _effect_stat_title(stat)
@@ -644,11 +711,18 @@ func flash_damage():
 		return
 	if flash_tween and flash_tween.is_valid():
 		flash_tween.kill()
+	# Вспышка идёт в реальном времени: при ускорении боя (Engine.time_scale 2–3)
+	# она иначе сжималась до ~0.1 с и была незаметна, а во время паузы на картинке
+	# удара (time_scale=0) — замирала невидимой.
+	flash_sprite.texture = sprite.texture
+	flash_sprite.scale = sprite.scale
+	flash_sprite.position = sprite.position
 	flash_sprite.modulate = Color(1, 0, 0, 0)
 	flash_tween = create_tween()
-	flash_tween.tween_property(flash_sprite, "modulate:a", 0.75, 0.05)
+	flash_tween.set_ignore_time_scale(true)
+	flash_tween.tween_property(flash_sprite, "modulate:a", 0.8, 0.06)
 	flash_tween.tween_interval(0.3)
-	flash_tween.tween_property(flash_sprite, "modulate:a", 0.0, 0.05)
+	flash_tween.tween_property(flash_sprite, "modulate:a", 0.0, 0.2)
 
 func _rebuild_base_sprite_scale() -> void:
 	if sprite == null or sprite.texture == null or data == null:
@@ -778,6 +852,9 @@ func _on_damage_taken(amount: int) -> void:
 func _on_healed(amount: int) -> void:
 	show_floating_number(amount, "heal")
 
+const MISS_POPUP_HOLD_SEC := 1.0
+const MISS_POPUP_FADE_SEC := 0.5
+
 func show_floating_number(amount: int, kind: String) -> void:
 	if amount == 0 and kind != "miss":
 		return
@@ -815,8 +892,16 @@ func show_floating_number(amount: int, kind: String) -> void:
 	lbl.position = Vector2(-70, start_y)
 	lbl.size = Vector2(140, 56)
 	var t := create_tween()
-	t.tween_property(lbl, "position:y", start_y - 60.0, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	t.parallel().tween_property(lbl, "modulate:a", 0.0, 0.7).set_delay(0.8)
+	if kind == "miss":
+		# «Промах» держится не меньше MISS_POPUP_HOLD_SEC реального времени при любой
+		# скорости боя (Engine.time_scale), затем всплывает и тает.
+		t.set_ignore_time_scale(true)
+		t.tween_property(lbl, "position:y", start_y - 20.0, MISS_POPUP_HOLD_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_property(lbl, "position:y", start_y - 60.0, MISS_POPUP_FADE_SEC)
+		t.parallel().tween_property(lbl, "modulate:a", 0.0, MISS_POPUP_FADE_SEC)
+	else:
+		t.tween_property(lbl, "position:y", start_y - 60.0, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(lbl, "modulate:a", 0.0, 0.7).set_delay(0.8)
 	t.tween_callback(lbl.queue_free)
 
 func _on_voice_line_used(text: String, audio: AudioStream) -> void:
@@ -830,6 +915,12 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	_ensure_voice_audio_player()
 	if _voice_hide_tween != null and _voice_hide_tween.is_valid():
 		_voice_hide_tween.kill()
+	# Реплика одна на весь бой: облачко прошлой реплики другого бога (ещё не успевшее
+	# погаснуть) убираем — иначе новое облачко оказывалось под старым.
+	for other in get_tree().get_nodes_in_group(VOICE_BUBBLE_GROUP):
+		if other != self and is_instance_valid(other):
+			other.hide_voice_line()
+	add_to_group(VOICE_BUBBLE_GROUP)
 	_voice_bubble_label.text = text
 	_voice_bubble.modulate.a = 1.0
 	_voice_bubble.visible = true
@@ -854,6 +945,12 @@ func show_voice_line(text: String, audio: AudioStream) -> void:
 	_voice_hide_tween.tween_interval(duration)
 	_voice_hide_tween.tween_property(_voice_bubble, "modulate:a", 0.0, VOICE_BUBBLE_FADE_DURATION)
 	_voice_hide_tween.tween_callback(func(): _voice_bubble.visible = false)
+
+func hide_voice_line() -> void:
+	if _voice_hide_tween != null and _voice_hide_tween.is_valid():
+		_voice_hide_tween.kill()
+	if _voice_bubble != null:
+		_voice_bubble.visible = false
 
 ## Верх видимой (непрозрачной) части спрайта в локальных координатах визуала.
 ## Раньше голова считалась как SPRITE_FEET_Y минус ПОЛНАЯ высота текстуры — у

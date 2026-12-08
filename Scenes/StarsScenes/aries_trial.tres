@@ -171,6 +171,7 @@ script = ExtResource("reward_script")
 kind = 3
 resource = ExtResource("thoughts")
 amount = 250
+title = "Осколок истины овна"
 metadata/_custom_type_script = ExtResource("reward_script")
 
 [sub_resource type="Resource" id="out_meaning"]
@@ -187,9 +188,7 @@ result_text = "Один делает вам знак остановиться. �
 
 «Я знал, что прав. Если две силы находятся в идеальном балансе, нужен третий элемент. Не чтобы победить кого-то из двух. Достаточно просто нарушить равновесие.»
 
-Вы не особо понимаете, что произошло, но Один что-то понял, а вы рады, что проблема так или иначе решилась.
-
-В награду вы получаете «Осколок истины овна» (250 мыслей)."
+Вы не особо понимаете, что произошло, но Один что-то понял, а вы рады, что проблема так или иначе решилась."
 battle = SubResource("battle_plain")
 rewards = Array[ExtResource("reward_script")]([SubResource("reward_thoughts")])
 metadata/_custom_type_script = ExtResource("outcome_script")

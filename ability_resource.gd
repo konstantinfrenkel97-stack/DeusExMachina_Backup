@@ -157,3 +157,7 @@ func get_display_description() -> String:
 
 func get_display_extra_effect_description() -> String:
 	return Localization.t(extra_effect_description_key, extra_effect_description)
+
+## После применения юнит сразу действует ещё раз в этом же ходу (кнопки способностей
+## показываются снова, эффекты не тикают, очередь не двигается). Ульта Тора «Молот молний».
+@export var grants_extra_action: bool = false

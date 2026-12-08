@@ -419,15 +419,17 @@ func _present_outcome(outcome, choice) -> void:
 	var result_text: String = Localization.text_from(outcome, "result_text_key", "result_text", str(_res_prop(outcome, "result_text", "")))
 	if result_text != "":
 		lines.append(result_text)
-	var rewards_text := _outcome_rewards_text(outcome)
-	if rewards_text != "":
-		lines.append(rewards_text)
-	if lines.is_empty():
+	# Награды и прочие не художественные последствия — не в тексте исхода, а отдельной
+	# строкой внизу, с иконками (правка владельца 8 декабря, М2).
+	var summary := _outcome_summary_entries(outcome)
+	if lines.is_empty() and summary.is_empty():
 		_apply_outcome_effects(outcome)
 		return
 	for child in choices_container.get_children():
 		child.queue_free()
 	body_label.text = "\n".join(lines)
+	if not summary.is_empty():
+		choices_container.add_child(_build_outcome_summary_row(summary))
 	var cont := Button.new()
 	cont.text = "Продолжить"
 	cont.custom_minimum_size = Vector2(0, 54)
@@ -435,27 +437,156 @@ func _present_outcome(outcome, choice) -> void:
 	cont.pressed.connect(_apply_outcome_effects.bind(outcome))
 	choices_container.add_child(cont)
 
-func _outcome_rewards_text(outcome) -> String:
-	var parts: Array[String] = []
+const OUTCOME_SUMMARY_ICON := 34
+
+## Строки итога исхода: сначала награды (иконка самого ресурса, название, подсказка
+## с эффектами артефакта), затем механические последствия (здоровье, величие, баффы,
+## фантазия, забвение…) — каждая {icon: Texture2D|путь|null, text, tooltip}.
+func _outcome_summary_entries(outcome) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if outcome == null:
+		return out
 	for reward_value in _array_prop(outcome, "rewards"):
 		var reward := reward_value as Reward
 		if reward == null:
 			continue
-		if reward.kind == Reward.Kind.ESSENCE or reward.kind == Reward.Kind.CURRENCY:
-			var icon_bbcode := _reward_icon_bbcode(reward.resource)
-			if icon_bbcode != "":
-				parts.append("%s x%d" % [icon_bbcode, int(reward.amount)])
-			else:
-				var display_name := reward.display_name() if reward.resource == null else _reward_display_name(reward.resource)
-				parts.append("%s x%d" % [display_name, int(reward.amount)])
-		else:
-			var display_name := reward.display_name() if reward.resource == null else _reward_display_name(reward.resource)
-			if reward.kind == Reward.Kind.ITEM and reward.amount > 1:
-				display_name += " x%d" % int(reward.amount)
-			parts.append(display_name)
-	if parts.is_empty():
-		return ""
-	return "[b]Получено:[/b] %s" % ", ".join(parts)
+		var res: Resource = reward.resource
+		var name := reward.display_name() if res == null else _reward_display_name(res)
+		var amount := int(reward.amount)
+		var text := name
+		if reward.kind == Reward.Kind.ESSENCE or reward.kind == Reward.Kind.CURRENCY or amount > 1:
+			text = ("%s ×%d" % [name, amount]) if amount > 0 else ("%s −%d" % [name, -amount])
+		if reward.title != "":
+			text = "%s (%s)" % [reward.title, _amount_with_unit(res, amount)]
+		out.append({"icon": _reward_icon_from_resource(res), "text": text, "tooltip": _reward_tooltip(res)})
+	var S := MissionEffect.STAT_ICONS
+	var fantasy_delta: int = int(_res_prop(outcome, "fantasy_delta", 0))
+	if fantasy_delta != 0:
+		out.append({"icon": S.fantasy, "text": "%s фантазии в следующем бою" % MissionEffect.signed(fantasy_delta)})
+	var thoughts_delta: int = int(_res_prop(outcome, "thoughts_delta", 0))
+	if thoughts_delta != 0:
+		var thoughts := load(CampaignState.THOUGHTS_PATH) as Resource
+		out.append({"icon": _reward_icon_from_resource(thoughts), "text": "%s мыслей" % MissionEffect.signed(thoughts_delta)})
+	var forgetting: float = float(_res_prop(outcome, "hero_forgetting_delta", 0.0))
+	if forgetting != 0.0:
+		out.append({"icon": null, "text": "Забвение отряда %s%s" % ["+" if forgetting > 0 else "", str(snappedf(forgetting, 0.01))]})
+	if bool(_res_prop(outcome, "rum_spell_whole_team_next_battle", false)):
+		out.append({"icon": null, "text": "«Ром» действует на весь отряд в следующем бою"})
+	var max_fantasy: int = int(_res_prop(outcome, "max_fantasy_bonus_delta", 0))
+	if max_fantasy != 0:
+		out.append({"icon": S.fantasy, "text": "%s к максимуму фантазии" % MissionEffect.signed(max_fantasy)})
+	var perm_debuff_unit: String = str(_res_prop(outcome, "permanent_enemy_debuff_unit_name", ""))
+	var perm_debuff_accuracy: int = int(_res_prop(outcome, "permanent_enemy_debuff_accuracy", 0))
+	if perm_debuff_unit != "" and perm_debuff_accuracy != 0:
+		out.append({"icon": S.accuracy, "text": "%s — %s навсегда" % [MissionEffect.signed(perm_debuff_accuracy), perm_debuff_unit]})
+	var perm_crit_target = _res_prop(outcome, "permanent_god_crit_bonus_target", null)
+	var perm_crit_amount: float = float(_res_prop(outcome, "permanent_god_crit_bonus_amount", 0.0))
+	if perm_crit_target != null and perm_crit_amount != 0.0:
+		out.append({"icon": S.luck, "text": "%s крит. — %s навсегда" % [_signed_number(perm_crit_amount), _god_name_of(perm_crit_target)]})
+	var perm_hp_target = _res_prop(outcome, "permanent_god_max_hp_bonus_target", null)
+	var perm_hp_amount: int = int(_res_prop(outcome, "permanent_god_max_hp_bonus_amount", 0))
+	if perm_hp_target != null and perm_hp_amount != 0:
+		out.append({"icon": S.health, "text": "%s к макс. здоровью — %s навсегда" % [MissionEffect.signed(perm_hp_amount), _god_name_of(perm_hp_target)]})
+	var ha_crit: float = float(_res_prop(outcome, "highest_armor_hero_permanent_crit_bonus", 0.0))
+	if ha_crit != 0.0:
+		out.append({"icon": S.luck, "text": "%s крит. — бог с наибольшей бронёй, навсегда" % _signed_number(ha_crit)})
+	var ha_hp: int = int(_res_prop(outcome, "highest_armor_hero_hp_percent_delta", 0))
+	if ha_hp != 0:
+		out.append({"icon": S.health, "text": "%s%% здоровья — бог с наибольшей бронёй" % MissionEffect.signed(ha_hp)})
+	var regen: int = int(_res_prop(outcome, "mission_fantasy_regen_per_turn_bonus", 0))
+	if regen != 0:
+		out.append({"icon": S.fantasy, "text": "%s фантазии за ход до конца миссии" % MissionEffect.signed(regen)})
+	var check_delta: int = int(_res_prop(outcome, "next_check_difficulty_delta", 0))
+	if check_delta != 0:
+		out.append({"icon": null, "text": "Следующая проверка %s на %d%%" % ["сложнее" if check_delta > 0 else "легче", absi(check_delta)]})
+	var nemesis_location: String = str(_res_prop(outcome, "nemesis_buff_location_id", "")).strip_edges()
+	if nemesis_location != "":
+		var who := "весь отряд" if bool(_res_prop(outcome, "nemesis_buff_all_heroes", false)) else _god_name_of(_res_prop(outcome, "nemesis_buff_god", null))
+		var nm: int = int(_res_prop(outcome, "nemesis_buff_majesty", 0))
+		if nm != 0:
+			out.append({"icon": S.glory, "text": "%s величия — %s в бою с Немезисом" % [MissionEffect.signed(nm), who]})
+		var stats: Array = []
+		var main_stat = _res_prop(outcome, "nemesis_buff_stat", null)
+		if main_stat != null: stats.append(main_stat)
+		stats.append_array(_array_prop(outcome, "nemesis_buff_extra_stats"))
+		for st in stats:
+			if st is BuffEntry:
+				var d := MissionEffect.describe_buff(st)
+				out.append({"icon": d.icon, "text": "%s — %s в бою с Немезисом" % [d.text, who]})
+		for eb in _array_prop(outcome, "nemesis_enemy_buffs"):
+			if eb is BuffEntry and eb.value != 0:
+				var d2 := MissionEffect.describe_buff(eb)
+				out.append({"icon": d2.icon, "text": "%s — Немезис" % d2.text})
+		var nhp: int = int(_res_prop(outcome, "nemesis_enemy_hp_percent", 0))
+		if nhp != 0:
+			out.append({"icon": S.health, "text": "%s%% здоровья Немезиса" % MissionEffect.signed(nhp)})
+		var ohp: int = int(_res_prop(outcome, "nemesis_others_hp_percent", 0))
+		if ohp != 0:
+			out.append({"icon": S.health, "text": "%s%% здоровья его свиты" % MissionEffect.signed(ohp)})
+	for effect in _array_prop(outcome, "effects"):
+		if effect is MissionEffect:
+			for d in effect.describe():
+				out.append({"icon": d.get("icon", ""), "text": d.get("text", "")})
+	return out
+
+## «250 мыслей», «1 мысль», «3 мысли»; для прочих ресурсов — «Название ×N».
+func _amount_with_unit(res: Resource, amount: int) -> String:
+	if res != null and res.resource_path == CampaignState.THOUGHTS_PATH:
+		var n := absi(amount) % 100
+		var word := "мыслей"
+		if n < 11 or n > 14:
+			match n % 10:
+				1: word = "мысль"
+				2, 3, 4: word = "мысли"
+		return "%d %s" % [amount, word]
+	return "%s ×%d" % [_reward_display_name(res), amount]
+
+func _signed_number(v: float) -> String:
+	var t := str(snappedf(v, 0.01)) if absf(v) < 1.0 else str(int(round(v)))
+	return ("+" + t) if v > 0 else t
+
+func _god_name_of(god) -> String:
+	if god is CharacterResource:
+		return (god as CharacterResource).get_display_name()
+	return "бог"
+
+## Нижняя строка исхода: «Получено / Последствия» — плашки «иконка + текст», при
+## наведении на награду (иконку или название) — подсказка с её эффектами и бонусами.
+func _build_outcome_summary_row(entries: Array[Dictionary]) -> Control:
+	var flow := HFlowContainer.new()
+	flow.name = "OutcomeSummary"
+	flow.add_theme_constant_override("h_separation", 22)
+	flow.add_theme_constant_override("v_separation", 6)
+	for e in entries:
+		var chip := HBoxContainer.new()
+		chip.add_theme_constant_override("separation", 6)
+		chip.mouse_filter = Control.MOUSE_FILTER_PASS
+		var tip: String = str(e.get("tooltip", ""))
+		var icon_value = e.get("icon", null)
+		var tex: Texture2D = null
+		if icon_value is Texture2D:
+			tex = icon_value
+		elif icon_value is String and icon_value != "" and ResourceLoader.exists(icon_value):
+			tex = load(icon_value) as Texture2D
+		if tex != null:
+			var ir := TextureRect.new()
+			ir.texture = tex
+			ir.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ir.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ir.custom_minimum_size = Vector2(OUTCOME_SUMMARY_ICON, OUTCOME_SUMMARY_ICON)
+			ir.tooltip_text = tip
+			ir.mouse_filter = Control.MOUSE_FILTER_STOP if tip != "" else Control.MOUSE_FILTER_IGNORE
+			chip.add_child(ir)
+		var lbl := Label.new()
+		lbl.text = str(e.get("text", ""))
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 19)
+		lbl.add_theme_color_override("font_color", CampaignTheme.ACCENT)
+		lbl.tooltip_text = tip
+		lbl.mouse_filter = Control.MOUSE_FILTER_STOP if tip != "" else Control.MOUSE_FILTER_IGNORE
+		chip.add_child(lbl)
+		flow.add_child(chip)
+	return flow
 
 
 func _apply_outcome_effects(outcome) -> void:
@@ -1119,6 +1250,7 @@ func _on_mission_reward_continue_pressed() -> void:
 
 func _populate_reward_summary(content: VBoxContainer) -> void:
 	var currency_totals: Dictionary = {}
+	var titled: Array[Dictionary] = []  # награды со своим названием (Осколок истины …) — отдельной строкой
 	var item_paths: Array[String] = []
 	var item_counts: Dictionary = {}
 	var god_paths: Array[String] = []
@@ -1131,6 +1263,9 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 		var amount: int = int(entry.get("amount", 1))
 		if resource_path == "":
 			continue
+		if str(entry.get("title", "")) != "":
+			titled.append(entry)
+			continue
 		match kind:
 			Reward.Kind.ESSENCE, Reward.Kind.CURRENCY:
 				currency_totals[resource_path] = int(currency_totals.get(resource_path, 0)) + amount
@@ -1140,13 +1275,16 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 				item_counts[resource_path] = int(item_counts.get(resource_path, 0)) + maxi(amount, 1)
 			Reward.Kind.GOD:
 				god_paths.append(resource_path)
-	if currency_totals.is_empty() and item_paths.is_empty() and god_paths.is_empty():
+	if currency_totals.is_empty() and item_paths.is_empty() and god_paths.is_empty() and titled.is_empty():
 		var empty_label := Label.new()
 		empty_label.text = "Наград нет"
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_label.add_theme_font_size_override("font_size", 24)
 		content.add_child(empty_label)
 		return
+	for t_entry in titled:
+		var t_res := load(str(t_entry.resource_path)) as Resource
+		_add_reward_row(content, t_res, int(t_entry.amount), true, str(t_entry.title))
 	for path_value in currency_totals.keys():
 		var resource_path: String = str(path_value)
 		var resource := load(resource_path) as Resource
@@ -1159,7 +1297,7 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 		var god := CampaignState.load_character_resource(god_path)
 		_add_reward_row(content, god, 1, false)
 
-func _add_reward_row(content: VBoxContainer, resource: Resource, amount: int, show_amount: bool) -> void:
+func _add_reward_row(content: VBoxContainer, resource: Resource, amount: int, show_amount: bool, title: String = "") -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	row.custom_minimum_size = Vector2(0, 84)
@@ -1180,6 +1318,11 @@ func _add_reward_row(content: VBoxContainer, resource: Resource, amount: int, sh
 	text_label.add_theme_font_size_override("font_size", 24)
 	var display_name := _reward_display_name(resource)
 	text_label.text = "%s x%d" % [display_name, amount] if show_amount else display_name
+	if title != "":
+		text_label.text = "%s (%s)" % [title, _amount_with_unit(resource, amount)]
+	# Наведение на название — те же эффекты и бонусы, что и на иконке (М3).
+	text_label.tooltip_text = icon_rect.tooltip_text
+	text_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.add_child(text_label)
 
 func _reward_icon_from_resource(resource: Resource) -> Texture2D:

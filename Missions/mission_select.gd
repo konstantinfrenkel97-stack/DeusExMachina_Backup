@@ -375,15 +375,7 @@ func _layout_prep_panel() -> void:
 	var required_font_size := _required_label.get_theme_font_size("font_size")
 	var required_text_width: float = required_font.get_string_size(_required_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, required_font_size).x if required_font != null else 0.0
 	var required_label_width: float = min(max(required_text_width, 1.0), content_width)
-	_required_label.position = Vector2(panel_padding, required_row_y)
-	_required_label.size = Vector2(required_label_width, required_height)
-	if _required_portrait != null:
-		var portrait_size: float = required_height + _canvas_value(10.0)
-		_required_portrait.size = Vector2(portrait_size, portrait_size)
-		_required_portrait.position = Vector2(
-			panel_padding + required_label_width + _canvas_value(8.0),
-			required_row_y - _canvas_value(5.0)
-		)
+	var portrait_size: float = required_height + _canvas_value(10.0)
 	# «Назад» — обычно отдельная плавающая кнопка над рамкой панели подготовки;
 	# пока рамка открыта, переносим её внутрь, к левому краю, на ту же высоту,
 	# что и «Вперёд» справа (panel_padding от верхнего края панели).
@@ -394,10 +386,27 @@ func _layout_prep_panel() -> void:
 	var role_icon_size: float = _canvas_value(SLOT_ROLE_ICON_SIZE)
 	var role_icon_gap: float = _canvas_value(SLOT_ROLE_ICON_GAP)
 	var square_block_height: float = role_icon_size + role_icon_gap + slot_size.y + grid_top_gap + card_size.y * float(GRID_ROWS) + grid_gap * float(GRID_ROWS - 1)
-	var text_bottom: float = panel_padding + header_height + required_height + _canvas_value(12.0)
+	var text_bottom: float = panel_padding + header_height + portrait_size + _canvas_value(8.0)
+	# Окно меньше расчётного (например, 1280×720 без масштабирования): слоты и карточки
+	# богов уменьшаются, чтобы весь блок поместился в панель, а не уезжал за экран.
+	var fit: float = clampf((panel_size.y - text_bottom - panel_padding) / square_block_height, 0.3, 1.0)
+	if fit < 1.0:
+		slot_size *= fit; card_size *= fit; slot_gap *= fit; grid_gap *= fit; grid_top_gap *= fit
+		role_icon_size *= fit; role_icon_gap *= fit; square_block_height *= fit
+		slot_row_width *= fit; cards_row_width *= fit
 	var icons_y: float = max(text_bottom, panel_size.y - square_block_height - panel_padding)
 	var slots_y: float = icons_y + role_icon_size + role_icon_gap
 	var slot_start_x: float = float(floor((panel_size.x - slot_row_width) * 0.5))
+	# «Нужен: <бог>» с портретом — сразу над слотами отряда, над иконками ролей, по
+	# центру ряда слотов (правка владельца 8 декабря, М1), а не в углу под заголовком.
+	var required_total_width: float = required_label_width + _canvas_value(8.0) + portrait_size
+	var required_x: float = slot_start_x + (slot_row_width - required_total_width) * 0.5
+	var required_y: float = max(required_row_y, icons_y - portrait_size - _canvas_value(4.0))
+	_required_label.position = Vector2(required_x, required_y + (portrait_size - required_height) * 0.5)
+	_required_label.size = Vector2(required_label_width, required_height)
+	if _required_portrait != null:
+		_required_portrait.size = Vector2(portrait_size, portrait_size)
+		_required_portrait.position = Vector2(required_x + required_label_width + _canvas_value(8.0), required_y)
 	if _help_button != null:
 		var help_diameter: float = _help_button.size.x
 		_help_button.position = Vector2(
@@ -408,6 +417,7 @@ func _layout_prep_panel() -> void:
 		var slot: Button = _slot_buttons[hero_index]
 		var visual_index := 3 - hero_index
 		slot.position = Vector2(slot_start_x + visual_index * (slot_size.x + slot_gap), slots_y)
+		slot.custom_minimum_size = slot_size
 		slot.size = slot_size
 		var role_icon: TextureRect = _slot_role_icons[hero_index]
 		if role_icon != null:
@@ -424,6 +434,7 @@ func _layout_prep_panel() -> void:
 		var col: int = i % GRID_COLUMNS
 		var row: int = int(i / GRID_COLUMNS)
 		card.position = Vector2(cards_start_x + col * (card_size.x + grid_gap), cards_start_y + row * (card_size.y + grid_gap))
+		card.custom_minimum_size = card_size
 		card.size = card_size
 
 func _make_square_button(is_slot: bool) -> Button:

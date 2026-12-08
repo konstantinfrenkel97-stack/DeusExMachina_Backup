@@ -12,3 +12,14 @@ func apply() -> void:
 	for buff in buffs:
 		if buff != null:
 			CombatManager.battle.enemy_buffs.append(buff)
+
+
+func describe() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for buff in buffs:
+		if buff == null:
+			continue
+		var d := MissionEffect.describe_buff(buff)
+		d.text = "%s — враги в следующем бою" % d.text
+		out.append(d)
+	return out

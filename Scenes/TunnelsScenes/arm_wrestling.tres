@@ -133,7 +133,7 @@ metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="out_thor_success"]
 script = ExtResource("outcome_script")
-result_text = "Вены на лбу великана надуваются, ноздри раздуваются от напряжения, когда он видит, как Тор загибает его огромную руку. С громким треском серая конечность великана ударяется о поверхность наковальни, а побагровевшая рука свисает с края. Вы получаете эссенцию силы."
+result_text = "Вены на лбу великана надуваются, ноздри раздуваются от напряжения, когда он видит, как Тор загибает его огромную руку. С громким треском серая конечность великана ударяется о поверхность наковальни, а побагровевшая рука свисает с края."
 battle = SubResource("battle_thor_success")
 rewards = [SubResource("reward_strength")]
 metadata/_custom_type_script = ExtResource("outcome_script")

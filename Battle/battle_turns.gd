@@ -329,8 +329,12 @@ func _next_turn():
 	if _state.active_unit.active_stance != null:
 		var set = _state.active_unit.active_stance.stance_effect_type
 		if set == "thunder_wrath":
-			_scene._passives.trigger_thunder_wrath(_state.active_unit)
+			# Ждём все 5 ударов: раньше серия шла «в фоне», ход Зевса начинался после
+			# первого удара, и вспышки/урон остальных приходили вразнобой с ходом.
+			await _scene._passives.trigger_thunder_wrath(_state.active_unit)
 			turn_unit.break_stance()
+			if _turn_aborted():
+				return
 		elif set == "indigo_hunt_stance":
 			_scene._passives.trigger_indigo_hunt_stance(_state.active_unit)
 			turn_unit.break_stance()
@@ -535,7 +539,7 @@ func _next_turn():
 		return
 	
 	# === Neverending Storm: удар 60% за каждую метку в начале хода ===
-	_scene._passives.trigger_storm_marks(_state.active_unit)
+	await _scene._passives.trigger_storm_marks(_state.active_unit)
 	if _turn_aborted():
 		return
 	
@@ -596,6 +600,11 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	if monster.current_hp <= 0:
 		_next_turn.call_deferred()
 		return
+	# Пауза между ходами (ENEMY_TURN_DELAY_SEC) отсчитывается от начала действия врага
+	# в реальном времени и идёт ОДНОВРЕМЕННО со звуком/вспышкой удара (бой на это время
+	# заморожен, Engine.time_scale=0). Раньше пауза начиналась только после звука, и ход
+	# врага растягивался до «звук + пауза» (до ~3,5 с).
+	var _action_started_msec: int = Time.get_ticks_msec()
 	var decision = _scene._ai.get_ai_decision(monster)
 	if decision.has("ability") and decision.ability and decision.has("target") and decision.target:
 		var _used_ability: AbilityResource = decision.ability
@@ -608,10 +617,25 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	# Бой уже покинут (смена сцены во время хода врага) — дерева нет, ждать нечего.
 	if not _scene.is_inside_tree():
 		return
-	await _scene.get_tree().create_timer(BattleScene.ENEMY_TURN_DELAY_SEC).timeout
+	# Ждём, пока доиграет звук/вспышка удара (кадры идут и при time_scale=0)…
+	while _scene._is_battle_paused() and _scene.is_inside_tree() and not Engine.has_meta(RealTimeWait.INSTANT_META):
+		await _scene.get_tree().process_frame
+	if not _scene.is_inside_tree():
+		return
+	# …и только остаток паузы между ходами, который звук не покрыл.
+	await _scene.get_tree().create_timer(_remaining_enemy_turn_delay(_action_started_msec)).timeout
 	if not _state.battle_running or _serial_at_start != _state.turn_serial:
 		return
 	finish_unit_turn(monster)
+
+## Сколько ещё (в секундах игрового времени) ждать после действия врага и его звука:
+## ENEMY_TURN_DELAY_SEC минус уже прошедшее с начала действия время.
+func _remaining_enemy_turn_delay(action_started_msec: int) -> float:
+	if Engine.has_meta(RealTimeWait.DETERMINISTIC_META) or Engine.has_meta(RealTimeWait.INSTANT_META):
+		return BattleScene.ENEMY_TURN_DELAY_SEC
+	var speed: float = maxf(0.01, GameSettings.battle_speed)
+	var elapsed_game: float = float(Time.get_ticks_msec() - action_started_msec) / 1000.0 * speed
+	return maxf(0.05, BattleScene.ENEMY_TURN_DELAY_SEC - elapsed_game)
 
 func on_wait_button_pressed():
 	if _scene._is_battle_paused():

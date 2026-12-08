@@ -10,6 +10,10 @@ enum Kind { ITEM, ESSENCE, GOD, CURRENCY, LOCATION_IMMUNITY }
 @export var resource: Resource
 # Количество для валют.
 @export var amount: int = 1
+## Название награды для игрока, если оно не совпадает с названием ресурса: например,
+## «Осколок истины водолея» — это 250 мыслей. Показывается в итоге исхода и в наградах
+## миссии как «Осколок истины водолея (250 мыслей)».
+@export var title: String = ""
 # Для наград вида "случайный предмет": если resource пустой, берется случайный ItemResource
 # из random_item_root с указанными типом и редкостью.
 @export var use_random_item_type: bool = false

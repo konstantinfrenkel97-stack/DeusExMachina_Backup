@@ -64,3 +64,11 @@ func _apply_immediate(path: String) -> void:
 	if amount == 0:
 		return
 	CampaignState.set_god_current_hp(path, CampaignState.get_god_current_hp(path) + amount, max_hp)
+
+
+func describe() -> Array[Dictionary]:
+	if percent_delta == 0 and flat_delta == 0:
+		return []
+	var amount := ("%s%% здоровья" % MissionEffect.signed(percent_delta)) if percent_delta != 0 else ("%s здоровья" % MissionEffect.signed(flat_delta))
+	var when := "" if immediate else ", в следующем бою"
+	return [{"icon": MissionEffect.STAT_ICONS.health, "text": "%s — %s%s" % [amount, target_text(), when]}]

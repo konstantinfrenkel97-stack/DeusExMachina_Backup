@@ -168,7 +168,7 @@ func on_unit_selected(target: Combatant):
 		_restore_usurped_ultimate_after_use(_state.active_unit, used_ability)
 	else:
 		_scene._abilities.use_ability(_state.active_unit, target, used_ability)
-	_scene._turns.finish_unit_turn(_state.active_unit)
+	finish_or_continue_turn(used_ability)
 
 func on_ultimate_clicked():
 	if _scene._is_battle_paused():
@@ -203,7 +203,19 @@ func on_ultimate_clicked():
 		_state.active_unit.modify_majesty(-effective_majesty_cost(_state.active_unit, ultimate))
 		_scene._abilities.use_ability(_state.active_unit, target, ultimate)
 		_restore_usurped_ultimate_after_use(_state.active_unit, ultimate)
-		_scene._turns.finish_unit_turn(_state.active_unit)
+		finish_or_continue_turn(ultimate)
+
+## Конец действия игрока: обычно ход завершается; способность с grants_extra_action
+## (ульта Тора) даёт тому же богу сразу ещё одно действие в этом же ходу.
+func finish_or_continue_turn(ability: AbilityResource) -> void:
+	var unit := _state.active_unit
+	if ability != null and ability.grants_extra_action and unit != null and unit.current_hp > 0 \
+			and _state.battle_running and _state.is_player_hero(unit) and not unit.is_stunned:
+		_scene.events.add_log("⚡ %s получает дополнительный ход!" % unit.unit_name)
+		_scene.waiting_for_player = true
+		_scene.events.player_turn_started.emit(unit)
+		return
+	_scene._turns.finish_unit_turn(unit)
 
 func _ultimate_requires_manual_target(ability: AbilityResource) -> bool:
 	return ability.target_type == "Enemy" or ability.target_type == "Ally"

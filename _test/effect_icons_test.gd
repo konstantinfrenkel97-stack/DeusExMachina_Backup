@@ -1,7 +1,11 @@
 extends Node
 ## Реальный бой: герои применяют свои настоящие способности (тот же _use_ability, что и
-## кнопка), входят в стойки; проверяем, что ряд иконок эффектов стоит НАД спрайтом (выше
-## головы), и что при наведении настоящим курсором на иконку всплывает подсказка с деталями.
+## кнопка), входят в стойки. Проверяем (правки владельца 8 декабря, Б1–Б2):
+## - ряд иконок эффектов стоит сразу над полосой здоровья;
+## - по слою иконки выше спрайтов всех юнитов;
+## - курсор на иконке: всплывает подсказка эффекта, карточка юнита НЕ показывается;
+##   курсор на спрайте того же юнита — карточка юнита показывается;
+## - в подсказке у эффектов с характеристикой — точное число и иконка характеристики.
 var fails := 0
 func _f(m): fails += 1; print("FAIL: ", m)
 func _ready():
@@ -14,7 +18,7 @@ func _run():
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.first_battle_completed = true
 	CombatManager.reset_mission()
-	var heroes: Array[String] = ["res://Gods/Zeus/zeus.tres", "res://Gods/Thor/thor.tres", "res://Gods/Chernobog/Chernobog.tres", "res://Gods/Loki/Loki.tres"]
+	var heroes: Array[String] = ["res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Thor/thor.tres", "res://Gods/Osiris/Osiris.tres"]
 	for g in heroes: CampaignState.add_god(g)
 	CombatManager.battle.heroes = heroes
 	var es: Array[String] = ["res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "", ""]
@@ -29,10 +33,15 @@ func _run():
 	var enemy = null
 	for e in scn.state.enemies_team: if e != null: enemy = e; break
 	# каждый герой применяет все свои способности (стойки/баффы/дебаффы появятся сами)
-	for u in scn.state.heroes_team:
+	var order: Array = scn.state.heroes_team.duplicate()
+	order.reverse()  # Осирис/Один (баффы характеристик) раньше Зевса
+	for u in order:
 		if u == null: continue
-		for ab in u.active_abilities:
-			if ab == null: continue
+		# сначала обычные способности, стойка — последней (стойка завершает ход)
+		var abs := []
+		for ab in u.active_abilities: if ab != null and not ab.is_stance: abs.append(ab)
+		for ab in u.active_abilities: if ab != null and ab.is_stance: abs.append(ab)
+		for ab in abs:
 			var tgt = u if ab.target_type == "Self" or ab.target_type == "All_Allies" or ab.target_type == "Ally" else enemy
 			scn._voice_line_busy_until_msec = 1 << 40
 			scn._abilities.use_ability(u, tgt, ab)
@@ -41,7 +50,10 @@ func _run():
 			if ab.is_stance: break
 	for k in 30: await get_tree().process_frame
 	await RealTimeWait.wait(self, 2.5)
+	for u in scn.state.heroes_team:
+		if u: print("EFFECTS %s: %s" % [u.unit_name, u.active_effects.map(func(e): return [Combatant._effect_get(e,"stat",""), Combatant._effect_get(e,"value",0), Combatant._effect_get(e,"effect_id","")])])
 	var tested_tooltip := false
+	var numeric_lines := 0
 	for pair in [[scn.state.heroes_team, scn.hero_visuals], [scn.state.enemies_team, scn.enemy_visuals]]:
 		for u in pair[0]:
 			if u == null: continue
@@ -51,34 +63,55 @@ func _run():
 			if n == 0 or not row.visible:
 				print("UNIT %-10s icons=0" % u.unit_name); continue
 			var row_r: Rect2 = row.get_global_rect()
-			var head_global: float = (vis.get_global_transform_with_canvas() * Vector2(0, vis._get_sprite_head_y())).y
 			var hp_top: float = vis.hp_bar.get_global_rect().position.y
 			var tips := []
-			for ic in row.get_children(): tips.append(ic.tooltip_text.replace("\n", " / ").substr(0, 70))
-			print("UNIT %-10s icons=%d row_bottom=%.0f head=%.0f hp_bar_top=%.0f tips=%s" % [u.unit_name, n, row_r.end.y, head_global, hp_top, tips])
-			if row_r.end.y > head_global + 1.0 and row_r.position.y > 72.0: _f("%s: иконки не над головой" % u.unit_name)
+			for ic in row.get_children():
+				var t: String = ic.get("rich_tooltip_text")
+				tips.append(t.replace("\n", " / ").substr(0, 90))
+				for line in t.split("\n"):
+					if line.contains("[img") and (line.contains(": +") or line.contains(": -")): numeric_lines += 1
+			print("UNIT %-10s icons=%d row=%.0f..%.0f hp_bar_top=%.0f z=%d tips=%s" % [u.unit_name, n, row_r.position.y, row_r.end.y, hp_top, row.z_index, tips])
+			var gap: float = hp_top - row_r.end.y
+			if gap < 0.0 or gap > 8.0: _f("%s: иконки не сразу над полосой здоровья (зазор %.0f)" % [u.unit_name, gap])
+			if row.z_as_relative or row.z_index <= vis.sprite.z_index or row.z_index < 50: _f("%s: иконки не поверх спрайтов (z=%d)" % [u.unit_name, row.z_index])
 			if not tested_tooltip:
 				tested_tooltip = true
 				var ic: Control = row.get_child(0)
-				var p: Vector2 = ic.get_global_rect().get_center()
-				for k in 40:
-					var ev := InputEventMouseMotion.new(); ev.position = p + Vector2(k % 2, 0); ev.global_position = ev.position
-					Input.parse_input_event(ev); get_viewport().warp_mouse(ev.position)
-					await get_tree().process_frame
-				await RealTimeWait.wait(self, 1.2)
+				# 1) курсор на иконке — подсказка эффекта, карточка юнита скрыта
+				await _move(ic.get_global_rect().get_center())
 				var hovered = get_viewport().gui_get_hovered_control()
-				var tip_shown := false; var tip_text := ""
-				# Подсказка Godot — PopupPanel внутри самого элемента под курсором.
-				for c in (hovered.get_children(true) if hovered else []):
-					if c is Popup and c.visible:
-						tip_shown = true
-						for l in c.find_children("*", "Label", true, false): tip_text += l.text
-				print("TOOLTIP hovered=%s shown=%s text='%s'" % [hovered, tip_shown, tip_text.replace("\n", " / ")])
+				var tip := _instant_tooltip_text()
+				print("ICON HOVER hovered=%s tooltip='%s' unit_card=%s" % [hovered, tip.replace("\n", " / ").left(120), scn._hover_info_panel.visible])
 				if hovered != ic: _f("курсор над иконкой, но иконка не получает наведение (hovered=%s)" % hovered)
-				if not tip_shown or tip_text == "": _f("подсказка эффекта не появилась")
+				if tip == "": _f("подсказка эффекта не появилась")
+				if scn._hover_info_panel.visible: _f("курсор на иконке эффекта, но показана карточка юнита")
 				get_viewport().get_texture().get_image().save_png("user://effect_icons_tooltip.png")
+				# 2) курсор на теле спрайта того же юнита — карточка юнита
+				var body: Vector2 = (vis.get_global_transform_with_canvas() * Vector2(0, (vis._get_sprite_head_y() + vis.SPRITE_FEET_Y) * 0.5))
+				await _move(body)
+				print("SPRITE HOVER unit_card=%s tooltip='%s'" % [scn._hover_info_panel.visible, _instant_tooltip_text().left(40)])
+				if not scn._hover_info_panel.visible: _f("курсор на спрайте, но карточка юнита не показана")
+				# 3) снова на иконку — карточка уходит
+				await _move(ic.get_global_rect().get_center())
+				if scn._hover_info_panel.visible: _f("вернулись на иконку, а карточка юнита осталась")
+	print("NUMERIC LINES with stat icon: %d" % numeric_lines)
+	if numeric_lines == 0: _f("ни в одной подсказке нет точного числа с иконкой характеристики")
 	get_viewport().warp_mouse(Vector2(5, 700))
 	await RealTimeWait.wait(self, 0.5)
 	get_viewport().get_texture().get_image().save_png("user://effect_icons.png")
 	print("EFFECT ICONS TEST FAILS=", fails)
 	get_tree().quit(0)
+
+func _move(p: Vector2) -> void:
+	for k in 20:
+		var ev := InputEventMouseMotion.new(); ev.position = p + Vector2(k % 2, 0); ev.global_position = ev.position
+		Input.parse_input_event(ev); get_viewport().warp_mouse(ev.position)
+		await get_tree().process_frame
+	await RealTimeWait.wait(self, 0.6)
+
+## Текст всплывающей подсказки иконки (stat_icon_tooltip_button.gd: CanvasLayer в корне).
+func _instant_tooltip_text() -> String:
+	for n in get_tree().root.find_children("InstantAbilityTooltip", "", true, false):
+		if n.visible:
+			for l in n.find_children("*", "RichTextLabel", true, false): return l.text
+	return ""

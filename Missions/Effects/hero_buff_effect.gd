@@ -57,3 +57,19 @@ func apply() -> void:
 					"majesty_delta": 0,
 					"buffs": buffs,
 				})
+
+
+func describe() -> Array[Dictionary]:
+	var when := ""
+	match duration:
+		Duration.ONE_BATTLE: when = "в следующем бою"
+		Duration.UNTIL_MISSION_END: when = "до конца миссии"
+		Duration.PERMANENT: when = "навсегда"
+	var out: Array[Dictionary] = []
+	for buff in buffs:
+		if buff == null:
+			continue
+		var d := MissionEffect.describe_buff(buff)
+		d.text = "%s — %s, %s" % [d.text, target_text(), when]
+		out.append(d)
+	return out

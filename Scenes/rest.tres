@@ -18,7 +18,7 @@ metadata/_custom_type_script = ExtResource("mig_fx_hp")
 
 [sub_resource type="Resource" id="out_heal"]
 script = ExtResource("1_vhdj0")
-result_text = "Вы используете отведенное время, чтобы подлечить раны, полученные в сражениях до этого. Боль отступает, возвращаются силы. Все боги восстанавливают 20% здоровья."
+result_text = "Вы используете отведенное время, чтобы подлечить раны, полученные в сражениях до этого. Боль отступает, возвращаются силы."
 effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_out_heal_1")])
 metadata/_custom_type_script = ExtResource("1_vhdj0")
 
@@ -30,7 +30,7 @@ metadata/_custom_type_script = "uid://djjvdhvrq6wkh"
 
 [sub_resource type="Resource" id="out_strategy"]
 script = ExtResource("1_vhdj0")
-result_text = "Вы используете отведенное время, чтобы обсудить возможные комбинации, хитрости и стратегию. К следующей битве вы подходите более подготовленными. Враги даже не предполагают, что их ждет. Вы получаете 15 очков фантазии."
+result_text = "Вы используете отведенное время, чтобы обсудить возможные комбинации, хитрости и стратегию. К следующей битве вы подходите более подготовленными. Враги даже не предполагают, что их ждет."
 fantasy_delta = 15
 metadata/_custom_type_script = ExtResource("1_vhdj0")
 
@@ -48,7 +48,7 @@ metadata/_custom_type_script = ExtResource("mig_fx_maj")
 
 [sub_resource type="Resource" id="out_experience"]
 script = ExtResource("1_vhdj0")
-result_text = "Вы используете отведенное время, чтобы перевести дух. Пока боги отдыхают, они рассказывают друг другу о великих сражениях, через которые прошли. Воспоминания и обмен опытом приподняли боевой дух и укрепили связь между богами. Все боги получают 10 величия."
+result_text = "Вы используете отведенное время, чтобы перевести дух. Пока боги отдыхают, они рассказывают друг другу о великих сражениях, через которые прошли. Воспоминания и обмен опытом приподняли боевой дух и укрепили связь между богами."
 effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_out_experience_1")])
 metadata/_custom_type_script = ExtResource("1_vhdj0")
 

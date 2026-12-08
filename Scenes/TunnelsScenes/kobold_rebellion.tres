@@ -87,7 +87,7 @@ metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="out_help_dwarves"]
 script = ExtResource("outcome_script")
-result_text = "Вы нападаете на восставших. Дворфы кое-как формируют построение, и один из них благодарно вам кивает.\n\n«Покажем им, кто тут власть!» — кричит конвоир, и бой разгорается с новой силой. Вы получаете эссенцию власти."
+result_text = "Вы нападаете на восставших. Дворфы кое-как формируют построение, и один из них благодарно вам кивает.\n\n«Покажем им, кто тут власть!» — кричит конвоир, и бой разгорается с новой силой."
 battle = SubResource("battle_help_dwarves")
 rewards = [SubResource("reward_power")]
 metadata/_custom_type_script = ExtResource("outcome_script")

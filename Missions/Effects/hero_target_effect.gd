@@ -87,3 +87,14 @@ func _pick_best_by_stat(candidate_paths: Array[String], stat_name: String) -> St
 			best_value = value
 			best_path = path
 	return best_path
+
+
+## Кого затрагивает эффект — словами, для строки последствий исхода.
+func target_text() -> String:
+	match target:
+		Target.TEAM: return "весь отряд"
+		Target.SPECIFIC: return specific_god.get_display_name() if specific_god != null else "бог"
+		Target.RANDOM: return "случайный бог"
+		Target.STRONGEST_ATTACK: return "бог с наибольшей атакой"
+		Target.STRONGEST_ARMOR: return "бог с наибольшей бронёй"
+	return ""

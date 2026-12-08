@@ -93,7 +93,8 @@ func record_resolved_reward(reward: Reward, resolved_resource: Resource) -> void
 	granted_rewards.append({
 		"kind": int(reward.kind),
 		"resource_path": resolved_resource.resource_path,
-		"amount": int(reward.amount)
+		"amount": int(reward.amount),
+		"title": reward.title,
 	})
 
 func get_hero_majesty(hero_path: String) -> int:
