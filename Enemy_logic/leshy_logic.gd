@@ -22,7 +22,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 					"ty_prinadlezhish_lesu": ty_lesu = ab
 					"uzhas": uzhas = ab
 					_: pass
-				if ab.name == "Ни шагу":
+				if GameIds.is_ability(ab, GameIds.LESHY_NI_SHAGU):
 					ni_shagu = ab
 
 	if usable.is_empty():

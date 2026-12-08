@@ -4,6 +4,12 @@ class_name SpellResource
 @export_file("*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.res", "*.tres") var icon_path: String = ""
 
 @export var spell_name: String = "Заклинание"
+## Путь исходного .tres для копий (улучшенное заклинание — duplicate(), у копии resource_path
+## пустой). Опознание конкретного заклинания — по get_source_path(), см. GameIds.
+var origin_path: String = ""
+
+func get_source_path() -> String:
+	return resource_path if resource_path != "" else origin_path
 @export_multiline var description: String = ""
 @export_group("Localization")
 @export var spell_name_key: String = ""

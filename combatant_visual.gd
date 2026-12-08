@@ -729,7 +729,7 @@ func _apply_sprite_scale_keep_feet(new_scale: Vector2, update_collision: bool = 
 		bounds = Rect2(Vector2.ZERO, texture_size)
 	var opaque_bottom_from_center := bounds.position.y + bounds.size.y - texture_size.y * 0.5
 	var osiris_set_vertical_offset := 0.0
-	if data != null and (data.unit_name == "Сет" or data.sprite_path.ends_with("/Set.png")):
+	if data != null and (data.source_resource_path == GameIds.SET_GOD or data.sprite_path.ends_with("/Set.png")):
 		osiris_set_vertical_offset = -bounds.size.y * absf(sprite.scale.y) * 0.10
 	var resource_vertical_offset := 0.0
 	if data != null:

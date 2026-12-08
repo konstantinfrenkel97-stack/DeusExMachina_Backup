@@ -1160,7 +1160,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			_scene.marks.check_on_move(attacker)
 			_scene.events.visuals_changed.emit()
 		# ═══ Индиго: при использовании Охоты/Разорвать — снять все стаки «Взять след» ═══
-	if ability.name == "Охота" or ability.name == "Разорвать":
+	if GameIds.is_ability(ability, GameIds.INDIGO_HUNT) or GameIds.is_ability(ability, GameIds.INDIGO_TEAR):
 		_scene._passives.remove_indigo_trail_buffs(attacker, log_lines)
 	
 	# ═══ Марка от ИИ (Пытка попугаем, Болотное царство и т.п.): разместить марку на позиции цели ═══

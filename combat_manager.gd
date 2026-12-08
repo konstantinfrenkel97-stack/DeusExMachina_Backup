@@ -1,21 +1,11 @@
 extends Node
 
-# Массивы путей к файлам .tres, которые выбрал игрок
-var selected_heroes: Array[String] = ["", "", "", ""]
-var selected_enemies: Array[String] = ["", "", "", ""]
-# Враги, заданные файлом Построения из миссии.
-# battle_setup._ready() подставит их в selected_enemies и заблокирует редактирование.
-var pending_formation_enemies: Array[String] = ["", "", "", ""]
-# Локация, заданная в Миссии. Если не пусто — battle_setup применит её и заблокирует кнопку.
-var pending_location_id: String = ""
-# Модификаторы юнитов боя миссии (Array[UnitModifier]). Применяются battle_scene после спавна.
-var pending_enemy_modifiers: Array = []
-var pending_hero_modifiers: Array = []
-# Одноразовые эффекты сцен миссии, применяются в следующем бою после спавна отряда.
-var pending_mission_fantasy_delta: int = 0
-var pending_mission_hero_buffs: Array = []
-var pending_mission_enemy_buffs: Array = []
-var pending_mission_target_effects: Array = []
+## Код-ревью п.13: всё, что передаётся СЛЕДУЮЩЕМУ бою (состав, построение, локация,
+## модификаторы, одноразовые эффекты сцен миссии, постбоевые флаги), — один объект.
+## Описание полей — Battle/battle_request.gd.
+var battle: BattleRequest = BattleRequest.new()
+
+# ═══ Состояние на всю МИССИЮ (не про один бой) ═══
 # Единая очередь иммунитетов локаций, выданных в миссии и ожидающих применения. Теги:
 # "desert"/"hell"/"island" — отряд не получает эффект соответствующей локации в СЛЕДУЮЩЕМ
 # бою целиком, независимо от того, в какой локации этот бой на самом деле произойдёт (как
@@ -31,16 +21,6 @@ var pending_location_immunities: Array[String] = []
 # в начале раунда — напр. MissionOutcome.mission_fantasy_regen_per_turn_bonus. Складывается
 # с обычной регенерацией от предметов (см. battle_scene.gd).
 var mission_fantasy_regen_per_turn: int = 0
-# Постбоевые эффекты ОДНОГО конкретного боя, запущенного из сцены миссии (см.
-# MissionOutcome.zero_hero_majesty_after_battle / restore_hero_hp_to_pre_battle_after_battle,
-# mission_scene.gd::_launch_battle, battle_scene.gd::_return_to_mission_after_battle).
-# Срабатывают только при ПОБЕДЕ — при поражении миссия и так заканчивается отдельным путём.
-var pending_zero_hero_majesty_after_battle: bool = false
-var pending_restore_hero_hp_after_battle: bool = false
-# Снимок HP героев ПЕРЕД этим боем (path -> HP), для pending_restore_hero_hp_after_battle.
-var hero_hp_snapshot_before_battle: Dictionary = {}
-# Заклинание «Ром» в следующем бою бьёт не только выбранную цель, но и всю её команду.
-var pending_rum_spell_whole_team: bool = false
 # Баффы на весь отряд героев, до конца миссии (применяются в каждом бою). Array[BuffEntry].
 var mission_team_buffs: Array = []
 # Баффы на конкретных богов, до конца миссии (применяются в каждом бою, если бог жив).
@@ -70,18 +50,9 @@ func reset_mission():
 	mission_heroes = ["", "", "", ""]
 	mission_heroes_set = false
 	mission_dead_heroes = []
-	pending_enemy_modifiers = []
-	pending_hero_modifiers = []
-	pending_mission_fantasy_delta = 0
-	pending_mission_hero_buffs = []
-	pending_mission_enemy_buffs = []
-	pending_mission_target_effects = []
+	battle.clear_mission_effects()
 	pending_location_immunities = []
 	mission_fantasy_regen_per_turn = 0
-	pending_zero_hero_majesty_after_battle = false
-	pending_restore_hero_hp_after_battle = false
-	hero_hp_snapshot_before_battle = {}
-	pending_rum_spell_whole_team = false
 	mission_team_buffs = []
 	mission_target_buffs = []
 	is_mission_battle = false
@@ -99,22 +70,9 @@ var selected_location_category: String = ""
 var selected_fog_background: String = ""
 
 func clear_selection():
-	selected_heroes = ["", "", "", ""]
-	selected_enemies = ["", "", "", ""]
-	pending_formation_enemies = ["", "", "", ""]
-	pending_location_id = ""
-	pending_enemy_modifiers = []
-	pending_hero_modifiers = []
-	pending_mission_fantasy_delta = 0
-	pending_mission_hero_buffs = []
-	pending_mission_enemy_buffs = []
-	pending_mission_target_effects = []
+	battle.clear()
 	pending_location_immunities = []
 	mission_fantasy_regen_per_turn = 0
-	pending_zero_hero_majesty_after_battle = false
-	pending_restore_hero_hp_after_battle = false
-	hero_hp_snapshot_before_battle = {}
-	pending_rum_spell_whole_team = false
 	mission_team_buffs = []
 	mission_target_buffs = []
 	selected_background = ""

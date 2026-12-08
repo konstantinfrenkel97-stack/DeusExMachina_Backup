@@ -20,7 +20,7 @@ func _run():
 	CombatManager.reset_mission()
 	CombatManager.mission_heroes = sq.duplicate()
 	CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = sq.duplicate()
+	CombatManager.battle.heroes = sq.duplicate()
 	var mission: MissionResource = load(MISSION)
 	print("MISSION required_god=", mission.get("required_god"))
 	for i in mission.scenes.size():

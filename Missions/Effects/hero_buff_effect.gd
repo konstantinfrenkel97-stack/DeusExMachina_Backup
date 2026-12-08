@@ -39,7 +39,7 @@ func apply() -> void:
 			if duration == Duration.UNTIL_MISSION_END:
 				CombatManager.mission_team_buffs.append(buff)
 			else:
-				CombatManager.pending_mission_hero_buffs.append(buff)
+				CombatManager.battle.hero_buffs.append(buff)
 		return
 	for path in _resolve_target_paths():
 		match duration:
@@ -51,7 +51,7 @@ func apply() -> void:
 					"buffs": buffs,
 				})
 			Duration.ONE_BATTLE:
-				CombatManager.pending_mission_target_effects.append({
+				CombatManager.battle.target_effects.append({
 					"resource_path": path,
 					"current_hp_percent_delta": 0,
 					"majesty_delta": 0,

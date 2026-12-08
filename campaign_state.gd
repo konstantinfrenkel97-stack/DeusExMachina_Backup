@@ -38,22 +38,62 @@ var available_missions: Array[String] = []
 var completed_missions: Array[String] = []
 var pages: int = 0
 
-## Сюжетные флаги вступления. Одноразовые, без отката назад.
-var before_first_battle_played: bool = false
-var first_battle_completed: bool = false
-var before_doors_played: bool = false
-
-## Флаги обучающей системы (см. battle_scene.gd/campaign_screen.gd). Одноразовые,
-## без отката назад — как и флаги вступления выше.
-var battle_tutorial_intro_shown: bool = false
-var battle_tutorial_targeting_shown: bool = false
-var room_hints_shown: bool = false
-var god_creation_hint_shown: bool = false
-## Отмечает, что подсказка "поговорите с богом" уже показана (после диалога
-## Before_doors) — ворота перестают мигать после этого момента, хотя формально
-## остаются заблокированы (клик всё ещё не ведёт на экран дверей) до тех пор,
+## ═══ Пройденные этапы (код-ревью п.11) ═══
+## Одноразовые сюжетные события и показанные подсказки обучения хранятся одним множеством
+## id → true: сохраняются, загружаются и сбрасываются целиком, новый этап не надо
+## прописывать в трёх местах. Ниже — id и свойства-обёртки с прежними именами.
+## Сюжет вступления:
+const MILESTONE_BEFORE_FIRST_BATTLE := "before_first_battle_played"
+const MILESTONE_FIRST_BATTLE := "first_battle_completed"
+const MILESTONE_BEFORE_DOORS := "before_doors_played"
+## Подсказки обучения (см. Battle/battle_menus.gd, Campaign/*):
+const MILESTONE_BATTLE_INTRO := "battle_tutorial_intro_shown"
+const MILESTONE_BATTLE_TARGETING := "battle_tutorial_targeting_shown"
+const MILESTONE_ROOM_HINTS := "room_hints_shown"
+const MILESTONE_GOD_CREATION_HINT := "god_creation_hint_shown"
+## Подсказка "поговорите с богом" показана (после диалога Before_doors) — ворота перестают
+## мигать, хотя формально остаются заблокированы (клик всё ещё не ведёт на экран дверей),
 ## пока какой-то бог реально не откроет дверь — см. opened_locations.
-var ask_a_god_hint_shown: bool = false
+const MILESTONE_ASK_A_GOD_HINT := "ask_a_god_hint_shown"
+## Все известные id — для миграции старых сохранений, где это были отдельные bool-поля.
+const MILESTONES := [MILESTONE_BEFORE_FIRST_BATTLE, MILESTONE_FIRST_BATTLE, MILESTONE_BEFORE_DOORS,
+	MILESTONE_BATTLE_INTRO, MILESTONE_BATTLE_TARGETING, MILESTONE_ROOM_HINTS,
+	MILESTONE_GOD_CREATION_HINT, MILESTONE_ASK_A_GOD_HINT]
+var milestones: Dictionary = {}
+
+func has_milestone(id: String) -> bool:
+	return milestones.has(id)
+
+func set_milestone(id: String, reached: bool = true) -> void:
+	if reached:
+		milestones[id] = true
+	else:
+		milestones.erase(id)
+
+var before_first_battle_played: bool:
+	get: return has_milestone(MILESTONE_BEFORE_FIRST_BATTLE)
+	set(v): set_milestone(MILESTONE_BEFORE_FIRST_BATTLE, v)
+var first_battle_completed: bool:
+	get: return has_milestone(MILESTONE_FIRST_BATTLE)
+	set(v): set_milestone(MILESTONE_FIRST_BATTLE, v)
+var before_doors_played: bool:
+	get: return has_milestone(MILESTONE_BEFORE_DOORS)
+	set(v): set_milestone(MILESTONE_BEFORE_DOORS, v)
+var battle_tutorial_intro_shown: bool:
+	get: return has_milestone(MILESTONE_BATTLE_INTRO)
+	set(v): set_milestone(MILESTONE_BATTLE_INTRO, v)
+var battle_tutorial_targeting_shown: bool:
+	get: return has_milestone(MILESTONE_BATTLE_TARGETING)
+	set(v): set_milestone(MILESTONE_BATTLE_TARGETING, v)
+var room_hints_shown: bool:
+	get: return has_milestone(MILESTONE_ROOM_HINTS)
+	set(v): set_milestone(MILESTONE_ROOM_HINTS, v)
+var god_creation_hint_shown: bool:
+	get: return has_milestone(MILESTONE_GOD_CREATION_HINT)
+	set(v): set_milestone(MILESTONE_GOD_CREATION_HINT, v)
+var ask_a_god_hint_shown: bool:
+	get: return has_milestone(MILESTONE_ASK_A_GOD_HINT)
+	set(v): set_milestone(MILESTONE_ASK_A_GOD_HINT, v)
 ## Обучение забвению (см. CampaignStory._check_forgetting_tutorial()):
 ## 0 — ещё не было; 1 — какой-то бог впервые набрал полный уровень забвения, ждём
 ## экрана кампании; 2 — диалог показан, всё кроме Колодца памяти заблокировано;
@@ -496,6 +536,77 @@ var _currency_amounts: Dictionary = {}
 func _ready() -> void:
 	_capture_default_currency_amounts()
 	reset_currency_amounts()
+	# Код-ревью п.12: ресурсы, на которые код ссылается по пути (GameIds), на месте.
+	if OS.is_debug_build():
+		GameIds.validate()
+
+# ════════════════════════════════════════════════════════════
+#  Сохраняемые поля кампании (код-ревью п.11)
+# ════════════════════════════════════════════════════════════
+
+## Поля, которые сохраняются, загружаются и сбрасываются «Новой игрой» одинаково — по этому
+## списку (SaveSystem и reset_all() ничего не перечисляют сами). Имя поля = ключ в JSON
+## сохранения. Новое простое поле кампании (массив путей, словарь, число, строка) — добавить
+## сюда. Особые поля — валюты, страницы, постоянные баффы богов (ресурсы BuffEntry),
+## состояния богов — сохраняются отдельно (SaveSystem._collect_state()).
+const SAVED_FIELDS := ["available_gods", "treasury", "available_missions", "completed_missions",
+	"milestones", "opened_locations", "forgetting_tutorial_stage", "forgetting_tutorial_god_path",
+	"visited_locations", "defeated_nemeses", "pending_nemesis_buffs", "pending_nemesis_enemy_effects",
+	"library_max_fantasy_bonus", "spell_upgrade_levels", "permanent_enemy_accuracy_debuffs",
+	"permanent_god_crit_bonus", "permanent_god_max_hp_bonus", "story_flags", "read_dialogue_choices"]
+## Значения по умолчанию — снимаются при создании синглтона, до любых изменений.
+var _saved_field_defaults: Dictionary = {}
+
+func _init() -> void:
+	for field in SAVED_FIELDS:
+		var v: Variant = get(field)
+		_saved_field_defaults[field] = v.duplicate(true) if (v is Array or v is Dictionary) else v
+
+## Копия сохраняемых полей для записи в JSON (milestones — отсортированный список id).
+func saved_fields_to_dict() -> Dictionary:
+	var out := {}
+	for field in SAVED_FIELDS:
+		var v: Variant = get(field)
+		if field == "milestones":
+			var ids: Array = (v as Dictionary).keys()
+			ids.sort()
+			out[field] = ids
+		else:
+			out[field] = v.duplicate(true) if (v is Array or v is Dictionary) else v
+	return out
+
+## Восстанавливает сохраняемые поля из словаря сохранения; отсутствующие или неверного
+## типа — значение по умолчанию. Массивы путей (Array[String]) заполняются строками.
+func saved_fields_from_dict(src: Dictionary) -> void:
+	for field in SAVED_FIELDS:
+		_set_saved_field(field, src.get(field, null) if src.has(field) else null)
+
+func _reset_saved_fields() -> void:
+	for field in SAVED_FIELDS:
+		_set_saved_field(field, null)
+
+func _set_saved_field(field: String, value: Variant) -> void:
+	var default: Variant = _saved_field_defaults[field]
+	var current: Variant = get(field)
+	if field == "milestones":
+		milestones.clear()
+		if value is Array:
+			for id in value:
+				milestones[str(id)] = true
+		return
+	if current is Array:
+		var items: Array = (value as Array).duplicate(true) if value is Array else (default as Array).duplicate(true)
+		if (current as Array).get_typed_builtin() == TYPE_STRING:
+			items = items.map(func(x): return str(x))
+		(current as Array).assign(items)
+	elif current is Dictionary:
+		set(field, (value as Dictionary).duplicate(true) if value is Dictionary else (default as Dictionary).duplicate(true))
+	elif default is int:
+		set(field, int(value) if (value is int or value is float) else default)
+	elif default is String:
+		set(field, str(value) if value != null else default)
+	else:
+		set(field, value if value != null else default)
 
 # ════════════════════════════════════════════════════════════
 #  API для управления ростером
@@ -567,36 +678,11 @@ func add_pages(amount: int) -> void:
 
 ## Очищает всё состояние кампании (новая игра).
 func reset_all() -> void:
-	available_gods.clear()
-	treasury.clear()
-	available_missions.clear()
-	completed_missions.clear()
+	_reset_saved_fields()
 	pages = 0
-	before_first_battle_played = false
-	first_battle_completed = false
-	before_doors_played = false
-	battle_tutorial_intro_shown = false
-	battle_tutorial_targeting_shown = false
-	room_hints_shown = false
-	god_creation_hint_shown = false
-	ask_a_god_hint_shown = false
-	forgetting_tutorial_stage = FORGETTING_TUTORIAL_NONE
-	forgetting_tutorial_god_path = ""
-	visited_locations.clear()
-	opened_locations.clear()
-	read_dialogue_choices.clear()
 	clear_god_state_overrides()
 	reset_currency_amounts()
-	library_max_fantasy_bonus = 0
-	spell_upgrade_levels.clear()
-	permanent_enemy_accuracy_debuffs.clear()
-	permanent_god_crit_bonus.clear()
-	permanent_god_max_hp_bonus.clear()
 	permanent_god_buffs.clear()
-	story_flags.clear()
-	defeated_nemeses.clear()
-	pending_nemesis_buffs.clear()
-	pending_nemesis_enemy_effects.clear()
 	roster_changed.emit()
 
 func clear_god_state_overrides() -> void:

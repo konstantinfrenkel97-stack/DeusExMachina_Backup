@@ -29,7 +29,7 @@ var spells_used_this_round: int = 0
 var max_spells_per_round: int = 1
 ## Вырвать страницу (ур. 2): убийство возвращает использование заклинания
 var pending_spell_refund: bool = false
-## Если true (см. CombatManager.pending_rum_spell_whole_team) — заклинание «Ром»
+## Если true (см. CombatManager.battle.rum_spell_whole_team) — заклинание «Ром»
 ## в этом бою применяется не только к выбранной цели, но и ко всей её команде.
 var rum_spell_whole_team_active: bool = false
 ## Если true (тег "desert" в CombatManager.pending_location_immunities) — отряд героев не получает

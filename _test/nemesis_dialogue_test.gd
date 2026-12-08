@@ -70,7 +70,7 @@ func _run() -> void:
 	CombatManager.reset_mission()
 	CombatManager.mission_heroes = squad.duplicate()
 	CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = squad.duplicate()
+	CombatManager.battle.heroes = squad.duplicate()
 	var mission: MissionResource = load(MISSION)
 	if not MissionState.start_mission(mission, squad):
 		_f("миссия не стартовала"); get_tree().quit(1); return

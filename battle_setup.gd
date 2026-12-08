@@ -172,7 +172,7 @@ func _apply_setup_label_style(label: Label, font_size: int) -> void:
 func _apply_setup_panel_style(panel: PanelContainer) -> void:
 	panel.add_theme_stylebox_override("panel", _make_setup_style(SETUP_PANEL_BG, SETUP_ACCENT, 2))
 func _prepare_selection_state() -> void:
-	var formation_enemies: Array[String] = CombatManager.pending_formation_enemies.duplicate()
+	var formation_enemies: Array[String] = CombatManager.battle.formation_enemies.duplicate()
 	var has_formation := false
 	for path in formation_enemies:
 		if path != "":
@@ -182,22 +182,22 @@ func _prepare_selection_state() -> void:
 	var saved_mission_set := CombatManager.mission_heroes_set
 	var saved_mission_heroes := CombatManager.mission_heroes.duplicate()
 	var saved_dead := CombatManager.mission_dead_heroes.duplicate()
-	var saved_location_id := CombatManager.pending_location_id
+	var saved_location_id := CombatManager.battle.location_id
 	CombatManager.clear_selection()
 	CombatManager.is_mission_battle = saved_is_mission
 	CombatManager.mission_heroes_set = saved_mission_set
 	CombatManager.mission_heroes = saved_mission_heroes
 	CombatManager.mission_dead_heroes = saved_dead
-	CombatManager.pending_location_id = saved_location_id
+	CombatManager.battle.location_id = saved_location_id
 	if has_formation:
 		_enemies_locked = true
-		CombatManager.selected_enemies = formation_enemies
+		CombatManager.battle.enemies = formation_enemies
 	if CombatManager.mission_heroes_set:
 		_heroes_locked = true
 		for i in range(4):
 			var hero_path: String = CombatManager.mission_heroes[i]
 			if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
-				CombatManager.selected_heroes[i] = hero_path
+				CombatManager.battle.heroes[i] = hero_path
 
 func _build_ui() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -341,10 +341,10 @@ func _make_picker_panel(pos: Vector2, panel_size: Vector2) -> PanelContainer:
 	return panel
 
 func _apply_mission_location_if_needed() -> void:
-	if CombatManager.pending_location_id == "":
+	if CombatManager.battle.location_id == "":
 		return
 	for i in range(LOCATIONS.size()):
-		if LOCATIONS[i]["id"] == CombatManager.pending_location_id:
+		if LOCATIONS[i]["id"] == CombatManager.battle.location_id:
 			_select_location(i, false)
 			for button in _location_buttons:
 				button.disabled = true
@@ -369,7 +369,7 @@ func _select_location(index: int, clear_enemies: bool) -> void:
 	_scan_directory_for_resources(str(loc["enemy_dir"]), available_enemies)
 	available_enemies.sort_custom(func(a: String, b: String) -> bool: return _get_name_from_resource(a, a) < _get_name_from_resource(b, b))
 	if clear_enemies and changed and not _enemies_locked:
-		CombatManager.selected_enemies = ["", "", "", ""]
+		CombatManager.battle.enemies = ["", "", "", ""]
 	_rebuild_enemy_picker()
 	_update_all()
 
@@ -473,7 +473,7 @@ func _select_character(path: String) -> void:
 		return
 	if path != "" and not _can_place_character(path, _current_slot_is_enemy, _current_slot_index):
 		return
-	var selected_array: Array[String] = CombatManager.selected_enemies if _current_slot_is_enemy else CombatManager.selected_heroes
+	var selected_array: Array[String] = CombatManager.battle.enemies if _current_slot_is_enemy else CombatManager.battle.heroes
 	if not _current_slot_is_enemy and _heroes_locked and path != "":
 		var displaced := selected_array[_current_slot_index]
 		selected_array[_current_slot_index] = path
@@ -492,7 +492,7 @@ func _select_character(path: String) -> void:
 func _can_place_character(path: String, is_enemy: bool, slot_index: int) -> bool:
 	if slot_index < 0 or slot_index >= 4:
 		return false
-	var selected_array: Array[String] = CombatManager.selected_enemies if is_enemy else CombatManager.selected_heroes
+	var selected_array: Array[String] = CombatManager.battle.enemies if is_enemy else CombatManager.battle.heroes
 	var test_array: Array[String] = []
 	for item in selected_array:
 		test_array.append(item)
@@ -536,7 +536,7 @@ func _update_slots() -> void:
 		_update_slot_button(_enemy_slot_buttons[i], true, i)
 
 func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
-	var selected_array: Array[String] = CombatManager.selected_enemies if is_enemy else CombatManager.selected_heroes
+	var selected_array: Array[String] = CombatManager.battle.enemies if is_enemy else CombatManager.battle.heroes
 	var icon := button.get_node("Icon") as TextureRect
 	var label := button.get_node("Name") as Label
 	icon.texture = null
@@ -571,7 +571,7 @@ func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
 func _is_enemy_slot_blocked(index: int) -> bool:
 	if index <= 0:
 		return false
-	var prev_path: String = CombatManager.selected_enemies[index - 1]
+	var prev_path: String = CombatManager.battle.enemies[index - 1]
 	if prev_path == "":
 		return false
 	var prev_res := CampaignState.load_character_resource(prev_path)
@@ -586,11 +586,11 @@ func _is_mission_dead_slot(index: int) -> bool:
 func _update_start_button() -> void:
 	var has_hero := false
 	var has_enemy := false
-	for path in CombatManager.selected_heroes:
+	for path in CombatManager.battle.heroes:
 		if path != "":
 			has_hero = true
 			break
-	for path in CombatManager.selected_enemies:
+	for path in CombatManager.battle.enemies:
 		if path != "":
 			has_enemy = true
 			break
@@ -718,7 +718,7 @@ func _load_texture_or_null(path: String) -> Texture2D:
 
 func _on_start_battle_pressed() -> void:
 	if CombatManager.is_mission_battle and not CombatManager.mission_heroes_set:
-		CombatManager.mission_heroes = CombatManager.selected_heroes.duplicate()
+		CombatManager.mission_heroes = CombatManager.battle.heroes.duplicate()
 		CombatManager.mission_heroes_set = true
 	# Забвение за миссию начисляется один раз в её конце (mission_scene.gd::_apply_mission_end_forgetting),
 	# не за каждый бой.

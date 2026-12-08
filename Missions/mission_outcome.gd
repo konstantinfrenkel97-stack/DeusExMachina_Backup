@@ -58,7 +58,7 @@ class_name MissionOutcome
 
 # Постбоевые эффекты ЭТОГО конкретного боя (только этот battle, не "следующий бой" вообще) —
 # срабатывают один раз, сразу после ПОБЕДЫ в нём, до перехода на next_scene (см.
-# CombatManager.pending_zero_hero_majesty_after_battle/pending_restore_hero_hp_after_battle,
+# CombatManager.battle.zero_hero_majesty_after/restore_hero_hp_after,
 # battle_scene.gd::_return_to_mission_after_battle). При поражении не применяются.
 # Обнуляет банк величия (MissionState.hero_majesty) всех героев отряда после победы.
 @export var zero_hero_majesty_after_battle: bool = false

@@ -97,7 +97,7 @@ func _show_creation_window() -> void:
 
 	_screen._tabs._add_room_tab_bar(main_vb, [
 		{"text": "Бог", "callback": _show_creation_window},
-		{"text": "Артефакт", "callback": _screen._artifacts._show_artifact_type_window},
+		{"text": "Артефакт", "id": CampaignTabs.TAB_ARTIFACT, "callback": _screen._artifacts._show_artifact_type_window},
 	], 0)
 
 	var row := HBoxContainer.new()

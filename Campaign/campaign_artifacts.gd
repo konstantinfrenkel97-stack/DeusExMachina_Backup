@@ -57,7 +57,7 @@ func _show_artifact_type_window() -> void:
 
 	_screen._tabs._add_room_tab_bar(vb, [
 		{"text": "Бог", "callback": _screen._creation._show_creation_window},
-		{"text": "Артефакт", "callback": _show_artifact_type_window},
+		{"text": "Артефакт", "id": CampaignTabs.TAB_ARTIFACT, "callback": _show_artifact_type_window},
 	], 1)
 
 	var type_hint := Label.new()
@@ -147,7 +147,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 
 	_screen._tabs._add_room_tab_bar(vb, [
 		{"text": "Бог", "callback": _screen._creation._show_creation_window},
-		{"text": "Артефакт", "callback": _show_artifact_type_window},
+		{"text": "Артефакт", "id": CampaignTabs.TAB_ARTIFACT, "callback": _show_artifact_type_window},
 	], 1)
 
 	var type_label := Label.new()

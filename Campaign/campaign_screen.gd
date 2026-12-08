@@ -30,7 +30,6 @@ const BEFORE_DOORS_DIALOGUE_PATH := "res://Dialogues/Introduction/Before_doors.t
 const GATES_WRONG_DIALOGUE_PATH := "res://Dialogues/Instructions/Gates_wrong.tres"
 const WRONG_LOCATION_DIALOGUE_PATH := "res://Dialogues/Instructions/Wrong_location.tres"
 const FORGETTING_WELL_DIALOGUE_PATH := "res://Dialogues/Instructions/Forgetting_well.tres"
-const MEMORY_WELL_SECTION := "Колодец памяти"
 const OPEN_DOOR_CHOICE_ID := "open_door"
 const _ABILITY_ICON_BUTTON_SIZE := Vector2(58.0, 58.0)
 ## Общая палитра — см. Scripts/campaign_theme.gd (единый источник для этого экрана,
@@ -492,19 +491,19 @@ func _on_section_button(section: String) -> void:
 	if locked_section != "" and section != locked_section:
 		_show_notification("Пока недоступно")
 		return
-	if section == "Ворота":
+	if section == CampaignMap.SECTION_GATES:
 		_story._on_gates_clicked()
 		return
-	if section == "Сад творения":
+	if section == CampaignMap.SECTION_CREATION_GARDEN:
 		_creation._show_creation_window()
 		return
-	if section == "Весы переосмысления":
+	if section == CampaignMap.SECTION_SCALES:
 		_scales._show_scales_window()
 		return
-	if section == "Бесконечная библиотека":
+	if section == CampaignMap.SECTION_LIBRARY:
 		_library._show_library_read_window()
 		return
-	if section == "Колодец памяти":
+	if section == CampaignMap.SECTION_MEMORY_WELL:
 		_memory_well._show_memory_well_window()
 		return
 	DialogueManager.show_dialogue_path(WRONG_LOCATION_DIALOGUE_PATH)

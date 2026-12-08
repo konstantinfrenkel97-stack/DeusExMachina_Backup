@@ -1,0 +1,161 @@
+{
+	"campaign": {
+		"ask_a_god_hint_shown": false,
+		"available_gods": [
+			"res://Gods/Zeus/zeus.tres",
+			"res://Gods/Hades/Hades.tres",
+			"res://Gods/Chernobog/Chernobog.tres",
+			"res://Gods/Thor/thor.tres",
+			"res://Gods/Loki/Loki.tres"
+		],
+		"available_missions": [],
+		"battle_tutorial_intro_shown": false,
+		"battle_tutorial_targeting_shown": false,
+		"before_doors_played": false,
+		"before_first_battle_played": true,
+		"completed_missions": [
+			"res://Missions/First_battle.tres"
+		],
+		"currencies": {
+			"res://Essence/essence_chaos.tres": 0,
+			"res://Essence/essence_death.tres": 0,
+			"res://Essence/essence_nature.tres": 0,
+			"res://Essence/essence_power.tres": 0,
+			"res://Essence/essence_strength.tres": 0,
+			"res://Essence/thoughts.tres": 1700
+		},
+		"defeated_nemeses": [],
+		"first_battle_completed": true,
+		"forgetting_tutorial_god_path": "",
+		"forgetting_tutorial_stage": 0,
+		"god_creation_hint_shown": true,
+		"library_max_fantasy_bonus": 0,
+		"opened_locations": [],
+		"pages": 1,
+		"pending_nemesis_buffs": [],
+		"pending_nemesis_enemy_effects": [],
+		"permanent_enemy_accuracy_debuffs": {
+
+		},
+		"permanent_god_buffs": {
+
+		},
+		"permanent_god_crit_bonus": {
+
+		},
+		"permanent_god_max_hp_bonus": {
+
+		},
+		"read_dialogue_choices": {
+
+		},
+		"room_hints_shown": false,
+		"spell_upgrade_levels": {
+
+		},
+		"story_flags": {
+
+		},
+		"treasury": [],
+		"visited_locations": []
+	},
+	"gods": {
+		"res://Gods/Chernobog/Chernobog.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_strength.tres",
+				"res://Essence/essence_death.tres"
+			],
+			"current_hp": 132,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.0,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Hades/Hades.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_power.tres",
+				"res://Essence/essence_death.tres"
+			],
+			"current_hp": -1,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.0,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Loki/Loki.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_chaos.tres"
+			],
+			"current_hp": 85,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.0,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Thor/thor.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_strength.tres",
+				"res://Essence/essence_nature.tres"
+			],
+			"current_hp": 130,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.0,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Zeus/zeus.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_power.tres",
+				"res://Essence/essence_nature.tres"
+			],
+			"current_hp": 65,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.0,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		}
+	},
+	"mission": {
+		"current_mission_path": "",
+		"granted_rewards": [],
+		"hero_majesty": {
+
+		},
+		"is_mission_battle": false,
+		"mission_dead_heroes": [],
+		"mission_heroes": [
+			"",
+			"",
+			"",
+			""
+		],
+		"mission_heroes_set": false
+	},
+	"timestamp": "2026-12-07 11:14:27",
+	"version": 4
+}

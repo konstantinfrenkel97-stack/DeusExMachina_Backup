@@ -139,10 +139,10 @@ func _battle(c: Dictionary) -> Array:
 	for g in heroes: CampaignState.add_god(g)
 	var hs: Array[String] = []
 	for g in heroes: hs.append(g)
-	CombatManager.selected_heroes = hs
+	CombatManager.battle.heroes = hs
 	var es: Array[String] = ["", "", "", ""]
 	for i in enemies.size(): es[i] = enemies[i]
-	CombatManager.selected_enemies = es
+	CombatManager.battle.enemies = es
 	# Сид — в момент входа сцены боя в дерево (до её _ready): старт боя (порядок ходов,
 	# случайные пассивки) не зависит от того, сколько кадров прошло до загрузки.
 	# Сразу после _ready боя — стоп: ход ИИ (по таймеру) не должен успеть сработать до

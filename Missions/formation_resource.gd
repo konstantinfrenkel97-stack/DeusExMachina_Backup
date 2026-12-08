@@ -27,7 +27,7 @@ func get_enemies() -> Array:
 	return [pos1, pos2, pos3, pos4]
 
 ## Возвращает массив путей (res://...) к ресурсам врагов по 4 позициям.
-## Формат совпадает с CombatManager.selected_enemies (Array[String], "" = пусто).
+## Формат совпадает с CombatManager.battle.enemies (Array[String], "" = пусто).
 func get_enemy_paths() -> Array[String]:
 	var paths: Array[String] = ["", "", "", ""]
 	var slots = [pos1, pos2, pos3, pos4]

@@ -54,10 +54,10 @@ func _run():
 	for g in HEROES: CampaignState.add_god(g)
 	var hs: Array[String] = []
 	for g in HEROES: hs.append(g)
-	CombatManager.selected_heroes = hs
+	CombatManager.battle.heroes = hs
 	var G := "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres"
 	var es: Array[String] = [G, G, G, G]
-	CombatManager.selected_enemies = es
+	CombatManager.battle.enemies = es
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 8000:

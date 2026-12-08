@@ -25,7 +25,7 @@ static func describe_effect(effect: String, val: int) -> String:
 		"enemy_push_back": return "Отталкивает врага назад на %d" % val
 		"enemy_periodic_damage": return "Периодический урон врагу: %d/ход" % val
 		"crit_stun": return "При критическом ударе оглушает цель"
-		"ally_pull_porward": return "Притягивает союзника вперёд на %d" % val
+		"ally_pull_forward": return "Притягивает союзника вперёд на %d" % val
 		"target_periodic_damage": return "Периодический урон цели: %d/ход" % val
 		"ally_buff_evasion": return "+%d к уклонению союзнику" % val
 		"asura_streak_debuff": return "-%d к удаче цели" % val

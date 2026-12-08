@@ -123,7 +123,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		_scene._field.apply_shift_effect(mover, val, _state.is_player_hero(mover))
 		return "%s отталкивается назад: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
-	elif effect.ends_with("pull_forward") or effect.ends_with("pull_porward"):
+	elif effect.ends_with("pull_forward"):
 		var mover = attacker if effect.begins_with("self_") else target
 		if mover.is_immovable():
 			return "%s: невозможно сдвинуть!" % mover.unit_name

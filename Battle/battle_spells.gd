@@ -16,9 +16,9 @@ func _init(owner_scene: BattleScene) -> void:
 
 func _sort_spells_for_battle_ui() -> void:
 	_state.available_spells.sort_custom(func(a: SpellResource, b: SpellResource) -> bool:
-		if a.spell_name == "Ром" and b.spell_name != "Ром":
+		if GameIds.is_spell(a, GameIds.RUM_SPELL) and not GameIds.is_spell(b, GameIds.RUM_SPELL):
 			return true
-		if b.spell_name == "Ром" and a.spell_name != "Ром":
+		if GameIds.is_spell(b, GameIds.RUM_SPELL) and not GameIds.is_spell(a, GameIds.RUM_SPELL):
 			return false
 		return a.resource_path < b.resource_path
 	)
@@ -72,6 +72,7 @@ func _apply_spell_upgrade_discount(spell: SpellResource) -> SpellResource:
 	if data.is_empty():
 		return spell
 	var upgraded := spell.duplicate() as SpellResource
+	upgraded.origin_path = spell.get_source_path()
 	upgraded.fantasy_cost = int(data.get("fantasy_cost", upgraded.fantasy_cost))
 	upgraded.description = str(data.get("description", upgraded.description))
 	if data.has("effect_types"):
@@ -142,7 +143,7 @@ func _setup_spell_panel():
 		_set_spell_button_content(btn, spell, cost, false)
 		btn.tooltip_text = "%s\nСтоимость: %d фантазии\nТип цели: %s" % [spell.get_display_description(), cost, DataTables.get_target_type_name(spell.target_type)]
 		btn.pressed.connect(on_spell_clicked.bind(i))
-		if spell.spell_name == "Ром":
+		if GameIds.is_spell(spell, GameIds.RUM_SPELL):
 			rum_column.add_child(btn)
 		else:
 			spell_grid.add_child(btn)
@@ -161,7 +162,7 @@ func _setup_spell_panel():
 	var columns := 4
 	var has_rum := false
 	for spell in _state.available_spells:
-		if spell.spell_name == "Ром":
+		if GameIds.is_spell(spell, GameIds.RUM_SPELL):
 			has_rum = true
 			break
 	var grid_count := _state.available_spells.size() - (1 if has_rum else 0)
@@ -335,7 +336,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				_scene.effects.check_pegasus_ally_buff(target)
 	
 	# Матрос: пассивка sailor_rum_heal — восстанавливает 10% HP при получении заклинания «Ром»
-	if spell.spell_name == "Ром" and target.special_effect_type == "sailor_rum_heal":
+	if GameIds.is_spell(spell, GameIds.RUM_SPELL) and target.special_effect_type == "sailor_rum_heal":
 		var heal_amount = int(target.max_hp * 0.10)
 		if heal_amount > 0:
 			var hp_before = target.current_hp

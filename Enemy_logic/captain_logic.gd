@@ -62,7 +62,7 @@ static func _has_ally_accuracy_debuff(allies: Array) -> bool:
 static func _has_rum_effect(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
 		var src = Combatant._effect_get(eff, "source_ability", "")
-		if src == "Ром":
+		if src == GameIds.rum_spell_name():
 			return true
 	return false
 

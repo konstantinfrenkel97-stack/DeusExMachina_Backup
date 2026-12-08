@@ -16,14 +16,14 @@ func _init(owner_scene: BattleScene) -> void:
 
 ## Применяет модификаторы боя миссии (HP%, заряды пассивки, баффы) к врагам и героям.
 func apply_pending_mission_modifiers() -> void:
-	_apply_modifier_list(CombatManager.pending_enemy_modifiers, _state.enemies_team)
-	_apply_modifier_list(CombatManager.pending_hero_modifiers, _state.heroes_team)
+	_apply_modifier_list(CombatManager.battle.enemy_modifiers, _state.enemies_team)
+	_apply_modifier_list(CombatManager.battle.hero_modifiers, _state.heroes_team)
 	_apply_pending_mission_party_effects()
 	_apply_pending_nemesis_buffs()
 	_apply_pending_nemesis_enemy_effects()
 	_apply_battle_start_item_effects()
-	_state.rum_spell_whole_team_active = CombatManager.pending_rum_spell_whole_team
-	CombatManager.pending_rum_spell_whole_team = false
+	_state.rum_spell_whole_team_active = CombatManager.battle.rum_spell_whole_team
+	CombatManager.battle.rum_spell_whole_team = false
 	# Иммунитеты локаций (единая очередь, см. CombatManager.pending_location_immunities).
 	# "desert"/"hell"/"island" расходуются целиком в начале КАЖДОГО следующего боя,
 	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
@@ -37,8 +37,8 @@ func apply_pending_mission_modifiers() -> void:
 		if _tag == "helheim_fog":
 			_kept_immunities.append(_tag)
 	CombatManager.pending_location_immunities = _kept_immunities
-	CombatManager.pending_enemy_modifiers = []
-	CombatManager.pending_hero_modifiers = []
+	CombatManager.battle.enemy_modifiers = []
+	CombatManager.battle.hero_modifiers = []
 
 ## Немезис: если этот бой — против ближайшего непобеждённого немезида выбранной
 ## локации, применяет все отложенные баффы (CampaignState.pending_nemesis_buffs),
@@ -163,17 +163,17 @@ func _apply_battle_start_item_effects() -> void:
 			hero.active_effects.append({"stat": "damage", "value": 20, "duration": 1, "effect_id": "druidic_potion_of_strength", "source_ability": "Друидическое зелье силы"})
 
 func _apply_pending_mission_party_effects() -> void:
-	var fantasy_delta: int = int(CombatManager.pending_mission_fantasy_delta)
+	var fantasy_delta: int = int(CombatManager.battle.fantasy_delta)
 	if fantasy_delta != 0:
 		_state.current_fantasy = clampi(_state.current_fantasy + fantasy_delta, 0, _state.max_fantasy)
-	for buff in CombatManager.pending_mission_hero_buffs:
+	for buff in CombatManager.battle.hero_buffs:
 		if buff == null:
 			continue
 		for unit_value in _state.heroes_team:
 			var hero: Combatant = unit_value as Combatant
 			if hero != null and hero.current_hp > 0:
 				_apply_mission_buff(buff, hero)
-	for buff in CombatManager.pending_mission_enemy_buffs:
+	for buff in CombatManager.battle.enemy_buffs:
 		if buff == null:
 			continue
 		for unit_value in _state.enemies_team:
@@ -216,13 +216,13 @@ func _apply_pending_mission_party_effects() -> void:
 		for buff in (permanent_buffs_raw if permanent_buffs_raw is Array else []):
 			if buff != null:
 				_apply_mission_buff(buff, permanent_hero)
-	CombatManager.pending_mission_fantasy_delta = 0
-	CombatManager.pending_mission_hero_buffs = []
-	CombatManager.pending_mission_enemy_buffs = []
-	CombatManager.pending_mission_target_effects = []
+	CombatManager.battle.fantasy_delta = 0
+	CombatManager.battle.hero_buffs = []
+	CombatManager.battle.enemy_buffs = []
+	CombatManager.battle.target_effects = []
 
 func _apply_pending_mission_target_effects() -> void:
-	for effect_value in CombatManager.pending_mission_target_effects:
+	for effect_value in CombatManager.battle.target_effects:
 		if not (effect_value is Dictionary):
 			continue
 		var effect: Dictionary = effect_value
@@ -334,7 +334,7 @@ func _apply_mission_buff(b, unit: Combatant) -> void:
 func spawn_teams_from_resources():
 	# Загружаем героев
 	for i in range(4):
-		var hero_path = CombatManager.selected_heroes[i]
+		var hero_path = CombatManager.battle.heroes[i]
 		if hero_path != "":
 			var res = CampaignState.load_character_resource(hero_path)
 			var hero = Combatant.new(res)
@@ -364,7 +364,7 @@ func spawn_teams_from_resources():
 
 	# Загружаем врагов
 	for i in range(4):
-		var enemy_path = CombatManager.selected_enemies[i]
+		var enemy_path = CombatManager.battle.enemies[i]
 		if enemy_path != "":
 			var res = load(enemy_path) as CharacterResource
 			var enemy = Combatant.new(res)

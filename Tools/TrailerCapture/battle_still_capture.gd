@@ -48,8 +48,8 @@ func _ready() -> void:
 
 	var shot: Dictionary = SHOTS[_shot_name()]
 	CombatManager.clear_selection()
-	CombatManager.selected_heroes.assign(shot.heroes)
-	CombatManager.selected_enemies.assign(shot.enemies)
+	CombatManager.battle.heroes.assign(shot.heroes)
+	CombatManager.battle.enemies.assign(shot.enemies)
 	CombatManager.selected_background = shot.background
 	CombatManager.selected_location_id = shot.location_id
 	CombatManager.selected_location_name = shot.location_name

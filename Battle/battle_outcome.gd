@@ -83,7 +83,7 @@ func end_battle(victory: bool = false) -> void:
 		)
 
 ## Все боги отряда этого боя по пути .tres: и живые (heroes_team), и павшие (_hero_graveyard).
-## heroes_team НЕЛЬЗЯ сопоставлять с CombatManager.selected_heroes по индексу: погибшие из него
+## heroes_team НЕЛЬЗЯ сопоставлять с CombatManager.battle.heroes по индексу: погибшие из него
 ## убираются (_compact_team), живые сдвигаются вперёд и меняются местами (толчки, рывки), на
 ## освободившиеся клетки встают призванные юниты (Валун) — иначе HP/величие одного бога
 ## записывались другому, а павшие не получали забвения.
@@ -94,7 +94,7 @@ func _battle_heroes_by_path() -> Dictionary:
 		if hero == null or hero.is_enemy:
 			continue
 		var hero_path: String = hero.source_resource_path.strip_edges()
-		if hero_path == "" or not CombatManager.selected_heroes.has(hero_path):
+		if hero_path == "" or not CombatManager.battle.heroes.has(hero_path):
 			continue
 		out[hero_path] = hero
 	return out
@@ -138,21 +138,21 @@ func _return_to_mission_after_battle() -> void:
 ## только при победе (вызывается из _return_to_mission_after_battle), до перехода на next_scene.
 ## Отдельная функция — чтобы её можно было проверить без реального перехода на сцену миссии.
 func _apply_post_battle_outcome_effects() -> void:
-	if CombatManager.pending_zero_hero_majesty_after_battle:
-		for hero_path_value in CombatManager.selected_heroes:
+	if CombatManager.battle.zero_hero_majesty_after:
+		for hero_path_value in CombatManager.battle.heroes:
 			var hero_path: String = str(hero_path_value).strip_edges()
 			if hero_path != "":
 				MissionState.set_hero_majesty(hero_path, 0)
-		CombatManager.pending_zero_hero_majesty_after_battle = false
-	if CombatManager.pending_restore_hero_hp_after_battle:
-		for hero_path_value in CombatManager.selected_heroes:
+		CombatManager.battle.zero_hero_majesty_after = false
+	if CombatManager.battle.restore_hero_hp_after:
+		for hero_path_value in CombatManager.battle.heroes:
 			var hero_path: String = str(hero_path_value).strip_edges()
 			if hero_path == "" or CampaignState.is_god_dead(hero_path):
 				continue
-			if CombatManager.hero_hp_snapshot_before_battle.has(hero_path):
-				CampaignState.set_god_current_hp(hero_path, int(CombatManager.hero_hp_snapshot_before_battle[hero_path]))
-		CombatManager.pending_restore_hero_hp_after_battle = false
-		CombatManager.hero_hp_snapshot_before_battle = {}
+			if CombatManager.battle.hero_hp_snapshot.has(hero_path):
+				CampaignState.set_god_current_hp(hero_path, int(CombatManager.battle.hero_hp_snapshot[hero_path]))
+		CombatManager.battle.restore_hero_hp_after = false
+		CombatManager.battle.hero_hp_snapshot = {}
 
 ## Поражение в бою миссии: дальше сцены миссии не идут, независимо от того, был ли
 ## у боя next_scene_after_battle — экран поражения/наград/статистики покажет
@@ -169,9 +169,9 @@ func _return_to_mission_after_defeat() -> void:
 ## проверить без реального перехода на сцену миссии.
 func _clear_post_battle_outcome_effects() -> void:
 	MissionState.next_scene_after_battle = null
-	CombatManager.pending_zero_hero_majesty_after_battle = false
-	CombatManager.pending_restore_hero_hp_after_battle = false
-	CombatManager.hero_hp_snapshot_before_battle = {}
+	CombatManager.battle.zero_hero_majesty_after = false
+	CombatManager.battle.restore_hero_hp_after = false
+	CombatManager.battle.hero_hp_snapshot = {}
 
 ## Начисляет ровно 2 полных уровня забвения каждому богу, погибшему в текущем
 ## бою миссии, и в ЛЮБОМ случае делает его недоступным до конца этой миссии

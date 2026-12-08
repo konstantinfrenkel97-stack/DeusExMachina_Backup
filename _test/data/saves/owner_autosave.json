@@ -1,0 +1,181 @@
+{
+	"campaign": {
+		"ask_a_god_hint_shown": true,
+		"available_gods": [
+			"res://Gods/Zeus/zeus.tres",
+			"res://Gods/Hades/Hades.tres",
+			"res://Gods/Chernobog/Chernobog.tres",
+			"res://Gods/Thor/thor.tres",
+			"res://Gods/Loki/Loki.tres"
+		],
+		"available_missions": [],
+		"battle_tutorial_intro_shown": false,
+		"battle_tutorial_targeting_shown": false,
+		"before_doors_played": true,
+		"before_first_battle_played": true,
+		"completed_missions": [
+			"res://Missions/First_battle.tres",
+			"res://Missions/Helheim/welcome_to_helheim_mission.tres"
+		],
+		"currencies": {
+			"res://Essence/essence_chaos.tres": 0,
+			"res://Essence/essence_death.tres": 1,
+			"res://Essence/essence_nature.tres": 0,
+			"res://Essence/essence_power.tres": 0,
+			"res://Essence/essence_strength.tres": 0,
+			"res://Essence/thoughts.tres": 3200
+		},
+		"defeated_nemeses": [],
+		"first_battle_completed": true,
+		"forgetting_tutorial_god_path": "",
+		"forgetting_tutorial_stage": 0,
+		"god_creation_hint_shown": true,
+		"library_max_fantasy_bonus": 0,
+		"opened_locations": [
+			"Хельхейм"
+		],
+		"pages": 2,
+		"pending_nemesis_buffs": [],
+		"pending_nemesis_enemy_effects": [],
+		"permanent_enemy_accuracy_debuffs": {
+
+		},
+		"permanent_god_buffs": {
+
+		},
+		"permanent_god_crit_bonus": {
+
+		},
+		"permanent_god_max_hp_bonus": {
+
+		},
+		"read_dialogue_choices": {
+			"loki_dialogue_1:c_back1": true,
+			"loki_dialogue_1:c_odin": true,
+			"loki_dialogue_1:c_thor": true,
+			"loki_dialogue_1:open_door": true
+		},
+		"room_hints_shown": true,
+		"spell_upgrade_levels": {
+
+		},
+		"story_flags": {
+
+		},
+		"treasury": [],
+		"visited_locations": []
+	},
+	"gods": {
+		"res://Gods/Chernobog/Chernobog.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_strength.tres",
+				"res://Essence/essence_death.tres"
+			],
+			"current_hp": 95,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.5,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Hades/Hades.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_power.tres",
+				"res://Essence/essence_death.tres"
+			],
+			"current_hp": -1,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.0,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Loki/Loki.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_chaos.tres"
+			],
+			"current_hp": 80,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.5,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Thor/thor.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_strength.tres",
+				"res://Essence/essence_nature.tres"
+			],
+			"current_hp": 101,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.5,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		},
+		"res://Gods/Zeus/zeus.tres": {
+			"creation_essence_paths": [
+				"res://Essence/essence_power.tres",
+				"res://Essence/essence_nature.tres"
+			],
+			"current_hp": 38,
+			"equipment_paths": [
+				"",
+				"",
+				""
+			],
+			"forgetting_level": 0.5,
+			"is_dead": false,
+			"level": 1,
+			"upgraded_abilities": []
+		}
+	},
+	"mission": {
+		"current_mission_path": "res://Missions/Helheim/welcome_to_helheim_mission.tres",
+		"granted_rewards": [
+			{
+				"amount": 1,
+				"kind": 1,
+				"resource_path": "res://Essence/essence_death.tres"
+			},
+			{
+				"amount": 800,
+				"kind": 3,
+				"resource_path": "res://Essence/thoughts.tres"
+			}
+		],
+		"hero_majesty": {
+			"res://Gods/Chernobog/Chernobog.tres": 50,
+			"res://Gods/Loki/Loki.tres": 70,
+			"res://Gods/Thor/thor.tres": 100,
+			"res://Gods/Zeus/zeus.tres": 100
+		},
+		"is_mission_battle": false,
+		"mission_dead_heroes": [],
+		"mission_heroes": [
+			"res://Gods/Thor/thor.tres",
+			"res://Gods/Chernobog/Chernobog.tres",
+			"res://Gods/Loki/Loki.tres",
+			"res://Gods/Zeus/zeus.tres"
+		],
+		"mission_heroes_set": true
+	},
+	"timestamp": "2026-12-07 13:19:50",
+	"version": 4
+}

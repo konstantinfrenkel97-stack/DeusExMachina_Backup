@@ -693,7 +693,7 @@ func _start_selected_mission() -> void:
 	CombatManager.reset_mission()
 	CombatManager.mission_heroes = _selected_heroes.duplicate()
 	CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = _selected_heroes.duplicate()
+	CombatManager.battle.heroes = _selected_heroes.duplicate()
 	if not MissionState.start_mission(mission, _selected_heroes):
 		return
 	get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")

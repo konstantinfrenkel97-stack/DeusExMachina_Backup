@@ -11,4 +11,4 @@ class_name EnemyBuffEffect
 func apply() -> void:
 	for buff in buffs:
 		if buff != null:
-			CombatManager.pending_mission_enemy_buffs.append(buff)
+			CombatManager.battle.enemy_buffs.append(buff)

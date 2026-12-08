@@ -17,7 +17,7 @@ func _run():
 	for g in SQUAD: sq.append(g); CampaignState.add_god(g)
 	CombatManager.reset_mission()
 	CombatManager.mission_heroes = sq.duplicate(); CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = sq.duplicate()
+	CombatManager.battle.heroes = sq.duplicate()
 	var mission: MissionResource = load(MISSION)
 	var clicked := false
 	var shot := 0

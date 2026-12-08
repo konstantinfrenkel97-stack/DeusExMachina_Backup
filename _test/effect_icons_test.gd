@@ -16,9 +16,9 @@ func _run():
 	CombatManager.reset_mission()
 	var heroes: Array[String] = ["res://Gods/Zeus/zeus.tres", "res://Gods/Thor/thor.tres", "res://Gods/Chernobog/Chernobog.tres", "res://Gods/Loki/Loki.tres"]
 	for g in heroes: CampaignState.add_god(g)
-	CombatManager.selected_heroes = heroes
+	CombatManager.battle.heroes = heroes
 	var es: Array[String] = ["res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "", ""]
-	CombatManager.selected_enemies = es
+	CombatManager.battle.enemies = es
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 8000:

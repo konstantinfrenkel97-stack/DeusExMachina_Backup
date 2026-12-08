@@ -16,7 +16,7 @@ class_name HeroHpDeltaEffect
 ##
 ## Ограничение (сознательное, см. Effects/README.md): flat_delta поддержан только при
 ## immediate=true. "Следующий бой" (immediate=false) идёт через CombatManager.
-## pending_mission_target_effects, а этот канал в battle_start.gd умеет только % от HP,
+## CombatManager.battle.target_effects, а этот канал в battle_start.gd умеет только % от HP,
 ## не фиксированные очки (так было и в legacy hero_hp_flat_delta — это ограничение движка,
 ## не этого класса).
 
@@ -43,7 +43,7 @@ func apply() -> void:
 	if percent_delta == 0:
 		return
 	for path in paths:
-		CombatManager.pending_mission_target_effects.append({
+		CombatManager.battle.target_effects.append({
 			"resource_path": path,
 			"current_hp_percent_delta": percent_delta,
 			"majesty_delta": 0,

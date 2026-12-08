@@ -109,7 +109,7 @@ func _handle_legacy(choice) -> void:
 	if formation != null or bool(_res_prop(choice, "launch_battle", false)):
 		MissionState.next_scene_after_battle = next_scene
 		if formation != null:
-			CombatManager.pending_formation_enemies = formation.get_enemy_paths()
+			CombatManager.battle.formation_enemies = formation.get_enemy_paths()
 		_apply_mission_location()
 		CombatManager.is_mission_battle = true
 		_prepare_legacy_direct_battle(formation)

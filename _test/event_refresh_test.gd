@@ -73,7 +73,7 @@ func _mission_open(path: String, scene_index: int = 0, scene_path: String = "") 
 	CombatManager.reset_mission()
 	CombatManager.mission_heroes = sq.duplicate()
 	CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = sq.duplicate()
+	CombatManager.battle.heroes = sq.duplicate()
 	if not MissionState.start_mission(load(path), sq):
 		_f("миссия %s не стартовала" % path); return null
 	var mission: MissionResource = load(path)
@@ -199,9 +199,9 @@ func _battle_open() -> Node:
 	CombatManager.reset_mission()
 	var heroes := _squad()
 	for g in heroes: CampaignState.add_god(g)
-	CombatManager.selected_heroes = heroes
+	CombatManager.battle.heroes = heroes
 	var es: Array[String] = ["res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "", ""]
-	CombatManager.selected_enemies = es
+	CombatManager.battle.enemies = es
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 8000:

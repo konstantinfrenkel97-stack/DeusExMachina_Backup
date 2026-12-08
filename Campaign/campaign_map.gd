@@ -206,16 +206,26 @@ func _campaign_section_at_position(position: Vector2) -> String:
 		return ""
 	return str(room["section"])
 
+## Комнаты храма (код-ревью п.12): имя комнаты — и подпись при наведении, и id раздела;
+## код сравнивает только с этими константами, а не со строками по месту.
+const SECTION_LIBRARY := "Бесконечная библиотека"
+const SECTION_MEMORY_WELL := "Колодец памяти"
+const SECTION_ALTAR := "Алтарь восхваления"
+const SECTION_GATES := "Ворота"
+const SECTION_CREATION_GARDEN := "Сад творения"
+const SECTION_DECORATION_HALLS := "Залы декораций"
+const SECTION_SCALES := "Весы переосмысления"
+
 ## Комнаты храма в порядке приоритета: section, маска подсветки, рамка для подписи
 ## (в долях фона). Индекс комнаты = номер в карте попаданий ROOMS_HITMAP_PATH.
 const ROOMS := [
-	{"section": "Бесконечная библиотека", "mask": "res://Background/Campaign_Hover_library.png", "rect": Rect2(0.008328, 0.079060, 0.137418, 0.758547)},
-	{"section": "Колодец памяти", "mask": "res://Background/Campaign_Hover_memory_well.png", "rect": Rect2(0.162403, 0.115385, 0.124331, 0.696581)},
-	{"section": "Алтарь восхваления", "mask": "res://Background/Campaign_Hover_altar.png", "rect": Rect2(0.297442, 0.129274, 0.114813, 0.736111)},
-	{"section": "Ворота", "mask": "res://Background/Campaign_Hover_gates.png", "rect": Rect2(0.377751, 0.049145, 0.249851, 0.949786)},
-	{"section": "Сад творения", "mask": "res://Background/Campaign_Hover_creation_garden.png", "rect": Rect2(0.584771, 0.137821, 0.132064, 0.727564)},
-	{"section": "Залы декораций", "mask": "res://Background/Campaign_Hover_decoration_halls.png", "rect": Rect2(0.713861, 0.119658, 0.124331, 0.682692)},
-	{"section": "Весы переосмысления", "mask": "res://Background/Campaign_Hover_scales.png", "rect": Rect2(0.855443, 0.084402, 0.135634, 0.754274)},
+	{"section": SECTION_LIBRARY, "mask": "res://Background/Campaign_Hover_library.png", "rect": Rect2(0.008328, 0.079060, 0.137418, 0.758547)},
+	{"section": SECTION_MEMORY_WELL, "mask": "res://Background/Campaign_Hover_memory_well.png", "rect": Rect2(0.162403, 0.115385, 0.124331, 0.696581)},
+	{"section": SECTION_ALTAR, "mask": "res://Background/Campaign_Hover_altar.png", "rect": Rect2(0.297442, 0.129274, 0.114813, 0.736111)},
+	{"section": SECTION_GATES, "mask": "res://Background/Campaign_Hover_gates.png", "rect": Rect2(0.377751, 0.049145, 0.249851, 0.949786)},
+	{"section": SECTION_CREATION_GARDEN, "mask": "res://Background/Campaign_Hover_creation_garden.png", "rect": Rect2(0.584771, 0.137821, 0.132064, 0.727564)},
+	{"section": SECTION_DECORATION_HALLS, "mask": "res://Background/Campaign_Hover_decoration_halls.png", "rect": Rect2(0.713861, 0.119658, 0.124331, 0.682692)},
+	{"section": SECTION_SCALES, "mask": "res://Background/Campaign_Hover_scales.png", "rect": Rect2(0.855443, 0.084402, 0.135634, 0.754274)},
 ]
 
 ## Карта попаданий по комнатам: картинка размером с фон (1681x935), в каждом пикселе —
@@ -316,12 +326,12 @@ func _update_campaign_hover(position: Vector2) -> void:
 ## открыта хотя бы одна дверь → обучение полностью пройдено, свободный режим навсегда.
 func _tutorial_locked_room_section() -> String:
 	if CampaignState.forgetting_tutorial_stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE:
-		return CampaignScreen.MEMORY_WELL_SECTION
+		return SECTION_MEMORY_WELL
 	if not CampaignState.opened_locations.is_empty():
 		return ""
 	if CampaignState.available_gods.size() < CampaignScreen.REQUIRED_GODS_FOR_FIRST_BATTLE:
-		return "Сад творения"
-	return "Ворота"
+		return SECTION_CREATION_GARDEN
+	return SECTION_GATES
 
 ## Как _tutorial_locked_room_section(), но для одной вещи — мигающей подсветки:
 ## как только показана подсказка "поговорите с богом", ворота перестают мигать
@@ -330,7 +340,7 @@ func _tutorial_locked_room_section() -> String:
 ## до тех пор, пока дверь не откроет бог.
 func _tutorial_highlighted_room_section() -> String:
 	var section := _tutorial_locked_room_section()
-	if section == "Ворота" and CampaignState.ask_a_god_hint_shown:
+	if section == SECTION_GATES and CampaignState.ask_a_god_hint_shown:
 		return ""
 	return section
 

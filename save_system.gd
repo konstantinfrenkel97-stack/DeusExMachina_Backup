@@ -4,7 +4,9 @@ extends Node
 ## Файлы сохранений хранятся в user://saves/.
 ##
 ## Сохраняемое состояние:
-##   • CampaignState: available_gods, treasury, available_missions, completed_missions
+##   • CampaignState: поля из CampaignState.SAVED_FIELDS (ростер, сокровищница, миссии,
+##     пройденные этапы и подсказки — milestones, локации, флаги сюжета и т.д.), валюты,
+##     страницы, постоянные баффы богов
 ##   • CombatManager: is_mission_battle, mission_heroes, mission_heroes_set,
 ##                    mission_dead_heroes
 ##   • MissionState: путь к текущей миссии (current_mission)
@@ -12,7 +14,13 @@ extends Node
 
 const SAVE_DIR := "user://saves/"
 const SAVE_EXTENSION := ".json"
-const SAVE_VERSION := 5
+## Запись идёт во временный файл «<слот>.json.tmp»; только когда он целиком записан и
+## читается как JSON, прежнее сохранение становится «<слот>.json.bak», а временный файл —
+## основным. Обрыв записи (вылет, выключение) портит только .tmp; если основной файл всё же
+## испорчен или пропал, загрузка берёт .bak.
+const TMP_SUFFIX := ".tmp"
+const BACKUP_SUFFIX := ".bak"
+const SAVE_VERSION := 6
 
 
 # ════════════════════════════════════════════════════════════
@@ -28,12 +36,38 @@ func save_game(slot_name: String) -> bool:
 		return false
 	var data := _collect_state()
 	var path := SAVE_DIR + safe_name + SAVE_EXTENSION
-	var file := FileAccess.open(path, FileAccess.WRITE)
+	return _write_atomic(path, JSON.stringify(data, "\t"))
+
+
+## Записывает text в path через временный файл; прежняя версия остаётся в path.bak.
+func _write_atomic(path: String, text: String) -> bool:
+	var tmp_path := path + TMP_SUFFIX
+	var bak_path := path + BACKUP_SUFFIX
+	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if file == null:
-		push_error("SaveSystem: не удалось открыть файл для записи: " + path)
+		push_error("SaveSystem: не удалось открыть файл для записи: " + tmp_path)
 		return false
-	file.store_string(JSON.stringify(data, "\t"))
+	file.store_string(text)
+	file.flush()
+	var write_error := file.get_error()
 	file.close()
+	# Проверка: временный файл целиком на диске и читается как JSON.
+	if write_error != OK or FileAccess.get_file_as_string(tmp_path) != text or JSON.parse_string(text) == null:
+		push_error("SaveSystem: запись сохранения не удалась (%s), прежнее сохранение не тронуто." % error_string(write_error))
+		DirAccess.remove_absolute(tmp_path)
+		return false
+	if FileAccess.file_exists(path):
+		if FileAccess.file_exists(bak_path):
+			DirAccess.remove_absolute(bak_path)
+		var bak_err := DirAccess.rename_absolute(path, bak_path)
+		if bak_err != OK:
+			push_error("SaveSystem: не удалось сохранить прежнюю версию в .bak: " + error_string(bak_err))
+			DirAccess.remove_absolute(tmp_path)
+			return false
+	var err := DirAccess.rename_absolute(tmp_path, path)
+	if err != OK:
+		push_error("SaveSystem: не удалось заменить сохранение: " + error_string(err))
+		return false
 	return true
 
 
@@ -54,20 +88,24 @@ func get_save_slots() -> Array:
 	var dir := DirAccess.open(SAVE_DIR)
 	if dir == null:
 		return result
-	dir.list_dir_begin()
-	var file_name := dir.get_next()
-	while file_name != "":
-		if not dir.current_is_dir() and file_name.ends_with(SAVE_EXTENSION):
-			var slot := file_name.get_basename()
-			var data: Variant = _read_save(slot)
-			if data is Dictionary:
-				result.append({
-					"slot": slot,
-					"timestamp": data.get("timestamp", "—"),
-					"gods_count": data.get("campaign", {}).get("available_gods", []).size()
-				})
-		file_name = dir.get_next()
-	dir.list_dir_end()
+	# Слот — по основному файлу или, если его нет (сбой между переименованиями), по .bak.
+	var slots: Array[String] = []
+	for file_name in dir.get_files():
+		var slot := ""
+		if file_name.ends_with(SAVE_EXTENSION):
+			slot = file_name.trim_suffix(SAVE_EXTENSION)
+		elif file_name.ends_with(SAVE_EXTENSION + BACKUP_SUFFIX):
+			slot = file_name.trim_suffix(SAVE_EXTENSION + BACKUP_SUFFIX)
+		if slot != "" and not slots.has(slot):
+			slots.append(slot)
+	for slot in slots:
+		var data: Variant = _read_save(slot)
+		if data is Dictionary:
+			result.append({
+				"slot": slot,
+				"timestamp": data.get("timestamp", "—"),
+				"gods_count": data.get("campaign", {}).get("available_gods", []).size()
+			})
 	result.sort_custom(func(a, b): return a["timestamp"] > b["timestamp"])
 	return result
 
@@ -80,8 +118,9 @@ func has_saves() -> bool:
 ## Удаляет сохранение.
 func delete_save(slot_name: String) -> void:
 	var path := SAVE_DIR + _sanitize_slot_name(slot_name) + SAVE_EXTENSION
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+	for p in [path, path + BACKUP_SUFFIX, path + TMP_SUFFIX]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
 
 
 # ════════════════════════════════════════════════════════════
@@ -94,38 +133,12 @@ func _collect_state() -> Dictionary:
 	data["version"] = SAVE_VERSION
 	data["timestamp"] = Time.get_datetime_string_from_system(false, true)
 
-	# — Кампания —
-	data["campaign"] = {
-		"available_gods": CampaignState.available_gods.duplicate(),
-		"treasury": CampaignState.treasury.duplicate(),
-		"available_missions": CampaignState.available_missions.duplicate(),
-		"completed_missions": CampaignState.completed_missions.duplicate(),
-		"currencies": CampaignState.collect_currency_amounts(),
-		"pages": CampaignState.get_pages(),
-		"before_first_battle_played": CampaignState.before_first_battle_played,
-		"first_battle_completed": CampaignState.first_battle_completed,
-		"before_doors_played": CampaignState.before_doors_played,
-		"opened_locations": CampaignState.opened_locations.duplicate(),
-		"battle_tutorial_intro_shown": CampaignState.battle_tutorial_intro_shown,
-		"battle_tutorial_targeting_shown": CampaignState.battle_tutorial_targeting_shown,
-		"room_hints_shown": CampaignState.room_hints_shown,
-		"god_creation_hint_shown": CampaignState.god_creation_hint_shown,
-		"ask_a_god_hint_shown": CampaignState.ask_a_god_hint_shown,
-		"forgetting_tutorial_stage": CampaignState.forgetting_tutorial_stage,
-		"forgetting_tutorial_god_path": CampaignState.forgetting_tutorial_god_path,
-		"visited_locations": CampaignState.visited_locations.duplicate(),
-		"defeated_nemeses": CampaignState.defeated_nemeses.duplicate(),
-		"pending_nemesis_buffs": CampaignState.pending_nemesis_buffs.duplicate(true),
-		"pending_nemesis_enemy_effects": CampaignState.pending_nemesis_enemy_effects.duplicate(true),
-		"library_max_fantasy_bonus": CampaignState.library_max_fantasy_bonus,
-		"spell_upgrade_levels": CampaignState.spell_upgrade_levels.duplicate(),
-		"permanent_enemy_accuracy_debuffs": CampaignState.permanent_enemy_accuracy_debuffs.duplicate(),
-		"permanent_god_crit_bonus": CampaignState.permanent_god_crit_bonus.duplicate(),
-		"permanent_god_max_hp_bonus": CampaignState.permanent_god_max_hp_bonus.duplicate(),
-		"permanent_god_buffs": _serialize_permanent_god_buffs(CampaignState.permanent_god_buffs),
-		"story_flags": CampaignState.story_flags.duplicate(),
-		"read_dialogue_choices": CampaignState.read_dialogue_choices.duplicate(),
-	}
+	# — Кампания: простые поля по списку CampaignState.SAVED_FIELDS + особые —
+	var campaign := CampaignState.saved_fields_to_dict()
+	campaign["currencies"] = CampaignState.collect_currency_amounts()
+	campaign["pages"] = CampaignState.get_pages()
+	campaign["permanent_god_buffs"] = _serialize_permanent_god_buffs(CampaignState.permanent_god_buffs)
+	data["campaign"] = campaign
 
 	# — Состояние миссии (CombatManager) —
 	data["mission"] = {
@@ -155,43 +168,10 @@ func _apply_state(data: Dictionary) -> void:
 	CampaignState.reset_currency_amounts()
 	# — Кампания —
 	var campaign: Dictionary = data.get("campaign", {})
-	CampaignState.available_gods = _to_string_array(campaign.get("available_gods", []))
-	CampaignState.treasury = _to_string_array(campaign.get("treasury", []))
-	CampaignState.available_missions = _to_string_array(campaign.get("available_missions", []))
-	CampaignState.completed_missions = _to_string_array(campaign.get("completed_missions", []))
+	CampaignState.saved_fields_from_dict(campaign)
 	CampaignState.apply_currency_amounts(campaign.get("currencies", {}))
 	CampaignState.set_pages(int(campaign.get("pages", 0)))
-	CampaignState.before_first_battle_played = bool(campaign.get("before_first_battle_played", false))
-	CampaignState.first_battle_completed = bool(campaign.get("first_battle_completed", false))
-	CampaignState.before_doors_played = bool(campaign.get("before_doors_played", false))
-	CampaignState.opened_locations = _to_string_array(campaign.get("opened_locations", []))
-	CampaignState.battle_tutorial_intro_shown = bool(campaign.get("battle_tutorial_intro_shown", false))
-	CampaignState.battle_tutorial_targeting_shown = bool(campaign.get("battle_tutorial_targeting_shown", false))
-	CampaignState.room_hints_shown = bool(campaign.get("room_hints_shown", false))
-	CampaignState.god_creation_hint_shown = bool(campaign.get("god_creation_hint_shown", false))
-	CampaignState.ask_a_god_hint_shown = bool(campaign.get("ask_a_god_hint_shown", false))
-	CampaignState.forgetting_tutorial_stage = int(campaign.get("forgetting_tutorial_stage", CampaignState.FORGETTING_TUTORIAL_NONE))
-	CampaignState.forgetting_tutorial_god_path = str(campaign.get("forgetting_tutorial_god_path", ""))
-	CampaignState.visited_locations = _to_string_array(campaign.get("visited_locations", []))
-	CampaignState.defeated_nemeses = _to_string_array(campaign.get("defeated_nemeses", []))
-	var loaded_nemesis_buffs: Variant = campaign.get("pending_nemesis_buffs", [])
-	CampaignState.pending_nemesis_buffs = (loaded_nemesis_buffs as Array) if loaded_nemesis_buffs is Array else []
-	var loaded_nemesis_enemy_effects: Variant = campaign.get("pending_nemesis_enemy_effects", [])
-	CampaignState.pending_nemesis_enemy_effects = (loaded_nemesis_enemy_effects as Array) if loaded_nemesis_enemy_effects is Array else []
-	CampaignState.library_max_fantasy_bonus = int(campaign.get("library_max_fantasy_bonus", 0))
-	var loaded_spell_upgrades: Variant = campaign.get("spell_upgrade_levels", {})
-	CampaignState.spell_upgrade_levels = (loaded_spell_upgrades as Dictionary) if loaded_spell_upgrades is Dictionary else {}
-	var loaded_enemy_debuffs: Variant = campaign.get("permanent_enemy_accuracy_debuffs", {})
-	CampaignState.permanent_enemy_accuracy_debuffs = (loaded_enemy_debuffs as Dictionary) if loaded_enemy_debuffs is Dictionary else {}
-	var loaded_god_crit_bonus: Variant = campaign.get("permanent_god_crit_bonus", {})
-	CampaignState.permanent_god_crit_bonus = (loaded_god_crit_bonus as Dictionary) if loaded_god_crit_bonus is Dictionary else {}
-	var loaded_god_max_hp_bonus: Variant = campaign.get("permanent_god_max_hp_bonus", {})
-	CampaignState.permanent_god_max_hp_bonus = (loaded_god_max_hp_bonus as Dictionary) if loaded_god_max_hp_bonus is Dictionary else {}
 	CampaignState.permanent_god_buffs = _deserialize_permanent_god_buffs(campaign.get("permanent_god_buffs", {}))
-	var loaded_story_flags: Variant = campaign.get("story_flags", {})
-	CampaignState.story_flags = (loaded_story_flags as Dictionary) if loaded_story_flags is Dictionary else {}
-	var loaded_read_dialogue_choices: Variant = campaign.get("read_dialogue_choices", {})
-	CampaignState.read_dialogue_choices = (loaded_read_dialogue_choices as Dictionary) if loaded_read_dialogue_choices is Dictionary else {}
 
 	# — Состояние миссии —
 	var mission: Dictionary = data.get("mission", {})
@@ -221,9 +201,18 @@ func _apply_state(data: Dictionary) -> void:
 	CampaignState.apply_god_states(gods_state)
 
 
-## Читает и парсит файл сохранения.
+## Читает и парсит файл сохранения; если основной файл пропал или испорчен — его .bak.
 func _read_save(slot_name: String) -> Variant:
 	var path := SAVE_DIR + slot_name + SAVE_EXTENSION
+	var data: Variant = _read_save_file(path)
+	if data == null:
+		data = _read_save_file(path + BACKUP_SUFFIX)
+		if data != null:
+			push_warning("SaveSystem: сохранение «%s» повреждено или отсутствует — загружена предыдущая версия (.bak)." % slot_name)
+	return data
+
+
+func _read_save_file(path: String) -> Variant:
 	if not FileAccess.file_exists(path):
 		return null
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -336,6 +325,17 @@ func _migrate_save_data(data: Variant) -> Variant:
 		# Сохранения хранят res://-пути богов/миссий/предметов — переводим их на новые.
 		normalized["version"] = 5
 		normalized = _rewrite_moved_paths(normalized)
+	if version < 6:
+		# Код-ревью п.11: восемь bool-флагов сюжета/подсказок → множество milestones.
+		normalized["version"] = 6
+		var campaign6: Dictionary = normalized.get("campaign", {})
+		var ids: Array = []
+		for id in CampaignState.MILESTONES:
+			if bool(campaign6.get(id, false)):
+				ids.append(id)
+			campaign6.erase(id)
+		campaign6["milestones"] = ids
+		normalized["campaign"] = campaign6
 	return normalized
 
 

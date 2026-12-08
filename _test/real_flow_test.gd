@@ -96,7 +96,7 @@ func _new_campaign(scene_path: String) -> void:
 	CombatManager.reset_mission()
 	CombatManager.mission_heroes = heroes.duplicate()
 	CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = heroes.duplicate()
+	CombatManager.battle.heroes = heroes.duplicate()
 	var dir := scene_path.get_base_dir().get_file()
 	var mission: MissionResource = load(MISSION_BY_DIR.get(dir, MISSION_BY_DIR["Scenes"]))
 	if mission == null or not MissionState.start_mission(mission, heroes):
@@ -166,15 +166,15 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 	# ---- бой
 	if outcome.get("battle") != null and not bool(outcome.get("end_mission_as_failure")):
 		var per := {}
-		var team_n: int = CombatManager.pending_mission_hero_buffs.size() + CombatManager.mission_team_buffs.size()
+		var team_n: int = CombatManager.battle.hero_buffs.size() + CombatManager.mission_team_buffs.size()
 		for g in SQUAD:
 			if CampaignState.get_god_current_hp(g) > 0: per[g] = team_n
-		for e in CombatManager.pending_mission_target_effects + CombatManager.mission_target_buffs:
+		for e in CombatManager.battle.target_effects + CombatManager.mission_target_buffs:
 			if per.has(e["resource_path"]): per[e["resource_path"]] += (e.get("buffs", []) as Array).size()
 		for g in CampaignState.permanent_god_buffs.keys():
 			if per.has(g): per[g] += (CampaignState.permanent_god_buffs[g] as Array).size()
 		# модификаторы боя самой сцены (UnitModifier.buffs) тоже накладываются как «Заклинание»
-		for m in CombatManager.pending_hero_modifiers:
+		for m in CombatManager.battle.hero_modifiers:
 			if m == null: continue
 			var nb: int = (m.buffs as Array).size()
 			if int(m.target_position) <= 0:
@@ -202,8 +202,8 @@ func _snapshot() -> Dictionary:
 	for p in _all_currency_paths(): cur[p] = CampaignState.get_currency_amount(p)
 	return {"hp": hp, "maj": maj, "treasury": CampaignState.treasury.duplicate(), "gods": CampaignState.available_gods.duplicate(),
 		"cur": cur, "imm": CombatManager.pending_location_immunities.duplicate(),
-		"q_team": CombatManager.pending_mission_hero_buffs.size(), "q_team_end": CombatManager.mission_team_buffs.size(),
-		"q_enemy": CombatManager.pending_mission_enemy_buffs.size(), "q_target": CombatManager.pending_mission_target_effects.duplicate(true),
+		"q_team": CombatManager.battle.hero_buffs.size(), "q_team_end": CombatManager.mission_team_buffs.size(),
+		"q_enemy": CombatManager.battle.enemy_buffs.size(), "q_target": CombatManager.battle.target_effects.duplicate(true),
 		"q_target_end": CombatManager.mission_target_buffs.duplicate(true), "perm": CampaignState.permanent_god_buffs.duplicate(true)}
 
 var _god_cache: Array = []
@@ -318,11 +318,11 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 		if MissionState.get_hero_majesty(g) != int(exp_maj[g]): _f("%s: величие %s = %d, ожидалось %d" % [tag, g.get_file(), MissionState.get_hero_majesty(g), int(exp_maj[g])])
 	# очереди
 	var rest_extra := 1 if int(o.get("rest_counter_delta")) > 0 else 0
-	var d_team: int = CombatManager.pending_mission_hero_buffs.size() - int(pre.q_team)
+	var d_team: int = CombatManager.battle.hero_buffs.size() - int(pre.q_team)
 	if d_team != team_once and d_team != team_once + rest_extra: _f("%s: баффы отряду на бой %d, ожидалось %d" % [tag, d_team, team_once])
 	if CombatManager.mission_team_buffs.size() - int(pre.q_team_end) != team_end: _f("%s: баффы отряду до конца миссии %d, ожидалось %d" % [tag, CombatManager.mission_team_buffs.size() - int(pre.q_team_end), team_end])
-	if CombatManager.pending_mission_enemy_buffs.size() - int(pre.q_enemy) != enemy: _f("%s: баффы врагам %d, ожидалось %d" % [tag, CombatManager.pending_mission_enemy_buffs.size() - int(pre.q_enemy), enemy])
-	var got_once := _per_path(CombatManager.pending_mission_target_effects, pre.q_target)
+	if CombatManager.battle.enemy_buffs.size() - int(pre.q_enemy) != enemy: _f("%s: баффы врагам %d, ожидалось %d" % [tag, CombatManager.battle.enemy_buffs.size() - int(pre.q_enemy), enemy])
+	var got_once := _per_path(CombatManager.battle.target_effects, pre.q_target)
 	var got_end := _per_path(CombatManager.mission_target_buffs, pre.q_target_end)
 	var rnd_seen := 0
 	for g in got_once.keys(): rnd_seen += int(got_once[g]) - int(tgt_once.get(g, 0))
@@ -331,7 +331,7 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 	for g in perm.keys():
 		var had: int = (pre.perm.get(g, []) as Array).size()
 		if (CampaignState.permanent_god_buffs.get(g, []) as Array).size() - had != int(perm[g]): _f("%s: постоянные баффы %s" % [tag, g.get_file()])
-	return {"enemy": CombatManager.pending_mission_enemy_buffs.size()}
+	return {"enemy": CombatManager.battle.enemy_buffs.size()}
 
 func _per_path(now: Array, before: Array) -> Dictionary:
 	var r := {}
@@ -365,7 +365,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 				hb[k] = int(hb.get(k, 0)) + 1
 	print("BATTLE %s | enemies=%s | hero_mission_buffs=%s" % [tag, en, hb])
 	# очереди одноразовых баффов должны быть израсходованы стартом боя
-	if not CombatManager.pending_mission_hero_buffs.is_empty() or not CombatManager.pending_mission_enemy_buffs.is_empty() or not CombatManager.pending_mission_target_effects.is_empty():
+	if not CombatManager.battle.hero_buffs.is_empty() or not CombatManager.battle.enemy_buffs.is_empty() or not CombatManager.battle.target_effects.is_empty():
 		_f(tag + ": очереди «на следующий бой» не израсходованы при старте боя")
 	for t in ["desert", "hell", "island"]:
 		if CombatManager.pending_location_immunities.has(t): _f(tag + ": иммунитет " + t + " не израсходован при старте боя")

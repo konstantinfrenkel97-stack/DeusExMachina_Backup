@@ -23,9 +23,17 @@ static func wait(node: Node, seconds: float) -> void:
 		return
 	if Engine.has_meta(DETERMINISTIC_META):
 		for i in maxi(1, ceili(seconds * 60.0)):
+			if not _in_tree(node):
+				return
 			await node.get_tree().process_frame
 		return
 	var start := Time.get_ticks_msec()
 	var target_ms := int(seconds * 1000.0)
 	while Time.get_ticks_msec() - start < target_ms:
+		# Сцену сменили посреди паузы (конец боя, выход в меню) — ждать больше нечего.
+		if not _in_tree(node):
+			return
 		await node.get_tree().process_frame
+
+static func _in_tree(node: Node) -> bool:
+	return is_instance_valid(node) and node.is_inside_tree()

@@ -108,7 +108,7 @@ func on_unit_selected(target: Combatant):
 	if _scene._waiting_for_spell_target and _scene._selected_spell != null:
 		var can_target = can_target_unit_for_spell(_scene._selected_spell, target)
 		if can_target:
-			if _state.rum_spell_whole_team_active and _scene._selected_spell.spell_name == "Ром":
+			if _state.rum_spell_whole_team_active and GameIds.is_spell(_scene._selected_spell, GameIds.RUM_SPELL):
 				# Чарка рома взята с собой: заклинание бьёт не только цель, но и всю её команду.
 				var rum_team: Array = _state.enemies_team if target.is_enemy else _state.heroes_team
 				for rum_unit_value in rum_team:

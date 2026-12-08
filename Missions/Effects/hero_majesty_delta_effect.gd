@@ -29,7 +29,7 @@ func apply() -> void:
 			MissionState.add_hero_majesty(path, delta)
 		return
 	for path in _resolve_target_paths():
-		CombatManager.pending_mission_target_effects.append({
+		CombatManager.battle.target_effects.append({
 			"resource_path": path,
 			"current_hp_percent_delta": 0,
 			"majesty_delta": delta,

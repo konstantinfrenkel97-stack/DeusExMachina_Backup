@@ -4,7 +4,12 @@ var current_mission: MissionResource = null
 var current_scene: MissionSceneResource = null
 var current_scene_index: int = -1
 var next_scene_after_battle: MissionSceneResource = null
-var selected_heroes: Array[String] = ["", "", "", ""]
+## Отряд текущей миссии. Код-ревью п.13: отряд хранится в одном месте —
+## CombatManager.mission_heroes (его же пишет сохранение); здесь — то же самое под
+## привычным именем, а не отдельная копия, которая могла разойтись с ним.
+var selected_heroes: Array[String]:
+	get: return CombatManager.mission_heroes
+	set(v): CombatManager.mission_heroes = v
 var requested_mission_path: String = ""
 var return_scene_path: String = ""
 ## Локация (русское имя, как в Doors/doors.gd), выбранная на экране «Ворота» —

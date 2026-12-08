@@ -6,6 +6,9 @@ class_name CampaignTabs
 ## Выделено из campaign_screen.gd. Состояние боя/экрана и прочие методы — через `_screen.`
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
+## id вкладки «Артефакт» в панели Сада творения (см. _add_room_tab_bar()).
+const TAB_ARTIFACT := "artifact"
+
 var _screen: CampaignScreen
 
 func _init(owner_scene: CampaignScreen) -> void:
@@ -215,7 +218,8 @@ func _launch_mission_from_path(path: String) -> void:
 
 ## Открывает Сад творения: выбор "Бог" (эссенции, как раньше) / "Артефакт" (новый путь).
 ## Строит переключаемую в любой момент панель вкладок (обычно 2 варианта) и добавляет её
-## в конец vb. tabs: Array из {"text": String, "callback": Callable}. active_index — какая
+## в конец vb. tabs: Array из {"text": String, "callback": Callable, "id": String (необязательно)}.
+## Вкладка артефактов опознаётся по id == TAB_ARTIFACT, а не по тексту. active_index — какая
 ## вкладка сейчас открыта (рисуется нажатой и не реагирует на клик).
 func _add_room_tab_bar(vb: VBoxContainer, tabs: Array, active_index: int) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -231,7 +235,7 @@ func _add_room_tab_bar(vb: VBoxContainer, tabs: Array, active_index: int) -> HBo
 		btn.custom_minimum_size = Vector2(180, 40)
 		btn.add_theme_font_size_override("font_size", 16)
 		btn.toggle_mode = true
-		if artifacts_locked and str(tab_data["text"]) == "Артефакт":
+		if artifacts_locked and str(tab_data.get("id", "")) == TAB_ARTIFACT:
 			btn.disabled = true
 			btn.tooltip_text = "Станет доступно, когда откроете первую дверь"
 		elif i == active_index:

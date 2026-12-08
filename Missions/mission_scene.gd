@@ -508,10 +508,10 @@ func _apply_outcome_mission_effects(outcome) -> void:
 	if forgetting_delta != 0.0:
 		_apply_forgetting_to_mission_heroes(forgetting_delta)
 	if bool(_res_prop(outcome, "rum_spell_whole_team_next_battle", false)):
-		CombatManager.pending_rum_spell_whole_team = true
+		CombatManager.battle.rum_spell_whole_team = true
 	var fantasy_delta: int = int(_res_prop(outcome, "fantasy_delta", 0))
 	if fantasy_delta != 0:
-		CombatManager.pending_mission_fantasy_delta += fantasy_delta
+		CombatManager.battle.fantasy_delta += fantasy_delta
 	var thoughts_delta: int = int(_res_prop(outcome, "thoughts_delta", 0))
 	if thoughts_delta != 0:
 		CampaignState.add_currency_amount(CampaignState.THOUGHTS_PATH, thoughts_delta)
@@ -620,7 +620,7 @@ func _apply_rest_counter_effects(outcome) -> void:
 			initiative_debuff.stat = BuffEntry.Stat.INITIATIVE
 			initiative_debuff.value = -penalty
 			initiative_debuff.duration = 1
-			CombatManager.pending_mission_hero_buffs.append(initiative_debuff)
+			CombatManager.battle.hero_buffs.append(initiative_debuff)
 		MissionState.rest_counter = 0
 	elif bool(_res_prop(outcome, "rest_counter_reset", false)):
 		MissionState.rest_counter = 0
@@ -662,41 +662,41 @@ func _launch_battle(battle, outcome = null) -> void:
 
 ## Постбоевые эффекты ИМЕННО этого боя (см. MissionOutcome.zero_hero_majesty_after_battle /
 ## restore_hero_hp_to_pre_battle_after_battle, battle_scene.gd::_return_to_mission_after_battle).
-## Снимок HP снимается уже ПОСЛЕ _prepare_direct_battle(), когда CombatManager.selected_heroes
+## Снимок HP снимается уже ПОСЛЕ _prepare_direct_battle(), когда CombatManager.battle.heroes
 ## точно заполнен реальным отрядом этого боя. Отдельная функция (не инлайн в _launch_battle) —
 ## чтобы её можно было проверить без реального перехода на сцену боя.
 func _arm_post_battle_effects(outcome) -> void:
-	CombatManager.pending_zero_hero_majesty_after_battle = bool(_res_prop(outcome, "zero_hero_majesty_after_battle", false))
+	CombatManager.battle.zero_hero_majesty_after = bool(_res_prop(outcome, "zero_hero_majesty_after_battle", false))
 	var restore_hp: bool = bool(_res_prop(outcome, "restore_hero_hp_to_pre_battle_after_battle", false))
-	CombatManager.pending_restore_hero_hp_after_battle = restore_hp
-	CombatManager.hero_hp_snapshot_before_battle = {}
+	CombatManager.battle.restore_hero_hp_after = restore_hp
+	CombatManager.battle.hero_hp_snapshot = {}
 	if restore_hp:
-		for hero_path_value in CombatManager.selected_heroes:
+		for hero_path_value in CombatManager.battle.heroes:
 			var hero_path: String = str(hero_path_value).strip_edges()
 			if hero_path != "":
-				CombatManager.hero_hp_snapshot_before_battle[hero_path] = CampaignState.get_god_current_hp(hero_path)
+				CombatManager.battle.hero_hp_snapshot[hero_path] = CampaignState.get_god_current_hp(hero_path)
 
 func _prepare_direct_battle(battle) -> void:
-	CombatManager.selected_heroes = ["", "", "", ""]
+	CombatManager.battle.heroes = ["", "", "", ""]
 	for i in range(min(4, CombatManager.mission_heroes.size())):
 		var hero_path: String = CombatManager.mission_heroes[i]
 		if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
-			CombatManager.selected_heroes[i] = hero_path
-	CombatManager.selected_enemies = ["", "", "", ""]
+			CombatManager.battle.heroes[i] = hero_path
+	CombatManager.battle.enemies = ["", "", "", ""]
 	var formation = _res_prop(battle, "formation", null)
 	if formation != null:
 		var enemies: Array[String] = formation.get_enemy_paths()
 		for i in range(min(4, enemies.size())):
-			CombatManager.selected_enemies[i] = enemies[i]
-		CombatManager.pending_formation_enemies = enemies
-	CombatManager.pending_enemy_modifiers = _array_prop(battle, "enemy_modifiers")
-	CombatManager.pending_hero_modifiers = _array_prop(battle, "hero_modifiers")
+			CombatManager.battle.enemies[i] = enemies[i]
+		CombatManager.battle.formation_enemies = enemies
+	CombatManager.battle.enemy_modifiers = _array_prop(battle, "enemy_modifiers")
+	CombatManager.battle.hero_modifiers = _array_prop(battle, "hero_modifiers")
 	var location_id := str(_res_prop(battle, "location_id", ""))
 	if location_id == "":
 		_apply_mission_location()
-		location_id = CombatManager.pending_location_id
+		location_id = CombatManager.battle.location_id
 	else:
-		CombatManager.pending_location_id = location_id
+		CombatManager.battle.location_id = location_id
 	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(location_id)
 	CombatManager.is_mission_battle = true
 
@@ -723,17 +723,17 @@ func _apply_mission_end_forgetting() -> void:
 		MissionState.add_hero_forgetting_gained(clean_path, MISSION_FORGETTING)
 
 func _prepare_legacy_direct_battle(formation) -> void:
-	CombatManager.selected_heroes = ["", "", "", ""]
+	CombatManager.battle.heroes = ["", "", "", ""]
 	for i in range(min(4, CombatManager.mission_heroes.size())):
 		var hero_path: String = CombatManager.mission_heroes[i]
 		if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
-			CombatManager.selected_heroes[i] = hero_path
+			CombatManager.battle.heroes[i] = hero_path
 	if formation != null:
 		var enemies: Array[String] = formation.get_enemy_paths()
-		CombatManager.selected_enemies = ["", "", "", ""]
+		CombatManager.battle.enemies = ["", "", "", ""]
 		for i in range(min(4, enemies.size())):
-			CombatManager.selected_enemies[i] = enemies[i]
-	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(CombatManager.pending_location_id)
+			CombatManager.battle.enemies[i] = enemies[i]
+	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(CombatManager.battle.location_id)
 func _handle_legacy(choice) -> void:
 	var effects := str(_res_prop(choice, "effects", ""))
 	if effects.strip_edges() != "":
@@ -742,7 +742,7 @@ func _handle_legacy(choice) -> void:
 	var formation = _res_prop(choice, "formation", null)
 	if formation != null:
 		MissionState.next_scene_after_battle = next_scene
-		CombatManager.pending_formation_enemies = formation.get_enemy_paths()
+		CombatManager.battle.formation_enemies = formation.get_enemy_paths()
 		_apply_mission_location()
 		CombatManager.is_mission_battle = true
 		_prepare_legacy_direct_battle(formation)
@@ -777,7 +777,7 @@ func _update_location_background() -> void:
 
 func _apply_mission_location() -> void:
 	if MissionState.current_mission != null:
-		CombatManager.pending_location_id = MissionState.current_mission.get_location_id()
+		CombatManager.battle.location_id = MissionState.current_mission.get_location_id()
 
 func _advance_or_finish_mission() -> void:
 	if MissionState.advance_to_next_scene():

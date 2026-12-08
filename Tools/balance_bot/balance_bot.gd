@@ -352,8 +352,8 @@ func _run_battle(b: Dictionary, policy, max_rounds: int, want_log: bool) -> Dict
 	for i in range(4):
 		heroes[i] = str(team[i]) if i < team.size() else ""
 		enemies[i] = str(foes[i]) if i < foes.size() else ""
-	CombatManager.selected_heroes = heroes
-	CombatManager.selected_enemies = enemies
+	CombatManager.battle.heroes = heroes
+	CombatManager.battle.enemies = enemies
 
 	policy.banned = Array(b.get("ban", []))
 	var res: Dictionary = await _play_battle(policy, max_rounds, want_log)
@@ -420,7 +420,7 @@ func _run_mission(m: Dictionary, policy, max_rounds: int, want_log: bool) -> Dic
 		team[i] = str(raw_team[i]) if i < raw_team.size() else ""
 	CombatManager.mission_heroes = team.duplicate()
 	CombatManager.mission_heroes_set = true
-	CombatManager.selected_heroes = team.duplicate()
+	CombatManager.battle.heroes = team.duplicate()
 	if not MissionState.start_mission(mission, team):
 		res["result"] = "error"
 		res["end"] = "error"
@@ -568,12 +568,12 @@ func _pick_choice(mission_path: String, scene_res: MissionSceneResource, availab
 func _run_mission_battle(policy, max_rounds: int, want_log: bool, step_index: int) -> Dictionary:
 	var hp_start := {}
 	var heroes: Array = []
-	for i in range(CombatManager.selected_heroes.size()):
-		var path := str(CombatManager.selected_heroes[i]).strip_edges()
+	for i in range(CombatManager.battle.heroes.size()):
+		var path := str(CombatManager.battle.heroes[i]).strip_edges()
 		heroes.append(path)
 		if path != "":
 			hp_start[path] = [CampaignState.get_god_current_hp(path), CampaignState.get_god_max_hp(path)]
-	var enemies: Array = Array(CombatManager.selected_enemies).duplicate()
+	var enemies: Array = Array(CombatManager.battle.enemies).duplicate()
 	var enemy_names: Array = []
 	for p in enemies:
 		var e: CharacterResource = null
