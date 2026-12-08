@@ -73,6 +73,44 @@ func maybe_play_ability_voice_line(attacker: Combatant, ability: AbilityResource
 	_scene._voice_line_busy_until_msec = Time.get_ticks_msec() + int(maxf(length_sec, 0.6) * 1000.0)
 	attacker.voice_line_used.emit(voice_line.text, voice_line.audio)
 
+## Шанс, с которым Метка невинности, Сатир и Провокация перехватывают одиночную атаку.
+const SINGLE_TARGET_REDIRECT_CHANCE := 0.5
+## «Сердце природы» (Дану): доля макс. здоровья, которую получает самый раненый союзник.
+const DANU_HEART_HEAL_FRACTION := 0.10
+
+## Одиночная атака по противнику может уйти на другого юнита — по порядку:
+## 1) Метка невинности на цели — на случайного союзника цели;
+## 2) Сатир-цель (special_effect_type "satyr_redirect") — на случайного союзника;
+## 3) союзник цели с Провокацией — на него самого (первый такой в команде).
+## Каждый шаг смотрит на уже перенаправленную цель. Порядок проверок и бросков randf()
+## тот же, что был у трёх прежних отдельных блоков (эталон способностей совпадает).
+func redirect_single_target_attack(attacker: Combatant, defender: Combatant, ability: AbilityResource, log_lines: Array[String]) -> Combatant:
+	if ability.target_type == "Self" or ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
+		return defender
+	if attacker.is_enemy != defender.is_enemy and _scene.effects.has_innocence(defender):
+		defender = _redirect_to_random_ally(defender, "  → [Метка невинности] %s перенаправляет атаку на %s!", log_lines)
+	if attacker.is_enemy != defender.is_enemy and defender.special_effect_type == "satyr_redirect":
+		defender = _redirect_to_random_ally(defender, "  → [Сатир] Атака перенаправлена с %s на %s!", log_lines)
+	if attacker.is_enemy != defender.is_enemy:
+		var target_team: Array = _state.enemies_team if defender.is_enemy else _state.heroes_team
+		for ally in target_team:
+			if ally and ally.current_hp > 0 and ally != defender and _scene.effects.has_provocation(ally):
+				if randf() < SINGLE_TARGET_REDIRECT_CHANCE:
+					log_lines.append("  → [Провокация] %s перенаправляет атаку на себя!" % ally.unit_name)
+					defender = ally
+				break
+	return defender
+
+## С шансом SINGLE_TARGET_REDIRECT_CHANCE — случайный живой союзник цели вместо неё.
+func _redirect_to_random_ally(defender: Combatant, log_format: String, log_lines: Array[String]) -> Combatant:
+	var team: Array = _state.heroes_team if not defender.is_enemy else _state.enemies_team
+	var allies: Array = _scene._field.get_living_team_members(team).filter(func(unit): return unit != defender)
+	if not allies.is_empty() and randf() < SINGLE_TARGET_REDIRECT_CHANCE:
+		var redirected: Combatant = allies.pick_random()
+		log_lines.append(log_format % [defender.unit_name, redirected.unit_name])
+		return redirected
+	return defender
+
 func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResource):
 	attacker.refresh_passive_auras()
 	if defender != null:
@@ -95,43 +133,15 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				if _dh_lowest == null or _dh_u.current_hp < _dh_lowest.current_hp:
 					_dh_lowest = _dh_u
 		if _dh_lowest != null:
-			var _dh_heal = int(_dh_lowest.max_hp * 0.10)
+			var _dh_heal = int(_dh_lowest.max_hp * DANU_HEART_HEAL_FRACTION)
 			if _dh_heal > 0:
 				var _dh_hp_before = _dh_lowest.current_hp
 				_dh_lowest.apply_stat_change("hp", _dh_heal)
 				log_lines.append("  → [Сердце природы] %s восстанавливает %d HP (%d → %d)." % [_dh_lowest.unit_name, _dh_heal, _dh_hp_before, _dh_lowest.current_hp])
 
-	# ═══ Метка невинности: 50% перенаправление одиночной атаки на случайного союзника цели ═══
-	if ability.target_type != "Self" and ability.target_type != "All_Enemies" and ability.target_type != "All_Allies":
-		if attacker.is_enemy != defender.is_enemy and _scene.effects.has_innocence(defender):
-			var innocence_team: Array = _state.heroes_team if not defender.is_enemy else _state.enemies_team
-			var innocence_allies: Array = _scene._field.get_living_team_members(innocence_team).filter(func(unit): return unit != defender)
-			if not innocence_allies.is_empty() and randf() < 0.5:
-				var redirected_target: Combatant = innocence_allies.pick_random()
-				log_lines.append("  → [Метка невинности] %s перенаправляет атаку на %s!" % [defender.unit_name, redirected_target.unit_name])
-				defender = redirected_target
+	# ═══ Перенаправление одиночной атаки: Метка невинности → Сатир → Провокация ═══
+	defender = redirect_single_target_attack(attacker, defender, ability, log_lines)
 
-	# ═══ Сатир: 50% шанс перенаправить атаку против него на другого союзника ═══
-	if ability.target_type != "Self" and ability.target_type != "All_Enemies" and ability.target_type != "All_Allies":
-		if attacker.is_enemy != defender.is_enemy and defender.special_effect_type == "satyr_redirect":
-			var satyr_team: Array = _state.heroes_team if not defender.is_enemy else _state.enemies_team
-			var satyr_allies: Array = _scene._field.get_living_team_members(satyr_team).filter(func(unit): return unit != defender)
-			if not satyr_allies.is_empty() and randf() < 0.5:
-				var satyr_redirected: Combatant = satyr_allies.pick_random()
-				log_lines.append("  → [Сатир] Атака перенаправлена с %s на %s!" % [defender.unit_name, satyr_redirected.unit_name])
-				defender = satyr_redirected
-
-	# ═══ Провокация: перенаправление одиночной атаки (только при атаке ВРАГА) ═══
-	if ability.target_type != "Self" and ability.target_type != "All_Enemies" and ability.target_type != "All_Allies":
-		if attacker.is_enemy != defender.is_enemy:
-			var target_team = _state.enemies_team if defender.is_enemy else _state.heroes_team
-			for ally in target_team:
-				if ally and ally.current_hp > 0 and ally != defender and _scene.effects.has_provocation(ally):
-					if randf() < 0.5:
-						log_lines.append("  → [Провокация] %s перенаправляет атаку на себя!" % ally.unit_name)
-						defender = ally
-					break
-	
 	# 1. Self-эффекты (бафф на атакующего и т.п.)
 	for effect in ability.effect_types:
 		if effect == "neverending_storm_mark":

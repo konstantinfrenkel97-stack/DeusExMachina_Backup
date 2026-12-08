@@ -95,7 +95,7 @@ var ask_a_god_hint_shown: bool:
 	get: return has_milestone(MILESTONE_ASK_A_GOD_HINT)
 	set(v): set_milestone(MILESTONE_ASK_A_GOD_HINT, v)
 ## Обучение забвению (см. CampaignStory._check_forgetting_tutorial()):
-## 0 — ещё не было; 1 — какой-то бог впервые набрал полный уровень забвения, ждём
+## 0 — ещё не было; 1 — какой-то бог впервые получил забвение (первая миссия), ждём
 ## экрана кампании; 2 — диалог показан, всё кроме Колодца памяти заблокировано;
 ## 3 — пройдено (игрок снял забвение в колодце). forgetting_tutorial_god_path — бог,
 ## на котором оно сработало (его колодец выбирает сразу).
@@ -1012,8 +1012,9 @@ func add_god_forgetting(path: String, amount: float) -> Dictionary:
 		_to_string_array(state.get("upgraded_abilities", [])),
 		_to_string_array(state.get("creation_essence_paths", []))
 	)
-	# Первый полный уровень забвения у кого-либо из богов запускает обучение колодцу.
-	if amount > 0.0 and forgetting_tutorial_stage == FORGETTING_TUTORIAL_NONE and resource.forgetting_level >= 1.0 and not resource.is_dead:
+	# Первое же забвение (как правило — после первой пройденной миссии) запускает
+	# обучение: подсказка о забвении и колодец (правка владельца 8 декабря, К2).
+	if amount > 0.0 and forgetting_tutorial_stage == FORGETTING_TUTORIAL_NONE and resource.forgetting_level > 0.0 and not resource.is_dead:
 		forgetting_tutorial_stage = FORGETTING_TUTORIAL_PENDING
 		forgetting_tutorial_god_path = path
 	return get_god_state(path)

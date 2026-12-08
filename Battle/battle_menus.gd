@@ -121,95 +121,16 @@ func _on_settings_menu_item(id: int) -> void:
 func _show_settings_panel() -> void:
 	var panel := SettingsPanel.new()
 	panel.close_requested.connect(panel.queue_free)
-	panel.z_index = 1500
-	_scene.get_node("BattleUI").add_child(panel)
+	SystemUI.add(_scene, panel)
 
 ## Загрузка сохранения прямо из боя: список слотов (как в кампании/главном меню),
 ## после загрузки — переход на экран кампании (в бою нет смысла обновлять UI на месте).
 func _show_battle_load_dialog() -> void:
-	var overlay := ColorRect.new()
-	overlay.name = "BattleLoadOverlay"
-	overlay.color = Color(0.0, 0.0, 0.0, 0.74)
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	overlay.z_index = 1500
-	_scene.get_node("BattleUI").add_child(overlay)
-
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.add_child(center)
-
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(500, 400)
-	center.add_child(panel)
-
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_child(vb)
-
-	var title := Label.new()
-	title.text = "Загрузить сохранение"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
-	vb.add_child(title)
-	vb.add_child(HSeparator.new())
-
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(460, 260)
-	vb.add_child(scroll)
-
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
-
-	var slots := SaveSystem.get_save_slots()
-	if slots.is_empty():
-		var empty_lbl := Label.new()
-		empty_lbl.text = "Нет сохранений"
-		empty_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_lbl.add_theme_font_size_override("font_size", 20)
-		list.add_child(empty_lbl)
-	else:
-		for slot_info in slots:
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 10)
-
-			var info_btn := Button.new()
-			info_btn.text = "«%s»\n%s | Богов: %d" % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
-			info_btn.add_theme_font_size_override("font_size", 16)
-			info_btn.custom_minimum_size = Vector2(320, 50)
-			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-
-			var load_btn := Button.new()
-			load_btn.text = "Загрузить"
-			load_btn.custom_minimum_size = Vector2(110, 50)
-			load_btn.add_theme_font_size_override("font_size", 16)
-
-			row.add_child(info_btn)
-			row.add_child(load_btn)
-			list.add_child(row)
-
-			var slot_name: String = slot_info["slot"]
-			var do_load := func():
-				var ok := SaveSystem.load_game(slot_name)
-				if ok:
-					_scene.get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")
-				else:
-					push_warning("Не удалось загрузить: " + slot_name)
-			load_btn.pressed.connect(do_load)
-			info_btn.pressed.connect(load_btn.pressed.emit)
-
-	var cancel_btn := Button.new()
-	cancel_btn.text = "Отмена"
-	cancel_btn.custom_minimum_size = Vector2(140, 44)
-	cancel_btn.add_theme_font_size_override("font_size", 18)
-	cancel_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	cancel_btn.pressed.connect(overlay.queue_free)
-	vb.add_child(cancel_btn)
+	var dlg := LoadDialog.create("Загрузить сохранение")
+	dlg.name = "BattleLoadOverlay"
+	# В бою обновлять нечего — после загрузки сразу на экран кампании.
+	dlg.loaded.connect(func(_slot): _scene.get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn"))
+	SystemUI.add(_scene, dlg)
 
 func _help_topics() -> Dictionary:
 	return {
@@ -272,8 +193,7 @@ func _confirm_disable_tutorial() -> void:
 	confirm_root.color = Color(0.0, 0.0, 0.0, 0.5)
 	confirm_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	confirm_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	confirm_root.z_index = 1600
-	_scene.get_node("BattleUI").add_child(confirm_root)
+	SystemUI.add(_scene, confirm_root)
 	BackInputCatcher.attach(confirm_root, confirm_root.queue_free)
 
 	var center := CenterContainer.new()
@@ -350,8 +270,7 @@ func _make_help_overlay() -> Control:
 	overlay.color = Color(0.0, 0.0, 0.0, 0.74)
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	overlay.z_index = 1000
-	_scene.get_node("BattleUI").add_child(overlay)
+	SystemUI.add(_scene, overlay)
 	BackInputCatcher.attach(overlay, handle_help_back)
 	return overlay
 

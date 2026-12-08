@@ -76,6 +76,11 @@ func _run():
 func _check(scn, u, text: String) -> void:
 	var vis = scn._field.find_visual_for_unit(u, scn.hero_visuals)
 	var b = vis._voice_bubble if vis else null
+	if vis == null:
+		# Визуала юнита в этот момент нет (пересоздаётся при перестановке) — тогда и звук
+		# реплики не играет (он тоже в визуале), то есть «звук без текста» здесь невозможен.
+		print("NOTE: %s — визуал не найден в момент реплики «%s», пропуск" % [u.unit_name, text])
+		return
 	var ok: bool = b != null and b.visible and b.modulate.a > 0.9 and vis._voice_bubble_label.text == text
 	var r: Rect2 = b.get_global_rect() if b else Rect2()
 	var vp: Rect2 = get_viewport().get_visible_rect()

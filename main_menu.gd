@@ -262,93 +262,11 @@ func _on_exit_button_pressed() -> void:
 
 func _show_load_dialog() -> void:
 	_close_dialog()
-	_dialog_overlay = Control.new()
-	_dialog_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_dialog_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.6)
-	_dialog_overlay.add_child(bg)
-
-	var wrapper := CenterContainer.new()
-	wrapper.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_dialog_overlay.add_child(wrapper)
-
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(500, 400)
-	wrapper.add_child(panel)
-
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_child(vb)
-
-	var title := Label.new()
-	title.text = "Загрузить кампанию"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
-	vb.add_child(title)
-
-	vb.add_child(HSeparator.new())
-
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(460, 260)
-	vb.add_child(scroll)
-
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
-
-	var slots := SaveSystem.get_save_slots()
-	if slots.is_empty():
-		var empty_lbl := Label.new()
-		empty_lbl.text = "Нет сохранений"
-		empty_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_lbl.add_theme_font_size_override("font_size", 20)
-		list.add_child(empty_lbl)
-	else:
-		for slot_info in slots:
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 10)
-
-			var info_btn := Button.new()
-			info_btn.text = "«%s»\n%s | Богов: %d" % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
-			info_btn.add_theme_font_size_override("font_size", 16)
-			info_btn.custom_minimum_size = Vector2(320, 50)
-			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-
-			var load_btn := Button.new()
-			load_btn.text = "Загрузить"
-			load_btn.custom_minimum_size = Vector2(110, 50)
-			load_btn.add_theme_font_size_override("font_size", 16)
-
-			row.add_child(info_btn)
-			row.add_child(load_btn)
-			list.add_child(row)
-
-			var slot_name: String = slot_info["slot"]
-			var do_load := func():
-				var ok := SaveSystem.load_game(slot_name)
-				if ok:
-					_close_dialog()
-					get_tree().change_scene_to_file(CAMPAIGN_SCREEN_PATH)
-				else:
-					push_warning("Не удалось загрузить: " + slot_name)
-			load_btn.pressed.connect(do_load)
-			info_btn.pressed.connect(load_btn.pressed.emit)
-
-	var cancel_btn := Button.new()
-	cancel_btn.text = "Отмена"
-	cancel_btn.custom_minimum_size = Vector2(140, 44)
-	cancel_btn.add_theme_font_size_override("font_size", 18)
-	cancel_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	cancel_btn.pressed.connect(_close_dialog)
-	vb.add_child(cancel_btn)
-
-	add_child(_dialog_overlay)
+	var dlg := LoadDialog.create("Загрузить кампанию")
+	dlg.loaded.connect(func(_slot): get_tree().change_scene_to_file(CAMPAIGN_SCREEN_PATH))
+	dlg.tree_exited.connect(func(): if _dialog_overlay == dlg: _dialog_overlay = null)
+	_dialog_overlay = dlg
+	add_child(dlg)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:

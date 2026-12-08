@@ -73,8 +73,7 @@ func _menu_settings() -> void:
 	_hide_menu_popup()
 	var panel := CampaignScreen.SettingsPanel.new()
 	panel.close_requested.connect(panel.queue_free)
-	panel.z_index = 2500
-	_screen.add_child(panel)
+	SystemUI.add(_screen, panel)
 
 func _menu_help() -> void:
 	_hide_menu_popup()
@@ -185,7 +184,7 @@ func _show_save_dialog() -> void:
 	)
 	cancel_btn.pressed.connect(_screen._close_dialog)
 
-	_screen.add_child(_screen._dialog_overlay)
+	SystemUI.add(_screen, _screen._dialog_overlay)
 	name_edit.grab_focus()
 
 
@@ -195,78 +194,11 @@ func _show_save_dialog() -> void:
 
 func _show_load_dialog() -> void:
 	_screen._close_dialog()
-	_screen._dialog_overlay = _screen._make_overlay()
-
-	var panel := _screen._make_centered_panel("Загрузить кампанию", Vector2(500, 400))
-
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(460, 280)
-	panel.add_child(scroll)
-
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
-
-	var slots := SaveSystem.get_save_slots()
-	if slots.is_empty():
-		var empty_lbl := Label.new()
-		empty_lbl.text = "Нет сохранений"
-		empty_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_lbl.add_theme_font_size_override("font_size", 20)
-		list.add_child(empty_lbl)
-	else:
-		for slot_info in slots:
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 10)
-
-			var info_btn := Button.new()
-			info_btn.text = "«%s»\n%s | Богов: %d" % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
-			info_btn.add_theme_font_size_override("font_size", 16)
-			info_btn.custom_minimum_size = Vector2(320, 50)
-			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-
-			var load_btn := Button.new()
-			load_btn.text = "Загрузить"
-			load_btn.custom_minimum_size = Vector2(110, 50)
-			load_btn.add_theme_font_size_override("font_size", 16)
-
-			var del_btn := Button.new()
-			del_btn.text = "✕"
-			del_btn.custom_minimum_size = Vector2(40, 50)
-
-			row.add_child(info_btn)
-			row.add_child(load_btn)
-			row.add_child(del_btn)
-			list.add_child(row)
-
-			var slot_name: String = slot_info["slot"]
-			load_btn.pressed.connect(func():
-				var ok := SaveSystem.load_game(slot_name)
-				if ok:
-					_screen._close_dialog()
-					# Обновляем текущую вкладку.
-					_screen._tabs._select_tab(_screen._tabs._current_tab_index())
-				else:
-					push_warning("Не удалось загрузить: " + slot_name)
-			)
-			info_btn.pressed.connect(load_btn.pressed.emit)
-			del_btn.pressed.connect(func():
-				SaveSystem.delete_save(slot_name)
-				_screen._close_dialog()
-				_show_load_dialog()
-			)
-
-	var cancel_btn := Button.new()
-	cancel_btn.text = "Отмена"
-	cancel_btn.custom_minimum_size = Vector2(140, 44)
-	cancel_btn.add_theme_font_size_override("font_size", 18)
-	cancel_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	cancel_btn.pressed.connect(_screen._close_dialog)
-	panel.add_child(cancel_btn)
-
-	_screen.add_child(_screen._dialog_overlay)
+	var dlg := LoadDialog.create("Загрузить кампанию", true)
+	# Загрузилось — обновляем текущую вкладку кампании.
+	dlg.loaded.connect(func(_slot): _screen._tabs._select_tab(_screen._tabs._current_tab_index()))
+	_screen._dialog_overlay = dlg
+	SystemUI.add(_screen, dlg)
 
 
 # ════════════════════════════════════════════════════════════

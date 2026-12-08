@@ -177,24 +177,14 @@ func _build_mission_click_regions() -> void:
 		return
 	var tex_size: Vector2 = _bg_texture_rect.texture.get_size()
 	var control_size: Vector2 = _bg_texture_rect.size
-	var welcome_mission_path: String = str(CampaignState.LOCATION_TO_WELCOME_MISSION.get(MissionState.pending_location, ""))
-	var mission_2_path: String = str(CampaignState.LOCATION_TO_MISSION_2.get(MissionState.pending_location, ""))
+	# Трафареты по порядку пути — те же миссии, что и кружки полосы внизу (М5: клик по
+	# картинке ведёт себя так же, как клик по списку, включая «Миссия недоступна»).
+	var paths := CampaignState.location_mission_paths(MissionState.pending_location)
 	var path_order := _pick_path_order(regions, tex_size.y, MissionState.pending_location)
-	var welcome_index := path_order[0] if path_order.size() > 0 else -1
-	var mission_2_index := path_order[1] if path_order.size() > 1 else -1
-	for i in range(regions.size()):
-		var region: Dictionary = regions[i]
-		var img_rect: Rect2 = region["rect"]
-		var screen_rect := _image_rect_to_screen_rect(img_rect, tex_size, control_size)
-		var mission_path := ""
-		var prereq_mission_path := ""
-		if i == welcome_index:
-			mission_path = welcome_mission_path
-		elif i == mission_2_index:
-			mission_path = mission_2_path
-			# Вторая миссия локации недоступна, пока не пройдена приветственная.
-			prereq_mission_path = welcome_mission_path
-		_add_click_region_button(screen_rect, region["bitmap"], mission_path, prereq_mission_path)
+	for order_i in range(path_order.size()):
+		var region: Dictionary = regions[path_order[order_i]]
+		var screen_rect := _image_rect_to_screen_rect(region["rect"], tex_size, control_size)
+		_add_click_region_button(screen_rect, region["bitmap"], order_i, paths)
 
 
 ## Выстраивает трафареты по порядку вдоль пути миссий локации: от нижнего левого
@@ -245,21 +235,31 @@ func _load_pixel_image(path: String) -> Image:
 	return img
 
 
-func _add_click_region_button(screen_rect: Rect2, mask: BitMap, mission_path: String, prereq_mission_path: String = "") -> void:
+func _add_click_region_button(screen_rect: Rect2, mask: BitMap, index: int, paths: Array[String]) -> void:
 	var btn := Button.new()
 	btn.set_script(load("res://Doors/mask_click_button.gd"))
 	btn.set("mask", mask)
 	btn.flat = true
+	btn.name = "MissionRegion%d" % (index + 1)
 	btn.position = screen_rect.position
 	btn.size = screen_rect.size
 	btn.z_index = 50
 	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 	btn.focus_mode = Control.FOCUS_NONE
-	if mission_path != "":
-		btn.pressed.connect(_on_mission_region_pressed.bind(mission_path, prereq_mission_path))
-	else:
-		btn.pressed.connect(_on_empty_region_pressed)
+	btn.pressed.connect(_on_mission_slot_pressed.bind(index, paths))
 	add_child(btn)
+
+
+## Клик по миссии с номером index (картинка или кружок полосы — одинаково).
+## Миссии ещё нет — «Эта миссия пока недоступна.» и реплика бога-хозяина локации.
+func _on_mission_slot_pressed(index: int, paths: Array[String]) -> void:
+	var mission_path: String = paths[index] if index < paths.size() else ""
+	var prereq_path: String = paths[index - 1] if index > 0 and index - 1 < paths.size() else ""
+	if mission_path == "" or not ResourceLoader.exists(mission_path):
+		_show_notification("Эта миссия пока недоступна.")
+		_play_mission_locked_dialogue("")
+		return
+	_on_mission_region_pressed(mission_path, prereq_path)
 
 
 ## Клик по области миссии. Три исхода:
@@ -285,14 +285,27 @@ func _on_mission_region_pressed(mission_path: String, prereq_mission_path: Strin
 ## Играет одностраничную реплику бога-хозяина локации ("мы ещё не можем туда пройти"),
 ## бог берётся из required_god заблокированной миссии.
 func _play_mission_locked_dialogue(mission_path: String) -> void:
-	var mission := load(mission_path) as MissionResource
-	if mission == null:
-		return
-	var god_path := mission.get_required_god_path()
+	# Реплику говорит бог-хозяин ЛОКАЦИИ (CampaignState.GOD_FOLDER_TO_LOCATION), а не
+	# required_god миссии: обязательный бог будет только у части миссий, и без него
+	# диалог не запускался.
+	var god_path := _location_owner_god_path()
+	if god_path == "" and mission_path != "" and ResourceLoader.exists(mission_path):
+		var mission := load(mission_path) as MissionResource
+		if mission != null:
+			god_path = mission.get_required_god_path()
 	var dialogue_path: String = str(GOD_PATH_TO_LOCKED_DIALOGUE.get(god_path, ""))
 	if dialogue_path == "" or not ResourceLoader.exists(dialogue_path):
 		return
 	DialogueManager.show_dialogue_path(dialogue_path)
+
+
+func _location_owner_god_path() -> String:
+	for folder in CampaignState.GOD_FOLDER_TO_LOCATION:
+		if CampaignState.GOD_FOLDER_TO_LOCATION[folder] == MissionState.pending_location:
+			for god_path in GOD_PATH_TO_LOCKED_DIALOGUE:
+				if str(god_path).contains("/Gods/%s/" % folder):
+					return god_path
+	return ""
 
 
 ## Короткое всплывающее сообщение по центру экрана (тот же приём, что и в
@@ -347,7 +360,6 @@ func _build_mission_strip() -> void:
 	for i in range(STRIP_SLOT_CENTERS.size()):
 		var center: Vector2 = origin + STRIP_SLOT_CENTERS[i] * scale_factor
 		var mission_path: String = paths[i] if i < paths.size() else ""
-		var prereq_path: String = paths[i - 1] if i > 0 and i - 1 < paths.size() else ""
 		var exists := mission_path != "" and ResourceLoader.exists(mission_path)
 		if exists and CampaignState.is_mission_completed(mission_path):
 			var mark := TextureRect.new()
@@ -373,15 +385,8 @@ func _build_mission_strip() -> void:
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
 		btn.tooltip_text = "Бой с немезидом" if i == STRIP_SLOT_CENTERS.size() - 1 else "Миссия %d" % (i + 1)
-		if exists:
-			btn.pressed.connect(_on_mission_region_pressed.bind(mission_path, prereq_path))
-		else:
-			btn.pressed.connect(_show_notification.bind("Эта миссия пока недоступна."))
+		btn.pressed.connect(_on_mission_slot_pressed.bind(i, paths))
 		add_child(btn)
-
-
-func _on_empty_region_pressed() -> void:
-	print("Миссия для этой области ещё не создана.")
 
 
 ## Переводит прямоугольник в пиксельных координатах ИСХОДНОЙ картинки в координаты
