@@ -37,9 +37,6 @@ func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 	_register()
 
-func has_handler(phase: StringName, marker: String) -> bool:
-	return marker != "" and (_phases.get(phase, {}) as Dictionary).has(marker)
-
 func dispatch(phase: StringName, c: AbilityContext) -> void:
 	c.skip_target = false
 	c.stop_targets = false
@@ -90,9 +87,7 @@ func _register() -> void:
 			"kappa_spear_strike": _dmg_kappa_spear_strike,
 		},
 		&"post_hit": {
-			"orochi_snake_bite": _orochi_snake_bite,
 			"orochi_snake_king": _orochi_snake_king,
-			"osiris_scorching_light": _osiris_scorching_light,
 			"thor_hammer_strike": _thor_hammer_strike,
 			"susanoo_sword_dance": _susanoo_sword_dance,
 			"set_tear_apart": _set_tear_apart,
@@ -107,7 +102,6 @@ func _register() -> void:
 			"morgan_secret_magic": _morgan_secret_magic,
 			"morgan_dark_dominion": _morgan_dark_dominion,
 			"oni_head_blow": _oni_head_blow,
-			"oni_fiery_palms": _oni_fiery_palms,
 			"lion_bite": _lion_bite,
 			"titan_mighty_hit": _titan_mighty_hit,
 			"immortal_sand_step": _immortal_sand_step,
@@ -116,8 +110,6 @@ func _register() -> void:
 			"mummy_ancient_curse": _mummy_ancient_curse,
 			"mummy_death_aura": _mummy_death_aura,
 			"sphinx_riddle": _sphinx_riddle,
-			"hellhound_teeth": _hellhound_teeth,
-			"dwarf_smith_forge_flame": _dwarf_smith_forge_flame,
 			"hellhound_no_fear": _hellhound_no_fear,
 			"soul_one_path": _soul_one_path,
 			"soul_hear_cry": _soul_hear_cry,
@@ -140,7 +132,6 @@ func _register() -> void:
 			"scarab_good_luck": _scarab_good_luck,
 			"minotaur_intimidating_roar": _minotaur_intimidating_roar,
 			"mentor_punishment": _mentor_punishment,
-			"nanau_flesh_tear": _nanau_flesh_tear,
 			"nanau_consume": _nanau_consume,
 			"seawitch_whirlpool": _seawitch_whirlpool,
 			"seawitch_curse": _seawitch_curse,
@@ -164,7 +155,6 @@ func _register() -> void:
 			"duna_root_protection": _duna_root_protection,
 			"eel_entangle": _eel_entangle,
 			"knight_banish_evil": _knight_banish_evil,
-			"jester_poison_dagger": _jester_poison_dagger,
 			"wizard_cold_ring": _wizard_cold_ring,
 			"inquisitor_auto_da_fe": _inquisitor_auto_da_fe,
 			"inquisitor_confession": _inquisitor_confession,
@@ -182,7 +172,6 @@ func _register() -> void:
 			"dwarf_smith_upgrade": _dwarf_smith_upgrade,
 			"golem_forward": _golem_forward,
 			"shaman_stone_wall": _shaman_stone_wall,
-			"scorpio_poison_sting": _scorpio_poison_sting,
 			"libra_imbalance": _libra_imbalance,
 		},
 		&"post_stars": {
@@ -192,7 +181,6 @@ func _register() -> void:
 			"virgo_stars_decree": _virgo_stars_decree,
 			"gemini_split": _gemini_split,
 			"flower_unstoppable_bloom": _flower_unstoppable_bloom,
-			"thorn_itching_powder": _thorn_itching_powder,
 			"thorn_bush": _thorn_bush,
 			"alraune_life_drain": _alraune_life_drain,
 			"druid_stimulate_growth": _druid_stimulate_growth,
@@ -206,20 +194,9 @@ func _register() -> void:
 		},
 	}
 
-
 # ══════════════════════════════════════════════════════════════════════
 # Фаза post_hit
 # ══════════════════════════════════════════════════════════════════════
-
-# Яматано Орочи: «Укус змеи» — цель получает периодический урон 25% атаки на 3 хода
-func _orochi_snake_bite(ctx: AbilityContext) -> void:
-	if not (not _ab.uses_std_hit_dot(ctx.ability) and ctx.attack_landed and ctx.target.current_hp > 0):
-		return
-	var _sb_dot: int = int(round(ctx.attacker.damage * 0.25 * (1.0 + ctx.attacker.get_periodic_damage_bonus_percent() / 100.0)))
-	if _sb_dot > 0:
-		var _sb_duration: int = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, true)
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _sb_dot, "duration": _sb_duration, "source_ability": "Укус змеи"})
-		ctx.log_lines.append("  → [Укус змеи] %s получает %d периодического урона на %d хода." % [ctx.target.unit_name, _sb_dot, _sb_duration])
 
 # Яматано Орочи: «Змеиный король» — у каждой цели немедленно срабатывает тик периодического урона
 # (длительность при этом уменьшается)
@@ -233,16 +210,6 @@ func _orochi_snake_king(ctx: AbilityContext) -> void:
 		if ctx.target.current_hp <= 0:
 			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
 			_scene._field.compact_team(_state.heroes_team if not ctx.target.is_enemy else _state.enemies_team)
-
-# Осирис: «Опаляющий свет» — 0.3 от урона Осириса периодического урона на 3 хода
-func _osiris_scorching_light(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _sl_dot = int(ctx.attacker.damage * 0.3)
-	if _sl_dot > 0:
-		var _sl_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, true)
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _sl_dot, "duration": _sl_duration, "source_ability": "Опаляющий свет"})
-		ctx.log_lines.append("  → [Опаляющий свет] %s получает %d периодического урона на %d хода." % [ctx.target.unit_name, _sl_dot, _sl_duration])
 
 # Тор: «Удар молота» — если у цели больше 50 брони, ударить ещё раз
 func _thor_hammer_strike(ctx: AbilityContext) -> void:
@@ -458,15 +425,6 @@ func _oni_head_blow(ctx: AbilityContext) -> void:
 		else:
 			ctx.log_lines.append("  → [По голове] " + ctx.target.stun_resisted_text())
 
-# ═══ Они: «Огненные ладони» — 0.4x периодический урон на 2 хода ═══
-func _oni_fiery_palms(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _fp_dmg = int(ctx.attacker.damage * 0.4)
-	if _fp_dmg > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _fp_dmg, "duration": 2, "source_ability": "Огненные ладони"})
-		ctx.log_lines.append("  → [Огненные ладони] %s получает %d периодического урона на 2 хода." % [ctx.target.unit_name, _fp_dmg])
-
 # ═══ Лев: «Львиный укус» — исцелить атакующего на половину нанесённого урона ═══
 func _lion_bite(ctx: AbilityContext) -> void:
 	if not (ctx.total_damage_dealt > 0):
@@ -556,26 +514,6 @@ func _sphinx_riddle(ctx: AbilityContext) -> void:
 	ctx.log_lines.append("  → [Загадка] %s под загадкой: ранит сфинкса или сдвинется — получит 90%% урона." % ctx.target.unit_name)
 
 # ════ АД: ability_marker обработчики юнитов локации Hell ════
-# Адская гончая: «Пылающие зубы» — периодический урон 0.3 на 3 хода
-func _hellhound_teeth(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _ht_dot = int(ctx.attacker.damage * 0.3)
-	if _ht_dot > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _ht_dot, "duration": 3, "source_ability": "Пылающие зубы"})
-		_scene.effects.apply_tormentor_regen(ctx.attacker, _ht_dot, 3)
-		ctx.log_lines.append("  → [Пылающие зубы] %s получает периодический урон (%d) на 3 хода." % [ctx.target.unit_name, _ht_dot])
-
-# Дварф кузнец: «Пламя горнила» — периодический урон 0.15 от урона на 2 хода
-func _dwarf_smith_forge_flame(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _df_dot = int(ctx.attacker.damage * 0.15)
-	if _df_dot > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _df_dot, "duration": 2, "source_ability": "Пламя горнила"})
-		_scene.effects.apply_tormentor_regen(ctx.attacker, _df_dot, 2)
-		ctx.log_lines.append("  → [Пламя горнила] %s получает периодический урон (%d) на 2 хода." % [ctx.target.unit_name, _df_dot])
-
 # Адская гончая: «Не бояться смерти» — -20 броня +20 урон на 3 хода
 func _hellhound_no_fear(ctx: AbilityContext) -> void:
 	ctx.attacker.apply_stat_change("armor", -20)
@@ -817,15 +755,6 @@ func _mentor_punishment(ctx: AbilityContext) -> void:
 			_mp_ally.apply_stat_change("accuracy", 15)
 			_mp_ally.active_effects.append({"stat": "accuracy", "value": 15, "duration": 1, "effect_id": "mentor_punishment", "source_ability": "Наказание"})
 	ctx.log_lines.append("  → [Наказание] Все союзники: +15 точности на 1 ход.")
-
-# ═══ Нанауэ: «Драть плоть» — 0.5 периодического урона на 2 хода ═══
-func _nanau_flesh_tear(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _ft_dmg = int(ctx.attacker.damage * 0.5)
-	if _ft_dmg > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _ft_dmg, "duration": 2, "source_ability": "Драть плоть"})
-		ctx.log_lines.append("  → [Драть плоть] %s получает периодический урон (%d) на 2 хода." % [ctx.target.unit_name, _ft_dmg])
 
 # ═══ Нанауэ: «Поглотить» — отменяет периодический урон цели и лечит Нанауэ на 30% ═══
 func _nanau_consume(ctx: AbilityContext) -> void:
@@ -1181,15 +1110,6 @@ func _knight_banish_evil(ctx: AbilityContext) -> void:
 		else:
 			ctx.log_lines.append("  → [Изгнать зло] " + ctx.target.stun_resisted_text())
 
-# ═══ Замок — Шут: «Ядовитый кинжал» — периодический урон 20% на 5 ходов ═══
-func _jester_poison_dagger(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _pd_dmg = int(ctx.attacker.damage * 0.2)
-	if _pd_dmg > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _pd_dmg, "duration": 5, "source_ability": "Ядовитый кинжал"})
-		ctx.log_lines.append("  → [Ядовитый кинжал] %s получает периодический урон (%d) на 5 ходов." % [ctx.target.unit_name, _pd_dmg])
-
 # ═══ Замок — Волшебник: «Кольцо холода» — 50% шанс оглушения ═══
 func _wizard_cold_ring(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
@@ -1325,7 +1245,6 @@ func _griffin_sky_spear(ctx: AbilityContext) -> void:
 		ctx.target.take_damage(_ss_bonus)
 		ctx.log_lines.append("  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d" % [_ss_bonus, _ss_evasion, _ss_hp_b, ctx.target.current_hp])
 
-
 # ══════════════════════════════════════════════════════════════════════
 # Фаза post_majesty
 # ══════════════════════════════════════════════════════════════════════
@@ -1363,16 +1282,6 @@ func _shaman_stone_wall(ctx: AbilityContext) -> void:
 	ctx.attacker.set_meta("shaman_used_stone_wall", true)
 	_scene._passives.summon_boulder(ctx.attacker, ctx.log_lines)
 
-# Скорпион: «Ядовитое жало» — периодический урон 0,4 на 3 хода
-func _scorpio_poison_sting(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target.current_hp > 0):
-		return
-	var _sps_dmg = int(ctx.attacker.damage * 0.4)
-	if _sps_dmg > 0:
-		var _sps_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, true)
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _sps_dmg, "duration": _sps_duration, "source_ability": "Ядовитое жало"})
-		ctx.log_lines.append("  → [Ядовитое жало] %s получает периодический урон (%d) на %d хода." % [ctx.target.unit_name, _sps_dmg, _sps_duration])
-
 # Весы: «Дисбаланс» — доп. чистый урон за каждый 1% недостающего HP Весов
 func _libra_imbalance(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
@@ -1383,7 +1292,6 @@ func _libra_imbalance(ctx: AbilityContext) -> void:
 		var _lib_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_lib_bonus)
 		ctx.log_lines.append("  → [Дисбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d" % [_lib_bonus, int(_lib_miss * 100), _lib_hp_b, ctx.target.current_hp])
-
 
 # ══════════════════════════════════════════════════════════════════════
 # Фаза post_stars
@@ -1460,14 +1368,6 @@ func _flower_unstoppable_bloom(ctx: AbilityContext) -> void:
 			if _fb_pdmg > 0:
 				_fb_f.active_effects.append({"stat": "periodic_damage", "value": _fb_pdmg, "duration": 2, "source_ability": "Неудержимое цветение"})
 	ctx.log_lines.append("  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода." % _fb_pdmg)
-
-# Фея шипов: «Чесоточный порошок» — периодический урон
-func _thorn_itching_powder(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and not _ab.uses_std_hit_dot(ctx.ability) and ctx.target and ctx.target.current_hp > 0):
-		return
-	var _ip_pdmg = maxi(1, int(ctx.attacker.damage * 0.2))
-	ctx.target.active_effects.append({"stat": "periodic_damage", "value": _ip_pdmg, "duration": 3, "source_ability": "Чесоточный порошок"})
-	ctx.log_lines.append("  → [Чесоточный порошок] %s получает периодический урон (%d) на 3 хода." % [ctx.target.unit_name, _ip_pdmg])
 
 # Фея шипов: «Колючий куст» — марка на союзника (отражение 30% урона феи)
 func _thorn_bush(ctx: AbilityContext) -> void:
@@ -1603,7 +1503,6 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 		_scene._field.compact_team(_state.enemies_team)
 
 	# ═══ Стойка: войти в стойку после применения способности ═══
-
 
 # ══════════════════════════════════════════════════════════════════════
 # Модификаторы урона при попадании (фазы damage_* / after_damage)

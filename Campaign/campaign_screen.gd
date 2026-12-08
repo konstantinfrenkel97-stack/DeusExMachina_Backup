@@ -173,7 +173,6 @@ var _campaign_hover_section: String = ""
 var _tutorial_room_highlight: TextureRect
 var _tutorial_room_highlight_tween: Tween
 var _active_tutorial_hints: int = 0
-var _campaign_room_mask_bounds_cache: Dictionary = {}
 
 # Кнопка вызова меню (верхний левый угол).
 var _menu_button: Button

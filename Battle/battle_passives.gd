@@ -548,15 +548,6 @@ func trigger_loki_ragnarok(attacker: Combatant):
 			_scene._field.compact_team(team)
 	_scene.events.visuals_changed.emit()
 
-## Кощей: «Неубиваемый» — +30 брони на 1 ход + метка провокации (весь эффект).
-func _trigger_koschei_immortal(unit: Combatant):
-	var _ki_duration = _scene._abilities.compute_effect_duration(unit, unit, 1, false)
-	unit.apply_stat_change("armor", 30)
-	unit.active_effects.append({"stat": "armor", "value": 30, "duration": _ki_duration, "effect_id": "koschei_immortal_armor", "source_ability": "Неубиваемый"})
-	unit.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": _ki_duration, "effect_id": "provocation_mark", "source_ability": "Неубиваемый"})
-	_scene.events.add_log("💀 [Кощей] Неубиваемый! +30 брони и метка провокации на %d ход(ов)." % _ki_duration)
-	_scene.events.visuals_changed.emit()
-
 ## Бессмертный: «Мой бой не окончен» — восстановить щит смерти (если утрачен), иначе 20 периодического урона на 2 хода.
 func trigger_immortal_my_battle_not_over(unit: Combatant):
 	var shield_used = false

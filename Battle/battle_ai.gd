@@ -14,17 +14,6 @@ var _state: BattleState:
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
-func _enemy_ai_turn(monster: Combatant):
-	var decision = get_ai_decision(monster)
-	if decision.has("ability") and decision.ability and decision.has("target") and decision.target:
-		var _used_ability: AbilityResource = decision.ability
-		if _used_ability.majesty_cost > 0:
-			monster.modify_majesty(-_scene._targeting.effective_majesty_cost(monster, _used_ability))
-		_scene._abilities.use_ability(monster, decision.target, _used_ability)
-	else:
-		_scene._log_combat("%s не нашёл подходящего действия и пропускает ход." % monster.unit_name)
-	_scene._turns.finish_unit_turn(monster)
-
 ## Fallback ИИ: выбирает случайную доступную способность и валидную цель.
 ## Используется когда у юнита нет ai_script или скрипт не зарегистрирован.
 func _get_random_ai_decision(monster: Combatant) -> Dictionary:

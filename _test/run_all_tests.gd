@@ -24,9 +24,7 @@ const GODS_WITH_LOCATIONS := ["Chernobog/Chernobog", "Danu/Danu", "Hades/Hades",
 	"Set/Set", "Shiva/Shiva", "Susanoo/Susanoo", "Thor/thor", "Zeus/zeus"]
 ## Сцены в _test/, которые не тесты (утилиты для скриншотов), сам раннер и эталон способностей
 ## (ability_golden_test запускается вручную с --record/--compare вокруг рефакторинга).
-## miss_effects_test сравнивает со снимком старого кода (_test/old_battle_abilities.gd), который
-## больше не собирается с текущим BattleAbilities, — устарел, уходит вместе со снимком (п.2).
-const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ability_golden_test", "miss_effects_test"]
+const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ability_golden_test"]
 ## Тесты, которым нужны аргументы, или долгие.
 const LONG_TESTS := ["real_flow_test"]
 

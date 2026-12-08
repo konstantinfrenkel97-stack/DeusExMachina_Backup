@@ -83,8 +83,8 @@ class_name AbilityResource
 @export_group("Стандартные эффекты удара")
 # Данные-описание типовых эффектов, которые раньше были только inline-кодом по ability_marker
 # в Battle/battle_abilities.gd. Если поле задано — эффект применяет общий обработчик
-# BattleAbilities._apply_standard_hit_dot()/_apply_standard_crit_stun(), а старая ветка
-# по маркеру пропускается (она сохранена и включается BattleAbilities.use_standard_mechanisms = false).
+# BattleAbilities._apply_standard_hit_dot()/_apply_standard_crit_stun(); прежние ветки по
+# маркеру удалены (код-ревью п.2, откат — через git).
 
 # Периодический урон по цели после удара: доля урона атакующего и/или доля макс. HP цели.
 @export var hit_dot_attack_ratio: float = 0.0

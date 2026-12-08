@@ -13,11 +13,6 @@ var _state: BattleState:
 ## Уникальные механики способностей по ability_marker (Battle/ability_marker_handlers.gd).
 var _markers: AbilityMarkerHandlers
 
-## Переключатель стандартных механизмов способностей (поля AbilityResource.hit_dot_*/crit_stun_*).
-## true — способности с заполненными полями обрабатываются общим кодом; false — прежними
-## ветками по ability_marker (оставлены без удаления для сравнения/отката).
-static var use_standard_mechanisms: bool = true
-
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 	_markers = AbilityMarkerHandlers.new(owner_scene)
@@ -801,15 +796,8 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						log_lines.append("  → [Локи] " + target.stun_resisted_text())
 				# ════ ДЖУНГЛИ: on_crit пассивки ════
 				# Стандартный механизм: стан при крите (данные AbilityResource.crit_stun_*)
-				if is_crit and _uses_std_crit_stun(ability):
+				if is_crit and ability.has_standard_crit_stun():
 					_apply_standard_crit_stun(target, ability, log_lines)
-				# Нага воин: «Удар хвостом» — при крите стан
-				if is_crit and ability.ability_marker == "naga_tail_strike" and not _uses_std_crit_stun(ability) and target.current_hp > 0 and not target.is_stunned:
-					if target.apply_stun(1, "Удар хвостом"):
-						_scene._passives.notify_stun_applied(target)
-						log_lines.append("  → [Удар хвостом] %s оглушён критом!" % target.unit_name)
-					else:
-						log_lines.append("  → [Удар хвостом] " + target.stun_resisted_text())
 				# Сару: пассивка — при любом крите все Сару получают +7% уклонения на 1 ход
 				if is_crit:
 					var _sr_team = _state.heroes_team if attacker.is_enemy else _state.enemies_team
@@ -826,31 +814,9 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						log_lines.append("  → [Коатль] %s восстанавливает %d HP за крит." % [attacker.unit_name, _ct_heal])
 				# Асура: пассивка — если атака НЕ крит, урон по Асуре -50% (ниже в блоке урона)
 
-				# ═══ Лавовый кабан: «Поднять на бивни» — при крите цель оглушается ═══
-				if is_crit and ability.ability_marker == "lava_boar_tusk_lift" and not _uses_std_crit_stun(ability) and target.current_hp > 0 and not target.is_stunned:
-					if target.apply_stun(1, "lava_boar_tusk_lift"):
-						_scene._passives.notify_stun_applied(target)
-						log_lines.append("  → [Поднять на бивни] %s оглушён критическим ударом!" % target.unit_name)
-					else:
-						log_lines.append("  → [Поднять на бивни] " + target.stun_resisted_text())
-				
-				# ═══ Замок — Принцесса: «Истерика» — при крите цель оглушается ═══
-				if is_crit and ability.ability_marker == "princess_hysteria" and not _uses_std_crit_stun(ability) and target.current_hp > 0 and not target.is_stunned:
-					if target.apply_stun(1, "Истерика"):
-						_scene._passives.notify_stun_applied(target)
-						log_lines.append("  → [Истерика] %s оглушён критическим ударом!" % target.unit_name)
-					else:
-						log_lines.append("  → [Истерика] " + target.stun_resisted_text())
-				
 				# Стандартный механизм: периодический урон только при крите
-				if is_crit and uses_std_hit_dot(ability) and ability.hit_dot_only_on_crit:
+				if is_crit and ability.has_standard_hit_dot() and ability.hit_dot_only_on_crit:
 					_apply_standard_hit_dot(attacker, target, ability, log_lines)
-				# ═══ Гладиатор: «Танец клинков» — при крите 20% периодического урона на 2 хода ═══
-				if is_crit and ability.ability_marker == "gladiator_blade_dance" and not uses_std_hit_dot(ability) and target.current_hp > 0:
-					var _bd_dmg = int(target.max_hp * 0.20)
-					if _bd_dmg > 0:
-						target.active_effects.append({"stat": "periodic_damage", "value": _bd_dmg, "duration": 2, "source_ability": "Танец клинков"})
-						log_lines.append("  → [Танец клинков] %s получает %d периодического урона на 2 хода (крит)." % [target.unit_name, _bd_dmg])
 				
 				# ═══ OnCrit: условие способности — срабатывает при критическом ударе ═══
 				if is_crit and "condition" in ability and ability.condition == "OnCrit":
@@ -1017,7 +983,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 		
 		# ═══ Пост-уроновые self-эффекты (зависят от нанесённого урона) ═══
 		# Стандартный механизм: периодический урон после удара (AbilityResource.hit_dot_*)
-		if uses_std_hit_dot(ability) and not ability.hit_dot_only_on_crit and (attack_landed or not ability.hit_dot_only_on_landed):
+		if ability.has_standard_hit_dot() and not ability.hit_dot_only_on_crit and (attack_landed or not ability.hit_dot_only_on_landed):
 			_apply_standard_hit_dot(attacker, target, ability, log_lines)
 		for effect in ability.effect_types:
 			if effect == "self_damage_dealt_percent" and total_damage_dealt > 0:
@@ -1246,25 +1212,11 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			_pos_mark["triggered_units_this_round"].append(defender)
 				
 	_scene._passives.propagate_new_voodoo_debuffs(voodoo_effect_snapshot, log_lines)
-	_scene.events.marks_changed.emit()
 	_scene.events.visuals_changed.emit()
 	for line in log_lines:
 		_scene.events.add_log(line)
 
-## Централизованный расчёт итоговой длительности НОВОГО баффа/дебаффа с учётом пассивок,
-## которые её продлевают. Единственная точка входа для этой логики — использовать её
-## везде, где создаётся эффект с ограниченной длительностью, вместо копирования проверок
-## по месту в каждой способности.
-## base_duration <= 0 (например -1 = навсегда/до конца боя) возвращается как есть —
-## такие эффекты пассивками продления не трогаются.
-## is_debuff: true — «Кикимора»/«Самди» (дебаффы), false — «Один»/«Нага монах» (баффы).
-func uses_std_hit_dot(ability: AbilityResource) -> bool:
-	return use_standard_mechanisms and ability != null and ability.has_standard_hit_dot()
-
-func _uses_std_crit_stun(ability: AbilityResource) -> bool:
-	return use_standard_mechanisms and ability != null and ability.has_standard_crit_stun()
-
-## Периодический урон от удара по данным способности. Повторяет формулы прежних веток:
+## Периодический урон от удара по данным способности (формулы прежних веток по маркерам):
 ## int(урон * доля) [+ int(макс.HP цели * доля)], либо round(... * (1 + бонус%)) с бонусом.
 func _apply_standard_hit_dot(attacker: Combatant, target: Combatant, ability: AbilityResource, log_lines: Array[String]) -> void:
 	if target == null or target.current_hp <= 0:
@@ -1298,6 +1250,13 @@ func _apply_standard_crit_stun(target: Combatant, ability: AbilityResource, log_
 	else:
 		log_lines.append("  → [%s] " % ability.name + target.stun_resisted_text())
 
+## Централизованный расчёт итоговой длительности НОВОГО баффа/дебаффа с учётом пассивок,
+## которые её продлевают. Единственная точка входа для этой логики — использовать её
+## везде, где создаётся эффект с ограниченной длительностью, вместо копирования проверок
+## по месту в каждой способности.
+## base_duration <= 0 (например -1 = навсегда/до конца боя) возвращается как есть —
+## такие эффекты пассивками продления не трогаются.
+## is_debuff: true — «Кикимора»/«Самди» (дебаффы), false — «Один»/«Нага монах» (баффы).
 func compute_effect_duration(attacker: Combatant, target: Combatant, base_duration: int, is_debuff: bool) -> int:
 	if attacker == null or target == null or base_duration <= 0:
 		return base_duration

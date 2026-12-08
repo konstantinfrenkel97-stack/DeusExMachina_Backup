@@ -191,9 +191,6 @@ func _apply_ability_button_base_style(button: Button) -> void:
 func get_bottom_status_top() -> float:
 	return floor(_scene.get_viewport_rect().size.x * BattleScene.BACKGROUND_FRAME_RATIO)
 
-func _get_bottom_ui_top() -> float:
-	return get_bottom_status_top() + BattleScene.BOTTOM_UI_MARGIN
-
 func get_bottom_controls_top() -> float:
 	return get_bottom_status_top() + BattleScene.BOTTOM_STATUS_STRIP_HEIGHT
 

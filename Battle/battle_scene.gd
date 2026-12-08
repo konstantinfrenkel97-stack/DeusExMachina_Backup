@@ -3,7 +3,6 @@ class_name BattleScene
 
 const COMBATANT_VISUAL = preload("res://combatant_visual.tscn")
 const STAT_ICON_TOOLTIP_BUTTON_SCRIPT := preload("res://stat_icon_tooltip_button.gd")
-const UNIT_DISPLAY = preload("res://unit_display.tscn")
 const ENEMY_TURN_DELAY_SEC = 1.2
 const HERO_TO_ENEMY_TURN_DELAY_SEC = 0.5
 ## Базовый шанс, что при ОБЫЧНОМ (не первом, не ультимативном) применении способности
@@ -12,7 +11,6 @@ const HERO_TO_ENEMY_TURN_DELAY_SEC = 0.5
 const VOICE_LINE_REPEAT_COOLDOWN_ROUNDS := 2
 const MAX_LOG_LINES = 80
 const ABILITY_ICON_BUTTON_SIZE := Vector2(58.0, 58.0)
-const BOTTOM_UI_MARGIN := 12.0
 const BOTTOM_STATUS_STRIP_HEIGHT := 28.0
 const ABILITY_BUTTON_GAP := 8.0
 const ACTION_BUTTON_SIZE := ABILITY_ICON_BUTTON_SIZE
@@ -281,15 +279,8 @@ func _on_viewport_size_changed() -> void:
 
 const BACKGROUND_FRAME_RATIO := 798.0 / 1972.0
 
-func _get_unit_at_position(team: Array, pos: int) -> Combatant:
-	return state.get_unit_at_position(team, pos)
-
-
 func _is_player_hero(unit: Combatant) -> bool:
 	return state.is_player_hero(unit)
-
-func _is_on_enemies_team(unit: Combatant) -> bool:
-	return state.is_on_enemies_team(unit)
 
 func _set_status(text: String):
 	if status_label:
@@ -386,37 +377,13 @@ const ATTACK_SFX_VOLUME_SCALE_WITH_VOICE := 0.7
 ## отрисовывались бы визуально в один и тот же момент времени.
 const THUNDER_WRATH_HIT_GAP_SEC := 0.5
 
-## _has_provocation/_has_innocence/_remove_effect_id перенесены в battle_effects.gd
-## (BattleEffects) — см. effects.has_provocation() и т.п.
-func _has_effect_id(unit: Combatant, effect_id: String) -> bool:
-	return state.has_effect_id(unit, effect_id)
-
 # ═══ Яматано Орочи: общий пул щитов смерти команды (счётчик — state.orochi_death_shields) ═══
 const OROCHI_MAX_SHIELDS := 8
-
-func show_unit_stats(unit: Combatant):
-	_log_combat("─── %s ───" % unit.unit_name)
-	_log_combat(unit.get_status_report())
-	
-func spawn_unit(unit: Combatant, sprite_path: String, spawn_pos: Vector2, _is_hero: bool, _index: int):
-	var display = UNIT_DISPLAY.instantiate()
-	add_child(display)
-	display.position = spawn_pos
-	display.setup(unit, sprite_path)
-	display.unit_clicked.connect(show_unit_stats)
 
 # ══════════════════════════════════════════════
 #  ЭФФЕКТЫ СПОСОБНОСТЕЙ НА ЦЕЛЯХ
 # ══════════════════════════════════════════════
 
-
-## Считает количество уникальных дебаффов на юните (для «На дно» Сирены).
-func _count_debuffs_on_unit(unit: Combatant) -> int:
-	return state.count_debuffs_on_unit(unit)
-
-## Считает количество уникальных баффов на юните.
-func _count_buffs_on_unit(unit: Combatant) -> int:
-	return state.count_buffs_on_unit(unit)
 
 ## Проверяет, есть ли на юните эффект неуязвимости.
 func _is_unit_invulnerable(unit: Combatant) -> bool:
