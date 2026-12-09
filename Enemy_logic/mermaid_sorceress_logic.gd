@@ -1,16 +1,18 @@
-extends RefCounted
+extends EnemyAI
 class_name MermaidSorceressLogic
 
 ## Русалка волшебница: если живых союзников ≤ 1 — всегда «Гнев океана».
 ## Иначе — случайный доступный навык.
+
+const OCEAN_WRATH_PATH = "res://Enemies/Sea/Depths/Mermaid_Sorceress/ocean_wrath.tres"  # «Гнев океана»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var living_allies := 0
 	for a in allies:
 		if a and a.current_hp > 0:
 			living_allies += 1
-	var wrath_ab := _find_by_name(monster, "Гнев океана")
-	if living_allies <= 1 and wrath_ab != null and _is_usable_from_position(wrath_ab, monster.position_index):
+	var wrath_ab := find_ability(monster, OCEAN_WRATH_PATH)
+	if living_allies <= 1 and wrath_ab != null and is_usable_from_position(wrath_ab, monster.position_index):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, wrath_ab):
 				return {"ability": wrath_ab, "target": h}
@@ -19,7 +21,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -36,14 +38,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	return {}
 
 
-static func _find_by_name(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.name == ability_name:
-			return ab
-	return null
-
-
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)

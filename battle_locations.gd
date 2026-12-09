@@ -256,7 +256,7 @@ func location_depths_on_move(target: Combatant):
 		var _dep_eff2 = _apply_depths_effect_on_unit(target, 0, _dep_heal)
 		for line in _dep_eff2:
 			_scene.events.add_log(line)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 ## Применяет эффект Глубины к юниту с учётом пассивок (Русалка-волшебница инвертирует урон в лечение,
 ## Морская ведьма удваивает эффект). raw_dmg — чистый урон, heal — лечение.
@@ -282,7 +282,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 			lines.append("  → %s повержен водами Глубины!" % target.unit_name)
 			_scene._unit_events.on_unit_killed(target)
 			var team = _state.heroes_team if not target.is_enemy else _state.enemies_team
-			_scene._field.compact_team(team)
+			_scene.formation.compact_team(team)
 	else:
 		var h = heal * (2 if doubled else 1)
 		var hp_b = target.current_hp

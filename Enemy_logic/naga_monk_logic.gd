@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name NagaMonkLogic
 
 ## ИИ Нага монах: 2+ союзника → «Часть вселенной» 70%; иначе «Наставление» на другого союзника.
@@ -38,3 +38,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			if a != null and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, guidance_ab):
 				return {"ability": guidance_ab, "target": a}
 	return {}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)

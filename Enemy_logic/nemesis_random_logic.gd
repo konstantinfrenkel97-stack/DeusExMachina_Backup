@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name NemesisRandomLogic
 
 ## «Использует доступную способность» (Кракен и щупальца кракена): случайная из способностей,
@@ -33,3 +33,7 @@ static func decision_for(monster: Combatant, heroes: Array, ability: AbilityReso
 	if valid.is_empty():
 		return {}
 	return {"ability": ability, "target": valid.pick_random()}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

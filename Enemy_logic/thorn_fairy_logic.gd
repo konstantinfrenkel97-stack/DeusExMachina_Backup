@@ -1,8 +1,10 @@
-extends RefCounted
+extends EnemyAI
 class_name ThornFairyLogic
 
 ## Фея шипов: если «Колючий куст» ещё не наложен — 70% применяет его на случайную ally-позицию.
 ## Иначе применяет другой доступный навык.
+
+const THORN_BUSH_PATH = "res://Enemies/Forest/Garden/Thorn_fairy/thorn_bush.tres"  # «Колючий куст»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var usable: Array = []
@@ -12,7 +14,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			continue
 		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
 			usable.append(ab)
-			if ab.name == "Колючий куст":
+			if ab.resource_path == THORN_BUSH_PATH:
 				bush = ab
 	if usable.is_empty():
 		return {}
@@ -40,14 +42,12 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	var ability: AbilityResource = (others.pick_random() if not others.is_empty() else usable.pick_random())
 	if ability.target_type == "Self":
 		return {"ability": ability, "target": monster}
-	var target = _first_valid_hero(heroes, ability)
+	var target = first_valid_hero(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 	return {}
 
 
-static func _first_valid_hero(heroes: Array, ability: AbilityResource) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)

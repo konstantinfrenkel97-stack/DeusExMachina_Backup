@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name CerberusLogic
 
 ## Цербер (немезис Ада).
@@ -16,7 +16,7 @@ const SEQUENCE_MARKERS: Array[String] = ["cerberus_bite_of_guard", "cerberus_thr
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if monster.has_meta(THREE_HEADED_ACTIVE_META):
 		var step: int = clampi(monster.actions_taken_this_round, 0, SEQUENCE_MARKERS.size() - 1)
-		var planned: AbilityResource = _find_by_marker(monster, SEQUENCE_MARKERS[step])
+		var planned: AbilityResource = find_by_marker(monster, SEQUENCE_MARKERS[step])
 		var planned_decision: Dictionary = _decision_for(monster, heroes, planned)
 		if not planned_decision.is_empty():
 			return planned_decision
@@ -37,13 +37,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return {}
 
 
-static func _find_by_marker(monster: Combatant, marker: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.ability_marker == marker:
-			return ab
-	return null
-
-
 ## {"ability", "target"} для способности, если её можно применить с текущей позиции и есть цель.
 static func _decision_for(monster: Combatant, heroes: Array, ability: AbilityResource) -> Dictionary:
 	if ability == null:
@@ -56,3 +49,7 @@ static func _decision_for(monster: Combatant, heroes: Array, ability: AbilityRes
 		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
 			return {"ability": ability, "target": h}
 	return {}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

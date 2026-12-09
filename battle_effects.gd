@@ -111,7 +111,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if mover.is_large and not attacker.is_large:
 			return "%s — слишком велик, чтобы его сдвинуть!" % mover.unit_name
 		var old_pos = mover.position_index
-		_scene._field.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
+		_scene.formation.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
 		return "%s продвигается вперёд: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 	elif effect.ends_with("push_back"):
 		var mover = attacker if effect.begins_with("self_") else target
@@ -120,7 +120,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if mover.is_large and not attacker.is_large:
 			return "%s — слишком велик, чтобы его сдвинуть!" % mover.unit_name
 		var old_pos = mover.position_index
-		_scene._field.apply_shift_effect(mover, val, _state.is_player_hero(mover))
+		_scene.formation.apply_shift_effect(mover, val, _state.is_player_hero(mover))
 		return "%s отталкивается назад: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
 	elif effect.ends_with("pull_forward"):
@@ -130,7 +130,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if mover.is_large and not attacker.is_large:
 			return "%s — слишком велик, чтобы его сдвинуть!" % mover.unit_name
 		var old_pos = mover.position_index
-		_scene._field.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
+		_scene.formation.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
 		return "%s притягивается вперёд: линия %d → %d." % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
 	elif effect == "periodic_damage":
@@ -378,7 +378,7 @@ func dispel_effects(target: Combatant, type: String):
 			target.active_effects.remove_at(i)
 		else:
 			i += 1
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 ## Снимает с юнита все дебаффы указанного стата (например, "accuracy").
 ## Используется эффектом dispel_accuracy_debuffs (способность «Мотивация» Капитана).
@@ -393,7 +393,7 @@ func dispel_stat_debuffs(target: Combatant, stat_name: String):
 			target.active_effects.remove_at(i)
 		else:
 			i += 1
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 ## Краб-коллектор: перенос всех баффов с source на dest (без изменения длительности).
 func steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
@@ -419,7 +419,7 @@ func steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
 			stolen += 1
 		else:
 			i += 1
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 	if stolen > 0:
 		return "%s крадёт %d бафф(ов) у %s." % [dest.unit_name, stolen, source.unit_name]
 	return "%s: нет баффов для кражи у %s." % [dest.unit_name, source.unit_name]
@@ -454,7 +454,7 @@ func block_buff_for_hopeless_stance(target: Combatant) -> bool:
 					if target.current_hp <= 0:
 						_scene.events.add_log("  → %s повержен эффектом «Надежды нет»!" % target.unit_name)
 						_scene._unit_events.on_unit_killed(target)
-						_scene._field.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
+						_scene.formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 						_scene._outcome.check_battle_end()
 				else:
 					_scene.events.add_log("  → [Надежды нет] %s не может получить бафф (промах)." % target.unit_name)
@@ -468,7 +468,7 @@ func block_buff_for_hopeless_stance(target: Combatant) -> bool:
 				if target.current_hp <= 0:
 					_scene.events.add_log("  → %s повержен эффектом «Оставь надежду»!" % target.unit_name)
 					_scene._unit_events.on_unit_killed(target)
-					_scene._field.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
+					_scene.formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 					_scene._outcome.check_battle_end()
 				return true
 	return false

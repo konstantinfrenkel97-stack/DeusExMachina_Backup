@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name ArenaRandomLogic
 
 ## Универсальный ИИ для юнитов Арены (Новичок, Гладиатор, Гоплит, Кентавр)
@@ -13,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array, allies: Array = [], 
 	for ab in monster.active_abilities:
 		if ab == null or ab in exclude:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -32,7 +32,6 @@ static func get_decision(monster: Combatant, heroes: Array, allies: Array = [], 
 	return {}
 
 
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

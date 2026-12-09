@@ -137,6 +137,8 @@ var _ai: BattleAI
 var _abilities: BattleAbilities
 var _passives: BattlePassives
 var _field: BattleField
+## Построение команд (сдвиги, уплотнение) — логика; _field только рисует спрайты.
+var formation: BattleFormation
 var _unit_events: BattleUnitEvents
 var _outcome: BattleOutcome
 var _spells: BattleSpells
@@ -160,12 +162,19 @@ func _init() -> void:
 	_abilities = BattleAbilities.new(self)
 	_passives = BattlePassives.new(self)
 	_field = BattleField.new(self)
+	formation = BattleFormation.new(self)
 	_unit_events = BattleUnitEvents.new(self)
 	_outcome = BattleOutcome.new(self)
 	_spells = BattleSpells.new(self)
 	events = BattleEvents.new()
 	_presenter = BattlePresenter.new(self)
 	_presenter.connect_to(events)
+
+## Состояние бойцов изменилось (HP, позиции, эффекты): пересчитать пассивные ауры —
+## это логика боя, она идёт и без экрана (бот баланса), — и сообщить презентеру.
+func notify_units_changed() -> void:
+	_passives.refresh_passive_auras_for_all_units()
+	events.visuals_changed.emit()
 
 func _ready():
 	randomize()

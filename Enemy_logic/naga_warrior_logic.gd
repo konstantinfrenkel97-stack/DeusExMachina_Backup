@@ -1,7 +1,9 @@
-extends RefCounted
+extends EnemyAI
 class_name NagaWarriorLogic
 
 ## ИИ Нага воин: если есть бафф точности — не применяет «Танец джунглей». Иначе случайный навык.
+
+const JUNGLE_DANCE_PATH = "res://Enemies/Forest/Jungle/Naga_warrior/jungle_dance.tres"  # «Танец джунглей»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var has_acc_buff = false
@@ -19,7 +21,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		return {}
 	usable.shuffle()
 	for ab in usable:
-		if has_acc_buff and ab.name == "Танец джунглей":
+		if has_acc_buff and ab.resource_path == JUNGLE_DANCE_PATH:
 			continue
 		if ab.target_type == "Self":
 			return {"ability": ab, "target": monster}
@@ -34,3 +36,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 				return {"ability": ab, "target": h}
 	return {}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

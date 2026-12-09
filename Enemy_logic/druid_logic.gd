@@ -1,10 +1,14 @@
-extends RefCounted
+extends EnemyAI
 class_name DruidLogic
 
 ## Друид:
 ## — если не наложено «Стимулировать рост» — 70% применяет на случайную ally-позицию (кроме своей);
 ## — иначе если нет союзников с «Укрыть среди трав» — 70% применяет его;
 ## — иначе «Гнев природы».
+
+const STIMULATE_GROWTH_PATH = "res://Enemies/Forest/Garden/Druid/stimulate_growth.tres"  # «Стимулировать рост»
+const HIDE_IN_GRASS_PATH = "res://Enemies/Forest/Garden/Druid/hide_in_grass.tres"  # «Укрыть среди трав»
+const NATURES_WRATH_PATH = "res://Enemies/Forest/Garden/Druid/natures_wrath.tres"  # «Гнев природы»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var usable: Array = []
@@ -16,10 +20,10 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			continue
 		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
 			usable.append(ab)
-			match ab.name:
-				"Стимулировать рост": growth = ab
-				"Укрыть среди трав": hide = ab
-				"Гнев природы": wrath = ab
+			match ab.resource_path:
+				STIMULATE_GROWTH_PATH: growth = ab
+				HIDE_IN_GRASS_PATH: hide = ab
+				NATURES_WRATH_PATH: wrath = ab
 	if usable.is_empty():
 		return {}
 
@@ -61,14 +65,12 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	var ability: AbilityResource = wrath if wrath else usable.pick_random()
 	if ability.target_type == "Self" or ability.target_type == "All_Allies":
 		return {"ability": ability, "target": monster}
-	var target = _first_valid_hero(heroes, ability)
+	var target = first_valid_hero(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 	return {}
 
 
-static func _first_valid_hero(heroes: Array, ability: AbilityResource) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)

@@ -1,15 +1,19 @@
-extends RefCounted
+extends EnemyAI
 class_name CannonLogic
 
 ## Пушка: всегда стреляет в строгом порядке — Заряжай → Цельсь → Пли → повтор.
 ## Использует meta-счётчик (надёжнее, чем active_effects, которые истекают).
 
+const CHARGE_PATH = "res://Enemies/Sea/Ships/Cannon/charge.tres"  # «Заряжай»
+const AIM_PATH = "res://Enemies/Sea/Ships/Cannon/aim.tres"  # «Цельсь»
+const FIRE_PATH = "res://Enemies/Sea/Ships/Cannon/fire.tres"  # «Пли»
+
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var step = int(monster.get_meta("cannon_step", 0))
 	
-	var charge = _find_ability(monster, "Заряжай")
-	var aim = _find_ability(monster, "Цельсь")
-	var fire = _find_ability(monster, "Пли")
+	var charge = find_ability(monster, CHARGE_PATH)
+	var aim = find_ability(monster, AIM_PATH)
+	var fire = find_ability(monster, FIRE_PATH)
 	
 	match step:
 		0:
@@ -44,11 +48,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	
 	return {}
 
-static func _find_ability(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab and ab.name == ability_name:
-			return ab
-	return null
 
 static func _get_usable_abilities(monster: Combatant) -> Array:
 	var abilities: Array = []
@@ -64,3 +63,7 @@ static func _get_target_for_ability(monster: Combatant, heroes: Array, ab: Abili
 		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 			return h
 	return null
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

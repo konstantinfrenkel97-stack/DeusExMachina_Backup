@@ -147,7 +147,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 	for entry in consumed:
 		CampaignState.pending_nemesis_enemy_effects.erase(entry)
 	if not consumed.is_empty():
-		_scene.events.visuals_changed.emit()
+		_scene.notify_units_changed()
 
 ## Друидическое зелье силы (Items/Trinkets/Rare/druidic_potion_of_strength.tres):
 ## носитель получает +20 атаки на первый раунд боя. У предметов в этом проекте нет
@@ -263,7 +263,7 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 			continue
 		var targets: Array = []
 		if int(m.target_position) <= 0:
-			targets = _scene._field.get_living_team_members(team)
+			targets = _scene.formation.get_living_team_members(team)
 		else:
 			var idx := int(m.target_position) - 1
 			if idx >= 0 and idx < team.size() and team[idx] != null and team[idx].current_hp > 0:
@@ -383,11 +383,11 @@ func spawn_teams_from_resources():
 			
 			_scene.events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)
 	
-	_scene._field.compact_team(_state.heroes_team)
-	_scene._field.compact_team(_state.enemies_team)
+	_scene.formation.compact_team(_state.heroes_team)
+	_scene.formation.compact_team(_state.enemies_team)
 	_trigger_battle_start_passives()
 	_scene._passives.apply_kappa_auras()
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 func _trigger_battle_start_passives():
 	for hero in _state.heroes_team:

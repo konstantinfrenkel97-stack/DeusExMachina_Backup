@@ -64,7 +64,7 @@ func place_mark(caster: Combatant, ability: AbilityResource, position_override: 
 	if target and mark["type"] == "persistent":
 		apply_mark_to_unit(mark, target, true)
 		mark["triggered_units_this_round"].append(target)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 
 ## Размещает марку, удалив предыдущие на той же позиции (команда + позиция).
@@ -129,7 +129,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			_scene.events.add_log("  → %s повержен маркой!" % target.unit_name)
 			_scene._unit_events.on_unit_killed(target)
 			var team = _state.heroes_team if not target.is_enemy else _state.enemies_team
-			_scene._field.compact_team(team)
+			_scene.formation.compact_team(team)
 			if _scene._outcome.check_battle_end():
 				return
 
@@ -165,7 +165,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			_scene.events.add_log("  → %s повержен гильотиной!" % target.unit_name)
 			_scene._unit_events.on_unit_killed(target)
 			var _dg_team = _state.heroes_team if target.is_enemy else _state.enemies_team
-			_scene._field.compact_team(_dg_team)
+			_scene.formation.compact_team(_dg_team)
 	# Асура: «Чёрная полоса» — persistent марка, -20 удачи пока активна
 	elif mark["effect_type"] == "asura_streak_debuff":
 		target.apply_stat_change("crit", -mark["effect_value"])
@@ -243,7 +243,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		if note != "":
 			_scene.events.add_log("%s %s" % [log_prefix, note])
 
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 
 func tick() -> void:

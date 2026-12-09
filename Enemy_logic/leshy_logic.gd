@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name LeshyLogic
 
 ## Леший: всегда атакует противников с максимумом дебаффов.
@@ -49,13 +49,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Если нет цели с 2 стаками дебаффа локации — 70% "Ты принадлежишь лесу"
 	if not has_2stack_location and ty_lesu and randi() % 100 < 70:
-		var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ty_lesu) else _get_random_valid_target(heroes, ty_lesu)
+		var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ty_lesu) else random_target(heroes, ty_lesu)
 		if target:
 			return {"ability": ty_lesu, "target": target}
 
 	# Иначе — 70% "Ни шагу"
 	if has_2stack_location and ni_shagu and randi() % 100 < 70:
-		var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ni_shagu) else _get_random_valid_target(heroes, ni_shagu)
+		var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ni_shagu) else random_target(heroes, ni_shagu)
 		if target:
 			return {"ability": ni_shagu, "target": target}
 
@@ -69,7 +69,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		attack_abilities = usable.duplicate()
 
 	var ability: AbilityResource = attack_abilities[randi() % attack_abilities.size()]
-	var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ability) else _get_random_valid_target(heroes, ability)
+	var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ability) else random_target(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 
@@ -91,9 +91,7 @@ static func _count_location_debuffs(c: Combatant) -> int:
 			return int(Combatant._effect_get(e, "stacks", 0))
 	return 0
 
-static func _get_random_valid_target(heroes: Array, ability: AbilityResource) -> Combatant:
-	var valid: Array = []
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			valid.append(h)
-	return valid.pick_random() if not valid.is_empty() else null
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

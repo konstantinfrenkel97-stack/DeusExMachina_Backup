@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name GuardsmanLogic
 
 ## Стражник:
@@ -7,10 +7,10 @@ class_name GuardsmanLogic
 ## • предпочитает атаковать убийц союзников.
 
 static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array, current_round: int) -> Dictionary:
-	var halt_ab := _find_by_marker(monster, "guardsman_halt")
+	var halt_ab := find_by_marker(monster, "guardsman_halt")
 
 	# Чётный раунд: попытаться использовать «Стой, кто идёт!»
-	if halt_ab != null and current_round % 2 == 0 and _is_usable_from_position(halt_ab, monster.position_index):
+	if halt_ab != null and current_round % 2 == 0 and is_usable_from_position(halt_ab, monster.position_index):
 		# Проверить, нет ли уже активной стойки у другого Стражника
 		var someone_has_halt = false
 		for a in allies:
@@ -31,7 +31,7 @@ static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, e
 	for ab in monster.active_abilities:
 		if ab == null or ab == exclude_ab:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -50,14 +50,6 @@ static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, e
 	return {}
 
 
-static func _find_by_marker(monster: Combatant, marker: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.ability_marker == marker:
-			return ab
-	return null
-
-
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_castle(monster, ctx.heroes, ctx.allies, ctx.current_round)

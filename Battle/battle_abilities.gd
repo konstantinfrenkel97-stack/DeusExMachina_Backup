@@ -104,7 +104,7 @@ func redirect_single_target_attack(attacker: Combatant, defender: Combatant, abi
 ## С шансом SINGLE_TARGET_REDIRECT_CHANCE — случайный живой союзник цели вместо неё.
 func _redirect_to_random_ally(defender: Combatant, log_format: String, log_lines: Array[String]) -> Combatant:
 	var team: Array = _state.heroes_team if not defender.is_enemy else _state.enemies_team
-	var allies: Array = _scene._field.get_living_team_members(team).filter(func(unit): return unit != defender)
+	var allies: Array = _scene.formation.get_living_team_members(team).filter(func(unit): return unit != defender)
 	if not allies.is_empty() and randf() < SINGLE_TARGET_REDIRECT_CHANCE:
 		var redirected: Combatant = allies.pick_random()
 		log_lines.append(log_format % [defender.unit_name, redirected.unit_name])
@@ -241,7 +241,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 							log_lines.append("  → %s повержен ответным уроном!" % attacker.unit_name)
 							_scene._unit_events.on_unit_killed(attacker, log_lines)
 							var _hs_team = _state.heroes_team if attacker.is_enemy == false else _state.enemies_team
-							_scene._field.compact_team(_hs_team)
+							_scene.formation.compact_team(_hs_team)
 							_scene._passives.apply_kappa_auras()
 	
 				# ═══ Сад — Единорог: пассивка — атаковавший получает -15 точности на 2 хода (даже при промахе) ═══
@@ -313,7 +313,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						if attacker.current_hp <= 0:
 							log_lines.append("  → %s повержен Отражением!" % attacker.unit_name)
 							_scene._unit_events.on_unit_killed(attacker, log_lines)
-							_scene._field.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
+							_scene.formation.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
 			else:
 				attack_landed = true
 				var is_crit: bool = dmg_result.is_crit
@@ -466,7 +466,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						if attacker.current_hp <= 0:
 							log_lines.append("  → %s повержен Кармой!" % attacker.unit_name)
 							_scene._unit_events.on_unit_killed(attacker, log_lines)
-							_scene._field.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
+							_scene.formation.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
 							if _scene._outcome.check_battle_end():
 								for line in log_lines:
 									_scene.events.add_log(line)
@@ -496,7 +496,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						if attacker.current_hp <= 0:
 							log_lines.append("  → %s повержен Отражением!" % attacker.unit_name)
 							_scene._unit_events.on_unit_killed(attacker, log_lines)
-							_scene._field.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
+							_scene.formation.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
 							if _scene._outcome.check_battle_end():
 								for line in log_lines:
 									_scene.events.add_log(line)
@@ -526,7 +526,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								if attacker.current_hp <= 0:
 									log_lines.append("  → %s повержен шипами корней!" % attacker.unit_name)
 									_scene._unit_events.on_unit_killed(attacker, log_lines)
-									_scene._field.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
+									_scene.formation.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
 									if _scene._outcome.check_battle_end():
 										for line in log_lines:
 											_scene.events.add_log(line)
@@ -596,7 +596,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 							if attacker.current_hp <= 0:
 								log_lines.append("  → %s повержен Циклом разрушения!" % attacker.unit_name)
 								_scene._unit_events.on_unit_killed(attacker, log_lines)
-								_scene._field.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
+								_scene.formation.compact_team(_state.heroes_team if not attacker.is_enemy else _state.enemies_team)
 								break
 							if not _dc_r.is_crit:
 								break
@@ -613,7 +613,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						log_lines.append("  → %s повержен ответным уроном Грифона!" % attacker.unit_name)
 						_scene._unit_events.on_unit_killed(attacker, log_lines)
 						var _gs_team = _state.heroes_team if not attacker.is_enemy else _state.enemies_team
-						_scene._field.compact_team(_gs_team)
+						_scene.formation.compact_team(_gs_team)
 						if _scene._outcome.check_battle_end():
 							for line in log_lines:
 								_scene.events.add_log(line)
@@ -628,7 +628,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 						log_lines.append("  → %s повержен ответным уроном Птицы!" % attacker.unit_name)
 						_scene._unit_events.on_unit_killed(attacker, log_lines)
 						var _bd_team = _state.heroes_team if not attacker.is_enemy else _state.enemies_team
-						_scene._field.compact_team(_bd_team)
+						_scene.formation.compact_team(_bd_team)
 						if _scene._outcome.check_battle_end():
 							for line in log_lines:
 								_scene.events.add_log(line)
@@ -692,7 +692,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								log_lines.append("  → %s повержен отражённым уроном!" % attacker.unit_name)
 								_scene._unit_events.on_unit_killed(attacker, log_lines)
 								var _th_team = _state.heroes_team if attacker.is_enemy == false else _state.enemies_team
-								_scene._field.compact_team(_th_team)
+								_scene.formation.compact_team(_th_team)
 								_scene._passives.apply_kappa_auras()
 				
 				# Матрос с бомбой: при HP <20% — толкает вперёд на 2 (однократно)
@@ -705,7 +705,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								break
 						if not already_triggered:
 							var old_pos_bomber = target.position_index
-							_scene._field.apply_shift_effect(target, -2, false)
+							_scene.formation.apply_shift_effect(target, -2, false)
 							target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": -1, "effect_id": "sailor_bomber_low_hp_triggered"})
 							log_lines.append("  → [Матрос с бомбой] %s: HP <20%%, толкается вперёд (линия %d → %d)!" % [target.unit_name, old_pos_bomber + 1, target.position_index + 1])
 				
@@ -781,7 +781,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 										log_lines.append("  → %s повержен!" % _ec_u.unit_name)
 										_ec_u.killed_by = attacker
 										_scene._unit_events.on_unit_killed(_ec_u, log_lines)
-										_scene._field.compact_team(_ec_team)
+										_scene.formation.compact_team(_ec_team)
 										_scene._passives.apply_kappa_auras()
 									break
 
@@ -889,7 +889,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			target.killed_by = attacker
 			_scene._unit_events.on_unit_killed(target, log_lines)
 			var team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
-			_scene._field.compact_team(team)
+			_scene.formation.compact_team(team)
 			_scene._passives.apply_kappa_auras()
 			
 			if _scene._outcome.check_battle_end():
@@ -1146,14 +1146,14 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			_scene._passives.refresh_odin_foresight_aura(attacker)
 		# Дану: «В гармонии с природой» — назад 1, союзники иммунны к дебаффам
 		elif ability.stance_effect_type == "duna_harmony":
-			_scene._field.apply_shift_effect(attacker, 1, _state.is_player_hero(attacker))
+			_scene.formation.apply_shift_effect(attacker, 1, _state.is_player_hero(attacker))
 			var _hteam = _state.heroes_team if not attacker.is_enemy else _state.enemies_team
 			for ally in _hteam:
 				if ally and ally.current_hp > 0:
 					ally.active_effects.append({"stat":"trigger_marker","value":0,"duration":-1,"effect_id":"duna_harmony_immune","source_ability":"В гармонии с природой"})
 			log_lines.append("  → [В гармонии с природой] %s: назад 1. Союзники иммунны к негативным эффектам." % attacker.unit_name)
 			_scene.marks.check_on_move(attacker)
-			_scene.events.visuals_changed.emit()
+			_scene.notify_units_changed()
 		# Шива: «Карма» — противник получает 50% урона + копирует дебаффы
 		elif ability.stance_effect_type == "shiva_karma":
 			log_lines.append("  → [Карма] %s: противники получают 50%% урона и копируют дебаффы." % attacker.unit_name)
@@ -1165,10 +1165,10 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			log_lines.append("  → [Штиль] %s: при движении противника — 70%% урона." % attacker.unit_name)
 		# Шива: «Цикл разрушения» — реакция на действие + крит повтор + вперёд 2
 		elif ability.stance_effect_type == "shiva_destruction_cycle":
-			_scene._field.apply_shift_effect(attacker, -2, _state.is_player_hero(attacker))
+			_scene.formation.apply_shift_effect(attacker, -2, _state.is_player_hero(attacker))
 			log_lines.append("  → [Цикл разрушения] %s: вперёд 2. При действии врага — 0.7 урона. Крит — повтор." % attacker.unit_name)
 			_scene.marks.check_on_move(attacker)
-			_scene.events.visuals_changed.emit()
+			_scene.notify_units_changed()
 		# ═══ Индиго: при использовании Охоты/Разорвать — снять все стаки «Взять след» ═══
 	if GameIds.is_ability(ability, GameIds.INDIGO_HUNT) or GameIds.is_ability(ability, GameIds.INDIGO_TEAR):
 		_scene._passives.remove_indigo_trail_buffs(attacker, log_lines)
@@ -1222,7 +1222,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			_pos_mark["triggered_units_this_round"].append(defender)
 				
 	_scene._passives.propagate_new_voodoo_debuffs(voodoo_effect_snapshot, log_lines)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 	for line in log_lines:
 		_scene.events.add_log(line)
 

@@ -1,40 +1,40 @@
-extends RefCounted
+extends EnemyAI
 class_name SirenLogic
 
 ## Сирена: если на враге 3+ разных дебаффа → «На дно».
 ## Иначе 70% «Ласковый зов», 30% «Нежная песня».
 
-const GENTLE_CALL_NAME = "Ласковый зов"
-const TENDER_SONG_NAME = "Нежная песня"
-const TO_THE_BOTTOM_NAME = "На дно"
+const GENTLE_CALL_PATH = "res://Enemies/Sea/Ships/Siren/gentle_call.tres"  # «Ласковый зов»
+const TENDER_SONG_PATH = "res://Enemies/Sea/Ships/Siren/tender_song.tres"  # «Нежная песня»
+const TO_THE_BOTTOM_PATH = "res://Enemies/Sea/Ships/Siren/to_the_bottom.tres"  # «На дно»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 1. Проверяем, есть ли враг с 3+ дебаффами → «На дно»
-	var bottom = _find_ability(monster, TO_THE_BOTTOM_NAME)
-	if bottom and _is_usable(monster, bottom):
+	var bottom = find_ability(monster, TO_THE_BOTTOM_PATH)
+	if bottom and is_usable(monster, bottom):
 		var best_target = _get_target_with_most_debuffs(heroes, bottom)
 		if best_target and _count_debuffs(best_target) >= 3:
 			return {"ability": bottom, "target": best_target}
 	
 	# 2. 70% «Ласковый зов», 30% «Нежная песня»
 	if randf() < 0.70:
-		var call = _find_ability(monster, GENTLE_CALL_NAME)
-		if call and _is_usable(monster, call):
-			var target = _get_random_target(heroes, call)
+		var call = find_ability(monster, GENTLE_CALL_PATH)
+		if call and is_usable(monster, call):
+			var target = random_target(heroes, call)
 			if target:
 				return {"ability": call, "target": target}
 	
-	var song = _find_ability(monster, TENDER_SONG_NAME)
-	if song and _is_usable(monster, song):
+	var song = find_ability(monster, TENDER_SONG_PATH)
+	if song and is_usable(monster, song):
 		# All_Enemies — цель не важна, берём первого живого
-		var any_alive = _get_any_alive(heroes)
+		var any_alive = first_alive(heroes)
 		if any_alive:
 			return {"ability": song, "target": any_alive}
 	
 	# Резерв — любая доступная
-	var call = _find_ability(monster, GENTLE_CALL_NAME)
-	if call and _is_usable(monster, call):
-		var target = _get_random_target(heroes, call)
+	var call = find_ability(monster, GENTLE_CALL_PATH)
+	if call and is_usable(monster, call):
+		var target = random_target(heroes, call)
 		if target:
 			return {"ability": call, "target": target}
 	
@@ -65,26 +65,7 @@ static func _get_target_with_most_debuffs(heroes: Array, ability: AbilityResourc
 				best = h
 	return best
 
-static func _find_ability(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab and ab.name == ability_name:
-			return ab
-	return null
 
-static func _is_usable(monster: Combatant, ability: AbilityResource) -> bool:
-	if ability.usable_from_positions.size() > monster.position_index:
-		return ability.usable_from_positions[monster.position_index]
-	return false
-
-static func _get_random_target(heroes: Array, ability: AbilityResource) -> Combatant:
-	var valid: Array = []
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			valid.append(h)
-	return valid.pick_random() if not valid.is_empty() else null
-
-static func _get_any_alive(heroes: Array) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0:
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

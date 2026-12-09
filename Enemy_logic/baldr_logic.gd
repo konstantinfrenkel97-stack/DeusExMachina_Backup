@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name BaldrLogic
 
 ## Бальдр (друг немезида Хельхейма): применяет доступную способность. Если может
@@ -22,14 +22,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in usable:
 		if ab.target_type == "Self" or ab.target_type == "All_Enemies":
 			return {"ability": ab, "target": monster}
-		var target = _first_valid_hero(heroes, ab)
+		var target = first_valid_hero(heroes, ab)
 		if target:
 			return {"ability": ab, "target": target}
 	return {}
 
 
-static func _first_valid_hero(heroes: Array, ability: AbilityResource) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

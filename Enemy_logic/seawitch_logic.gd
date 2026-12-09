@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name SeaWitchLogic
 
 ## Морская ведьма:
@@ -6,26 +6,30 @@ class_name SeaWitchLogic
 ## - Иначе если ни на ком из врагов не висит «Глубоководное проклятие» → применить его.
 ## - Иначе «Мрачная сделка» по врагу с макс. Величием.
 
+const WHIRLPOOL_PATH = "res://Enemies/Sea/Depths/Sea_Witch/whirlpool.tres"  # «Водоворот»
+const ABYSSAL_CURSE_PATH = "res://Enemies/Sea/Depths/Sea_Witch/abyssal_curse.tres"  # «Глубоководное проклятие»
+const DARK_DEAL_PATH = "res://Enemies/Sea/Depths/Sea_Witch/dark_deal.tres"  # «Мрачная сделка»
+
 static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
-	var whirlpool_ab := _find_by_name(monster, "Водоворот")
-	var curse_ab := _find_by_name(monster, "Глубоководное проклятие")
-	var deal_ab := _find_by_name(monster, "Мрачная сделка")
+	var whirlpool_ab := find_ability(monster, WHIRLPOOL_PATH)
+	var curse_ab := find_ability(monster, ABYSSAL_CURSE_PATH)
+	var deal_ab := find_ability(monster, DARK_DEAL_PATH)
 
 	# 1. Бурные потоки → Водоворот (All_Enemies; цель-маркер — первый враг).
-	if is_raging and whirlpool_ab != null and _is_usable_from_position(whirlpool_ab, monster.position_index):
+	if is_raging and whirlpool_ab != null and is_usable_from_position(whirlpool_ab, monster.position_index):
 		for h in heroes:
 			if h and h.current_hp > 0:
 				return {"ability": whirlpool_ab, "target": h}
 
 	# 2. Если ни у кого из врагов нет проклятия → Глубоководное проклятие.
-	if curse_ab != null and _is_usable_from_position(curse_ab, monster.position_index):
+	if curse_ab != null and is_usable_from_position(curse_ab, monster.position_index):
 		if not _any_hero_has_curse(heroes):
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, curse_ab):
 					return {"ability": curse_ab, "target": h}
 
 	# 3. Мрачная сделка по врагу с макс. Величием.
-	if deal_ab != null and _is_usable_from_position(deal_ab, monster.position_index):
+	if deal_ab != null and is_usable_from_position(deal_ab, monster.position_index):
 		var best: Combatant = null
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, deal_ab):
@@ -39,7 +43,7 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -62,14 +66,6 @@ static func _any_hero_has_curse(heroes: Array) -> bool:
 	return false
 
 
-static func _find_by_name(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.name == ability_name:
-			return ab
-	return null
-
-
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_depths(monster, ctx.heroes, ctx.is_raging)

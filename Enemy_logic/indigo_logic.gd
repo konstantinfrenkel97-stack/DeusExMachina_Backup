@@ -1,16 +1,16 @@
-extends RefCounted
+extends EnemyAI
 class_name IndigoLogic
 
 ## Индиго: в туман всегда Охота, без тумана — любая доступная способность.
 
-const HUNT = "охота"
+const HUNT = "res://Enemies/Dungeon/Helheim/Indigo/hunt.tres"  # «охота»
 
 static func get_decision(monster: Combatant, heroes: Array, is_fog: bool) -> Dictionary:
 	# В туманный раунд: всегда Охота
 	if is_fog:
-		var hunt = _find_ability(monster, HUNT)
+		var hunt = find_ability(monster, HUNT)
 		if hunt:
-			var target = _get_random_valid_target(heroes, hunt)
+			var target = random_target(heroes, hunt)
 			if target:
 				return {"ability": hunt, "target": target}
 	
@@ -31,24 +31,13 @@ static func get_decision(monster: Combatant, heroes: Array, is_fog: bool) -> Dic
 	if ability.target_type == "Self":
 		return {"ability": ability, "target": monster}
 	
-	var target = _get_random_valid_target(heroes, ability)
+	var target = random_target(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 	
 	return {}
 
-static func _find_ability(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab and ab.name.to_lower() == ability_name:
-			return ab
-	return null
 
-static func _get_random_valid_target(heroes: Array, ability: AbilityResource) -> Combatant:
-	var valid: Array = []
-	for h in heroes:
-		if h and h.current_hp > 0 and _can_target(ability, h):
-			valid.append(h)
-	return valid.pick_random() if not valid.is_empty() else null
-
-static func _can_target(ability: AbilityResource, hero: Combatant) -> bool:
-	return Combatant.can_be_targeted_at(hero, ability)
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes, ctx.is_fog_round)

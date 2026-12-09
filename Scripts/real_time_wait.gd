@@ -35,5 +35,7 @@ static func wait(node: Node, seconds: float) -> void:
 			return
 		await node.get_tree().process_frame
 
-static func _in_tree(node: Node) -> bool:
-	return is_instance_valid(node) and node.is_inside_tree()
+## Без типа у параметра: удалённый узел («previously freed») не проходит проверку типа Node
+## ещё до is_instance_valid и даёт SCRIPT ERROR.
+static func _in_tree(node) -> bool:
+	return is_instance_valid(node) and (node as Node).is_inside_tree()

@@ -21,15 +21,11 @@ func deal_damage(target: Combatant, amount: int, is_crit: bool = false) -> void:
 	target.take_damage(amount)
 	# Шива «Карма»: отражение и копирование дебаффов обрабатываются в блоке реакций _use_ability
 
-## Красная вспышка на спрайте юнита, получившего урон.
+## Урон юниту: вспышку на спрайте показывает презентер; статистика миссии.
 func on_unit_damaged(_amount: int, unit: Combatant):
 	if unit == null:
 		return
-	var vis = _scene._field.find_visual_for_unit(unit, _scene.hero_visuals)
-	if vis == null:
-		vis = _scene._field.find_visual_for_unit(unit, _scene.enemy_visuals)
-	if vis != null:
-		vis.flash_damage()
+	_scene.events.unit_damaged.emit(unit)
 	_track_mission_damage_stats(unit, _amount)
 
 ## Статистика урона за миссию (см. MissionState.hero_battle_stats), для итогового
@@ -67,15 +63,15 @@ func on_unit_died(unit: Combatant) -> void:
 
 func on_phoenix_shield_triggered(unit: Combatant) -> void:
 	_scene.events.add_log("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!" % unit.unit_name)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 func on_koschei_life_shield_triggered(unit: Combatant) -> void:
 	_scene.events.add_log("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d." % [unit.unit_name, unit.life_charges, unit.current_hp])
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 func on_immortal_death_shield_triggered(unit: Combatant) -> void:
 	_scene.events.add_log("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!" % [unit.unit_name, unit.current_hp])
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 ## Стойки, чей эффект наложен не только на самого юнита, а на всю его команду —
 ## при прерывании/окончании стойки эффект нужно снять со всех, не только с юнита,
@@ -86,7 +82,7 @@ func on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void:
 		for ally in team:
 			if ally:
 				ally._strip_effects_by_source("В гармонии с природой")
-		_scene.events.visuals_changed.emit()
+		_scene.notify_units_changed()
 
 ## Вызывается при смерти юнита. Обрабатывает пассивки, зависящие от убийства.
 func on_unit_killed(victim: Combatant, log_lines: Array = []):
@@ -230,7 +226,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 					log_lines.append(_cmsg)
 				else:
 					_scene.events.add_log(_cmsg)
-		_scene.events.visuals_changed.emit()
+		_scene.notify_units_changed()
 
 	# ═══ Жрец Анубиса: при смерти воскрешает мёртвого союзника с полным HP ═══
 	if victim.special_effect_type == "anubis_resurrect":
@@ -248,7 +244,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 			graveyard.erase(revived)
 			# Сначала компактируем команду: мёртвая жертва покинет свой слот,
 			# освободив место для воскрешённого (исключает коллизию позиций).
-			_scene._field.compact_team(victim_team)
+			_scene.formation.compact_team(victim_team)
 			# Помещаем воскрешённого в первый свободный слот
 			if not victim_team.has(revived):
 				for slot in range(victim_team.size()):
@@ -262,7 +258,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 			else:
 				_scene.events.add_log(_msg)
 			_scene.events.unit_visual_needed.emit(revived)
-			_scene.events.visuals_changed.emit()
+			_scene.notify_units_changed()
 	# Арт погибшего убирается со сцены, чтобы он не перекрывал живых юнитов.
 	_scene.events.unit_visual_removed.emit(victim)
 	# Убираем погибшего из очереди ходов и обновляем полосу.

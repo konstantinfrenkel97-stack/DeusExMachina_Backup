@@ -1,7 +1,9 @@
-extends RefCounted
+extends EnemyAI
 class_name FlowerFairyLogic
 
 ## Фея лепестков: 30% шанс применить «Неудержимое цветение», если доступно. Иначе другой навык.
+
+const UNSTOPPABLE_BLOOM_PATH = "res://Enemies/Forest/Garden/Flower_fairy/unstoppable_bloom.tres"  # «Неудержимое цветение»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var usable: Array = []
@@ -11,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			continue
 		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
 			usable.append(ab)
-			if ab.name == "Неудержимое цветение":
+			if ab.resource_path == UNSTOPPABLE_BLOOM_PATH:
 				bloom = ab
 	if usable.is_empty():
 		return {}
@@ -25,18 +27,16 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		var picked = usable.pick_random()
 		if picked.target_type == "Self" or picked.target_type == "All_Enemies":
 			return {"ability": picked, "target": monster}
-		return {"ability": picked, "target": _first_valid_hero(heroes, picked)}
+		return {"ability": picked, "target": first_valid_hero(heroes, picked)}
 	var ability: AbilityResource = others.pick_random()
 	if ability.target_type == "Self" or ability.target_type == "All_Enemies":
 		return {"ability": ability, "target": monster}
-	var target = _first_valid_hero(heroes, ability)
+	var target = first_valid_hero(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 	return {}
 
 
-static func _first_valid_hero(heroes: Array, ability: AbilityResource) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

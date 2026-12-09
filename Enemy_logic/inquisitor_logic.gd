@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name InquisitorLogic
 
 ## Инквизитор:
@@ -7,11 +7,11 @@ class_name InquisitorLogic
 ##   с наибольшим числом дебаффов (если такого нет, «Исповедь» пропускается).
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
-	var auto_ab := _find_by_marker(monster, "inquisitor_auto_da_fe")
-	var confession_ab := _find_by_marker(monster, "inquisitor_confession")
+	var auto_ab := find_by_marker(monster, "inquisitor_auto_da_fe")
+	var confession_ab := find_by_marker(monster, "inquisitor_confession")
 
 	# Проверить, нет ли уже эффекта Аутодафе на врагах
-	if auto_ab != null and _is_usable_from_position(auto_ab, monster.position_index):
+	if auto_ab != null and is_usable_from_position(auto_ab, monster.position_index):
 		var has_auto = false
 		for h in heroes:
 			if h and h.current_hp > 0 and _has_effect_source(h, "Аутодафе"):
@@ -59,7 +59,7 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -85,14 +85,6 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 	return {}
 
 
-static func _find_by_marker(monster: Combatant, marker: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.ability_marker == marker:
-			return ab
-	return null
-
-
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)

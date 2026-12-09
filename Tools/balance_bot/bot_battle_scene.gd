@@ -60,6 +60,7 @@ func install_bot_modules(policy, max_rounds: int, log_enabled: bool) -> void:
 	_abilities = BotAbilities.new(self)
 	_passives = BattlePassives.new(self)
 	_field = BotField.new(self)
+	formation = BattleFormation.new(self)
 	_unit_events = BotUnitEvents.new(self)
 	_outcome = BotOutcome.new(self)
 	_spells = BotSpells.new(self)
@@ -362,10 +363,9 @@ class BotField extends BattleField:
 		pass
 
 	func update_all_visuals():
-		# Единственная логическая часть оригинала — пересчёт пассивных аур.
-		_scene._passives.refresh_passive_auras_for_all_units()
+		pass
 
-	func _sync_visual_positions():
+	func sync_visual_positions():
 		pass
 
 	func sync_status_bar_positions() -> void:

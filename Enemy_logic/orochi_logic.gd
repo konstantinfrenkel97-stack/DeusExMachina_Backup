@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name OrochiLogic
 
 ## Яматано Орочи (немезис Островов). ИИ в описании не задан, поэтому — случайная доступная
@@ -24,3 +24,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if not decision.is_empty():
 			return decision
 	return {}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

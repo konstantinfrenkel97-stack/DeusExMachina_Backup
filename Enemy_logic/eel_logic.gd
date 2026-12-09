@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name EelLogic
 
 ## Угорь:
@@ -6,11 +6,14 @@ class_name EelLogic
 ## - Бурные потоки (is_raging=true) → с шансом 70% «Двойной укус».
 ## - Иначе — другой доступный навык.
 
-static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
-	var entangle_ab := _find_by_name(monster, "Оплетание")
-	var bite_ab := _find_by_name(monster, "Двойной укус")
+const ENTANGLE_PATH = "res://Enemies/Sea/Depths/Eel/entangle.tres"  # «Оплетание»
+const DOUBLE_BITE_PATH = "res://Enemies/Sea/Depths/Eel/double_bite.tres"  # «Двойной укус»
 
-	if not is_raging and entangle_ab != null and _is_usable_from_position(entangle_ab, monster.position_index):
+static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
+	var entangle_ab := find_ability(monster, ENTANGLE_PATH)
+	var bite_ab := find_ability(monster, DOUBLE_BITE_PATH)
+
+	if not is_raging and entangle_ab != null and is_usable_from_position(entangle_ab, monster.position_index):
 		if randf() < 0.70:
 			# Приоритет — цель в стойке.
 			for h in heroes:
@@ -20,7 +23,7 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, entangle_ab):
 					return {"ability": entangle_ab, "target": h}
 
-	if is_raging and bite_ab != null and _is_usable_from_position(bite_ab, monster.position_index):
+	if is_raging and bite_ab != null and is_usable_from_position(bite_ab, monster.position_index):
 		if randf() < 0.70:
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, bite_ab):
@@ -31,7 +34,7 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -43,14 +46,6 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	return {}
 
 
-static func _find_by_name(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.name == ability_name:
-			return ab
-	return null
-
-
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_depths(monster, ctx.heroes, ctx.is_raging)

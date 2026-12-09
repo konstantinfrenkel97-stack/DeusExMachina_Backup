@@ -50,7 +50,7 @@ func dispatch(phase: StringName, c: AbilityContext) -> void:
 
 # ═══ Посейдон: «ШТОРМ» — реверс позиций противников, независимо от попадания/промаха ═══
 func _poseidon_storm(ctx: AbilityContext) -> void:
-	var storm_lines = _scene._field.swap_enemy_positions(ctx.attacker)
+	var storm_lines = _scene.formation.swap_enemy_positions(ctx.attacker)
 	for sl in storm_lines:
 		ctx.log_lines.append(sl)
 
@@ -209,7 +209,7 @@ func _orochi_snake_king(ctx: AbilityContext) -> void:
 		ctx.log_lines.append("  → [Змеиный король] У %s немедленно срабатывает периодический урон: %d. HP: %d → %d" % [ctx.target.unit_name, _sk_total, _sk_hp_b, ctx.target.current_hp])
 		if ctx.target.current_hp <= 0:
 			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
-			_scene._field.compact_team(_state.heroes_team if not ctx.target.is_enemy else _state.enemies_team)
+			_scene.formation.compact_team(_state.heroes_team if not ctx.target.is_enemy else _state.enemies_team)
 
 # Тор: «Удар молота» — если у цели больше 50 брони, ударить ещё раз
 func _thor_hammer_strike(ctx: AbilityContext) -> void:
@@ -225,7 +225,7 @@ func _thor_hammer_strike(ctx: AbilityContext) -> void:
 			ctx.log_lines.append("  → %s повержен!" % ctx.target.unit_name)
 			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
 			var team_hammer = _state.heroes_team if ctx.target.is_enemy == false else _state.enemies_team
-			_scene._field.compact_team(team_hammer)
+			_scene.formation.compact_team(team_hammer)
 			_scene._passives.apply_kappa_auras()
 			if _scene._outcome.check_battle_end():
 				for line in ctx.log_lines:
@@ -267,7 +267,7 @@ func _set_tear_apart(ctx: AbilityContext) -> void:
 				ctx.log_lines.append("  → %s повержен!" % ctx.target.unit_name)
 				_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
 				var team_t = _state.heroes_team if ctx.target.is_enemy == false else _state.enemies_team
-				_scene._field.compact_team(team_t)
+				_scene.formation.compact_team(team_t)
 				_scene._passives.apply_kappa_auras()
 				if _scene._outcome.check_battle_end():
 					for line in ctx.log_lines:
@@ -318,10 +318,10 @@ func _loki_trickster_dance(ctx: AbilityContext) -> void:
 	# Двинуть себя вперёд на 1
 	if not ctx.attacker.is_large:
 		var _td_old = ctx.attacker.position_index
-		_scene._field.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
+		_scene.formation.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
 		ctx.log_lines.append("  → [Танец бога обмана] %s: вперёд 1 (линия %d → %d)." % [ctx.attacker.unit_name, _td_old + 1, ctx.attacker.position_index + 1])
 	# Каждый враг -10 удачи; за каждого врага +10 удачи на 2 хода
-	var trick_enemies = _scene._field.get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
+	var trick_enemies = _scene.formation.get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
 	var trick_count = 0
 	var _ltd_debuff_duration = 2
 	for trick_target in trick_enemies:
@@ -445,7 +445,7 @@ func _titan_mighty_hit(ctx: AbilityContext) -> void:
 func _immortal_sand_step(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
 		var _ss_old = ctx.attacker.position_index
-		_scene._field.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
+		_scene.formation.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
 		ctx.log_lines.append("  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d." % [ctx.attacker.unit_name, _ss_old + 1, ctx.attacker.position_index + 1])
 	ctx.attacker.apply_stat_change("evasion", 20)
 	ctx.attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": 2, "effect_id": "immortal_sand_step", "source_ability": "Двигаться вместе с песком"})
@@ -457,7 +457,7 @@ func _anubis_scarab_wave(ctx: AbilityContext) -> void:
 		return
 	if not ctx.target.is_large:
 		var _sw_old = ctx.target.position_index
-		_scene._field.apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
+		_scene.formation.apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
 		ctx.log_lines.append("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d." % [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1])
 	var _sw_pdmg = int(ctx.target.max_hp * 0.10)
 	if _sw_pdmg > 0:
@@ -550,7 +550,7 @@ func _tormentor_trident(ctx: AbilityContext) -> void:
 		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _trt_dot, "duration": 2, "source_ability": "Зазубренный трезубец"})
 		_scene.effects.apply_tormentor_regen(ctx.attacker, _trt_dot, 2)
 	if not ctx.target.is_large:
-		_scene._field.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
+		_scene.formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
 	ctx.log_lines.append("  → [Зазубренный трезубец] %s: -10 брони (2), DoT (%d) (2), вперёд 1." % [ctx.target.unit_name, _trt_dot])
 
 # Мучитель: «Лязг цепей» — DoT 0.1 4 хода, обе цели вперёд 1
@@ -563,7 +563,7 @@ func _tormentor_chains(ctx: AbilityContext) -> void:
 		# Подтягивание — эффект атаки: только цель этой итерации и только при попадании
 		# (раньше двигались все цели способности на каждой итерации, в т.ч. при промахе).
 		if ctx.attack_landed and ctx.target.current_hp > 0 and not ctx.target.is_large:
-			_scene._field.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
+			_scene.formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
 	ctx.log_lines.append("  → [Лязг цепей] DoT (%d) на 4 хода, цели вперёд 1." % _ch_dot)
 
 # Мучитель: «Симфония боли» — союзники +3 атаки и +3 удачи за каждый дебафф на врагах
@@ -613,7 +613,7 @@ func _nightmare_hell_assault(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.targets[0]):
 		return
 	if not ctx.attacker.is_large:
-		_scene._field.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
+		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	ctx.log_lines.append("  → [Наступление ада] %s: вперёд 1." % ctx.attacker.unit_name)
 
 # Кошмар: «Проникнуть в сны» — все враги теряют 10 величия
@@ -655,7 +655,7 @@ func _naga_cobra_throw(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
 	if not ctx.attacker.is_large:
-		_scene._field.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
+		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	var _nc_dot = int(ctx.attacker.damage * 0.3)
 	if ctx.attack_landed and _nc_dot > 0:
 		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _nc_dot, "duration": 2, "source_ability": "Бросок кобры"})
@@ -691,7 +691,7 @@ func _coatl_acid_breath(ctx: AbilityContext) -> void:
 # Коатль: «Ветра судьбы» — вперёд 1 + метка невинности 3 хода
 func _coatl_winds(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
-		_scene._field.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
+		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	ctx.attacker.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": 3, "effect_id": "cupid_innocence", "source_ability": "Ветра судьбы"})
 	ctx.log_lines.append("  → [Ветра судьбы] %s: вперёд 1, метка невинности на 3 хода." % ctx.attacker.unit_name)
 
@@ -778,7 +778,7 @@ func _nanau_consume(ctx: AbilityContext) -> void:
 func _seawitch_whirlpool(ctx: AbilityContext) -> void:
 	if not ((ctx.targets.is_empty() or ctx.target == ctx.targets[0])):
 		return
-	var _wp_log = _scene._field.swap_enemy_positions(ctx.attacker)
+	var _wp_log = _scene.formation.swap_enemy_positions(ctx.attacker)
 	for _wl in _wp_log:
 		ctx.log_lines.append(_wl)
 
@@ -865,7 +865,7 @@ func _samdi_voodoo(ctx: AbilityContext) -> void:
 
 # ═══ Шива: «Шквал кулаков» — 3 случайным противникам ═══
 func _shiva_fist_flurry(ctx: AbilityContext) -> void:
-	var enemies = _scene._field.get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
+	var enemies = _scene.formation.get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
 	# 3 РАЗНЫХ случайных противника (если их достаточно) — без повторов, пока пул не исчерпан.
 	var _ff_pool = enemies.duplicate()
 	_ff_pool.shuffle()
@@ -886,9 +886,9 @@ func _shiva_fist_flurry(ctx: AbilityContext) -> void:
 			ctx.log_lines.append("  → %s повержен!" % t.unit_name)
 			_scene._unit_events.on_unit_killed(t, ctx.log_lines)
 			var _ff_team = _state.heroes_team if not t.is_enemy else _state.enemies_team
-			_scene._field.compact_team(_ff_team)
+			_scene.formation.compact_team(_ff_team)
 			enemies.erase(t)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 # ═══ Шива: «Доверься судьбе» — лечение = (30 - fate)% (fate сохранён в meta при резке урона) ═══
 func _shiva_trust_fate(ctx: AbilityContext) -> void:
@@ -901,7 +901,7 @@ func _shiva_trust_fate(ctx: AbilityContext) -> void:
 
 # ═══ Шива: «Аватара» — вперёд 2 + 2 случайных из 6 вариантов на 3 хода ═══
 func _shiva_avatar(ctx: AbilityContext) -> void:
-	_scene._field.apply_shift_effect(ctx.attacker, -2, _state.is_player_hero(ctx.attacker))
+	_scene.formation.apply_shift_effect(ctx.attacker, -2, _state.is_player_hero(ctx.attacker))
 	# 6 вариантов: stat-баффы и «лечение 10% HP» как полноценный вариант
 	var _av_choices = [
 		{"type": "stat", "stat": "damage", "value": 10},
@@ -925,7 +925,7 @@ func _shiva_avatar(ctx: AbilityContext) -> void:
 				ctx.log_lines.append("  → [Аватара] Восстановление %d%% HP (%d)." % [c["value"], _av_heal])
 	ctx.log_lines.append("  → [Аватара] %s: вперёд 2, 2 случайных эффекта на 3 хода." % ctx.attacker.unit_name)
 	_scene.marks.check_on_move(ctx.attacker)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 # ═══ Чернобог: «Я и есть боль» — -7% HP себе, +1 цель, 0.2 DoT 3 хода ═══
 func _chernobog_i_am_pain(ctx: AbilityContext) -> void:
@@ -973,7 +973,7 @@ func _chernobog_triumph_evil(ctx: AbilityContext) -> void:
 					enemy.killed_by = ctx.attacker
 					_scene._unit_events.on_unit_killed(enemy, ctx.log_lines)
 		var compact_team: Array = _state.heroes_team if ctx.attacker.is_enemy else _state.enemies_team
-		_scene._field.compact_team(compact_team)
+		_scene.formation.compact_team(compact_team)
 		_scene._passives.apply_kappa_auras()
 		if _scene._outcome.check_battle_end():
 			for line in ctx.log_lines:
@@ -995,7 +995,7 @@ func _duna_life_celebration(ctx: AbilityContext) -> void:
 	ctx.target.apply_stat_change("armor", 10)
 	ctx.target.active_effects.append({"stat":"armor","value":10,"duration":-1,"effect_id":"duna_life","source_ability":"Торжество жизни"})
 	ctx.log_lines.append("  → [Торжество жизни] %s: полное HP, +10 урона/удачи/брони навсегда." % ctx.target.unit_name)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 # ═══ Дану: «Поглощение жизни» — союзник с наименьшим здоровьем (включая саму Дану)
 # восстанавливает 50% от нанесённого урона ═══
@@ -1013,7 +1013,7 @@ func _duna_life_steal(ctx: AbilityContext) -> void:
 		if ctx.attacker.special_effect_type == "duna_heal_damage":
 			_state.duna_turn_heal += maxi(0, _ls_ally.current_hp - _ls_before)
 		ctx.log_lines.append("  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона)." % [_ls_ally.unit_name, heal])
-		_scene.events.visuals_changed.emit()
+		_scene.notify_units_changed()
 
 # ═══ Один: «Последняя битва» — снять все баффы с союзников и противников; за каждый бафф +7 урона до конца боя ═══
 func _odin_last_battle(ctx: AbilityContext) -> void:
@@ -1033,7 +1033,7 @@ func _odin_last_battle(ctx: AbilityContext) -> void:
 				u.active_effects.append({"stat": "damage", "value": buff_count * 7, "duration": -1, "effect_id": "odin_last_battle", "source_ability": "Последняя битва"})
 				ctx.log_lines.append("  → [Последняя битва] %s: снято %d баффов, +%d урона." % [u.unit_name, buff_count, buff_count * 7])
 	ctx.log_lines.append("  → [Последняя битва] Все баффы сняты со всех юнитов.")
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 # ═══ Один: «Отец богов» — текущий союзник +1 инициативы и +10 брони на 2 хода (цикл по All_Allies) ═══
 func _odin_father_of_gods(ctx: AbilityContext) -> void:
@@ -1081,7 +1081,7 @@ func _duna_root_protection(ctx: AbilityContext) -> void:
 	ctx.target.active_effects.append({"stat": "armor", "value": _rp_bonus, "duration": _rp_cast_duration, "effect_id": "root_protection", "source_ability": "Защита из корней"})
 	ctx.target.active_effects.append({"stat": "trigger_marker", "value": 40, "duration": _rp_cast_duration, "effect_id": "root_thorns", "source_ability": "Защита из корней"})
 	ctx.log_lines.append("  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода)." % [ctx.target.unit_name, _rp_bonus, _rp_cast_duration])
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 # ═══ Угорь: «Оплетание» — сбивает стойку; если стойки не было — оглушает ═══
 func _eel_entangle(ctx: AbilityContext) -> void:
@@ -1173,7 +1173,7 @@ func _inquisitor_holy_judgment(ctx: AbilityContext) -> void:
 			ctx.target.killed_by = ctx.attacker
 			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
 			var _hj_team2 = _state.heroes_team if not ctx.target.is_enemy else _state.enemies_team
-			_scene._field.compact_team(_hj_team2)
+			_scene.formation.compact_team(_hj_team2)
 
 # ═══ Тритон: «Морская кавалерия» — маркерный эффект для ИИ (+20 броня/+20 урон уже через effect_types) ═══
 func _triton_cavalry(ctx: AbilityContext) -> void:
@@ -1463,7 +1463,7 @@ func _kraken_ocean_fury(ctx: AbilityContext) -> void:
 			ctx.log_lines.append("  → [Ярость океана] %s бьёт %s на %d урона (150%%). HP: %d → %d" % [_of_t.unit_name, _of_victim.unit_name, _of_dmg, _of_hp_b, _of_victim.current_hp])
 			if _of_victim.current_hp <= 0:
 				_scene._unit_events.on_unit_killed(_of_victim, ctx.log_lines)
-		_scene._field.compact_team(_of_foes)
+		_scene.formation.compact_team(_of_foes)
 
 # ═══ Цербер: «Трехголовый» — в СЛЕДУЮЩИЙ свой раунд совершает действия трижды ═══
 # Число ходов переключается в _start_new_round(); пока активно, величие за способности не начисляется.
@@ -1497,10 +1497,10 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 					ctx.log_lines.append("    %s получает %d урона. HP: %d → %d" % [_bal_h.unit_name, _bal_dmg_each, _bal_h_hp_b, _bal_h.current_hp])
 					if _bal_h.current_hp <= 0:
 						_scene._unit_events.on_unit_killed(_bal_h, ctx.log_lines)
-			_scene._field.compact_team(_state.heroes_team)
+			_scene.formation.compact_team(_state.heroes_team)
 	else:
 		_scene._unit_events.on_unit_killed(ctx.attacker, ctx.log_lines)
-		_scene._field.compact_team(_state.enemies_team)
+		_scene.formation.compact_team(_state.enemies_team)
 
 	# ═══ Стойка: войти в стойку после применения способности ═══
 

@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name DevilLogic
 
 ## ИИ Дьявола: если есть противник, у которого меньше 20 величия, — «Наказание для недостойных»
@@ -63,3 +63,7 @@ static func _better_punishment_target(a: Combatant, b: Combatant) -> bool:
 	if a_bonus != b_bonus:
 		return a_bonus
 	return a.current_hp < b.current_hp
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

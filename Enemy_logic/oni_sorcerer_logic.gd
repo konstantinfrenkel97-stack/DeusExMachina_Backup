@@ -1,6 +1,8 @@
-extends RefCounted
+extends EnemyAI
 class_name OniSorcererLogic
 
+const BEADS_PATH = "res://Enemies/Sky/Mountains/Oni_sorcerer/oni_flaming_beads.tres"  # «Пылающие бусы»
+## Имя способности в source_ability её эффектов (эффект хранит имя, а не путь).
 const BEADS_NAME = "пылающие бусы"
 
 ## Красный Они: если ни на ком нет дебаффа пылающих бусин — 70% использовать их.
@@ -13,24 +15,24 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Нет дебаффа на врагах и бусины доступны — 70% шанс
 	if not has_beads_debuff and beads_ability != null:
 		if randf() < 0.70:
-			var target = _get_random_target(heroes, beads_ability)
+			var target = random_target(heroes, beads_ability)
 			if target:
 				return {"ability": beads_ability, "target": target}
 
 	# Иначе случайная доступная способность — не бусины, если дебафф уже есть
 	# (если условие для бусин выше просто не выпало на броске, они остаются в пуле)
-	var usable = _get_usable_abilities(monster)
+	var usable = usable_abilities(monster)
 	if has_beads_debuff and beads_ability != null:
 		usable.erase(beads_ability)
 	usable.shuffle()
 	for ability in usable:
-		var target = _get_random_target(heroes, ability)
+		var target = random_target(heroes, ability)
 		if target:
 			return {"ability": ability, "target": target}
 
 	# Фолбэк — бусины как последний вариант, только если дебаффа ещё ни на ком нет
 	if not has_beads_debuff and beads_ability != null:
-		var target = _get_random_target(heroes, beads_ability)
+		var target = random_target(heroes, beads_ability)
 		if target:
 			return {"ability": beads_ability, "target": target}
 
@@ -38,7 +40,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _find_beads_ability(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
-		if ab and ab.name.to_lower() == BEADS_NAME:
+		if ab and ab.resource_path == BEADS_PATH:
 			return ab
 	return null
 
@@ -55,19 +57,7 @@ static func _any_hero_has_beads_debuff(heroes: Array) -> bool:
 				return true
 	return false
 
-static func _get_usable_abilities(monster: Combatant) -> Array:
-	var abilities: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				abilities.append(ab)
-	return abilities
 
-static func _get_random_target(heroes: Array, ability: AbilityResource) -> Combatant:
-	var valid: Array = []
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			valid.append(h)
-	return valid.pick_random() if not valid.is_empty() else null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

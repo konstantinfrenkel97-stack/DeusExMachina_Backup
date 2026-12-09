@@ -246,7 +246,7 @@ func start_new_round():
 	_scene.locations.location_depths_label()
 	_scene.locations.location_island()
 	_scene.locations.location_swamp()
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 	
 	if _scene._outcome.check_battle_end():
 		return
@@ -320,7 +320,7 @@ func _next_turn():
 				_scene.events.add_log("  → %s повержен меткой челюсти!" % _jm_target.unit_name)
 				_scene._unit_events.on_unit_killed(_jm_target)
 				var _jm_team = _state.heroes_team if not _jm_target.is_enemy else _state.enemies_team
-				_scene._field.compact_team(_jm_team)
+				_scene.formation.compact_team(_jm_team)
 	
 	# Триггер стойки может сам закончить бой (последний противник погиб) — тогда
 	# _check_battle_end() обнуляет active_unit, поэтому стойку снимаем через локальную ссылку.
@@ -461,7 +461,7 @@ func _next_turn():
 					_ds_target.killed_by = _state.active_unit
 					_scene._unit_events.on_unit_killed(_ds_target)
 					var _ds_team = _state.heroes_team if not _ds_target.is_enemy else _state.enemies_team
-					_scene._field.compact_team(_ds_team)
+					_scene.formation.compact_team(_ds_team)
 			turn_unit.break_stance()
 		# ═══ Замок — Волшебник: «Армагеддон» — 0.8 урона всем остальным юнитам ═══
 		elif set == "wizard_armageddon":
@@ -476,7 +476,7 @@ func _next_turn():
 						_ag_unit.killed_by = _state.active_unit
 						_scene._unit_events.on_unit_killed(_ag_unit)
 						var _ag_team = _state.heroes_team if not _ag_unit.is_enemy else _state.enemies_team
-						_scene._field.compact_team(_ag_team)
+						_scene.formation.compact_team(_ag_team)
 			turn_unit.break_stance()
 		# ═══ Замок — простые UntilNextTurn стойки: просто сброс ═══
 		elif set == "princess_in_trouble":
@@ -507,7 +507,7 @@ func _next_turn():
 						_gc_foe.killed_by = _state.active_unit
 						_scene._unit_events.on_unit_killed(_gc_foe)
 						var _gc_team = _state.heroes_team if not _gc_foe.is_enemy else _state.enemies_team
-						_scene._field.compact_team(_gc_team)
+						_scene.formation.compact_team(_gc_team)
 			turn_unit.break_stance()
 		
 		# === Кентавр: «Подавляющий обстрел» — враг получивший ход, получает урон ===
@@ -701,7 +701,7 @@ func finish_unit_turn(unit: Combatant):
 	if unit.current_hp <= 0:
 		_scene.events.add_log("☠ %s погибает от периодического урона в конце хода." % unit.unit_name)
 		_scene._unit_events.on_unit_killed(unit)
-		_scene._field.compact_team(_state.heroes_team if not unit.is_enemy else _state.enemies_team)
+		_scene.formation.compact_team(_state.heroes_team if not unit.is_enemy else _state.enemies_team)
 	# ═══ Трезубец Посейдона: в конце хода +7 к случайной характеристике на 1 ход ═══
 	if unit.current_hp > 0 and unit.has_item_effect("poseidon_trident_end_turn_buff"):
 		var _pt_stats = ["damage", "armor", "accuracy", "evasion", "initiative"]
@@ -728,7 +728,7 @@ func finish_unit_turn(unit: Combatant):
 			unit.active_effects.append({"stat": "damage", "value": _dh_buff, "duration": _dh_duration, "effect_id": "duna_heal_damage", "source_ability": "Пассивка Дану"})
 			_scene.events.add_log("🌿 [Дану] %s восстановила %d HP за ход → +%d урона на %d хода." % [unit.unit_name, _state.duna_turn_heal, _dh_buff, _dh_duration])
 		_state.duna_turn_heal = 0
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 	# Ход завершён; has_acted_this_round ставится только после последнего хода раунда
 	# (у обычного юнита с одним ходом — сразу, как и раньше).
 	unit.actions_taken_this_round += 1

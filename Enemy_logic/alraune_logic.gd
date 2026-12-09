@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name AlrauneLogic
 
 ## Альрауне: использует любой доступный навык.
@@ -15,14 +15,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var ability: AbilityResource = usable.pick_random()
 	if ability.target_type == "Self":
 		return {"ability": ability, "target": monster}
-	var target = _first_valid_hero(heroes, ability)
+	var target = first_valid_hero(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 	return {}
 
 
-static func _first_valid_hero(heroes: Array, ability: AbilityResource) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

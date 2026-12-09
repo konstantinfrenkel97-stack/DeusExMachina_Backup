@@ -1,12 +1,14 @@
-extends RefCounted
+extends EnemyAI
 class_name TritonLogic
 
 ## Тритон: если на нём не активен бафф «Морская кавалерия» —
 ## с шансом 70% применяет его. Иначе — другой доступный навык.
 
+const SEA_CAVALRY_PATH = "res://Enemies/Sea/Depths/Triton/sea_cavalry.tres"  # «Морская кавалерия»
+
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var cavalry_ab := _find_by_name(monster, "Морская кавалерия")
-	if cavalry_ab != null and _is_usable_from_position(cavalry_ab, monster.position_index):
+	var cavalry_ab := find_ability(monster, SEA_CAVALRY_PATH)
+	if cavalry_ab != null and is_usable_from_position(cavalry_ab, monster.position_index):
 		if not _has_cavalry_buff(monster):
 			if randf() < 0.70:
 				return {"ability": cavalry_ab, "target": monster}
@@ -16,7 +18,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if _is_usable_from_position(ab, monster.position_index):
+		if is_usable_from_position(ab, monster.position_index):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -35,14 +37,6 @@ static func _has_cavalry_buff(unit: Combatant) -> bool:
 	return false
 
 
-static func _find_by_name(monster: Combatant, ability_name: String) -> AbilityResource:
-	for ab in monster.active_abilities:
-		if ab != null and ab.name == ability_name:
-			return ab
-	return null
-
-
-static func _is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
-	if ab.usable_from_positions.size() > pos:
-		return ab.usable_from_positions[pos]
-	return true
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

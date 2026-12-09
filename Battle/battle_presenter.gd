@@ -15,6 +15,8 @@ func _init(owner_scene: BattleScene) -> void:
 func connect_to(events: BattleEvents) -> void:
 	events.log_line.connect(_scene._log_combat)
 	events.visuals_changed.connect(func(): _scene._field.update_all_visuals())
+	events.positions_changed.connect(func(): _scene._field.sync_visual_positions())
+	events.unit_damaged.connect(_flash_damaged_unit)
 	events.marks_changed.connect(_queue_marks_refresh)
 	events.turn_order_changed.connect(func(): _scene._hud.update_turn_order_display())
 	events.active_highlight_changed.connect(func(): _scene._field.update_active_highlight())
@@ -53,6 +55,13 @@ func _on_unit_spawned(unit: Combatant, position_node: String, is_hero_side: bool
 		push_error("Узел не найден: " + position_node)
 		return
 	_scene._field.create_visual(unit, position_node, _scene.hero_visuals if is_hero_side else _scene.enemy_visuals, index)
+
+func _flash_damaged_unit(unit: Combatant) -> void:
+	var vis = _scene._field.find_visual_for_unit(unit, _scene.hero_visuals)
+	if vis == null:
+		vis = _scene._field.find_visual_for_unit(unit, _scene.enemy_visuals)
+	if vis != null:
+		vis.flash_damage()
 
 func _on_targeting_cleared() -> void:
 	_scene._targeting.update_target_highlights()

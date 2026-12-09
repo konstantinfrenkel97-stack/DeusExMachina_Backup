@@ -1,7 +1,9 @@
-extends RefCounted
+extends EnemyAI
 class_name CoatlLogic
 
 ## ИИ Коатль: если может «Кислотное дыхание» — оно. Иначе 70% «Ветра судьбы» / 30% «Крылья урагана».
+
+const WINGS_PATH = "res://Enemies/Forest/Jungle/Coatl/wings.tres"  # «Крылья урагана»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var acid_ab = null
@@ -13,7 +15,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		match ab.ability_marker:
 			"coatl_acid_breath": acid_ab = ab
 			"coatl_winds": winds_ab = ab
-		if ab.name == "Крылья урагана":
+		if ab.resource_path == WINGS_PATH:
 			wings_ab = ab
 	var usable_from = func(ab) -> bool:
 		return ab != null and ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]
@@ -38,3 +40,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 				return {"ability": ab, "target": h}
 	return {}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

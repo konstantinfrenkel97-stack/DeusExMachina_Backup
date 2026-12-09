@@ -15,6 +15,10 @@ class_name BattleEvents
 signal log_line(text: String)
 ## Изменилось состояние бойцов (HP, позиции, эффекты) — перерисовать спрайты/полоски.
 signal visuals_changed
+## Юниты поменялись местами (сдвиг, уплотнение, «Водоворот») — переставить спрайты.
+signal positions_changed
+## Юнит получил урон — красная вспышка на спрайте.
+signal unit_damaged(unit: Combatant)
 ## Изменились марки на позициях.
 signal marks_changed
 ## Изменилась очередь ходов.

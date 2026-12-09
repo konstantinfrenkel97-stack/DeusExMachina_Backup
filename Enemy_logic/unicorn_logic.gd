@@ -1,9 +1,13 @@
-extends RefCounted
+extends EnemyAI
 class_name UnicornLogic
 
 ## Единорог:
 ## — если есть союзник < 40%% HP — «Кровь единорога»;
 ## — иначе 70%% «Очищающий рог», 30%% «Грациозная осанка».
+
+const CLEANSING_HORN_PATH = "res://Enemies/Forest/Garden/Unicorn/cleansing_horn.tres"  # «Очищающий рог»
+const UNICORN_BLOOD_PATH = "res://Enemies/Forest/Garden/Unicorn/unicorn_blood.tres"  # «Кровь единорога»
+const GRACEFUL_POSTURE_PATH = "res://Enemies/Forest/Garden/Unicorn/graceful_posture.tres"  # «Грациозная осанка»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var usable: Array = []
@@ -15,10 +19,10 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			continue
 		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
 			usable.append(ab)
-			match ab.name:
-				"Очищающий рог": horn = ab
-				"Кровь единорога": blood = ab
-				"Грациозная осанка": grace = ab
+			match ab.resource_path:
+				CLEANSING_HORN_PATH: horn = ab
+				UNICORN_BLOOD_PATH: blood = ab
+				GRACEFUL_POSTURE_PATH: grace = ab
 	if usable.is_empty():
 		return {}
 
@@ -36,7 +40,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		ability = grace if grace else usable.pick_random()
 	if ability.target_type == "Self":
 		return {"ability": ability, "target": monster}
-	var target = _first_valid_hero(heroes, ability)
+	var target = first_valid_hero(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 	# fallback
@@ -46,8 +50,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	return {}
 
 
-static func _first_valid_hero(heroes: Array, ability: AbilityResource) -> Combatant:
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return h
-	return null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)

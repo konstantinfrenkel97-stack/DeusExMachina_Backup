@@ -1,7 +1,9 @@
-extends RefCounted
+extends EnemyAI
 class_name RakshasaLogic
 
 ## ИИ Ракшас: на позициях 1-2 (index 0-1) — 70% «Злобный удар» / 30% «Подсечка». Иначе «Дисгармония».
+
+const SWEEP_PATH = "res://Enemies/Forest/Jungle/Rakshasa/sweep.tres"  # «Подсечка»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var vicious_ab = null
@@ -12,7 +14,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			continue
 		match ab.ability_marker:
 			"rakshasa_vicious_strike": vicious_ab = ab
-		if ab.name == "Подсечка":
+		if ab.resource_path == SWEEP_PATH:
 			sweep_ab = ab
 		elif ab.is_stance and ab.stance_effect_type == "rakshasa_disharmony":
 			dish_ab = ab
@@ -40,3 +42,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 				return {"ability": ab, "target": h}
 	return {}
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

@@ -1,4 +1,4 @@
-extends RefCounted
+extends EnemyAI
 class_name TrollLogic
 
 ## Тролль: если HP < 50% и нет активной регенерации — применяет "Тролли не умирают".
@@ -45,15 +45,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if ability.target_type == "Self":
 		return {"ability": ability, "target": monster}
 
-	var target = _get_random_valid_target(heroes, ability)
+	var target = random_target(heroes, ability)
 	if target:
 		return {"ability": ability, "target": target}
 
 	return {}
 
-static func _get_random_valid_target(heroes: Array, ability: AbilityResource) -> Combatant:
-	var valid: Array = []
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			valid.append(h)
-	return valid.pick_random() if not valid.is_empty() else null
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

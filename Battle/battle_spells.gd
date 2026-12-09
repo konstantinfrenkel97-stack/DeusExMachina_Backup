@@ -264,7 +264,7 @@ func on_spell_clicked(spell_index: int):
 				apply_spell_to_target(unit, spell)
 		deduct_spell(spell)
 		update_spell_ui()
-		_scene.events.visuals_changed.emit()
+		_scene.notify_units_changed()
 		return
 
 	# Для одиночных целей (включая "Any") — ожидаем выбора
@@ -307,11 +307,11 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				_scene.events.add_log("⚡ %s: %s восстанавливает %d HP (%d%% от макс). HP: %d → %d" % [spell.spell_name, target.unit_name, _heal_amount, val, _heal_hp_before, target.current_hp])
 		elif effect == "pull_forward":
 			var old_pos = target.position_index
-			_scene._field.apply_shift_effect(target, -val, _state.is_player_hero(target))
+			_scene.formation.apply_shift_effect(target, -val, _state.is_player_hero(target))
 			_scene.events.add_log("⚡ %s: %s притягивается вперёд (линия %d → %d)." % [spell.spell_name, target.unit_name, old_pos + 1, target.position_index + 1])
 		elif effect == "push_back":
 			var old_pos = target.position_index
-			_scene._field.apply_shift_effect(target, val, _state.is_player_hero(target))
+			_scene.formation.apply_shift_effect(target, val, _state.is_player_hero(target))
 			_scene.events.add_log("⚡ %s: %s отталкивается назад (линия %d → %d)." % [spell.spell_name, target.unit_name, old_pos + 1, target.position_index + 1])
 		elif effect.contains("buff") or effect.contains("debuff"):
 			# Общий обработчик баффов/дебаффов для заклинаний
@@ -365,7 +365,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 			if target.current_hp <= 0:
 				_scene.events.add_log("☠ %s погибает от заклинания %s!" % [target.unit_name, spell.spell_name])
 				_scene._unit_events.on_unit_killed(target)
-				_scene._field.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
+				_scene.formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 				if bool(spell.get_meta("refund_on_kill", false)):
 					_state.pending_spell_refund = true
 					_scene.events.add_log("⚡ %s: враг повержен — можно применить ещё одно заклинание в этот ход!" % spell.spell_name)
@@ -377,14 +377,14 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 	_scene._passives.propagate_new_voodoo_debuffs(voodoo_effect_snapshot, voodoo_log)
 	for line in voodoo_log:
 		_scene.events.add_log(line)
-	_scene.events.visuals_changed.emit()
+	_scene.notify_units_changed()
 
 ## Списание очков фантазии и отметка использования
 func _restart_battle_from_spell() -> void:
 	_scene.get_tree().reload_current_scene()
 
 func deduct_spell(spell: SpellResource):
-	_scene._info.clear_pinned_unit_info()
+	_scene.events.unit_info_cleared.emit()
 	_scene.events.ability_banner.emit(spell.get_display_name())
 	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 	_state.current_fantasy = maxi(_state.current_fantasy - cost, 0)
@@ -410,7 +410,7 @@ func deduct_spell(spell: SpellResource):
 		var _wh_hp_b = _state.active_unit.current_hp
 		_state.active_unit.apply_stat_change("hp", cost)
 		_scene.events.add_log("  → [Волшебник] %s восстанавливает %d HP за потраченную фантазию (%d → %d)." % [_state.active_unit.unit_name, cost, _wh_hp_b, _state.active_unit.current_hp])
-		_scene.events.visuals_changed.emit()
+		_scene.notify_units_changed()
 
 # ══════════════════════════════════════════════════════════════
 #  ЭФФЕКТЫ ЛОКАЦИЙ — вынесены в battle_locations.gd (класс BattleLocations,

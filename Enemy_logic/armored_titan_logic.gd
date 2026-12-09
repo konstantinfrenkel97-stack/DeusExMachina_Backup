@@ -1,7 +1,7 @@
-extends RefCounted
+extends EnemyAI
 class_name ArmoredTitanLogic
 
-const INDESTRUCTIBLE_NAME = "несокрушимый"
+const INDESTRUCTIBLE_PATH = "res://Enemies/Sky/Mountains/Armored_titan/titan_indestructible.tres"  # «несокрушимый»
 
 ## Бронированный титан: 70% Несокрушимый если нет баффа на броню.
 ## Иначе случайная способность.
@@ -18,10 +18,10 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 					return {"ability": indestructible, "target": monster}
 
 	# Иначе случайная доступная способность
-	var usable = _get_usable_abilities(monster)
+	var usable = usable_abilities(monster)
 	usable.shuffle()
 	for ability in usable:
-		var target = _get_random_target(heroes, ability)
+		var target = random_target(heroes, ability)
 		if target:
 			return {"ability": ability, "target": target}
 
@@ -29,7 +29,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _find_indestructible(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
-		if ab and ab.name.to_lower() == INDESTRUCTIBLE_NAME:
+		if ab and ab.resource_path == INDESTRUCTIBLE_PATH:
 			return ab
 	return null
 
@@ -40,19 +40,7 @@ static func _has_armor_buff(unit: Combatant) -> bool:
 			return true
 	return false
 
-static func _get_usable_abilities(monster: Combatant) -> Array:
-	var abilities: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				abilities.append(ab)
-	return abilities
 
-static func _get_random_target(heroes: Array, ability: AbilityResource) -> Combatant:
-	var valid: Array = []
-	for h in heroes:
-		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			valid.append(h)
-	return valid.pick_random() if not valid.is_empty() else null
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)

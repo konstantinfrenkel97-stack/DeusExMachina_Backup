@@ -1,7 +1,7 @@
-extends RefCounted
+extends EnemyAI
 class_name CyclopsLogic
 
-const GAZE_ABILITY_NAME = "взгляд циклопа"
+const GAZE_ABILITY_PATH = "res://Enemies/Sky/Mountains/Cyclopes/cyclops_gaze.tres"  # «взгляд циклопа»
 const GAZE_SELF_EFFECT = "self_buff_accuracy"
 const GAZE_TARGET_EFFECT = "target_debuff_accuracy"
 
@@ -52,14 +52,14 @@ static func _pick_attack_ability(monster: Combatant, heroes: Array, abilities: A
 
 static func _find_gaze_ability(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
-		if ab and ab.name.to_lower() == GAZE_ABILITY_NAME:
+		if ab and ab.resource_path == GAZE_ABILITY_PATH:
 			return ab
 	return null
 
 static func _get_other_usable_abilities(monster: Combatant) -> Array:
 	var abilities: Array = []
 	for ab in monster.active_abilities:
-		if ab == null or ab.name.to_lower() == GAZE_ABILITY_NAME:
+		if ab == null or ab.resource_path == GAZE_ABILITY_PATH:
 			continue
 		if ab.usable_from_positions.size() > monster.position_index:
 			if ab.usable_from_positions[monster.position_index]:
@@ -81,7 +81,7 @@ static func _hero_in_gaze_range(cyclops_pos: int, hero_pos: int) -> bool:
 static func _find_gaze_debuffed_target(heroes: Array, ability: AbilityResource) -> Combatant:
 	for h in heroes:
 		if h and h.current_hp > 0 and _has_gaze_debuff(h):
-			if _can_target_with_ability(ability, h):
+			if Combatant.can_be_targeted_at(h, ability):
 				return h
 	return null
 
@@ -92,32 +92,30 @@ static func _get_random_target(heroes: Array, ability: AbilityResource) -> Comba
 static func _get_valid_targets(heroes: Array, ability: AbilityResource) -> Array:
 	var valid: Array = []
 	for h in heroes:
-		if h and h.current_hp > 0 and _can_target_with_ability(ability, h):
+		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
 			valid.append(h)
 	return valid
 
-static func _can_target_with_ability(ability: AbilityResource, hero: Combatant) -> bool:
-	return Combatant.can_be_targeted_at(hero, ability)
 
 static func _has_gaze_self_buff(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
 		# Проверяем строго по effect_id — любой бафф точности не считается
-		if _effect_key(effect, "effect_id") == GAZE_SELF_EFFECT:
+		if effect_key(effect, "effect_id") == GAZE_SELF_EFFECT:
 			return true
 	return false
 
 static func _has_gaze_debuff(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
-		if _effect_key(effect, "effect_id") == GAZE_TARGET_EFFECT:
+		if effect_key(effect, "effect_id") == GAZE_TARGET_EFFECT:
 			return true
-		if _effect_key(effect, "stat") == "accuracy" and _effect_int(effect, "value") < 0:
+		if effect_key(effect, "stat") == "accuracy" and _effect_int(effect, "value") < 0:
 			return true
 	return false
 
-static func _effect_key(effect, key: String):
-	if effect is Dictionary:
-		return effect.get(key)
-	return effect.get(key) if effect.has_method("get") else null
 
 static func _effect_int(effect, key: String) -> int:
-	return int(_effect_key(effect, key))
+	return int(effect_key(effect, key))
+
+## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
+static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+	return get_decision(monster, ctx.heroes)
