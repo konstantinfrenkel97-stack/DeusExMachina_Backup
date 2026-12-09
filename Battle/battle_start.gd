@@ -50,7 +50,7 @@ func _apply_pending_nemesis_buffs() -> void:
 	var location_id: String = CombatManager.selected_location_id
 	if location_id == "":
 		return
-	var next_nemesis_path := CampaignState.get_next_nemesis_path(location_id)
+	var next_nemesis_path := CampaignState.nemeses.get_next_nemesis_path(location_id)
 	if next_nemesis_path == "":
 		return
 	var fighting_nemesis := false
@@ -94,7 +94,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 	var location_id: String = CombatManager.selected_location_id
 	if location_id == "":
 		return
-	var next_nemesis_path := CampaignState.get_next_nemesis_path(location_id)
+	var next_nemesis_path := CampaignState.nemeses.get_next_nemesis_path(location_id)
 	if next_nemesis_path == "":
 		return
 	var nemesis_unit: Combatant = null
@@ -336,7 +336,7 @@ func spawn_teams_from_resources():
 	for i in range(4):
 		var hero_path = CombatManager.battle.heroes[i]
 		if hero_path != "":
-			var res = CampaignState.load_character_resource(hero_path)
+			var res = CampaignState.gods.load_character_resource(hero_path)
 			var hero = Combatant.new(res)
 			# load_character_resource() дублирует ресурс (resource.duplicate()), а у
 			# дубликата Godot всегда очищает resource_path — из-за этого source_resource_path
@@ -345,7 +345,7 @@ func spawn_teams_from_resources():
 			# героя по пути для баффов немезидов (_find_hero_by_resource_path). Проставляем
 			# явно из исходного пути выбора.
 			hero.source_resource_path = hero_path
-			hero.current_hp = clampi(CampaignState.get_god_current_hp(hero_path), 0, hero.max_hp)
+			hero.current_hp = clampi(CampaignState.gods.get_god_current_hp(hero_path), 0, hero.max_hp)
 			hero.refresh_passive_auras()
 			if CombatManager.is_mission_battle:
 				hero.current_majesty = MissionState.get_hero_majesty(hero_path)

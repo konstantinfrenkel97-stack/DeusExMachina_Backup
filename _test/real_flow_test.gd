@@ -88,8 +88,8 @@ func _new_campaign(scene_path: String) -> void:
 	CampaignState.first_battle_completed = true
 	for g in SQUAD:
 		CampaignState.add_god(g)
-		var mx := CampaignState.get_god_max_hp(g)
-		CampaignState.set_god_current_hp(g, int(mx / 2.0), mx)
+		var mx := CampaignState.gods.get_god_max_hp(g)
+		CampaignState.gods.set_god_current_hp(g, int(mx / 2.0), mx)
 	var heroes: Array[String] = []
 	for g in SQUAD: heroes.append(g)
 	# то же, что mission_select.gd::_start_selected_mission()
@@ -168,7 +168,7 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 		var per := {}
 		var team_n: int = CombatManager.battle.hero_buffs.size() + CombatManager.mission_team_buffs.size()
 		for g in SQUAD:
-			if CampaignState.get_god_current_hp(g) > 0: per[g] = team_n
+			if CampaignState.gods.get_god_current_hp(g) > 0: per[g] = team_n
 		for e in CombatManager.battle.target_effects + CombatManager.mission_target_buffs:
 			if per.has(e["resource_path"]): per[e["resource_path"]] += (e.get("buffs", []) as Array).size()
 		for g in CampaignState.permanent_god_buffs.keys():
@@ -197,9 +197,9 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 func _snapshot() -> Dictionary:
 	var hp := {}; var maj := {}
 	for g in CampaignState.available_gods + _all_god_paths():
-		hp[g] = CampaignState.get_god_current_hp(g); maj[g] = MissionState.get_hero_majesty(g)
+		hp[g] = CampaignState.gods.get_god_current_hp(g); maj[g] = MissionState.get_hero_majesty(g)
 	var cur := {}
-	for p in _all_currency_paths(): cur[p] = CampaignState.get_currency_amount(p)
+	for p in _all_currency_paths(): cur[p] = CampaignState.currencies.get_currency_amount(p)
 	return {"hp": hp, "maj": maj, "treasury": CampaignState.treasury.duplicate(), "gods": CampaignState.available_gods.duplicate(),
 		"cur": cur, "imm": CombatManager.pending_location_immunities.duplicate(),
 		"q_team": CombatManager.battle.hero_buffs.size(), "q_team_end": CombatManager.mission_team_buffs.size(),
@@ -251,7 +251,7 @@ func _check_rewards(tag: String, o, pre: Dictionary) -> void:
 	for p in cur_exp.keys():
 		var want: int = maxi(0, int(pre.cur.get(p, 0)) + int(cur_exp[p]))
 		if p == CampaignState.THOUGHTS_PATH: want += int(o.get("thoughts_delta")) if o.get("thoughts_delta") != null else 0
-		if CampaignState.get_currency_amount(p) != want: _f("%s: валюта %s = %d, ожидалось %d" % [tag, p.get_file(), CampaignState.get_currency_amount(p), want])
+		if CampaignState.currencies.get_currency_amount(p) != want: _f("%s: валюта %s = %d, ожидалось %d" % [tag, p.get_file(), CampaignState.currencies.get_currency_amount(p), want])
 
 ## Сверка эффектов исхода с независимо посчитанным ожиданием. Возвращает ожидание для боя.
 func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
@@ -271,7 +271,7 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 		match e.target:
 			HeroTargetEffect.Target.TEAM: targets = alive.duplicate()
 			HeroTargetEffect.Target.SPECIFIC:
-				if e.specific_god != null and not CampaignState.is_god_dead(e.specific_god.resource_path): targets = [e.specific_god.resource_path]
+				if e.specific_god != null and not CampaignState.gods.is_god_dead(e.specific_god.resource_path): targets = [e.specific_god.resource_path]
 			HeroTargetEffect.Target.RANDOM:
 				if e.preferred_god != null and alive.has(e.preferred_god.resource_path): targets = [e.preferred_god.resource_path]
 				else: is_random = true
@@ -291,9 +291,9 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 			if e.immediate:
 				if is_random: random_hp = true
 				for t in targets:
-					var mx := CampaignState.get_god_max_hp(t)
+					var mx := CampaignState.gods.get_god_max_hp(t)
 					var pct: int = e.percent_delta
-					if e.heal_item_bonus and CampaignState.god_has_item_effect(t, "stone_face_bonus_heal"): pct += 2
+					if e.heal_item_bonus and CampaignState.gods.god_has_item_effect(t, "stone_face_bonus_heal"): pct += 2
 					var amt: int = int(round(float(mx) * float(pct) / 100.0)) + e.flat_delta
 					if amt == 0 and pct != 0: amt = 1 if pct > 0 else -1
 					exp_hp[t] = clampi(int(exp_hp.get(t, 0)) + amt, 0, mx)
@@ -309,10 +309,10 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 	var other_hp_fields := float(o.get("highest_armor_hero_hp_percent_delta")) != 0.0
 	if not random_hp and not other_hp_fields:
 		for g in exp_hp.keys():
-			if CampaignState.get_god_current_hp(g) != int(exp_hp[g]): _f("%s: HP %s = %d, ожидалось %d" % [tag, g.get_file(), CampaignState.get_god_current_hp(g), int(exp_hp[g])])
+			if CampaignState.gods.get_god_current_hp(g) != int(exp_hp[g]): _f("%s: HP %s = %d, ожидалось %d" % [tag, g.get_file(), CampaignState.gods.get_god_current_hp(g), int(exp_hp[g])])
 	elif random_hp:
 		var changed := 0
-		for g in alive: if CampaignState.get_god_current_hp(g) != int(pre.hp[g]): changed += 1
+		for g in alive: if CampaignState.gods.get_god_current_hp(g) != int(pre.hp[g]): changed += 1
 		if changed != 1: _f("%s: случайное изменение HP затронуло %d богов, ожидался 1" % [tag, changed])
 	for g in exp_maj.keys():
 		if MissionState.get_hero_majesty(g) != int(exp_maj[g]): _f("%s: величие %s = %d, ожидалось %d" % [tag, g.get_file(), MissionState.get_hero_majesty(g), int(exp_maj[g])])
@@ -343,7 +343,7 @@ func _per_path(now: Array, before: Array) -> Dictionary:
 func _best(cands: Array, stat: String) -> String:
 	var best := ""; var bv := -1
 	for p in cands:
-		var v: int = int(CampaignState.load_character_resource(p).get(stat))
+		var v: int = int(CampaignState.gods.load_character_resource(p).get(stat))
 		if v > bv: bv = v; best = p
 	return best
 

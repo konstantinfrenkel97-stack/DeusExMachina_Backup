@@ -69,12 +69,12 @@ func snapshot() -> Dictionary:
 	var c := {}
 	for n in CAMPAIGN_FIELDS:
 		c[n] = _plain(CampaignState.get(n))
-	c["currencies"] = CampaignState.collect_currency_amounts()
+	c["currencies"] = CampaignState.currencies.collect_currency_amounts()
 	c["pages"] = CampaignState.get_pages()
 	c["permanent_god_buffs"] = _plain(CampaignState.permanent_god_buffs)
 	var gods := {}
 	for g in CampaignState.available_gods:
-		gods[g] = _plain(CampaignState.god_state(g).to_dict())
+		gods[g] = _plain(CampaignState.gods.god_state(g).to_dict())
 	var m := {
 		"is_mission_battle": CombatManager.is_mission_battle,
 		"mission_heroes": Array(CombatManager.mission_heroes),

@@ -16,7 +16,7 @@ func _ready():
 	# Индиго и Леший: способности в настоящем ресурсе бойца (как его грузит кампания).
 	for pair in [["res://Enemies/Dungeon/Helheim/Indigo/indigo.tres", [GameIds.INDIGO_HUNT, GameIds.INDIGO_TEAR]],
 			["res://Enemies/Forest/Marsh/Leshy/leshy.tres", [GameIds.LESHY_NI_SHAGU]]]:
-		var res := CampaignState.load_character_resource(pair[0])
+		var res := CampaignState.gods.load_character_resource(pair[0])
 		for ab_path in pair[1]:
 			var found := false
 			for ab in res.active_abilities:

@@ -162,14 +162,14 @@ func _build_scales_improve_tab() -> void:
 func _build_scales_rethink_tab() -> void:
 	var selected_label := Label.new()
 	selected_label.theme_type_variation = &"Label22"
-	selected_label.text = "Мысли: %d" % CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
+	selected_label.text = "Мысли: %d" % CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
 	_screen._scales_body.add_child(selected_label)
 
 	_build_scales_essence_selector(_screen._scales_body)
 
 	var selected_amount := 0
 	if _screen._scales_selected_essence_path != "":
-		selected_amount = CampaignState.get_currency_amount(_screen._scales_selected_essence_path)
+		selected_amount = CampaignState.currencies.get_currency_amount(_screen._scales_selected_essence_path)
 	var amount_label := Label.new()
 	amount_label.theme_type_variation = &"Label22"
 	amount_label.text = "Выбранной эссенции: %d" % selected_amount
@@ -181,7 +181,7 @@ func _build_scales_rethink_tab() -> void:
 	_screen._scales_body.add_child(actions)
 
 	var buy_btn := _make_scales_button("Купить эссенцию\n600 мыслей", Vector2(260.0, 84.0))
-	buy_btn.disabled = _screen._scales_selected_essence_path == "" or CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_BUY_ESSENCE_COST
+	buy_btn.disabled = _screen._scales_selected_essence_path == "" or CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_BUY_ESSENCE_COST
 	buy_btn.pressed.connect(_buy_scales_essence)
 	actions.add_child(buy_btn)
 
@@ -254,9 +254,9 @@ func _make_scales_artifact_button(item_path: String) -> Button:
 		button.icon = item.icon
 	button.pressed.connect(_select_scales_item.bind(item_path))
 
-	var owner_path := CampaignState.get_item_equipped_god_path(item_path)
+	var owner_path := CampaignState.gods.get_item_equipped_god_path(item_path)
 	if owner_path != "":
-		var owner := CampaignState.load_character_resource(owner_path)
+		var owner := CampaignState.gods.load_character_resource(owner_path)
 		if owner != null and owner.face_sprite != "":
 			var owner_face := load(owner.face_sprite) as Texture2D
 			if owner_face != null:
@@ -296,7 +296,7 @@ func _build_scales_essence_selector(parent: VBoxContainer) -> void:
 		var essence_name := str(essence_name_variant)
 		var essence_path := str(CampaignScreen.CREATION_ESSENCES[essence_name])
 		var essence_res := load(essence_path)
-		var button := _make_scales_button("%s: %d" % [essence_name, CampaignState.get_currency_amount(essence_path)], Vector2(150.0, 54.0))
+		var button := _make_scales_button("%s: %d" % [essence_name, CampaignState.currencies.get_currency_amount(essence_path)], Vector2(150.0, 54.0))
 		var is_selected := _screen._scales_selected_essence_path == essence_path
 		_screen._apply_essence_button_style(button, is_selected)
 		if essence_res != null and essence_res.icon:
@@ -349,15 +349,15 @@ func _scales_upgrade_error() -> String:
 	if item == null:
 		return "Предмет не загрузился"
 	if item.rarity == ItemResource.Rarity.COMMON:
-		if CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_COMMON_TO_RARE_COST:
+		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_COMMON_TO_RARE_COST:
 			return "Недостаточно мыслей"
 		return ""
 	if item.rarity == ItemResource.Rarity.RARE:
-		if CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST:
+		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST:
 			return "Недостаточно мыслей"
 		if _screen._scales_selected_essence_path == "":
 			return "Выберите эссенцию"
-		if CampaignState.get_currency_amount(_screen._scales_selected_essence_path) < 1:
+		if CampaignState.currencies.get_currency_amount(_screen._scales_selected_essence_path) < 1:
 			return "Недостаточно выбранной эссенции"
 		return ""
 	return "Нет доступного улучшения"
@@ -369,11 +369,11 @@ func _upgrade_scales_selected_item() -> void:
 	if item == null:
 		return
 	if item.rarity == ItemResource.Rarity.COMMON:
-		if not CampaignState.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_COMMON_TO_RARE_COST}):
+		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_COMMON_TO_RARE_COST}):
 			return
 		item.rarity = ItemResource.Rarity.RARE
 	elif item.rarity == ItemResource.Rarity.RARE:
-		if not CampaignState.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST, _screen._scales_selected_essence_path: 1}):
+		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST, _screen._scales_selected_essence_path: 1}):
 			return
 		item.rarity = ItemResource.Rarity.EPIC
 	ResourceSaver.save(item, _screen._scales_selected_item_path)
@@ -383,18 +383,18 @@ func _upgrade_scales_selected_item() -> void:
 func _buy_scales_essence() -> void:
 	if _screen._scales_selected_essence_path == "":
 		return
-	if not CampaignState.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_BUY_ESSENCE_COST}):
+	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_BUY_ESSENCE_COST}):
 		return
-	CampaignState.add_currency_amount(_screen._scales_selected_essence_path, 1)
+	CampaignState.currencies.add_currency_amount(_screen._scales_selected_essence_path, 1)
 	_screen._roster._refresh_currencies()
 	_refresh_scales_window()
 
 func _sell_scales_essence() -> void:
 	if _screen._scales_selected_essence_path == "":
 		return
-	if not CampaignState.spend_currency_amounts({_screen._scales_selected_essence_path: 1}):
+	if not CampaignState.currencies.spend_currency_amounts({_screen._scales_selected_essence_path: 1}):
 		return
-	CampaignState.add_currency_amount(CampaignScreen.THOUGHTS_PATH, CampaignScreen.SCALES_SELL_ESSENCE_GAIN)
+	CampaignState.currencies.add_currency_amount(CampaignScreen.THOUGHTS_PATH, CampaignScreen.SCALES_SELL_ESSENCE_GAIN)
 	_screen._roster._refresh_currencies()
 	_refresh_scales_window()
 

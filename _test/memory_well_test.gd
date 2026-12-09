@@ -25,9 +25,9 @@ func _run():
 	var ZEUS := "res://Gods/Zeus/zeus.tres"; var THOR := "res://Gods/Thor/thor.tres"
 	for g in [ZEUS, THOR, "res://Gods/Odin/Odin.tres", "res://Gods/Loki/Loki.tres"]: CampaignState.add_god(g)
 	CampaignState.open_location("Хельхейм")
-	CampaignState.set_god_current_hp(ZEUS, 10)
-	CampaignState.add_god_forgetting(THOR, 1.0)
-	CampaignState.add_currency_amount("res://Currencies/thoughts.tres", 1500) if ResourceLoader.exists("res://Currencies/thoughts.tres") else null
+	CampaignState.gods.set_god_current_hp(ZEUS, 10)
+	CampaignState.gods.add_god_forgetting(THOR, 1.0)
+	CampaignState.currencies.add_currency_amount("res://Currencies/thoughts.tres", 1500) if ResourceLoader.exists("res://Currencies/thoughts.tres") else null
 	if TUTORIAL:
 		CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_ACTIVE
 		CampaignState.forgetting_tutorial_god_path = THOR
@@ -38,8 +38,8 @@ func _run():
 	if DialogueManager.is_active(): DialogueManager.close_dialogue()
 	var cs = get_tree().current_scene
 	var TH: String = CampaignScreen.THOUGHTS_PATH
-	if CampaignState.get_currency_amount(TH) < 1500: CampaignState.add_currency_amount(TH, 1500)
-	var t0 := CampaignState.get_currency_amount(TH)
+	if CampaignState.currencies.get_currency_amount(TH) < 1500: CampaignState.currencies.add_currency_amount(TH, 1500)
+	var t0 := CampaignState.currencies.get_currency_amount(TH)
 	cs._on_section_button("Колодец памяти")
 	for k in 5: await get_tree().process_frame
 	var ov = cs._memory_well_overlay
@@ -58,7 +58,7 @@ func _run():
 		if not tabs.get_child(1).button_pressed: _f("в обучении не выбрана «Вспомнить прошлое»")
 		if not tabs.get_child(0).disabled: _f("в обучении «Забыть боль» доступна")
 		conf.pressed.emit(); for k in 5: await get_tree().process_frame
-		var r = CampaignState.load_character_resource(THOR)
+		var r = CampaignState.gods.load_character_resource(THOR)
 		print("TUTORIAL thor forgetting=", r.forgetting_level, " stage=", CampaignState.forgetting_tutorial_stage)
 		if r.forgetting_level > 0.01: _f("забвение не снято в обучении")
 		_shot("t_done"); _end(); return
@@ -78,9 +78,9 @@ func _run():
 	print("PAIN zeus selected confirm disabled=", conf.disabled)
 	_shot("3_pain_zeus")
 	conf.pressed.emit(); await get_tree().process_frame; await get_tree().process_frame
-	print("PAIN result zeus hp=", CampaignState.get_god_current_hp(ZEUS), "/", CampaignState.get_god_max_hp(ZEUS), " thoughts=", CampaignState.get_currency_amount(TH))
-	if CampaignState.get_god_current_hp(ZEUS) != CampaignState.get_god_max_hp(ZEUS): _f("Зевс не исцелён")
-	if CampaignState.get_currency_amount(TH) != t0 - CampaignScreen.MEMORY_WELL_COST: _f("мысли списаны неверно")
+	print("PAIN result zeus hp=", CampaignState.gods.get_god_current_hp(ZEUS), "/", CampaignState.gods.get_god_max_hp(ZEUS), " thoughts=", CampaignState.currencies.get_currency_amount(TH))
+	if CampaignState.gods.get_god_current_hp(ZEUS) != CampaignState.gods.get_god_max_hp(ZEUS): _f("Зевс не исцелён")
+	if CampaignState.currencies.get_currency_amount(TH) != t0 - CampaignScreen.MEMORY_WELL_COST: _f("мысли списаны неверно")
 	# 2) Вспомнить прошлое → Тор
 	tabs = _find(ov, "MemoryWellModeTabs")
 	tabs.get_child(1).pressed.emit(); await get_tree().process_frame; await get_tree().process_frame
@@ -90,8 +90,8 @@ func _run():
 	_click_card(ov, "Тор"); await get_tree().process_frame; await get_tree().process_frame
 	_shot("4_past_thor")
 	_find(ov, "MemoryWellConfirm").pressed.emit(); await get_tree().process_frame
-	var thor = CampaignState.load_character_resource(THOR)
-	print("PAST result thor forgetting=", thor.forgetting_level, " thoughts=", CampaignState.get_currency_amount(TH))
+	var thor = CampaignState.gods.load_character_resource(THOR)
+	print("PAST result thor forgetting=", thor.forgetting_level, " thoughts=", CampaignState.currencies.get_currency_amount(TH))
 	if thor.forgetting_level > 0.01: _f("забвение Тора не снято")
 	_find(ov, "MemoryWellBack").pressed.emit(); for k in 3: await get_tree().process_frame
 	if cs._memory_well_overlay != null: _f("«Назад» не закрыл колодец")

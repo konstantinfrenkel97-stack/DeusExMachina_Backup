@@ -137,7 +137,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	margin.add_child(vb)
 
 	var cost: int = CampaignScreen.ARTIFACT_TYPE_COST[item_type]
-	var thoughts_amount := CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
+	var thoughts_amount := CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
 
 	var title := Label.new()
 	title.text = "Сад творения"
@@ -277,7 +277,7 @@ func _pick_artifact_path(item_type: int, specific_path: String) -> String:
 ## Списывает мысли и добавляет артефакт в сокровищницу (дубликаты разрешены).
 func _create_artifact(item_type: int, specific_path: String) -> void:
 	var cost: int = CampaignScreen.ARTIFACT_TYPE_COST[item_type]
-	if not CampaignState.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: cost}):
+	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: cost}):
 		_screen._artifact_create_error = "Недостаточно ресурсов"
 		_show_artifact_item_window(item_type)
 		return

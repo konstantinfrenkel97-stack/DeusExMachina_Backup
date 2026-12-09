@@ -65,7 +65,7 @@ func _is_spell_available_for_location(spell: SpellResource) -> bool:
 ## Дублирует ресурс перед изменением — load() возвращает общий закэшированный
 ## инстанс, менять его напрямую было бы накопительным багом между боями.
 func _apply_spell_upgrade_discount(spell: SpellResource) -> SpellResource:
-	var level := CampaignState.get_spell_upgrade_level(spell.resource_path)
+	var level := CampaignState.spells.get_spell_upgrade_level(spell.resource_path)
 	if level <= 0:
 		return spell
 	var data := SpellUpgradeData.get_level_data(spell.resource_path, level)

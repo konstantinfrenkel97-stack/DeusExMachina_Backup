@@ -92,7 +92,7 @@ func _make_god_card(path: String) -> Control:
 	vb.theme_type_variation = &"VBox6"
 	panel.add_child(vb)
 
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	var display_name := "Без имени"
 	if res != null and res.unit_name != "":
 		display_name = res.unit_name
@@ -165,7 +165,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 
 		if res.restricted_god_path != "":
 			var owner_name := res.restricted_god_path.get_file().get_basename()
-			var owner_res := CampaignState.load_character_resource(res.restricted_god_path)
+			var owner_res := CampaignState.gods.load_character_resource(res.restricted_god_path)
 			if owner_res != null and owner_res.unit_name != "":
 				owner_name = owner_res.unit_name
 			var restrict_lbl := Label.new()

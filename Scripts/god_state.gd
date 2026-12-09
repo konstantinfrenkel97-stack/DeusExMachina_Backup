@@ -5,8 +5,8 @@ class_name GodState
 ## улучшенные способности, эссенции создания, текущее HP, экипировка.
 ## Раньше это был словарь с семью ключами, который каждый сеттер CampaignState
 ## пересобирал целиком, передавая восемь позиционных аргументов в прежний set_god_state().
-## Теперь CampaignState хранит GodState и меняет только нужное поле
-## (CampaignState.update_god_state). В сохранение пишется to_dict() — формат прежний.
+## Теперь CampaignState.gods (CampaignGods) хранит GodState и меняет только нужное поле
+## (CampaignState.gods.update_god_state). В сохранение пишется to_dict() — формат прежний.
 
 const MAX_FORGETTING := 5.0
 const SLOT_COUNT := 3  # оружие, броня, безделушка
@@ -28,12 +28,12 @@ static func from_dict(value: Variant) -> GodState:
 	var s := GodState.new()
 	s.forgetting_level = float(d.get("forgetting_level", 0.0))
 	s.is_dead = bool(d.get("is_dead", false))
-	s.level = int(d.get("level", CampaignState.MIN_GOD_LEVEL))
+	s.level = int(d.get("level", CampaignGods.MIN_GOD_LEVEL))
 	s.upgraded_abilities = _strings(d.get("upgraded_abilities", []))
 	s.creation_essence_paths = _unique_strings(d.get("creation_essence_paths", []))
 	s.current_hp = int(d.get("current_hp", -1))
 	s.equipment_paths = _equipment(d.get("equipment_paths", []))
-	s.level = clampi(s.level, CampaignState.MIN_GOD_LEVEL, CampaignState.MAX_GOD_LEVEL)
+	s.level = clampi(s.level, CampaignGods.MIN_GOD_LEVEL, CampaignGods.MAX_GOD_LEVEL)
 	return s
 
 func to_dict() -> Dictionary:
@@ -53,7 +53,7 @@ func copy() -> GodState:
 ## Границы, которые соблюдаются при каждой записи в CampaignState.
 func normalize() -> void:
 	forgetting_level = clampf(forgetting_level, 0.0, MAX_FORGETTING)
-	level = clampi(level, CampaignState.MIN_GOD_LEVEL, CampaignState.MAX_GOD_LEVEL)
+	level = clampi(level, CampaignGods.MIN_GOD_LEVEL, CampaignGods.MAX_GOD_LEVEL)
 	upgraded_abilities = _strings(upgraded_abilities)
 	creation_essence_paths = _unique_strings(creation_essence_paths)
 	equipment_paths = _equipment(equipment_paths)

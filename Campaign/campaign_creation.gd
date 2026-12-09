@@ -35,7 +35,7 @@ func _build_creation_essence_counts_row() -> Control:
 		icon.tooltip_text = essence_name
 		pair.add_child(icon)
 		var amt := Label.new()
-		amt.text = str(CampaignState.get_currency_amount(essence_path))
+		amt.text = str(CampaignState.currencies.get_currency_amount(essence_path))
 		amt.theme_type_variation = &"Label16"
 		amt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		pair.add_child(amt)
@@ -49,7 +49,7 @@ func _refresh_creation_essence_counts() -> void:
 	for i in range(_screen._creation_essence_count_labels.size()):
 		if not is_instance_valid(_screen._creation_essence_count_labels[i]):
 			continue
-		_screen._creation_essence_count_labels[i].text = str(CampaignState.get_currency_amount(_screen._creation_essence_count_paths[i]))
+		_screen._creation_essence_count_labels[i].text = str(CampaignState.currencies.get_currency_amount(_screen._creation_essence_count_paths[i]))
 
 func _show_creation_window() -> void:
 	_close_creation_window()
@@ -217,7 +217,7 @@ func _build_creation_popup() -> void:
 		var res = load(CampaignScreen.CREATION_ESSENCES[ename])
 		var btn := Button.new()
 		btn.custom_minimum_size = essence_btn_size
-		btn.tooltip_text = "%s — количество: %d" % [ename, CampaignState.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
+		btn.tooltip_text = "%s — количество: %d" % [ename, CampaignState.currencies.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
 		_screen._apply_essence_button_style(btn)
 		if res != null and res.icon != null:
 			btn.icon = res.icon
@@ -269,8 +269,8 @@ func _has_enough_essences() -> bool:
 	var pa := str(CampaignScreen.CREATION_ESSENCES[a])
 	var pb := str(CampaignScreen.CREATION_ESSENCES[b])
 	if a == b:
-		return CampaignState.get_currency_amount(pa) >= 2
-	return CampaignState.get_currency_amount(pa) >= 1 and CampaignState.get_currency_amount(pb) >= 1
+		return CampaignState.currencies.get_currency_amount(pa) >= 2
+	return CampaignState.currencies.get_currency_amount(pa) >= 1 and CampaignState.currencies.get_currency_amount(pb) >= 1
 
 ## Обновить иконки слотов, превью бога и состояние кнопки «Создать».
 func _update_creation_view() -> void:
@@ -289,7 +289,7 @@ func _update_creation_view() -> void:
 		_screen._creation_sprite.texture = null
 		_screen._creation_name_label.text = ""
 	else:
-		var gres := CampaignState.load_character_resource(god_path)
+		var gres := CampaignState.gods.load_character_resource(god_path)
 		if gres != null:
 			var t: Texture2D = null
 			if gres.face_sprite != "":
@@ -329,10 +329,10 @@ func _on_create_pressed() -> void:
 	var second_path := str(CampaignScreen.CREATION_ESSENCES[_screen._creation_slots[1]])
 	costs[first_path] = int(costs.get(first_path, 0)) + 1
 	costs[second_path] = int(costs.get(second_path, 0)) + 1
-	if not CampaignState.spend_currency_amounts(costs):
+	if not CampaignState.currencies.spend_currency_amounts(costs):
 		return
 	CampaignState.add_god(god_path)
-	CampaignState.set_god_creation_essences(god_path, [first_path, second_path])
+	CampaignState.gods.set_god_creation_essences(god_path, [first_path, second_path])
 	_build_creation_popup()
 	_update_creation_view()
 	_screen._roster._refresh_currencies()

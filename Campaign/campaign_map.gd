@@ -103,6 +103,8 @@ func _build_campaign_bottom_bar() -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 
+	_screen._roster._build_artifacts_button(row)
+
 	var pages_box := HBoxContainer.new()
 	pages_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pages_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER

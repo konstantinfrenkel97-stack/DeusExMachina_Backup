@@ -66,7 +66,7 @@ func _parse_args(raw: PackedStringArray) -> Dictionary:
 func _write_catalog(out_path: String) -> int:
 	var gods: Array = []
 	for path in _scan_characters(GODS_DIR):
-		var res := CampaignState.load_character_resource(path)
+		var res := CampaignState.gods.load_character_resource(path)
 		if res == null or res.is_enemy:
 			continue
 		var d := _character_dict(path, res)
@@ -572,7 +572,7 @@ func _run_mission_battle(policy, max_rounds: int, want_log: bool, step_index: in
 		var path := str(CombatManager.battle.heroes[i]).strip_edges()
 		heroes.append(path)
 		if path != "":
-			hp_start[path] = [CampaignState.get_god_current_hp(path), CampaignState.get_god_max_hp(path)]
+			hp_start[path] = [CampaignState.gods.get_god_current_hp(path), CampaignState.gods.get_god_max_hp(path)]
 	var enemies: Array = Array(CombatManager.battle.enemies).duplicate()
 	var enemy_names: Array = []
 	for p in enemies:
@@ -613,9 +613,9 @@ func _mission_heroes_summary(team: Array[String]) -> Dictionary:
 			continue
 		var stats: Dictionary = MissionState.hero_battle_stats.get(path, {})
 		out[path] = {
-			"hp": CampaignState.get_god_current_hp(path), "max_hp": CampaignState.get_god_max_hp(path),
-			"forgetting": CampaignState.get_god_forgetting_level(path),
-			"fallen": CombatManager.mission_dead_heroes.has(path), "dead": CampaignState.is_god_dead(path),
+			"hp": CampaignState.gods.get_god_current_hp(path), "max_hp": CampaignState.gods.get_god_max_hp(path),
+			"forgetting": CampaignState.gods.get_god_forgetting_level(path),
+			"fallen": CombatManager.mission_dead_heroes.has(path), "dead": CampaignState.gods.is_god_dead(path),
 			"majesty": MissionState.get_hero_majesty(path),
 			"dealt": int(stats.get("dealt", 0)), "taken": int(stats.get("taken", 0)), "healed": int(stats.get("healed", 0)),
 		}

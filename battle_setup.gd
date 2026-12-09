@@ -503,7 +503,7 @@ func _can_place_character(path: String, is_enemy: bool, slot_index: int) -> bool
 	for check_path in test_array:
 		if check_path == "":
 			continue
-		var res := CampaignState.load_character_resource(check_path)
+		var res := CampaignState.gods.load_character_resource(check_path)
 		used_slots += 2 if res != null and res.is_large else 1
 	return used_slots <= 4
 
@@ -512,7 +512,7 @@ func _normalize_large_slots_in_array(slots: Array[String]) -> void:
 		var prev_path: String = slots[i - 1]
 		if prev_path == "":
 			continue
-		var prev_res := CampaignState.load_character_resource(prev_path)
+		var prev_res := CampaignState.gods.load_character_resource(prev_path)
 		if prev_res != null and prev_res.is_large:
 			slots[i] = ""
 func _update_all() -> void:
@@ -553,11 +553,11 @@ func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
 		return
 	if not is_enemy and _is_mission_dead_slot(index):
 		var dead_path: String = CombatManager.mission_heroes[index]
-		# "Погиб" — только если это окончательная смерть (5.0 забвения, CampaignState.is_god_dead);
+		# "Погиб" — только если это окончательная смерть (5.0 забвения, CampaignState.gods.is_god_dead);
 		# если бог погиб В БОЮ, но забвение не добило до предела, он воскрешён с полным HP и
 		# просто выбыл из ОСТАВШИХСЯ боёв этой миссии (см. battle_scene.gd::_apply_death_fading()) —
 		# вернётся уже со следующей миссии, так что ярлык не должен пугать игрока навсегда.
-		var status_word: String = "Погиб" if CampaignState.is_god_dead(dead_path) else "Выбыл до конца миссии"
+		var status_word: String = "Погиб" if CampaignState.gods.is_god_dead(dead_path) else "Выбыл до конца миссии"
 		label.text = "%s: %s" % [status_word, _get_name_from_resource(dead_path, "???")]
 		button.disabled = true
 		return
@@ -574,7 +574,7 @@ func _is_enemy_slot_blocked(index: int) -> bool:
 	var prev_path: String = CombatManager.battle.enemies[index - 1]
 	if prev_path == "":
 		return false
-	var prev_res := CampaignState.load_character_resource(prev_path)
+	var prev_res := CampaignState.gods.load_character_resource(prev_path)
 	return prev_res != null and prev_res.is_large
 
 func _is_mission_dead_slot(index: int) -> bool:
@@ -606,7 +606,7 @@ func _get_alive_heroes() -> Array[String]:
 	for hero_path in available_heroes:
 		if CombatManager.mission_dead_heroes.has(hero_path):
 			continue
-		var res := CampaignState.load_character_resource(hero_path)
+		var res := CampaignState.gods.load_character_resource(hero_path)
 		if res != null and res.is_dead:
 			continue
 		result.append(hero_path)
@@ -655,7 +655,7 @@ func _build_character_info_panel() -> void:
 func _show_character_info(path: String) -> void:
 	if _character_info_panel == null or _character_info_label == null:
 		return
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res == null:
 		return
 	_character_info_label.text = _build_character_info_text(res)
@@ -693,7 +693,7 @@ func _get_name_from_resource(path: String, default_name: String) -> String:
 		return default_name
 	if _resource_name_cache.has(path):
 		return str(_resource_name_cache[path])
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res != null:
 		_resource_name_cache[path] = res.unit_name
 		return res.unit_name
@@ -702,7 +702,7 @@ func _get_name_from_resource(path: String, default_name: String) -> String:
 func _get_character_texture(path: String) -> Texture2D:
 	if _resource_texture_cache.has(path):
 		return _resource_texture_cache[path]
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res == null:
 		return null
 	var texture := _load_texture_or_null(res.face_sprite)

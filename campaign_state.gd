@@ -26,6 +26,16 @@ signal currency_changed
 ## Слоты ростера обновляют полоску HP по нему, а не опросом каждый кадр.
 signal god_state_changed(path: String)
 
+## Боги кампании: состояние (GodState), HP, уровень, экипировка, улучшения, забвение,
+## загрузка CharacterResource с учётом состояния, диалоги богов (Scripts/campaign/campaign_gods.gd).
+var gods: CampaignGods
+## Валюты и эссенции: количество, траты, сохранение (Scripts/campaign/campaign_currencies.gd).
+var currencies: CampaignCurrencies
+## Немезиды локаций (Scripts/campaign/campaign_nemeses.gd).
+var nemeses: CampaignNemeses
+## Библиотека и улучшение заклинаний (Scripts/campaign/campaign_spell_upgrades.gd).
+var spells: CampaignSpellUpgrades
+
 var available_gods: Array[String] = []
 
 ## Сокровищница — собранные артефакты (пути к ItemResource .tres).
@@ -222,41 +232,6 @@ func location_mission_paths(location: String) -> Array[String]:
 #  Немезиды локаций
 # ════════════════════════════════════════════════════════════
 
-## location_id (как в CombatManager.selected_location_id / battle_setup.gd::LOCATIONS)
-## → папка с врагами этой локации. Нужна, чтобы найти немезидов данной локации
-## (CharacterResource.is_nemesis) без обращения к battle_setup.gd (сценовый скрипт).
-const LOCATION_ENEMY_DIRS := {
-	"helheim": "res://Enemies/Dungeon/Helheim/",
-	"hell": "res://Enemies/Dungeon/Hell/",
-	"tunnels": "res://Enemies/Dungeon/Tunnels/",
-	"clouds": "res://Enemies/Sky/Clouds/",
-	"stars": "res://Enemies/Sky/Stars/",
-	"mountains": "res://Enemies/Sky/Mountains/",
-	"arena": "res://Enemies/Civilization/Arena/",
-	"castle": "res://Enemies/Civilization/Castle/",
-	"desert": "res://Enemies/Civilization/Desert/",
-	"depths": "res://Enemies/Sea/Depths/",
-	"island": "res://Enemies/Sea/Islands/",
-	"ships": "res://Enemies/Sea/Ships/",
-	"jungle": "res://Enemies/Forest/Jungle/",
-	"garden": "res://Enemies/Forest/Garden/",
-	"swamp": "res://Enemies/Forest/Marsh/",
-}
-
-## location_id → отдельная папка с немезидами этой локации (заведена отдельно от
-## LOCATION_ENEMY_DIRS/Enemies — так их проще держать обособленно от обычных врагов;
-## названия и написание локаций здесь могут отличаться от Enemies, папки уже расставлены
-## художником). Локация без записи здесь просто не сканируется — не ошибка.
-const LOCATION_NEMESIS_DIRS := {
-	"helheim": "res://Nemesis/Dungeon/Helheim/",
-	"castle": "res://Nemesis/Civilization/Castle/",
-	"desert": "res://Nemesis/Civilization/Desert/",
-	"ships": "res://Nemesis/Sea/Ships/",
-	"depths": "res://Nemesis/Sea/Depths/",
-	"island": "res://Nemesis/Sea/Islands/",
-	"mountains": "res://Nemesis/Sky/Mountains/",
-}
-
 ## Пути к CharacterResource побеждённых немезидов (бой выигран с ними во вражеской команде).
 var defeated_nemeses: Array[String] = []
 
@@ -344,72 +319,6 @@ func has_story_flag(flag_name: String) -> bool:
 ##          "buff_duration": int (BuffEntry.duration, -1 = до конца боя, N = N ходов)}.
 var pending_nemesis_buffs: Array = []
 
-func is_nemesis_defeated(path: String) -> bool:
-	return defeated_nemeses.has(path.strip_edges())
-
-## Отмечает немезида побеждённым (не повторяется, если уже отмечен).
-func mark_nemesis_defeated(path: String) -> void:
-	var clean := path.strip_edges()
-	if clean != "" and not defeated_nemeses.has(clean):
-		defeated_nemeses.append(clean)
-
-## Пути ко всем немезидам локации, отсортированные по nemesis_order (по возрастанию).
-func get_location_nemesis_paths(location_id: String) -> Array[String]:
-	var out: Array[String] = []
-	var found: Array = []
-	var enemy_dir: String = str(LOCATION_ENEMY_DIRS.get(location_id, ""))
-	if enemy_dir != "":
-		_collect_nemesis_entries(enemy_dir, found)
-	var nemesis_dir: String = str(LOCATION_NEMESIS_DIRS.get(location_id, ""))
-	if nemesis_dir != "":
-		_collect_nemesis_entries(nemesis_dir, found)
-	found.sort_custom(func(a, b): return int(a["order"]) < int(b["order"]))
-	for entry in found:
-		out.append(str(entry["path"]))
-	return out
-
-func _collect_nemesis_entries(dir_path: String, out: Array) -> void:
-	var dir := DirAccess.open(dir_path)
-	if dir == null:
-		return
-	dir.list_dir_begin()
-	var file_name := dir.get_next()
-	while file_name != "":
-		if not file_name.begins_with("."):
-			var child_path := dir_path.path_join(file_name)
-			if dir.current_is_dir():
-				_collect_nemesis_entries(child_path, out)
-			elif file_name.get_extension().to_lower() == "tres":
-				var res = load(child_path)
-				if res is CharacterResource and res.is_nemesis:
-					out.append({"path": child_path, "order": res.nemesis_order})
-		file_name = dir.get_next()
-	dir.list_dir_end()
-
-## Путь к ближайшему непобеждённому немезиду локации ("" если все побеждены или их нет).
-func get_next_nemesis_path(location_id: String) -> String:
-	for path in get_location_nemesis_paths(location_id):
-		if not is_nemesis_defeated(path):
-			return path
-	return ""
-
-## Регистрирует отложенный бафф (величие и/или характеристика по BuffEntry.Stat) для
-## бога god_path на бой с ближайшим непобеждённым немезидом локации location_id
-## (см. pending_nemesis_buffs). buff_stat = -1, если баффа характеристики нет.
-func add_pending_nemesis_buff(location_id: String, god_path: String, majesty_delta: int, buff_stat: int = -1, buff_value: int = 0, buff_duration: int = -1) -> void:
-	if location_id.strip_edges() == "" or god_path.strip_edges() == "":
-		return
-	if majesty_delta == 0 and buff_stat < 0:
-		return
-	pending_nemesis_buffs.append({
-		"location_id": location_id.strip_edges(),
-		"god_path": god_path.strip_edges(),
-		"majesty_delta": majesty_delta,
-		"buff_stat": buff_stat,
-		"buff_value": buff_value,
-		"buff_duration": buff_duration,
-	})
-
 ## Отложенные эффекты на ВРАЖЕСКУЮ сторону боя с немезисом (в отличие от pending_nemesis_buffs
 ## выше, которые баффают своего бога) — применяются ОДИН раз в начале боя с ближайшим
 ## непобеждённым немезидом указанной локации (см. battle_scene.gd::_apply_pending_nemesis_enemy_effects),
@@ -426,17 +335,6 @@ func add_pending_nemesis_buff(location_id: String, god_path: String, majesty_del
 ##    как в BuffEntry, value — величина; отрицательная = дебафф).
 var pending_nemesis_enemy_effects: Array = []
 
-func add_pending_nemesis_enemy_effect(location_id: String, kind: String, value: float = 0.0, extra: Dictionary = {}) -> void:
-	if location_id.strip_edges() == "" or kind == "":
-		return
-	var entry := {
-		"location_id": location_id.strip_edges(),
-		"kind": kind,
-		"value": value,
-	}
-	entry.merge(extra)
-	pending_nemesis_enemy_effects.append(entry)
-
 func open_location(location: String) -> void:
 	var clean := location.strip_edges()
 	if clean != "" and not opened_locations.has(clean):
@@ -444,19 +342,6 @@ func open_location(location: String) -> void:
 
 func is_location_opened(location: String) -> bool:
 	return opened_locations.has(location.strip_edges())
-
-const MIN_GOD_LEVEL := 1
-const MAX_GOD_LEVEL := 6
-const ULTIMATE_UPGRADE_LEVEL := 6
-
-const CURRENCY_RESOURCE_PATHS: Array[String] = [
-	"res://Essence/essence_power.tres",
-	"res://Essence/essence_death.tres",
-	"res://Essence/essence_nature.tres",
-	"res://Essence/essence_chaos.tres",
-	"res://Essence/essence_strength.tres",
-	"res://Essence/thoughts.tres",
-]
 
 # ════════════════════════════════════════════════════════════
 #  Бесконечная библиотека
@@ -467,76 +352,13 @@ const THOUGHTS_PATH := "res://Essence/thoughts.tres"
 ## "Читать книги" — постоянный бонус к максимальной фантазии (не сбрасывается
 ## между боями, копится на всю игру; можно покупать многократно).
 var library_max_fantasy_bonus: int = 0
-const LIBRARY_READ_COST := 1000
-const LIBRARY_READ_FANTASY_BONUS := 5
 
 ## "Осмыслять сюжет" — уровень улучшения заклинания (путь к SpellResource -> сколько
 ## раз улучшено). 2 уровня: 1-й — 700 мыслей, 2-й — 1500 мыслей + 1 эссенция (любая).
 var spell_upgrade_levels: Dictionary = {}
-const SPELL_UPGRADE_LEVEL_1_COST := 700
-const SPELL_UPGRADE_LEVEL_2_COST := 1500
-const MAX_SPELL_UPGRADE_LEVEL := 2
-const SPELL_UPGRADE_ESSENCE_PATHS := [
-	"res://Essence/essence_strength.tres",
-	"res://Essence/essence_nature.tres",
-	"res://Essence/essence_power.tres",
-	"res://Essence/essence_chaos.tres",
-	"res://Essence/essence_death.tres",
-]
-
-## Покупает том книг: -1000 мыслей, +5 к максимальной фантазии до конца игры.
-func read_library_books() -> bool:
-	if not spend_currency_amounts({THOUGHTS_PATH: LIBRARY_READ_COST}):
-		return false
-	library_max_fantasy_bonus += LIBRARY_READ_FANTASY_BONUS
-	return true
-
-func get_spell_upgrade_level(spell_path: String) -> int:
-	return int(spell_upgrade_levels.get(spell_path, 0))
-
-func can_upgrade_spell(spell_path: String) -> bool:
-	return get_spell_upgrade_level(spell_path) < MAX_SPELL_UPGRADE_LEVEL
-
-## Первая эссенция (любого типа), которой у игрока есть хотя бы 1 штука. "" если нет ни одной.
-func _pick_available_essence_path() -> String:
-	for path in SPELL_UPGRADE_ESSENCE_PATHS:
-		if get_currency_amount(path) >= 1:
-			return path
-	return ""
-
-## Стоимость СЛЕДУЮЩЕГО уровня улучшения: {"thoughts": int, "essence_path": String}.
-## essence_path == "" — эссенция не нужна (1-й уровень) или её вообще нет в наличии (2-й).
-func get_spell_upgrade_next_cost(spell_path: String) -> Dictionary:
-	var next_level := get_spell_upgrade_level(spell_path) + 1
-	if next_level == 1:
-		return {"thoughts": SPELL_UPGRADE_LEVEL_1_COST, "essence_path": ""}
-	return {"thoughts": SPELL_UPGRADE_LEVEL_2_COST, "essence_path": _pick_available_essence_path()}
-
-## Улучшает заклинание на 1 уровень. Возвращает false, если уже на максимуме или не
-## хватает ресурсов (мыслей и/или эссенции) — тогда ничего не списывается.
-func upgrade_spell(spell_path: String) -> bool:
-	if spell_path.strip_edges() == "" or not can_upgrade_spell(spell_path):
-		return false
-	var next_level := get_spell_upgrade_level(spell_path) + 1
-	var costs: Dictionary = {THOUGHTS_PATH: SPELL_UPGRADE_LEVEL_1_COST if next_level == 1 else SPELL_UPGRADE_LEVEL_2_COST}
-	if next_level == 2:
-		var essence_path := _pick_available_essence_path()
-		if essence_path == "":
-			return false
-		costs[essence_path] = 1
-	if not spend_currency_amounts(costs):
-		return false
-	spell_upgrade_levels[spell_path] = next_level
-	return true
-
-## Состояния богов кампании: путь к CharacterResource → GodState (см. Scripts/god_state.gd).
-var _god_states: Dictionary = {}
-var _default_currency_amounts: Dictionary = {}
-var _currency_amounts: Dictionary = {}
 
 func _ready() -> void:
-	_capture_default_currency_amounts()
-	reset_currency_amounts()
+	currencies.reset_currency_amounts()
 	# Код-ревью п.12: ресурсы, на которые код ссылается по пути (GameIds), на месте.
 	if OS.is_debug_build():
 		GameIds.validate()
@@ -559,6 +381,10 @@ const SAVED_FIELDS := ["available_gods", "treasury", "available_missions", "comp
 var _saved_field_defaults: Dictionary = {}
 
 func _init() -> void:
+	gods = CampaignGods.new(self)
+	currencies = CampaignCurrencies.new(self)
+	nemeses = CampaignNemeses.new(self)
+	spells = CampaignSpellUpgrades.new(self)
 	for field in SAVED_FIELDS:
 		var v: Variant = get(field)
 		_saved_field_defaults[field] = v.duplicate(true) if (v is Array or v is Dictionary) else v
@@ -643,7 +469,7 @@ func consume_single_mission_items(god_path: String) -> Array[String]:
 	god_path = god_path.strip_edges()
 	if god_path == "":
 		return consumed
-	var equipment_paths := get_god_equipment_paths(god_path)
+	var equipment_paths := gods.get_god_equipment_paths(god_path)
 	for slot in range(equipment_paths.size()):
 		var item_path: String = equipment_paths[slot]
 		if item_path == "" or not ResourceLoader.exists(item_path):
@@ -651,7 +477,7 @@ func consume_single_mission_items(god_path: String) -> Array[String]:
 		var item := load(item_path) as ItemResource
 		if item == null or not item.single_mission_use:
 			continue
-		set_god_equipment_path(god_path, slot, "")
+		gods.set_god_equipment_path(god_path, slot, "")
 		remove_item(item_path)
 		consumed.append(item.item_name)
 	return consumed
@@ -678,368 +504,10 @@ func add_pages(amount: int) -> void:
 func reset_all() -> void:
 	_reset_saved_fields()
 	pages = 0
-	clear_god_states()
-	reset_currency_amounts()
+	gods.clear_god_states()
+	currencies.reset_currency_amounts()
 	permanent_god_buffs.clear()
 	roster_changed.emit()
-
-func clear_god_states() -> void:
-	_god_states.clear()
-	god_state_changed.emit("")
-
-## Копия состояния бога (изменения копии ничего не меняют — для записи update_god_state).
-func god_state(path: String) -> GodState:
-	var stored: GodState = _god_states.get(path.strip_edges())
-	return stored.copy() if stored != null else GodState.new()
-
-## Изменить состояние бога: change получает копию GodState и меняет нужные поля;
-## результат приводится к границам (GodState.normalize) и сохраняется.
-func update_god_state(path: String, change: Callable) -> GodState:
-	path = path.strip_edges()
-	if path == "":
-		return GodState.new()
-	var state := god_state(path)
-	change.call(state)
-	state.normalize()
-	_god_states[path] = state
-	god_state_changed.emit(path)
-	return state.copy()
-
-func is_god_dead(path: String) -> bool:
-	return god_state(path).is_dead
-
-func get_god_forgetting_level(path: String) -> float:
-	return god_state(path).forgetting_level
-
-func get_god_level(path: String) -> int:
-	return god_state(path).level
-
-func get_god_max_hp(path: String) -> int:
-	var resource := load_character_resource(path)
-	if resource == null:
-		return 1
-	var max_value := maxi(1, resource.max_hp + int(resource.get_total_level_bonus().get("max_hp", 0)))
-	if not resource.is_enemy and resource.forgetting_level > 0.0:
-		max_value = maxi(1, int(float(max_value) * resource.get_forgetting_multiplier()))
-	# Экипировка — как и в Combatant._init(), плюсуется после "забвения" и им не масштабируется.
-	for item in [resource.equipped_weapon, resource.equipped_armor, resource.equipped_trinket]:
-		if item != null:
-			max_value += item.bonus_max_hp
-	# Постоянный сюжетный бонус — тоже как в Combatant._init().
-	max_value += int(permanent_god_max_hp_bonus.get(path.strip_edges(), 0))
-	return maxi(1, max_value)
-
-func get_god_current_hp(path: String) -> int:
-	var max_value := get_god_max_hp(path)
-	var stored_hp := god_state(path).current_hp
-	if stored_hp < 0:
-		return max_value
-	return clampi(stored_hp, 0, max_value)
-
-func set_god_current_hp(path: String, value: int, max_override: int = -1) -> void:
-	if path.strip_edges() == "":
-		return
-	var max_value := max_override if max_override > 0 else get_god_max_hp(path)
-	update_god_state(path, func(s: GodState): s.current_hp = clampi(value, 0, maxi(1, max_value)))
-	roster_changed.emit()
-
-func set_god_level(path: String, level: int) -> void:
-	update_god_state(path, func(s: GodState): s.level = level)
-	roster_changed.emit()
-
-func increase_god_level(path: String, amount: int = 1) -> int:
-	var new_level := clampi(get_god_level(path) + amount, MIN_GOD_LEVEL, MAX_GOD_LEVEL)
-	set_god_level(path, new_level)
-	return new_level
-
-func get_god_upgrade_slots(path: String) -> int:
-	return get_god_level(path)
-
-func get_god_upgraded_abilities(path: String) -> Array[String]:
-	return god_state(path).upgraded_abilities
-
-func set_god_creation_essences(path: String, essence_paths: Array) -> void:
-	update_god_state(path, func(s: GodState): s.creation_essence_paths = GodState._unique_strings(essence_paths))
-
-func get_god_equipment_paths(path: String) -> Array[String]:
-	return god_state(path).equipment_paths
-
-func get_god_equipment_path(path: String, slot_type: int) -> String:
-	return god_state(path).equipment_path(slot_type)
-
-func set_god_equipment_path(path: String, slot_type: int, item_path: String) -> void:
-	path = path.strip_edges()
-	if path == "" or slot_type < 0 or slot_type >= GodState.SLOT_COUNT:
-		return
-	update_god_state(path, func(s: GodState): s.equipment_paths[slot_type] = item_path.strip_edges())
-	roster_changed.emit()
-
-func get_item_equipped_god_path(item_path: String) -> String:
-	item_path = item_path.strip_edges()
-	if item_path == "":
-		return ""
-	for god_path in available_gods:
-		var equipment_paths := get_god_equipment_paths(god_path)
-		if equipment_paths.has(item_path):
-			return god_path
-	return ""
-
-func get_god_upgrade_essence_paths(path: String) -> Array[String]:
-	var state_paths := god_state(path).creation_essence_paths
-	if not state_paths.is_empty():
-		return state_paths
-	var resource := load(path) as CharacterResource
-	if resource == null:
-		return []
-	return _unique_string_array(resource.upgrade_essence_paths)
-
-func get_god_ability_upgrade_error(path: String, ability_path: String, essence_path: String) -> String:
-	path = path.strip_edges()
-	ability_path = ability_path.strip_edges()
-	essence_path = essence_path.strip_edges()
-	if path == "" or not ResourceLoader.exists(path):
-		return "Бог не найден"
-	if not available_gods.has(path):
-		return "Бог недоступен в кампании"
-	if ability_path == "" or not ResourceLoader.exists(ability_path):
-		return "Способность не найдена"
-	var resource := load(path) as CharacterResource
-	if resource == null:
-		return "Ресурс бога не загрузился"
-	var ability := _find_base_god_ability(resource, ability_path)
-	if ability == null:
-		return "Эта способность не принадлежит богу"
-	if ability.upgraded_ability == null:
-		return "У способности не прописана улучшенная версия"
-	var upgraded := get_god_upgraded_abilities(path)
-	if upgraded.has(ability_path):
-		return "Способность уже улучшена"
-	if upgraded.size() >= get_god_upgrade_slots(path):
-		return "Нет свободного улучшения на текущем уровне"
-	if _is_ultimate_ability(resource, ability_path) and get_god_level(path) < ULTIMATE_UPGRADE_LEVEL:
-		return "Ультимативную способность можно улучшить только на 6-м уровне"
-	var allowed_essences := get_god_upgrade_essence_paths(path)
-	if allowed_essences.is_empty():
-		return "Не заданы эссенции для улучшения этого бога"
-	if not allowed_essences.has(essence_path):
-		return "Этой эссенцией нельзя улучшать этого бога"
-	if get_currency_amount(essence_path) < 1:
-		return "Недостаточно эссенции"
-	return ""
-
-func can_upgrade_god_ability(path: String, ability_path: String, essence_path: String) -> bool:
-	return get_god_ability_upgrade_error(path, ability_path, essence_path) == ""
-
-func upgrade_god_ability(path: String, ability_path: String, essence_path: String) -> bool:
-	if not can_upgrade_god_ability(path, ability_path, essence_path):
-		return false
-	if not spend_currency_amounts({essence_path: 1}):
-		return false
-	update_god_state(path, func(s: GodState): s.upgraded_abilities.append(ability_path.strip_edges()))
-	roster_changed.emit()
-	return true
-
-func apply_god_state(resource: CharacterResource, path_override: String = "") -> CharacterResource:
-	if resource == null or resource.is_enemy:
-		return resource
-	var state_path := path_override.strip_edges()
-	if state_path == "":
-		state_path = resource.resource_path
-	var state := god_state(state_path)
-	resource.god_level = state.level
-	resource.forgetting_level = state.forgetting_level
-	resource.is_dead = state.is_dead
-	_apply_upgraded_abilities_to_resource(resource, state)
-	_apply_equipment_to_resource(resource, state)
-	return resource
-
-const SOURCE_PATH_META := &"source_path"
-
-func load_character_resource(path: String) -> CharacterResource:
-	var loaded := load(path) as CharacterResource
-	if loaded == null:
-		return null
-	var resource := loaded.duplicate(true) as CharacterResource
-	# У дубликата resource_path пуст — запоминаем исходный путь, чтобы Combatant._init()
-	# уже при создании нашёл постоянные сюжетные бонусы бога (permanent_god_*).
-	resource.set_meta(SOURCE_PATH_META, path)
-	return apply_god_state(resource, path)
-
-## Есть ли у бога экипированный предмет с данным ItemResource.effect (см.
-## Combatant.has_item_effect() — то же самое, но вне боя, по пути к CharacterResource,
-## для немедленных эффектов сцен миссии типа "Подлатать раны").
-func god_has_item_effect(path: String, code: String) -> bool:
-	var res := load_character_resource(path)
-	if res == null:
-		return false
-	for item in [res.equipped_weapon, res.equipped_armor, res.equipped_trinket]:
-		if item != null and item.effect == code:
-			return true
-	return false
-
-const GOD_DIALOGUE_DIR := "res://Dialogues/Gods_dialogue"
-
-## Путь к диалогу бога — либо явное переопределение (CharacterResource.campaign_dialogue_path),
-## либо соглашение об именовании "<Папка>_dialogue_1.tres" в GOD_DIALOGUE_DIR.
-func dialogue_path_for_god(god_path: String) -> String:
-	if god_path.strip_edges() == "":
-		return ""
-	var god_res := load_character_resource(god_path)
-	if god_res != null:
-		var explicit_path: String = god_res.campaign_dialogue_path.strip_edges()
-		if explicit_path != "" and ResourceLoader.exists(explicit_path):
-			return explicit_path
-	var folder_name := god_path.get_base_dir().get_file().strip_edges()
-	if folder_name == "":
-		return ""
-	var dialogue_candidates: Array[String] = [
-		"%s/%s_dialogue_1.tres" % [GOD_DIALOGUE_DIR, folder_name],
-		"%s/%s_dialogue_1.tres" % [GOD_DIALOGUE_DIR, folder_name.to_lower()],
-	]
-	for candidate_path in dialogue_candidates:
-		if ResourceLoader.exists(candidate_path):
-			return candidate_path
-	return ""
-
-## Есть ли у бога хотя бы один непрочитанный вариант диалога, который уже доступен
-## (required_mission_path либо пуст, либо соответствующая миссия пройдена). Используется
-## для мигания кнопки диалога на портрете бога — см. god_roster_slot.gd.
-## Диалоги держим в памяти: без живой ссылки load() каждый раз заново читает и
-## разбирает .tres с диска (~80 мс на бога), а проверка идёт регулярно для каждого
-## слота ростера — именно это опускало экран кампании до ~3 FPS.
-var _dialogue_cache: Dictionary = {}
-
-func has_unread_dialogue(god_path: String) -> bool:
-	var dialogue_path := dialogue_path_for_god(god_path)
-	if dialogue_path == "" or not ResourceLoader.exists(dialogue_path):
-		return false
-	if not _dialogue_cache.has(dialogue_path):
-		_dialogue_cache[dialogue_path] = load(dialogue_path) as DialogueResource
-	var dialogue: DialogueResource = _dialogue_cache[dialogue_path]
-	if dialogue == null:
-		return false
-	var dialogue_id: String = dialogue.dialogue_id.strip_edges()
-	if dialogue_id == "":
-		dialogue_id = dialogue.resource_path if dialogue.resource_path != "" else dialogue.dialogue_name
-	for line in dialogue.lines:
-		if line == null:
-			continue
-		for choice in line.choices:
-			if choice == null:
-				continue
-			if choice.required_mission_path != "" and not is_mission_completed(choice.required_mission_path):
-				continue
-			if not is_dialogue_choice_read(dialogue_id, choice.choice_id):
-				return true
-	return false
-
-## Изменить забвение бога (+ за миссию/гибель, − в Колодце). Возвращает новое состояние.
-func add_god_forgetting(path: String, amount: float) -> GodState:
-	var resource := load_character_resource(path)
-	if resource == null:
-		return GodState.new()
-	resource.add_forgetting(amount)
-	var state := update_god_state(path, func(s: GodState):
-		s.forgetting_level = resource.forgetting_level
-		s.is_dead = resource.is_dead)
-	# Первое же забвение (как правило — после первой пройденной миссии) запускает
-	# обучение: подсказка о забвении и колодец (правка владельца 8 декабря, К2).
-	if amount > 0.0 and forgetting_tutorial_stage == FORGETTING_TUTORIAL_NONE and resource.forgetting_level > 0.0 and not resource.is_dead:
-		forgetting_tutorial_stage = FORGETTING_TUTORIAL_PENDING
-		forgetting_tutorial_god_path = path
-	return state
-
-## Состояния богов для сохранения: {путь: словарь GodState.to_dict()}.
-func collect_god_states(paths: Array[String]) -> Dictionary:
-	var result: Dictionary = {}
-	for path in paths:
-		if path.strip_edges() == "":
-			continue
-		result[path] = god_state(path).to_dict()
-	return result
-
-## Восстановить состояния богов из сохранения (формат collect_god_states).
-func apply_god_states(states: Dictionary) -> void:
-	clear_god_states()
-	for path_variant in states.keys():
-		var loaded := GodState.from_dict(states[path_variant])
-		update_god_state(str(path_variant), func(s: GodState):
-			s.forgetting_level = loaded.forgetting_level
-			s.is_dead = loaded.is_dead
-			s.level = loaded.level
-			s.upgraded_abilities = loaded.upgraded_abilities
-			s.creation_essence_paths = loaded.creation_essence_paths
-			s.current_hp = loaded.current_hp
-			s.equipment_paths = loaded.equipment_paths)
-
-func _apply_equipment_to_resource(resource: CharacterResource, state: GodState) -> void:
-	resource.equipped_weapon = _load_item_or_null(state.equipment_path(0))
-	resource.equipped_armor = _load_item_or_null(state.equipment_path(1))
-	resource.equipped_trinket = _load_item_or_null(state.equipment_path(2))
-
-func _load_item_or_null(path: String) -> ItemResource:
-	path = path.strip_edges()
-	if path == "" or not ResourceLoader.exists(path):
-		return null
-	return load(path) as ItemResource
-
-func _to_string_array(value: Variant) -> Array[String]:
-	var result: Array[String] = []
-	if value is Array:
-		for item in value:
-			result.append(str(item))
-	return result
-
-func _unique_string_array(value: Variant) -> Array[String]:
-	var result: Array[String] = []
-	for item in _to_string_array(value):
-		var clean := item.strip_edges()
-		if clean != "" and not result.has(clean):
-			result.append(clean)
-	return result
-
-func _find_base_god_ability(resource: CharacterResource, ability_path: String) -> AbilityResource:
-	for ability in resource.active_abilities:
-		if ability != null and ability.resource_path == ability_path:
-			return ability
-	if resource.ultimate_ability != null and resource.ultimate_ability.resource_path == ability_path:
-		return resource.ultimate_ability
-	return null
-
-func _is_ultimate_ability(resource: CharacterResource, ability_path: String) -> bool:
-	return resource.ultimate_ability != null and resource.ultimate_ability.resource_path == ability_path
-
-func _apply_upgraded_abilities_to_resource(resource: CharacterResource, state: GodState) -> void:
-	var upgraded := state.upgraded_abilities
-	if upgraded.is_empty():
-		return
-	for i in range(resource.active_abilities.size()):
-		var ability := resource.active_abilities[i]
-		if ability != null and upgraded.has(ability.resource_path) and ability.upgraded_ability != null:
-			resource.active_abilities[i] = ability.upgraded_ability
-	if resource.ultimate_ability != null and upgraded.has(resource.ultimate_ability.resource_path) and resource.ultimate_ability.upgraded_ability != null:
-		resource.ultimate_ability = resource.ultimate_ability.upgraded_ability
-func _capture_default_currency_amounts() -> void:
-	if not _default_currency_amounts.is_empty():
-		return
-	for path in CURRENCY_RESOURCE_PATHS:
-		var resource := load(path)
-		if resource != null:
-			_default_currency_amounts[path] = int(resource.get("amount"))
-
-func get_currency_amount(path: String) -> int:
-	_capture_default_currency_amounts()
-	if not _currency_amounts.has(path):
-		_currency_amounts[path] = int(_default_currency_amounts.get(path, 0))
-	return int(_currency_amounts.get(path, 0))
-
-func add_currency_amount(path: String, amount: int) -> void:
-	if path.strip_edges() == "" or amount == 0:
-		return
-	_capture_default_currency_amounts()
-	_currency_amounts[path] = maxi(0, get_currency_amount(path) + amount)
-	_sync_currency_resource(path)
-	currency_changed.emit()
 
 # ════════════════════════════════════════════════════════════
 #  Прохождение миссий
@@ -1062,7 +530,7 @@ func complete_mission(path: String) -> bool:
 	if clean_path == "" or completed_missions.has(clean_path):
 		return false
 	completed_missions.append(clean_path)
-	add_currency_amount(THOUGHTS_PATH, MISSION_COMPLETION_THOUGHTS_REWARD)
+	currencies.add_currency_amount(THOUGHTS_PATH, MISSION_COMPLETION_THOUGHTS_REWARD)
 	add_pages(1)
 	var heal_percent := 100 if clean_path == _FIRST_BATTLE_MISSION_PATH else 10
 	_heal_mission_team(heal_percent)
@@ -1077,53 +545,11 @@ func _heal_mission_team(heal_percent: int) -> void:
 		return
 	for hero_path in MissionState.selected_heroes:
 		var clean_hero_path: String = str(hero_path).strip_edges()
-		if clean_hero_path == "" or is_god_dead(clean_hero_path):
+		if clean_hero_path == "" or gods.is_god_dead(clean_hero_path):
 			continue
-		var max_hp := get_god_max_hp(clean_hero_path)
+		var max_hp := gods.get_god_max_hp(clean_hero_path)
 		var heal_amount := int(round(float(max_hp) * float(heal_percent) / 100.0))
 		if heal_amount <= 0:
 			continue
-		set_god_current_hp(clean_hero_path, get_god_current_hp(clean_hero_path) + heal_amount, max_hp)
-
-func spend_currency_amounts(costs: Dictionary) -> bool:
-	for path_variant in costs.keys():
-		var path := str(path_variant)
-		var cost := int(costs[path_variant])
-		if cost <= 0:
-			continue
-		if get_currency_amount(path) < cost:
-			return false
-	for path_variant in costs.keys():
-		var path := str(path_variant)
-		var cost := int(costs[path_variant])
-		if cost <= 0:
-			continue
-		_currency_amounts[path] = get_currency_amount(path) - cost
-		_sync_currency_resource(path)
-	currency_changed.emit()
-	return true
-
-func collect_currency_amounts() -> Dictionary:
-	var amounts: Dictionary = {}
-	for path in CURRENCY_RESOURCE_PATHS:
-		amounts[path] = get_currency_amount(path)
-	return amounts
-
-func apply_currency_amounts(amounts: Dictionary) -> void:
-	_capture_default_currency_amounts()
-	for path in CURRENCY_RESOURCE_PATHS:
-		_currency_amounts[path] = int(amounts.get(path, _default_currency_amounts.get(path, 0)))
-		_sync_currency_resource(path)
-
-func reset_currency_amounts() -> void:
-	_capture_default_currency_amounts()
-	_currency_amounts = _default_currency_amounts.duplicate(true)
-	for path in CURRENCY_RESOURCE_PATHS:
-		_sync_currency_resource(path)
-
-func _sync_currency_resource(path: String) -> void:
-	var resource := load(path)
-	if resource != null:
-		resource.set("amount", get_currency_amount(path))
-
+		gods.set_god_current_hp(clean_hero_path, gods.get_god_current_hp(clean_hero_path) + heal_amount, max_hp)
 

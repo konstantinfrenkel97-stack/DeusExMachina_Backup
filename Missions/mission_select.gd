@@ -617,7 +617,7 @@ func _clear_drag() -> void:
 ## белым, подсказывая куда его лучше поставить.
 func _start_priority_position_blink(god_path: String) -> void:
 	_stop_priority_position_blink()
-	var res := CampaignState.load_character_resource(god_path) as CharacterResource
+	var res := CampaignState.gods.load_character_resource(god_path) as CharacterResource
 	if res == null:
 		return
 	for pos in res.priority_positions:
@@ -775,20 +775,20 @@ func _get_available_god_paths() -> Array[String]:
 		var god_path := str(path)
 		if god_path.strip_edges() == "":
 			continue
-		if CampaignState.is_god_dead(god_path):
+		if CampaignState.gods.is_god_dead(god_path):
 			continue
 		if not result.has(god_path):
 			result.append(god_path)
 	return result
 
 func _get_god_name(path: String) -> String:
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res != null and res.unit_name.strip_edges() != "":
 		return res.unit_name
 	return path.get_file().get_basename()
 
 func _load_face_texture(path: String) -> Texture2D:
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res != null and res.face_sprite.strip_edges() != "" and ResourceLoader.exists(res.face_sprite):
 		return load(res.face_sprite) as Texture2D
 	if res != null and res.sprite_path.strip_edges() != "" and ResourceLoader.exists(res.sprite_path):

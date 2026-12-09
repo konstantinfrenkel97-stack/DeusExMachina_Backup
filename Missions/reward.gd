@@ -79,7 +79,7 @@ func grant_resolved(resolved_resource: Resource) -> void:
 			for i in range(maxi(amount, 1)):
 				CampaignState.add_item(path)
 		Kind.ESSENCE, Kind.CURRENCY:
-			CampaignState.add_currency_amount(path, amount)
+			CampaignState.currencies.add_currency_amount(path, amount)
 		Kind.GOD:
 			CampaignState.add_god(path)
 

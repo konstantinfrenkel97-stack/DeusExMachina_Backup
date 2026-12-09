@@ -118,7 +118,7 @@ var equipped_trinket: ItemResource = null
 func _init(resource: CharacterResource):
 	source_resource_path = resource.resource_path
 	if source_resource_path == "":
-		source_resource_path = str(resource.get_meta(CampaignState.SOURCE_PATH_META, ""))
+		source_resource_path = str(resource.get_meta(CampaignState.gods.SOURCE_PATH_META, ""))
 	unit_name = resource.unit_name
 	sprite_path = resource.sprite_path
 	face_sprite = resource.face_sprite

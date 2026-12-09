@@ -29,6 +29,28 @@ func _run():
 		var ok_b := _btn(get_tree().root, "Понятно")
 		if ok_b == null: break
 		await _click(ok_b.get_global_rect().get_center()); await _frames(6)
+	# «Артефакты» в нижней панели (раньше уезжала за правый край): видна и нажимается
+	var art: Button = cs.find_child("ArtifactsButton", true, false)
+	var vp: Rect2 = get_viewport().get_visible_rect()
+	if art == null or not vp.encloses(art.get_global_rect()): _f("«Артефакты» не на экране (%s)" % [art.get_global_rect() if art else null])
+	else:
+		get_viewport().warp_mouse(art.get_global_rect().get_center())
+		var mvx := InputEventMouseMotion.new(); mvx.position = art.get_global_rect().get_center(); mvx.global_position = mvx.position
+		Input.parse_input_event(mvx); await _frames(3)
+		if get_viewport().gui_get_hovered_control() != art: _f("«Артефакты» закрыта другим элементом")
+		await _click(art.get_global_rect().get_center()); await _frames(6)
+		var shown := []
+		for c in cs._content_grid.get_children():
+			if not c.is_queued_for_deletion():
+				for l in c.find_children("*", "Label", true, false): shown.append(l.text)
+				if c is Label: shown.append(c.text)
+		print("«Артефакты» %s → в сетке: %s" % [art.get_global_rect(), shown])
+		if not shown.has("Сокровищница пуста"): _f("«Артефакты» не открыли сокровищницу")
+		for k in 3:
+			await _click(Vector2(640, 300), MOUSE_BUTTON_RIGHT); await _frames(4)
+	# 16 слотов ростера целиком на экране
+	var last_slot: Control = cs._roster_slots[cs._roster_slots.size() - 1]
+	if not vp.encloses(last_slot.get_global_rect()): _f("последний слот ростера за краем экрана: %s" % last_slot.get_global_rect())
 	# круглая «?» видна и нажимается мышью (раньше её закрывал ряд портретов богов)
 	var hb_center: Vector2 = cs._help_button.get_global_rect().get_center()
 	get_viewport().warp_mouse(hb_center)

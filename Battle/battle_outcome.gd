@@ -103,7 +103,7 @@ func _sync_campaign_hero_health() -> void:
 	var heroes := _battle_heroes_by_path()
 	for hero_path in heroes:
 		var hero: Combatant = heroes[hero_path]
-		CampaignState.set_god_current_hp(hero_path, hero.current_hp, hero.max_hp)
+		CampaignState.gods.set_god_current_hp(hero_path, hero.current_hp, hero.max_hp)
 
 func _sync_mission_hero_majesty() -> void:
 	if not CombatManager.is_mission_battle:
@@ -119,7 +119,7 @@ func _mark_defeated_nemeses() -> void:
 	for enemy_value in _state.enemies_team:
 		var enemy: Combatant = enemy_value as Combatant
 		if enemy != null and enemy.is_nemesis and enemy.source_resource_path != "":
-			CampaignState.mark_nemesis_defeated(enemy.source_resource_path)
+			CampaignState.nemeses.mark_nemesis_defeated(enemy.source_resource_path)
 
 func _return_to_mission_after_battle() -> void:
 	CombatManager.is_mission_battle = false
@@ -147,10 +147,10 @@ func _apply_post_battle_outcome_effects() -> void:
 	if CombatManager.battle.restore_hero_hp_after:
 		for hero_path_value in CombatManager.battle.heroes:
 			var hero_path: String = str(hero_path_value).strip_edges()
-			if hero_path == "" or CampaignState.is_god_dead(hero_path):
+			if hero_path == "" or CampaignState.gods.is_god_dead(hero_path):
 				continue
 			if CombatManager.battle.hero_hp_snapshot.has(hero_path):
-				CampaignState.set_god_current_hp(hero_path, int(CombatManager.battle.hero_hp_snapshot[hero_path]))
+				CampaignState.gods.set_god_current_hp(hero_path, int(CombatManager.battle.hero_hp_snapshot[hero_path]))
 		CombatManager.battle.restore_hero_hp_after = false
 		CombatManager.battle.hero_hp_snapshot = {}
 
@@ -182,10 +182,10 @@ func _clear_post_battle_outcome_effects() -> void:
 ## бог всё равно восстанавливает здоровье (чтобы не висеть "недобитым" до конца
 ## кампании) — но в следующих боях ЭТОЙ миссии участвовать уже не будет, только
 ## со следующей миссии. Если же добило до 5.0 — окончательно погиб, недоступен
-## и в будущих миссиях тоже (CampaignState.is_god_dead()), пока не воскрешён
+## и в будущих миссиях тоже (CampaignState.gods.is_god_dead()), пока не воскрешён
 ## отдельной механикой.
 ## Хранится ИСКЛЮЧИТЕЛЬНО в CampaignState (GodState, см.
-## CampaignState.add_god_forgetting) — то же хранилище, что и SaveSystem, а не запись
+## CampaignState.gods.add_god_forgetting) — то же хранилище, что и SaveSystem, а не запись
 ## поверх исходного .tres бога: тот файл — общий шаблон для ВСЕХ партий этого бога
 ## в игре, и `ResourceSaver.save()` в экспортированной сборке по res:// либо не
 ## сработает (packed pck на большинстве платформ доступен только на чтение), либо в
@@ -194,9 +194,9 @@ func _apply_death_fading() -> void:
 	var heroes := _battle_heroes_by_path()
 	for hero_path in heroes:
 		var hero: Combatant = heroes[hero_path]
-		if hero.current_hp > 0 or CampaignState.is_god_dead(hero_path):
+		if hero.current_hp > 0 or CampaignState.gods.is_god_dead(hero_path):
 			continue
-		var state: GodState = CampaignState.add_god_forgetting(hero_path, 2.0)
+		var state: GodState = CampaignState.gods.add_god_forgetting(hero_path, 2.0)
 		MissionState.add_hero_forgetting_gained(hero_path, 2.0)
 		var is_dead: bool = state.is_dead
 		if not CombatManager.mission_dead_heroes.has(hero_path):
@@ -205,7 +205,7 @@ func _apply_death_fading() -> void:
 		for item_name in CampaignState.consume_single_mission_items(hero_path):
 			_scene.events.add_log("%s: «%s» сгорает вместе с гибелью владельца." % [hero.unit_name, item_name])
 		if not is_dead:
-			CampaignState.set_god_current_hp(hero_path, CampaignState.get_god_max_hp(hero_path))
+			CampaignState.gods.set_god_current_hp(hero_path, CampaignState.gods.get_god_max_hp(hero_path))
 		print("[Смерть] %s → забвение %.1f%s" % [
 			hero.unit_name, state.forgetting_level,
 			" (МЁРТВ)" if is_dead else ""

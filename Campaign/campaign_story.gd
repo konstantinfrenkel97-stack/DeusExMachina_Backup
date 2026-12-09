@@ -97,10 +97,10 @@ func _on_god_dialogue_requested(god_path: String) -> void:
 		return
 	if _campaign_ui_blocked():
 		return
-	var god_res := CampaignState.load_character_resource(god_path)
+	var god_res := CampaignState.gods.load_character_resource(god_path)
 	if god_res == null:
 		return
-	var dialogue_path := CampaignState.dialogue_path_for_god(god_path)
+	var dialogue_path := CampaignState.gods.dialogue_path_for_god(god_path)
 	if dialogue_path == "":
 		push_warning("Диалог бога не найден: " + god_res.unit_name)
 		return
@@ -178,7 +178,7 @@ func _on_before_doors_finished(_dialogue_id: String) -> void:
 ## После показа — ворота перестают мигать (см. _tutorial_highlighted_room_section()),
 ## хотя формально остаются заблокированы для клика, пока дверь не откроет бог.
 ## Обучение забвению. Срабатывает на экране кампании после того, как какой-то бог
-## впервые получил забвение — обычно после первой миссии (CampaignState.add_god_forgetting выставляет
+## впервые получил забвение — обычно после первой миссии (CampaignState.gods.add_god_forgetting выставляет
 ## стадию PENDING): диалог Лены и Мифа → +500 мыслей и подсказка → мигает Колодец
 ## памяти, остальное заблокировано (CampaignMap._tutorial_locked_room_section(),
 ## _forgetting_tutorial_blocks()) → в колодце мигает «Вспомнить прошлое»; после
@@ -188,7 +188,7 @@ func _check_forgetting_tutorial() -> void:
 	if stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE:
 		# Страховка (загрузка сейва и т.п.): если снимать уже нечего или не на что —
 		# не держим игрока взаперти.
-		if _forgetting_tutorial_target_god() == "" or CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
+		if _forgetting_tutorial_target_god() == "" or CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
 			_finish_forgetting_tutorial()
 		return
 	if stage != CampaignState.FORGETTING_TUTORIAL_PENDING:
@@ -211,7 +211,7 @@ func _on_dialogue_before_forgetting_finished(_dialogue_id: String) -> void:
 func _on_forgetting_dialogue_finished(_dialogue_id: String) -> void:
 	if CampaignState.forgetting_tutorial_stage != CampaignState.FORGETTING_TUTORIAL_PENDING:
 		return
-	CampaignState.add_currency_amount(CampaignScreen.THOUGHTS_PATH, CampaignState.FORGETTING_TUTORIAL_THOUGHTS)
+	CampaignState.currencies.add_currency_amount(CampaignScreen.THOUGHTS_PATH, CampaignState.FORGETTING_TUTORIAL_THOUGHTS)
 	_screen._roster._refresh_currencies()
 	if CampaignState.tutorial_disabled:
 		_finish_forgetting_tutorial()
@@ -230,9 +230,9 @@ func _forgetting_tutorial_target_god() -> String:
 	var candidates: Array[String] = [CampaignState.forgetting_tutorial_god_path]
 	candidates.append_array(CampaignState.available_gods)
 	for path in candidates:
-		if path == "" or not CampaignState.available_gods.has(path) or CampaignState.is_god_dead(path):
+		if path == "" or not CampaignState.available_gods.has(path) or CampaignState.gods.is_god_dead(path):
 			continue
-		var res := CampaignState.load_character_resource(path)
+		var res := CampaignState.gods.load_character_resource(path)
 		if res != null and res.forgetting_level > 0.0:
 			return path
 	return ""

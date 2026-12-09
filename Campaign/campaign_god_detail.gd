@@ -60,7 +60,7 @@ func _style_god_scrollbar(scroll: ScrollContainer) -> void:
 func _show_god_detail(god_path: String) -> void:
 	_close_god_detail()
 	_screen._current_god_path = god_path
-	_screen._current_god_res = CampaignState.load_character_resource(god_path)
+	_screen._current_god_res = CampaignState.gods.load_character_resource(god_path)
 	if _screen._current_god_res == null:
 		return
 
@@ -591,7 +591,7 @@ func _count_item_equipped_elsewhere(item_path: String) -> int:
 	for god_path in CampaignState.available_gods:
 		if god_path == _screen._current_god_path:
 			continue
-		if CampaignState.get_god_equipment_paths(god_path).has(item_path):
+		if CampaignState.gods.get_god_equipment_paths(god_path).has(item_path):
 			count += 1
 	return count
 
@@ -669,7 +669,7 @@ func _item_info_bbcode(item: ItemResource) -> String:
 	lines.append("[b]%s[/b]" % item.item_name)
 	lines.append(item.get_rarity_name())
 	if item.restricted_god_path != "":
-		var owner_res := CampaignState.load_character_resource(item.restricted_god_path)
+		var owner_res := CampaignState.gods.load_character_resource(item.restricted_god_path)
 		if owner_res != null:
 			lines.append("Только для: %s" % owner_res.unit_name)
 	var bonus_lines := _item_bonus_icon_lines(item)
@@ -693,7 +693,7 @@ func _equip_item(item_path: String) -> void:
 		0: _screen._current_god_res.equipped_weapon = item
 		1: _screen._current_god_res.equipped_armor = item
 		2: _screen._current_god_res.equipped_trinket = item
-	CampaignState.set_god_equipment_path(_screen._current_god_path, _screen._current_slot_type, item_path)
+	CampaignState.gods.set_god_equipment_path(_screen._current_god_path, _screen._current_slot_type, item_path)
 	_close_equip_picker()
 	_refresh_god_detail()
 
@@ -702,7 +702,7 @@ func _unequip_current_slot() -> void:
 		0: _screen._current_god_res.equipped_weapon = null
 		1: _screen._current_god_res.equipped_armor = null
 		2: _screen._current_god_res.equipped_trinket = null
-	CampaignState.set_god_equipment_path(_screen._current_god_path, _screen._current_slot_type, "")
+	CampaignState.gods.set_god_equipment_path(_screen._current_god_path, _screen._current_slot_type, "")
 	_close_equip_picker()
 	_refresh_god_detail()
 

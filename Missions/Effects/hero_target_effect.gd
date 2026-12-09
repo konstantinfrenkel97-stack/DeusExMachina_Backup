@@ -34,7 +34,7 @@ func _resolve_target_paths() -> Array[String]:
 		var path: String = str(hero_path).strip_edges()
 		if path == "" or CombatManager.mission_dead_heroes.has(path):
 			continue
-		if CampaignState.get_god_current_hp(path) <= 0:
+		if CampaignState.gods.get_god_current_hp(path) <= 0:
 			continue
 		alive.append(path)
 	var result: Array[String] = []
@@ -45,7 +45,7 @@ func _resolve_target_paths() -> Array[String]:
 			# Как и legacy target_god/target_god_immediate: достаточно, чтобы бог не был мёртв —
 			# НЕ обязательно быть в mission_heroes (сюжетный бог может получить эффект и вне отряда).
 			var specific_path: String = specific_god.resource_path if specific_god != null else ""
-			if specific_path != "" and not CampaignState.is_god_dead(specific_path):
+			if specific_path != "" and not CampaignState.gods.is_god_dead(specific_path):
 				result.append(specific_path)
 			return result
 		Target.RANDOM:
@@ -79,7 +79,7 @@ func _pick_best_by_stat(candidate_paths: Array[String], stat_name: String) -> St
 	var best_path: String = ""
 	var best_value: int = -1
 	for path in candidate_paths:
-		var res: CharacterResource = CampaignState.load_character_resource(path)
+		var res: CharacterResource = CampaignState.gods.load_character_resource(path)
 		if res == null:
 			continue
 		var value: int = int(res.get(stat_name))

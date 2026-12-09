@@ -236,7 +236,7 @@ func _apply_surrender_forgetting() -> void:
 			continue
 		if hero.source_resource_path == "":
 			continue
-		CampaignState.add_god_forgetting(hero.source_resource_path, 2.0)
+		CampaignState.gods.add_god_forgetting(hero.source_resource_path, 2.0)
 		MissionState.add_hero_forgetting_gained(hero.source_resource_path, 2.0)
 
 ## Диалог подтверждения сдачи (см. GameSettings.confirm_before_surrender).

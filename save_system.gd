@@ -135,7 +135,7 @@ func _collect_state() -> Dictionary:
 
 	# — Кампания: простые поля по списку CampaignState.SAVED_FIELDS + особые —
 	var campaign := CampaignState.saved_fields_to_dict()
-	campaign["currencies"] = CampaignState.collect_currency_amounts()
+	campaign["currencies"] = CampaignState.currencies.collect_currency_amounts()
 	campaign["pages"] = CampaignState.get_pages()
 	campaign["permanent_god_buffs"] = _serialize_permanent_god_buffs(CampaignState.permanent_god_buffs)
 	data["campaign"] = campaign
@@ -157,19 +157,19 @@ func _collect_state() -> Dictionary:
 	data["mission"]["current_mission_path"] = mission_path
 
 	# — Состояние богов (forgetting_level, is_dead) —
-	data["gods"] = CampaignState.collect_god_states(CampaignState.available_gods)
+	data["gods"] = CampaignState.gods.collect_god_states(CampaignState.available_gods)
 
 	return data
 
 
 ## Применяет загруженное состояние к синглтонам и ресурсам.
 func _apply_state(data: Dictionary) -> void:
-	CampaignState.clear_god_states()
-	CampaignState.reset_currency_amounts()
+	CampaignState.gods.clear_god_states()
+	CampaignState.currencies.reset_currency_amounts()
 	# — Кампания —
 	var campaign: Dictionary = data.get("campaign", {})
 	CampaignState.saved_fields_from_dict(campaign)
-	CampaignState.apply_currency_amounts(campaign.get("currencies", {}))
+	CampaignState.currencies.apply_currency_amounts(campaign.get("currencies", {}))
 	CampaignState.set_pages(int(campaign.get("pages", 0)))
 	CampaignState.permanent_god_buffs = _deserialize_permanent_god_buffs(campaign.get("permanent_god_buffs", {}))
 
@@ -198,7 +198,7 @@ func _apply_state(data: Dictionary) -> void:
 
 	# — Восстановление богов —
 	var gods_state: Dictionary = data.get("gods", {})
-	CampaignState.apply_god_states(gods_state)
+	CampaignState.gods.apply_god_states(gods_state)
 
 
 ## Читает и парсит файл сохранения; если основной файл пропал или испорчен — его .bak.

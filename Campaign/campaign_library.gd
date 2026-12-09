@@ -74,7 +74,7 @@ func _show_library_read_window() -> void:
 	], 0)
 
 	var desc := Label.new()
-	desc.text = "Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда." % CampaignState.LIBRARY_READ_FANTASY_BONUS
+	desc.text = "Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда." % CampaignState.spells.LIBRARY_READ_FANTASY_BONUS
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.theme_type_variation = &"Label15"
@@ -87,8 +87,8 @@ func _show_library_read_window() -> void:
 	progress.add_theme_color_override("font_color", Color(0.75, 0.82, 0.95))
 	vb.add_child(progress)
 
-	var thoughts_amount := CampaignState.get_currency_amount(CampaignState.THOUGHTS_PATH)
-	var cost := CampaignState.LIBRARY_READ_COST
+	var thoughts_amount := CampaignState.currencies.get_currency_amount(CampaignState.THOUGHTS_PATH)
+	var cost := CampaignState.spells.LIBRARY_READ_COST
 	var can_afford := thoughts_amount >= cost
 
 	var cost_label := Label.new()
@@ -110,13 +110,13 @@ func _show_library_read_window() -> void:
 	vb.add_child(read_btn)
 
 func _do_read_library_books() -> void:
-	if not CampaignState.read_library_books():
+	if not CampaignState.spells.read_library_books():
 		_show_library_read_window()
 		return
 	_screen._roster._refresh_currencies()
 	_show_library_result(
 		"Ещё один том прочитан!",
-		"Максимальная фантазия увеличена на %d (итого: +%d)." % [CampaignState.LIBRARY_READ_FANTASY_BONUS, CampaignState.library_max_fantasy_bonus]
+		"Максимальная фантазия увеличена на %d (итого: +%d)." % [CampaignState.spells.LIBRARY_READ_FANTASY_BONUS, CampaignState.library_max_fantasy_bonus]
 	)
 
 ## Возвращает пути ко всем заклинаниям (для карточек улучшения) — сканирует res://Spells
@@ -172,7 +172,7 @@ func _show_library_spell_upgrade_window() -> void:
 		var spell := load(path) as SpellResource
 		if spell == null or not SpellUpgradeData.has_upgrades(path):
 			continue
-		var level := CampaignState.get_spell_upgrade_level(path)
+		var level := CampaignState.spells.get_spell_upgrade_level(path)
 		var card := Button.new()
 		card.custom_minimum_size = Vector2(150, 130)
 		card.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -242,8 +242,8 @@ func _show_spell_upgrade_detail(path: String) -> void:
 	title.theme_type_variation = &"Label26"
 	vb.add_child(title)
 
-	var current_level := CampaignState.get_spell_upgrade_level(path)
-	var can_upgrade := CampaignState.can_upgrade_spell(path)
+	var current_level := CampaignState.spells.get_spell_upgrade_level(path)
+	var can_upgrade := CampaignState.spells.can_upgrade_spell(path)
 
 	if not can_upgrade:
 		var maxed_label := Label.new()
@@ -277,10 +277,10 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		arrow_label.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_COLOR)
 		arrow_col.add_child(arrow_label)
 
-		var cost := CampaignState.get_spell_upgrade_next_cost(path)
+		var cost := CampaignState.spells.get_spell_upgrade_next_cost(path)
 		var thoughts_cost: int = int(cost["thoughts"])
 		var essence_path: String = str(cost["essence_path"])
-		var thoughts_amount := CampaignState.get_currency_amount(CampaignState.THOUGHTS_PATH)
+		var thoughts_amount := CampaignState.currencies.get_currency_amount(CampaignState.THOUGHTS_PATH)
 		var cost_label := Label.new()
 		var cost_text := "%d мыслей" % thoughts_cost
 		if next_level == 2:
@@ -372,13 +372,13 @@ func _make_spell_stage_panel(stage_title: String, spell: SpellResource, display:
 	return panel
 
 func _do_upgrade_spell(path: String) -> void:
-	if not CampaignState.upgrade_spell(path):
+	if not CampaignState.spells.upgrade_spell(path):
 		_show_spell_upgrade_detail(path)
 		return
 	_screen._roster._refresh_currencies()
 	var spell := load(path) as SpellResource
 	var spell_name := spell.spell_name if spell != null else "Заклинание"
-	var new_level := CampaignState.get_spell_upgrade_level(path)
+	var new_level := CampaignState.spells.get_spell_upgrade_level(path)
 	_show_library_result(
 		"Сюжет осмыслен!",
 		"«%s» улучшено до уровня %d." % [spell_name, new_level]

@@ -145,7 +145,7 @@ func _build_mission_heroes_row() -> void:
 		var clean_path: String = str(hero_path).strip_edges()
 		if clean_path == "":
 			continue
-		var res := CampaignState.load_character_resource(clean_path)
+		var res := CampaignState.gods.load_character_resource(clean_path)
 		if res == null:
 			continue
 		var hero_box := VBoxContainer.new()
@@ -228,9 +228,9 @@ func _refresh_mission_hero_hp_bars() -> void:
 		var bar := _mission_hp_bars[hero_path_variant] as ProgressBar
 		if bar == null:
 			continue
-		var max_hp := CampaignState.get_god_max_hp(hero_path)
+		var max_hp := CampaignState.gods.get_god_max_hp(hero_path)
 		bar.max_value = maxi(1, max_hp)
-		bar.value = CampaignState.get_god_current_hp(hero_path)
+		bar.value = CampaignState.gods.get_god_current_hp(hero_path)
 
 func _refresh_mission_hero_majesty_bars() -> void:
 	for hero_path_variant in _mission_majesty_bars.keys():
@@ -242,7 +242,7 @@ func _refresh_mission_hero_majesty_bars() -> void:
 		bar.value = MissionState.get_hero_majesty(hero_path)
 
 func _load_face_texture(path: String) -> Texture2D:
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res != null and res.face_sprite.strip_edges() != "" and ResourceLoader.exists(res.face_sprite):
 		return load(res.face_sprite) as Texture2D
 	if res != null and res.sprite_path.strip_edges() != "" and ResourceLoader.exists(res.sprite_path):
@@ -645,7 +645,7 @@ func _apply_outcome_mission_effects(outcome) -> void:
 		CombatManager.battle.fantasy_delta += fantasy_delta
 	var thoughts_delta: int = int(_res_prop(outcome, "thoughts_delta", 0))
 	if thoughts_delta != 0:
-		CampaignState.add_currency_amount(CampaignState.THOUGHTS_PATH, thoughts_delta)
+		CampaignState.currencies.add_currency_amount(CampaignState.THOUGHTS_PATH, thoughts_delta)
 	var max_fantasy_bonus_delta: int = int(_res_prop(outcome, "max_fantasy_bonus_delta", 0))
 	if max_fantasy_bonus_delta != 0:
 		CampaignState.library_max_fantasy_bonus = maxi(0, CampaignState.library_max_fantasy_bonus + max_fantasy_bonus_delta)
@@ -677,11 +677,11 @@ func _apply_outcome_mission_effects(outcome) -> void:
 	if ha_hp_delta != 0:
 		var ha_path_2: String = _hero_with_highest_armor()
 		if ha_path_2 != "":
-			var ha_max_hp: int = CampaignState.get_god_max_hp(ha_path_2)
+			var ha_max_hp: int = CampaignState.gods.get_god_max_hp(ha_path_2)
 			var ha_hp_amount: int = int(round(float(ha_max_hp) * float(ha_hp_delta) / 100.0))
 			if ha_hp_amount == 0:
 				ha_hp_amount = 1 if ha_hp_delta > 0 else -1
-			CampaignState.set_god_current_hp(ha_path_2, CampaignState.get_god_current_hp(ha_path_2) + ha_hp_amount, ha_max_hp)
+			CampaignState.gods.set_god_current_hp(ha_path_2, CampaignState.gods.get_god_current_hp(ha_path_2) + ha_hp_amount, ha_max_hp)
 	var fantasy_regen_bonus: int = int(_res_prop(outcome, "mission_fantasy_regen_per_turn_bonus", 0))
 	if fantasy_regen_bonus != 0:
 		CombatManager.mission_fantasy_regen_per_turn += fantasy_regen_bonus
@@ -709,25 +709,25 @@ func _apply_outcome_mission_effects(outcome) -> void:
 		var nemesis_buff_value: int = int(nemesis_stat_entry.value) if nemesis_stat_entry != null else 0
 		var nemesis_buff_duration: int = int(nemesis_stat_entry.duration) if nemesis_stat_entry != null else -1
 		for target_path in nemesis_targets:
-			CampaignState.add_pending_nemesis_buff(nemesis_location_id, target_path, nemesis_majesty, nemesis_buff_stat, nemesis_buff_value, nemesis_buff_duration)
+			CampaignState.nemeses.add_pending_nemesis_buff(nemesis_location_id, target_path, nemesis_majesty, nemesis_buff_stat, nemesis_buff_value, nemesis_buff_duration)
 			for extra_value in nemesis_extra_stats:
 				var extra := extra_value as BuffEntry
 				if extra != null:
-					CampaignState.add_pending_nemesis_buff(nemesis_location_id, target_path, 0, int(extra.stat), int(extra.value), int(extra.duration))
+					CampaignState.nemeses.add_pending_nemesis_buff(nemesis_location_id, target_path, 0, int(extra.stat), int(extra.value), int(extra.duration))
 	var nemesis_enemy_hp_pct: int = int(_res_prop(outcome, "nemesis_enemy_hp_percent", 0))
 	var nemesis_others_hp_pct: int = int(_res_prop(outcome, "nemesis_others_hp_percent", 0))
 	var nemesis_voodoo_curse: bool = bool(_res_prop(outcome, "nemesis_voodoo_curse_random", false))
 	if nemesis_location_id != "":
 		if nemesis_enemy_hp_pct != 0:
-			CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "nemesis_hp_percent", nemesis_enemy_hp_pct)
+			CampaignState.nemeses.add_pending_nemesis_enemy_effect(nemesis_location_id, "nemesis_hp_percent", nemesis_enemy_hp_pct)
 		if nemesis_others_hp_pct != 0:
-			CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "others_hp_percent", nemesis_others_hp_pct)
+			CampaignState.nemeses.add_pending_nemesis_enemy_effect(nemesis_location_id, "others_hp_percent", nemesis_others_hp_pct)
 		if nemesis_voodoo_curse:
-			CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "voodoo_curse_random_except_nemesis")
+			CampaignState.nemeses.add_pending_nemesis_enemy_effect(nemesis_location_id, "voodoo_curse_random_except_nemesis")
 		for enemy_buff_value in _array_prop(outcome, "nemesis_enemy_buffs"):
 			var enemy_buff := enemy_buff_value as BuffEntry
 			if enemy_buff != null and enemy_buff.value != 0:
-				CampaignState.add_pending_nemesis_enemy_effect(nemesis_location_id, "nemesis_stat", enemy_buff.value, {"stat": int(enemy_buff.stat), "duration": int(enemy_buff.duration)})
+				CampaignState.nemeses.add_pending_nemesis_enemy_effect(nemesis_location_id, "nemesis_stat", enemy_buff.value, {"stat": int(enemy_buff.stat), "duration": int(enemy_buff.duration)})
 	_apply_rest_counter_effects(outcome)
 
 ## Счётчик отдыха (см. MissionOutcome — поля rest_counter_*). Порядок важен: сперва
@@ -765,9 +765,9 @@ func _hero_with_highest_armor() -> String:
 	var best_armor: int = -1
 	for hero_path_value in MissionState.selected_heroes:
 		var hero_path: String = str(hero_path_value).strip_edges()
-		if hero_path == "" or CampaignState.is_god_dead(hero_path):
+		if hero_path == "" or CampaignState.gods.is_god_dead(hero_path):
 			continue
-		var res: CharacterResource = CampaignState.load_character_resource(hero_path)
+		var res: CharacterResource = CampaignState.gods.load_character_resource(hero_path)
 		if res == null:
 			continue
 		if res.armor > best_armor:
@@ -781,9 +781,9 @@ func _hero_with_highest_armor() -> String:
 func _apply_forgetting_to_mission_heroes(amount: float) -> void:
 	for hero_path in MissionState.selected_heroes:
 		var clean_path: String = str(hero_path).strip_edges()
-		if clean_path == "" or CampaignState.is_god_dead(clean_path):
+		if clean_path == "" or CampaignState.gods.is_god_dead(clean_path):
 			continue
-		CampaignState.add_god_forgetting(clean_path, amount)
+		CampaignState.gods.add_god_forgetting(clean_path, amount)
 		MissionState.add_hero_forgetting_gained(clean_path, amount)
 
 func _launch_battle(battle, outcome = null) -> void:
@@ -805,7 +805,7 @@ func _arm_post_battle_effects(outcome) -> void:
 		for hero_path_value in CombatManager.battle.heroes:
 			var hero_path: String = str(hero_path_value).strip_edges()
 			if hero_path != "":
-				CombatManager.battle.hero_hp_snapshot[hero_path] = CampaignState.get_god_current_hp(hero_path)
+				CombatManager.battle.hero_hp_snapshot[hero_path] = CampaignState.gods.get_god_current_hp(hero_path)
 
 func _prepare_direct_battle(battle) -> void:
 	CombatManager.battle.heroes = ["", "", "", ""]
@@ -848,9 +848,9 @@ func _apply_mission_end_forgetting() -> void:
 		return
 	for hero_path in MissionState.selected_heroes:
 		var clean_path: String = str(hero_path).strip_edges()
-		if clean_path == "" or CampaignState.is_god_dead(clean_path) or CombatManager.mission_dead_heroes.has(clean_path):
+		if clean_path == "" or CampaignState.gods.is_god_dead(clean_path) or CombatManager.mission_dead_heroes.has(clean_path):
 			continue
-		CampaignState.add_god_forgetting(clean_path, MISSION_FORGETTING)
+		CampaignState.gods.add_god_forgetting(clean_path, MISSION_FORGETTING)
 		MissionState.add_hero_forgetting_gained(clean_path, MISSION_FORGETTING)
 
 func _prepare_legacy_direct_battle(formation) -> void:
@@ -1100,7 +1100,7 @@ func _populate_mission_stats_summary(content: VBoxContainer) -> void:
 		_add_hero_stats_row(content, hero_path, int(entry.get("dealt", 0)), int(entry.get("taken", 0)), int(entry.get("healed", 0)), max_dealt, max_taken, max_healed, float(entry.get("forgetting", 0.0)))
 
 func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, taken: int, healed: int, max_dealt: int, max_taken: int, max_healed: int, forgetting_gained: float = 0.0) -> void:
-	var god := CampaignState.load_character_resource(hero_path)
+	var god := CampaignState.gods.load_character_resource(hero_path)
 
 	var row := HBoxContainer.new()
 	row.theme_type_variation = &"HBox14"
@@ -1294,7 +1294,7 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 		var item_count: int = int(item_counts[item_path])
 		_add_reward_row(content, item, item_count, item_count > 1)
 	for god_path in god_paths:
-		var god := CampaignState.load_character_resource(god_path)
+		var god := CampaignState.gods.load_character_resource(god_path)
 		_add_reward_row(content, god, 1, false)
 
 func _add_reward_row(content: VBoxContainer, resource: Resource, amount: int, show_amount: bool, title: String = "") -> void:

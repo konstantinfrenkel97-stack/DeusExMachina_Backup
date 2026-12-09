@@ -37,7 +37,7 @@ func _build_currency_bar(parent: Node) -> void:
 		amt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		amt.theme_type_variation = &"Label20"
 		if res:
-			amt.text = str(CampaignState.get_currency_amount(path))
+			amt.text = str(CampaignState.currencies.get_currency_amount(path))
 			amt.tooltip_text = res.name
 		else:
 			amt.text = "0"
@@ -53,7 +53,7 @@ func _refresh_currencies() -> void:
 			break
 		var res = load(CampaignScreen._CURRENCY_PATHS[i])
 		if res:
-			_screen._currency_amount_labels[i].text = str(CampaignState.get_currency_amount(CampaignScreen._CURRENCY_PATHS[i]))
+			_screen._currency_amount_labels[i].text = str(CampaignState.currencies.get_currency_amount(CampaignScreen._CURRENCY_PATHS[i]))
 	_refresh_pages()
 
 func _add_myth_face_to_currency_bar(parent: Node) -> void:
@@ -148,24 +148,18 @@ func _build_god_roster(parent: Node) -> void:
 	_screen._roster_grid = GridContainer.new()
 	_screen._roster_grid.z_index = CampaignScreen.ROSTER_Z_INDEX
 	_screen._roster_grid.columns = CampaignScreen.ROSTER_COLUMNS
-	_screen._roster_grid.add_theme_constant_override("h_separation", 8)
+	# 16 слотов по 72 px с зазором 5 px = 1227 px — помещаются в ширину окна 1280 (за вычетом полей).
+	_screen._roster_grid.add_theme_constant_override("h_separation", 5)
 	_screen._roster_grid.add_theme_constant_override("v_separation", 8)
 
-	# Ряд: портреты богов + кнопка «Артефакты» справа от них.
+	# Ряд портретов богов. Кнопка «Артефакты» раньше стояла справа от них, но 16 слотов
+	# занимают всю ширину окна, и она уезжала за правый край — теперь она в нижней
+	# панели (_build_artifacts_button, вызывается из CampaignMap).
 	var roster_row := HBoxContainer.new()
 	roster_row.z_index = CampaignScreen.ROSTER_Z_INDEX
 	roster_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	roster_row.theme_type_variation = &"HBox16"
 	roster_row.add_child(_screen._roster_grid)
-	var artifacts_btn := Button.new()
-	artifacts_btn.text = "Артефакты"
-	artifacts_btn.custom_minimum_size = Vector2(160, 64)
-	artifacts_btn.theme_type_variation = &"Button18"
-	artifacts_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	artifacts_btn.pressed.connect(func():
-		if not _screen._story._campaign_ui_blocked():
-			_screen._tabs._select_tab(CampaignScreen.TAB_TREASURY))
-	roster_row.add_child(artifacts_btn)
 	box.add_child(roster_row)
 
 	var total := CampaignScreen.ROSTER_COLUMNS * CampaignScreen.ROSTER_ROWS
@@ -181,6 +175,19 @@ func _build_god_roster(parent: Node) -> void:
 		slot.swap_requested.connect(_on_roster_swap)
 		_screen._roster_slots.append(slot)
 		_screen._roster_grid.add_child(slot)
+
+## Кнопка «Артефакты» (вкладка сокровищницы) — в нижней панели кампании.
+func _build_artifacts_button(parent: Node) -> void:
+	var artifacts_btn := Button.new()
+	artifacts_btn.name = "ArtifactsButton"
+	artifacts_btn.text = "Артефакты"
+	artifacts_btn.custom_minimum_size = Vector2(160, 64)
+	artifacts_btn.theme_type_variation = &"Button18"
+	artifacts_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	artifacts_btn.pressed.connect(func():
+		if not _screen._story._campaign_ui_blocked():
+			_screen._tabs._select_tab(CampaignScreen.TAB_TREASURY))
+	parent.add_child(artifacts_btn)
 
 ## Синхронизирует расположение с CampaignState.available_gods:
 ## убирает пропавших богов, добавляет новых в первые свободные квадраты.

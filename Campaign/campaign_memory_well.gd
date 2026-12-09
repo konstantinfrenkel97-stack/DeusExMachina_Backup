@@ -163,9 +163,9 @@ func _refresh_memory_well_window() -> void:
 	if _screen._memory_well_selected_god_path == "":
 		info_label.text = "Бог не выбран"
 	else:
-		var res := CampaignState.load_character_resource(_screen._memory_well_selected_god_path)
-		var cur_hp := CampaignState.get_god_current_hp(_screen._memory_well_selected_god_path)
-		var max_hp := CampaignState.get_god_max_hp(_screen._memory_well_selected_god_path)
+		var res := CampaignState.gods.load_character_resource(_screen._memory_well_selected_god_path)
+		var cur_hp := CampaignState.gods.get_god_current_hp(_screen._memory_well_selected_god_path)
+		var max_hp := CampaignState.gods.get_god_max_hp(_screen._memory_well_selected_god_path)
 		var forgetting: float = res.forgetting_level if res != null else 0.0
 		info_label.text = "%s — Здоровье: %d / %d, Забвение: %.1f / 5.0" % [
 			res.unit_name if res != null else "?", cur_hp, max_hp, forgetting
@@ -230,7 +230,7 @@ func _make_memory_well_god_card(path: String) -> Control:
 	vb.theme_type_variation = &"VBox6"
 	panel.add_child(vb)
 
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	var display_name := "Без имени"
 	if res != null and res.unit_name != "":
 		display_name = res.unit_name
@@ -245,7 +245,7 @@ func _make_memory_well_god_card(path: String) -> Control:
 	vb.add_child(lbl)
 
 	var hp_lbl := Label.new()
-	hp_lbl.text = "HP: %d / %d" % [CampaignState.get_god_current_hp(path), CampaignState.get_god_max_hp(path)]
+	hp_lbl.text = "HP: %d / %d" % [CampaignState.gods.get_god_current_hp(path), CampaignState.gods.get_god_max_hp(path)]
 	hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hp_lbl.theme_type_variation = &"Label13"
 	vb.add_child(hp_lbl)
@@ -275,19 +275,19 @@ func _memory_well_forget_pain_error() -> String:
 		return "Сначала снимите забвение: «Вспомнить прошлое»"
 	if _screen._memory_well_selected_god_path == "":
 		return "Выберите бога"
-	if CampaignState.get_god_current_hp(_screen._memory_well_selected_god_path) >= CampaignState.get_god_max_hp(_screen._memory_well_selected_god_path):
+	if CampaignState.gods.get_god_current_hp(_screen._memory_well_selected_god_path) >= CampaignState.gods.get_god_max_hp(_screen._memory_well_selected_god_path):
 		return "Здоровье уже полное"
-	if CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
+	if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
 		return "Недостаточно мыслей"
 	return ""
 
 func _memory_well_remember_past_error() -> String:
 	if _screen._memory_well_selected_god_path == "":
 		return "Выберите бога"
-	var res := CampaignState.load_character_resource(_screen._memory_well_selected_god_path)
+	var res := CampaignState.gods.load_character_resource(_screen._memory_well_selected_god_path)
 	if res == null or res.forgetting_level <= 0.0:
 		return "Нет забвения, снимать нечего"
-	if CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
+	if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
 		return "Недостаточно мыслей"
 	return ""
 
@@ -295,9 +295,9 @@ func _memory_well_remember_past_error() -> String:
 func _memory_well_forget_pain() -> void:
 	if _memory_well_forget_pain_error() != "":
 		return
-	if not CampaignState.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.MEMORY_WELL_COST}):
+	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.MEMORY_WELL_COST}):
 		return
-	CampaignState.set_god_current_hp(_screen._memory_well_selected_god_path, CampaignState.get_god_max_hp(_screen._memory_well_selected_god_path))
+	CampaignState.gods.set_god_current_hp(_screen._memory_well_selected_god_path, CampaignState.gods.get_god_max_hp(_screen._memory_well_selected_god_path))
 	_screen._roster._refresh_currencies()
 	_refresh_memory_well_window()
 
@@ -305,9 +305,9 @@ func _memory_well_forget_pain() -> void:
 func _memory_well_remember_past() -> void:
 	if _memory_well_remember_past_error() != "":
 		return
-	if not CampaignState.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.MEMORY_WELL_COST}):
+	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.MEMORY_WELL_COST}):
 		return
-	CampaignState.add_god_forgetting(_screen._memory_well_selected_god_path, -1.0)
+	CampaignState.gods.add_god_forgetting(_screen._memory_well_selected_god_path, -1.0)
 	_screen._roster._refresh_currencies()
 	if _forgetting_tutorial_active():
 		_screen._story._finish_forgetting_tutorial()

@@ -1,6 +1,6 @@
 extends Node
 ## К1–К2. Настоящий экран кампании после первой пройденной миссии: каждый бог отряда
-## получил 0,5 забвения (CampaignState.add_god_forgetting — тот же вызов, что и в конце миссии).
+## получил 0,5 забвения (CampaignState.gods.add_god_forgetting — тот же вызов, что и в конце миссии).
 ## Диалог Лены и Мифа пролистывается настоящими кликами мыши, подсказка закрывается
 ## кнопкой «Понятно» (клик мышью). Дальше проверяем:
 ##  - мигает только Колодец памяти; клик по другой комнате (Ворота, Сад) ничего не открывает;
@@ -24,7 +24,7 @@ func _run():
 	CampaignState.ask_a_god_hint_shown = true
 	CampaignState.opened_locations.append("Топь")
 	# конец первой пройденной миссии: +0,5 забвения каждому богу отряда (MISSION_FORGETTING)
-	for g in gods: CampaignState.add_god_forgetting(g, 0.5)
+	for g in gods: CampaignState.gods.add_god_forgetting(g, 0.5)
 	print("stage после миссии: ", CampaignState.forgetting_tutorial_stage)
 	get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")
 	await _frames(40)
@@ -92,7 +92,7 @@ func _run():
 			if act == null: _f("нет кнопки действия «Вспомнить прошлое»")
 			else:
 				await _click(act.get_global_rect().get_center()); await _frames(10)
-				var lvl: float = CampaignState.load_character_resource(CampaignState.forgetting_tutorial_god_path).forgetting_level
+				var lvl: float = CampaignState.gods.load_character_resource(CampaignState.forgetting_tutorial_god_path).forgetting_level
 				print("после «Вспомнить прошлое»: stage=%d забвение=%.1f" % [CampaignState.forgetting_tutorial_stage, lvl])
 				if CampaignState.forgetting_tutorial_stage != CampaignState.FORGETTING_TUTORIAL_DONE: _f("обучение не завершилось")
 				if lvl > 0.0: _f("забвение не снято")

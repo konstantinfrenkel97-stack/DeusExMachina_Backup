@@ -52,18 +52,18 @@ func apply() -> void:
 
 
 func _apply_immediate(path: String) -> void:
-	if CampaignState.is_god_dead(path):
+	if CampaignState.gods.is_god_dead(path):
 		return
-	var max_hp: int = CampaignState.get_god_max_hp(path)
+	var max_hp: int = CampaignState.gods.get_god_max_hp(path)
 	var effective_percent: int = percent_delta
-	if heal_item_bonus and CampaignState.god_has_item_effect(path, "stone_face_bonus_heal"):
+	if heal_item_bonus and CampaignState.gods.god_has_item_effect(path, "stone_face_bonus_heal"):
 		effective_percent += 2
 	var amount: int = int(round(float(max_hp) * float(effective_percent) / 100.0)) + flat_delta
 	if amount == 0 and effective_percent != 0:
 		amount = 1 if effective_percent > 0 else -1
 	if amount == 0:
 		return
-	CampaignState.set_god_current_hp(path, CampaignState.get_god_current_hp(path) + amount, max_hp)
+	CampaignState.gods.set_god_current_hp(path, CampaignState.gods.get_god_current_hp(path) + amount, max_hp)
 
 
 func describe() -> Array[Dictionary]:

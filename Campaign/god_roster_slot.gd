@@ -87,7 +87,7 @@ func set_god(path: String) -> void:
 		_dialogue_button.visible = false
 		_hp_bar.visible = false
 		return
-	var res := CampaignState.load_character_resource(path)
+	var res := CampaignState.gods.load_character_resource(path)
 	if res == null:
 		_portrait.texture = null
 		_dialogue_button.visible = false
@@ -119,12 +119,12 @@ func _process(delta: float) -> void:
 ## 1) подсказка сходить поговорить с богом после того, как вылетела подсказка
 ##    "поговорите с одним из богов" (CampaignState.ask_a_god_hint_shown), пока ни одна
 ##    дверь ещё не открыта — гаснет, как только открывается первая дверь;
-## 2) у бога есть непрочитанный вариант диалога (CampaignState.has_unread_dialogue) —
+## 2) у бога есть непрочитанный вариант диалога (CampaignState.gods.has_unread_dialogue) —
 ##    гаснет, как только все доступные варианты прочитаны, и включается заново, если
 ##    появляется новый непрочитанный (например открылось новое условие).
 func _update_dialogue_blink() -> void:
 	var tutorial_blink: bool = CampaignState.ask_a_god_hint_shown and CampaignState.opened_locations.is_empty()
-	var unread_blink: bool = god_path != "" and CampaignState.has_unread_dialogue(god_path)
+	var unread_blink: bool = god_path != "" and CampaignState.gods.has_unread_dialogue(god_path)
 	# До стартовой битвы разговоры заперты (CampaignStory._before_first_battle_blocks) — не зовём к ним.
 	var should_blink: bool = god_path != "" and CampaignState.first_battle_completed and (tutorial_blink or unread_blink)
 	if should_blink and _dialogue_blink_tween == null:
@@ -156,9 +156,9 @@ func _make_hp_bar() -> ProgressBar:
 func _refresh_hp_bar() -> void:
 	if _hp_bar == null or god_path == "":
 		return
-	var max_hp := CampaignState.get_god_max_hp(god_path)
+	var max_hp := CampaignState.gods.get_god_max_hp(god_path)
 	_hp_bar.max_value = maxi(1, max_hp)
-	_hp_bar.value = CampaignState.get_god_current_hp(god_path)
+	_hp_bar.value = CampaignState.gods.get_god_current_hp(god_path)
 	_hp_bar.visible = _portrait.texture != null
 
 func _gui_input(event: InputEvent) -> void:

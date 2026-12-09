@@ -91,8 +91,8 @@ func _bars_ok(ms: Node, where: String) -> bool:
 	var ok := true
 	for p in ms._mission_hp_bars:
 		var bar: ProgressBar = ms._mission_hp_bars[p]
-		var want_max := maxi(1, CampaignState.get_god_max_hp(p))
-		var want := CampaignState.get_god_current_hp(p)
+		var want_max := maxi(1, CampaignState.gods.get_god_max_hp(p))
+		var want := CampaignState.gods.get_god_current_hp(p)
 		if int(bar.max_value) != want_max or int(bar.value) != want:
 			_f("%s: HP %s — полоска %d/%d, в кампании %d/%d" % [where, p.get_file(), int(bar.value), int(bar.max_value), want, want_max]); ok = false
 	for p in ms._mission_majesty_bars:
@@ -104,7 +104,7 @@ func _bars_ok(ms: Node, where: String) -> bool:
 func _truth() -> String:
 	var parts := []
 	for p in SQUAD:
-		parts.append("%d/%d/%d" % [CampaignState.get_god_current_hp(p), CampaignState.get_god_max_hp(p), MissionState.get_hero_majesty(p)])
+		parts.append("%d/%d/%d" % [CampaignState.gods.get_god_current_hp(p), CampaignState.gods.get_god_max_hp(p), MissionState.get_hero_majesty(p)])
 	return ",".join(parts)
 
 func _mission_part() -> void:
@@ -139,8 +139,8 @@ func _mission_part() -> void:
 				if choice_i >= buttons.size() or buttons[choice_i].disabled: break
 				# Пусть отряд будет ранен — тогда видно и лечение.
 				for p in SQUAD:
-					var half := maxi(1, CampaignState.get_god_max_hp(p) / 2)
-					CampaignState.update_god_state(p, func(s: GodState): s.current_hp = half)
+					var half := maxi(1, CampaignState.gods.get_god_max_hp(p) / 2)
+					CampaignState.gods.update_god_state(p, func(s: GodState): s.current_hp = half)
 				await _frames(2)
 				var before := _truth()
 				var btn: Button = buttons[choice_i]
@@ -175,7 +175,7 @@ func _mission_part() -> void:
 		if ms != null: break
 	if ms == null: _f("ни одна сцена миссии не открылась"); return
 	var thor := SQUAD[0]
-	CampaignState.update_god_state(thor, func(s: GodState): s.current_hp = 7)
+	CampaignState.gods.update_god_state(thor, func(s: GodState): s.current_hp = 7)
 	MissionState.set_hero_majesty(SQUAD[1], 55)
 	CampaignState.add_permanent_god_max_hp_bonus(SQUAD[2], 5)
 	await _frames(2)
