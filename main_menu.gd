@@ -66,7 +66,7 @@ func _add_build_info_label() -> void:
 	var label := Label.new()
 	label.text = BuildInfo.label_text()
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", 13)
+	label.theme_type_variation = &"Label13"
 	label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.55))
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
 	label.add_theme_constant_override("outline_size", 3)

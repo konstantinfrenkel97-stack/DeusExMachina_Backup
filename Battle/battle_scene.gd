@@ -113,8 +113,7 @@ var _ability_actions_row: HBoxContainer
 var _combat_log_lines: Array[String] = []
 var _combat_log_collapsed: bool = true
 var _combat_log_toggle_button: Button = null
-var _help_overlay: Control = null
-var _help_showing_topic: bool = false
+var _help_overlay: HelpWindow = null
 
 # Позиционные марки вынесены в battle_marks.gd (класс BattleMarks).
 # Состояние и логика доступны через объект `marks` (инициализируется в _ready()).

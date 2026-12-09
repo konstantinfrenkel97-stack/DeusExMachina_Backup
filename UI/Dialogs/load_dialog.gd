@@ -48,7 +48,7 @@ func _fill() -> void:
 	for slot_info in slots:
 		var slot_name: String = slot_info["slot"]
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
+		row.theme_type_variation = &"HBox10"
 		var info_btn := _slot_button("«%s»\n%s | Богов: %d" % [slot_name, slot_info["timestamp"], slot_info["gods_count"]], Vector2(320, 50))
 		info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var load_btn := _slot_button("Загрузить", Vector2(110, 50))

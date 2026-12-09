@@ -17,12 +17,12 @@ func _build_currency_bar(parent: Node) -> void:
 	_screen._currency_amount_labels.clear()
 	var bar := HBoxContainer.new()
 	bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	bar.add_theme_constant_override("separation", 22)
+	bar.theme_type_variation = &"HBox22"
 	parent.add_child(bar)
 	for path in CampaignScreen._CURRENCY_PATHS:
 		var res = load(path)
 		var pair := HBoxContainer.new()
-		pair.add_theme_constant_override("separation", 6)
+		pair.theme_type_variation = &"HBox6"
 		var icon := TextureRect.new()
 		# Иконки эссенций обрезаны почти впритык к рисунку (без полей), а иконка мыслей —
 		# нет, поэтому в общем боксе одинакового размера эссенции выглядели бы крупнее.
@@ -35,7 +35,7 @@ func _build_currency_bar(parent: Node) -> void:
 		pair.add_child(icon)
 		var amt := Label.new()
 		amt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		amt.add_theme_font_size_override("font_size", 20)
+		amt.theme_type_variation = &"Label20"
 		if res:
 			amt.text = str(CampaignState.get_currency_amount(path))
 			amt.tooltip_text = res.name
@@ -140,7 +140,7 @@ func _build_god_roster(parent: Node) -> void:
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.size_flags_vertical = Control.SIZE_SHRINK_END
-	box.add_theme_constant_override("separation", 6)
+	box.theme_type_variation = &"VBox6"
 	box.z_index = CampaignScreen.ROSTER_Z_INDEX
 	parent.add_child(box)
 
@@ -155,12 +155,12 @@ func _build_god_roster(parent: Node) -> void:
 	var roster_row := HBoxContainer.new()
 	roster_row.z_index = CampaignScreen.ROSTER_Z_INDEX
 	roster_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	roster_row.add_theme_constant_override("separation", 16)
+	roster_row.theme_type_variation = &"HBox16"
 	roster_row.add_child(_screen._roster_grid)
 	var artifacts_btn := Button.new()
 	artifacts_btn.text = "Артефакты"
 	artifacts_btn.custom_minimum_size = Vector2(160, 64)
-	artifacts_btn.add_theme_font_size_override("font_size", 18)
+	artifacts_btn.theme_type_variation = &"Button18"
 	artifacts_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	artifacts_btn.pressed.connect(func():
 		if not _screen._story._campaign_ui_blocked():

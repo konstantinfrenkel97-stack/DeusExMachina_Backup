@@ -140,7 +140,7 @@ func _build_mission_list() -> void:
 		var empty_label := Label.new()
 		empty_label.text = "Нет доступных миссий"
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_label.add_theme_font_size_override("font_size", 22)
+		empty_label.theme_type_variation = &"Label22"
 		empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(empty_label)
 		return
@@ -186,7 +186,7 @@ func _make_mission_button(path: String) -> Button:
 	button.focus_mode = Control.FOCUS_NONE
 	button.text = _get_mission_button_text(path)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.add_theme_font_size_override("font_size", 20)
+	button.theme_type_variation = &"Button20"
 	button.pressed.connect(_load_and_open_mission.bind(path))
 	return button
 

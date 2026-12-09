@@ -46,13 +46,13 @@ func _ready() -> void:
 	panel.add_child(margin)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 14)
+	vbox.theme_type_variation = &"VBox14"
 	margin.add_child(vbox)
 
 	var title := Label.new()
 	title.text = "Настройки"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 28)
+	title.theme_type_variation = &"Label28"
 	vbox.add_child(title)
 
 	var tabs := TabContainer.new()
@@ -87,14 +87,14 @@ func _ready() -> void:
 	_add_checkbox_row(game_tab, "Показывать обучающие подсказки", GameSettings.tutorial_hints_enabled, GameSettings.set_tutorial_hints_enabled)
 
 	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 12)
+	buttons.theme_type_variation = &"HBox12"
 	vbox.add_child(buttons)
 
 	var reset_btn := Button.new()
 	reset_btn.text = "По умолчанию"
 	reset_btn.custom_minimum_size = Vector2(0, 48)
 	reset_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	reset_btn.add_theme_font_size_override("font_size", 20)
+	reset_btn.theme_type_variation = &"Button20"
 	reset_btn.pressed.connect(_on_reset_pressed)
 	buttons.add_child(reset_btn)
 
@@ -102,7 +102,7 @@ func _ready() -> void:
 	close_btn.text = "Закрыть"
 	close_btn.custom_minimum_size = Vector2(0, 48)
 	close_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	close_btn.add_theme_font_size_override("font_size", 20)
+	close_btn.theme_type_variation = &"Button20"
 	close_btn.pressed.connect(func(): close_requested.emit())
 	buttons.add_child(close_btn)
 
@@ -119,7 +119,7 @@ func _on_reset_pressed() -> void:
 func _add_tab(tabs: TabContainer, title: String) -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.name = title
-	box.add_theme_constant_override("separation", 14)
+	box.theme_type_variation = &"VBox14"
 	var margin := MarginContainer.new()
 	margin.name = title
 	margin.add_theme_constant_override("margin_top", 14)
@@ -152,14 +152,14 @@ func _add_section_label(vbox: VBoxContainer, text: String) -> void:
 	vbox.add_child(sep)
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", 18)
+	label.theme_type_variation = &"Label18"
 	label.add_theme_color_override("font_color", Color(0.75, 0.82, 0.95))
 	vbox.add_child(label)
 
 
 func _add_slider_row(vbox: VBoxContainer, label_text: String, initial: float, on_change: Callable) -> HSlider:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var label := Label.new()
@@ -190,7 +190,7 @@ func _add_slider_row(vbox: VBoxContainer, label_text: String, initial: float, on
 
 func _add_checkbox_row(vbox: VBoxContainer, label_text: String, initial: bool, on_change: Callable) -> CheckBox:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var check := CheckBox.new()
@@ -207,7 +207,7 @@ func _add_checkbox_row(vbox: VBoxContainer, label_text: String, initial: bool, o
 
 func _add_battle_speed_row(vbox: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var label := Label.new()
@@ -235,7 +235,7 @@ func _add_battle_speed_row(vbox: VBoxContainer) -> void:
 ## только на ОБЫЧНЫЕ повторные применения.
 func _add_voice_line_frequency_row(vbox: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var label := Label.new()
@@ -258,7 +258,7 @@ func _add_voice_line_frequency_row(vbox: VBoxContainer) -> void:
 ## Размер окна (только в оконном режиме): показываются только размеры, влезающие в экран.
 func _add_window_size_row(vbox: VBoxContainer) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var label := Label.new()
@@ -291,7 +291,7 @@ func _update_window_size_row_state() -> void:
 
 func _add_max_fps_row(vbox: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var label := Label.new()
@@ -320,7 +320,7 @@ func _add_language_row(vbox: VBoxContainer) -> void:
 	if available.size() < 2:
 		return
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.theme_type_variation = &"HBox12"
 	vbox.add_child(row)
 
 	var label := Label.new()

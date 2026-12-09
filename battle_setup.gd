@@ -208,7 +208,7 @@ func _build_ui() -> void:
 	back_button.position = Vector2(42, 4)
 	back_button.size = Vector2(150, 38)
 	_apply_setup_button_style(back_button)
-	back_button.add_theme_font_size_override("font_size", 15)
+	back_button.theme_type_variation = &"Button15"
 	back_button.pressed.connect(_on_back_pressed)
 	add_child(back_button)
 	_status_label = Label.new()
@@ -226,7 +226,7 @@ func _build_ui() -> void:
 	_start_button.position = Vector2(1054, 4)
 	_start_button.size = Vector2(170, 38)
 	_apply_setup_button_style(_start_button)
-	_start_button.add_theme_font_size_override("font_size", 15)
+	_start_button.theme_type_variation = &"Button15"
 	_start_button.pressed.connect(_on_start_battle_pressed)
 	add_child(_start_button)
 	_build_character_info_panel()

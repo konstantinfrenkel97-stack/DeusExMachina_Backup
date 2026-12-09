@@ -57,7 +57,7 @@ func _build_campaign_room_hit_layer() -> void:
 	_screen._campaign_hover_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_screen._campaign_hover_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_screen._campaign_hover_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_screen._campaign_hover_label.add_theme_font_size_override("font_size", 24)
+	_screen._campaign_hover_label.theme_type_variation = &"Label24"
 	_screen._campaign_hover_label.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_COLOR)
 	_screen._campaign_hover_label_panel.add_child(_screen._campaign_hover_label)
 	_layout_campaign_map.call_deferred()
@@ -92,7 +92,7 @@ func _build_campaign_bottom_bar() -> void:
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 28)
+	row.theme_type_variation = &"HBox28"
 	margin.add_child(row)
 
 	_screen._roster._build_currency_bar(row)
@@ -105,20 +105,20 @@ func _build_campaign_bottom_bar() -> void:
 	var pages_box := HBoxContainer.new()
 	pages_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pages_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	pages_box.add_theme_constant_override("separation", 8)
+	pages_box.theme_type_variation = &"HBox8"
 	row.add_child(pages_box)
 
 	var pages_title := Label.new()
 	pages_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pages_title.text = "Страницы"
 	pages_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pages_title.add_theme_font_size_override("font_size", 22)
+	pages_title.theme_type_variation = &"Label22"
 	pages_box.add_child(pages_title)
 
 	_screen._campaign_pages_label = Label.new()
 	_screen._campaign_pages_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_screen._campaign_pages_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_screen._campaign_pages_label.add_theme_font_size_override("font_size", 22)
+	_screen._campaign_pages_label.theme_type_variation = &"Label22"
 	pages_box.add_child(_screen._campaign_pages_label)
 	_screen._roster._refresh_pages()
 

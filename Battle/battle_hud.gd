@@ -299,7 +299,7 @@ func setup_ability_banner():
 	# Не блокируем клики по юнитам/кнопкам под баннером.
 	_scene._ability_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scene._ability_banner.z_index = 50
-	_scene._ability_banner.add_theme_font_size_override("font_size", 46)
+	_scene._ability_banner.theme_type_variation = &"Label46"
 	_scene._ability_banner.add_theme_color_override("font_color", Color(1.0, 0.96, 0.55))
 	_scene._ability_banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	_scene._ability_banner.add_theme_constant_override("outline_size", 10)
@@ -329,7 +329,7 @@ func setup_turn_order_display():
 	_scene._turn_order_row.position = Vector2(0, 2)
 	_scene._turn_order_row.size = Vector2(1280, 64)
 	_scene._turn_order_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_scene._turn_order_row.add_theme_constant_override("separation", 8)
+	_scene._turn_order_row.theme_type_variation = &"HBox8"
 	_scene._turn_order_row.mouse_filter = Control.MOUSE_FILTER_PASS
 	_scene._turn_order_row.z_index = 60
 	_scene.get_node("BattleUI").add_child(_scene._turn_order_row)
@@ -383,7 +383,7 @@ func update_marks_display():
 		if rounds > 0:
 			var lbl := Label.new()
 			lbl.text = str(rounds)
-			lbl.add_theme_font_size_override("font_size", 15)
+			lbl.theme_type_variation = &"Label15"
 			lbl.modulate = Color(1, 0.9, 0.5)
 			lbl.position = sprite.position + Vector2(8, 5)
 			lbl.z_index = 100
@@ -421,7 +421,7 @@ func _add_turn_portrait(u: Combatant, is_active: bool) -> void:
 		arrow.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
 		arrow.add_theme_color_override("font_outline_color", Color.BLACK)
 		arrow.add_theme_constant_override("outline_size", 6)
-		arrow.add_theme_font_size_override("font_size", 24)
+		arrow.theme_type_variation = &"Label24"
 		_scene._turn_order_row.add_child(arrow)
 	_scene._turn_order_row.add_child(_make_turn_portrait(u, is_active))
 
@@ -443,7 +443,7 @@ func _make_turn_portrait(u: Combatant, is_active: bool) -> Control:
 		lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2) if is_active else Color.WHITE)
 		lbl.add_theme_color_override("font_outline_color", Color.BLACK)
 		lbl.add_theme_constant_override("outline_size", 6)
-		lbl.add_theme_font_size_override("font_size", 18)
+		lbl.theme_type_variation = &"Label18"
 		lbl.mouse_entered.connect(_on_turn_portrait_hovered.bind(u))
 		lbl.mouse_exited.connect(_on_turn_portrait_unhovered.bind(u))
 		return lbl

@@ -84,7 +84,7 @@ func setup_settings_button():
 	mb.position = Vector2(8, 2)
 	mb.size = Vector2(40, 30)
 	mb.z_index = 200
-	mb.add_theme_font_size_override("font_size", 22)
+	mb.theme_type_variation = &"MenuButton22"
 	var popup = mb.get_popup()
 	popup.add_item("Настройки", 0)
 	popup.add_item("Помощь", 1)
@@ -146,168 +146,20 @@ func _help_topics() -> Dictionary:
 
 func _show_help_topics() -> void:
 	_clear_help_overlay()
-	_scene._help_showing_topic = false
-	_scene._help_overlay = _make_help_overlay()
-	var panel := _make_help_panel(_scene._help_overlay)
-	var root := _make_help_root(panel)
-	var title := Label.new()
-	title.text = "Помощь"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 34)
-	root.add_child(title)
-	# Список тем прокручивается, чтобы «Назад» ниже всегда помещался на экран.
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(0, 320)
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 12)
-	scroll.add_child(list)
-	var topics := _help_topics()
-	for topic_name in topics.keys():
-		var btn := Button.new()
-		btn.text = str(topic_name)
-		btn.custom_minimum_size = Vector2(0, 54)
-		btn.add_theme_font_size_override("font_size", 22)
-		btn.pressed.connect(_show_help_topic.bind(str(topic_name), str(topics[topic_name])))
-		list.add_child(btn)
-	var disable_btn := Button.new()
-	disable_btn.text = "Убрать подсказки"
-	disable_btn.custom_minimum_size = Vector2(0, 54)
-	disable_btn.add_theme_font_size_override("font_size", 22)
-	disable_btn.pressed.connect(_confirm_disable_tutorial)
-	root.add_child(disable_btn)
-	var back_btn := Button.new()
-	back_btn.text = "Назад"
-	back_btn.custom_minimum_size = Vector2(0, 54)
-	back_btn.add_theme_font_size_override("font_size", 22)
-	back_btn.pressed.connect(_clear_help_overlay)
-	root.add_child(back_btn)
-
-## "Убрать подсказки" — то же подтверждение, что в Campaign/campaign_help.gd
-## ::_confirm_disable_tutorial() и Scripts/tutorial_hint.gd::_on_disable_pressed.
-func _confirm_disable_tutorial() -> void:
-	var confirm_root := ColorRect.new()
-	confirm_root.color = Color(0.0, 0.0, 0.0, 0.5)
-	confirm_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	confirm_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	SystemUI.add(_scene, confirm_root)
-	BackInputCatcher.attach(confirm_root, confirm_root.queue_free)
-
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	confirm_root.add_child(center)
-
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(460, 0)
-	center.add_child(panel)
-
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 16)
-	panel.add_child(vb)
-
-	var msg := Label.new()
-	msg.text = "Отключить все обучающие подсказки? Включить их обратно можно в Настройках."
-	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	msg.add_theme_font_size_override("font_size", 18)
-	vb.add_child(msg)
-
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-
-	var cancel_btn := Button.new()
-	cancel_btn.text = "Отмена"
-	cancel_btn.custom_minimum_size = Vector2(160, 46)
-	cancel_btn.add_theme_font_size_override("font_size", 16)
-	cancel_btn.pressed.connect(func(): confirm_root.queue_free())
-	row.add_child(cancel_btn)
-
-	var yes_btn := Button.new()
-	yes_btn.text = "Да, отключить"
-	yes_btn.custom_minimum_size = Vector2(160, 46)
-	yes_btn.add_theme_font_size_override("font_size", 16)
-	yes_btn.pressed.connect(func():
-		CampaignState.tutorial_disabled = true
-		confirm_root.queue_free()
-	)
-	row.add_child(yes_btn)
-
-func _show_help_topic(topic_title: String, topic_text: String) -> void:
-	_clear_help_overlay()
-	_scene._help_showing_topic = true
-	_scene._help_overlay = _make_help_overlay()
-	var panel := _make_help_panel(_scene._help_overlay)
-	var root := _make_help_root(panel)
-	var title := Label.new()
-	title.text = topic_title
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 32)
-	root.add_child(title)
-	var text_label := RichTextLabel.new()
-	text_label.bbcode_enabled = true
-	text_label.fit_content = false
-	text_label.scroll_active = true
-	text_label.custom_minimum_size = Vector2(720, 360)
-	text_label.add_theme_font_size_override("normal_font_size", 24)
-	text_label.text = topic_text
-	root.add_child(text_label)
-	var back_btn := Button.new()
-	back_btn.text = "Назад"
-	back_btn.custom_minimum_size = Vector2(0, 54)
-	back_btn.add_theme_font_size_override("font_size", 22)
-	back_btn.pressed.connect(_show_help_topics)
-	root.add_child(back_btn)
-
-func _make_help_overlay() -> Control:
-	var overlay := ColorRect.new()
-	overlay.name = "HelpOverlay"
-	overlay.color = Color(0.0, 0.0, 0.0, 0.74)
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	SystemUI.add(_scene, overlay)
-	BackInputCatcher.attach(overlay, handle_help_back)
-	return overlay
-
-func _make_help_panel(parent: Control) -> PanelContainer:
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(center)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(820, 560)
-	center.add_child(panel)
-	return panel
-
-func _make_help_root(panel: PanelContainer) -> VBoxContainer:
-	var margin := MarginContainer.new()
-	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 24)
-	panel.add_child(margin)
-	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 12)
-	margin.add_child(root)
-	return root
+	var w := HelpWindow.create(_help_topics(), "battle")
+	w.tree_exited.connect(func(): if _scene._help_overlay == w: _scene._help_overlay = null)
+	_scene._help_overlay = w
+	SystemUI.add(_scene, w)
 
 func handle_help_back() -> bool:
 	if _scene._help_overlay == null or not is_instance_valid(_scene._help_overlay):
 		return false
-	if _scene._help_showing_topic:
-		_show_help_topics()
-	else:
-		_clear_help_overlay()
-	return true
+	return _scene._help_overlay.handle_back()
 
 func _clear_help_overlay() -> void:
 	if _scene._help_overlay != null and is_instance_valid(_scene._help_overlay):
 		_scene._help_overlay.queue_free()
 	_scene._help_overlay = null
-	_scene._help_showing_topic = false
 
 func setup_combat_log_toggle_button() -> void:
 	var ui_layer: Node = _scene.get_node_or_null("BattleUI")
@@ -326,7 +178,7 @@ func setup_combat_log_toggle_button() -> void:
 	_scene._combat_log_toggle_button.z_index = 220
 	_scene._combat_log_toggle_button.focus_mode = Control.FOCUS_NONE
 	_scene._combat_log_toggle_button.mouse_filter = Control.MOUSE_FILTER_STOP
-	_scene._combat_log_toggle_button.add_theme_font_size_override("font_size", 16)
+	_scene._combat_log_toggle_button.theme_type_variation = &"Button16"
 	if not _scene._combat_log_toggle_button.pressed.is_connected(_on_combat_log_toggle_pressed):
 		_scene._combat_log_toggle_button.pressed.connect(_on_combat_log_toggle_pressed)
 	_apply_combat_log_collapsed_state()
@@ -389,56 +241,8 @@ func _apply_surrender_forgetting() -> void:
 
 ## Диалог подтверждения сдачи (см. GameSettings.confirm_before_surrender).
 func _show_surrender_confirm() -> void:
-	var overlay := Control.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.z_index = 1500
-	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	var backdrop := ColorRect.new()
-	backdrop.color = Color(0, 0, 0, 0.72)
-	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.add_child(backdrop)
-
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.add_child(center)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(380, 0)
-	center.add_child(panel)
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 20)
-	margin.add_theme_constant_override("margin_top", 18)
-	margin.add_theme_constant_override("margin_right", 20)
-	margin.add_theme_constant_override("margin_bottom", 18)
-	panel.add_child(margin)
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 16)
-	margin.add_child(vbox)
-
-	var label := Label.new()
-	label.text = "Сдаться и завершить бой?"
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	label.add_theme_font_size_override("font_size", 20)
-	vbox.add_child(label)
-
-	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 12)
-	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_child(buttons)
-
-	var yes_btn := Button.new()
-	yes_btn.text = "Сдаться"
-	yes_btn.custom_minimum_size = Vector2(140, 44)
-	yes_btn.pressed.connect(func():
-		overlay.queue_free()
-		_do_surrender()
-	)
-	buttons.add_child(yes_btn)
-
-	var no_btn := Button.new()
-	no_btn.text = "Отмена"
-	no_btn.custom_minimum_size = Vector2(140, 44)
-	no_btn.pressed.connect(overlay.queue_free)
-	buttons.add_child(no_btn)
-
-	_scene.get_node("BattleUI").add_child(overlay)
+	var dlg := ConfirmDialog.create("Сдаться и завершить бой?", {
+		"confirm_text": "Сдаться", "confirm_first": true, "panel_width": 380.0, "margin": Vector2(20, 18),
+		"dim_alpha": 0.72, "message_variation": &"Label20", "button_size": Vector2(140, 44)})
+	dlg.confirmed.connect(_do_surrender)
+	SystemUI.add(_scene, dlg)

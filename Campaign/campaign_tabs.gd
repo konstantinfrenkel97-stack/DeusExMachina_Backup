@@ -79,7 +79,7 @@ func _make_placeholder(text: String) -> Control:
 	var lbl := Label.new()
 	lbl.text = text
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 22)
+	lbl.theme_type_variation = &"Label22"
 	# Растягиваем на всю ширину грида.
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return lbl
@@ -89,7 +89,7 @@ func _make_god_card(path: String) -> Control:
 	panel.custom_minimum_size = Vector2(180, 220)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.theme_type_variation = &"VBox6"
 	panel.add_child(vb)
 
 	var res := CampaignState.load_character_resource(path)
@@ -102,7 +102,7 @@ func _make_god_card(path: String) -> Control:
 	var lbl := Label.new()
 	lbl.text = display_name
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 18)
+	lbl.theme_type_variation = &"Label18"
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(lbl)
 
@@ -111,7 +111,7 @@ func _make_god_card(path: String) -> Control:
 		var fade_lbl := Label.new()
 		fade_lbl.text = "Забвение: %.1f / 5.0" % res.forgetting_level
 		fade_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		fade_lbl.add_theme_font_size_override("font_size", 14)
+		fade_lbl.theme_type_variation = &"Label14"
 		fade_lbl.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
 		vb.add_child(fade_lbl)
 
@@ -127,7 +127,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(180, 140)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 4)
+	vb.theme_type_variation = &"VBox4"
 	panel.add_child(vb)
 
 	var res := load(path) as ItemResource
@@ -148,7 +148,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 	var lbl := Label.new()
 	lbl.text = display_name
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 18)
+	lbl.theme_type_variation = &"Label18"
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(lbl)
 
@@ -158,7 +158,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 			var bonus_lbl := Label.new()
 			bonus_lbl.text = summary
 			bonus_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			bonus_lbl.add_theme_font_size_override("font_size", 12)
+			bonus_lbl.theme_type_variation = &"Label12"
 			bonus_lbl.add_theme_color_override("font_color", Color(0.75, 0.75, 0.8))
 			bonus_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			vb.add_child(bonus_lbl)
@@ -171,7 +171,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 			var restrict_lbl := Label.new()
 			restrict_lbl.text = "Только для: %s" % owner_name
 			restrict_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			restrict_lbl.add_theme_font_size_override("font_size", 12)
+			restrict_lbl.theme_type_variation = &"Label12"
 			restrict_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_COLOR)
 			restrict_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			vb.add_child(restrict_lbl)
@@ -183,7 +183,7 @@ func _make_mission_card(path: String) -> Control:
 	panel.custom_minimum_size = Vector2(180, 140)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 4)
+	vb.theme_type_variation = &"VBox4"
 	panel.add_child(vb)
 
 	var res := load(path) as MissionResource
@@ -194,7 +194,7 @@ func _make_mission_card(path: String) -> Control:
 	var lbl := Label.new()
 	lbl.text = display_name
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 18)
+	lbl.theme_type_variation = &"Label18"
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(lbl)
 
@@ -223,7 +223,7 @@ func _launch_mission_from_path(path: String) -> void:
 ## вкладка сейчас открыта (рисуется нажатой и не реагирует на клик).
 func _add_room_tab_bar(vb: VBoxContainer, tabs: Array, active_index: int) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.theme_type_variation = &"HBox8"
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	# Крафт артефактов открывается одновременно с комнатами (когда какой-то бог
 	# открыл первую дверь) — до этого вкладка "Артефакт" видна, но неактивна.
@@ -233,7 +233,7 @@ func _add_room_tab_bar(vb: VBoxContainer, tabs: Array, active_index: int) -> HBo
 		var btn := Button.new()
 		btn.text = tab_data["text"]
 		btn.custom_minimum_size = Vector2(180, 40)
-		btn.add_theme_font_size_override("font_size", 16)
+		btn.theme_type_variation = &"Button16"
 		btn.toggle_mode = true
 		if artifacts_locked and str(tab_data.get("id", "")) == TAB_ARTIFACT:
 			btn.disabled = true

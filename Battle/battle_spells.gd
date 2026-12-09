@@ -102,7 +102,7 @@ func _setup_spell_panel():
 	var fantasy_row := HBoxContainer.new()
 	fantasy_row.name = "FantasyRow"
 	fantasy_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	fantasy_row.add_theme_constant_override("separation", 6)
+	fantasy_row.theme_type_variation = &"HBox6"
 	var fantasy_icon := TextureRect.new()
 	fantasy_icon.name = "FantasyIcon"
 	fantasy_icon.custom_minimum_size = Vector2(BattleScene.STAT_ICON_BBCODE_SIZE, BattleScene.STAT_ICON_BBCODE_SIZE)

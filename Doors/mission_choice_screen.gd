@@ -146,7 +146,7 @@ func _build_back_button() -> void:
 	back.custom_minimum_size = Vector2(170, 56)
 	var vp := get_viewport().get_visible_rect().size
 	back.position = Vector2(24, vp.y - 80)
-	back.add_theme_font_size_override("font_size", 20)
+	back.theme_type_variation = &"Button20"
 	back.z_index = 100
 	back.pressed.connect(_go_back)
 	add_child(back)
@@ -316,7 +316,7 @@ func _show_notification(text: String) -> void:
 	notif.set_anchors_preset(Control.PRESET_FULL_RECT)
 	notif.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	notif.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	notif.add_theme_font_size_override("font_size", 28)
+	notif.theme_type_variation = &"Label28"
 	notif.add_theme_color_override("font_color", Color(0.4, 0.9, 0.4))
 	notif.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	notif.add_theme_constant_override("shadow_offset_x", 2)

@@ -83,7 +83,7 @@ func _build(text: String, button_text: String) -> void:
 	center.add_child(panel)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 18)
+	vb.theme_type_variation = &"VBox18"
 	panel.add_child(vb)
 
 	var label := RichTextLabel.new()
@@ -99,7 +99,7 @@ func _build(text: String, button_text: String) -> void:
 	var btn := Button.new()
 	btn.text = button_text
 	btn.custom_minimum_size = Vector2(0, 50)
-	btn.add_theme_font_size_override("font_size", 18)
+	btn.theme_type_variation = &"Button18"
 	btn.pressed.connect(_on_confirm_pressed)
 	vb.add_child(btn)
 
@@ -107,7 +107,7 @@ func _build(text: String, button_text: String) -> void:
 	disable_btn.text = "Отключить обучение"
 	disable_btn.flat = true
 	disable_btn.focus_mode = Control.FOCUS_NONE
-	disable_btn.add_theme_font_size_override("font_size", 13)
+	disable_btn.theme_type_variation = &"Button13"
 	disable_btn.add_theme_color_override("font_color", CampaignTheme.ACCENT_DIM)
 	disable_btn.add_theme_color_override("font_hover_color", CampaignTheme.ACCENT)
 	disable_btn.pressed.connect(_on_disable_pressed)
@@ -139,57 +139,11 @@ func _on_confirm_pressed() -> void:
 ## (см. запрос пользователя): маленький доп.-оверлей поверх этой же подсказки,
 ## в том же CanvasLayer (рисуется поверх неё, т.к. добавлен позже).
 func _on_disable_pressed() -> void:
-	var confirm_root := Control.new()
-	confirm_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	confirm_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(confirm_root)
-
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.0, 0.0, 0.0, 0.5)
-	bg.mouse_filter = Control.MOUSE_FILTER_STOP
-	confirm_root.add_child(bg)
-
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	confirm_root.add_child(center)
-
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(440, 0)
-	panel.add_theme_stylebox_override("panel", _panel_style())
-	center.add_child(panel)
-
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 16)
-	panel.add_child(vb)
-
-	var msg := Label.new()
-	msg.text = "Точно отключить обучение? Больше подсказки показываться не будут."
-	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	msg.add_theme_font_size_override("font_size", 17)
-	msg.add_theme_color_override("font_color", CampaignTheme.ACCENT)
-	vb.add_child(msg)
-
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
-	vb.add_child(row)
-
-	var cancel_btn := Button.new()
-	cancel_btn.text = "Отмена"
-	cancel_btn.custom_minimum_size = Vector2(160, 46)
-	cancel_btn.add_theme_font_size_override("font_size", 16)
-	cancel_btn.pressed.connect(func(): confirm_root.queue_free())
-	row.add_child(cancel_btn)
-
-	var yes_btn := Button.new()
-	yes_btn.text = "Да, отключить"
-	yes_btn.custom_minimum_size = Vector2(160, 46)
-	yes_btn.add_theme_font_size_override("font_size", 16)
-	yes_btn.pressed.connect(_on_disable_confirmed)
-	row.add_child(yes_btn)
+	var dlg := ConfirmDialog.create("Точно отключить обучение? Больше подсказки показываться не будут.", {
+		"confirm_text": "Да, отключить", "panel_width": 440.0, "panel_style": _panel_style(),
+		"message_variation": &"Label17", "message_color": CampaignTheme.ACCENT})
+	dlg.confirmed.connect(_on_disable_confirmed)
+	add_child(dlg)
 
 func _on_disable_confirmed() -> void:
 	CampaignState.tutorial_disabled = true

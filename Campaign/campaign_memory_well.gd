@@ -68,7 +68,7 @@ func _show_memory_well_window() -> void:
 	_screen._memory_well_body = VBoxContainer.new()
 	_screen._memory_well_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_screen._memory_well_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_screen._memory_well_body.add_theme_constant_override("separation", 12)
+	_screen._memory_well_body.theme_type_variation = &"VBox12"
 	margin.add_child(_screen._memory_well_body)
 	_refresh_memory_well_window()
 
@@ -102,7 +102,7 @@ func _refresh_memory_well_window() -> void:
 	var title := Label.new()
 	title.text = "Колодец памяти"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 26)
+	title.theme_type_variation = &"Label26"
 	body.add_child(title)
 
 	# Кнопки операций сверху — тем же видом, что вкладки «Бог / Артефакт» в Саду творения.
@@ -122,7 +122,7 @@ func _refresh_memory_well_window() -> void:
 	desc.text = _mode_description(_mode)
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.add_theme_font_size_override("font_size", 16)
+	desc.theme_type_variation = &"Label16"
 	if _mode == MODE_NONE:
 		desc.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 	body.add_child(desc)
@@ -137,7 +137,7 @@ func _refresh_memory_well_window() -> void:
 	var hint := Label.new()
 	hint.text = "Выберите бога"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 15)
+	hint.theme_type_variation = &"Label15"
 	hint.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 	body.add_child(hint)
 
@@ -159,7 +159,7 @@ func _refresh_memory_well_window() -> void:
 
 	var info_label := Label.new()
 	info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	info_label.add_theme_font_size_override("font_size", 18)
+	info_label.theme_type_variation = &"Label18"
 	if _screen._memory_well_selected_god_path == "":
 		info_label.text = "Бог не выбран"
 	else:
@@ -174,7 +174,7 @@ func _refresh_memory_well_window() -> void:
 
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 18)
+	actions.theme_type_variation = &"HBox18"
 	body.add_child(actions)
 	actions.add_child(_make_back_button())
 
@@ -227,7 +227,7 @@ func _make_memory_well_god_card(path: String) -> Control:
 	panel.add_theme_stylebox_override("panel", style)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.theme_type_variation = &"VBox6"
 	panel.add_child(vb)
 
 	var res := CampaignState.load_character_resource(path)
@@ -240,21 +240,21 @@ func _make_memory_well_god_card(path: String) -> Control:
 	var lbl := Label.new()
 	lbl.text = display_name
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 16)
+	lbl.theme_type_variation = &"Label16"
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(lbl)
 
 	var hp_lbl := Label.new()
 	hp_lbl.text = "HP: %d / %d" % [CampaignState.get_god_current_hp(path), CampaignState.get_god_max_hp(path)]
 	hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hp_lbl.add_theme_font_size_override("font_size", 13)
+	hp_lbl.theme_type_variation = &"Label13"
 	vb.add_child(hp_lbl)
 
 	if res != null and res.forgetting_level > 0.0:
 		var fade_lbl := Label.new()
 		fade_lbl.text = "Забвение: %.1f / 5.0" % res.forgetting_level
 		fade_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		fade_lbl.add_theme_font_size_override("font_size", 13)
+		fade_lbl.theme_type_variation = &"Label13"
 		fade_lbl.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
 		vb.add_child(fade_lbl)
 

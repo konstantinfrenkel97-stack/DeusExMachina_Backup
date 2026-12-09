@@ -143,7 +143,7 @@ func _build_locations() -> void:
 	back.text = "← Назад"
 	back.custom_minimum_size = Vector2(170, 56)
 	back.position = Vector2(24, vp.y - 80)
-	back.add_theme_font_size_override("font_size", 20)
+	back.theme_type_variation = &"Button20"
 	back.pressed.connect(_go_back)
 	add_child(back)
 

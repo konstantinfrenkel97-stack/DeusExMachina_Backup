@@ -24,7 +24,7 @@ const GODS_WITH_LOCATIONS := ["Chernobog/Chernobog", "Danu/Danu", "Hades/Hades",
 	"Set/Set", "Shiva/Shiva", "Susanoo/Susanoo", "Thor/thor", "Zeus/zeus"]
 ## Сцены в _test/, которые не тесты (утилиты для скриншотов), сам раннер и эталон способностей
 ## (ability_golden_test запускается вручную с --record/--compare вокруг рефакторинга).
-const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ability_golden_test"]
+const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ability_golden_test", "ui_snapshot"]
 ## Тесты, которым нужны аргументы, или долгие.
 const LONG_TESTS := ["real_flow_test"]
 

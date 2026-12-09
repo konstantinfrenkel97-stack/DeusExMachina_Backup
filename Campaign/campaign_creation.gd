@@ -17,7 +17,7 @@ func _init(owner_scene: CampaignScreen) -> void:
 func _build_creation_essence_counts_row() -> Control:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 16)
+	row.theme_type_variation = &"HBox16"
 	_screen._creation_essence_count_labels.clear()
 	_screen._creation_essence_count_paths.clear()
 	for essence_name_variant in CampaignScreen.CREATION_ESSENCES.keys():
@@ -25,7 +25,7 @@ func _build_creation_essence_counts_row() -> Control:
 		var essence_path := str(CampaignScreen.CREATION_ESSENCES[essence_name])
 		var essence_res := load(essence_path)
 		var pair := HBoxContainer.new()
-		pair.add_theme_constant_override("separation", 4)
+		pair.theme_type_variation = &"HBox4"
 		var icon := TextureRect.new()
 		icon.custom_minimum_size = Vector2(28, 28)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -36,7 +36,7 @@ func _build_creation_essence_counts_row() -> Control:
 		pair.add_child(icon)
 		var amt := Label.new()
 		amt.text = str(CampaignState.get_currency_amount(essence_path))
-		amt.add_theme_font_size_override("font_size", 16)
+		amt.theme_type_variation = &"Label16"
 		amt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		pair.add_child(amt)
 		row.add_child(pair)
@@ -86,13 +86,13 @@ func _show_creation_window() -> void:
 	panel.add_child(margin)
 
 	var main_vb := VBoxContainer.new()
-	main_vb.add_theme_constant_override("separation", 12)
+	main_vb.theme_type_variation = &"VBox12"
 	margin.add_child(main_vb)
 
 	var title := Label.new()
 	title.text = "Сад творения"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 26)
+	title.theme_type_variation = &"Label26"
 	main_vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(main_vb, [
@@ -101,21 +101,21 @@ func _show_creation_window() -> void:
 	], 0)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
+	row.theme_type_variation = &"HBox24"
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main_vb.add_child(row)
 
 	var hint := Label.new()
 	hint.text = "Нажмите на квадрат, чтобы выбрать эссенцию"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 16)
+	hint.theme_type_variation = &"Label16"
 	main_vb.add_child(hint)
 
 	main_vb.add_child(_build_creation_essence_counts_row())
 
 	# Слева: два слота эссенций.
 	var slots_col := VBoxContainer.new()
-	slots_col.add_theme_constant_override("separation", 16)
+	slots_col.theme_type_variation = &"VBox16"
 	slots_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	_screen._creation_slot_icons.clear()
 	_screen._creation_slot_hints.clear()
@@ -153,7 +153,7 @@ func _show_creation_window() -> void:
 		qmark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		qmark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		qmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		qmark.add_theme_font_size_override("font_size", 36)
+		qmark.theme_type_variation = &"Label36"
 		slot.add_child(qmark)
 		_screen._creation_slot_icons.append(tex)
 		_screen._creation_slot_hints.append(qmark)
@@ -162,7 +162,7 @@ func _show_creation_window() -> void:
 
 	# Справа: место спрайта бога + имя + кнопка «Создать».
 	var right_col := VBoxContainer.new()
-	right_col.add_theme_constant_override("separation", 10)
+	right_col.theme_type_variation = &"VBox10"
 	right_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_screen._creation_sprite = TextureRect.new()
@@ -172,12 +172,12 @@ func _show_creation_window() -> void:
 	right_col.add_child(_screen._creation_sprite)
 	_screen._creation_name_label = Label.new()
 	_screen._creation_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_screen._creation_name_label.add_theme_font_size_override("font_size", 22)
+	_screen._creation_name_label.theme_type_variation = &"Label22"
 	right_col.add_child(_screen._creation_name_label)
 	_screen._creation_create_btn = Button.new()
 	_screen._creation_create_btn.text = "Создать"
 	_screen._creation_create_btn.custom_minimum_size = Vector2(200, 50)
-	_screen._creation_create_btn.add_theme_font_size_override("font_size", 20)
+	_screen._creation_create_btn.theme_type_variation = &"Button20"
 	_screen._creation_create_btn.disabled = true
 	_screen._creation_create_btn.pressed.connect(_on_create_pressed)
 	right_col.add_child(_screen._creation_create_btn)
@@ -210,7 +210,7 @@ func _build_creation_popup() -> void:
 	_screen._creation_popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_screen.add_child(_screen._creation_popup)
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 8)
+	hbox.theme_type_variation = &"HBox8"
 	_screen._creation_popup.add_child(hbox)
 	var essence_btn_size := Vector2(72, 72)
 	for ename in CampaignScreen.CREATION_ESSENCES.keys():

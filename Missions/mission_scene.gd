@@ -92,7 +92,7 @@ func _prepare_layout() -> void:
 	margin.remove_child(scroll)
 	var wrapper := VBoxContainer.new()
 	wrapper.name = "MarginVBox"
-	wrapper.add_theme_constant_override("separation", 10)
+	wrapper.theme_type_variation = &"VBox10"
 	margin.add_child(wrapper)
 	wrapper.add_child(scroll)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -113,7 +113,7 @@ func _build_mission_heroes_row() -> void:
 	if _heroes_row == null:
 		_heroes_row_wrapper = HBoxContainer.new()
 		_heroes_row_wrapper.name = "MissionHeroesWrapper"
-		_heroes_row_wrapper.add_theme_constant_override("separation", 12)
+		_heroes_row_wrapper.theme_type_variation = &"HBox12"
 		_heroes_row_parent.add_child(_heroes_row_wrapper)
 		_heroes_row_parent.move_child(_heroes_row_wrapper, 0)
 
@@ -126,7 +126,7 @@ func _build_mission_heroes_row() -> void:
 		_heroes_row = HBoxContainer.new()
 		_heroes_row.name = "MissionHeroes"
 		_heroes_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		_heroes_row.add_theme_constant_override("separation", 10)
+		_heroes_row.theme_type_variation = &"HBox10"
 		_heroes_row.custom_minimum_size = Vector2(0, MISSION_HERO_PORTRAIT_SIZE.y + MISSION_HERO_HP_BAR_HEIGHT + MISSION_HERO_BAR_GAP + MISSION_HERO_MAJESTY_BAR_HEIGHT + 4.0)
 		_heroes_row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		_heroes_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -150,7 +150,7 @@ func _build_mission_heroes_row() -> void:
 			continue
 		var hero_box := VBoxContainer.new()
 		hero_box.custom_minimum_size = Vector2(MISSION_HERO_PORTRAIT_SIZE.x, MISSION_HERO_PORTRAIT_SIZE.y + MISSION_HERO_HP_BAR_HEIGHT + MISSION_HERO_BAR_GAP + MISSION_HERO_MAJESTY_BAR_HEIGHT + 4.0)
-		hero_box.add_theme_constant_override("separation", 2)
+		hero_box.theme_type_variation = &"VBox2"
 		var portrait := TextureRect.new()
 		portrait.custom_minimum_size = MISSION_HERO_PORTRAIT_SIZE
 		portrait.size = MISSION_HERO_PORTRAIT_SIZE
@@ -271,7 +271,7 @@ func _load_scene(scene) -> void:
 			continue
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(0, 54)
-		btn.add_theme_font_size_override("font_size", 20)
+		btn.theme_type_variation = &"Button20"
 		btn.text = _choice_display_text(choice)
 		if not _is_choice_available(choice):
 			btn.disabled = true
@@ -433,7 +433,7 @@ func _present_outcome(outcome, choice) -> void:
 	var cont := Button.new()
 	cont.text = "Продолжить"
 	cont.custom_minimum_size = Vector2(0, 54)
-	cont.add_theme_font_size_override("font_size", 20)
+	cont.theme_type_variation = &"Button20"
 	cont.pressed.connect(_apply_outcome_effects.bind(outcome))
 	choices_container.add_child(cont)
 
@@ -559,7 +559,7 @@ func _build_outcome_summary_row(entries: Array[Dictionary]) -> Control:
 	flow.add_theme_constant_override("v_separation", 6)
 	for e in entries:
 		var chip := HBoxContainer.new()
-		chip.add_theme_constant_override("separation", 6)
+		chip.theme_type_variation = &"HBox6"
 		chip.mouse_filter = Control.MOUSE_FILTER_PASS
 		var tip: String = str(e.get("tooltip", ""))
 		var icon_value = e.get("icon", null)
@@ -580,7 +580,7 @@ func _build_outcome_summary_row(entries: Array[Dictionary]) -> Control:
 		var lbl := Label.new()
 		lbl.text = str(e.get("text", ""))
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lbl.add_theme_font_size_override("font_size", 19)
+		lbl.theme_type_variation = &"Label19"
 		lbl.add_theme_color_override("font_color", CampaignTheme.ACCENT)
 		lbl.tooltip_text = tip
 		lbl.mouse_filter = Control.MOUSE_FILTER_STOP if tip != "" else Control.MOUSE_FILTER_IGNORE
@@ -970,7 +970,7 @@ func _show_mission_result_banner(victory: bool) -> void:
 
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 28)
+	col.theme_type_variation = &"VBox28"
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(col)
 
@@ -987,7 +987,7 @@ func _show_mission_result_banner(victory: bool) -> void:
 	var hint := Label.new()
 	hint.text = "Нажмите, чтобы продолжить"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 22)
+	hint.theme_type_variation = &"Label22"
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(hint)
 
@@ -1037,13 +1037,13 @@ func _show_mission_stats_summary() -> void:
 	panel.add_child(margin)
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 14)
+	root.theme_type_variation = &"VBox14"
 	margin.add_child(root)
 
 	var title := Label.new()
 	title.text = "Статистика миссии"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 34)
+	title.theme_type_variation = &"Label34"
 	root.add_child(title)
 
 	var scroll := ScrollContainer.new()
@@ -1052,7 +1052,7 @@ func _show_mission_stats_summary() -> void:
 	root.add_child(scroll)
 
 	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 16)
+	content.theme_type_variation = &"VBox16"
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(content)
 	_populate_mission_stats_summary(content)
@@ -1060,7 +1060,7 @@ func _show_mission_stats_summary() -> void:
 	var ok_button := Button.new()
 	ok_button.text = "Далее"
 	ok_button.custom_minimum_size = Vector2(0, 58)
-	ok_button.add_theme_font_size_override("font_size", 24)
+	ok_button.theme_type_variation = &"Button24"
 	ok_button.pressed.connect(_on_mission_stats_continue_pressed)
 	root.add_child(ok_button)
 
@@ -1080,7 +1080,7 @@ func _populate_mission_stats_summary(content: VBoxContainer) -> void:
 		var empty_label := Label.new()
 		empty_label.text = "Нет данных"
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_label.add_theme_font_size_override("font_size", 24)
+		empty_label.theme_type_variation = &"Label24"
 		content.add_child(empty_label)
 		return
 
@@ -1103,7 +1103,7 @@ func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, 
 	var god := CampaignState.load_character_resource(hero_path)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.theme_type_variation = &"HBox14"
 	content.add_child(row)
 
 	var portrait := TextureRect.new()
@@ -1118,13 +1118,13 @@ func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, 
 	row.add_child(portrait)
 
 	var bars_col := VBoxContainer.new()
-	bars_col.add_theme_constant_override("separation", 4)
+	bars_col.theme_type_variation = &"VBox4"
 	bars_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(bars_col)
 
 	var name_label := Label.new()
 	name_label.text = str(_res_prop(god, "unit_name", "?")) if god != null else "?"
-	name_label.add_theme_font_size_override("font_size", 20)
+	name_label.theme_type_variation = &"Label20"
 	bars_col.add_child(name_label)
 
 	_add_stat_bar(bars_col, "Урон нанесён", dealt, max_dealt, Color(0.95, 0.72, 0.15))
@@ -1133,7 +1133,7 @@ func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, 
 	if forgetting_gained > 0.0:
 		var forgetting_label := Label.new()
 		forgetting_label.text = "Забвение: +%s" % _format_forgetting_amount(forgetting_gained)
-		forgetting_label.add_theme_font_size_override("font_size", 14)
+		forgetting_label.theme_type_variation = &"Label14"
 		forgetting_label.add_theme_color_override("font_color", Color(0.85, 0.55, 0.55))
 		bars_col.add_child(forgetting_label)
 
@@ -1146,7 +1146,7 @@ func _format_forgetting_amount(amount: float) -> String:
 
 func _add_stat_bar(parent: VBoxContainer, label_text: String, value: int, max_value: int, fill_color: Color) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.theme_type_variation = &"HBox8"
 	parent.add_child(row)
 
 	var label := Label.new()
@@ -1181,7 +1181,7 @@ func _add_stat_bar(parent: VBoxContainer, label_text: String, value: int, max_va
 	value_label.text = str(value)
 	value_label.custom_minimum_size = Vector2(56, 0)
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	value_label.add_theme_font_size_override("font_size", 14)
+	value_label.theme_type_variation = &"Label14"
 	row.add_child(value_label)
 
 func _show_mission_reward_summary() -> void:
@@ -1215,13 +1215,13 @@ func _show_mission_reward_summary() -> void:
 	panel.add_child(margin)
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 14)
+	root.theme_type_variation = &"VBox14"
 	margin.add_child(root)
 
 	var title := Label.new()
 	title.text = "Награды миссии"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 34)
+	title.theme_type_variation = &"Label34"
 	root.add_child(title)
 
 	var scroll := ScrollContainer.new()
@@ -1230,7 +1230,7 @@ func _show_mission_reward_summary() -> void:
 	root.add_child(scroll)
 
 	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 12)
+	content.theme_type_variation = &"VBox12"
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(content)
 	_populate_reward_summary(content)
@@ -1238,7 +1238,7 @@ func _show_mission_reward_summary() -> void:
 	var ok_button := Button.new()
 	ok_button.text = "Продолжить"
 	ok_button.custom_minimum_size = Vector2(0, 58)
-	ok_button.add_theme_font_size_override("font_size", 24)
+	ok_button.theme_type_variation = &"Button24"
 	ok_button.pressed.connect(_on_mission_reward_continue_pressed)
 	root.add_child(ok_button)
 
@@ -1279,7 +1279,7 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 		var empty_label := Label.new()
 		empty_label.text = "Наград нет"
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty_label.add_theme_font_size_override("font_size", 24)
+		empty_label.theme_type_variation = &"Label24"
 		content.add_child(empty_label)
 		return
 	for t_entry in titled:
@@ -1299,7 +1299,7 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 
 func _add_reward_row(content: VBoxContainer, resource: Resource, amount: int, show_amount: bool, title: String = "") -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.theme_type_variation = &"HBox14"
 	row.custom_minimum_size = Vector2(0, 84)
 	content.add_child(row)
 
@@ -1315,7 +1315,7 @@ func _add_reward_row(content: VBoxContainer, resource: Resource, amount: int, sh
 
 	var text_label := Label.new()
 	text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text_label.add_theme_font_size_override("font_size", 24)
+	text_label.theme_type_variation = &"Label24"
 	var display_name := _reward_display_name(resource)
 	text_label.text = "%s x%d" % [display_name, amount] if show_amount else display_name
 	if title != "":

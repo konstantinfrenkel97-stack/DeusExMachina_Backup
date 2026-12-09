@@ -26,7 +26,7 @@ func _build_menu() -> void:
 	_screen._menu_button.offset_left = 10
 	_screen._menu_button.offset_top = 10
 	_screen._menu_button.custom_minimum_size = Vector2(120, 44)
-	_screen._menu_button.add_theme_font_size_override("font_size", 18)
+	_screen._menu_button.theme_type_variation = &"Button18"
 	_screen._menu_button.pressed.connect(_show_menu_popup)
 	_screen.add_child(_screen._menu_button)
 
@@ -35,8 +35,7 @@ func _show_menu_popup() -> void:
 		_screen._menu_popup.queue_free()
 	_screen._menu_popup = PopupPanel.new()
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
-
+	vb.theme_type_variation = &"VBox6"
 	for entry in [
 		{"text": "Продолжить", "action": _menu_continue},
 		{"text": "Сохранить", "action": _menu_save},
@@ -48,7 +47,7 @@ func _show_menu_popup() -> void:
 		var btn := Button.new()
 		btn.text = entry["text"]
 		btn.custom_minimum_size = Vector2(200, 44)
-		btn.add_theme_font_size_override("font_size", 18)
+		btn.theme_type_variation = &"Button18"
 		btn.pressed.connect(entry["action"])
 		vb.add_child(btn)
 
@@ -105,7 +104,7 @@ func _show_save_dialog() -> void:
 		existing_lbl.text = "Существующие сохранения (нажмите, чтобы перезаписать):"
 		existing_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		existing_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		existing_lbl.add_theme_font_size_override("font_size", 14)
+		existing_lbl.theme_type_variation = &"Label14"
 		panel.add_child(existing_lbl)
 
 		var scroll := ScrollContainer.new()
@@ -115,35 +114,32 @@ func _show_save_dialog() -> void:
 
 		slot_list = VBoxContainer.new()
 		slot_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slot_list.add_theme_constant_override("separation", 6)
+		slot_list.theme_type_variation = &"VBox6"
 		scroll.add_child(slot_list)
 
 	var name_edit := LineEdit.new()
 	name_edit.placeholder_text = "Введите название сохранения"
-	name_edit.add_theme_font_size_override("font_size", 18)
+	name_edit.theme_type_variation = &"LineEdit18"
 	name_edit.custom_minimum_size = Vector2(360, 44)
 	panel.add_child(name_edit)
 
 	var status_label := Label.new()
 	status_label.text = ""
 	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_label.add_theme_font_size_override("font_size", 14)
+	status_label.theme_type_variation = &"Label14"
 	panel.add_child(status_label)
 
 	var btn_row := HBoxContainer.new()
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	btn_row.add_theme_constant_override("separation", 16)
-
+	btn_row.theme_type_variation = &"HBox16"
 	var save_btn := Button.new()
 	save_btn.text = "Сохранить"
 	save_btn.custom_minimum_size = Vector2(140, 44)
-	save_btn.add_theme_font_size_override("font_size", 18)
-
+	save_btn.theme_type_variation = &"Button18"
 	var cancel_btn := Button.new()
 	cancel_btn.text = "Отмена"
 	cancel_btn.custom_minimum_size = Vector2(140, 44)
-	cancel_btn.add_theme_font_size_override("font_size", 18)
-
+	cancel_btn.theme_type_variation = &"Button18"
 	btn_row.add_child(save_btn)
 	btn_row.add_child(cancel_btn)
 	panel.add_child(btn_row)
@@ -151,11 +147,10 @@ func _show_save_dialog() -> void:
 	if slot_list != null:
 		for slot_info in slots:
 			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 10)
-
+			row.theme_type_variation = &"HBox10"
 			var info_btn := Button.new()
 			info_btn.text = "«%s»\n%s | Богов: %d" % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
-			info_btn.add_theme_font_size_override("font_size", 14)
+			info_btn.theme_type_variation = &"Button14"
 			info_btn.custom_minimum_size = Vector2(400, 44)
 			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			row.add_child(info_btn)

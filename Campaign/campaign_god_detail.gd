@@ -113,7 +113,7 @@ func _show_god_detail(god_path: String) -> void:
 	panel.add_child(margin)
 
 	var main_hb := HBoxContainer.new()
-	main_hb.add_theme_constant_override("separation", 16)
+	main_hb.theme_type_variation = &"HBox16"
 	margin.add_child(main_hb)
 
 	# Левая колонка: статы + умения.
@@ -136,7 +136,7 @@ func _build_god_left_column() -> Control:
 
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 8)
+	vb.theme_type_variation = &"VBox8"
 	scroll.add_child(vb)
 	_style_god_scrollbar.call_deferred(scroll)
 
@@ -144,7 +144,7 @@ func _build_god_left_column() -> Control:
 
 	var title := Label.new()
 	title.text = res.unit_name
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 
@@ -153,14 +153,14 @@ func _build_god_left_column() -> Control:
 		dead_lbl.text = "☠ Мёртв"
 		dead_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		dead_lbl.add_theme_color_override("font_color", Color(0.9, 0.3, 0.3))
-		dead_lbl.add_theme_font_size_override("font_size", 18)
+		dead_lbl.theme_type_variation = &"Label18"
 		vb.add_child(dead_lbl)
 
 	vb.add_child(_make_god_separator())
 
 	var stats_title := Label.new()
 	stats_title.text = "Характеристики"
-	stats_title.add_theme_font_size_override("font_size", 18)
+	stats_title.theme_type_variation = &"Label18"
 	vb.add_child(stats_title)
 
 	vb.add_child(_screen._make_stat_icon_row("health", "%d" % res.max_hp))
@@ -176,14 +176,14 @@ func _build_god_left_column() -> Control:
 		var penalty := Label.new()
 		penalty.text = "Штраф забвения: −%d%%" % int((1.0 - fade_mult) * 100)
 		penalty.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
-		penalty.add_theme_font_size_override("font_size", 14)
+		penalty.theme_type_variation = &"Label14"
 		vb.add_child(penalty)
 
 	vb.add_child(_make_god_separator())
 
 	var abilities_title := Label.new()
 	abilities_title.text = "Умения"
-	abilities_title.add_theme_font_size_override("font_size", 18)
+	abilities_title.theme_type_variation = &"Label18"
 	vb.add_child(abilities_title)
 
 	var abilities: Array[AbilityResource] = []
@@ -308,13 +308,12 @@ func _format_ability_tooltip(ability: AbilityResource) -> String:
 
 func _build_god_center_column() -> Control:
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-
+	vb.theme_type_variation = &"VBox12"
 	var res := _screen._current_god_res
 
 	# Верхний ряд: спрайт слева, слоты экипировки справа от него.
 	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 18)
+	top_row.theme_type_variation = &"HBox18"
 	vb.add_child(top_row)
 
 	if res.sprite_path != "":
@@ -330,7 +329,7 @@ func _build_god_center_column() -> Control:
 
 	var equip_col := VBoxContainer.new()
 	equip_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	equip_col.add_theme_constant_override("separation", 14)
+	equip_col.theme_type_variation = &"VBox14"
 	top_row.add_child(equip_col)
 
 	for slot_info in [
@@ -368,7 +367,7 @@ func _build_god_center_column() -> Control:
 		role_lbl.text = res.role_description
 		role_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		role_lbl.custom_minimum_size = Vector2(300, 0)
-		role_lbl.add_theme_font_size_override("font_size", 14)
+		role_lbl.theme_type_variation = &"Label14"
 		vb.add_child(role_lbl)
 		if not res.priority_positions.is_empty():
 			var positions: Array[String] = []
@@ -376,7 +375,7 @@ func _build_god_center_column() -> Control:
 				positions.append(str(pos))
 			var priority_lbl := Label.new()
 			priority_lbl.text = "Приоритетные позиции: %s" % " / ".join(positions)
-			priority_lbl.add_theme_font_size_override("font_size", 14)
+			priority_lbl.theme_type_variation = &"Label14"
 			priority_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 			vb.add_child(priority_lbl)
 
@@ -387,12 +386,11 @@ func _build_god_center_column() -> Control:
 func _make_equip_slot_entry(slot_type: int, slot_label: String, item: ItemResource) -> Control:
 	var wrap := VBoxContainer.new()
 	wrap.alignment = BoxContainer.ALIGNMENT_CENTER
-	wrap.add_theme_constant_override("separation", 4)
-
+	wrap.theme_type_variation = &"VBox4"
 	var type_lbl := Label.new()
 	type_lbl.text = slot_label
 	type_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	type_lbl.add_theme_font_size_override("font_size", 13)
+	type_lbl.theme_type_variation = &"Label13"
 	type_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 	wrap.add_child(type_lbl)
 
@@ -420,18 +418,17 @@ func _make_equip_slot_entry(slot_type: int, slot_label: String, item: ItemResour
 
 func _make_bar_with_label(label_text: String, bar: ProgressBar, value_text: String, color: Color) -> Control:
 	var wrapper := VBoxContainer.new()
-	wrapper.add_theme_constant_override("separation", 2)
-
+	wrapper.theme_type_variation = &"VBox2"
 	var hb := HBoxContainer.new()
 	var name_lbl := Label.new()
 	name_lbl.text = label_text
-	name_lbl.add_theme_font_size_override("font_size", 14)
+	name_lbl.theme_type_variation = &"Label14"
 	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(name_lbl)
 
 	var val_lbl := Label.new()
 	val_lbl.text = value_text
-	val_lbl.add_theme_font_size_override("font_size", 14)
+	val_lbl.theme_type_variation = &"Label14"
 	hb.add_child(val_lbl)
 	wrapper.add_child(hb)
 
@@ -479,13 +476,13 @@ func _show_equip_picker(slot_type: int) -> void:
 	panel.add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
+	vb.theme_type_variation = &"VBox14"
 	margin.add_child(vb)
 
 	var title := Label.new()
 	title.text = "Выбор: %s" % CampaignScreen._EQUIP_SLOT_NAMES[slot_type]
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	var unequip_btn := Button.new()
@@ -497,7 +494,7 @@ func _show_equip_picker(slot_type: int) -> void:
 
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 16)
+	body.theme_type_variation = &"HBox16"
 	vb.add_child(body)
 
 	var scroll := ScrollContainer.new()
@@ -558,7 +555,7 @@ func _show_equip_picker(slot_type: int) -> void:
 		var empty := Label.new()
 		empty.text = "Нет подходящих предметов"
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty.add_theme_font_size_override("font_size", 14)
+		empty.theme_type_variation = &"Label14"
 		grid.add_child(empty)
 
 ## Карточка предмета в окне выбора: только иконка на всю ячейку, наведение обновляет

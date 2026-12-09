@@ -46,13 +46,13 @@ func _show_artifact_type_window() -> void:
 	panel.add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 16)
+	vb.theme_type_variation = &"VBox16"
 	margin.add_child(vb)
 
 	var title := Label.new()
 	title.text = "Сад творения"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -63,25 +63,25 @@ func _show_artifact_type_window() -> void:
 	var type_hint := Label.new()
 	type_hint.text = "Выберите тип артефакта"
 	type_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	type_hint.add_theme_font_size_override("font_size", 16)
+	type_hint.theme_type_variation = &"Label16"
 	vb.add_child(type_hint)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
+	row.theme_type_variation = &"HBox16"
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(row)
 
 	for i in range(CampaignScreen.ARTIFACT_TYPE_NAMES.size()):
 		var cost: int = CampaignScreen.ARTIFACT_TYPE_COST[i]
 		var wrap := VBoxContainer.new()
-		wrap.add_theme_constant_override("separation", 4)
+		wrap.theme_type_variation = &"VBox4"
 		wrap.alignment = BoxContainer.ALIGNMENT_CENTER
 
 		var card := Button.new()
 		card.custom_minimum_size = Vector2(150, 150)
 		card.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.text = CampaignScreen.ARTIFACT_TYPE_NAMES[i]
-		card.add_theme_font_size_override("font_size", 16)
+		card.theme_type_variation = &"Button16"
 		var sample := load(CampaignScreen.ARTIFACT_COMMON_ITEMS[i][0]) as ItemResource
 		if sample != null and sample.icon != null:
 			card.icon = sample.icon
@@ -133,7 +133,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	panel.add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.theme_type_variation = &"VBox12"
 	margin.add_child(vb)
 
 	var cost: int = CampaignScreen.ARTIFACT_TYPE_COST[item_type]
@@ -142,7 +142,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	var title := Label.new()
 	title.text = "Сад творения"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -153,25 +153,25 @@ func _show_artifact_item_window(item_type: int) -> void:
 	var type_label := Label.new()
 	type_label.text = CampaignScreen.ARTIFACT_TYPE_NAMES[item_type]
 	type_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	type_label.add_theme_font_size_override("font_size", 20)
+	type_label.theme_type_variation = &"Label20"
 	vb.add_child(type_label)
 
 	var cost_row := HBoxContainer.new()
 	cost_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	cost_row.add_theme_constant_override("separation", 8)
+	cost_row.theme_type_variation = &"HBox8"
 	var cost_prefix := Label.new()
 	cost_prefix.text = "Стоимость создания:"
-	cost_prefix.add_theme_font_size_override("font_size", 15)
+	cost_prefix.theme_type_variation = &"Label15"
 	cost_row.add_child(cost_prefix)
 	cost_row.add_child(_screen._make_thoughts_icon_row(cost))
 	var cost_suffix := Label.new()
 	cost_suffix.text = "(есть:"
-	cost_suffix.add_theme_font_size_override("font_size", 15)
+	cost_suffix.theme_type_variation = &"Label15"
 	cost_row.add_child(cost_suffix)
 	cost_row.add_child(_screen._make_thoughts_icon_row(thoughts_amount))
 	var cost_close := Label.new()
 	cost_close.text = ")"
-	cost_close.add_theme_font_size_override("font_size", 15)
+	cost_close.theme_type_variation = &"Label15"
 	cost_row.add_child(cost_close)
 	if thoughts_amount < cost:
 		for lbl in [cost_prefix, cost_suffix, cost_close]:
@@ -182,7 +182,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 		var error_label := Label.new()
 		error_label.text = _screen._artifact_create_error
 		error_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		error_label.add_theme_font_size_override("font_size", 15)
+		error_label.theme_type_variation = &"Label15"
 		error_label.add_theme_color_override("font_color", Color(0.9, 0.4, 0.4))
 		vb.add_child(error_label)
 		_screen._artifact_create_error = ""
@@ -190,7 +190,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	var back_btn := Button.new()
 	back_btn.text = "← Другой тип"
 	back_btn.custom_minimum_size = Vector2(120, 36)
-	back_btn.add_theme_font_size_override("font_size", 14)
+	back_btn.theme_type_variation = &"Button14"
 	back_btn.pressed.connect(_show_artifact_type_window)
 	vb.add_child(back_btn)
 
@@ -218,13 +218,13 @@ func _show_artifact_item_window(item_type: int) -> void:
 ## Строит одну кликабельную карточку выбора предмета (или "Случайный", если item == null).
 func _make_artifact_pick_card(display_name: String, item: ItemResource, specific_path: String) -> Control:
 	var wrap := VBoxContainer.new()
-	wrap.add_theme_constant_override("separation", 2)
+	wrap.theme_type_variation = &"VBox2"
 	wrap.alignment = BoxContainer.ALIGNMENT_CENTER
 
 	var card := Button.new()
 	card.custom_minimum_size = Vector2(150, 110)
 	card.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	card.add_theme_font_size_override("font_size", 14)
+	card.theme_type_variation = &"Button14"
 	card.text = display_name
 
 	if item != null and item.icon != null:
@@ -318,7 +318,7 @@ func _show_artifact_result(path: String) -> void:
 	panel.add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
+	vb.theme_type_variation = &"VBox14"
 	margin.add_child(vb)
 
 	var item := load(path) as ItemResource
@@ -326,7 +326,7 @@ func _show_artifact_result(path: String) -> void:
 	var title := Label.new()
 	title.text = "Артефакт сотворён!"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 22)
+	title.theme_type_variation = &"Label22"
 	vb.add_child(title)
 
 	if item != null and item.icon != null:
@@ -340,7 +340,7 @@ func _show_artifact_result(path: String) -> void:
 	var name_label := Label.new()
 	name_label.text = item.item_name if item != null else "Предмет"
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_size_override("font_size", 20)
+	name_label.theme_type_variation = &"Label20"
 	vb.add_child(name_label)
 
 	if item != null:
@@ -358,7 +358,7 @@ func _show_artifact_result(path: String) -> void:
 	var close_btn := Button.new()
 	close_btn.text = "Закрыть"
 	close_btn.custom_minimum_size = Vector2(0, 48)
-	close_btn.add_theme_font_size_override("font_size", 18)
+	close_btn.theme_type_variation = &"Button18"
 	# Артефакт уже создан и сохранён — возвращаемся к выбору типа, а не на экран кампании.
 	close_btn.pressed.connect(_show_artifact_type_window)
 	vb.add_child(close_btn)

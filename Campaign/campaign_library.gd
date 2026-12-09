@@ -48,7 +48,7 @@ func _build_library_overlay(panel_size: Vector2) -> VBoxContainer:
 	panel.add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
+	vb.theme_type_variation = &"VBox14"
 	margin.add_child(vb)
 	return vb
 
@@ -65,7 +65,7 @@ func _show_library_read_window() -> void:
 	var title := Label.new()
 	title.text = "Бесконечная библиотека"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -77,13 +77,13 @@ func _show_library_read_window() -> void:
 	desc.text = "Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда." % CampaignState.LIBRARY_READ_FANTASY_BONUS
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.add_theme_font_size_override("font_size", 15)
+	desc.theme_type_variation = &"Label15"
 	vb.add_child(desc)
 
 	var progress := Label.new()
 	progress.text = "Уже прочитано: +%d к максимальной фантазии" % CampaignState.library_max_fantasy_bonus
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	progress.add_theme_font_size_override("font_size", 14)
+	progress.theme_type_variation = &"Label14"
 	progress.add_theme_color_override("font_color", Color(0.75, 0.82, 0.95))
 	vb.add_child(progress)
 
@@ -94,7 +94,7 @@ func _show_library_read_window() -> void:
 	var cost_label := Label.new()
 	cost_label.text = "Стоимость: %d мыслей (есть: %d)" % [cost, thoughts_amount]
 	cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cost_label.add_theme_font_size_override("font_size", 15)
+	cost_label.theme_type_variation = &"Label15"
 	if not can_afford:
 		cost_label.add_theme_color_override("font_color", Color(0.9, 0.4, 0.4))
 	vb.add_child(cost_label)
@@ -102,7 +102,7 @@ func _show_library_read_window() -> void:
 	var read_btn := Button.new()
 	read_btn.text = "Читать (%d мыслей)" % cost
 	read_btn.custom_minimum_size = Vector2(0, 50)
-	read_btn.add_theme_font_size_override("font_size", 18)
+	read_btn.theme_type_variation = &"Button18"
 	read_btn.disabled = not can_afford
 	if not can_afford:
 		read_btn.tooltip_text = "Недостаточно мыслей"
@@ -143,7 +143,7 @@ func _show_library_spell_upgrade_window() -> void:
 	var title := Label.new()
 	title.text = "Бесконечная библиотека"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -155,7 +155,7 @@ func _show_library_spell_upgrade_window() -> void:
 	desc.text = "Выберите заклинание, чтобы посмотреть, каким оно станет после улучшения."
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.add_theme_font_size_override("font_size", 14)
+	desc.theme_type_variation = &"Label14"
 	vb.add_child(desc)
 
 	var center_grid := CenterContainer.new()
@@ -176,7 +176,7 @@ func _show_library_spell_upgrade_window() -> void:
 		var card := Button.new()
 		card.custom_minimum_size = Vector2(150, 130)
 		card.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		card.add_theme_font_size_override("font_size", 15)
+		card.theme_type_variation = &"Button15"
 		var level_text := "\n(ур. %d/2)" % level if level > 0 else ""
 		card.text = "%s%s" % [spell.spell_name, level_text]
 		var icon_tex := spell.get_icon_texture()
@@ -223,7 +223,7 @@ func _build_spell_detail_overlay(panel_size: Vector2) -> VBoxContainer:
 	panel.add_child(margin)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
+	vb.theme_type_variation = &"VBox14"
 	margin.add_child(vb)
 	return vb
 
@@ -239,7 +239,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 	var title := Label.new()
 	title.text = spell.spell_name
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 26)
+	title.theme_type_variation = &"Label26"
 	vb.add_child(title)
 
 	var current_level := CampaignState.get_spell_upgrade_level(path)
@@ -249,7 +249,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		var maxed_label := Label.new()
 		maxed_label.text = "Заклинание улучшено до максимума (уровень 2/2)."
 		maxed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		maxed_label.add_theme_font_size_override("font_size", 16)
+		maxed_label.theme_type_variation = &"Label16"
 		vb.add_child(maxed_label)
 	else:
 		var next_level := current_level + 1
@@ -258,7 +258,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 
 		var compare_row := HBoxContainer.new()
 		compare_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		compare_row.add_theme_constant_override("separation", 24)
+		compare_row.theme_type_variation = &"HBox24"
 		vb.add_child(compare_row)
 
 		var left_panel := _make_spell_stage_panel("Сейчас (ур. %d)" % current_level, spell, current_display)
@@ -270,10 +270,10 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		var arrow_col := VBoxContainer.new()
 		arrow_col.alignment = BoxContainer.ALIGNMENT_CENTER
 		arrow_col.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		arrow_col.add_theme_constant_override("separation", 6)
+		arrow_col.theme_type_variation = &"VBox6"
 		var arrow_label := Label.new()
 		arrow_label.text = "➜"
-		arrow_label.add_theme_font_size_override("font_size", 40)
+		arrow_label.theme_type_variation = &"Label40"
 		arrow_label.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_COLOR)
 		arrow_col.add_child(arrow_label)
 
@@ -292,7 +292,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 				cost_text += " + 1 эссенция (нет в наличии)"
 		cost_label.text = cost_text
 		cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cost_label.add_theme_font_size_override("font_size", 15)
+		cost_label.theme_type_variation = &"Label15"
 		var affordable := thoughts_amount >= thoughts_cost and (next_level == 1 or essence_path != "")
 		if not affordable:
 			cost_label.add_theme_color_override("font_color", Color(0.9, 0.4, 0.4))
@@ -312,7 +312,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		var upgrade_btn := Button.new()
 		upgrade_btn.text = "Улучшить"
 		upgrade_btn.custom_minimum_size = Vector2(220, 48)
-		upgrade_btn.add_theme_font_size_override("font_size", 18)
+		upgrade_btn.theme_type_variation = &"Button18"
 		upgrade_btn.disabled = not affordable
 		if not affordable:
 			upgrade_btn.tooltip_text = "Недостаточно ресурсов для улучшения"
@@ -322,7 +322,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 	var back_btn := Button.new()
 	back_btn.text = "← Назад"
 	back_btn.custom_minimum_size = Vector2(0, 36)
-	back_btn.add_theme_font_size_override("font_size", 14)
+	back_btn.theme_type_variation = &"Button14"
 	back_btn.pressed.connect(_show_library_spell_upgrade_window)
 	vb.add_child(back_btn)
 
@@ -331,13 +331,13 @@ func _make_spell_stage_panel(stage_title: String, spell: SpellResource, display:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(320, 220)
 	var inner := VBoxContainer.new()
-	inner.add_theme_constant_override("separation", 8)
+	inner.theme_type_variation = &"VBox8"
 	panel.add_child(inner)
 
 	var stage_label := Label.new()
 	stage_label.text = stage_title
 	stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stage_label.add_theme_font_size_override("font_size", 14)
+	stage_label.theme_type_variation = &"Label14"
 	stage_label.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 	inner.add_child(stage_label)
 
@@ -353,20 +353,20 @@ func _make_spell_stage_panel(stage_title: String, spell: SpellResource, display:
 	var name_label := Label.new()
 	name_label.text = spell.spell_name
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_size_override("font_size", 18)
+	name_label.theme_type_variation = &"Label18"
 	inner.add_child(name_label)
 
 	var cost_label := Label.new()
 	cost_label.text = "Стоимость: %d фантазии" % int(display["cost"])
 	cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cost_label.add_theme_font_size_override("font_size", 14)
+	cost_label.theme_type_variation = &"Label14"
 	inner.add_child(cost_label)
 
 	var desc_label := Label.new()
 	desc_label.text = str(display["description"])
 	desc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc_label.add_theme_font_size_override("font_size", 13)
+	desc_label.theme_type_variation = &"Label13"
 	inner.add_child(desc_label)
 
 	return panel
@@ -390,19 +390,19 @@ func _show_library_result(title_text: String, message: String) -> void:
 	var title := Label.new()
 	title.text = title_text
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 22)
+	title.theme_type_variation = &"Label22"
 	vb.add_child(title)
 
 	var msg := Label.new()
 	msg.text = message
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	msg.add_theme_font_size_override("font_size", 16)
+	msg.theme_type_variation = &"Label16"
 	vb.add_child(msg)
 
 	var close_btn := Button.new()
 	close_btn.text = "Закрыть"
 	close_btn.custom_minimum_size = Vector2(0, 48)
-	close_btn.add_theme_font_size_override("font_size", 18)
+	close_btn.theme_type_variation = &"Button18"
 	close_btn.pressed.connect(_close_library_window)
 	vb.add_child(close_btn)

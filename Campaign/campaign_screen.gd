@@ -442,7 +442,7 @@ func _build_ui() -> void:
 	root_vb.offset_bottom = -CAMPAIGN_BOTTOM_BAR_MIN_HEIGHT - ROSTER_BOTTOM_GAP
 	root_vb.mouse_filter = Control.MOUSE_FILTER_PASS
 	root_vb.z_index = 40
-	root_vb.add_theme_constant_override("separation", 14)
+	root_vb.theme_type_variation = &"VBox14"
 	add_child(root_vb)
 
 
@@ -615,14 +615,14 @@ func _make_centered_panel(title_text: String, panel_size: Vector2) -> VBoxContai
 	wrapper.add_child(panel)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.theme_type_variation = &"VBox12"
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.add_child(vb)
 
 	var title := Label.new()
 	title.text = title_text
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	var sep := HSeparator.new()
@@ -644,7 +644,7 @@ func _show_notification(text: String) -> void:
 	notif.set_anchors_preset(Control.PRESET_CENTER)
 	notif.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	notif.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	notif.add_theme_font_size_override("font_size", 28)
+	notif.theme_type_variation = &"Label28"
 	notif.add_theme_color_override("font_color", Color(0.4, 0.9, 0.4))
 	notif.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	notif.add_theme_constant_override("shadow_offset_x", 2)
@@ -673,7 +673,7 @@ func _show_notification(text: String) -> void:
 
 func _make_stat_icon_row(stat_key: String, value_text: String) -> Control:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.theme_type_variation = &"HBox8"
 	var icon := TextureRect.new()
 	icon.custom_minimum_size = _STAT_ICON_SIZE
 	icon.size = _STAT_ICON_SIZE
@@ -687,7 +687,7 @@ func _make_stat_icon_row(stat_key: String, value_text: String) -> Control:
 	row.add_child(icon)
 	var lbl := Label.new()
 	lbl.text = value_text
-	lbl.add_theme_font_size_override("font_size", 15)
+	lbl.theme_type_variation = &"Label15"
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(lbl)
 	return row
@@ -696,7 +696,7 @@ func _make_stat_icon_row(stat_key: String, value_text: String) -> Control:
 ## артефакта, где количество мыслей должно отображаться только иконкой.
 func _make_thoughts_icon_row(amount: int) -> Control:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
+	row.theme_type_variation = &"HBox4"
 	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(26, 26)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -708,7 +708,7 @@ func _make_thoughts_icon_row(amount: int) -> Control:
 	var lbl := Label.new()
 	lbl.text = str(amount)
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 15)
+	lbl.theme_type_variation = &"Label15"
 	row.add_child(lbl)
 	return row
 

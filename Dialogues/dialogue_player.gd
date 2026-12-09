@@ -139,18 +139,18 @@ func _show_menu() -> void:
 		margin.add_theme_constant_override("margin_" + side, 24)
 	panel.add_child(margin)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	vb.theme_type_variation = &"VBox10"
 	margin.add_child(vb)
 	var title := Label.new()
 	title.text = "Меню"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 	for entry in [["Продолжить", _close_menu], ["Настройки", _menu_settings], ["Главное меню", _menu_main_menu]]:
 		var btn := Button.new()
 		btn.text = entry[0]
 		btn.custom_minimum_size = Vector2(260, 48)
-		btn.add_theme_font_size_override("font_size", 20)
+		btn.theme_type_variation = &"Button20"
 		btn.pressed.connect(entry[1])
 		vb.add_child(btn)
 	# Правый клик по затемнению — закрыть, как и остальные оверлеи проекта.
@@ -551,13 +551,13 @@ func _show_log() -> void:
 	_log_overlay.add_child(panel)
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 14)
+	root.theme_type_variation = &"VBox14"
 	panel.add_child(root)
 
 	var title := Label.new()
 	title.text = "Журнал реплик"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 30)
+	title.theme_type_variation = &"Label30"
 	root.add_child(title)
 
 	var scroll := ScrollContainer.new()
@@ -566,7 +566,7 @@ func _show_log() -> void:
 	root.add_child(scroll)
 
 	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 16)
+	list.theme_type_variation = &"VBox16"
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
 
@@ -578,10 +578,10 @@ func _show_log() -> void:
 	else:
 		for entry in _history:
 			var entry_box := VBoxContainer.new()
-			entry_box.add_theme_constant_override("separation", 2)
+			entry_box.theme_type_variation = &"VBox2"
 			var speaker_l := Label.new()
 			speaker_l.text = str(entry.get("speaker", ""))
-			speaker_l.add_theme_font_size_override("font_size", 20)
+			speaker_l.theme_type_variation = &"Label20"
 			speaker_l.add_theme_color_override("font_color", Color(0.83, 0.72, 0.45, 1.0))
 			entry_box.add_child(speaker_l)
 			var text_l := RichTextLabel.new()
@@ -596,7 +596,7 @@ func _show_log() -> void:
 	var close_btn := Button.new()
 	close_btn.text = "Закрыть"
 	close_btn.custom_minimum_size = Vector2(200, 50)
-	close_btn.add_theme_font_size_override("font_size", 20)
+	close_btn.theme_type_variation = &"Button20"
 	close_btn.pressed.connect(_close_log)
 	root.add_child(close_btn)
 

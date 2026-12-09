@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/Dialogs/help_window.gd" id="1_hw"]
+
+[node name="HelpOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hw")
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(900, 620)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Root" type="VBoxContainer" parent="Center/Panel/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"VBox18"
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Label36"
+text = "Помощь"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TopicList" type="VBoxContainer" parent="Center/Panel/Margin/Root/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"VBox12"
+
+[node name="Body" type="RichTextLabel" parent="Center/Panel/Margin/Root"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(760, 390)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+
+[node name="Disable" type="Button" parent="Center/Panel/Margin/Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 58)
+layout_mode = 2
+theme_type_variation = &"Button24"
+text = "Убрать подсказки"
+
+[node name="Back" type="Button" parent="Center/Panel/Margin/Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 54)
+layout_mode = 2
+theme_type_variation = &"Button22"
+text = "Назад"

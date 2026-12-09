@@ -48,13 +48,13 @@ func _show_scales_window() -> void:
 	panel.add_child(margin)
 
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 16)
+	root.theme_type_variation = &"VBox16"
 	margin.add_child(root)
 
 	var title := Label.new()
 	title.text = "Весы переосмысления"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 26)
+	title.theme_type_variation = &"Label26"
 	root.add_child(title)
 
 	var back_btn := _make_scales_button("Назад", Vector2(120, 40))
@@ -70,7 +70,7 @@ func _show_scales_window() -> void:
 	_screen._scales_body = VBoxContainer.new()
 	_screen._scales_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_screen._scales_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_screen._scales_body.add_theme_constant_override("separation", 14)
+	_screen._scales_body.theme_type_variation = &"VBox14"
 	root.add_child(_screen._scales_body)
 	_refresh_scales_window()
 
@@ -118,12 +118,12 @@ func _refresh_scales_window() -> void:
 func _build_scales_improve_tab() -> void:
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 24)
+	row.theme_type_variation = &"HBox24"
 	_screen._scales_body.add_child(row)
 
 	var left := VBoxContainer.new()
 	left.custom_minimum_size = Vector2(260.0, 1.0)
-	left.add_theme_constant_override("separation", 10)
+	left.theme_type_variation = &"VBox10"
 	row.add_child(left)
 
 	var item_slot := _make_scales_item_slot_button()
@@ -132,19 +132,19 @@ func _build_scales_improve_tab() -> void:
 
 	var item_info := Label.new()
 	item_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	item_info.add_theme_font_size_override("font_size", 20)
+	item_info.theme_type_variation = &"Label20"
 	item_info.text = _scales_selected_item_summary()
 	left.add_child(item_info)
 
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 14)
+	right.theme_type_variation = &"VBox14"
 	row.add_child(right)
 
 	var cost := Label.new()
 	cost.text = _scales_upgrade_cost_text()
 	cost.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	cost.add_theme_font_size_override("font_size", 24)
+	cost.theme_type_variation = &"Label24"
 	right.add_child(cost)
 
 	if _scales_selected_item_needs_essence():
@@ -161,7 +161,7 @@ func _build_scales_improve_tab() -> void:
 
 func _build_scales_rethink_tab() -> void:
 	var selected_label := Label.new()
-	selected_label.add_theme_font_size_override("font_size", 22)
+	selected_label.theme_type_variation = &"Label22"
 	selected_label.text = "Мысли: %d" % CampaignState.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
 	_screen._scales_body.add_child(selected_label)
 
@@ -171,13 +171,13 @@ func _build_scales_rethink_tab() -> void:
 	if _screen._scales_selected_essence_path != "":
 		selected_amount = CampaignState.get_currency_amount(_screen._scales_selected_essence_path)
 	var amount_label := Label.new()
-	amount_label.add_theme_font_size_override("font_size", 22)
+	amount_label.theme_type_variation = &"Label22"
 	amount_label.text = "Выбранной эссенции: %d" % selected_amount
 	_screen._scales_body.add_child(amount_label)
 
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 18)
+	actions.theme_type_variation = &"HBox18"
 	_screen._scales_body.add_child(actions)
 
 	var buy_btn := _make_scales_button("Купить эссенцию\n600 мыслей", Vector2(260.0, 84.0))
@@ -209,7 +209,7 @@ func _toggle_scales_item_picker() -> void:
 func _build_scales_item_picker() -> void:
 	var title := Label.new()
 	title.text = "Артефакты"
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"Label24"
 	_screen._scales_body.add_child(title)
 
 	var panel := PanelContainer.new()
@@ -230,7 +230,7 @@ func _build_scales_item_picker() -> void:
 	if paths.is_empty():
 		var empty := Label.new()
 		empty.text = "Сокровищница пуста"
-		empty.add_theme_font_size_override("font_size", 22)
+		empty.theme_type_variation = &"Label22"
 		grid.add_child(empty)
 		return
 	for item_path in paths:
@@ -285,12 +285,12 @@ func _select_scales_item(item_path: String) -> void:
 func _build_scales_essence_selector(parent: VBoxContainer) -> void:
 	var label := Label.new()
 	label.text = "Эссенция"
-	label.add_theme_font_size_override("font_size", 22)
+	label.theme_type_variation = &"Label22"
 	parent.add_child(label)
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 10)
+	row.theme_type_variation = &"HBox10"
 	parent.add_child(row)
 	for essence_name_variant in CampaignScreen.CREATION_ESSENCES.keys():
 		var essence_name := str(essence_name_variant)
@@ -424,7 +424,7 @@ func _make_scales_button(text: String, min_size: Vector2) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = min_size
-	button.add_theme_font_size_override("font_size", 22)
+	button.theme_type_variation = &"Button22"
 	button.add_theme_stylebox_override("normal", _make_scales_button_style(false))
 	button.add_theme_stylebox_override("hover", _make_scales_button_style(true))
 	button.add_theme_stylebox_override("pressed", _make_scales_button_style(true))

@@ -29,7 +29,7 @@ func setup_hover_info_panel():
 	# стоит в ~640,300) и блокирует Area2D — клик «то проходит, то нет».
 	_scene._hover_info_panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	_scene._hover_content = HBoxContainer.new()
-	_scene._hover_content.add_theme_constant_override("separation", 10)
+	_scene._hover_content.theme_type_variation = &"HBox10"
 	_scene._hover_content.mouse_filter = Control.MOUSE_FILTER_PASS
 	_scene._hover_info_panel.add_child(_scene._hover_content)
 	# fit_content=true заставляет RichTextLabel расти под свой текст, игнорируя
