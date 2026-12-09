@@ -4,7 +4,8 @@ class_name ArenaRandomLogic
 ## Универсальный ИИ для юнитов Арены (Новичок, Гладиатор, Гоплит, Кентавр)
 ## и общий рандомный фоллбэк для других юнитов (Кобольд, Гном-щитовик, Гном-кузнец,
 ## Голем, Каменные великаны).
-## Выбирает случайную доступную способность из текущей позиции и валидную цель.
+## Выбирает случайную доступную способность из текущей позиции и случайную подходящую цель-бога
+## (союзник для способностей на союзников — первый подходящий).
 ## allies — команда самого юнита, нужна для способностей с целью Ally/All_Allies.
 ## exclude — способности, которые нужно пропустить (например, уже рассмотренные по условию).
 
@@ -26,9 +27,11 @@ static func get_decision(monster: Combatant, heroes: Array, allies: Array = [], 
 				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
 					return {"ability": ab, "target": a}
 			continue
-		for h in heroes:
-			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
+		# Цель — случайный подходящий бог (раньше всегда первый по позиции; 9 декабря владелец:
+		# эти враги должны бить случайного).
+		var target := random_target(heroes, ab)
+		if target != null:
+			return {"ability": ab, "target": target}
 	return {}
 
 
