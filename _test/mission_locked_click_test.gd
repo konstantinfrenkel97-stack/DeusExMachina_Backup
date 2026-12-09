@@ -8,7 +8,7 @@ extends Node
 ## Картинка и полоса должны вести себя одинаково.
 var fails := 0
 func _f(m): fails += 1; print("FAIL: ", m)
-const LOCATIONS := ["Топь", "Звезды", "Арена"]
+const LOCATIONS := ["swamp", "stars", "arena"]
 func _ready():
 	get_tree().current_scene = null
 	process_mode = Node.PROCESS_MODE_ALWAYS

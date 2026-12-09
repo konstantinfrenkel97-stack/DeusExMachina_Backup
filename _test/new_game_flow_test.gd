@@ -76,7 +76,7 @@ func _run() -> void:
 	# ---- 4 бога через окно Сада творения: выбор эссенций в слоты и кнопка «Создать»
 	var scr = get_tree().current_scene
 	print("ESSENCES ", _essences())
-	for pair in [["Природа", "Сила"], ["Власть", "Природа"], ["Власть", "Сила"], ["Природа", "Хаос"]]:
+	for pair in [["nature", "strength"], ["power", "nature"], ["power", "strength"], ["nature", "chaos"]]:
 		scr._creation._show_creation_window()
 		await get_tree().process_frame
 		for si in 2:

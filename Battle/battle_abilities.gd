@@ -369,10 +369,9 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				# Суккуб: пассивка — -30% урона от богов (кроме Дану/Моргана/Чернобог) к Суккубу
 				if target.special_effect_type == "succubus_god_resist" and not attacker.is_enemy:
 					# attacker — бог (герой). Список иммунных: Дану, Моргана, Чернобог
-					var _sr_name = attacker.unit_name
-					if _sr_name != "Дану" and _sr_name != "Моргана Лефей" and _sr_name != "Моргана" and _sr_name != "Чернобог":
+					if not GameIds.SUCCUBUS_RESIST_IGNORED_BY.has(attacker.source_resource_path):
 						final_damage = int(final_damage * 0.7)
-						log_lines.append("  → [Суккуб] -30%% урона от бога %s." % _sr_name)
+						log_lines.append("  → [Суккуб] -30%% урона от бога %s." % attacker.unit_name)
 				# Асура: пассивка — если атака не критическая, урон по Асуре -50%
 				if target.special_effect_type == "asura_noncrit_reduce" and not is_crit:
 					final_damage = int(final_damage * 0.5)

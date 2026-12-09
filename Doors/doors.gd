@@ -6,30 +6,30 @@ extends Control
 const CAMPAIGN_SCENE := "res://Campaign/campaign_screen.tscn"
 const MISSION_CHOICE_SCENE := "res://Doors/mission_choice_screen.tscn"
 
-# Локации по кругу по часовой стрелке, начиная с самой верхней.
+# id локаций (Locations) по кругу по часовой стрелке, начиная с самой верхней.
 const LOCATIONS_CLOCKWISE: Array[String] = [
-	"Облака", "Глубина", "Острова", "Пустыня", "Арена",
-	"Замок", "Корабли", "Тоннели", "Хельхейм", "Ад",
-	"Джунгли", "Топь", "Сад", "Горы", "Звезды",
+	"clouds", "depths", "island", "desert", "arena",
+	"castle", "ships", "tunnels", "helheim", "hell",
+	"jungle", "swamp", "garden", "mountains", "stars",
 ]
 
 # Иконка-дверь (закрытая) для каждой локации.
 const LOCATION_DOORS := {
-	"Звезды": "res://Doors/Stars_door.png",
-	"Облака": "res://Doors/Clouds_door.png",
-	"Острова": "res://Doors/islands_door.png",
-	"Корабли": "res://Doors/Ships_door.png",
-	"Глубина": "res://Doors/Depth_door.png",
-	"Хельхейм": "res://Doors/Helheim_door.png",
-	"Ад": "res://Doors/Hell_Door (1).png",
-	"Тоннели": "res://Doors/Tunnels_door.png",
-	"Топь": "res://Doors/Marsh_door.png",
-	"Сад": "res://Doors/Garden_door.png",
-	"Джунгли": "res://Doors/Jungle_door.png",
-	"Пустыня": "res://Doors/Desert_door.png",
-	"Замок": "res://Doors/Castle_door (1).png",
-	"Арена": "res://Doors/Arena_door (1).png",
-	"Горы": "res://Doors/Peaks_door.png",
+	"stars": "res://Doors/Stars_door.png",
+	"clouds": "res://Doors/Clouds_door.png",
+	"island": "res://Doors/islands_door.png",
+	"ships": "res://Doors/Ships_door.png",
+	"depths": "res://Doors/Depth_door.png",
+	"helheim": "res://Doors/Helheim_door.png",
+	"hell": "res://Doors/Hell_Door (1).png",
+	"tunnels": "res://Doors/Tunnels_door.png",
+	"swamp": "res://Doors/Marsh_door.png",
+	"garden": "res://Doors/Garden_door.png",
+	"jungle": "res://Doors/Jungle_door.png",
+	"desert": "res://Doors/Desert_door.png",
+	"castle": "res://Doors/Castle_door (1).png",
+	"arena": "res://Doors/Arena_door (1).png",
+	"mountains": "res://Doors/Peaks_door.png",
 }
 
 # Иконка-дверь (открытая) для каждой локации — показывается вместо закрытой,
@@ -37,21 +37,21 @@ const LOCATION_DOORS := {
 # (CampaignState.is_location_opened). Имена файлов — как есть на диске
 # (в паре мест с опечатками в исходных ассетах).
 const LOCATION_DOORS_OPEN := {
-	"Звезды": "res://Doors/Starts_door_open.png",
-	"Облака": "res://Doors/Clouds_door_open.png",
-	"Острова": "res://Doors/Islands_door_open.png",
-	"Корабли": "res://Doors/Ships_door_open.png",
-	"Глубина": "res://Doors/Depth_door_open.png",
-	"Хельхейм": "res://Doors/Helheim_door_open.png",
-	"Ад": "res://Doors/Hell_door_Open (1).png",
-	"Тоннели": "res://Doors/tunnels_door_open.png",
-	"Топь": "res://Doors/Marsh_door_open.png",
-	"Сад": "res://Doors/Garden_door_open.png",
-	"Джунгли": "res://Doors/Jungle_door_open.png",
-	"Пустыня": "res://Doors/Desert_door_open.png",
-	"Замок": "res://Doors/Castle_door_open.png",
-	"Арена": "res://Doors/Arena_door_open.png",
-	"Горы": "res://Doors/Peaks_door_open.png",
+	"stars": "res://Doors/Starts_door_open.png",
+	"clouds": "res://Doors/Clouds_door_open.png",
+	"island": "res://Doors/Islands_door_open.png",
+	"ships": "res://Doors/Ships_door_open.png",
+	"depths": "res://Doors/Depth_door_open.png",
+	"helheim": "res://Doors/Helheim_door_open.png",
+	"hell": "res://Doors/Hell_door_Open (1).png",
+	"tunnels": "res://Doors/tunnels_door_open.png",
+	"swamp": "res://Doors/Marsh_door_open.png",
+	"garden": "res://Doors/Garden_door_open.png",
+	"jungle": "res://Doors/Jungle_door_open.png",
+	"desert": "res://Doors/Desert_door_open.png",
+	"castle": "res://Doors/Castle_door_open.png",
+	"arena": "res://Doors/Arena_door_open.png",
+	"mountains": "res://Doors/Peaks_door_open.png",
 }
 
 
@@ -125,7 +125,7 @@ func _build_locations() -> void:
 		var pos := door_center(i, vp)
 		var btn := Button.new()
 		btn.text = "" # только иконка-дверь, без текста
-		btn.tooltip_text = loc
+		btn.tooltip_text = Locations.display_name(loc)
 		btn.flat = true # без рамки кнопки — видна только дверь
 		btn.expand_icon = true
 		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER

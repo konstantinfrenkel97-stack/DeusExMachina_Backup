@@ -1,7 +1,7 @@
 extends Node
 ## Реальный путь: экран кампании → разговор с богом (как кнопкой на портрете) → меню
 ## вопросов. Каждая доступная тема проигрывается до конца и должна вернуть в меню.
-## --god=res://Gods/Loki/Loki.tres  --opened=Хельхейм (открыть дверь заранее)
+## --god=res://Gods/Loki/Loki.tres  --opened=helheim (id локации, открыть дверь заранее)
 var GOD := "res://Gods/Loki/Loki.tres"
 var OPENED := ""
 var COMPLETED := ""

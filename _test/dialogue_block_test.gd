@@ -37,7 +37,7 @@ func _run():
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
-	CampaignState.open_location("Хельхейм")
+	CampaignState.open_location("helheim")
 	for g in ["res://Gods/Loki/Loki.tres", "res://Gods/Thor/thor.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Zeus/zeus.tres"]: CampaignState.add_god(g)
 	get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")
 	for k in 60: await get_tree().process_frame

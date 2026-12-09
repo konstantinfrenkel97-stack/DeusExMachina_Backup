@@ -110,7 +110,7 @@ func _state():
 	CampaignState.before_first_battle_played = true; CampaignState.first_battle_completed = true
 	CampaignState.before_doors_played = true; CampaignState.ask_a_god_hint_shown = true
 	CampaignState.battle_tutorial_intro_shown = true; CampaignState.battle_tutorial_targeting_shown = true
-	CampaignState.opened_locations.append("Топь")
+	CampaignState.opened_locations.append("swamp")
 	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_DONE
 func _clear_system(scn):
 	var host = scn.get_node_or_null(SystemUI.NODE_NAME)

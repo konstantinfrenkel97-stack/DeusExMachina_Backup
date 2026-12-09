@@ -128,7 +128,7 @@ var tutorial_disabled: bool:
 		GameSettings.set_tutorial_hints_enabled(not value)
 ## Локации (CombatManager.selected_location_id), в которых игрок уже бывал хотя
 ## бы раз — для подсказки "у этой локации есть особые свойства" (один раз на
-## локацию). Не путать с opened_locations — там отображаемые имена локаций,
+## локацию). opened_locations хранит те же id (до SAVE_VERSION 7 — русские названия),
 ## открытых через диалог с богом ("Открыть дверь"), а не факт визита.
 var visited_locations: Array[String] = []
 
@@ -149,64 +149,64 @@ func is_dialogue_choice_read(dialogue_id: String, choice_id: String) -> bool:
 func mark_dialogue_choice_read(dialogue_id: String, choice_id: String) -> void:
 	read_dialogue_choices[dialogue_id + ":" + choice_id] = true
 
-## Папка бога (Gods/<Folder>/...) → локация, которую он открывает.
+## Папка бога (Gods/<Folder>/...) → id локации (Locations), которую он открывает.
 const GOD_FOLDER_TO_LOCATION := {
-	"Loki": "Хельхейм",
-	"Hades": "Ад",
-	"Thor": "Тоннели",
-	"Chernobog": "Облака",
-	"Odin": "Звезды",
-	"Zeus": "Горы",
-	"Koschei": "Топь",
-	"Danu": "Сад",
-	"Shiva": "Джунгли",
-	"Osiris": "Пустыня",
-	"Set": "Арена",
-	"Morgan": "Замок",
-	"Samdi": "Корабли",
-	"Poseidon": "Глубина",
-	"Susanoo": "Острова",
+	"Loki": "helheim",
+	"Hades": "hell",
+	"Thor": "tunnels",
+	"Chernobog": "clouds",
+	"Odin": "stars",
+	"Zeus": "mountains",
+	"Koschei": "swamp",
+	"Danu": "garden",
+	"Shiva": "jungle",
+	"Osiris": "desert",
+	"Set": "arena",
+	"Morgan": "castle",
+	"Samdi": "ships",
+	"Poseidon": "depths",
+	"Susanoo": "island",
 }
 
 ## Локация → путь к её миссии "Welcome_to_<локация>". Локации без записи здесь
 ## ещё не имеют авторизованной миссии — дверь всё равно откроется, но входа
 ## пока не будет (см. Doors/doors.gd::_on_location_selected).
 const LOCATION_TO_WELCOME_MISSION := {
-	"Хельхейм": "res://Missions/Helheim/welcome_to_helheim_mission.tres",
-	"Ад": "res://Missions/Hell/welcome_to_hell.tres",
-	"Тоннели": "res://Missions/Tunnels/welcome_to_tunnels.tres",
-	"Облака": "res://Missions/Clouds/welcome_to_clouds.tres",
-	"Острова": "res://Missions/Islands/welcome_to_islands.tres",
-	"Звезды": "res://Missions/Stars/welcome_to_stars.tres",
-	"Пустыня": "res://Missions/Desert/welcome_to_desert.tres",
-	"Арена": "res://Missions/Arena/welcome_to_arena.tres",
-	"Замок": "res://Missions/Castle/welcome_to_castle.tres",
-	"Корабли": "res://Missions/Ships/welcome_to_ships.tres",
-	"Горы": "res://Missions/Mountains/welcome_to_mountains.tres",
-	"Топь": "res://Missions/Marsh/welcome_to_marsh.tres",
-	"Сад": "res://Missions/Garden/welcome_to_garden.tres",
-	"Глубина": "res://Missions/Depths/welcome_to_depths.tres",
-	"Джунгли": "res://Missions/Jungle/welcome_to_jungle.tres",
+	"helheim": "res://Missions/Helheim/welcome_to_helheim_mission.tres",
+	"hell": "res://Missions/Hell/welcome_to_hell.tres",
+	"tunnels": "res://Missions/Tunnels/welcome_to_tunnels.tres",
+	"clouds": "res://Missions/Clouds/welcome_to_clouds.tres",
+	"island": "res://Missions/Islands/welcome_to_islands.tres",
+	"stars": "res://Missions/Stars/welcome_to_stars.tres",
+	"desert": "res://Missions/Desert/welcome_to_desert.tres",
+	"arena": "res://Missions/Arena/welcome_to_arena.tres",
+	"castle": "res://Missions/Castle/welcome_to_castle.tres",
+	"ships": "res://Missions/Ships/welcome_to_ships.tres",
+	"mountains": "res://Missions/Mountains/welcome_to_mountains.tres",
+	"swamp": "res://Missions/Marsh/welcome_to_marsh.tres",
+	"garden": "res://Missions/Garden/welcome_to_garden.tres",
+	"depths": "res://Missions/Depths/welcome_to_depths.tres",
+	"jungle": "res://Missions/Jungle/welcome_to_jungle.tres",
 }
 
 ## Локация → путь ко второй миссии локации (см. Doors/mission_choice_screen.gd —
 ## привязывается ко второму трафарету по пути от нижнего левого угла к верхнему правому).
 const LOCATION_TO_MISSION_2 := {
-	"Хельхейм": "res://Missions/Helheim/helheim_mission_2.tres",
-	"Ад": "res://Missions/Hell/hell_mission_2.tres",
-	"Тоннели": "res://Missions/Tunnels/tunnels_mission_2.tres",
-	"Облака": "res://Missions/Clouds/clouds_mission_2.tres",
-	"Острова": "res://Missions/Islands/islands_mission_2.tres",
-	"Звезды": "res://Missions/Stars/stars_mission_2.tres",
-	"Пустыня": "res://Missions/Desert/desert_mission_2.tres",
-	"Арена": "res://Missions/Arena/Arena_Mission_2.tres",
-	"Замок": "res://Missions/Castle/castle_mission_2.tres",
-	"Корабли": "res://Missions/Ships/ships_mission_2.tres",
-	"Горы": "res://Missions/Mountains/mountains_mission_2.tres",
-	"Топь": "res://Missions/Marsh/marsh_mission_2.tres",
-	"Сад": "res://Missions/Garden/garden_mission_2.tres",
-	"Глубина": "res://Missions/Depths/depths_mission_2.tres",
-	"Джунгли": "res://Missions/Jungle/jungle_mission_2.tres",
+	"helheim": "res://Missions/Helheim/helheim_mission_2.tres",
+	"hell": "res://Missions/Hell/hell_mission_2.tres",
+	"tunnels": "res://Missions/Tunnels/tunnels_mission_2.tres",
+	"clouds": "res://Missions/Clouds/clouds_mission_2.tres",
+	"island": "res://Missions/Islands/islands_mission_2.tres",
+	"stars": "res://Missions/Stars/stars_mission_2.tres",
+	"desert": "res://Missions/Desert/desert_mission_2.tres",
+	"arena": "res://Missions/Arena/Arena_Mission_2.tres",
+	"castle": "res://Missions/Castle/castle_mission_2.tres",
+	"ships": "res://Missions/Ships/ships_mission_2.tres",
+	"mountains": "res://Missions/Mountains/mountains_mission_2.tres",
+	"swamp": "res://Missions/Marsh/marsh_mission_2.tres",
+	"garden": "res://Missions/Garden/garden_mission_2.tres",
+	"depths": "res://Missions/Depths/depths_mission_2.tres",
+	"jungle": "res://Missions/Jungle/jungle_mission_2.tres",
 }
 
 ## Сколько миссий у каждой локации (линейка кнопок внизу экрана выбора миссии,

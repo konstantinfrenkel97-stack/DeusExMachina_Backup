@@ -165,7 +165,7 @@ func _roundtrip_live_state() -> void:
 	CampaignState.first_battle_completed = true
 	CampaignState.battle_tutorial_intro_shown = true
 	CampaignState.room_hints_shown = true
-	CampaignState.open_location("Хельхейм")
+	CampaignState.open_location("helheim")
 	CampaignState.add_permanent_god_max_hp_bonus("res://Gods/Thor/thor.tres", 5)
 	CampaignState.story_flags["review_test_flag"] = true
 	SaveSystem.save_game(SLOT_PREFIX + "live")

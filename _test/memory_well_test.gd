@@ -24,7 +24,7 @@ func _run():
 	CampaignState.first_battle_completed = true
 	var ZEUS := "res://Gods/Zeus/zeus.tres"; var THOR := "res://Gods/Thor/thor.tres"
 	for g in [ZEUS, THOR, "res://Gods/Odin/Odin.tres", "res://Gods/Loki/Loki.tres"]: CampaignState.add_god(g)
-	CampaignState.open_location("Хельхейм")
+	CampaignState.open_location("helheim")
 	CampaignState.gods.set_god_current_hp(ZEUS, 10)
 	CampaignState.gods.add_god_forgetting(THOR, 1.0)
 	CampaignState.currencies.add_currency_amount("res://Currencies/thoughts.tres", 1500) if ResourceLoader.exists("res://Currencies/thoughts.tres") else null

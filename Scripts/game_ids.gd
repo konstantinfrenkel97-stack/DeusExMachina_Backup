@@ -14,6 +14,13 @@ const INDIGO_TEAR := "res://Enemies/Dungeon/Helheim/Indigo/tear.tres"
 ## Леший: «Ни шагу» — запасной выбор ИИ.
 const LESHY_NI_SHAGU := "res://Enemies/Forest/Marsh/Leshy/ni_shagu.tres"
 
+## Суккуб: пассивка «-30% урона от богов» не действует на Дану, Моргану и Чернобога
+## (раньше — сравнением unit_name, код-ревью п.14).
+const DANU_GOD := "res://Gods/Danu/Danu.tres"
+const MORGAN_GOD := "res://Gods/Morgan/Morgan.tres"
+const CHERNOBOG_GOD := "res://Gods/Chernobog/Chernobog.tres"
+const SUCCUBUS_RESIST_IGNORED_BY: Array[String] = [DANU_GOD, MORGAN_GOD, CHERNOBOG_GOD]
+
 ## Путь → ожидаемый класс ресурса (для проверки при запуске).
 const EXPECTED := {
 	RUM_SPELL: "SpellResource",
@@ -21,6 +28,9 @@ const EXPECTED := {
 	INDIGO_HUNT: "AbilityResource",
 	INDIGO_TEAR: "AbilityResource",
 	LESHY_NI_SHAGU: "AbilityResource",
+	DANU_GOD: "CharacterResource",
+	MORGAN_GOD: "CharacterResource",
+	CHERNOBOG_GOD: "CharacterResource",
 }
 
 ## Ресурс заклинания — тот же, что path (учитывает копии с улучшениями, см. SpellResource.origin_path).

@@ -186,30 +186,41 @@ var help: CampaignHelp
 var _god_overlay: Control
 
 # ── Сад творения (создание богов из двух эссенций) ──
+## id эссенции → её ресурс. id постоянные; показываемое имя — CREATION_ESSENCE_NAMES.
 const CREATION_ESSENCES := {
-	"Сила": "res://Essence/essence_strength.tres",
-	"Природа": "res://Essence/essence_nature.tres",
-	"Власть": "res://Essence/essence_power.tres",
-	"Хаос": "res://Essence/essence_chaos.tres",
-	"Смерть": "res://Essence/essence_death.tres",
+	"strength": "res://Essence/essence_strength.tres",
+	"nature": "res://Essence/essence_nature.tres",
+	"power": "res://Essence/essence_power.tres",
+	"chaos": "res://Essence/essence_chaos.tres",
+	"death": "res://Essence/essence_death.tres",
 }
-# Рецепты: ключ — две эссенции по алфавиту через «|» → путь к богу.
+const CREATION_ESSENCE_NAMES := {
+	"strength": "Сила",
+	"nature": "Природа",
+	"power": "Власть",
+	"chaos": "Хаос",
+	"death": "Смерть",
+}
+
+static func essence_display_name(id: String) -> String:
+	return str(CREATION_ESSENCE_NAMES.get(id, id))
+# Рецепты: ключ — id двух эссенций по алфавиту через «|» → путь к богу.
 const CREATION_RECIPES := {
-	"Природа|Смерть": "res://Gods/Koschei/Koschei.tres",
-	"Сила|Сила": "res://Gods/Susanoo/Susanoo.tres",
-	"Природа|Сила": "res://Gods/Thor/thor.tres",
-	"Власть|Сила": "res://Gods/Odin/Odin.tres",
-	"Сила|Смерть": "res://Gods/Chernobog/Chernobog.tres",
-	"Сила|Хаос": "res://Gods/Shiva/Shiva.tres",
-	"Природа|Природа": "res://Gods/Danu/Danu.tres",
-	"Власть|Природа": "res://Gods/Zeus/zeus.tres",
-	"Природа|Хаос": "res://Gods/Poseidon/Poseidon.tres",
-	"Власть|Власть": "res://Gods/Osiris/Osiris.tres",
-	"Власть|Хаос": "res://Gods/Set/Set.tres",
-	"Власть|Смерть": "res://Gods/Hades/Hades.tres",
-	"Хаос|Хаос": "res://Gods/Loki/Loki.tres",
-	"Смерть|Хаос": "res://Gods/Morgan/Morgan.tres",
-	"Смерть|Смерть": "res://Gods/Samdi/Samdi.tres",
+	"death|nature": "res://Gods/Koschei/Koschei.tres",
+	"strength|strength": "res://Gods/Susanoo/Susanoo.tres",
+	"nature|strength": "res://Gods/Thor/thor.tres",
+	"power|strength": "res://Gods/Odin/Odin.tres",
+	"death|strength": "res://Gods/Chernobog/Chernobog.tres",
+	"chaos|strength": "res://Gods/Shiva/Shiva.tres",
+	"nature|nature": "res://Gods/Danu/Danu.tres",
+	"nature|power": "res://Gods/Zeus/zeus.tres",
+	"chaos|nature": "res://Gods/Poseidon/Poseidon.tres",
+	"power|power": "res://Gods/Osiris/Osiris.tres",
+	"chaos|power": "res://Gods/Set/Set.tres",
+	"death|power": "res://Gods/Hades/Hades.tres",
+	"chaos|chaos": "res://Gods/Loki/Loki.tres",
+	"chaos|death": "res://Gods/Morgan/Morgan.tres",
+	"death|death": "res://Gods/Samdi/Samdi.tres",
 }
 var _creation_overlay: Control
 var _creation_slots: Array[String] = ["", ""]

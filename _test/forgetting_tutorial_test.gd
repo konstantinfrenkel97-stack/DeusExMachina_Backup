@@ -22,7 +22,7 @@ func _run():
 	CampaignState.first_battle_completed = true
 	CampaignState.before_doors_played = true
 	CampaignState.ask_a_god_hint_shown = true
-	CampaignState.opened_locations.append("Топь")
+	CampaignState.opened_locations.append("swamp")
 	# конец первой пройденной миссии: +0,5 забвения каждому богу отряда (MISSION_FORGETTING)
 	for g in gods: CampaignState.gods.add_god_forgetting(g, 0.5)
 	print("stage после миссии: ", CampaignState.forgetting_tutorial_stage)

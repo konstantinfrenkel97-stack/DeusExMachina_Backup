@@ -296,7 +296,7 @@ func _build_scales_essence_selector(parent: VBoxContainer) -> void:
 		var essence_name := str(essence_name_variant)
 		var essence_path := str(CampaignScreen.CREATION_ESSENCES[essence_name])
 		var essence_res := load(essence_path)
-		var button := _make_scales_button("%s: %d" % [essence_name, CampaignState.currencies.get_currency_amount(essence_path)], Vector2(150.0, 54.0))
+		var button := _make_scales_button("%s: %d" % [CampaignScreen.essence_display_name(essence_name), CampaignState.currencies.get_currency_amount(essence_path)], Vector2(150.0, 54.0))
 		var is_selected := _screen._scales_selected_essence_path == essence_path
 		_screen._apply_essence_button_style(button, is_selected)
 		if essence_res != null and essence_res.icon:

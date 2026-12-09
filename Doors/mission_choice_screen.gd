@@ -42,23 +42,23 @@ const GOD_PATH_TO_LOCKED_DIALOGUE := {
 	"res://Gods/Chernobog/Chernobog.tres": "res://Dialogues/Mission_Dialogue/mission_locked_chernobog.tres",
 }
 
-# Русское имя локации (как в Doors/doors.gd::LOCATIONS_CLOCKWISE) → фон выбора миссии.
+# id локации (Locations, как в Doors/doors.gd::LOCATIONS_CLOCKWISE) → фон выбора миссии.
 const LOCATION_BACKGROUNDS := {
-	"Хельхейм": "res://Mission_choice_background/Helheim_mission_choice_background.png",
-	"Ад": "res://Mission_choice_background/hell_mission_choice_background.png",
-	"Тоннели": "res://Mission_choice_background/Tunnels_mission_choice_background.png",
-	"Облака": "res://Mission_choice_background/clouds_mission_choice_background.png",
-	"Звезды": "res://Mission_choice_background/Stars_mission_choice_background.png",
-	"Горы": "res://Mission_choice_background/Peaks_mission_choice_background.png",
-	"Арена": "res://Mission_choice_background/Arena_mission_choice_background.png",
-	"Замок": "res://Mission_choice_background/Castle_mission_choice_background.png",
-	"Пустыня": "res://Mission_choice_background/Desert_mission_choice_background.png",
-	"Глубина": "res://Mission_choice_background/Deep_mission_choice_background.png",
-	"Острова": "res://Mission_choice_background/islands_mission_choice_background.png",
-	"Корабли": "res://Mission_choice_background/Ships_mission_choice_background.png",
-	"Джунгли": "res://Mission_choice_background/Jungle_mission_choice_background.png",
-	"Сад": "res://Mission_choice_background/Garden_mission_choice_background.png",
-	"Топь": "res://Mission_choice_background/Marsh_mission_choice_background.png",
+	"helheim": "res://Mission_choice_background/Helheim_mission_choice_background.png",
+	"hell": "res://Mission_choice_background/hell_mission_choice_background.png",
+	"tunnels": "res://Mission_choice_background/Tunnels_mission_choice_background.png",
+	"clouds": "res://Mission_choice_background/clouds_mission_choice_background.png",
+	"stars": "res://Mission_choice_background/Stars_mission_choice_background.png",
+	"mountains": "res://Mission_choice_background/Peaks_mission_choice_background.png",
+	"arena": "res://Mission_choice_background/Arena_mission_choice_background.png",
+	"castle": "res://Mission_choice_background/Castle_mission_choice_background.png",
+	"desert": "res://Mission_choice_background/Desert_mission_choice_background.png",
+	"depths": "res://Mission_choice_background/Deep_mission_choice_background.png",
+	"island": "res://Mission_choice_background/islands_mission_choice_background.png",
+	"ships": "res://Mission_choice_background/Ships_mission_choice_background.png",
+	"jungle": "res://Mission_choice_background/Jungle_mission_choice_background.png",
+	"garden": "res://Mission_choice_background/Garden_mission_choice_background.png",
+	"swamp": "res://Mission_choice_background/Marsh_mission_choice_background.png",
 }
 
 # "Закрашено", если пиксель маски заметно отличается от того же пикселя исходного
@@ -196,7 +196,7 @@ func _pick_path_order(regions: Array, image_height: float, location: String) -> 
 	var indices: Array[int] = []
 	for i in range(regions.size()):
 		indices.append(i)
-	if location == "Замок":
+	if location == "castle":
 		indices.sort_custom(func(a, b):
 			var ra: Rect2 = regions[a]["rect"]
 			var rb: Rect2 = regions[b]["rect"]

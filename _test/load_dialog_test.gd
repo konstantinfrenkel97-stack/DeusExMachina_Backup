@@ -15,7 +15,7 @@ func _run():
 	for g in ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres"]: CampaignState.add_god(g)
 	CampaignState.before_first_battle_played = true; CampaignState.first_battle_completed = true
 	CampaignState.before_doors_played = true; CampaignState.ask_a_god_hint_shown = true
-	CampaignState.opened_locations.append("Топь")
+	CampaignState.opened_locations.append("swamp")
 	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_DONE
 	if not SaveSystem.save_game(SLOT): _f("не удалось сохранить"); return _end()
 	# 1) главное меню

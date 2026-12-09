@@ -264,7 +264,7 @@ func _campaign_open() -> Node:
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
-	CampaignState.open_location("Хельхейм")
+	CampaignState.open_location("helheim")
 	for g in SQUAD: CampaignState.add_god(g)
 	get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")
 	await _frames(60)

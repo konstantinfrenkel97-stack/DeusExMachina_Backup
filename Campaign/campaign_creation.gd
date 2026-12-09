@@ -32,7 +32,7 @@ func _build_creation_essence_counts_row() -> Control:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		if essence_res != null and essence_res.icon != null:
 			icon.texture = essence_res.icon
-		icon.tooltip_text = essence_name
+		icon.tooltip_text = CampaignScreen.essence_display_name(essence_name)
 		pair.add_child(icon)
 		var amt := Label.new()
 		amt.text = str(CampaignState.currencies.get_currency_amount(essence_path))
@@ -217,7 +217,7 @@ func _build_creation_popup() -> void:
 		var res = load(CampaignScreen.CREATION_ESSENCES[ename])
 		var btn := Button.new()
 		btn.custom_minimum_size = essence_btn_size
-		btn.tooltip_text = "%s — количество: %d" % [ename, CampaignState.currencies.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
+		btn.tooltip_text = "%s — количество: %d" % [CampaignScreen.essence_display_name(ename), CampaignState.currencies.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
 		_screen._apply_essence_button_style(btn)
 		if res != null and res.icon != null:
 			btn.icon = res.icon
@@ -225,7 +225,7 @@ func _build_creation_popup() -> void:
 			btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 		else:
-			btn.text = ename
+			btn.text = CampaignScreen.essence_display_name(ename)
 		btn.pressed.connect(_on_essence_chosen.bind(ename))
 		hbox.add_child(btn)
 
@@ -246,7 +246,7 @@ func _on_essence_chosen(essence_name: String) -> void:
 		_screen._creation_popup.hide()
 	_update_creation_view()
 
-## Ключ рецепта: две эссенции по алфавиту через «|».
+## Ключ рецепта: id двух эссенций по алфавиту через «|».
 func _creation_key(a: String, b: String) -> String:
 	var arr := [a, b]
 	arr.sort()

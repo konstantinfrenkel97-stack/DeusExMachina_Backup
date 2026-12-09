@@ -20,7 +20,7 @@ const SAVE_EXTENSION := ".json"
 ## испорчен или пропал, загрузка берёт .bak.
 const TMP_SUFFIX := ".tmp"
 const BACKUP_SUFFIX := ".bak"
-const SAVE_VERSION := 6
+const SAVE_VERSION := 7
 
 
 # ════════════════════════════════════════════════════════════
@@ -336,6 +336,20 @@ func _migrate_save_data(data: Variant) -> Variant:
 			campaign6.erase(id)
 		campaign6["milestones"] = ids
 		normalized["campaign"] = campaign6
+	if version < 7:
+		# Код-ревью п.14 (локализация): открытые двери хранились русскими названиями
+		# локаций («Хельхейм») — теперь постоянными id (helheim), см. Scripts/locations.gd.
+		normalized["version"] = 7
+		var campaign7: Dictionary = normalized.get("campaign", {})
+		var opened: Array = []
+		for name in campaign7.get("opened_locations", []):
+			var id := Locations.id_from_legacy_name(str(name))
+			if id == "":
+				push_warning("SaveSystem: неизвестная локация в сохранении: " + str(name))
+			elif not opened.has(id):
+				opened.append(id)
+		campaign7["opened_locations"] = opened
+		normalized["campaign"] = campaign7
 	return normalized
 
 
