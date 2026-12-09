@@ -29,9 +29,15 @@ func _run():
 		var ok_b := _btn(get_tree().root, "Понятно")
 		if ok_b == null: break
 		await _click(ok_b.get_global_rect().get_center()); await _frames(6)
-	# «☰ Меню» → «Помощь» (круглая «?» в окне 1280×720 закрыта ростером — см. отчёт)
-	await _click(cs._menu_button.get_global_rect().get_center()); await _frames(6)
-	_btn(cs._menu_popup, "Помощь").pressed.emit(); await _frames(6)
+	# круглая «?» видна и нажимается мышью (раньше её закрывал ряд портретов богов)
+	var hb_center: Vector2 = cs._help_button.get_global_rect().get_center()
+	get_viewport().warp_mouse(hb_center)
+	var mv0 := InputEventMouseMotion.new(); mv0.position = hb_center; mv0.global_position = hb_center
+	Input.parse_input_event(mv0); await _frames(3)
+	var under = get_viewport().gui_get_hovered_control()
+	print("«?» %s, под курсором: %s" % [cs._help_button.get_global_rect(), under])
+	if under != cs._help_button: _f("«?» закрыта другим элементом (%s)" % under)
+	await _click(hb_center); await _frames(6)
 	var w: HelpWindow = cs.help.overlay
 	if w == null:
 		print("DBG hovered=", get_viewport().gui_get_hovered_control(), " btn=", cs._help_button.get_global_rect(), " vis=", cs._help_button.is_visible_in_tree())

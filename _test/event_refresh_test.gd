@@ -139,8 +139,8 @@ func _mission_part() -> void:
 				if choice_i >= buttons.size() or buttons[choice_i].disabled: break
 				# Пусть отряд будет ранен — тогда видно и лечение.
 				for p in SQUAD:
-					var st := CampaignState.get_god_state(p)
-					CampaignState.set_god_state(p, st.forgetting_level, st.is_dead, st.level, st.upgraded_abilities, st.creation_essence_paths, maxi(1, CampaignState.get_god_max_hp(p) / 2), st.equipment_paths)
+					var half := maxi(1, CampaignState.get_god_max_hp(p) / 2)
+					CampaignState.update_god_state(p, func(s: GodState): s.current_hp = half)
 				await _frames(2)
 				var before := _truth()
 				var btn: Button = buttons[choice_i]
@@ -175,12 +175,11 @@ func _mission_part() -> void:
 		if ms != null: break
 	if ms == null: _f("ни одна сцена миссии не открылась"); return
 	var thor := SQUAD[0]
-	var st := CampaignState.get_god_state(thor)
-	CampaignState.set_god_state(thor, st.forgetting_level, st.is_dead, st.level, st.upgraded_abilities, st.creation_essence_paths, 7, st.equipment_paths)
+	CampaignState.update_god_state(thor, func(s: GodState): s.current_hp = 7)
 	MissionState.set_hero_majesty(SQUAD[1], 55)
 	CampaignState.add_permanent_god_max_hp_bonus(SQUAD[2], 5)
 	await _frames(2)
-	_bars_ok(ms, "после set_god_state/set_hero_majesty/бонуса HP")
+	_bars_ok(ms, "после update_god_state/set_hero_majesty/бонуса HP")
 	if ms._hero_bars_refresh_queued: _f("обновление полосок осталось в очереди")
 	# В покое — ни одного пересчёта (раньше: каждый кадр 8× load_character_resource).
 	var hp_bar: ProgressBar = ms._mission_hp_bars[thor]

@@ -74,7 +74,7 @@ func snapshot() -> Dictionary:
 	c["permanent_god_buffs"] = _plain(CampaignState.permanent_god_buffs)
 	var gods := {}
 	for g in CampaignState.available_gods:
-		gods[g] = _plain(CampaignState.get_god_state(g))
+		gods[g] = _plain(CampaignState.god_state(g).to_dict())
 	var m := {
 		"is_mission_battle": CombatManager.is_mission_battle,
 		"mission_heroes": Array(CombatManager.mission_heroes),

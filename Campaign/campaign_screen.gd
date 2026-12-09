@@ -461,6 +461,10 @@ func _build_ui() -> void:
 	_content_scroll.add_child(_content_grid)
 
 	_roster._build_god_roster(root_vb)
+	# Мышь достаётся последнему добавленному элементу: полноэкранный root_vb ростера
+	# создаётся позже круглой «?» и перехватывал её нажатия — переносим «?» выше по порядку.
+	if _help_button != null and is_instance_valid(_help_button):
+		move_child(_help_button, -1)
 
 
 func _notification(what: int) -> void:

@@ -184,7 +184,7 @@ func _clear_post_battle_outcome_effects() -> void:
 ## со следующей миссии. Если же добило до 5.0 — окончательно погиб, недоступен
 ## и в будущих миссиях тоже (CampaignState.is_god_dead()), пока не воскрешён
 ## отдельной механикой.
-## Хранится ИСКЛЮЧИТЕЛЬНО через CampaignState._god_state_overrides (см.
+## Хранится ИСКЛЮЧИТЕЛЬНО в CampaignState (GodState, см.
 ## CampaignState.add_god_forgetting) — то же хранилище, что и SaveSystem, а не запись
 ## поверх исходного .tres бога: тот файл — общий шаблон для ВСЕХ партий этого бога
 ## в игре, и `ResourceSaver.save()` в экспортированной сборке по res:// либо не
@@ -196,9 +196,9 @@ func _apply_death_fading() -> void:
 		var hero: Combatant = heroes[hero_path]
 		if hero.current_hp > 0 or CampaignState.is_god_dead(hero_path):
 			continue
-		var state: Dictionary = CampaignState.add_god_forgetting(hero_path, 2.0)
+		var state: GodState = CampaignState.add_god_forgetting(hero_path, 2.0)
 		MissionState.add_hero_forgetting_gained(hero_path, 2.0)
-		var is_dead: bool = bool(state.get("is_dead", false))
+		var is_dead: bool = state.is_dead
 		if not CombatManager.mission_dead_heroes.has(hero_path):
 			CombatManager.mission_dead_heroes.append(hero_path)
 		# Расходуемые артефакты сгорают сразу при смерти владельца в миссии.
@@ -207,7 +207,7 @@ func _apply_death_fading() -> void:
 		if not is_dead:
 			CampaignState.set_god_current_hp(hero_path, CampaignState.get_god_max_hp(hero_path))
 		print("[Смерть] %s → забвение %.1f%s" % [
-			hero.unit_name, float(state.get("forgetting_level", 0.0)),
+			hero.unit_name, state.forgetting_level,
 			" (МЁРТВ)" if is_dead else ""
 		])
 

@@ -164,7 +164,7 @@ func _collect_state() -> Dictionary:
 
 ## Применяет загруженное состояние к синглтонам и ресурсам.
 func _apply_state(data: Dictionary) -> void:
-	CampaignState.clear_god_state_overrides()
+	CampaignState.clear_god_states()
 	CampaignState.reset_currency_amounts()
 	# — Кампания —
 	var campaign: Dictionary = data.get("campaign", {})

@@ -74,7 +74,8 @@ func _build_campaign_bottom_bar() -> void:
 	# считается в _layout_campaign_bottom_bar() (там уже есть top/viewport_size).
 	_screen._help_button = HelpButtonFactory.create()
 	_screen._help_button.name = "HelpButton"
-	_screen._help_button.z_index = 40
+	# Выше полноэкранного контейнера ростера (root_vb, z 40, ловит мышь по всей площади).
+	_screen._help_button.z_index = CampaignScreen.ROSTER_Z_INDEX + 1
 	_screen._help_button.pressed.connect(func(): _screen.help.show_topics())
 	_screen.add_child(_screen._help_button)
 
@@ -163,6 +164,21 @@ func _layout_campaign_bottom_bar(viewport_size: Vector2, top: float) -> void:
 	_screen._campaign_bottom_bar.offset_bottom = viewport_size.y
 	if _screen._help_button != null and is_instance_valid(_screen._help_button):
 		_screen._help_button.position = Vector2(16.0, top - HelpButtonFactory.DIAMETER - 10.0)
+		_place_help_button_above_roster.call_deferred()
+
+## Ряд портретов богов стоит прямо над чёрной панелью и во всю ширину экрана, поэтому
+## «?» на прежнем месте оказывалась под портретами (её не было видно и нельзя было
+## нажать). Ставим её над рядом портретов, у левого края; раскладка ряда известна
+## только после сортировки контейнеров — поэтому отложенно.
+func _place_help_button_above_roster() -> void:
+	if _screen._help_button == null or not is_instance_valid(_screen._help_button):
+		return
+	if _screen._roster_grid == null or not is_instance_valid(_screen._roster_grid):
+		return
+	var roster_top: float = (_screen._roster_grid.get_parent() as Control).get_global_rect().position.y
+	var help_rect: Rect2 = _screen._help_button.get_global_rect()
+	if help_rect.end.y > roster_top - 4.0:
+		_screen._help_button.position.y = roster_top - HelpButtonFactory.DIAMETER - 8.0
 
 func _campaign_room_input_is_blocked() -> bool:
 	# Пока идёт диалог, комнаты за ним не реагируют на клики.

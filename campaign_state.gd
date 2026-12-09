@@ -22,7 +22,7 @@ signal roster_changed
 signal currency_changed
 
 ## Сигнал: состояние бога (HP, забвение, уровень, экипировка...) изменилось — все
-## записи идут через set_god_state(). path == "" — сброшены состояния всех богов.
+## записи идут через update_god_state(). path == "" — сброшены состояния всех богов.
 ## Слоты ростера обновляют полоску HP по нему, а не опросом каждый кадр.
 signal god_state_changed(path: String)
 
@@ -529,7 +529,8 @@ func upgrade_spell(spell_path: String) -> bool:
 	spell_upgrade_levels[spell_path] = next_level
 	return true
 
-var _god_state_overrides: Dictionary = {}
+## Состояния богов кампании: путь к CharacterResource → GodState (см. Scripts/god_state.gd).
+var _god_states: Dictionary = {}
 var _default_currency_amounts: Dictionary = {}
 var _currency_amounts: Dictionary = {}
 
@@ -664,14 +665,11 @@ func add_mission(path: String) -> void:
 func remove_mission(path: String) -> void:
 	available_missions.erase(path)
 
-
 func get_pages() -> int:
 	return pages
 
-
 func set_pages(value: int) -> void:
 	pages = maxi(0, value)
-
 
 func add_pages(amount: int) -> void:
 	pages = maxi(0, pages + amount)
@@ -680,49 +678,41 @@ func add_pages(amount: int) -> void:
 func reset_all() -> void:
 	_reset_saved_fields()
 	pages = 0
-	clear_god_state_overrides()
+	clear_god_states()
 	reset_currency_amounts()
 	permanent_god_buffs.clear()
 	roster_changed.emit()
 
-func clear_god_state_overrides() -> void:
-	_god_state_overrides.clear()
+func clear_god_states() -> void:
+	_god_states.clear()
 	god_state_changed.emit("")
 
-func get_god_state(path: String) -> Dictionary:
-	if path.strip_edges() == "":
-		return _default_god_state()
-	return _normalize_god_state(_god_state_overrides.get(path, {}))
+## Копия состояния бога (изменения копии ничего не меняют — для записи update_god_state).
+func god_state(path: String) -> GodState:
+	var stored: GodState = _god_states.get(path.strip_edges())
+	return stored.copy() if stored != null else GodState.new()
 
-func set_god_state(path: String, forgetting_level: float, is_dead: bool, level: int = 1, upgraded_abilities: Array = [], creation_essence_paths: Array = [], current_hp: int = -1, equipment_paths: Array = []) -> void:
-	if path.strip_edges() == "":
-		return
-	var previous_state := _normalize_god_state(_god_state_overrides.get(path, {}))
-	var stored_hp := current_hp
-	if stored_hp < 0:
-		stored_hp = int(previous_state.get("current_hp", -1))
-	var stored_equipment_paths := _normalize_equipment_paths(equipment_paths)
-	if equipment_paths.is_empty():
-		stored_equipment_paths = _normalize_equipment_paths(previous_state.get("equipment_paths", []))
-	_god_state_overrides[path] = {
-		"forgetting_level": clampf(forgetting_level, 0.0, 5.0),
-		"is_dead": is_dead,
-		"level": clampi(level, MIN_GOD_LEVEL, MAX_GOD_LEVEL),
-		"upgraded_abilities": _to_string_array(upgraded_abilities),
-		"creation_essence_paths": _unique_string_array(creation_essence_paths),
-		"current_hp": stored_hp,
-		"equipment_paths": stored_equipment_paths,
-	}
+## Изменить состояние бога: change получает копию GodState и меняет нужные поля;
+## результат приводится к границам (GodState.normalize) и сохраняется.
+func update_god_state(path: String, change: Callable) -> GodState:
+	path = path.strip_edges()
+	if path == "":
+		return GodState.new()
+	var state := god_state(path)
+	change.call(state)
+	state.normalize()
+	_god_states[path] = state
 	god_state_changed.emit(path)
+	return state.copy()
 
 func is_god_dead(path: String) -> bool:
-	return bool(get_god_state(path).get("is_dead", false))
+	return god_state(path).is_dead
 
 func get_god_forgetting_level(path: String) -> float:
-	return float(get_god_state(path).get("forgetting_level", 0.0))
+	return god_state(path).forgetting_level
 
 func get_god_level(path: String) -> int:
-	return int(get_god_state(path).get("level", MIN_GOD_LEVEL))
+	return god_state(path).level
 
 func get_god_max_hp(path: String) -> int:
 	var resource := load_character_resource(path)
@@ -741,7 +731,7 @@ func get_god_max_hp(path: String) -> int:
 
 func get_god_current_hp(path: String) -> int:
 	var max_value := get_god_max_hp(path)
-	var stored_hp := int(get_god_state(path).get("current_hp", -1))
+	var stored_hp := god_state(path).current_hp
 	if stored_hp < 0:
 		return max_value
 	return clampi(stored_hp, 0, max_value)
@@ -749,32 +739,12 @@ func get_god_current_hp(path: String) -> int:
 func set_god_current_hp(path: String, value: int, max_override: int = -1) -> void:
 	if path.strip_edges() == "":
 		return
-	var state := get_god_state(path)
 	var max_value := max_override if max_override > 0 else get_god_max_hp(path)
-	set_god_state(
-		path,
-		float(state.get("forgetting_level", 0.0)),
-		bool(state.get("is_dead", false)),
-		int(state.get("level", MIN_GOD_LEVEL)),
-		_to_string_array(state.get("upgraded_abilities", [])),
-		_to_string_array(state.get("creation_essence_paths", [])),
-		clampi(value, 0, maxi(1, max_value)),
-		_to_string_array(state.get("equipment_paths", []))
-	)
+	update_god_state(path, func(s: GodState): s.current_hp = clampi(value, 0, maxi(1, max_value)))
 	roster_changed.emit()
 
 func set_god_level(path: String, level: int) -> void:
-	var state := get_god_state(path)
-	set_god_state(
-		path,
-		float(state.get("forgetting_level", 0.0)),
-		bool(state.get("is_dead", false)),
-		level,
-		_to_string_array(state.get("upgraded_abilities", [])),
-		_to_string_array(state.get("creation_essence_paths", [])),
-		int(state.get("current_hp", -1)),
-		_to_string_array(state.get("equipment_paths", []))
-	)
+	update_god_state(path, func(s: GodState): s.level = level)
 	roster_changed.emit()
 
 func increase_god_level(path: String, amount: int = 1) -> int:
@@ -786,47 +756,22 @@ func get_god_upgrade_slots(path: String) -> int:
 	return get_god_level(path)
 
 func get_god_upgraded_abilities(path: String) -> Array[String]:
-	return _to_string_array(get_god_state(path).get("upgraded_abilities", []))
+	return god_state(path).upgraded_abilities
 
 func set_god_creation_essences(path: String, essence_paths: Array) -> void:
-	var state := get_god_state(path)
-	set_god_state(
-		path,
-		float(state.get("forgetting_level", 0.0)),
-		bool(state.get("is_dead", false)),
-		int(state.get("level", MIN_GOD_LEVEL)),
-		_to_string_array(state.get("upgraded_abilities", [])),
-		_unique_string_array(essence_paths),
-		int(state.get("current_hp", -1)),
-		_to_string_array(state.get("equipment_paths", []))
-	)
+	update_god_state(path, func(s: GodState): s.creation_essence_paths = GodState._unique_strings(essence_paths))
 
 func get_god_equipment_paths(path: String) -> Array[String]:
-	return _normalize_equipment_paths(get_god_state(path).get("equipment_paths", []))
+	return god_state(path).equipment_paths
 
 func get_god_equipment_path(path: String, slot_type: int) -> String:
-	var equipment_paths := get_god_equipment_paths(path)
-	if slot_type < 0 or slot_type >= equipment_paths.size():
-		return ""
-	return equipment_paths[slot_type]
+	return god_state(path).equipment_path(slot_type)
 
 func set_god_equipment_path(path: String, slot_type: int, item_path: String) -> void:
 	path = path.strip_edges()
-	if path == "" or slot_type < 0 or slot_type > 2:
+	if path == "" or slot_type < 0 or slot_type >= GodState.SLOT_COUNT:
 		return
-	var state := get_god_state(path)
-	var equipment_paths := _normalize_equipment_paths(state.get("equipment_paths", []))
-	equipment_paths[slot_type] = item_path.strip_edges()
-	set_god_state(
-		path,
-		float(state.get("forgetting_level", 0.0)),
-		bool(state.get("is_dead", false)),
-		int(state.get("level", MIN_GOD_LEVEL)),
-		_to_string_array(state.get("upgraded_abilities", [])),
-		_to_string_array(state.get("creation_essence_paths", [])),
-		int(state.get("current_hp", -1)),
-		equipment_paths
-	)
+	update_god_state(path, func(s: GodState): s.equipment_paths[slot_type] = item_path.strip_edges())
 	roster_changed.emit()
 
 func get_item_equipped_god_path(item_path: String) -> String:
@@ -840,7 +785,7 @@ func get_item_equipped_god_path(item_path: String) -> String:
 	return ""
 
 func get_god_upgrade_essence_paths(path: String) -> Array[String]:
-	var state_paths := _to_string_array(get_god_state(path).get("creation_essence_paths", []))
+	var state_paths := god_state(path).creation_essence_paths
 	if not state_paths.is_empty():
 		return state_paths
 	var resource := load(path) as CharacterResource
@@ -890,17 +835,7 @@ func upgrade_god_ability(path: String, ability_path: String, essence_path: Strin
 		return false
 	if not spend_currency_amounts({essence_path: 1}):
 		return false
-	var state := get_god_state(path)
-	var upgraded := get_god_upgraded_abilities(path)
-	upgraded.append(ability_path.strip_edges())
-	set_god_state(
-		path,
-		float(state.get("forgetting_level", 0.0)),
-		bool(state.get("is_dead", false)),
-		int(state.get("level", MIN_GOD_LEVEL)),
-		upgraded,
-		_to_string_array(state.get("creation_essence_paths", []))
-	)
+	update_god_state(path, func(s: GodState): s.upgraded_abilities.append(ability_path.strip_edges()))
 	roster_changed.emit()
 	return true
 
@@ -910,10 +845,10 @@ func apply_god_state(resource: CharacterResource, path_override: String = "") ->
 	var state_path := path_override.strip_edges()
 	if state_path == "":
 		state_path = resource.resource_path
-	var state := get_god_state(state_path)
-	resource.god_level = int(state.get("level", MIN_GOD_LEVEL))
-	resource.forgetting_level = float(state.get("forgetting_level", 0.0))
-	resource.is_dead = bool(state.get("is_dead", false))
+	var state := god_state(state_path)
+	resource.god_level = state.level
+	resource.forgetting_level = state.forgetting_level
+	resource.is_dead = state.is_dead
 	_apply_upgraded_abilities_to_resource(resource, state)
 	_apply_equipment_to_resource(resource, state)
 	return resource
@@ -998,86 +933,49 @@ func has_unread_dialogue(god_path: String) -> bool:
 				return true
 	return false
 
-func add_god_forgetting(path: String, amount: float) -> Dictionary:
+## Изменить забвение бога (+ за миссию/гибель, − в Колодце). Возвращает новое состояние.
+func add_god_forgetting(path: String, amount: float) -> GodState:
 	var resource := load_character_resource(path)
 	if resource == null:
-		return {}
-	var state := get_god_state(path)
+		return GodState.new()
 	resource.add_forgetting(amount)
-	set_god_state(
-		path,
-		resource.forgetting_level,
-		resource.is_dead,
-		int(state.get("level", MIN_GOD_LEVEL)),
-		_to_string_array(state.get("upgraded_abilities", [])),
-		_to_string_array(state.get("creation_essence_paths", []))
-	)
+	var state := update_god_state(path, func(s: GodState):
+		s.forgetting_level = resource.forgetting_level
+		s.is_dead = resource.is_dead)
 	# Первое же забвение (как правило — после первой пройденной миссии) запускает
 	# обучение: подсказка о забвении и колодец (правка владельца 8 декабря, К2).
 	if amount > 0.0 and forgetting_tutorial_stage == FORGETTING_TUTORIAL_NONE and resource.forgetting_level > 0.0 and not resource.is_dead:
 		forgetting_tutorial_stage = FORGETTING_TUTORIAL_PENDING
 		forgetting_tutorial_god_path = path
-	return get_god_state(path)
+	return state
 
+## Состояния богов для сохранения: {путь: словарь GodState.to_dict()}.
 func collect_god_states(paths: Array[String]) -> Dictionary:
 	var result: Dictionary = {}
 	for path in paths:
 		if path.strip_edges() == "":
 			continue
-		result[path] = get_god_state(path)
+		result[path] = god_state(path).to_dict()
 	return result
 
+## Восстановить состояния богов из сохранения (формат collect_god_states).
 func apply_god_states(states: Dictionary) -> void:
-	clear_god_state_overrides()
+	clear_god_states()
 	for path_variant in states.keys():
-		var path := str(path_variant)
-		var state: Dictionary = _normalize_god_state(states[path_variant])
-		set_god_state(
-			path,
-			float(state.get("forgetting_level", 0.0)),
-			bool(state.get("is_dead", false)),
-			int(state.get("level", MIN_GOD_LEVEL)),
-			_to_string_array(state.get("upgraded_abilities", [])),
-			_to_string_array(state.get("creation_essence_paths", [])),
-			int(state.get("current_hp", -1)),
-			_to_string_array(state.get("equipment_paths", []))
-		)
+		var loaded := GodState.from_dict(states[path_variant])
+		update_god_state(str(path_variant), func(s: GodState):
+			s.forgetting_level = loaded.forgetting_level
+			s.is_dead = loaded.is_dead
+			s.level = loaded.level
+			s.upgraded_abilities = loaded.upgraded_abilities
+			s.creation_essence_paths = loaded.creation_essence_paths
+			s.current_hp = loaded.current_hp
+			s.equipment_paths = loaded.equipment_paths)
 
-func _default_god_state() -> Dictionary:
-	return {
-		"forgetting_level": 0.0,
-		"is_dead": false,
-		"level": MIN_GOD_LEVEL,
-		"upgraded_abilities": [],
-		"creation_essence_paths": [],
-		"current_hp": -1,
-		"equipment_paths": ["", "", ""],
-	}
-
-func _normalize_god_state(state_variant: Variant) -> Dictionary:
-	var state: Dictionary = state_variant if state_variant is Dictionary else {}
-	return {
-		"forgetting_level": float(state.get("forgetting_level", 0.0)),
-		"is_dead": bool(state.get("is_dead", false)),
-		"level": clampi(int(state.get("level", MIN_GOD_LEVEL)), MIN_GOD_LEVEL, MAX_GOD_LEVEL),
-		"upgraded_abilities": _to_string_array(state.get("upgraded_abilities", [])),
-		"creation_essence_paths": _unique_string_array(state.get("creation_essence_paths", [])),
-		"current_hp": int(state.get("current_hp", -1)),
-		"equipment_paths": _normalize_equipment_paths(state.get("equipment_paths", [])),
-	}
-
-func _normalize_equipment_paths(value: Variant) -> Array[String]:
-	var result: Array[String] = ["", "", ""]
-	var raw_paths := _to_string_array(value)
-	for i in range(mini(result.size(), raw_paths.size())):
-		result[i] = raw_paths[i].strip_edges()
-	return result
-
-func _apply_equipment_to_resource(resource: CharacterResource, state: Dictionary) -> void:
-	var equipment_paths := _normalize_equipment_paths(state.get("equipment_paths", []))
-	resource.equipped_weapon = _load_item_or_null(equipment_paths[0])
-	resource.equipped_armor = _load_item_or_null(equipment_paths[1])
-	resource.equipped_trinket = _load_item_or_null(equipment_paths[2])
+func _apply_equipment_to_resource(resource: CharacterResource, state: GodState) -> void:
+	resource.equipped_weapon = _load_item_or_null(state.equipment_path(0))
+	resource.equipped_armor = _load_item_or_null(state.equipment_path(1))
+	resource.equipped_trinket = _load_item_or_null(state.equipment_path(2))
 
 func _load_item_or_null(path: String) -> ItemResource:
 	path = path.strip_edges()
@@ -1111,8 +1009,8 @@ func _find_base_god_ability(resource: CharacterResource, ability_path: String) -
 func _is_ultimate_ability(resource: CharacterResource, ability_path: String) -> bool:
 	return resource.ultimate_ability != null and resource.ultimate_ability.resource_path == ability_path
 
-func _apply_upgraded_abilities_to_resource(resource: CharacterResource, state: Dictionary) -> void:
-	var upgraded := _to_string_array(state.get("upgraded_abilities", []))
+func _apply_upgraded_abilities_to_resource(resource: CharacterResource, state: GodState) -> void:
+	var upgraded := state.upgraded_abilities
 	if upgraded.is_empty():
 		return
 	for i in range(resource.active_abilities.size()):

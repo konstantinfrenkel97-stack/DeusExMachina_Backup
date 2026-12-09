@@ -591,9 +591,7 @@ func _count_item_equipped_elsewhere(item_path: String) -> int:
 	for god_path in CampaignState.available_gods:
 		if god_path == _screen._current_god_path:
 			continue
-		var state: Dictionary = CampaignState.get_god_state(god_path)
-		var equipment: Array = state.get("equipment_paths", [])
-		if equipment.has(item_path):
+		if CampaignState.get_god_equipment_paths(god_path).has(item_path):
 			count += 1
 	return count
 
