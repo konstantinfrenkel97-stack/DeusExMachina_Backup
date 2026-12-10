@@ -1,0 +1,14 @@
+{
+ "99cdbafde8": {
+  "en": "No saves",
+  "es": "No hay partidas guardadas"
+ },
+ "f3de29d5b5": {
+  "en": "\"%s\"\n%s | Gods: %d",
+  "es": "«%s»\n%s | Dioses: %d"
+ },
+ "f6c5b6d814": {
+  "en": "Disable all tutorial hints? You can turn them back on in Settings.",
+  "es": "¿Desactivar todas las pistas del tutorial? Puede volver a activarlas en Ajustes."
+ }
+}

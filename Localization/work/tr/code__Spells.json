@@ -1,0 +1,54 @@
+{
+ "10c1a9bd41": {
+  "en": "All enemies take damage over time equal to 8% of max health for 3 turns",
+  "es": "Todos los enemigos reciben daño periódico del 8% de su salud máxima durante 3 turnos"
+ },
+ "1c76bc5f98": {
+  "en": "Gives +12 luck and +12 accuracy for 1 turn",
+  "es": "Da +12 de suerte y +12 de precisión durante 1 turno"
+ },
+ "2c6a392546": {
+  "en": "All enemies take damage over time equal to 7% of max health for 2 turns",
+  "es": "Todos los enemigos reciben daño periódico del 7% de su salud máxima durante 2 turnos"
+ },
+ "53423c8482": {
+  "en": "Gives +15 luck and +15 accuracy for 2 turns",
+  "es": "Da +15 de suerte y +15 de precisión durante 2 turnos"
+ },
+ "756c6529a9": {
+  "en": "Restarts the battle under the same conditions in which it began",
+  "es": "Reinicia el combate en las mismas condiciones en que empezó"
+ },
+ "7a03fbfa2a": {
+  "en": "The chosen ally gains 17 armor for 1 turn and restores 17% health",
+  "es": "El aliado elegido obtiene 17 de armadura durante 1 turno y recupera un 17% de salud"
+ },
+ "7f76e3c22a": {
+  "en": "Move an ally 1 position forward and give +10 accuracy for 1 turn",
+  "es": "Mover a un aliado 1 posición hacia delante y darle +10 de precisión durante 1 turno"
+ },
+ "90f8d0c17f": {
+  "en": "The chosen enemy loses 20 armor and 20 evasion for 2 turns",
+  "es": "El enemigo elegido pierde 20 de armadura y 20 de evasión durante 2 turnos"
+ },
+ "96c62c151b": {
+  "en": "Deals 25 true damage. If the enemy dies, you can cast one more spell this turn",
+  "es": "Inflige 25 de daño puro. Si el enemigo muere, se puede lanzar otro hechizo en este turno"
+ },
+ "c51726cb8e": {
+  "en": "The chosen enemy loses 17 armor and 17 evasion for 1 turn",
+  "es": "El enemigo elegido pierde 17 de armadura y 17 de evasión durante 1 turno"
+ },
+ "cf34082579": {
+  "en": "The chosen ally gains 20 armor for 1 turn and restores 25% health",
+  "es": "El aliado elegido obtiene 20 de armadura durante 1 turno y recupera un 25% de salud"
+ },
+ "d0c3b6d0d9": {
+  "en": "Deals 20 true damage",
+  "es": "Inflige 20 de daño puro"
+ },
+ "ffc64599c7": {
+  "en": "Move an ally 1 position back and give +10 evasion for 1 turn",
+  "es": "Mover a un aliado 1 posición hacia atrás y darle +10 de evasión durante 1 turno"
+ }
+}

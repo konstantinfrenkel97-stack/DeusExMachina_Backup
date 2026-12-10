@@ -1,0 +1,50 @@
+{
+ "062458ff3b": {
+  "en": "Ability not found",
+  "es": "Habilidad no encontrada"
+ },
+ "1c3f1073ac": {
+  "en": "The ability has no upgraded version defined",
+  "es": "La habilidad no tiene definida una versión mejorada"
+ },
+ "217f6e250b": {
+  "en": "The god's resource failed to load",
+  "es": "No se pudo cargar el recurso del dios"
+ },
+ "27590bc088": {
+  "en": "An ultimate ability can only be upgraded at level 6",
+  "es": "Una habilidad definitiva solo puede mejorarse en el nivel 6"
+ },
+ "2fc884e515": {
+  "en": "God not found",
+  "es": "Dios no encontrado"
+ },
+ "6439e89b8e": {
+  "en": "This god can't be upgraded with this essence",
+  "es": "Este dios no se puede mejorar con esta esencia"
+ },
+ "6498b10203": {
+  "en": "No essences are defined for upgrading this god",
+  "es": "No hay esencias definidas para mejorar a este dios"
+ },
+ "b249e68996": {
+  "en": "No free upgrade at the current level",
+  "es": "No hay mejoras libres en el nivel actual"
+ },
+ "b8ac729adf": {
+  "en": "Ability already upgraded",
+  "es": "Habilidad ya mejorada"
+ },
+ "b9a6ecf0d5": {
+  "en": "This ability doesn't belong to the god",
+  "es": "Esta habilidad no pertenece al dios"
+ },
+ "c2c91a9da9": {
+  "en": "God not available in the campaign",
+  "es": "Dios no disponible en la campaña"
+ },
+ "c57351dde8": {
+  "en": "Not enough essence",
+  "es": "Esencia insuficiente"
+ }
+}

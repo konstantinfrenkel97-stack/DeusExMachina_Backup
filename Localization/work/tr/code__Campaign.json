@@ -1,0 +1,566 @@
+{
+ "014eb96433": {
+  "en": "First obtain this item via \"Random\"",
+  "es": "Primero consiga este objeto mediante «Aleatorio»"
+ },
+ "032fdb4230": {
+  "en": "Read books",
+  "es": "Leer libros"
+ },
+ "046a3b16a5": {
+  "en": "Maximum Fantasy increased by %d (total: +%d).",
+  "es": "Fantasía máxima aumentada en %d (total: +%d)."
+ },
+ "07f46f4448": {
+  "en": "Garden of Creation",
+  "es": "Jardín de la Creación"
+ },
+ "08ff9d93aa": {
+  "en": "Cost: %d Fantasy",
+  "es": "Coste: %d de fantasía"
+ },
+ "0fa003a167": {
+  "en": "Creation cost:",
+  "es": "Coste de creación:"
+ },
+ "0fb68d1d21": {
+  "en": "Crit %+d%%",
+  "es": "Crít. %+d%%"
+ },
+ "1526c02015": {
+  "en": "Empty",
+  "es": "Vacío"
+ },
+ "15a22670bf": {
+  "en": "Click a square to choose an essence",
+  "es": "Haga clic en un recuadro para elegir una esencia"
+ },
+ "175c9847d9": {
+  "en": "First visit the Well of Memory",
+  "es": "Primero visite el Pozo de la Memoria"
+ },
+ "184febaab0": {
+  "en": "(you have:",
+  "es": "(tiene:"
+ },
+ "1918f68614": {
+  "en": "Sell essence\n400 thoughts",
+  "es": "Vender esencia\n400 pensamientos"
+ },
+ "1b0089c58f": {
+  "en": "The god forgets the wounds received: health is fully restored.\nCost: %d thoughts.",
+  "es": "El dios olvida las heridas recibidas: la salud se restablece por completo.\nCoste: %d pensamientos."
+ },
+ "1c031d97e3": {
+  "en": "Well of Memory",
+  "es": "Pozo de la Memoria"
+ },
+ "1d2563f552": {
+  "en": "Chaos",
+  "es": "Caos"
+ },
+ "21a9538a3a": {
+  "en": "Reflect on the story",
+  "es": "Reflexionar sobre la historia"
+ },
+ "236d070d38": {
+  "en": "The treasury is empty",
+  "es": "El tesoro está vacío"
+ },
+ "23a7824a4f": {
+  "en": "Not enough resources",
+  "es": "Recursos insuficientes"
+ },
+ "26126a77fb": {
+  "en": "Becomes available once you open the first door",
+  "es": "Estará disponible cuando abra la primera puerta"
+ },
+ "278f15b7aa": {
+  "en": "In missions you choose a squad of gods. Scenes go in order: choice, result, possible battle, then the next scene.",
+  "es": "En las misiones se elige un escuadrón de dioses. Las escenas van en orden: elección, resultado, posible combate y luego la siguiente escena."
+ },
+ "27a8f6f7b7": {
+  "en": "Enter a name!",
+  "es": "¡Escriba un nombre!"
+ },
+ "2801db34d1": {
+  "en": "Oblivion penalty: −%d%%",
+  "es": "Penalización por olvido: −%d%%"
+ },
+ "2935ac53d4": {
+  "en": "Strength",
+  "es": "Fuerza"
+ },
+ "2a9958c5ce": {
+  "en": "Upgrade cost: 1200 thoughts and 1 selected essence",
+  "es": "Coste de mejora: 1200 pensamientos y 1 esencia seleccionada"
+ },
+ "2b4d7f4e2a": {
+  "en": "Oblivion",
+  "es": "Olvido"
+ },
+ "2b6f28e585": {
+  "en": "[i]Hover over an artifact to see its description[/i]",
+  "es": "[i]Pase el cursor sobre un artefacto para ver su descripción[/i]"
+ },
+ "2b87dd3d5a": {
+  "en": "Battle tutorial",
+  "es": "Tutorial de combate"
+ },
+ "2ff7e84ada": {
+  "en": "Battle is turn-based. Choose an ability or a spell, then a target if one is needed. The right mouse button cancels the current selection.",
+  "es": "El combate es por turnos. Elija una habilidad o un hechizo y, después, un objetivo si hace falta. El botón derecho del ratón cancela la selección actual."
+ },
+ "30404af565": {
+  "en": "No god selected",
+  "es": "No hay ningún dios seleccionado"
+ },
+ "3212b3579a": {
+  "en": "Existing saves (click to overwrite):",
+  "es": "Partidas guardadas (haga clic para sobrescribir):"
+ },
+ "325b24c661": {
+  "en": "%s — Health: %d / %d, Oblivion: %.1f / 5.0",
+  "es": "%s — Salud: %d / %d, Olvido: %.1f / 5.0"
+ },
+ "3499957984": {
+  "en": "Choose a god",
+  "es": "Elija un dios"
+ },
+ "3634c3dd08": {
+  "en": "No upgrade available",
+  "es": "No hay mejoras disponibles"
+ },
+ "36e4db592f": {
+  "en": "Cost: %d thoughts (you have: %d)",
+  "es": "Coste: %d pensamientos (tiene: %d)"
+ },
+ "377cbf0200": {
+  "en": "Only for: %s",
+  "es": "Solo para: %s"
+ },
+ "38d68e50a3": {
+  "en": "Choose: %s",
+  "es": "Elegir: %s"
+ },
+ "3927899c35": {
+  "en": "Acc %+d",
+  "es": "Prec. %+d"
+ },
+ "3a770b5590": {
+  "en": "Priority positions: %s",
+  "es": "Posiciones prioritarias: %s"
+ },
+ "3d213c50a5": {
+  "en": "Choose a spell to see what it will become after the upgrade.",
+  "es": "Elija un hechizo para ver cómo quedará tras la mejora."
+ },
+ "4081462668": {
+  "en": "Remember the Past",
+  "es": "Recordar el pasado"
+ },
+ "41369901e6": {
+  "en": "Skip the starting mission",
+  "es": "Omitir la misión inicial"
+ },
+ "41983d9e4e": {
+  "en": "Story understood!",
+  "es": "¡Historia asimilada!"
+ },
+ "41983e05d0": {
+  "en": "Artifact",
+  "es": "Artefacto"
+ },
+ "43e38aa8ac": {
+  "en": "Armor",
+  "es": "Armadura"
+ },
+ "44ef525a34": {
+  "en": "Choose what to forget",
+  "es": "Elija qué olvidar"
+ },
+ "46e6cc85a6": {
+  "en": "Altar of Praise",
+  "es": "Altar de la Alabanza"
+ },
+ "4864057d62": {
+  "en": "Save",
+  "es": "Guardar"
+ },
+ "48b9a197c1": {
+  "en": "God",
+  "es": "Dios"
+ },
+ "495dbe356b": {
+  "en": "The item failed to load",
+  "es": "No se pudo cargar el objeto"
+ },
+ "4c794a1d77": {
+  "en": "essence",
+  "es": "esencia"
+ },
+ "4e3e1b6c6b": {
+  "en": "Now (lv. %d)",
+  "es": "Ahora (niv. %d)"
+ },
+ "51493b07f8": {
+  "en": "Choose two essences",
+  "es": "Elija dos esencias"
+ },
+ "51be4b09cd": {
+  "en": "\n(lv. %d/2)",
+  "es": "\n(niv. %d/2)"
+ },
+ "53b9f4b1c6": {
+  "en": "Not enough thoughts",
+  "es": "Pensamientos insuficientes"
+ },
+ "55ad6b100b": {
+  "en": "Scales of Reconsideration",
+  "es": "Balanza de la Reconsideración"
+ },
+ "5ad8a756f0": {
+  "en": "Abilities",
+  "es": "Habilidades"
+ },
+ "5b11910865": {
+  "en": "Selected essence: %d",
+  "es": "Esencia seleccionada: %d"
+ },
+ "5d27dc44b0": {
+  "en": "Item",
+  "es": "Objeto"
+ },
+ "5fe318981d": {
+  "en": "Artifact created!",
+  "es": "¡Artefacto creado!"
+ },
+ "6046f30d04": {
+  "en": "Essence",
+  "es": "Esencia"
+ },
+ "6283ce2004": {
+  "en": "Enter a save name",
+  "es": "Escriba un nombre para la partida"
+ },
+ "62cc52e15d": {
+  "en": "Gates",
+  "es": "Puertas"
+ },
+ "64318ba341": {
+  "en": "Forget the Pain",
+  "es": "Olvidar el dolor"
+ },
+ "64ac29d636": {
+  "en": "Creating gods",
+  "es": "Creación de dioses"
+ },
+ "656d8c4f40": {
+  "en": "Not available yet",
+  "es": "Aún no disponible"
+ },
+ "657f3b2c8c": {
+  "en": "Locations",
+  "es": "Ubicaciones"
+ },
+ "65fd968acd": {
+  "en": "No suitable items",
+  "es": "No hay objetos adecuados"
+ },
+ "66a593ad81": {
+  "en": "\"%s\" upgraded to level %d.",
+  "es": "«%s» mejorado al nivel %d."
+ },
+ "67689f57d8": {
+  "en": "Oblivion: %.1f / 5.0",
+  "es": "Olvido: %.1f / 5.0"
+ },
+ "6a13db01bb": {
+  "en": "Reconsider",
+  "es": "Reconsiderar"
+ },
+ "6c9c13f41b": {
+  "en": "Save failed!",
+  "es": "¡Error al guardar!"
+ },
+ "6f5279729d": {
+  "en": "Upgrade",
+  "es": "Mejorar"
+ },
+ "70b5608750": {
+  "en": "Save campaign",
+  "es": "Guardar campaña"
+ },
+ "720b4170f4": {
+  "en": "No gods unlocked yet",
+  "es": "Aún no hay dioses desbloqueados"
+ },
+ "74099142bd": {
+  "en": "%d thoughts",
+  "es": "%d pensamientos"
+ },
+ "7dd24778a0": {
+  "en": " + 1 essence (none available)",
+  "es": " + 1 esencia (no disponible)"
+ },
+ "800869709a": {
+  "en": "Will become (lv. %d)",
+  "es": "Quedará (niv. %d)"
+ },
+ "81f0810b45": {
+  "en": "You have already created this god",
+  "es": "Ya ha creado a este dios"
+ },
+ "829335db01": {
+  "en": "Trinket",
+  "es": "Baratija"
+ },
+ "84370a2097": {
+  "en": "Create",
+  "es": "Crear"
+ },
+ "876d109584": {
+  "en": "Artifacts",
+  "es": "Artefactos"
+ },
+ "8bba5de727": {
+  "en": "No missions available",
+  "es": "No hay misiones disponibles"
+ },
+ "8ce78c8c79": {
+  "en": "Stats",
+  "es": "Características"
+ },
+ "8e08bdf4b4": {
+  "en": "Dialogue",
+  "es": "Diálogo"
+ },
+ "90f2d651dd": {
+  "en": "Nature",
+  "es": "Naturaleza"
+ },
+ "91df0d844c": {
+  "en": "On the campaign screen you choose castle sections, create and view gods, open missions and check your resources.",
+  "es": "En la pantalla de campaña se eligen las secciones del castillo, se crean y consultan los dioses, se abren misiones y se revisan los recursos."
+ },
+ "964cbda86c": {
+  "en": "Game saved",
+  "es": "Partida guardada"
+ },
+ "9ad4a7a22c": {
+  "en": "Thoughts: %d",
+  "es": "Pensamientos: %d"
+ },
+ "9bbfa91e65": {
+  "en": "\n☠ Dead",
+  "es": "\n☠ Muerto"
+ },
+ "9d50376340": {
+  "en": "Not enough of the selected essence",
+  "es": "No hay suficiente esencia seleccionada"
+ },
+ "9e4100468c": {
+  "en": "Abilities have usable positions, targets, a Majesty cost and effects. Hovering shows a detailed description.",
+  "es": "Las habilidades tienen posiciones de uso, objetivos, coste de majestad y efectos. Al pasar el cursor se muestra una descripción detallada."
+ },
+ "a06098e233": {
+  "en": "No item selected",
+  "es": "No hay ningún objeto seleccionado"
+ },
+ "a13d65b889": {
+  "en": "Choose an artifact type",
+  "es": "Elija un tipo de artefacto"
+ },
+ "a5c3248124": {
+  "en": "Read (%d thoughts)",
+  "es": "Leer (%d pensamientos)"
+ },
+ "a71bddea67": {
+  "en": "Campaign rooms",
+  "es": "Salas de la campaña"
+ },
+ "a870bfd318": {
+  "en": "Fantasy %+d/turn",
+  "es": "Fantasía %+d/turno"
+ },
+ "aac6106d07": {
+  "en": "Majesty %+d",
+  "es": "Majestad %+d"
+ },
+ "aeb17a3c87": {
+  "en": "Pages",
+  "es": "Páginas"
+ },
+ "afa32263ba": {
+  "en": "[b]Effect:[/b]",
+  "es": "[b]Efecto:[/b]"
+ },
+ "b1408b6366": {
+  "en": "Weapon",
+  "es": "Arma"
+ },
+ "b1fe417966": {
+  "en": "No oblivion, nothing to remove",
+  "es": "No hay olvido que eliminar"
+ },
+ "b48c2410fc": {
+  "en": "Spell upgraded to the maximum (level 2/2).",
+  "es": "Hechizo mejorado al máximo (nivel 2/2)."
+ },
+ "b4de17f83e": {
+  "en": "%s\n%d thoughts",
+  "es": "%s\n%d pensamientos"
+ },
+ "b81f861f07": {
+  "en": "Buffs, debuffs, stances and unique marks are shown as icons next to a character. Hovering over an icon shows the details.",
+  "es": "Las mejoras, penalizaciones, posturas y marcas únicas se muestran como iconos junto al personaje. Al pasar el cursor sobre un icono se ven los detalles."
+ },
+ "ba0104d3bc": {
+  "en": "← Another type",
+  "es": "← Otro tipo"
+ },
+ "ba5da392bf": {
+  "en": "🎲 Random",
+  "es": "🎲 Aleatorio"
+ },
+ "bb199a8694": {
+  "en": "Not enough resources to upgrade",
+  "es": "Recursos insuficientes para mejorar"
+ },
+ "bcd59c6edb": {
+  "en": "\"%s\" will be overwritten when saving.",
+  "es": "«%s» se sobrescribirá al guardar."
+ },
+ "c0d35304f4": {
+  "en": "Choose an essence",
+  "es": "Elija una esencia"
+ },
+ "c172a35f9e": {
+  "en": "Buy essence\n600 thoughts",
+  "es": "Comprar esencia\n600 pensamientos"
+ },
+ "c24cc55257": {
+  "en": "Eva %+d",
+  "es": "Evas. %+d"
+ },
+ "c2ce043149": {
+  "en": "Choose an artifact",
+  "es": "Elija un artefacto"
+ },
+ "c3b2ba29ad": {
+  "en": "Think Further",
+  "es": "Profundizar"
+ },
+ "c4079135a2": {
+  "en": "This artifact can't be upgraded yet",
+  "es": "Este artefacto aún no se puede mejorar"
+ },
+ "c56ad42e6f": {
+  "en": "Unequip",
+  "es": "Quitar equipo"
+ },
+ "c793860864": {
+  "en": "The god remembers who they were: oblivion decreases by 1 level.\nCost: %d thoughts.",
+  "es": "El dios recuerda quién era: el olvido se reduce en 1 nivel.\nCoste: %d pensamientos."
+ },
+ "ca54f55cf5": {
+  "en": "First remove the oblivion: \"Remember the Past\"",
+  "es": "Primero elimine el olvido: «Recordar el pasado»"
+ },
+ "cdf641f250": {
+  "en": "Nameless",
+  "es": "Sin nombre"
+ },
+ "d1fe824199": {
+  "en": "Another volume read!",
+  "es": "¡Otro volumen leído!"
+ },
+ "d32dbd70f8": {
+  "en": "Damage %+d",
+  "es": "Daño %+d"
+ },
+ "d4ac06351e": {
+  "en": "Regen %+.0f%%/turn",
+  "es": "Regen. %+.0f%%/turno"
+ },
+ "d5675c8430": {
+  "en": "Already read: +%d to maximum Fantasy",
+  "es": "Ya leído: +%d a la fantasía máxima"
+ },
+ "e4b0803be2": {
+  "en": "Spells cost Fantasy. Some spells depend on the chosen location.",
+  "es": "Los hechizos cuestan fantasía. Algunos dependen de la ubicación elegida."
+ },
+ "e54c9ccab9": {
+  "en": "Halls of Decoration",
+  "es": "Salas de Decoración"
+ },
+ "e62a3b26ec": {
+  "en": "%s — amount: %d",
+  "es": "%s — cantidad: %d"
+ },
+ "e8c1d46503": {
+  "en": "First complete the starting battle",
+  "es": "Primero supere el combate inicial"
+ },
+ "edfa8a9026": {
+  "en": "Majesty %+d/turn",
+  "es": "Majestad %+d/turno"
+ },
+ "f13775fbd7": {
+  "en": "Armor %+d",
+  "es": "Armadura %+d"
+ },
+ "f2f79b9eff": {
+  "en": "Health is already full",
+  "es": "La salud ya está completa"
+ },
+ "f3fe3e24ec": {
+  "en": "Upgrade cost: 800 thoughts",
+  "es": "Coste de mejora: 800 pensamientos"
+ },
+ "f5aa00e24d": {
+  "en": "Init %+d",
+  "es": "Inic. %+d"
+ },
+ "f7041ebc07": {
+  "en": "%+d/turn",
+  "es": "%+d/turno"
+ },
+ "f806021f85": {
+  "en": "Infinite Library",
+  "es": "Biblioteca Infinita"
+ },
+ "f81afe62ca": {
+  "en": "☠ Dead",
+  "es": "☠ Muerto"
+ },
+ "f9a26b1009": {
+  "en": "%+.0f%%/turn",
+  "es": "%+.0f%%/turno"
+ },
+ "fa01b87acc": {
+  "en": "[b]Stats:[/b]",
+  "es": "[b]Características:[/b]"
+ },
+ "fad900eaf7": {
+  "en": "Power",
+  "es": "Poder"
+ },
+ "fc0880f5bc": {
+  "en": "Not enough essences",
+  "es": "Esencias insuficientes"
+ },
+ "fc7c68f591": {
+  "en": "Every volume read permanently increases maximum Fantasy by %d.",
+  "es": "Cada volumen leído aumenta para siempre la fantasía máxima en %d."
+ },
+ "fc9743eb07": {
+  "en": "☰ Menu",
+  "es": "☰ Menú"
+ },
+ "fd2a79b9cb": {
+  "en": "Death",
+  "es": "Muerte"
+ }
+}

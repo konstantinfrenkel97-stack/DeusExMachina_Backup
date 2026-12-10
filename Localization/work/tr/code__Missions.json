@@ -1,0 +1,238 @@
+{
+ "043955fcf7": {
+  "en": "%s\nThe mission has no first scene",
+  "es": "%s\nLa misión no tiene primera escena"
+ },
+ "05a18999ce": {
+  "en": "Location immunity (%s)",
+  "es": "Inmunidad a la ubicación (%s)"
+ },
+ "0e9548c1fa": {
+  "en": "check: %s ",
+  "es": "prueba: %s "
+ },
+ "0eb4c124bc": {
+  "en": "Mission already completed",
+  "es": "Misión ya completada"
+ },
+ "0ed4a35296": {
+  "en": "Oblivion: +%s",
+  "es": "Olvido: +%s"
+ },
+ "10c5aca50e": {
+  "en": "Mission not found:\n%s",
+  "es": "Misión no encontrada:\n%s"
+ },
+ "11004397d0": {
+  "en": "%s crit — the god with the most armor, permanently",
+  "es": "%s de crítico — el dios con más armadura, para siempre"
+ },
+ "14ae950a25": {
+  "en": "requires %s",
+  "es": "requiere a %s"
+ },
+ "16e5edbea7": {
+  "en": "%s thoughts",
+  "es": "%s pensamientos"
+ },
+ "177d6a6ffb": {
+  "en": "Click to continue",
+  "es": "Haga clic para continuar"
+ },
+ "1807a603b4": {
+  "en": "Position %d is taken by a large unit — leave position %d empty.",
+  "es": "La posición %d la ocupa una unidad grande: deje vacía la posición %d."
+ },
+ "2292f8b636": {
+  "en": "unique",
+  "es": "único"
+ },
+ "25905b61d3": {
+  "en": "Forward",
+  "es": "Adelante"
+ },
+ "2fcf6efb65": {
+  "en": "\"Rum\" affects the whole squad in the next battle",
+  "es": "El «Ron» afecta a todo el escuadrón en el próximo combate"
+ },
+ "359e13d516": {
+  "en": "%s%% health — the god with the most armor",
+  "es": "%s%% de salud — el dios con más armadura"
+ },
+ "423018e5ee": {
+  "en": "Reward",
+  "es": "Recompensa"
+ },
+ "46e5a919ba": {
+  "en": "thoughts",
+  "es": "pensamientos"
+ },
+ "488ae82dff": {
+  "en": "weapon",
+  "es": "arma"
+ },
+ "4a41cc633b": {
+  "en": "harder",
+  "es": "más difícil"
+ },
+ "51e6ffe32f": {
+  "en": "legendary",
+  "es": "legendario"
+ },
+ "52ff75061f": {
+  "en": "%s Fantasy per turn until the end of the mission",
+  "es": "%s de fantasía por turno hasta el final de la misión"
+ },
+ "538d96fc6e": {
+  "en": "Check: %s",
+  "es": "Prueba: %s"
+ },
+ "53f889ab15": {
+  "en": "%s — %s, permanently",
+  "es": "%s — %s, para siempre"
+ },
+ "5412d58623": {
+  "en": "Squad oblivion %s%s",
+  "es": "Olvido del escuadrón %s%s"
+ },
+ "623e7c2db3": {
+  "en": "common",
+  "es": "común"
+ },
+ "6359f5f641": {
+  "en": "Damage dealt",
+  "es": "Daño infligido"
+ },
+ "662537560e": {
+  "en": "%s to maximum Fantasy",
+  "es": "%s a la fantasía máxima"
+ },
+ "68fd5aab02": {
+  "en": "trinket",
+  "es": "baratija"
+ },
+ "7295a8d090": {
+  "en": "%s Fantasy in the next battle",
+  "es": "%s de fantasía en el próximo combate"
+ },
+ "7cc98d942c": {
+  "en": "%s — Nemesis",
+  "es": "%s — Némesis"
+ },
+ "7e9409b1c7": {
+  "en": "the whole squad",
+  "es": "todo el escuadrón"
+ },
+ "80e71b3b57": {
+  "en": "Mission selection",
+  "es": "Selección de misión"
+ },
+ "8470f081b8": {
+  "en": "%s%% Nemesis health",
+  "es": "%s%% de salud de la Némesis"
+ },
+ "899d8886ee": {
+  "en": "rare",
+  "es": "raro"
+ },
+ "8d64fa199a": {
+  "en": "No rewards",
+  "es": "Sin recompensas"
+ },
+ "8dd11619d7": {
+  "en": "Required: %s",
+  "es": "Necesario: %s"
+ },
+ "8f9d39c644": {
+  "en": "%s — %s in the battle with the Nemesis",
+  "es": "%s — %s en el combate contra la Némesis"
+ },
+ "919abbc865": {
+  "en": "[b]Check: %s[/b]",
+  "es": "[b]Prueba: %s[/b]"
+ },
+ "98fb13ba17": {
+  "en": "epic",
+  "es": "épico"
+ },
+ "9caa19b21a": {
+  "en": "Mission statistics",
+  "es": "Estadísticas de la misión"
+ },
+ "9efdfb8855": {
+  "en": "god",
+  "es": "dios"
+ },
+ "a369230411": {
+  "en": "%s Majesty — %s in the battle with the Nemesis",
+  "es": "%s de majestad — %s en el combate contra la Némesis"
+ },
+ "a6e4975c53": {
+  "en": "check: ",
+  "es": "prueba: "
+ },
+ "a76df376dc": {
+  "en": "Scene not set",
+  "es": "Escena no definida"
+ },
+ "a7b9160686": {
+  "en": "%s%% health of its retinue",
+  "es": "%s%% de salud de su séquito"
+ },
+ "a89039b43f": {
+  "en": "Healed",
+  "es": "Curado"
+ },
+ "a9c7cc5f1f": {
+  "en": "thought",
+  "es": "pensamiento"
+ },
+ "abcb85dc06": {
+  "en": "%s crit — %s, permanently",
+  "es": "%s de crítico — %s, para siempre"
+ },
+ "acaace40ba": {
+  "en": "Mission rewards",
+  "es": "Recompensas de la misión"
+ },
+ "b298fd1e20": {
+  "en": "Next check %s by %d%%",
+  "es": "Próxima prueba %s en un %d%%"
+ },
+ "bb0256449c": {
+  "en": "item",
+  "es": "objeto"
+ },
+ "bb8bdf0454": {
+  "en": "easier",
+  "es": "más fácil"
+ },
+ "c7722b5b62": {
+  "en": "Large unit at position %d doesn't fit (needs the adjacent one).",
+  "es": "La unidad grande de la posición %d no cabe (necesita la contigua)."
+ },
+ "d0dd940c4c": {
+  "en": "No data",
+  "es": "Sin datos"
+ },
+ "d2ee30817d": {
+  "en": "Damage taken",
+  "es": "Daño recibido"
+ },
+ "d83c9a14ee": {
+  "en": "check: %s %d%%",
+  "es": "prueba: %s %d%%"
+ },
+ "dec0b21b96": {
+  "en": "%s max health — %s, permanently",
+  "es": "%s de salud máxima — %s, para siempre"
+ },
+ "e5bd57f250": {
+  "en": "thoughts",
+  "es": "pensamientos"
+ },
+ "fb60a0fcd2": {
+  "en": "Random item",
+  "es": "Objeto aleatorio"
+ }
+}

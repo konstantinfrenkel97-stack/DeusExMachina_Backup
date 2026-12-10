@@ -1,0 +1,142 @@
+{
+ "162e97bead": {
+  "en": "Oblivion is the price of gods being created by a human. Every completed mission adds 0.5 oblivion to the gods in the squad, while dying in battle or surrendering adds 2 levels at once. Each full level lowers all of a god's stats by 10%%. At 5 levels, the god dissolves forever.",
+  "es": "El olvido es el precio de que los dioses hayan sido creados por una humana. Cada misión completada suma 0,5 de olvido a los dioses del escuadrón, y morir en combate o rendirse suma 2 niveles de golpe. Cada nivel completo reduce todas las características del dios en un 10%%. Al llegar a 5 niveles, el dios se disuelve para siempre."
+ },
+ "26ac6db285": {
+  "en": "Valid targets are highlighted. The hit chance shows how likely the attack is to reach its target.",
+  "es": "Los objetivos disponibles se resaltan. La probabilidad de impacto indica la posibilidad de que el ataque alcance al objetivo."
+ },
+ "27ac69df7c": {
+  "en": "Really disable the tutorial? Hints won't be shown anymore.",
+  "es": "¿Seguro que quiere desactivar el tutorial? Las pistas ya no volverán a mostrarse."
+ },
+ "2a3bfe4b24": {
+  "en": "A squad has 4 positions. The right positions (closer to the enemy) are for warriors and tanks: those who deal and take blows in melee. The left positions (farther from the enemy) are for ranged attackers and support: those who attack from afar, heal or buff allies. Each god has priority positions — they're highlighted when selecting.",
+  "es": "El escuadrón tiene 4 posiciones. Las de la derecha (más cerca del enemigo) son para guerreros y tanques: quienes golpean y reciben golpes cuerpo a cuerpo. Las de la izquierda (más lejos del enemigo) son para tiradores y apoyo: quienes atacan a distancia, curan o refuerzan a los aliados. Cada dios tiene posiciones prioritarias, que se resaltan al elegir."
+ },
+ "3187b047f7": {
+  "en": "Choose two essences and press \"Create.\"",
+  "es": "Elija dos esencias y pulse «Crear»."
+ },
+ "320fd40096": {
+  "en": "critical",
+  "es": "crítico"
+ },
+ "32a029a0e0": {
+  "en": "Yes, disable",
+  "es": "Sí, desactivar"
+ },
+ "34c4ebf5f6": {
+  "en": "This location has a special property that applies in every battle — you can read its description in the top right corner.",
+  "es": "Esta ubicación tiene una propiedad especial que se aplica en cada combate; puede leer su descripción en la esquina superior derecha."
+ },
+ "3b5e0fca17": {
+  "en": "Disable tutorial",
+  "es": "Desactivar tutorial"
+ },
+ "471f05fdc2": {
+  "en": "Scales of Reconsideration — you can improve an artifact (\"Think Further\") or trade thoughts for essence (\"Reconsider\").",
+  "es": "Balanza de la Reconsideración: puede mejorar un artefacto («Profundizar») o cambiar pensamientos por esencia («Reconsiderar»)."
+ },
+ "51ac22aae8": {
+  "en": "When attacking, the target's %s is subtracted from the attacker's %s, and that gives the hit chance.\n%s Armor reduces incoming damage by a percentage — but not damage over time or true damage. %s Attack is multiplied by a certain percentage, and that determines how much damage an ability deals.\nSometimes an attack is %s — the damage is doubled.",
+  "es": "Al atacar, a la %s del atacante se le resta la %s del objetivo, y así se calcula la probabilidad de impacto.\n%s La armadura reduce el daño recibido en un porcentaje, pero no el daño periódico ni el daño puro. %s El ataque se multiplica por un porcentaje determinado, y así se calcula cuánto daño hace una habilidad.\nA veces un ataque es %s: el daño se duplica."
+ },
+ "5cc4a67da5": {
+  "en": "%s determines the order of turns in battle. The higher a unit's initiative, the earlier it acts. The row of portraits at the top of the screen is the queue: on the left is whoever is acting now, then the next ones in order. With equal initiative, a god always acts first.",
+  "es": "La %s determina el orden de los turnos en combate. Cuanto mayor es la iniciativa de una unidad, antes actúa. La fila de retratos de la parte superior de la pantalla es la cola: a la izquierda está quien actúa ahora y, a continuación, los siguientes por orden. Con la misma iniciativa, siempre actúa antes un dios."
+ },
+ "5faa057c5c": {
+  "en": "Every god has a personal page — it opens when you click their portrait. Equipment is there too, in three groups: weapons, armor and trinkets. A god can wear one item of each type.",
+  "es": "Cada dios tiene una página personal, que se abre al hacer clic en su retrato. Allí también está el equipo, dividido en tres grupos: armas, armaduras y baratijas. Un dios puede llevar un objeto de cada tipo."
+ },
+ "68a2a78610": {
+  "en": "Damage",
+  "es": "Daño"
+ },
+ "6f526b3fb5": {
+  "en": "%s Majesty is a special resource of the gods. It grows in battle and is spent on powerful ultimate abilities. These always cost 100 Majesty.",
+  "es": "%s La majestad es un recurso especial de los dioses. Aumenta en combate y se gasta en poderosas habilidades definitivas, que siempre cuestan 100 de majestad."
+ },
+ "735ce22a44": {
+  "en": "Fantasy",
+  "es": "Fantasía"
+ },
+ "825c4bb328": {
+  "en": "armor",
+  "es": "armadura"
+ },
+ "959b184449": {
+  "en": "Evasion",
+  "es": "evasión"
+ },
+ "9c714cf25e": {
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ "9d6a4c9328": {
+  "en": "Infinite Library — here you can increase Fantasy and improve Lena's abilities.",
+  "es": "Biblioteca Infinita: aquí puede aumentar la fantasía y mejorar las habilidades de Lena."
+ },
+ "a04c9d61f8": {
+  "en": "Usable from lines: %s",
+  "es": "Se usa desde las líneas: %s"
+ },
+ "a5c9455f1e": {
+  "en": "armor",
+  "es": "armadura"
+ },
+ "ad14365dbf": {
+  "en": "On your turn, choose a god's ability. Note that abilities are restricted in where they can be used from and what they can target. The \"Wait\" button moves you to the end of the queue; the \"Skip Turn\" button ends your turn.",
+  "es": "En su turno, elija una habilidad del dios. Tenga en cuenta que las habilidades tienen restricciones sobre desde dónde se pueden usar y a qué objetivo. El botón «Esperar» lo envía al final de la cola y el botón «Pasar turno» termina el turno."
+ },
+ "b53e2c19b7": {
+  "en": "Fantasy",
+  "es": "fantasía"
+ },
+ "b6d0b00f92": {
+  "en": "Required gods",
+  "es": "Dioses obligatorios"
+ },
+ "bd7f6d19cd": {
+  "en": "Well of Memory — here you can fully heal a god (\"Forget the Pain\") or remove one level of oblivion (\"Remember the Past\").",
+  "es": "Pozo de la Memoria: aquí puede curar por completo a un dios («Olvidar el dolor») o quitarle un nivel de olvido («Recordar el pasado»)."
+ },
+ "c418f5f725": {
+  "en": "Hints",
+  "es": "Pistas"
+ },
+ "c89fa73940": {
+  "en": "Garden of Creation — here you create new gods and artifacts.",
+  "es": "Jardín de la Creación: aquí se crean nuevos dioses y artefactos."
+ },
+ "c9a366c215": {
+  "en": "Some missions require a specific god in the squad — you can see this from the \"Required: …\" label and the god's portrait on the squad selection screen. Until that god is among those selected, the \"Forward\" button is inactive and the mission won't start.",
+  "es": "Algunas misiones requieren un dios concreto en el escuadrón: se ve por el rótulo «Necesario: …» y su retrato en la pantalla de selección del escuadrón. Mientras ese dios no esté entre los elegidos, el botón «Adelante» estará inactivo y la misión no empezará."
+ },
+ "e1da32773f": {
+  "en": "Besides the gods' abilities, there are spells — Lena's abilities. They cost %s (the bar at the top) and are available at any moment in battle, but only one spell can be cast per round.",
+  "es": "Además de las habilidades de los dioses, están los hechizos: las habilidades de Lena. Cuestan %s (la barra de arriba) y se pueden usar en cualquier momento del combate, pero solo se puede lanzar un hechizo por ronda."
+ },
+ "edb92acde8": {
+  "en": "You can talk with the gods. The story may depend on it.",
+  "es": "Puede hablar con los dioses. De ello puede depender el rumbo de la historia."
+ },
+ "f127f2a1ee": {
+  "en": "Got it",
+  "es": "Entendido"
+ },
+ "f4ba395d9d": {
+  "en": "Islands",
+  "es": "Islas"
+ },
+ "fd3adc566a": {
+  "en": "Targets on lines: %s",
+  "es": "Objetivos en las líneas: %s"
+ },
+ "fdfc87454a": {
+  "en": "Squad positions",
+  "es": "Posiciones del escuadrón"
+ }
+}

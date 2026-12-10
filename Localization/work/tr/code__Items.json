@@ -1,0 +1,66 @@
+{
+ "089466417b": {
+  "en": "Acc. %s%d",
+  "es": "Prec. %s%d"
+ },
+ "0d04efbbf1": {
+  "en": "Majesty %s%d/turn",
+  "es": "Majestad %s%d/turno"
+ },
+ "0f5a46ad6c": {
+  "en": "Majesty %s%d",
+  "es": "Majestad %s%d"
+ },
+ "15b4e97e63": {
+  "en": "Luck %s%.0f%%",
+  "es": "Suerte %s%.0f%%"
+ },
+ "26769e462c": {
+  "en": "Armor %s%d",
+  "es": "Armadura %s%d"
+ },
+ "359312f824": {
+  "en": "Rare",
+  "es": "Raro"
+ },
+ "5eb6d4b166": {
+  "en": "Unique",
+  "es": "Único"
+ },
+ "64962a2ff2": {
+  "en": "Common",
+  "es": "Común"
+ },
+ "6b5b5f6d98": {
+  "en": "Eva. %s%d",
+  "es": "Evas. %s%d"
+ },
+ "84b00384a2": {
+  "en": "Legendary",
+  "es": "Legendario"
+ },
+ "89f773e8b6": {
+  "en": "Damage over time %s%.0f%%",
+  "es": "Daño periódico %s%.0f%%"
+ },
+ "bb13519e69": {
+  "en": "Fantasy %s%d/turn",
+  "es": "Fantasía %s%d/turno"
+ },
+ "d128a802a7": {
+  "en": "Epic",
+  "es": "Épico"
+ },
+ "decd99d61a": {
+  "en": "Damage %s%d",
+  "es": "Daño %s%d"
+ },
+ "f144376928": {
+  "en": "Init. %s%d",
+  "es": "Inic. %s%d"
+ },
+ "f9eec366cf": {
+  "en": "Regeneration %s%.0f%%/turn",
+  "es": "Regeneración %s%.0f%%/turno"
+ }
+}

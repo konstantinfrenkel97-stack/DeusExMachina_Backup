@@ -1,0 +1,746 @@
+{
+ "00e4c91a7e": {
+  "en": "Miss",
+  "es": "Fallo"
+ },
+ "01d10bf714": {
+  "en": "%s is marked: the location effect will last %d turn(s) longer after leaving the position.",
+  "es": "%s queda marcado: el efecto de la ubicación durará %d turno(s) más tras abandonar la posición."
+ },
+ "04b44bff7c": {
+  "en": "Fallen",
+  "es": "Caído"
+ },
+ "05476d0b91": {
+  "en": "  → %s is defeated by the waters of the Depths!",
+  "es": "  → ¡%s cae derrotado por las aguas de las Profundidades!"
+ },
+ "05a33b372a": {
+  "en": "evasion",
+  "es": "evasión"
+ },
+ "0655ec409d": {
+  "en": "  → %s is defeated by \"Abandon Hope\"!",
+  "es": "  → ¡%s cae derrotado por «No hay esperanza»!"
+ },
+ "06cfcca292": {
+  "en": "%s is stunned by a critical hit for %d turn(s).",
+  "es": "%s queda aturdido por un golpe crítico durante %d turno(s)."
+ },
+ "08cb309b1c": {
+  "en": "🌫 [Helheim] FOG ROUND!%s Heroes get -20 damage this turn.",
+  "es": "🌫 [Helheim] ¡RONDA DE NIEBLA!%s Los héroes reciben -20 de daño en este turno."
+ },
+ "09d111d141": {
+  "en": "🪨 [Tunnels] %s gains 7%% regeneration (armor %d > 50).",
+  "es": "🪨 [Túneles] %s obtiene un 7%% de regeneración (armadura %d > 50)."
+ },
+ "0a869b6667": {
+  "en": "Out until the end of the mission",
+  "es": "Fuera hasta el final de la misión"
+ },
+ "0b31bab33f": {
+  "en": "Evasion: %d\n",
+  "es": "Evasión: %d\n"
+ },
+ "0bb81943c0": {
+  "en": "Stars",
+  "es": "Estrellas"
+ },
+ "0e57a60c6d": {
+  "en": "[Draugr Berserker] %s: +5 attack (total %d)",
+  "es": "[Draugr berserker] %s: +5 de ataque (total %d)"
+ },
+ "10e9f79448": {
+  "en": "🌿 [Marsh] %s in the first position: stack x%d (total -%d initiative, -%d armor, -%d evasion).",
+  "es": "🌿 [Ciénaga] %s en la primera posición: acumulación x%d (en total -%d de iniciativa, -%d de armadura, -%d de evasión)."
+ },
+ "128099a41c": {
+  "en": "Arena",
+  "es": "Arena"
+ },
+ "15a29c73b2": {
+  "en": "Thor passive",
+  "es": "Pasiva de Thor"
+ },
+ "1628c23186": {
+  "en": "Pegasus passive",
+  "es": "Pasiva del Pegaso"
+ },
+ "18333310ca": {
+  "en": "attack",
+  "es": "ataque"
+ },
+ "1857275238": {
+  "en": "regeneration %d%%",
+  "es": "regeneración %d%%"
+ },
+ "1aa14002e3": {
+  "en": "immobilization",
+  "es": "inmovilización"
+ },
+ "1b83c665f0": {
+  "en": "  → [Indigo] %s: +25 evasion in the fog (total %d).",
+  "es": "  → [Índigo] %s: +25 de evasión en la niebla (total %d)."
+ },
+ "1b923147c7": {
+  "en": "Jungle",
+  "es": "Jungla"
+ },
+ "1c0e409465": {
+  "en": "ending",
+  "es": "a punto de terminar"
+ },
+ "1c3fc1b1a4": {
+  "en": "unique mark",
+  "es": "marca única"
+ },
+ "20228b3d03": {
+  "en": "🌊 [Depths] Turbulent currents: %s takes %d true damage for changing position%s. HP: %d → %d",
+  "es": "🌊 [Profundidades] Corrientes turbulentas: %s recibe %d de daño puro al cambiar de posición%s. PS: %d → %d"
+ },
+ "214339f749": {
+  "en": "provocation mark",
+  "es": "marca de provocación"
+ },
+ "21acaf3115": {
+  "en": "%s is protected by nature — debuff canceled, %d HP restored (10%%).",
+  "es": "%s está protegido por la naturaleza: penalización anulada, %d PS recuperados (10%%)."
+ },
+ "21d1158fc8": {
+  "en": "Positive effects removed from %s.",
+  "es": "Se eliminan los efectos positivos de %s."
+ },
+ "21fb573aca": {
+  "en": "Marsh",
+  "es": "Ciénaga"
+ },
+ "228f14d648": {
+  "en": "🌿 [Marsh] %s returned to the first position before it expired — the accumulated stack is kept.",
+  "es": "🌿 [Ciénaga] %s volvió a la primera posición antes de que expirara: se conserva la acumulación."
+ },
+ "229f607246": {
+  "en": "%s restores %d HP (%d → %d).",
+  "es": "%s recupera %d PS (%d → %d)."
+ },
+ "253dd9a4fd": {
+  "en": "Tunnels",
+  "es": "Túneles"
+ },
+ "25e4cd5fb1": {
+  "en": "Damage: %d\n",
+  "es": "Daño: %d\n"
+ },
+ "2817acc50b": {
+  "en": "%s: no fog, the accuracy bonus doesn't apply.",
+  "es": "%s: no hay niebla, la bonificación de precisión no se aplica."
+ },
+ "29dbbb58b5": {
+  "en": "%s advances: line %d → %d.",
+  "es": "%s avanza: línea %d → %d."
+ },
+ "2af0d3b01e": {
+  "en": "until the stance is broken",
+  "es": "hasta que se rompa la postura"
+ },
+ "2f97443faf": {
+  "en": "%s takes damage over time (%d) for %d turn(s).",
+  "es": "%s recibe daño periódico (%d) durante %d turno(s)."
+ },
+ "2fb30a37a1": {
+  "en": "🏝 [Island] The squad is focused and doesn't give in to the islands' languor this time.",
+  "es": "🏝 [Isla] Esta vez el escuadrón está concentrado y no cede a la indolencia de las islas."
+ },
+ "31a3afe29f": {
+  "en": "%s %s: an ancient curse (-%d damage, -%d armor) until the end of battle.",
+  "es": "%s %s: una maldición antigua (-%d de daño, -%d de armadura) hasta el final del combate."
+ },
+ "346136cdb3": {
+  "en": "Armor: %d\n",
+  "es": "Armadura: %d\n"
+ },
+ "360c9c5b4f": {
+  "en": "%s is too big to be moved!",
+  "es": "¡%s es demasiado grande para moverlo!"
+ },
+ "38c8f953d4": {
+  "en": "%s %s is marked by the raven: when it's attacked, the attacking ally will get +15 accuracy.",
+  "es": "%s %s queda marcado por el cuervo: al atacarlo, el aliado recibirá +15 de precisión."
+ },
+ "3a520ce22f": {
+  "en": "All effects removed from %s.",
+  "es": "Se eliminan todos los efectos de %s."
+ },
+ "3aae1f3d4c": {
+  "en": "crit chance",
+  "es": "probabilidad de crítico"
+ },
+ "3abda51f05": {
+  "en": "%s [Infernal Guillotine] %s takes %d damage and 0.5 levels of oblivion. HP: %d → %d",
+  "es": "%s [Guillotina infernal] %s recibe %d de daño y 0,5 niveles de olvido. PS: %d → %d"
+ },
+ "3b722b71d3": {
+  "en": "%s gets the Thunder Hammer mark for %d turn(s).",
+  "es": "%s recibe la marca del Martillo del trueno durante %d turno(s)."
+ },
+ "3ecf6ad4fb": {
+  "en": "health",
+  "es": "salud"
+ },
+ "3f22327ba1": {
+  "en": "Damage: %d | Armor: %d",
+  "es": "Daño: %d | Armadura: %d"
+ },
+ "4082aad35a": {
+  "en": "%s: -%d to %s for %d turn(s).%s",
+  "es": "%s: -%d a %s durante %d turno(s).%s"
+ },
+ "430353c01f": {
+  "en": "Underworld",
+  "es": "Inframundo"
+ },
+ "4454cec1b4": {
+  "en": "  → [Abandon Hope] %s can't receive buffs! Takes %d damage.",
+  "es": "  → [No hay esperanza] ¡%s no puede recibir mejoras! Recibe %d de daño."
+ },
+ "445747696f": {
+  "en": "%s places a mark on position %d (%s).",
+  "es": "%s pone una marca en la posición %d (%s)."
+ },
+ "455b40f5a3": {
+  "en": "Special",
+  "es": "Especial"
+ },
+ "498a9ea5f7": {
+  "en": "🌊 [Depths] Calm waters: %s restores %d HP when changing position%s. HP: %d → %d",
+  "es": "🌊 [Profundidades] Aguas tranquilas: %s recupera %d PS al cambiar de posición%s. PS: %d → %d"
+ },
+ "49ff84d3e3": {
+  "en": "%s: can't be moved!",
+  "es": "%s: ¡no se puede mover!"
+ },
+ "4ad079db76": {
+  "en": "⛓ [Tormentor] %s gains %d%% regeneration for %d turn(s) for an ally applying a DoT.",
+  "es": "⛓ [Torturador] %s obtiene un %d%% de regeneración durante %d turno(s) porque un aliado aplicó daño periódico."
+ },
+ "4b3fe0e67e": {
+  "en": "%d to %s",
+  "es": "%d a %s"
+ },
+ "4d7670ad21": {
+  "en": "Civilization",
+  "es": "Civilización"
+ },
+ "4e17c6983d": {
+  "en": "Stance: %s",
+  "es": "Postura: %s"
+ },
+ "4ee5eab3f8": {
+  "en": "damage over time %d",
+  "es": "daño periódico %d"
+ },
+ "504172d22f": {
+  "en": "Abilities: ",
+  "es": "Habilidades: "
+ },
+ "51ec63dad8": {
+  "en": "Depths",
+  "es": "Profundidades"
+ },
+ "52255cdd26": {
+  "en": "%s loses %d Majesty (%d → %d).",
+  "es": "%s pierde %d de majestad (%d → %d)."
+ },
+ "5486d0d0a4": {
+  "en": "Thunder Hammer",
+  "es": "Martillo del trueno"
+ },
+ "55edcb75a7": {
+  "en": "Eva.: %d%% | Luck: %d%%",
+  "es": "Evas.: %d%% | Suerte: %d%%"
+ },
+ "57f8900a16": {
+  "en": "%s: %s has no buffs to steal.",
+  "es": "%s: %s no tiene mejoras que robar."
+ },
+ "581185a062": {
+  "en": "🌿 [Marsh] %s left the first position — debuffs removed (+%d initiative, +%d armor, +%d evasion).",
+  "es": "🌿 [Ciénaga] %s abandonó la primera posición: penalizaciones eliminadas (+%d de iniciativa, +%d de armadura, +%d de evasión)."
+ },
+ "583f6b2b32": {
+  "en": "%s restores %d HP.",
+  "es": "%s recupera %d PS."
+ },
+ "59c29c8a34": {
+  "en": "Petal Fairy passive",
+  "es": "Pasiva del Hada de pétalos"
+ },
+ "59c9567ce5": {
+  "en": "Sky",
+  "es": "Cielo"
+ },
+ "5c04d4a002": {
+  "en": "%s will restore 7%% health when attacked.",
+  "es": "%s recuperará un 7%% de salud cuando lo ataquen."
+ },
+ "5c1fba81b9": {
+  "en": "  [Voodoo Doll] %s is marked (no one behind).",
+  "es": "  [Muñeco vudú] %s queda marcado (no hay nadie detrás)."
+ },
+ "5f6762ceb4": {
+  "en": "luck",
+  "es": "suerte"
+ },
+ "604ed177d1": {
+  "en": "Ships",
+  "es": "Barcos"
+ },
+ "629839cae7": {
+  "en": "🌿 [Marsh/Drowned Maiden] %s leaves the first position — the Marsh debuff holds for %d more turn(s).",
+  "es": "🌿 [Ciénaga/Ahogada] %s abandona la primera posición: la penalización de la Ciénaga se mantiene %d turno(s) más."
+ },
+ "62b16abcf1": {
+  "en": "🔥 [Hell] All gods lose 5 Majesty. The player loses 5 Fantasy. Fantasy: %d/%d",
+  "es": "🔥 [Infierno] Todos los dioses pierden 5 de majestad. El jugador pierde 5 de fantasía. Fantasía: %d/%d"
+ },
+ "65f4842a68": {
+  "en": "stun",
+  "es": "aturdimiento"
+ },
+ "660c181d18": {
+  "en": "⚖️ [Libra] %s shares the star buff of cell %d with %s.",
+  "es": "⚖️ [Libra] %s comparte la mejora estelar de la casilla %d con %s."
+ },
+ "66248ebb9f": {
+  "en": "Spell",
+  "es": "Hechizo"
+ },
+ "6694b48d65": {
+  "en": "%d turn(s)",
+  "es": "%d turno(s)"
+ },
+ "66bdadf403": {
+  "en": "Harmony with Nature",
+  "es": "Armonía con la naturaleza"
+ },
+ "676ad1bb91": {
+  "en": "☀ [Desert] The squad is protected from the heat — water supplies from the oasis.",
+  "es": "☀ [Desierto] El escuadrón está protegido del calor: reservas de agua del oasis."
+ },
+ "687688eb7c": {
+  "en": "Book",
+  "es": "Libro"
+ },
+ "6897a01ce4": {
+  "en": "  → [Abandon All Hope] %s can't receive buffs! Takes %d damage, -10 Majesty.",
+  "es": "  → [Abandona toda esperanza] ¡%s no puede recibir mejoras! Recibe %d de daño, -10 de majestad."
+ },
+ "693d3547f2": {
+  "en": "Accuracy debuffs removed from %s.",
+  "es": "Se eliminan las penalizaciones de precisión de %s."
+ },
+ "695bbe8a20": {
+  "en": "⚑ The mark on position %d triggers on %s!",
+  "es": "⚑ ¡La marca de la posición %d se activa sobre %s!"
+ },
+ "701009155d": {
+  "en": " (chance %d%% — a Jotunn is alive!)",
+  "es": " (probabilidad %d%%: ¡hay un jotun vivo!)"
+ },
+ "71106376ea": {
+  "en": "Mark of Innocence",
+  "es": "Marca de inocencia"
+ },
+ "71caed017b": {
+  "en": "%s %s takes damage over time (%d) from the curse mark for %d turns.",
+  "es": "%s %s recibe daño periódico (%d) de la marca de maldición durante %d turnos."
+ },
+ "749fe287f8": {
+  "en": "[Draugr Juggernaut] %s: +5 armor (total %d%%)",
+  "es": "[Draugr coloso] %s: +5 de armadura (total %d%%)"
+ },
+ "7ab52e901a": {
+  "en": "[Draugr Raider] %s: +5%% luck (total %d%%)",
+  "es": "[Draugr saqueador] %s: +5%% de suerte (total %d%%)"
+ },
+ "7bf21cc427": {
+  "en": "🌿 [Vodyanoy] ",
+  "es": "🌿 [Vodianói] "
+ },
+ "7cbad13d83": {
+  "en": "Negative effects removed from %s.",
+  "es": "Se eliminan los efectos negativos de %s."
+ },
+ "7d73ac3b06": {
+  "en": "%s gets a provocation mark for %d turn(s).",
+  "es": "%s recibe una marca de provocación durante %d turno(s)."
+ },
+ "830c58f774": {
+  "en": "Draugr passive",
+  "es": "Pasiva del draugr"
+ },
+ "8343ea4abc": {
+  "en": "⛰ [Mountains] Thin air and the rumble of distant rockslides — here strength rules, not cunning.",
+  "es": "⛰ [Montañas] Aire enrarecido y el estruendo de lejanos desprendimientos: aquí manda la fuerza, no la astucia."
+ },
+ "83d9ac67c1": {
+  "en": "%s %s: endless horror (-10 armor/luck/evasion, +15 attack/accuracy) for %d turns.",
+  "es": "%s %s: horror sin fin (-10 de armadura/suerte/evasión, +15 de ataque/precisión) durante %d turnos."
+ },
+ "8a3adbbe3a": {
+  "en": "⚑ The mark on position %d triggers on %s, who entered it!",
+  "es": "⚑ ¡La marca de la posición %d se activa sobre %s, que acaba de entrar!"
+ },
+ "8b48244d59": {
+  "en": " (Gemini copy)",
+  "es": " (copia de Géminis)"
+ },
+ "8cae6c4dac": {
+  "en": "Garden",
+  "es": "Jardín"
+ },
+ "8cc4d11760": {
+  "en": "Autosave",
+  "es": "Autoguardado"
+ },
+ "8d23236022": {
+  "en": "  → [Gemini] %s gets a copy: +%d %s.",
+  "es": "  → [Géminis] %s obtiene una copia: +%d %s."
+ },
+ "91e849449d": {
+  "en": "%s takes %d damage from the mark. HP: %d → %d",
+  "es": "%s recibe %d de daño de la marca. PS: %d → %d"
+ },
+ "96034d09a5": {
+  "en": "⚑ A one-time mark triggers on position %d!",
+  "es": "⚑ ¡Se activa una marca de un solo uso en la posición %d!"
+ },
+ "9610ca8aba": {
+  "en": "%s: -%d initiative for %d turn(s).",
+  "es": "%s: -%d de iniciativa durante %d turno(s)."
+ },
+ "96c60370ff": {
+  "en": "%s gains regeneration (%d HP) for %d turn(s).",
+  "es": "%s obtiene regeneración (%d PS) durante %d turno(s)."
+ },
+ "97fc7ddc9e": {
+  "en": "🌿 [Vodyanoy] %s: 3 turns in a row under the Marsh effect — stunned!",
+  "es": "🌿 [Vodianói] %s: 3 turnos seguidos bajo el efecto de la Ciénaga: ¡aturdido!"
+ },
+ "9852df96ca": {
+  "en": "No description",
+  "es": "Sin descripción"
+ },
+ "9b0e57a92f": {
+  "en": "TO BATTLE!",
+  "es": "¡AL COMBATE!"
+ },
+ "9ba013d8d1": {
+  "en": "+%d to %s",
+  "es": "+%d a %s"
+ },
+ "9d2ea4623e": {
+  "en": "%s: immune to debuffs.",
+  "es": "%s: inmune a las penalizaciones."
+ },
+ "9d3003f435": {
+  "en": "  [Mark→%s]",
+  "es": "  [Marca→%s]"
+ },
+ "9fac6efbba": {
+  "en": "Health: %d/%d\n",
+  "es": "Salud: %d/%d\n"
+ },
+ "a1336ccaf0": {
+  "en": "Mountains",
+  "es": "Montañas"
+ },
+ "a3d1a5a859": {
+  "en": "🌊 [Depths] Turbulent currents — changing position: 20 true damage.",
+  "es": "🌊 [Profundidades] Corrientes turbulentas: cambiar de posición, 20 de daño puro."
+ },
+ "a521f8e81e": {
+  "en": "%s: +%d accuracy (fog round).",
+  "es": "%s: +%d de precisión (ronda de niebla)."
+ },
+ "a607ca5ea7": {
+  "en": "accuracy",
+  "es": "precisión"
+ },
+ "a68ea05fef": {
+  "en": "🔥 [Hell] This time the squad doesn't hear Hell's whispers.",
+  "es": "🔥 [Infierno] Esta vez el escuadrón no oye los susurros del Infierno."
+ },
+ "a7bd8d7caa": {
+  "en": "[b]Mark of Innocence[/b]: 50% chance to redirect an attack to a random ally.",
+  "es": "[b]Marca de inocencia[/b]: 50% de probabilidad de desviar un ataque a un aliado al azar."
+ },
+ "a8ca84985c": {
+  "en": "Tormentor passive",
+  "es": "Pasiva del Torturador"
+ },
+ "abca940f5c": {
+  "en": "armor",
+  "es": "armadura"
+ },
+ "acc582b99b": {
+  "en": " The total initiative debuff has reached -5 → %s is stunned!",
+  "es": " La penalización total de iniciativa ha llegado a -5 → ¡%s queda aturdido!"
+ },
+ "ad8c7997db": {
+  "en": "%s: the stun didn't trigger (chance %d%%).",
+  "es": "%s: el aturdimiento no se activó (probabilidad %d%%)."
+ },
+ "aebd13ab0e": {
+  "en": "initiative",
+  "es": "iniciativa"
+ },
+ "affb2c7e65": {
+  "en": "invulnerability",
+  "es": "invulnerabilidad"
+ },
+ "b19977fd15": {
+  "en": "%s %s: the swamp kingdom is active, but the Marsh location effect doesn't work here.",
+  "es": "%s %s: el reino del pantano está activo, pero el efecto de ubicación de la Ciénaga no funciona aquí."
+ },
+ "b20d86e2b6": {
+  "en": "Hit chance: %d%%",
+  "es": "Probabilidad de impacto: %d%%"
+ },
+ "b40dfd906f": {
+  "en": "Accuracy: %d\n",
+  "es": "Precisión: %d\n"
+ },
+ "b432100d32": {
+  "en": "%s: +%d to %s for %d turn(s).",
+  "es": "%s: +%d a %s durante %d turno(s)."
+ },
+ "b48a80b361": {
+  "en": "Provocation Mark",
+  "es": "Marca de provocación"
+ },
+ "b559be34ae": {
+  "en": "Desert",
+  "es": "Desierto"
+ },
+ "b5cf733ae5": {
+  "en": "%s takes %d damage (%d%% of max HP).",
+  "es": "%s recibe %d de daño (%d%% de los PS máx.)."
+ },
+ "b6cdac5a60": {
+  "en": "Forest",
+  "es": "Bosque"
+ },
+ "b8564fcd7b": {
+  "en": "The mark on position %d has expired.",
+  "es": "La marca de la posición %d ha expirado."
+ },
+ "baabf237ca": {
+  "en": "%s is entangled in roots and can't move for %d turn(s).",
+  "es": "%s está enredado en raíces y no puede moverse durante %d turno(s)."
+ },
+ "bab26c19c7": {
+  "en": "Clouds",
+  "es": "Nubes"
+ },
+ "bcd34e2aa1": {
+  "en": "until the next turn",
+  "es": "hasta el próximo turno"
+ },
+ "bd41f7db9e": {
+  "en": "🌿 [Marsh] %s: the Marsh effect has expired — debuff removed.",
+  "es": "🌿 [Ciénaga] %s: el efecto de la Ciénaga ha terminado; penalización eliminada."
+ },
+ "be717148a0": {
+  "en": "Swamp Kingdom (Vodyanoy)",
+  "es": "Reino del pantano (Vodianói)"
+ },
+ "be98b62ff5": {
+  "en": "%s is pushed back: line %d → %d.",
+  "es": "%s retrocede empujado: línea %d → %d."
+ },
+ "c0e8ec7616": {
+  "en": "  → [Virgo] %s's buff increased by +%d%% (x%d, total %d).",
+  "es": "  → [Virgo] La mejora de %s aumenta un +%d%% (x%d, total %d)."
+ },
+ "c31207f546": {
+  "en": "☀ [Desert] The Priest of Ra protects all allies from the Desert heat.",
+  "es": "☀ [Desierto] El Sacerdote de Ra protege a todos sus aliados del calor del Desierto."
+ },
+ "c40aeb8d14": {
+  "en": "%s %s gains +%d evasion and Majesty from the Rays of Glory for %d turn(s).",
+  "es": "%s %s obtiene +%d de evasión y majestad de los Rayos de gloria durante %d turno(s)."
+ },
+ "c46ecb51a3": {
+  "en": "Empowerment",
+  "es": "Refuerzo"
+ },
+ "c541d2852c": {
+  "en": "%s %s: a losing streak (-%d luck) for %d turn(s).",
+  "es": "%s %s: una racha de mala suerte (-%d de suerte) durante %d turno(s)."
+ },
+ "c7483aa2db": {
+  "en": "Sphinx's Riddle",
+  "es": "Acertijo de la Esfinge"
+ },
+ "cc08b7c0fd": {
+  "en": "%s is stunned for %d turn(s).",
+  "es": "%s queda aturdido durante %d turno(s)."
+ },
+ "cc32b393d7": {
+  "en": "Stars",
+  "es": "Estrellas"
+ },
+ "cc75504f5c": {
+  "en": "Root Thorns",
+  "es": "Espinas de raíz"
+ },
+ "cd8f6191c7": {
+  "en": "Weakening",
+  "es": "Debilitación"
+ },
+ "cf61df5ecb": {
+  "en": "%s %s takes damage over time (%d) from the Auto-da-fé mark for %d turns.",
+  "es": "%s %s recibe daño periódico (%d) de la marca de Auto de fe durante %d turnos."
+ },
+ "d0e27938fb": {
+  "en": "🌫 FOG ROUND! All heroes get -20 damage.",
+  "es": "🌫 ¡RONDA DE NIEBLA! Todos los héroes reciben -20 de daño."
+ },
+ "d1176c23bc": {
+  "en": "%s steals %d buff(s) from %s.",
+  "es": "%s roba %d mejora(s) a %s."
+ },
+ "d1838116c8": {
+  "en": "Castle",
+  "es": "Castillo"
+ },
+ "d282eddb80": {
+  "en": " [Garden] +15 true damage on a debuff. HP: %d → %d",
+  "es": " [Jardín] +15 de daño puro al recibir una penalización. PS: %d → %d"
+ },
+ "db57ecd790": {
+  "en": "Crit: %d%%",
+  "es": "Crítico: %d%%"
+ },
+ "dc94f92507": {
+  "en": " [Thorn Fairy] +5 true damage. HP: %d → %d",
+  "es": " [Hada de espinas] +5 de daño puro. PS: %d → %d"
+ },
+ "dda05ca694": {
+  "en": "\nDuration: %s",
+  "es": "\nDuración: %s"
+ },
+ "ddd13b4c62": {
+  "en": "Sea",
+  "es": "Mar"
+ },
+ "de8bf3c01e": {
+  "en": "  → [Pegasus] %s: +5 attack (an ally received a buff).",
+  "es": "  → [Pegaso] %s: +5 de ataque (un aliado recibió una mejora)."
+ },
+ "e23445577b": {
+  "en": "🌊 [Depths] Calm waters — changing position: restores 10%% HP.",
+  "es": "🌊 [Profundidades] Aguas tranquilas: cambiar de posición recupera un 10%% de PS."
+ },
+ "e38ac362d6": {
+  "en": "Dwarf Smith passive",
+  "es": "Pasiva del Enano herrero"
+ },
+ "e43e7a758d": {
+  "en": "until the end of battle",
+  "es": "hasta el final del combate"
+ },
+ "e47098b669": {
+  "en": "  → %s is defeated by the guillotine!",
+  "es": "  → ¡%s cae derrotado por la guillotina!"
+ },
+ "e543fd7bf3": {
+  "en": "  [Voodoo Doll] %s is linked to %s: 50%% of damage and debuffs pass to the linked one.",
+  "es": "  [Muñeco vudú] %s queda vinculado a %s: el 50%% del daño y las penalizaciones pasan al vinculado."
+ },
+ "e6a8397bae": {
+  "en": "🏝 [Island] %s: initiative reduced to %d.",
+  "es": "🏝 [Isla] %s: iniciativa reducida a %d."
+ },
+ "e7c54b9c73": {
+  "en": "Helheim",
+  "es": "Helheim"
+ },
+ "e8e32fd23a": {
+  "en": "%s %s: +%d armor, 40%% thorns.",
+  "es": "%s %s: +%d de armadura, espinas 40%%."
+ },
+ "e91b192c33": {
+  "en": "Character: %s\n",
+  "es": "Personaje: %s\n"
+ },
+ "ea4fa43b5c": {
+  "en": "  → %s is defeated by \"Abandon All Hope\"!",
+  "es": "  → ¡%s cae derrotado por «Abandona toda esperanza»!"
+ },
+ "eb2c9dadee": {
+  "en": "☀ [Desert] Praise the sun: the heroes take double heat (%d).",
+  "es": "☀ [Desierto] Alabado sea el sol: los héroes sufren el doble de calor (%d)."
+ },
+ "eb62304e73": {
+  "en": "Passive: %s",
+  "es": "Pasiva: %s"
+ },
+ "eb9426cc85": {
+  "en": "  → [Abandon Hope] %s can't receive buffs (miss).",
+  "es": "  → [No hay esperanza] %s no puede recibir mejoras (fallo)."
+ },
+ "ebe2a8867a": {
+  "en": "Thor's Provocation",
+  "es": "Provocación de Thor"
+ },
+ "eef5daa44e": {
+  "en": "%s resists the stun (chance %d%%).",
+  "es": "%s resiste el aturdimiento (probabilidad %d%%)."
+ },
+ "ef51e7c669": {
+  "en": "Hell",
+  "es": "Infierno"
+ },
+ "f2bcf8eaa1": {
+  "en": "  → %s is defeated by the mark!",
+  "es": "  → ¡%s cae derrotado por la marca!"
+ },
+ "f4931fd9ae": {
+  "en": "Ultimate Blocked",
+  "es": "Definitiva bloqueada"
+ },
+ "f4ef8e1c47": {
+  "en": "%s: +%d to %s (permanent).",
+  "es": "%s: +%d a %s (permanente)."
+ },
+ "f4f23f04fd": {
+  "en": "Init.: %d | Acc.: %d%%",
+  "es": "Inic.: %d | Prec.: %d%%"
+ },
+ "f57ff83bbf": {
+  "en": "No fog appears this round.",
+  "es": "En esta ronda no aparece la niebla."
+ },
+ "f79b3dadc6": {
+  "en": "🌊 [Depths] Calm waters (inversion): %s restores %d HP. HP: %d → %d",
+  "es": "🌊 [Profundidades] Aguas tranquilas (inversión): %s recupera %d PS. PS: %d → %d"
+ },
+ "f7f235ee53": {
+  "en": "%s %s: the swamp kingdom copies the Marsh effect (-1 initiative, -%d armor, -%d evasion).",
+  "es": "%s %s: el reino del pantano copia el efecto de la Ciénaga (-1 de iniciativa, -%d de armadura, -%d de evasión)."
+ },
+ "fc6564d394": {
+  "en": "☀ [Desert] %s takes %d true damage. HP: %d → %d",
+  "es": "☀ [Desierto] %s recibe %d de daño puro. PS: %d → %d"
+ },
+ "fd3eba57c6": {
+  "en": "max health",
+  "es": "salud máxima"
+ },
+ "ff12a3492b": {
+  "en": "%s is pulled forward: line %d → %d.",
+  "es": "%s es atraído hacia delante: línea %d → %d."
+ }
+}

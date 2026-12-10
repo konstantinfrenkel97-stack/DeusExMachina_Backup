@@ -51,3 +51,9 @@ Koschei the Deathless / Koschéi el Inmortal; Baron Samedi / el Barón Samedi; �
 - Без сленга одной страны: не «tío, coño, capullo, flipar, pillar, chaval, vale, guay» (Испания) и не «che, güey, pibe, chamba» (Латам).
   Грубость передаём общепонятным: imbécil, idiota, mierda, maldito, ¡qué diablos!, joder — нельзя; «carajo» — только Латам, тоже не надо.
 - Кавычки в репликах: «…» (как в EN "…").
+
+## Комнаты замка и ресурсы кампании
+Сад творения Garden of Creation / el Jardín de la Creación · Весы переосмысления Scales of Reconsideration / la Balanza de la Reconsideración
+(«Додумать» Think Further / Profundizar; «Передумать» Reconsider / Reconsiderar) · Бесконечная библиотека Infinite Library / la Biblioteca Infinita ·
+Колодец памяти Well of Memory / el Pozo de la Memoria («Забыть боль» Forget the Pain / Olvidar el dolor; «Вспомнить прошлое» Remember the Past / Recordar el pasado) ·
+забвение oblivion / olvido · мысли Thoughts / pensamientos · артефакт artifact / artefacto · оружие / броня / безделушка weapon / armor / trinket — arma / armadura / baratija

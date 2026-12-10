@@ -1,0 +1,54 @@
+{
+ "13a6dc7b01": {
+  "en": "until the end of the mission",
+  "es": "hasta el final de la misión"
+ },
+ "29f8901c21": {
+  "en": " (%d turn(s))",
+  "es": " (%d turno(s))"
+ },
+ "32faf6f53c": {
+  "en": "the god with the highest attack",
+  "es": "el dios con más ataque"
+ },
+ "477a44eaaf": {
+  "en": "%s — enemies in the next battle",
+  "es": "%s — enemigos en el próximo combate"
+ },
+ "69ee11a685": {
+  "en": "%s Majesty — %s%s",
+  "es": "%s de majestad — %s%s"
+ },
+ "8105239898": {
+  "en": "%s per turn",
+  "es": "%s por turno"
+ },
+ "9055dd1482": {
+  "en": ", in the next battle",
+  "es": ", en el próximo combate"
+ },
+ "946837c494": {
+  "en": "the god with the most armor",
+  "es": "el dios con más armadura"
+ },
+ "9939767124": {
+  "en": "in the next battle",
+  "es": "en el próximo combate"
+ },
+ "b0fb966a91": {
+  "en": "a random god",
+  "es": "un dios al azar"
+ },
+ "b5f77e06b6": {
+  "en": "%s health",
+  "es": "%s de salud"
+ },
+ "b8bd5a2b7d": {
+  "en": "%s%% health",
+  "es": "%s%% de salud"
+ },
+ "c10061dd75": {
+  "en": "damage over time %d%s",
+  "es": "daño periódico %d%s"
+ }
+}
