@@ -363,7 +363,7 @@ func set_target_highlight(kind: String) -> void:
 ## CombatCalculator.preview_ability_damage()).
 func show_target_preview(hit_chance: float, predicted_damage: int) -> void:
 	_ensure_preview_label()
-	_preview_label.text = "Шанс попадания: %d%%" % int(round(hit_chance * 100.0))
+	_preview_label.text = Tr.t("Шанс попадания: %d%%") % int(round(hit_chance * 100.0))
 	_preview_label.visible = true
 	var bar_width: float = hp_bar.size.x
 	# Текст с подписью шире, чем сам HP-бар (особенно у обычных юнитов, bar_width=130) —
@@ -533,7 +533,7 @@ func _build_effect_icon_entries() -> Array[Dictionary]:
 	if data.special_effect_type == "satyr_redirect":
 		if not grouped.has("innocence_mark"):
 			grouped["innocence_mark"] = []
-		grouped["innocence_mark"].append("[b]Метка невинности[/b]: 50% шанс перенаправить атаку на случайного союзника.")
+		grouped["innocence_mark"].append(Tr.t("[b]Метка невинности[/b]: 50% шанс перенаправить атаку на случайного союзника."))
 	var entries: Array[Dictionary] = []
 	for category in EFFECT_ICON_ORDER:
 		if not grouped.has(category):
@@ -582,7 +582,7 @@ func _format_effect_tooltip_line(effect) -> String:
 	var source := str(Combatant._effect_get(effect, "source_ability", ""))
 	var value := int(Combatant._effect_get(effect, "value", 0))
 	var duration := int(Combatant._effect_get(effect, "duration", 0))
-	var title := source
+	var title := Tr.t(source)
 	# source_ability иногда хранит служебный id (thor_fight_me) — его не показываем.
 	if title == "" or _looks_like_internal_id(title):
 		title = _effect_title(effect_id, stat)
@@ -620,7 +620,7 @@ func _stat_icon_key(stat: String) -> String:
 	return ""
 
 func _format_stance_tooltip_line(stance: AbilityResource) -> String:
-	var details := "Стойка: %s" % stance.name
+	var details := Tr.t("Стойка: %s") % Tr.t(stance.name)
 	if stance.stance_effect_type != "":
 		var description := DataTables.get_stance_effect_description(stance.stance_effect_type)
 		# Пусто в общей таблице — не редкость (часть способностей полностью описывает
@@ -631,24 +631,24 @@ func _format_stance_tooltip_line(stance: AbilityResource) -> String:
 		if description != "":
 			details += "\n%s" % description
 	if stance.stance_duration_type != "":
-		details += "\nДлительность: %s" % _stance_duration_text(stance.stance_duration_type)
+		details += Tr.t("\nДлительность: %s") % _stance_duration_text(stance.stance_duration_type)
 	return details
 
 func _effect_value_text(stat: String, value: int) -> String:
 	if stat == "periodic_damage":
-		return "периодический урон %d" % value
+		return Tr.t("периодический урон %d") % value
 	if stat == "regeneration":
-		return "регенерация %d%%" % value
+		return Tr.t("регенерация %d%%") % value
 	if stat == "stun":
-		return "оглушение"
+		return Tr.t("оглушение")
 	if stat == "rooted":
-		return "обездвиживание"
+		return Tr.t("обездвиживание")
 	if stat == "trigger_marker":
-		return "уникальная метка"
+		return Tr.t("уникальная метка")
 	if value > 0:
-		return "+%d к %s" % [value, _effect_stat_title(stat)]
+		return Tr.t("+%d к %s") % [value, _effect_stat_title(stat)]
 	if value < 0:
-		return "%d к %s" % [value, _effect_stat_title(stat)]
+		return Tr.t("%d к %s") % [value, _effect_stat_title(stat)]
 	return _effect_stat_title(stat)
 
 func _effect_duration_text(effect_id: String, duration: int) -> String:
@@ -656,55 +656,55 @@ func _effect_duration_text(effect_id: String, duration: int) -> String:
 	if effect_id == "thor_hammer_of_lightning" and duration > 0:
 		shown_duration = maxi(1, duration - 1)
 	if shown_duration < 0:
-		return "до конца боя"
+		return Tr.t("до конца боя")
 	if shown_duration == 0:
-		return "заканчивается"
-	return "%d ход(ов)" % shown_duration
+		return Tr.t("заканчивается")
+	return Tr.t("%d ход(ов)") % shown_duration
 
 func _effect_title(effect_id: String, stat: String) -> String:
 	match effect_id:
-		"thor_hammer_of_lightning": return "Громовой молот"
-		"neverending_storm_mark": return "Нескончаемый шторм"
-		"thor_fight_me_heal": return "Провокация Тора"
-		"plant_poison_buff": return "Растительный яд"
-		"cupid_innocence": return "Метка невинности"
-		"provocation_mark", "princess_provocation": return "Метка провокации"
-		"voodoo_marked": return "Кукла вуду"
-		"raven_marked": return "Стая воронов"
-		"root_thorns": return "Шипы корней"
-		"duna_harmony_immune": return "Гармония с природой"
-		"ultimate_blocked": return "Блокировка ульты"
-		"sphinx_riddle": return "Загадка Сфинкса"
+		"thor_hammer_of_lightning": return Tr.t("Громовой молот")
+		"neverending_storm_mark": return Tr.t("Нескончаемый шторм")
+		"thor_fight_me_heal": return Tr.t("Провокация Тора")
+		"plant_poison_buff": return Tr.t("Растительный яд")
+		"cupid_innocence": return Tr.t("Метка невинности")
+		"provocation_mark", "princess_provocation": return Tr.t("Метка провокации")
+		"voodoo_marked": return Tr.t("Кукла вуду")
+		"raven_marked": return Tr.t("Стая воронов")
+		"root_thorns": return Tr.t("Шипы корней")
+		"duna_harmony_immune": return Tr.t("Гармония с природой")
+		"ultimate_blocked": return Tr.t("Блокировка ульты")
+		"sphinx_riddle": return Tr.t("Загадка Сфинкса")
 		_:
 			# Общие эффекты способностей (self_buff_damage, target_debuff_armor…)
 			if effect_id.contains("_debuff_"):
-				return "Ослабление"
+				return Tr.t("Ослабление")
 			if effect_id.contains("_buff_"):
-				return "Усиление"
+				return Tr.t("Усиление")
 			if effect_id != "":
 				return effect_id.capitalize().replace("_", " ")
 			return _effect_stat_title(stat)
 
 func _stance_duration_text(duration_type: String) -> String:
 	match duration_type:
-		"UntilNextTurn": return "до следующего хода"
-		"UntilBattleEnd": return "до конца боя"
-		"UntilStanceBroken": return "пока стойка не сбита"
+		"UntilNextTurn": return Tr.t("до следующего хода")
+		"UntilBattleEnd": return Tr.t("до конца боя")
+		"UntilStanceBroken": return Tr.t("пока стойка не сбита")
 		_: return duration_type
 
 func _effect_stat_title(stat: String) -> String:
 	match stat:
-		"hp": return "здоровье"
-		"max_hp": return "максимальное здоровье"
-		"damage", "attack": return "атаку"
-		"armor": return "броню"
-		"accuracy": return "точность"
-		"evasion": return "уклонение"
-		"crit", "crit_chance", "luck": return "удачу"
-		"initiative": return "инициативу"
-		"provocation_mark": return "метку провокации"
-		"invulnerable": return "неуязвимость"
-		"crit_modifier": return "шанс крита"
+		"hp": return Tr.t("здоровье")
+		"max_hp": return Tr.t("максимальное здоровье")
+		"damage", "attack": return Tr.t("атаку")
+		"armor": return Tr.t("броню")
+		"accuracy": return Tr.t("точность")
+		"evasion": return Tr.t("уклонение")
+		"crit", "crit_chance", "luck": return Tr.t("удачу")
+		"initiative": return Tr.t("инициативу")
+		"provocation_mark": return Tr.t("метку провокации")
+		"invulnerable": return Tr.t("неуязвимость")
+		"crit_modifier": return Tr.t("шанс крита")
 		_: return stat
 func flash_damage():
 	if flash_sprite == null:
@@ -879,7 +879,7 @@ func show_floating_number(amount: int, kind: String) -> void:
 			col = Color(0.25, 1.0, 0.35, 1.0)
 			outline = Color(0.0, 0.3, 0.0, 1.0)
 			prefix = "+"
-	lbl.text = "Промах" if kind == "miss" else prefix + str(amount)
+	lbl.text = Tr.t("Промах") if kind == "miss" else prefix + str(amount)
 	lbl.add_theme_font_size_override("font_size", font_size)
 	lbl.add_theme_color_override("font_color", col)
 	lbl.add_theme_color_override("font_outline_color", outline)

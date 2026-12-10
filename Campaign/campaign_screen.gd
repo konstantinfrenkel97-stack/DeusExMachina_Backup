@@ -504,7 +504,7 @@ func _process(_delta: float) -> void:
 func _on_section_button(section: String) -> void:
 	var locked_section := _map._tutorial_locked_room_section()
 	if locked_section != "" and section != locked_section:
-		_show_notification("Пока недоступно")
+		_show_notification(Tr.t("Пока недоступно"))
 		return
 	if section == CampaignMap.SECTION_GATES:
 		_story._on_gates_clicked()

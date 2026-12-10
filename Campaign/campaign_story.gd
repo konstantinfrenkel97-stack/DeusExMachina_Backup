@@ -133,7 +133,7 @@ func _on_dialogue_choice_selected(_dialogue_id: String, choice_id: String) -> vo
 
 func _on_open_door_dialogue_finished(_dialogue_id: String) -> void:
 	_screen._active_tutorial_hints += 1
-	TutorialHint.show_sequence(_screen, TutorialTexts.room_hints(), "Понятно", func(): _screen._active_tutorial_hints -= 1)
+	TutorialHint.show_sequence(_screen, TutorialTexts.room_hints(), Tr.t("Понятно"), func(): _screen._active_tutorial_hints -= 1)
 
 
 # ════════════════════════════════════════════════════════════
@@ -218,7 +218,7 @@ func _on_forgetting_dialogue_finished(_dialogue_id: String) -> void:
 		return
 	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_ACTIVE
 	_screen._map._update_tutorial_room_highlight()
-	_show_blocking_tutorial_hint(TutorialTexts.forgetting_hint(), "Понятно")
+	_show_blocking_tutorial_hint(TutorialTexts.forgetting_hint(), Tr.t("Понятно"))
 
 func _finish_forgetting_tutorial() -> void:
 	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_DONE
@@ -242,7 +242,7 @@ func _forgetting_tutorial_target_god() -> String:
 func _forgetting_tutorial_blocks() -> bool:
 	if CampaignState.forgetting_tutorial_stage != CampaignState.FORGETTING_TUTORIAL_ACTIVE:
 		return false
-	_screen._show_notification("Сначала загляните в Колодец памяти")
+	_screen._show_notification(Tr.t("Сначала загляните в Колодец памяти"))
 	return true
 
 ## До стартовой битвы в кампании доступны только Сад творения, Ворота (комнаты
@@ -251,7 +251,7 @@ func _forgetting_tutorial_blocks() -> bool:
 func _before_first_battle_blocks() -> bool:
 	if CampaignState.first_battle_completed:
 		return false
-	_screen._show_notification("Сначала пройдите стартовую битву")
+	_screen._show_notification(Tr.t("Сначала пройдите стартовую битву"))
 	return true
 
 ## Общая проверка для кнопок ростера: обучающий этап, на котором они заперты.
@@ -261,7 +261,7 @@ func _campaign_ui_blocked() -> bool:
 func _show_ask_a_god_hint() -> void:
 	CampaignState.ask_a_god_hint_shown = true
 	_screen._map._update_tutorial_room_highlight()
-	_show_blocking_tutorial_hint(TutorialTexts.ASK_A_GOD_HINT, "Всё понятно")
+	_show_blocking_tutorial_hint(TutorialTexts.ASK_A_GOD_HINT, Tr.t("Всё понятно"))
 
 ## Обёртка над TutorialHint.present() для одиночных (не-последовательных) подсказок
 ## на экране кампании — держит _active_tutorial_hints синхронизированным, чтобы

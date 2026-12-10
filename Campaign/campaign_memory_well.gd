@@ -24,10 +24,10 @@ var _mode: int = MODE_NONE
 func _mode_description(mode: int) -> String:
 	match mode:
 		MODE_FORGET_PAIN:
-			return "Бог забывает полученные раны: здоровье полностью восстанавливается.\nСтоимость — %d мыслей." % CampaignScreen.MEMORY_WELL_COST
+			return Tr.t("Бог забывает полученные раны: здоровье полностью восстанавливается.\nСтоимость — %d мыслей.") % CampaignScreen.MEMORY_WELL_COST
 		MODE_REMEMBER_PAST:
-			return "Бог вспоминает, кем был: забвение уменьшается на 1 уровень.\nСтоимость — %d мыслей." % CampaignScreen.MEMORY_WELL_COST
-	return "Выберите, что забыть"
+			return Tr.t("Бог вспоминает, кем был: забвение уменьшается на 1 уровень.\nСтоимость — %d мыслей.") % CampaignScreen.MEMORY_WELL_COST
+	return Tr.t("Выберите, что забыть")
 
 func _show_memory_well_window() -> void:
 	_close_memory_well_window()
@@ -100,7 +100,7 @@ func _refresh_memory_well_window() -> void:
 		child.queue_free()
 
 	var title := Label.new()
-	title.text = "Колодец памяти"
+	title.text = Tr.t("Колодец памяти")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label26"
 	body.add_child(title)
@@ -114,7 +114,7 @@ func _refresh_memory_well_window() -> void:
 	if _forgetting_tutorial_active():
 		var forget_tab := tab_row.get_child(MODE_FORGET_PAIN) as Button
 		forget_tab.disabled = true
-		forget_tab.tooltip_text = "Сначала снимите забвение: «Вспомнить прошлое»"
+		forget_tab.tooltip_text = Tr.t("Сначала снимите забвение: «Вспомнить прошлое»")
 
 	# Под кнопками — что делает выбранная команда.
 	var desc := Label.new()
@@ -135,7 +135,7 @@ func _refresh_memory_well_window() -> void:
 		return
 
 	var hint := Label.new()
-	hint.text = "Выберите бога"
+	hint.text = Tr.t("Выберите бога")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.theme_type_variation = &"Label15"
 	hint.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
@@ -161,13 +161,13 @@ func _refresh_memory_well_window() -> void:
 	info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info_label.theme_type_variation = &"Label18"
 	if _screen._memory_well_selected_god_path == "":
-		info_label.text = "Бог не выбран"
+		info_label.text = Tr.t("Бог не выбран")
 	else:
 		var res := CampaignState.gods.load_character_resource(_screen._memory_well_selected_god_path)
 		var cur_hp := CampaignState.gods.get_god_current_hp(_screen._memory_well_selected_god_path)
 		var max_hp := CampaignState.gods.get_god_max_hp(_screen._memory_well_selected_god_path)
 		var forgetting: float = res.forgetting_level if res != null else 0.0
-		info_label.text = "%s — Здоровье: %d / %d, Забвение: %.1f / 5.0" % [
+		info_label.text = Tr.t("%s — Здоровье: %d / %d, Забвение: %.1f / 5.0") % [
 			res.unit_name if res != null else "?", cur_hp, max_hp, forgetting
 		]
 	body.add_child(info_label)
@@ -178,7 +178,7 @@ func _refresh_memory_well_window() -> void:
 	body.add_child(actions)
 	actions.add_child(_make_back_button())
 
-	var confirm_btn := _screen._scales._make_scales_button("%s\n%d мыслей" % [MODE_TITLES[_mode], CampaignScreen.MEMORY_WELL_COST], Vector2(260.0, 70.0))
+	var confirm_btn := _screen._scales._make_scales_button(Tr.t("%s\n%d мыслей") % [MODE_TITLES[_mode], CampaignScreen.MEMORY_WELL_COST], Vector2(260.0, 70.0))
 	confirm_btn.name = "MemoryWellConfirm"
 	var error := _memory_well_forget_pain_error() if _mode == MODE_FORGET_PAIN else _memory_well_remember_past_error()
 	confirm_btn.disabled = error != ""
@@ -189,7 +189,7 @@ func _refresh_memory_well_window() -> void:
 		_blink_button(confirm_btn)
 
 func _make_back_button() -> Button:
-	var back_btn := _screen._scales._make_scales_button("Назад", Vector2(120, 40))
+	var back_btn := _screen._scales._make_scales_button(Tr.t("Назад"), Vector2(120, 40))
 	back_btn.name = "MemoryWellBack"
 	back_btn.add_theme_font_size_override("font_size", 16)
 	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -231,11 +231,11 @@ func _make_memory_well_god_card(path: String) -> Control:
 	panel.add_child(vb)
 
 	var res := CampaignState.gods.load_character_resource(path)
-	var display_name := "Без имени"
+	var display_name := Tr.t("Без имени")
 	if res != null and res.unit_name != "":
 		display_name = res.unit_name
 	if res != null and res.is_dead:
-		display_name += "\n☠ Мёртв"
+		display_name += Tr.t("\n☠ Мёртв")
 
 	var lbl := Label.new()
 	lbl.text = display_name
@@ -252,7 +252,7 @@ func _make_memory_well_god_card(path: String) -> Control:
 
 	if res != null and res.forgetting_level > 0.0:
 		var fade_lbl := Label.new()
-		fade_lbl.text = "Забвение: %.1f / 5.0" % res.forgetting_level
+		fade_lbl.text = Tr.t("Забвение: %.1f / 5.0") % res.forgetting_level
 		fade_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fade_lbl.theme_type_variation = &"Label13"
 		fade_lbl.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
@@ -272,23 +272,23 @@ func _select_memory_well_god(path: String) -> void:
 func _memory_well_forget_pain_error() -> String:
 	# Во время обучения мысли нужны на «Вспомнить прошлое» — иначе игрок застрянет.
 	if _forgetting_tutorial_active():
-		return "Сначала снимите забвение: «Вспомнить прошлое»"
+		return Tr.t("Сначала снимите забвение: «Вспомнить прошлое»")
 	if _screen._memory_well_selected_god_path == "":
-		return "Выберите бога"
+		return Tr.t("Выберите бога")
 	if CampaignState.gods.get_god_current_hp(_screen._memory_well_selected_god_path) >= CampaignState.gods.get_god_max_hp(_screen._memory_well_selected_god_path):
-		return "Здоровье уже полное"
+		return Tr.t("Здоровье уже полное")
 	if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
-		return "Недостаточно мыслей"
+		return Tr.t("Недостаточно мыслей")
 	return ""
 
 func _memory_well_remember_past_error() -> String:
 	if _screen._memory_well_selected_god_path == "":
-		return "Выберите бога"
+		return Tr.t("Выберите бога")
 	var res := CampaignState.gods.load_character_resource(_screen._memory_well_selected_god_path)
 	if res == null or res.forgetting_level <= 0.0:
-		return "Нет забвения, снимать нечего"
+		return Tr.t("Нет забвения, снимать нечего")
 	if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.MEMORY_WELL_COST:
-		return "Недостаточно мыслей"
+		return Tr.t("Недостаточно мыслей")
 	return ""
 
 ## "Забыть боль" — полностью исцеляет выбранного бога за 500 мыслей.

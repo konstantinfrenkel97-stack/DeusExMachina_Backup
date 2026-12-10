@@ -62,9 +62,9 @@ func apply() -> void:
 func describe() -> Array[Dictionary]:
 	var when := ""
 	match duration:
-		Duration.ONE_BATTLE: when = "в следующем бою"
-		Duration.UNTIL_MISSION_END: when = "до конца миссии"
-		Duration.PERMANENT: when = "навсегда"
+		Duration.ONE_BATTLE: when = Tr.t("в следующем бою")
+		Duration.UNTIL_MISSION_END: when = Tr.t("до конца миссии")
+		Duration.PERMANENT: when = Tr.t("навсегда")
 	var out: Array[Dictionary] = []
 	for buff in buffs:
 		if buff == null:

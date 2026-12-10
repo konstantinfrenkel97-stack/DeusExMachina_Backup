@@ -69,6 +69,6 @@ func _apply_immediate(path: String) -> void:
 func describe() -> Array[Dictionary]:
 	if percent_delta == 0 and flat_delta == 0:
 		return []
-	var amount := ("%s%% здоровья" % MissionEffect.signed(percent_delta)) if percent_delta != 0 else ("%s здоровья" % MissionEffect.signed(flat_delta))
-	var when := "" if immediate else ", в следующем бою"
+	var amount := (Tr.t("%s%% здоровья") % MissionEffect.signed(percent_delta)) if percent_delta != 0 else (Tr.t("%s здоровья") % MissionEffect.signed(flat_delta))
+	var when := "" if immediate else Tr.t(", в следующем бою")
 	return [{"icon": MissionEffect.STAT_ICONS.health, "text": "%s — %s%s" % [amount, target_text(), when]}]

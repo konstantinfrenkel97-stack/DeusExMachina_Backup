@@ -34,10 +34,10 @@ func check_battle_end() -> bool:
 		_state.active_unit = null
 		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
-			_scene.events.status_text.emit("Поражение! Миссия провалена. Возврат в главное меню...")
+			_scene.events.status_text.emit(Tr.t("Поражение! Миссия провалена. Возврат в главное меню..."))
 		else:
-			_scene.events.status_text.emit("Поражение! Все герои мертвы. Возврат в главное меню...")
-		_scene.events.add_log("Поражение: все герои мертвы.")
+			_scene.events.status_text.emit(Tr.t("Поражение! Все герои мертвы. Возврат в главное меню..."))
+		_scene.events.add_log(Tr.t("Поражение: все герои мертвы."))
 		end_battle(false)
 		return true
 
@@ -47,10 +47,10 @@ func check_battle_end() -> bool:
 		_state.active_unit = null
 		_scene.events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
-			_scene.events.status_text.emit("Победа! Все враги повержены. Переход к следующей сцене миссии...")
+			_scene.events.status_text.emit(Tr.t("Победа! Все враги повержены. Переход к следующей сцене миссии..."))
 		else:
-			_scene.events.status_text.emit("Победа! Все враги повержены. Возврат в главное меню...")
-		_scene.events.add_log("Победа: все враги повержены.")
+			_scene.events.status_text.emit(Tr.t("Победа! Все враги повержены. Возврат в главное меню..."))
+		_scene.events.add_log(Tr.t("Победа: все враги повержены."))
 		end_battle(true)
 		return true
 		
@@ -203,12 +203,12 @@ func _apply_death_fading() -> void:
 			CombatManager.mission_dead_heroes.append(hero_path)
 		# Расходуемые артефакты сгорают сразу при смерти владельца в миссии.
 		for item_name in CampaignState.consume_single_mission_items(hero_path):
-			_scene.events.add_log("%s: «%s» сгорает вместе с гибелью владельца." % [hero.unit_name, item_name])
+			_scene.events.add_log(Tr.t("%s: «%s» сгорает вместе с гибелью владельца.") % [hero.unit_name, item_name])
 		if not is_dead:
 			CampaignState.gods.set_god_current_hp(hero_path, CampaignState.gods.get_god_max_hp(hero_path))
 		print("[Смерть] %s → забвение %.1f%s" % [
 			hero.unit_name, state.forgetting_level,
-			" (МЁРТВ)" if is_dead else ""
+			Tr.t(" (МЁРТВ)") if is_dead else ""
 		])
 
 ## _dispel_effects/_dispel_stat_debuffs перенесены в battle_effects.gd

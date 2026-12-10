@@ -40,7 +40,7 @@ func _select_tab(tab: int) -> void:
 func _populate_gods() -> void:
 	var paths := CampaignState.available_gods
 	if paths.is_empty():
-		_screen._content_grid.add_child(_make_placeholder("Боги ещё не открыты"))
+		_screen._content_grid.add_child(_make_placeholder(Tr.t("Боги ещё не открыты")))
 		return
 	for path in paths:
 		_screen._content_grid.add_child(_make_god_card(path))
@@ -48,7 +48,7 @@ func _populate_gods() -> void:
 func _populate_treasury() -> void:
 	var paths := CampaignState.treasury
 	if paths.is_empty():
-		_screen._content_grid.add_child(_make_placeholder("Сокровищница пуста"))
+		_screen._content_grid.add_child(_make_placeholder(Tr.t("Сокровищница пуста")))
 		return
 	# Группируем по пути — один и тот же артефакт может быть создан несколько раз
 	# (см. CampaignState.add_item); показываем одну карточку с "×N" вместо N одинаковых.
@@ -65,7 +65,7 @@ func _populate_treasury() -> void:
 func _populate_missions() -> void:
 	var paths := CampaignState.available_missions
 	if paths.is_empty():
-		_screen._content_grid.add_child(_make_placeholder("Нет доступных миссий"))
+		_screen._content_grid.add_child(_make_placeholder(Tr.t("Нет доступных миссий")))
 		return
 	for path in paths:
 		_screen._content_grid.add_child(_make_mission_card(path))
@@ -93,11 +93,11 @@ func _make_god_card(path: String) -> Control:
 	panel.add_child(vb)
 
 	var res := CampaignState.gods.load_character_resource(path)
-	var display_name := "Без имени"
+	var display_name := Tr.t("Без имени")
 	if res != null and res.unit_name != "":
 		display_name = res.unit_name
 	if res != null and res.is_dead:
-		display_name += "\n☠ Мёртв"
+		display_name += Tr.t("\n☠ Мёртв")
 
 	var lbl := Label.new()
 	lbl.text = display_name
@@ -109,7 +109,7 @@ func _make_god_card(path: String) -> Control:
 	# Уровень забвения (если есть).
 	if res != null and res.forgetting_level > 0.0:
 		var fade_lbl := Label.new()
-		fade_lbl.text = "Забвение: %.1f / 5.0" % res.forgetting_level
+		fade_lbl.text = Tr.t("Забвение: %.1f / 5.0") % res.forgetting_level
 		fade_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fade_lbl.theme_type_variation = &"Label14"
 		fade_lbl.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
@@ -131,7 +131,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 	panel.add_child(vb)
 
 	var res := load(path) as ItemResource
-	var display_name := "Предмет"
+	var display_name := Tr.t("Предмет")
 	if res != null and res.item_name != "":
 		display_name = res.item_name
 	if count > 1:
@@ -169,7 +169,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 			if owner_res != null and owner_res.unit_name != "":
 				owner_name = owner_res.unit_name
 			var restrict_lbl := Label.new()
-			restrict_lbl.text = "Только для: %s" % owner_name
+			restrict_lbl.text = Tr.t("Только для: %s") % owner_name
 			restrict_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			restrict_lbl.theme_type_variation = &"Label12"
 			restrict_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_COLOR)
@@ -237,7 +237,7 @@ func _add_room_tab_bar(vb: VBoxContainer, tabs: Array, active_index: int) -> HBo
 		btn.toggle_mode = true
 		if artifacts_locked and str(tab_data.get("id", "")) == TAB_ARTIFACT:
 			btn.disabled = true
-			btn.tooltip_text = "Станет доступно, когда откроете первую дверь"
+			btn.tooltip_text = Tr.t("Станет доступно, когда откроете первую дверь")
 		elif i == active_index:
 			btn.button_pressed = true
 			btn.mouse_filter = Control.MOUSE_FILTER_IGNORE

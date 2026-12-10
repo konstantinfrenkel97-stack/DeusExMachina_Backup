@@ -150,7 +150,7 @@ func _build_god_left_column() -> Control:
 
 	if res.is_dead:
 		var dead_lbl := Label.new()
-		dead_lbl.text = "☠ Мёртв"
+		dead_lbl.text = Tr.t("☠ Мёртв")
 		dead_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		dead_lbl.add_theme_color_override("font_color", Color(0.9, 0.3, 0.3))
 		dead_lbl.theme_type_variation = &"Label18"
@@ -159,7 +159,7 @@ func _build_god_left_column() -> Control:
 	vb.add_child(_make_god_separator())
 
 	var stats_title := Label.new()
-	stats_title.text = "Характеристики"
+	stats_title.text = Tr.t("Характеристики")
 	stats_title.theme_type_variation = &"Label18"
 	vb.add_child(stats_title)
 
@@ -174,7 +174,7 @@ func _build_god_left_column() -> Control:
 	var fade_mult := res.get_forgetting_multiplier()
 	if fade_mult < 1.0:
 		var penalty := Label.new()
-		penalty.text = "Штраф забвения: −%d%%" % int((1.0 - fade_mult) * 100)
+		penalty.text = Tr.t("Штраф забвения: −%d%%") % int((1.0 - fade_mult) * 100)
 		penalty.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
 		penalty.theme_type_variation = &"Label14"
 		vb.add_child(penalty)
@@ -182,7 +182,7 @@ func _build_god_left_column() -> Control:
 	vb.add_child(_make_god_separator())
 
 	var abilities_title := Label.new()
-	abilities_title.text = "Умения"
+	abilities_title.text = Tr.t("Умения")
 	abilities_title.theme_type_variation = &"Label18"
 	vb.add_child(abilities_title)
 
@@ -209,7 +209,7 @@ func _make_ability_button(ability: AbilityResource) -> Button:
 	var btn: Button = CampaignScreen.STAT_ICON_TOOLTIP_BUTTON_SCRIPT.new()
 	var icon := ability.get_icon_texture()
 	btn.icon = icon
-	btn.text = "" if icon != null else ability.name
+	btn.text = "" if icon != null else Tr.t(ability.name)
 	btn.add_theme_font_size_override("font_size", 15)
 	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER if icon != null else HORIZONTAL_ALIGNMENT_LEFT
 	btn.custom_minimum_size = CampaignScreen._ABILITY_ICON_BUTTON_SIZE if icon != null else Vector2(0, 36)
@@ -232,35 +232,35 @@ func _format_ability_tooltip(ability: AbilityResource) -> String:
 		lines.append(ability_description)
 		lines.append("")
 	if ability.damage_modifier > 0:
-		lines.append("Урон: %d%% от атаки" % int(ability.damage_modifier * 100))
+		lines.append(Tr.t("Урон: %d%% от атаки") % int(ability.damage_modifier * 100))
 		if ability.damage_type != "" and ability.damage_type != "Physical":
-			lines.append("Тип урона: %s" % ability.damage_type)
+			lines.append(Tr.t("Тип урона: %s") % ability.damage_type)
 	if ability.majesty_cost > 0:
-		lines.append("Стоимость: %d величия" % ability.majesty_cost)
+		lines.append(Tr.t("Стоимость: %d величия") % ability.majesty_cost)
 	if ability.majesty_gain > 0:
-		lines.append("Величие: +%d" % ability.majesty_gain)
+		lines.append(Tr.t("Величие: +%d") % ability.majesty_gain)
 	if ability.target_type != "":
-		lines.append("Цель: %s" % DataTables.get_target_type_name(ability.target_type))
+		lines.append(Tr.t("Цель: %s") % DataTables.get_target_type_name(ability.target_type))
 	if ability.extra_targets_count > 0:
-		lines.append("Доп. цели: +%d цель" % ability.extra_targets_count)
+		lines.append(Tr.t("Доп. цели: +%d цель") % ability.extra_targets_count)
 	if ability.effect_types.size() > 0:
 		lines.append("")
-		lines.append("Эффекты:")
+		lines.append(Tr.t("Эффекты:"))
 		for effect in ability.effect_types:
 			var val: int = int(ability.effect_values.get(effect, 0))
 			var dur: int = int(ability.effect_durations.get(effect, 1))
-			var dur_text: String = "навсегда" if dur == -1 else "%d ход." % dur
+			var dur_text: String = Tr.t("навсегда") if dur == -1 else Tr.t("%d ход.") % dur
 			lines.append("  • %s [%s]" % [DataTables.describe_effect(effect, val), dur_text])
 	var extra_lines: Array[String] = []
 	var extra_description: String = ability.get_display_extra_effect_description().strip_edges()
 	if not DataTables.is_placeholder_description(extra_description):
 		extra_lines.append(extra_description)
 	if ability.never_miss:
-		extra_lines.append("Не может промахнуться.")
+		extra_lines.append(Tr.t("Не может промахнуться."))
 	if ability.breaks_enemy_stances:
-		extra_lines.append("Сбивает стойку цели.")
+		extra_lines.append(Tr.t("Сбивает стойку цели."))
 	if ability.is_stance:
-		var stance_line: String = "Стойка"
+		var stance_line: String = Tr.t("Стойка")
 		if ability.stance_duration_type != "":
 			stance_line += " (%s)" % ability.stance_duration_type
 		extra_lines.append(stance_line + ".")
@@ -271,26 +271,26 @@ func _format_ability_tooltip(ability: AbilityResource) -> String:
 		if DataTables.should_append_detail(current_text_for_stance, stance_description):
 			extra_lines.append(stance_description)
 	if ability.condition != "":
-		var condition_line: String = "Срабатывает %s" % DataTables.get_condition_name(ability.condition)
+		var condition_line: String = Tr.t("Срабатывает %s") % DataTables.get_condition_name(ability.condition)
 		if ability.condition_effect != "":
 			var cond_val: int = ability.condition_effect_value
 			var cond_dur: int = ability.condition_effect_duration
-			var cond_dur_text: String = "навсегда" if cond_dur == -1 else "%d ход." % cond_dur
+			var cond_dur_text: String = Tr.t("навсегда") if cond_dur == -1 else Tr.t("%d ход.") % cond_dur
 			condition_line += ": %s [%s]" % [DataTables.describe_effect(ability.condition_effect, cond_val), cond_dur_text]
 		condition_line += "."
 		extra_lines.append(condition_line)
 	if ability.mark_type != "":
-		var mark_line: String = "Отложенная метка: %s, позиция %d, сторона: %s" % [DataTables.get_mark_type_name(ability.mark_type), ability.mark_position + 1, ability.mark_target_team]
+		var mark_line: String = Tr.t("Отложенная метка: %s, позиция %d, сторона: %s") % [DataTables.get_mark_type_name(ability.mark_type), ability.mark_position + 1, ability.mark_target_team]
 		if ability.mark_duration > 0:
-			mark_line += ", %d ход." % ability.mark_duration
+			mark_line += Tr.t(", %d ход.") % ability.mark_duration
 		else:
 			mark_line += "."
 		extra_lines.append(mark_line)
 		if ability.mark_damage_percent > 0:
-			extra_lines.append("После метки наносит %d%% от текущей атаки." % ability.mark_damage_percent)
+			extra_lines.append(Tr.t("После метки наносит %d%% от текущей атаки.") % ability.mark_damage_percent)
 		if ability.mark_effect_type != "":
-			var mark_dur_text: String = "навсегда" if ability.mark_effect_duration == -1 else "%d ход." % ability.mark_effect_duration
-			extra_lines.append("Эффект метки: %s [%s]" % [DataTables.describe_effect(ability.mark_effect_type, ability.mark_effect_value), mark_dur_text])
+			var mark_dur_text: String = Tr.t("навсегда") if ability.mark_effect_duration == -1 else Tr.t("%d ход.") % ability.mark_effect_duration
+			extra_lines.append(Tr.t("Эффект метки: %s [%s]") % [DataTables.describe_effect(ability.mark_effect_type, ability.mark_effect_value), mark_dur_text])
 	var marker_description: String = DataTables.get_ability_marker_description(ability.ability_marker)
 	var current_text_for_marker: String = "\n".join(lines)
 	if extra_lines.size() > 0:
@@ -299,7 +299,7 @@ func _format_ability_tooltip(ability: AbilityResource) -> String:
 		extra_lines.append(marker_description)
 	if extra_lines.size() > 0:
 		lines.append("")
-		lines.append("Дополнительно:")
+		lines.append(Tr.t("Дополнительно:"))
 		for extra_line in extra_lines:
 			lines.append("  • %s" % extra_line)
 	lines.append("")
@@ -333,9 +333,9 @@ func _build_god_center_column() -> Control:
 	top_row.add_child(equip_col)
 
 	for slot_info in [
-		{"type": 0, "label": "Оружие", "item": res.equipped_weapon},
-		{"type": 1, "label": "Броня", "item": res.equipped_armor},
-		{"type": 2, "label": "Безделушка", "item": res.equipped_trinket},
+		{"type": 0, "label": Tr.t("Оружие"), "item": res.equipped_weapon},
+		{"type": 1, "label": Tr.t("Броня"), "item": res.equipped_armor},
+		{"type": 2, "label": Tr.t("Безделушка"), "item": res.equipped_trinket},
 	]:
 		equip_col.add_child(_make_equip_slot_entry(slot_info["type"], slot_info["label"], slot_info["item"]))
 
@@ -357,7 +357,7 @@ func _build_god_center_column() -> Control:
 	fade_bar.value = res.forgetting_level
 	fade_bar.custom_minimum_size = Vector2(300, 26)
 	fade_bar.show_percentage = false
-	vb.add_child(_make_bar_with_label("Забвение", fade_bar, "%.1f / 5.0" % res.forgetting_level, Color(0.28, 0.08, 0.4)))
+	vb.add_child(_make_bar_with_label(Tr.t("Забвение"), fade_bar, "%.1f / 5.0" % res.forgetting_level, Color(0.28, 0.08, 0.4)))
 
 	# Ролевая подсказка — в свободном месте под полосками, только если задана
 	# (у врагов CharacterResource.role_description всегда пусто).
@@ -374,7 +374,7 @@ func _build_god_center_column() -> Control:
 			for pos in res.priority_positions:
 				positions.append(str(pos))
 			var priority_lbl := Label.new()
-			priority_lbl.text = "Приоритетные позиции: %s" % " / ".join(positions)
+			priority_lbl.text = Tr.t("Приоритетные позиции: %s") % " / ".join(positions)
 			priority_lbl.theme_type_variation = &"Label14"
 			priority_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 			vb.add_child(priority_lbl)
@@ -401,7 +401,7 @@ func _make_equip_slot_entry(slot_type: int, slot_label: String, item: ItemResour
 		slot_btn.rich_tooltip_text = _item_info_bbcode(item)
 		slot_btn.rich_tooltip_is_bbcode = true
 	else:
-		slot_btn.tooltip_text = "Пусто"
+		slot_btn.tooltip_text = Tr.t("Пусто")
 	slot_btn.pressed.connect(_show_equip_picker.bind(slot_type))
 	_screen._apply_tight_icon_button_style(slot_btn)
 	if item != null and item.icon != null:
@@ -480,13 +480,13 @@ func _show_equip_picker(slot_type: int) -> void:
 	margin.add_child(vb)
 
 	var title := Label.new()
-	title.text = "Выбор: %s" % CampaignScreen._EQUIP_SLOT_NAMES[slot_type]
+	title.text = Tr.t("Выбор: %s") % CampaignScreen._EQUIP_SLOT_NAMES[slot_type]
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	var unequip_btn := Button.new()
-	unequip_btn.text = "Снять экипировку"
+	unequip_btn.text = Tr.t("Снять экипировку")
 	unequip_btn.custom_minimum_size = Vector2(200, 40)
 	unequip_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	unequip_btn.pressed.connect(_unequip_current_slot)
@@ -522,7 +522,7 @@ func _show_equip_picker(slot_type: int) -> void:
 	_screen._equip_picker_info_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_screen._equip_picker_info_label.add_theme_font_size_override("normal_font_size", 14)
 	_screen._equip_picker_info_label.add_theme_font_size_override("bold_font_size", 16)
-	_screen._equip_picker_info_label.text = "[i]Наведите на артефакт, чтобы увидеть описание[/i]"
+	_screen._equip_picker_info_label.text = Tr.t("[i]Наведите на артефакт, чтобы увидеть описание[/i]")
 	_screen._equip_picker_info_panel.add_child(_screen._equip_picker_info_label)
 
 	var needed_type: int = slot_type
@@ -553,7 +553,7 @@ func _show_equip_picker(slot_type: int) -> void:
 
 	if not found_any:
 		var empty := Label.new()
-		empty.text = "Нет подходящих предметов"
+		empty.text = Tr.t("Нет подходящих предметов")
 		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty.theme_type_variation = &"Label14"
 		grid.add_child(empty)
@@ -607,25 +607,25 @@ func _item_bonus_summary(item: ItemResource) -> String:
 	if item.bonus_max_hp != 0:
 		parts.append("HP %+d" % item.bonus_max_hp)
 	if item.bonus_damage != 0:
-		parts.append("Урон %+d" % item.bonus_damage)
+		parts.append(Tr.t("Урон %+d") % item.bonus_damage)
 	if item.bonus_armor != 0:
-		parts.append("Броня %+d" % item.bonus_armor)
+		parts.append(Tr.t("Броня %+d") % item.bonus_armor)
 	if item.bonus_initiative != 0:
-		parts.append("Иниц %+d" % item.bonus_initiative)
+		parts.append(Tr.t("Иниц %+d") % item.bonus_initiative)
 	if item.bonus_accuracy != 0:
-		parts.append("Точ %+d" % item.bonus_accuracy)
+		parts.append(Tr.t("Точ %+d") % item.bonus_accuracy)
 	if item.bonus_evasion != 0:
-		parts.append("Укл %+d" % item.bonus_evasion)
+		parts.append(Tr.t("Укл %+d") % item.bonus_evasion)
 	if item.bonus_crit_chance != 0.0:
-		parts.append("Крит %+d%%" % int(item.bonus_crit_chance * 100))
+		parts.append(Tr.t("Крит %+d%%") % int(item.bonus_crit_chance * 100))
 	if item.bonus_majesty != 0:
-		parts.append("Величие %+d" % item.bonus_majesty)
+		parts.append(Tr.t("Величие %+d") % item.bonus_majesty)
 	if item.fantasy_regen_per_turn != 0:
-		parts.append("Фантазия %+d/ход" % item.fantasy_regen_per_turn)
+		parts.append(Tr.t("Фантазия %+d/ход") % item.fantasy_regen_per_turn)
 	if item.majesty_regen_per_turn != 0:
-		parts.append("Величие %+d/ход" % item.majesty_regen_per_turn)
+		parts.append(Tr.t("Величие %+d/ход") % item.majesty_regen_per_turn)
 	if item.hp_regen_percent != 0.0:
-		parts.append("Реген %+.0f%%/ход" % item.hp_regen_percent)
+		parts.append(Tr.t("Реген %+.0f%%/ход") % item.hp_regen_percent)
 	if parts.is_empty():
 		return ""
 	return " | ".join(parts)
@@ -654,11 +654,11 @@ func _item_bonus_icon_lines(item: ItemResource) -> Array[String]:
 	if item.bonus_majesty != 0:
 		lines.append(icon_stat.call("glory", "%+d" % item.bonus_majesty))
 	if item.fantasy_regen_per_turn != 0:
-		lines.append(icon_stat.call("fantasy", "%+d/ход" % item.fantasy_regen_per_turn))
+		lines.append(icon_stat.call("fantasy", Tr.t("%+d/ход") % item.fantasy_regen_per_turn))
 	if item.majesty_regen_per_turn != 0:
-		lines.append(icon_stat.call("glory", "%+d/ход" % item.majesty_regen_per_turn))
+		lines.append(icon_stat.call("glory", Tr.t("%+d/ход") % item.majesty_regen_per_turn))
 	if item.hp_regen_percent != 0.0:
-		lines.append(icon_stat.call("health", "%+.0f%%/ход" % item.hp_regen_percent))
+		lines.append(icon_stat.call("health", Tr.t("%+.0f%%/ход") % item.hp_regen_percent))
 	return lines
 
 ## Строит полный BBCode-текст информационной панели предмета: имя, редкость,
@@ -671,15 +671,15 @@ func _item_info_bbcode(item: ItemResource) -> String:
 	if item.restricted_god_path != "":
 		var owner_res := CampaignState.gods.load_character_resource(item.restricted_god_path)
 		if owner_res != null:
-			lines.append("Только для: %s" % owner_res.unit_name)
+			lines.append(Tr.t("Только для: %s") % owner_res.unit_name)
 	var bonus_lines := _item_bonus_icon_lines(item)
 	if not bonus_lines.is_empty():
 		lines.append("")
-		lines.append("[b]Характеристики:[/b]")
+		lines.append(Tr.t("[b]Характеристики:[/b]"))
 		lines.append_array(bonus_lines)
 	if item.description.strip_edges() != "":
 		lines.append("")
-		lines.append("[b]Эффект:[/b]")
+		lines.append(Tr.t("[b]Эффект:[/b]"))
 		lines.append(item.description)
 	return "\n".join(lines)
 

@@ -56,13 +56,13 @@ func display_stat() -> String:
 	if stat_label != "":
 		return stat_label
 	match stat:
-		Stat.ATTACK: return "Атака"
-		Stat.INITIATIVE: return "Инициатива"
-		Stat.ARMOR: return "Броня"
-		Stat.EVASION: return "Уклонение"
-		Stat.ACCURACY: return "Точность"
-		Stat.CRIT: return "Удача"
-		Stat.MAX_HP: return "Макс. HP"
+		Stat.ATTACK: return Tr.t("Атака")
+		Stat.INITIATIVE: return Tr.t("Инициатива")
+		Stat.ARMOR: return Tr.t("Броня")
+		Stat.EVASION: return Tr.t("Уклонение")
+		Stat.ACCURACY: return Tr.t("Точность")
+		Stat.CRIT: return Tr.t("Удача")
+		Stat.MAX_HP: return Tr.t("Макс. HP")
 	return "?"
 
 

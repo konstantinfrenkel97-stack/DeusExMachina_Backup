@@ -140,7 +140,7 @@ func _build_locations() -> void:
 
 	# Кнопка «Назад» в нижнем левом углу.
 	var back := Button.new()
-	back.text = "← Назад"
+	back.text = Tr.t("← Назад")
 	back.custom_minimum_size = Vector2(170, 56)
 	back.position = Vector2(24, vp.y - 80)
 	back.theme_type_variation = &"Button20"

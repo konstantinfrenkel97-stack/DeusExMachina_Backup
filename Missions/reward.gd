@@ -44,20 +44,20 @@ func resolve_resource() -> Resource:
 
 func display_name() -> String:
 	if kind == Kind.LOCATION_IMMUNITY:
-		return "Иммунитет локации (%s)" % ", ".join(location_immunity_tags)
+		return Tr.t("Иммунитет локации (%s)") % ", ".join(location_immunity_tags)
 	if resource != null:
 		for prop in ["name", "item_name", "unit_name", "display_name"]:
 			var value: String = str(_resource_prop(resource, prop, "")).strip_edges()
 			if value != "":
 				return value
 	if kind == Kind.ITEM and (use_random_item_type or use_random_item_rarity):
-		var parts: Array[String] = ["Случайный предмет"]
+		var parts: Array[String] = [Tr.t("Случайный предмет")]
 		if use_random_item_rarity:
 			parts.append(_rarity_name(random_item_rarity))
 		if use_random_item_type:
 			parts.append(_item_type_name(random_item_type))
 		return " ".join(parts)
-	return "Награда"
+	return Tr.t("Награда")
 
 func _resource_prop(res: Resource, prop_name: String, default_value = null):
 	for prop in res.get_property_list():
@@ -103,25 +103,25 @@ func _pick_random_item() -> Resource:
 func _item_type_name(item_type: ItemResource.ItemType) -> String:
 	match item_type:
 		ItemResource.ItemType.WEAPON:
-			return "оружие"
+			return Tr.t("оружие")
 		ItemResource.ItemType.ARMOR:
-			return "броня"
+			return Tr.t("броня")
 		ItemResource.ItemType.TRINKET:
-			return "безделушка"
-	return "предмет"
+			return Tr.t("безделушка")
+	return Tr.t("предмет")
 
 func _rarity_name(rarity: ItemResource.Rarity) -> String:
 	match rarity:
 		ItemResource.Rarity.COMMON:
-			return "обычная"
+			return Tr.t("обычная")
 		ItemResource.Rarity.RARE:
-			return "редкая"
+			return Tr.t("редкая")
 		ItemResource.Rarity.EPIC:
-			return "эпическая"
+			return Tr.t("эпическая")
 		ItemResource.Rarity.LEGENDARY:
-			return "легендарная"
+			return Tr.t("легендарная")
 		ItemResource.Rarity.UNIQUE:
-			return "уникальная"
+			return Tr.t("уникальная")
 	return ""
 
 func _collect_item_paths(dir_path: String, out_paths: Array[String]) -> void:

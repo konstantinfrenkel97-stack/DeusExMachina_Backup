@@ -131,11 +131,11 @@ static func position_dots(flags: Array, on_token: String, mirrored: bool) -> Str
 static func ability_position_lines(ability: AbilityResource, user_is_enemy: bool) -> Array[String]:
 	var lines: Array[String] = []
 	# Сторона пользователя: у героев зеркальный порядок.
-	lines.append("Доступно с линий: %s" % position_dots(ability.usable_from_positions, "{pos_from}", not user_is_enemy))
+	lines.append(Tr.t("Доступно с линий: %s") % position_dots(ability.usable_from_positions, "{pos_from}", not user_is_enemy))
 	if ability.target_type != "Self" and ability.targetable_positions.has(true):
 		var targets_own_side: bool = ability.target_type == "Ally" or ability.target_type == "All_Allies"
 		var target_is_hero_side: bool = targets_own_side != user_is_enemy
-		lines.append("Цель на линиях: %s" % position_dots(ability.targetable_positions, "{pos_target}", target_is_hero_side))
+		lines.append(Tr.t("Цель на линиях: %s") % position_dots(ability.targetable_positions, "{pos_target}", target_is_hero_side))
 	return lines
 
 static func stat_icon_bbcode(stat_key: String) -> String:

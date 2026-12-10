@@ -74,7 +74,7 @@ func _ready() -> void:
 
 func show_list() -> void:
 	showing_topic = false
-	_title.text = "Помощь"
+	_title.text = Tr.t("Помощь")
 	_title.theme_type_variation = _p.title
 	_scroll.visible = true
 	_disable.visible = true
@@ -102,6 +102,6 @@ func close() -> void:
 	queue_free()
 
 func _confirm_disable_tutorial() -> void:
-	var dlg := ConfirmDialog.create(DISABLE_TEXT, {"confirm_text": "Да, отключить"})
+	var dlg := ConfirmDialog.create(DISABLE_TEXT, {"confirm_text": Tr.t("Да, отключить")})
 	dlg.confirmed.connect(func(): CampaignState.tutorial_disabled = true)
 	get_parent().add_child(dlg)

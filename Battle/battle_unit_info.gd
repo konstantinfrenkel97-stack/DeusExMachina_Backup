@@ -237,7 +237,7 @@ func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, def
 ## Формирует BBCode-текст с полной информацией о юните
 func _get_unit_hover_text(unit: Combatant) -> String:
 	var lines = []
-	lines.append("[b]%s[/b] (линия %d)" % [unit.unit_name, unit.position_index + 1])
+	lines.append(Tr.t("[b]%s[/b] (линия %d)") % [unit.unit_name, unit.position_index + 1])
 	lines.append("%s %d / %d" % [_scene._stat_icon_or_text("health", "HP"), unit.current_hp, unit.max_hp])
 	var dmg_diff = unit.damage - unit.base_damage
 	var arm_diff = unit.armor - unit.base_armor
@@ -249,20 +249,20 @@ func _get_unit_hover_text(unit: Combatant) -> String:
 	var acc_suffix = " [color=lime](+%d)[/color]" % acc_diff if acc_diff > 0 else (" [color=red](%d)[/color]" % acc_diff if acc_diff < 0 else "")
 	var eva_suffix = " [color=lime](+%d)[/color]" % eva_diff if eva_diff > 0 else (" [color=red](%d)[/color]" % eva_diff if eva_diff < 0 else "")
 	var crit_suffix = " [color=lime](+%d%%)[/color]" % int(crit_diff * 100) if crit_diff > 0 else (" [color=red](%d%%)[/color]" % int(crit_diff * 100) if crit_diff < 0 else "")
-	lines.append("%s %d%s | %s %d%s" % [_scene._stat_icon_or_text("attack", "Урон"), unit.damage, dmg_suffix, _scene._stat_icon_or_text("armor", "Броня"), unit.armor, arm_suffix])
-	lines.append("%s %d%%%s | %s %d%%%s" % [_scene._stat_icon_or_text("accuracy", "Точность"), unit.accuracy, acc_suffix, _scene._stat_icon_or_text("evasion", "Уклонение"), unit.evasion, eva_suffix])
-	lines.append("%s %d%%%s | %s %d" % [_scene._stat_icon_or_text("luck", "Удача"), int(unit.crit_chance * 100), crit_suffix, _scene._stat_icon_or_text("initiative", "Инициатива"), unit.initiative])
+	lines.append("%s %d%s | %s %d%s" % [_scene._stat_icon_or_text("attack", Tr.t("Урон")), unit.damage, dmg_suffix, _scene._stat_icon_or_text("armor", Tr.t("Броня")), unit.armor, arm_suffix])
+	lines.append("%s %d%%%s | %s %d%%%s" % [_scene._stat_icon_or_text("accuracy", Tr.t("Точность")), unit.accuracy, acc_suffix, _scene._stat_icon_or_text("evasion", Tr.t("Уклонение")), unit.evasion, eva_suffix])
+	lines.append("%s %d%%%s | %s %d" % [_scene._stat_icon_or_text("luck", Tr.t("Удача")), int(unit.crit_chance * 100), crit_suffix, _scene._stat_icon_or_text("initiative", Tr.t("Инициатива")), unit.initiative])
 	if not unit.is_enemy:
-		lines.append("%s %d / 100" % [_scene._stat_icon_or_text("glory", "Величие"), unit.current_majesty])
+		lines.append("%s %d / 100" % [_scene._stat_icon_or_text("glory", Tr.t("Величие")), unit.current_majesty])
 	var passive = DataTables.get_passive_description(unit.special_effect_type)
 	if passive != "":
 		lines.append("[color=cyan]%s[/color]" % passive)
 	if unit.is_stunned:
-		lines.append("[color=red]⚡ Оглушён[/color]")
+		lines.append(Tr.t("[color=red]⚡ Оглушён[/color]"))
 	if unit.stun_resist_turns > 0 and unit.stun_resist_chance > 0:
-		lines.append("[color=lightblue]🛡 Сопротивление оглушению: %d%% (%d ход.)[/color]" % [unit.stun_resist_chance, unit.stun_resist_turns])
+		lines.append(Tr.t("[color=lightblue]🛡 Сопротивление оглушению: %d%% (%d ход.)[/color]") % [unit.stun_resist_chance, unit.stun_resist_turns])
 	if unit.active_stance:
-		lines.append("★ Стойка: %s" % unit.active_stance.name)
+		lines.append(Tr.t("★ Стойка: %s") % Tr.t(unit.active_stance.name))
 	return "\n".join(lines)
 
 ## Формирует текст тултипа для способности (обычный текст, без BBCode)
@@ -277,27 +277,27 @@ func get_ability_tooltip(ability: AbilityResource, user: Combatant) -> String:
 	if ability.damage_modifier > 0:
 		if user != null:
 			var dmg: int = int(user.damage * ability.damage_modifier)
-			lines.append("Урон: %d (%d%% от текущей атаки %d)" % [dmg, int(ability.damage_modifier * 100), user.damage])
+			lines.append(Tr.t("Урон: %d (%d%% от текущей атаки %d)") % [dmg, int(ability.damage_modifier * 100), user.damage])
 		else:
-			lines.append("Урон: %d%% от атаки" % int(ability.damage_modifier * 100))
+			lines.append(Tr.t("Урон: %d%% от атаки") % int(ability.damage_modifier * 100))
 		if ability.damage_type != "" and ability.damage_type != "Physical":
-			lines.append("Тип урона: %s" % ability.damage_type)
+			lines.append(Tr.t("Тип урона: %s") % ability.damage_type)
 	if ability.majesty_cost > 0:
-		lines.append("Стоимость: %d величия" % ability.majesty_cost)
+		lines.append(Tr.t("Стоимость: %d величия") % ability.majesty_cost)
 	if ability.majesty_gain > 0:
-		lines.append("Величие: +%d" % ability.majesty_gain)
+		lines.append(Tr.t("Величие: +%d") % ability.majesty_gain)
 	if ability.target_type != "":
-		lines.append("Цель: %s" % DataTables.get_target_type_name(ability.target_type))
+		lines.append(Tr.t("Цель: %s") % DataTables.get_target_type_name(ability.target_type))
 	if ability.extra_targets_count > 0:
-		lines.append("Доп. цели: +%d цель" % ability.extra_targets_count)
+		lines.append(Tr.t("Доп. цели: +%d цель") % ability.extra_targets_count)
 
 	if ability.effect_types.size() > 0:
 		lines.append("")
-		lines.append("Эффекты:")
+		lines.append(Tr.t("Эффекты:"))
 		for effect in ability.effect_types:
 			var val: int = int(ability.effect_values.get(effect, 0))
 			var dur: int = int(ability.effect_durations.get(effect, 1))
-			var dur_text: String = "навсегда" if dur == -1 else "%d ход." % dur
+			var dur_text: String = Tr.t("навсегда") if dur == -1 else Tr.t("%d ход.") % dur
 			if effect == "target_lose_majesty" or effect == "target_push_back":
 				# Мгновенный эффект — длительность не показываем.
 				lines.append("  • %s" % DataTables.describe_effect(effect, val))
@@ -309,11 +309,11 @@ func get_ability_tooltip(ability: AbilityResource, user: Combatant) -> String:
 	if not DataTables.is_placeholder_description(extra_description):
 		extra_lines.append(extra_description)
 	if ability.never_miss:
-		extra_lines.append("Не может промахнуться.")
+		extra_lines.append(Tr.t("Не может промахнуться."))
 	if ability.breaks_enemy_stances:
-		extra_lines.append("Сбивает стойку цели.")
+		extra_lines.append(Tr.t("Сбивает стойку цели."))
 	if ability.is_stance:
-		var stance_line: String = "Стойка"
+		var stance_line: String = Tr.t("Стойка")
 		if ability.stance_duration_type != "":
 			stance_line += " (%s)" % ability.stance_duration_type
 		extra_lines.append(stance_line + ".")
@@ -324,26 +324,26 @@ func get_ability_tooltip(ability: AbilityResource, user: Combatant) -> String:
 		if DataTables.should_append_detail(current_text_for_stance, stance_description):
 			extra_lines.append(stance_description)
 	if ability.condition != "":
-		var condition_line: String = "Срабатывает %s" % DataTables.get_condition_name(ability.condition)
+		var condition_line: String = Tr.t("Срабатывает %s") % DataTables.get_condition_name(ability.condition)
 		if ability.condition_effect != "":
 			var cond_val: int = ability.condition_effect_value
 			var cond_dur: int = ability.condition_effect_duration
-			var cond_dur_text: String = "навсегда" if cond_dur == -1 else "%d ход." % cond_dur
+			var cond_dur_text: String = Tr.t("навсегда") if cond_dur == -1 else Tr.t("%d ход.") % cond_dur
 			condition_line += ": %s [%s]" % [DataTables.describe_effect(ability.condition_effect, cond_val), cond_dur_text]
 		condition_line += "."
 		extra_lines.append(condition_line)
 	if ability.mark_type != "":
-		var mark_line: String = "Отложенная метка: %s, позиция %d, сторона: %s" % [DataTables.get_mark_type_name(ability.mark_type), ability.mark_position + 1, ability.mark_target_team]
+		var mark_line: String = Tr.t("Отложенная метка: %s, позиция %d, сторона: %s") % [DataTables.get_mark_type_name(ability.mark_type), ability.mark_position + 1, ability.mark_target_team]
 		if ability.mark_duration > 0:
-			mark_line += ", %d ход." % ability.mark_duration
+			mark_line += Tr.t(", %d ход.") % ability.mark_duration
 		else:
 			mark_line += "."
 		extra_lines.append(mark_line)
 		if ability.mark_damage_percent > 0:
-			extra_lines.append("После метки наносит %d%% от текущей атаки." % ability.mark_damage_percent)
+			extra_lines.append(Tr.t("После метки наносит %d%% от текущей атаки.") % ability.mark_damage_percent)
 		if ability.mark_effect_type != "":
-			var mark_dur_text: String = "навсегда" if ability.mark_effect_duration == -1 else "%d ход." % ability.mark_effect_duration
-			extra_lines.append("Эффект метки: %s [%s]" % [DataTables.describe_effect(ability.mark_effect_type, ability.mark_effect_value), mark_dur_text])
+			var mark_dur_text: String = Tr.t("навсегда") if ability.mark_effect_duration == -1 else Tr.t("%d ход.") % ability.mark_effect_duration
+			extra_lines.append(Tr.t("Эффект метки: %s [%s]") % [DataTables.describe_effect(ability.mark_effect_type, ability.mark_effect_value), mark_dur_text])
 	var marker_description: String = DataTables.get_ability_marker_description(ability.ability_marker)
 	var current_text_for_marker: String = "\n".join(lines)
 	if extra_lines.size() > 0:
@@ -352,7 +352,7 @@ func get_ability_tooltip(ability: AbilityResource, user: Combatant) -> String:
 		extra_lines.append(marker_description)
 	if extra_lines.size() > 0:
 		lines.append("")
-		lines.append("Дополнительно:")
+		lines.append(Tr.t("Дополнительно:"))
 		for extra_line in extra_lines:
 			lines.append("  • %s" % extra_line)
 

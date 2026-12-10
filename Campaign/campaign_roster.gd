@@ -93,7 +93,7 @@ func _add_myth_face_to_currency_bar(parent: Node) -> void:
 	dialogue_button.offset_bottom = CampaignScreen._RosterSlot.DIALOGUE_BUTTON_SIZE + 4.0
 	dialogue_button.custom_minimum_size = Vector2(CampaignScreen._RosterSlot.DIALOGUE_BUTTON_SIZE, CampaignScreen._RosterSlot.DIALOGUE_BUTTON_SIZE)
 	dialogue_button.text = "💬"
-	dialogue_button.tooltip_text = "Диалог"
+	dialogue_button.tooltip_text = Tr.t("Диалог")
 	dialogue_button.flat = true
 	var transparent_button_style := StyleBoxEmpty.new()
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -115,7 +115,7 @@ func _add_myth_face_to_currency_bar(parent: Node) -> void:
 		skip_button.offset_bottom = -4.0
 		skip_button.custom_minimum_size = Vector2(CampaignScreen._RosterSlot.DIALOGUE_BUTTON_SIZE, CampaignScreen._RosterSlot.DIALOGUE_BUTTON_SIZE)
 		skip_button.text = "⏭"
-		skip_button.tooltip_text = "Пропустить стартовую миссию"
+		skip_button.tooltip_text = Tr.t("Пропустить стартовую миссию")
 		skip_button.flat = true
 		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 			skip_button.add_theme_stylebox_override(state, transparent_button_style)
@@ -180,7 +180,7 @@ func _build_god_roster(parent: Node) -> void:
 func _build_artifacts_button(parent: Node) -> void:
 	var artifacts_btn := Button.new()
 	artifacts_btn.name = "ArtifactsButton"
-	artifacts_btn.text = "Артефакты"
+	artifacts_btn.text = Tr.t("Артефакты")
 	artifacts_btn.custom_minimum_size = Vector2(160, 64)
 	artifacts_btn.theme_type_variation = &"Button18"
 	artifacts_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER

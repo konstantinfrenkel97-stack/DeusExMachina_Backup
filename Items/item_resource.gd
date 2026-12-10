@@ -91,19 +91,19 @@ enum Rarity {
 ## Возвращает название типа по-русски.
 func get_type_name() -> String:
 	match item_type:
-		ItemType.WEAPON: return "Оружие"
-		ItemType.ARMOR: return "Броня"
-		ItemType.TRINKET: return "Безделушка"
+		ItemType.WEAPON: return Tr.t("Оружие")
+		ItemType.ARMOR: return Tr.t("Броня")
+		ItemType.TRINKET: return Tr.t("Безделушка")
 	return "?"
 
 ## Возвращает название редкости по-русски.
 func get_rarity_name() -> String:
 	match rarity:
-		Rarity.COMMON: return "Обычное"
-		Rarity.RARE: return "Редкое"
-		Rarity.LEGENDARY: return "Легендарное"
-		Rarity.UNIQUE: return "Уникальное"
-		Rarity.EPIC: return "Эпическое"
+		Rarity.COMMON: return Tr.t("Обычное")
+		Rarity.RARE: return Tr.t("Редкое")
+		Rarity.LEGENDARY: return Tr.t("Легендарное")
+		Rarity.UNIQUE: return Tr.t("Уникальное")
+		Rarity.EPIC: return Tr.t("Эпическое")
 	return "?"
 
 ## Возвращает true если предмет даёт хотя бы один бонус к статам.
@@ -118,25 +118,25 @@ func get_bonuses_text() -> String:
 	if bonus_max_hp != 0:
 		parts.append("HP %s%d" % ["+" if bonus_max_hp > 0 else "", bonus_max_hp])
 	if bonus_damage != 0:
-		parts.append("Урон %s%d" % ["+" if bonus_damage > 0 else "", bonus_damage])
+		parts.append(Tr.t("Урон %s%d") % ["+" if bonus_damage > 0 else "", bonus_damage])
 	if bonus_armor != 0:
-		parts.append("Броня %s%d" % ["+" if bonus_armor > 0 else "", bonus_armor])
+		parts.append(Tr.t("Броня %s%d") % ["+" if bonus_armor > 0 else "", bonus_armor])
 	if bonus_initiative != 0:
-		parts.append("Иниц. %s%d" % ["+" if bonus_initiative > 0 else "", bonus_initiative])
+		parts.append(Tr.t("Иниц. %s%d") % ["+" if bonus_initiative > 0 else "", bonus_initiative])
 	if bonus_accuracy != 0:
-		parts.append("Точн. %s%d" % ["+" if bonus_accuracy > 0 else "", bonus_accuracy])
+		parts.append(Tr.t("Точн. %s%d") % ["+" if bonus_accuracy > 0 else "", bonus_accuracy])
 	if bonus_evasion != 0:
-		parts.append("Уклон. %s%d" % ["+" if bonus_evasion > 0 else "", bonus_evasion])
+		parts.append(Tr.t("Уклон. %s%d") % ["+" if bonus_evasion > 0 else "", bonus_evasion])
 	if bonus_crit_chance != 0.0:
-		parts.append("Удача %s%.0f%%" % ["+" if bonus_crit_chance > 0 else "", bonus_crit_chance * 100])
+		parts.append(Tr.t("Удача %s%.0f%%") % ["+" if bonus_crit_chance > 0 else "", bonus_crit_chance * 100])
 	if bonus_majesty != 0:
-		parts.append("Величие %s%d" % ["+" if bonus_majesty > 0 else "", bonus_majesty])
+		parts.append(Tr.t("Величие %s%d") % ["+" if bonus_majesty > 0 else "", bonus_majesty])
 	if bonus_periodic_damage_percent != 0.0:
-		parts.append("Периодический урон %s%.0f%%" % ["+" if bonus_periodic_damage_percent > 0 else "", bonus_periodic_damage_percent])
+		parts.append(Tr.t("Периодический урон %s%.0f%%") % ["+" if bonus_periodic_damage_percent > 0 else "", bonus_periodic_damage_percent])
 	if fantasy_regen_per_turn != 0:
-		parts.append("Фантазия %s%d/ход" % ["+" if fantasy_regen_per_turn > 0 else "", fantasy_regen_per_turn])
+		parts.append(Tr.t("Фантазия %s%d/ход") % ["+" if fantasy_regen_per_turn > 0 else "", fantasy_regen_per_turn])
 	if majesty_regen_per_turn != 0:
-		parts.append("Величие %s%d/ход" % ["+" if majesty_regen_per_turn > 0 else "", majesty_regen_per_turn])
+		parts.append(Tr.t("Величие %s%d/ход") % ["+" if majesty_regen_per_turn > 0 else "", majesty_regen_per_turn])
 	if hp_regen_percent != 0.0:
-		parts.append("Регенерация %s%.0f%%/ход" % ["+" if hp_regen_percent > 0 else "", hp_regen_percent])
+		parts.append(Tr.t("Регенерация %s%.0f%%/ход") % ["+" if hp_regen_percent > 0 else "", hp_regen_percent])
 	return ", ".join(parts)

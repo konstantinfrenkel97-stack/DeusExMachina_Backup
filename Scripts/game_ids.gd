@@ -53,13 +53,13 @@ static func problems() -> Array[String]:
 	var out: Array[String] = []
 	for path in EXPECTED:
 		if not ResourceLoader.exists(path):
-			out.append("%s: файл не найден" % path)
+			out.append(Tr.t("%s: файл не найден") % path)
 			continue
 		var res := load(path)
 		var script: Script = res.get_script() if res != null else null
 		var cls: String = script.get_global_name() if script != null else ""
 		if cls != EXPECTED[path]:
-			out.append("%s: ожидался %s, а это %s" % [path, EXPECTED[path], cls])
+			out.append(Tr.t("%s: ожидался %s, а это %s") % [path, EXPECTED[path], cls])
 	return out
 
 ## Проверка при запуске игры (только отладочная сборка): ошибки — в консоль редактора.

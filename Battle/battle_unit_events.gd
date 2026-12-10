@@ -62,15 +62,15 @@ func on_unit_died(unit: Combatant) -> void:
 	on_unit_killed(unit)
 
 func on_phoenix_shield_triggered(unit: Combatant) -> void:
-	_scene.events.add_log("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!" % unit.unit_name)
+	_scene.events.add_log(Tr.t("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!") % unit.unit_name)
 	_scene.notify_units_changed()
 
 func on_koschei_life_shield_triggered(unit: Combatant) -> void:
-	_scene.events.add_log("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d." % [unit.unit_name, unit.life_charges, unit.current_hp])
+	_scene.events.add_log(Tr.t("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d.") % [unit.unit_name, unit.life_charges, unit.current_hp])
 	_scene.notify_units_changed()
 
 func on_immortal_death_shield_triggered(unit: Combatant) -> void:
-	_scene.events.add_log("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!" % [unit.unit_name, unit.current_hp])
+	_scene.events.add_log(Tr.t("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!") % [unit.unit_name, unit.current_hp])
 	_scene.notify_units_changed()
 
 ## Стойки, чей эффект наложен не только на самого юнита, а на всю его команду —
@@ -81,7 +81,7 @@ func on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void:
 		var team: Array = _state.enemies_team if unit.is_enemy else _state.heroes_team
 		for ally in team:
 			if ally:
-				ally._strip_effects_by_source("В гармонии с природой")
+				ally._strip_effects_by_source(Tr.t("В гармонии с природой"))
 		_scene.notify_units_changed()
 
 ## Вызывается при смерти юнита. Обрабатывает пассивки, зависящие от убийства.
@@ -110,7 +110,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 		var _killer = victim.killed_by
 		var _armor_loss = maxi(1, int(_killer.armor * 0.15))
 		_killer.apply_stat_change("armor", -_armor_loss)
-		_killer.active_effects.append({"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_ability": "Предсмертное проклятие"})
+		_killer.active_effects.append({"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_ability": Tr.t("Предсмертное проклятие")})
 		# Метка провокации до конца боя
 		var _has_mark = false
 		for _pe in _killer.active_effects:
@@ -118,8 +118,8 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 				_has_mark = true
 				break
 		if not _has_mark:
-			_killer.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "princess_provocation", "source_ability": "Предсмертное проклятие", "dispellable": false})
-		var _pmsg = "  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации." % [_killer.unit_name, _armor_loss]
+			_killer.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "princess_provocation", "source_ability": Tr.t("Предсмертное проклятие"), "dispellable": false})
+		var _pmsg = Tr.t("  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации.") % [_killer.unit_name, _armor_loss]
 		if log_lines.size() > 0:
 			log_lines.append(_pmsg)
 		else:
@@ -147,9 +147,9 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 				hero.apply_stat_change("damage", 20)
 				hero.active_effects.append({
 					"stat": "damage", "value": 20, "duration": 1,
-					"effect_id": "banshee_death", "source_ability": "Банши"
+					"effect_id": "banshee_death", "source_ability": Tr.t("Банши")
 				})
-		var banshee_msg = "  → [Банши] Предсмертный визг! Все герои получают +20 к урону на 1 ход."
+		var banshee_msg = Tr.t("  → [Банши] Предсмертный визг! Все герои получают +20 к урону на 1 ход.")
 		if log_lines.size() > 0:
 			log_lines.append(banshee_msg)
 		else:
@@ -159,7 +159,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 	for ally in opposing_team:
 		if ally and ally.current_hp > 0 and ally.special_effect_type == "set_kill_majesty":
 			ally.modify_majesty(20)
-			var msg = "  → [Сет] %s получает 20 величия за убийство противника." % ally.unit_name
+			var msg = Tr.t("  → [Сет] %s получает 20 величия за убийство противника.") % ally.unit_name
 			if log_lines.size() > 0:
 				log_lines.append(msg)
 			else:
@@ -171,7 +171,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 			if victim.killed_by == ally and ally.has_item_effect("hades_helm_self_kill_double"):
 				_hades_gain = 12
 			_state.current_fantasy = mini(_state.max_fantasy, _state.current_fantasy + _hades_gain)
-			var msg2 = "  → [Аид] %s восстанавливает %d фантазии за смерть врага (итого: %d)." % [ally.unit_name, _hades_gain, _state.current_fantasy]
+			var msg2 = Tr.t("  → [Аид] %s восстанавливает %d фантазии за смерть врага (итого: %d).") % [ally.unit_name, _hades_gain, _state.current_fantasy]
 			if log_lines.size() > 0:
 				log_lines.append(msg2)
 			else:
@@ -184,7 +184,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 		if ally and ally.current_hp > 0 and ally != victim and ally.special_effect_type == "lion_ally_death_heal":
 			var _hp_before_lion = ally.current_hp
 			ally.apply_stat_change("hp", ally.max_hp)
-			var _msg_lion = "  → [Лев] Союзник пал! %s полностью восстанавливает HP (%d → %d)." % [ally.unit_name, _hp_before_lion, ally.current_hp]
+			var _msg_lion = Tr.t("  → [Лев] Союзник пал! %s полностью восстанавливает HP (%d → %d).") % [ally.unit_name, _hp_before_lion, ally.current_hp]
 			if log_lines.size() > 0:
 				log_lines.append(_msg_lion)
 			else:
@@ -198,7 +198,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 				if _heal > 0:
 					var _hp_b = ally.current_hp
 					ally.apply_stat_change("hp", _heal)
-					var _msg = "  → [Скарабей] %s: последняя удача! %s исцеляется на %d HP (%d → %d)." % [victim.unit_name, ally.unit_name, _heal, _hp_b, ally.current_hp]
+					var _msg = Tr.t("  → [Скарабей] %s: последняя удача! %s исцеляется на %d HP (%d → %d).") % [victim.unit_name, ally.unit_name, _heal, _hp_b, ally.current_hp]
 					if log_lines.size() > 0:
 						log_lines.append(_msg)
 					else:
@@ -221,7 +221,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 					var _copy = be.duplicate()
 					_copy["source_ability"] = "crab_collector_death_copy"
 					ally.active_effects.append(_copy)
-				var _cmsg = "  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов))." % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
+				var _cmsg = Tr.t("  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов)).") % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
 				if log_lines.size() > 0:
 					log_lines.append(_cmsg)
 				else:
@@ -252,7 +252,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 						revived.position_index = slot
 						victim_team[slot] = revived
 						break
-			var _msg = "  → [Жрец Анубиса] %s приносит себя в жертву: %s воскрешён с полным HP (%d)!" % [victim.unit_name, revived.unit_name, revived.current_hp]
+			var _msg = Tr.t("  → [Жрец Анубиса] %s приносит себя в жертву: %s воскрешён с полным HP (%d)!") % [victim.unit_name, revived.unit_name, revived.current_hp]
 			if log_lines.size() > 0:
 				log_lines.append(_msg)
 			else:

@@ -216,8 +216,8 @@ func position_bottom_ui_controls() -> void:
 func show_player_interface(god: Combatant):
 	_scene.waiting_for_target = false
 	_scene.selected_ability = null
-	var pos_label = " (линия %d)" % (god.position_index + 1)
-	_scene._log_combat("Ваш ход: %s%s" % [god.unit_name, pos_label])
+	var pos_label = Tr.t(" (линия %d)") % (god.position_index + 1)
+	_scene._log_combat(Tr.t("Ваш ход: %s%s") % [god.unit_name, pos_label])
 	_show_ability_controls()
 	
 	var has_usable_ability = false
@@ -250,10 +250,10 @@ func show_player_interface(god: Combatant):
 		_scene.slot_ult.tooltip_text = ""
 	
 	_scene.tactical_button.show()
-	_set_action_button_icon(_scene.tactical_button, BattleScene.WAIT_ICON_PATH, "Ждать")
+	_set_action_button_icon(_scene.tactical_button, BattleScene.WAIT_ICON_PATH, Tr.t("Ждать"))
 	_scene.tactical_button.disabled = false
 	_scene.skip_turn_button.show()
-	_set_action_button_icon(_scene.skip_turn_button, BattleScene.END_TURN_ICON_PATH, "Пропустить ход")
+	_set_action_button_icon(_scene.skip_turn_button, BattleScene.END_TURN_ICON_PATH, Tr.t("Пропустить ход"))
 	_scene.skip_turn_button.disabled = false
 
 	# Панель заклинаний

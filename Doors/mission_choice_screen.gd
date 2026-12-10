@@ -142,7 +142,7 @@ func _build_background() -> void:
 
 func _build_back_button() -> void:
 	var back := Button.new()
-	back.text = "← Назад"
+	back.text = Tr.t("← Назад")
 	back.custom_minimum_size = Vector2(170, 56)
 	var vp := get_viewport().get_visible_rect().size
 	back.position = Vector2(24, vp.y - 80)
@@ -256,7 +256,7 @@ func _on_mission_slot_pressed(index: int, paths: Array[String]) -> void:
 	var mission_path: String = paths[index] if index < paths.size() else ""
 	var prereq_path: String = paths[index - 1] if index > 0 and index - 1 < paths.size() else ""
 	if mission_path == "" or not ResourceLoader.exists(mission_path):
-		_show_notification("Эта миссия пока недоступна.")
+		_show_notification(Tr.t("Эта миссия пока недоступна."))
 		_play_mission_locked_dialogue("")
 		return
 	_on_mission_region_pressed(mission_path, prereq_path)
@@ -272,7 +272,7 @@ func _on_mission_region_pressed(mission_path: String, prereq_mission_path: Strin
 		push_warning("Не найдена миссия: " + mission_path)
 		return
 	if CampaignState.is_mission_completed(mission_path):
-		_show_notification("Эта миссия уже пройдена.")
+		_show_notification(Tr.t("Эта миссия уже пройдена."))
 		return
 	if prereq_mission_path != "" and not CampaignState.is_mission_completed(prereq_mission_path):
 		_play_mission_locked_dialogue(mission_path)
@@ -384,7 +384,7 @@ func _build_mission_strip() -> void:
 		btn.z_index = 62
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
-		btn.tooltip_text = "Бой с немезидом" if i == STRIP_SLOT_CENTERS.size() - 1 else "Миссия %d" % (i + 1)
+		btn.tooltip_text = Tr.t("Бой с немезидом") if i == STRIP_SLOT_CENTERS.size() - 1 else Tr.t("Миссия %d") % (i + 1)
 		btn.pressed.connect(_on_mission_slot_pressed.bind(i, paths))
 		add_child(btn)
 

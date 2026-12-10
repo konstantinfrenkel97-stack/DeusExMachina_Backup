@@ -14,7 +14,7 @@ func _init(owner_scene: CampaignScreen) -> void:
 ## Шаг 1 создания артефакта: выбор типа (Оружие / Доспехи / Безделушка), с ценой на карточке.
 func _show_artifact_type_window() -> void:
 	if _screen._map._tutorial_locked_room_section() != "":
-		_screen._show_notification("Пока недоступно")
+		_screen._show_notification(Tr.t("Пока недоступно"))
 		return
 	_screen._creation._close_creation_window()
 	_screen._creation_overlay = Control.new()
@@ -50,18 +50,18 @@ func _show_artifact_type_window() -> void:
 	margin.add_child(vb)
 
 	var title := Label.new()
-	title.text = "Сад творения"
+	title.text = Tr.t("Сад творения")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
-		{"text": "Бог", "callback": _screen._creation._show_creation_window},
-		{"text": "Артефакт", "id": CampaignTabs.TAB_ARTIFACT, "callback": _show_artifact_type_window},
+		{"text": Tr.t("Бог"), "callback": _screen._creation._show_creation_window},
+		{"text": Tr.t("Артефакт"), "id": CampaignTabs.TAB_ARTIFACT, "callback": _show_artifact_type_window},
 	], 1)
 
 	var type_hint := Label.new()
-	type_hint.text = "Выберите тип артефакта"
+	type_hint.text = Tr.t("Выберите тип артефакта")
 	type_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	type_hint.theme_type_variation = &"Label16"
 	vb.add_child(type_hint)
@@ -140,14 +140,14 @@ func _show_artifact_item_window(item_type: int) -> void:
 	var thoughts_amount := CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
 
 	var title := Label.new()
-	title.text = "Сад творения"
+	title.text = Tr.t("Сад творения")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
-		{"text": "Бог", "callback": _screen._creation._show_creation_window},
-		{"text": "Артефакт", "id": CampaignTabs.TAB_ARTIFACT, "callback": _show_artifact_type_window},
+		{"text": Tr.t("Бог"), "callback": _screen._creation._show_creation_window},
+		{"text": Tr.t("Артефакт"), "id": CampaignTabs.TAB_ARTIFACT, "callback": _show_artifact_type_window},
 	], 1)
 
 	var type_label := Label.new()
@@ -160,12 +160,12 @@ func _show_artifact_item_window(item_type: int) -> void:
 	cost_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	cost_row.theme_type_variation = &"HBox8"
 	var cost_prefix := Label.new()
-	cost_prefix.text = "Стоимость создания:"
+	cost_prefix.text = Tr.t("Стоимость создания:")
 	cost_prefix.theme_type_variation = &"Label15"
 	cost_row.add_child(cost_prefix)
 	cost_row.add_child(_screen._make_thoughts_icon_row(cost))
 	var cost_suffix := Label.new()
-	cost_suffix.text = "(есть:"
+	cost_suffix.text = Tr.t("(есть:")
 	cost_suffix.theme_type_variation = &"Label15"
 	cost_row.add_child(cost_suffix)
 	cost_row.add_child(_screen._make_thoughts_icon_row(thoughts_amount))
@@ -188,7 +188,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 		_screen._artifact_create_error = ""
 
 	var back_btn := Button.new()
-	back_btn.text = "← Другой тип"
+	back_btn.text = Tr.t("← Другой тип")
 	back_btn.custom_minimum_size = Vector2(120, 36)
 	back_btn.theme_type_variation = &"Button14"
 	back_btn.pressed.connect(_show_artifact_type_window)
@@ -208,7 +208,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	grid.add_theme_constant_override("v_separation", 10)
 	scroll.add_child(grid)
 
-	grid.add_child(_make_artifact_pick_card("🎲 Случайный", null, ""))
+	grid.add_child(_make_artifact_pick_card(Tr.t("🎲 Случайный"), null, ""))
 	for path in CampaignScreen.ARTIFACT_COMMON_ITEMS[item_type]:
 		var item := load(path) as ItemResource
 		if item == null:
@@ -241,7 +241,7 @@ func _make_artifact_pick_card(display_name: String, item: ItemResource, specific
 	var can_pick := is_random or already_owned
 	if not can_pick:
 		card.disabled = true
-		card.tooltip_text = "Сначала получите этот предмет через «Случайный»"
+		card.tooltip_text = Tr.t("Сначала получите этот предмет через «Случайный»")
 	else:
 		card.pressed.connect(_create_artifact.bind(_screen._artifact_selected_type, specific_path))
 	wrap.add_child(card)
@@ -278,7 +278,7 @@ func _pick_artifact_path(item_type: int, specific_path: String) -> String:
 func _create_artifact(item_type: int, specific_path: String) -> void:
 	var cost: int = CampaignScreen.ARTIFACT_TYPE_COST[item_type]
 	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: cost}):
-		_screen._artifact_create_error = "Недостаточно ресурсов"
+		_screen._artifact_create_error = Tr.t("Недостаточно ресурсов")
 		_show_artifact_item_window(item_type)
 		return
 	var path := _pick_artifact_path(item_type, specific_path)
@@ -324,7 +324,7 @@ func _show_artifact_result(path: String) -> void:
 	var item := load(path) as ItemResource
 
 	var title := Label.new()
-	title.text = "Артефакт сотворён!"
+	title.text = Tr.t("Артефакт сотворён!")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label22"
 	vb.add_child(title)
@@ -338,7 +338,7 @@ func _show_artifact_result(path: String) -> void:
 		vb.add_child(icon)
 
 	var name_label := Label.new()
-	name_label.text = item.item_name if item != null else "Предмет"
+	name_label.text = item.item_name if item != null else Tr.t("Предмет")
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.theme_type_variation = &"Label20"
 	vb.add_child(name_label)
@@ -356,7 +356,7 @@ func _show_artifact_result(path: String) -> void:
 			vb.add_child(bonus_label)
 
 	var close_btn := Button.new()
-	close_btn.text = "Закрыть"
+	close_btn.text = Tr.t("Закрыть")
 	close_btn.custom_minimum_size = Vector2(0, 48)
 	close_btn.theme_type_variation = &"Button18"
 	# Артефакт уже создан и сохранён — возвращаемся к выбору типа, а не на экран кампании.

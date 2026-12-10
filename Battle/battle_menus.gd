@@ -55,7 +55,7 @@ func show_location_visited_hint_if_needed(location_id: String) -> void:
 	if CampaignState.visited_locations.has(location_id):
 		return
 	CampaignState.visited_locations.append(location_id)
-	_show_blocking_tutorial_hint(TutorialTexts.LOCATION_PROPERTIES_HINT, "Всё понятно")
+	_show_blocking_tutorial_hint(TutorialTexts.LOCATION_PROPERTIES_HINT, Tr.t("Всё понятно"))
 
 ## Обёртки над TutorialHint.present()/show_sequence(), которые держат
 ## _active_tutorial_hints синхронизированным — см. объявление переменной выше
@@ -86,10 +86,10 @@ func setup_settings_button():
 	mb.z_index = 200
 	mb.theme_type_variation = &"MenuButton22"
 	var popup = mb.get_popup()
-	popup.add_item("Настройки", 0)
-	popup.add_item("Помощь", 1)
-	popup.add_item("Загрузить", 3)
-	popup.add_item("Сдаться", 2)
+	popup.add_item(Tr.t("Настройки"), 0)
+	popup.add_item(Tr.t("Помощь"), 1)
+	popup.add_item(Tr.t("Загрузить"), 3)
+	popup.add_item(Tr.t("Сдаться"), 2)
 	popup.id_pressed.connect(_on_settings_menu_item)
 	_scene.get_node("BattleUI").add_child(mb)
 
@@ -126,7 +126,7 @@ func _show_settings_panel() -> void:
 ## Загрузка сохранения прямо из боя: список слотов (как в кампании/главном меню),
 ## после загрузки — переход на экран кампании (в бою нет смысла обновлять UI на месте).
 func _show_battle_load_dialog() -> void:
-	var dlg := LoadDialog.create("Загрузить сохранение")
+	var dlg := LoadDialog.create(Tr.t("Загрузить сохранение"))
 	dlg.name = "BattleLoadOverlay"
 	# В бою обновлять нечего — после загрузки сразу на экран кампании.
 	dlg.loaded.connect(func(_slot): _scene.get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn"))
@@ -134,12 +134,12 @@ func _show_battle_load_dialog() -> void:
 
 func _help_topics() -> Dictionary:
 	return {
-		"Кампания": "На экране кампании выбираются разделы, открываются комнаты и запускаются миссии. Правый клик закрывает текущее окно или возвращает назад.",
-		"Миссии": "В миссиях выбирается отряд богов, затем проходят сцены. Варианты могут требовать конкретного бога, проверять характеристику, выдавать награды или запускать бой.",
-		"Бой": "Бой идет по очереди. Выберите способность или заклинание, затем цель. Если нужно отменить выбор, нажмите правую кнопку мыши.",
-		"Способности": "Способности богов и врагов имеют позиции применения, цель, стоимость и эффекты. Наведение на кнопку показывает подробное описание.",
-		"Заклинания": "Заклинания тратят фантазию. Некоторые доступны только в отдельных локациях. Лимит применений за раунд зависит от правил боя.",
-		"Эффекты": "Баффы, дебаффы, стойки и уникальные метки отображаются иконками около персонажа. Наведение на иконку показывает активные эффекты.",
+		"Кампания": Tr.t("На экране кампании выбираются разделы, открываются комнаты и запускаются миссии. Правый клик закрывает текущее окно или возвращает назад."),
+		"Миссии": Tr.t("В миссиях выбирается отряд богов, затем проходят сцены. Варианты могут требовать конкретного бога, проверять характеристику, выдавать награды или запускать бой."),
+		"Бой": Tr.t("Бой идет по очереди. Выберите способность или заклинание, затем цель. Если нужно отменить выбор, нажмите правую кнопку мыши."),
+		"Способности": Tr.t("Способности богов и врагов имеют позиции применения, цель, стоимость и эффекты. Наведение на кнопку показывает подробное описание."),
+		"Заклинания": Tr.t("Заклинания тратят фантазию. Некоторые доступны только в отдельных локациях. Лимит применений за раунд зависит от правил боя."),
+		"Эффекты": Tr.t("Баффы, дебаффы, стойки и уникальные метки отображаются иконками около персонажа. Наведение на иконку показывает активные эффекты."),
 		TutorialTexts.REQUIRED_GOD_HELP_TITLE: TutorialTexts.REQUIRED_GOD_HELP_TEXT,
 		TutorialTexts.POSITION_PRIORITY_HELP_TITLE: TutorialTexts.POSITION_PRIORITY_HELP_TEXT,
 	}
@@ -191,7 +191,7 @@ func _apply_combat_log_collapsed_state() -> void:
 	if _scene.combat_log_panel:
 		_scene.combat_log_panel.visible = not _scene._combat_log_collapsed
 	if _scene._combat_log_toggle_button:
-		_scene._combat_log_toggle_button.text = "Лог +" if _scene._combat_log_collapsed else "Лог -"
+		_scene._combat_log_toggle_button.text = Tr.t("Лог +") if _scene._combat_log_collapsed else Tr.t("Лог -")
 		position_combat_log_toggle_button()
 
 func position_combat_log_toggle_button() -> void:
@@ -219,10 +219,10 @@ func _do_surrender() -> void:
 	_scene._field.update_active_highlight()
 	if CombatManager.is_mission_battle:
 		_apply_surrender_forgetting()
-		_scene._set_status("Поражение! Отряд сдался. Возврат в главное меню...")
-		_scene._log_combat("Игрок сдался. Бой окончен.")
+		_scene._set_status(Tr.t("Поражение! Отряд сдался. Возврат в главное меню..."))
+		_scene._log_combat(Tr.t("Игрок сдался. Бой окончен."))
 	else:
-		_scene._log_combat("Игрок сдался. Бой окончен.")
+		_scene._log_combat(Tr.t("Игрок сдался. Бой окончен."))
 	_scene._outcome.end_battle(false)
 
 ## Сдача — не просто побег: весь ЖИВОЙ отряд миссии получает забвение за то, что бросил
@@ -241,8 +241,8 @@ func _apply_surrender_forgetting() -> void:
 
 ## Диалог подтверждения сдачи (см. GameSettings.confirm_before_surrender).
 func _show_surrender_confirm() -> void:
-	var dlg := ConfirmDialog.create("Сдаться и завершить бой?", {
-		"confirm_text": "Сдаться", "confirm_first": true, "panel_width": 380.0, "margin": Vector2(20, 18),
+	var dlg := ConfirmDialog.create(Tr.t("Сдаться и завершить бой?"), {
+		"confirm_text": Tr.t("Сдаться"), "confirm_first": true, "panel_width": 380.0, "margin": Vector2(20, 18),
 		"dim_alpha": 0.72, "message_variation": &"Label20", "button_size": Vector2(140, 44)})
 	dlg.confirmed.connect(_do_surrender)
 	SystemUI.add(_scene, dlg)

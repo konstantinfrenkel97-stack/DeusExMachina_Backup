@@ -50,8 +50,8 @@ func _ready() -> void:
 	for b in [_cancel, _confirm]:
 		b.custom_minimum_size = bsize
 		b.theme_type_variation = _opts.get("button_variation", &"Button16")
-	_cancel.text = str(_opts.get("cancel_text", "Отмена"))
-	_confirm.text = str(_opts.get("confirm_text", "Да"))
+	_cancel.text = str(_opts.get("cancel_text", Tr.t("Отмена")))
+	_confirm.text = str(_opts.get("confirm_text", Tr.t("Да")))
 	if bool(_opts.get("confirm_first", false)):
 		_buttons.move_child(_confirm, 0)
 	_cancel.pressed.connect(_on_cancel)

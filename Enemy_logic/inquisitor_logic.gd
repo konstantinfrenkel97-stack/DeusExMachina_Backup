@@ -14,7 +14,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	if auto_ab != null and is_usable_from_position(auto_ab, monster.position_index):
 		var has_auto = false
 		for h in heroes:
-			if h and h.current_hp > 0 and _has_effect_source(h, "Аутодафе"):
+			if h and h.current_hp > 0 and _has_effect_source(h, Tr.t("Аутодафе")):
 				has_auto = true
 				break
 		if not has_auto:

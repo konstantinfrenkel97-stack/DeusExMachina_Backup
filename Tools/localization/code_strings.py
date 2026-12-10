@@ -54,6 +54,10 @@ def tokenize_line(line):
             j = i + 1
             while j < n and line[j] != c:
                 j += 2 if line[j] == '\\' else 1
+            if j >= n:
+                # строка продолжается на следующей строке файла — такие обрабатываем вручную
+                res.append((i - len(prefix), n, c, 'multiline', line[i + 1:]))
+                return res, True
             res.append((i - len(prefix), j + 1, c, prefix, line[i + 1:j]))
             i = j + 1
             continue
@@ -64,8 +68,10 @@ def tokenize_line(line):
 def in_function(lines, idx):
     """Литерал внутри тела функции (не в const/var уровня класса и не в @export)."""
     line = lines[idx]
-    if re.match(r'^\s*(const|@export|enum)\b', line):
+    if re.match(r'^\s*(const|@export|@export_\w+|enum|signal)\b', line):
         return False
+    if re.match(r'^\s*(static\s+)?func\b', line):
+        return False  # значения по умолчанию в сигнатуре должны быть константами
     for k in range(idx, -1, -1):
         l = lines[k]
         if not l.strip() or l.lstrip().startswith('#'):
@@ -91,6 +97,8 @@ def is_static_context(lines, idx):
 
 
 def classify(line, start, end, prefix):
+    if prefix == 'multiline':
+        return 'multiline'
     if prefix:
         return 'key'
     if '#tr-skip' in line:

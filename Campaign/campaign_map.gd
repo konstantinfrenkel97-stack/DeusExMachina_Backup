@@ -113,7 +113,7 @@ func _build_campaign_bottom_bar() -> void:
 
 	var pages_title := Label.new()
 	pages_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pages_title.text = "Страницы"
+	pages_title.text = Tr.t("Страницы")
 	pages_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	pages_title.theme_type_variation = &"Label22"
 	pages_box.add_child(pages_title)

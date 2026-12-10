@@ -99,7 +99,7 @@ func _setup_secondary_portrait() -> void:
 
 func _setup_log_button() -> void:
 	_log_button = Button.new()
-	_log_button.text = "Журнал"
+	_log_button.text = Tr.t("Журнал")
 	_log_button.position = Vector2(close_button.offset_right + 16.0, close_button.offset_top)
 	_log_button.size = Vector2(140.0, close_button.offset_bottom - close_button.offset_top)
 	_log_button.pressed.connect(_show_log)
@@ -108,7 +108,7 @@ func _setup_log_button() -> void:
 func _setup_menu_button() -> void:
 	_menu_button = Button.new()
 	_menu_button.name = "MenuButton"
-	_menu_button.text = "Меню"
+	_menu_button.text = Tr.t("Меню")
 	_menu_button.position = Vector2(_log_button.position.x + _log_button.size.x + 16.0, close_button.offset_top)
 	_menu_button.size = Vector2(140.0, close_button.offset_bottom - close_button.offset_top)
 	_menu_button.pressed.connect(_show_menu)
@@ -142,11 +142,11 @@ func _show_menu() -> void:
 	vb.theme_type_variation = &"VBox10"
 	margin.add_child(vb)
 	var title := Label.new()
-	title.text = "Меню"
+	title.text = Tr.t("Меню")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
-	for entry in [["Продолжить", _close_menu], ["Настройки", _menu_settings], ["Главное меню", _menu_main_menu]]:
+	for entry in [[Tr.t("Продолжить"), _close_menu], [Tr.t("Настройки"), _menu_settings], [Tr.t("Главное меню"), _menu_main_menu]]:
 		var btn := Button.new()
 		btn.text = entry[0]
 		btn.custom_minimum_size = Vector2(260, 48)
@@ -555,7 +555,7 @@ func _show_log() -> void:
 	panel.add_child(root)
 
 	var title := Label.new()
-	title.text = "Журнал реплик"
+	title.text = Tr.t("Журнал реплик")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label30"
 	root.add_child(title)
@@ -572,7 +572,7 @@ func _show_log() -> void:
 
 	if _history.is_empty():
 		var empty_label := Label.new()
-		empty_label.text = "Пока ничего не сказано."
+		empty_label.text = Tr.t("Пока ничего не сказано.")
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		list.add_child(empty_label)
 	else:
@@ -594,7 +594,7 @@ func _show_log() -> void:
 			list.add_child(entry_box)
 
 	var close_btn := Button.new()
-	close_btn.text = "Закрыть"
+	close_btn.text = Tr.t("Закрыть")
 	close_btn.custom_minimum_size = Vector2(200, 50)
 	close_btn.theme_type_variation = &"Button20"
 	close_btn.pressed.connect(_close_log)

@@ -50,7 +50,7 @@ func _ready() -> void:
 	margin.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "Настройки"
+	title.text = Tr.t("Настройки")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label28"
 	vbox.add_child(title)
@@ -59,39 +59,39 @@ func _ready() -> void:
 	tabs.custom_minimum_size = Vector2(0, 300)
 	vbox.add_child(tabs)
 
-	var sound_tab := _add_tab(tabs, "Звук")
-	_master_slider = _add_slider_row(sound_tab, "Общая громкость", GameSettings.master_volume, GameSettings.set_master_volume)
-	_add_checkbox_row(sound_tab, "Выключить звук", GameSettings.master_muted, GameSettings.set_master_muted)
-	_music_slider = _add_slider_row(sound_tab, "Музыка", GameSettings.music_volume, GameSettings.set_music_volume)
-	_sfx_slider = _add_slider_row(sound_tab, "Звуковые эффекты", GameSettings.sfx_volume, GameSettings.set_sfx_volume)
-	_voice_slider = _add_slider_row(sound_tab, "Голоса богов", GameSettings.voice_volume, GameSettings.set_voice_volume)
+	var sound_tab := _add_tab(tabs, Tr.t("Звук"))
+	_master_slider = _add_slider_row(sound_tab, Tr.t("Общая громкость"), GameSettings.master_volume, GameSettings.set_master_volume)
+	_add_checkbox_row(sound_tab, Tr.t("Выключить звук"), GameSettings.master_muted, GameSettings.set_master_muted)
+	_music_slider = _add_slider_row(sound_tab, Tr.t("Музыка"), GameSettings.music_volume, GameSettings.set_music_volume)
+	_sfx_slider = _add_slider_row(sound_tab, Tr.t("Звуковые эффекты"), GameSettings.sfx_volume, GameSettings.set_sfx_volume)
+	_voice_slider = _add_slider_row(sound_tab, Tr.t("Голоса богов"), GameSettings.voice_volume, GameSettings.set_voice_volume)
 	_add_voice_line_frequency_row(sound_tab)
 
-	var video_tab := _add_tab(tabs, "Графика")
+	var video_tab := _add_tab(tabs, Tr.t("Графика"))
 	_window_size_row = _add_window_size_row(video_tab)
-	_add_checkbox_row(video_tab, "Полноэкранный режим", GameSettings.fullscreen, func(pressed: bool):
+	_add_checkbox_row(video_tab, Tr.t("Полноэкранный режим"), GameSettings.fullscreen, func(pressed: bool):
 		GameSettings.set_fullscreen(pressed)
 		_update_window_size_row_state()
 	)
-	_add_checkbox_row(video_tab, "Вертикальная синхронизация", GameSettings.vsync, GameSettings.set_vsync)
+	_add_checkbox_row(video_tab, Tr.t("Вертикальная синхронизация"), GameSettings.vsync, GameSettings.set_vsync)
 	_add_max_fps_row(video_tab)
 	_update_window_size_row_state()
 
-	var game_tab := _add_tab(tabs, "Игра")
+	var game_tab := _add_tab(tabs, Tr.t("Игра"))
 	_add_language_row(game_tab)
 	_add_battle_speed_row(game_tab)
-	_add_checkbox_row(game_tab, "Подтверждать сдачу боя", GameSettings.confirm_before_surrender, GameSettings.set_confirm_before_surrender)
-	_add_checkbox_row(game_tab, "Боевой лог развёрнут по умолчанию", GameSettings.combat_log_expanded_default, GameSettings.set_combat_log_expanded_default)
+	_add_checkbox_row(game_tab, Tr.t("Подтверждать сдачу боя"), GameSettings.confirm_before_surrender, GameSettings.set_confirm_before_surrender)
+	_add_checkbox_row(game_tab, Tr.t("Боевой лог развёрнут по умолчанию"), GameSettings.combat_log_expanded_default, GameSettings.set_combat_log_expanded_default)
 	# Глобальная настройка: её же выключает кнопка "Убрать подсказки" в справке (кнопка "?"),
 	# а здесь подсказки можно снова включить.
-	_add_checkbox_row(game_tab, "Показывать обучающие подсказки", GameSettings.tutorial_hints_enabled, GameSettings.set_tutorial_hints_enabled)
+	_add_checkbox_row(game_tab, Tr.t("Показывать обучающие подсказки"), GameSettings.tutorial_hints_enabled, GameSettings.set_tutorial_hints_enabled)
 
 	var buttons := HBoxContainer.new()
 	buttons.theme_type_variation = &"HBox12"
 	vbox.add_child(buttons)
 
 	var reset_btn := Button.new()
-	reset_btn.text = "По умолчанию"
+	reset_btn.text = Tr.t("По умолчанию")
 	reset_btn.custom_minimum_size = Vector2(0, 48)
 	reset_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reset_btn.theme_type_variation = &"Button20"
@@ -99,7 +99,7 @@ func _ready() -> void:
 	buttons.add_child(reset_btn)
 
 	var close_btn := Button.new()
-	close_btn.text = "Закрыть"
+	close_btn.text = Tr.t("Закрыть")
 	close_btn.custom_minimum_size = Vector2(0, 48)
 	close_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_btn.theme_type_variation = &"Button20"
@@ -211,7 +211,7 @@ func _add_battle_speed_row(vbox: VBoxContainer) -> void:
 	vbox.add_child(row)
 
 	var label := Label.new()
-	label.text = "Скорость боя"
+	label.text = Tr.t("Скорость боя")
 	label.custom_minimum_size = Vector2(200, 0)
 	row.add_child(label)
 
@@ -239,13 +239,13 @@ func _add_voice_line_frequency_row(vbox: VBoxContainer) -> void:
 	vbox.add_child(row)
 
 	var label := Label.new()
-	label.text = "Частота реплик"
+	label.text = Tr.t("Частота реплик")
 	label.custom_minimum_size = Vector2(200, 0)
 	row.add_child(label)
 
 	var option := OptionButton.new()
 	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var labels := ["Редко", "Обычно", "Часто"]
+	var labels := [Tr.t("Редко"), Tr.t("Обычно"), Tr.t("Часто")]
 	for i in range(labels.size()):
 		option.add_item(labels[i])
 	option.selected = GameSettings.voice_line_frequency
@@ -262,7 +262,7 @@ func _add_window_size_row(vbox: VBoxContainer) -> HBoxContainer:
 	vbox.add_child(row)
 
 	var label := Label.new()
-	label.text = "Размер окна"
+	label.text = Tr.t("Размер окна")
 	label.custom_minimum_size = Vector2(200, 0)
 	row.add_child(label)
 
@@ -295,7 +295,7 @@ func _add_max_fps_row(vbox: VBoxContainer) -> void:
 	vbox.add_child(row)
 
 	var label := Label.new()
-	label.text = "Лимит кадров"
+	label.text = Tr.t("Лимит кадров")
 	label.custom_minimum_size = Vector2(200, 0)
 	row.add_child(label)
 
@@ -304,7 +304,7 @@ func _add_max_fps_row(vbox: VBoxContainer) -> void:
 	var current_index := 0
 	for i in range(GameSettings.MAX_FPS_OPTIONS.size()):
 		var fps: int = GameSettings.MAX_FPS_OPTIONS[i]
-		option.add_item("Без ограничения" if fps == 0 else "%d FPS" % fps)
+		option.add_item(Tr.t("Без ограничения") if fps == 0 else "%d FPS" % fps)
 		if fps == GameSettings.max_fps:
 			current_index = i
 	option.selected = current_index
@@ -324,7 +324,7 @@ func _add_language_row(vbox: VBoxContainer) -> void:
 	vbox.add_child(row)
 
 	var label := Label.new()
-	label.text = "Язык"
+	label.text = Tr.t("Язык")
 	label.custom_minimum_size = Vector2(200, 0)
 	row.add_child(label)
 

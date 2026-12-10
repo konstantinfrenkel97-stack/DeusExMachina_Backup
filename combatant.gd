@@ -119,7 +119,7 @@ func _init(resource: CharacterResource):
 	source_resource_path = resource.resource_path
 	if source_resource_path == "":
 		source_resource_path = str(resource.get_meta(CampaignState.gods.SOURCE_PATH_META, ""))
-	unit_name = resource.unit_name
+	unit_name = Tr.t(resource.unit_name)
 	sprite_path = resource.sprite_path
 	face_sprite = resource.face_sprite
 	battle_sprite_scale_percent = resource.battle_sprite_scale_percent
@@ -355,16 +355,16 @@ func on_hit_by_attack() -> String:
 	match special_effect_type:
 		"draugr_raider":
 			crit_modifier += 0.05
-			active_effects.append({"stat": "crit", "value": 5, "duration": -1, "effect_id": "draugr_raider_luck", "source_ability": "Пассивка драугра"})
-			return "[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)" % [unit_name, int(crit_chance * 100)]
+			active_effects.append({"stat": "crit", "value": 5, "duration": -1, "effect_id": "draugr_raider_luck", "source_ability": Tr.t("Пассивка драугра")})
+			return Tr.t("[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)") % [unit_name, int(crit_chance * 100)]
 		"draugr_juggernaut":
 			armor_modifier += 5
-			active_effects.append({"stat": "armor", "value": 5, "duration": -1, "effect_id": "draugr_juggernaut_armor", "source_ability": "Пассивка драугра"})
-			return "[Драугр-джаггернаут] %s: +5 брони (итого %d%%)" % [unit_name, armor]
+			active_effects.append({"stat": "armor", "value": 5, "duration": -1, "effect_id": "draugr_juggernaut_armor", "source_ability": Tr.t("Пассивка драугра")})
+			return Tr.t("[Драугр-джаггернаут] %s: +5 брони (итого %d%%)") % [unit_name, armor]
 		"draugr_berserker":
 			damage_modifier_flat += 5
-			active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "draugr_berserker_damage", "source_ability": "Пассивка драугра"})
-			return "[Драугр-берсерк] %s: +5 атаки (итого %d)" % [unit_name, damage]
+			active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "draugr_berserker_damage", "source_ability": Tr.t("Пассивка драугра")})
+			return Tr.t("[Драугр-берсерк] %s: +5 атаки (итого %d)") % [unit_name, damage]
 	return ""
 
 func get_behind_position() -> int:
@@ -479,13 +479,13 @@ func wait_action(): has_waited_this_round = true
 
 func get_status_report() -> String:
 	return (
-		"Персонаж: %s\n" % unit_name +
-		"Здоровье: %d/%d\n" % [current_hp, max_hp] +
-		"Урон: %d\n" % damage +
-		"Броня: %d\n" % armor +
-		"Точность: %d\n" % accuracy +
-		"Уклонение: %d\n" % evasion +
-		"Крит: %d%%" % [crit_chance * 100]
+		Tr.t("Персонаж: %s\n") % unit_name +
+		Tr.t("Здоровье: %d/%d\n") % [current_hp, max_hp] +
+		Tr.t("Урон: %d\n") % damage +
+		Tr.t("Броня: %d\n") % armor +
+		Tr.t("Точность: %d\n") % accuracy +
+		Tr.t("Уклонение: %d\n") % evasion +
+		Tr.t("Крит: %d%%") % [crit_chance * 100]
 	)
 ## Запоминает эффекты, активные на начало хода юнита. Вызывается боевой сценой
 ## перед тем, как юнит получит возможность действовать (накладывать эффекты на себя).
@@ -597,8 +597,8 @@ func _sync_thor_berserk_display() -> void:
 	var bonus := get_thor_berserk_bonus()
 	if bonus <= 0:
 		return
-	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_ability": "Пассивка Тора", "dispellable": false, "display_only": true})
-	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_ability": "Пассивка Тора", "dispellable": false, "display_only": true})
+	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_ability": Tr.t("Пассивка Тора"), "dispellable": false, "display_only": true})
+	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_ability": Tr.t("Пассивка Тора"), "dispellable": false, "display_only": true})
 
 static func _effect_get(effect, key: String, default = null):
 	if effect is Dictionary:
@@ -611,10 +611,10 @@ func break_stance():
 	var broken_effect_type := active_stance.stance_effect_type if active_stance != null else ""
 	# «Неубиваемый» Кощея: броня и метка провокации действуют только пока активна стойка.
 	if broken_effect_type == "koschei_immortal":
-		_strip_effects_by_source("Неубиваемый")
+		_strip_effects_by_source(Tr.t("Неубиваемый"))
 	# «Грациозная осанка» единорога: броня и уклонение действуют только пока активна стойка.
 	elif broken_effect_type == "unicorn_grace":
-		_strip_effects_by_source("Грациозная осанка")
+		_strip_effects_by_source(Tr.t("Грациозная осанка"))
 	active_stance = null
 	if broken_effect_type != "":
 		stance_broken.emit(broken_effect_type)
@@ -663,7 +663,7 @@ func on_stun_applied() -> void:
 	stun_resist_turns = STUN_RESIST_TURNS
 
 func stun_resisted_text() -> String:
-	return "%s сопротивляется оглушению (шанс %d%%)." % [unit_name, stun_resist_chance]
+	return Tr.t("%s сопротивляется оглушению (шанс %d%%).") % [unit_name, stun_resist_chance]
 
 func check_stance_interruption(reason: String, new_pos: int = -1):
 	if active_stance == null: return

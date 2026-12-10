@@ -44,7 +44,7 @@ func get_large_unit_warnings() -> Array:
 	for i in range(4):
 		if slots[i] is CharacterResource and (slots[i] as CharacterResource).is_large:
 			if i + 1 >= 4:
-				warnings.append("Большой юнит на позиции %d не помещается (нужна соседняя)." % (i + 1))
+				warnings.append(Tr.t("Большой юнит на позиции %d не помещается (нужна соседняя).") % (i + 1))
 			elif slots[i + 1] != null:
-				warnings.append("Позиция %d занята большим юнитом — позицию %d оставьте пустой." % [i + 1, i + 2])
+				warnings.append(Tr.t("Позиция %d занята большим юнитом — позицию %d оставьте пустой.") % [i + 1, i + 2])
 	return warnings

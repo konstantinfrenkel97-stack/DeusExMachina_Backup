@@ -193,7 +193,7 @@ func _make_mission_hp_bar() -> ProgressBar:
 	bar.value = 1.0
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.tooltip_text = "Здоровье"
+	bar.tooltip_text = Tr.t("Здоровье")
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = Color(0.08, 0.08, 0.08, 0.95)
 	var fill := StyleBoxFlat.new()
@@ -209,7 +209,7 @@ func _make_mission_majesty_bar() -> ProgressBar:
 	bar.value = 0.0
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.tooltip_text = "Величие"
+	bar.tooltip_text = Tr.t("Величие")
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = Color(0.2, 0.2, 0.15, 0.6)
 	var fill := StyleBoxFlat.new()
@@ -253,7 +253,7 @@ func _load_scene(scene) -> void:
 	for child in choices_container.get_children():
 		child.queue_free()
 	if scene == null:
-		title_label.text = "Сцена не задана"
+		title_label.text = Tr.t("Сцена не задана")
 		body_label.text = ""
 		image_rect.visible = false
 		return
@@ -286,10 +286,10 @@ func _choice_display_text(choice) -> String:
 	if required_god != null:
 		var god_name: String = Localization.text_from(required_god, "unit_name_key", "unit_name", str(_res_prop(required_god, "unit_name", "")))
 		if god_name.strip_edges() != "":
-			notes.append("нужен %s" % god_name)
+			notes.append(Tr.t("нужен %s") % god_name)
 	var stat_check: StatCheck = _res_prop(choice, "stat_check", null) as StatCheck
 	if stat_check != null:
-		notes.append("проверка: %s %d%%" % [stat_check.display_stat(), _stat_check_success_percent(stat_check)])
+		notes.append(Tr.t("проверка: %s %d%%") % [stat_check.display_stat(), _stat_check_success_percent(stat_check)])
 	if notes.is_empty():
 		return base_text
 	return "%s (%s)" % [base_text, "; ".join(notes)]
@@ -336,12 +336,12 @@ func _apply_stat_check_icon_label(btn: Button, choice) -> void:
 	if icon == "":
 		return
 	var plain := btn.text
-	var word := "проверка: %s " % stat_check.display_stat()
+	var word := Tr.t("проверка: %s ") % stat_check.display_stat()
 	var at := plain.rfind(word)
 	if at < 0:
 		return
 	var esc := func(t: String) -> String: return t.replace("[", "[lb]")
-	var rich: String = esc.call(plain.substr(0, at)) + "проверка: " + icon + " " + esc.call(plain.substr(at + word.length()))
+	var rich: String = esc.call(plain.substr(0, at)) + Tr.t("проверка: ") + icon + " " + esc.call(plain.substr(at + word.length()))
 	var text_color: Color = btn.get_theme_color("font_disabled_color" if btn.disabled else "font_color")
 	var hover_color: Color = btn.get_theme_color("font_hover_color")
 	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color", "font_disabled_color", "font_outline_color"]:
@@ -359,7 +359,7 @@ func _apply_stat_check_icon_label(btn: Button, choice) -> void:
 	label.add_theme_color_override("default_color", text_color)
 	label.text = "[center]%s[/center]" % rich
 	btn.add_child(label)
-	btn.tooltip_text = "Проверка: %s" % stat_check.display_stat()
+	btn.tooltip_text = Tr.t("Проверка: %s") % stat_check.display_stat()
 	# Цвет текста при наведении — как у обычных кнопок выбора.
 	if not btn.disabled:
 		btn.mouse_entered.connect(func(): label.add_theme_color_override("default_color", hover_color))
@@ -415,7 +415,7 @@ func _present_outcome(outcome, choice) -> void:
 	var lines: Array[String] = []
 	var stat_check = _res_prop(choice, "stat_check", null)
 	if stat_check != null:
-		lines.append("[b]Проверка: %s[/b]" % stat_check.display_stat())
+		lines.append(Tr.t("[b]Проверка: %s[/b]") % stat_check.display_stat())
 	var result_text: String = Localization.text_from(outcome, "result_text_key", "result_text", str(_res_prop(outcome, "result_text", "")))
 	if result_text != "":
 		lines.append(result_text)
@@ -431,7 +431,7 @@ func _present_outcome(outcome, choice) -> void:
 	if not summary.is_empty():
 		choices_container.add_child(_build_outcome_summary_row(summary))
 	var cont := Button.new()
-	cont.text = "Продолжить"
+	cont.text = Tr.t("Продолжить")
 	cont.custom_minimum_size = Vector2(0, 54)
 	cont.theme_type_variation = &"Button20"
 	cont.pressed.connect(_apply_outcome_effects.bind(outcome))
@@ -462,49 +462,49 @@ func _outcome_summary_entries(outcome) -> Array[Dictionary]:
 	var S := MissionEffect.STAT_ICONS
 	var fantasy_delta: int = int(_res_prop(outcome, "fantasy_delta", 0))
 	if fantasy_delta != 0:
-		out.append({"icon": S.fantasy, "text": "%s фантазии в следующем бою" % MissionEffect.signed(fantasy_delta)})
+		out.append({"icon": S.fantasy, "text": Tr.t("%s фантазии в следующем бою") % MissionEffect.signed(fantasy_delta)})
 	var thoughts_delta: int = int(_res_prop(outcome, "thoughts_delta", 0))
 	if thoughts_delta != 0:
 		var thoughts := load(CampaignState.THOUGHTS_PATH) as Resource
-		out.append({"icon": _reward_icon_from_resource(thoughts), "text": "%s мыслей" % MissionEffect.signed(thoughts_delta)})
+		out.append({"icon": _reward_icon_from_resource(thoughts), "text": Tr.t("%s мыслей") % MissionEffect.signed(thoughts_delta)})
 	var forgetting: float = float(_res_prop(outcome, "hero_forgetting_delta", 0.0))
 	if forgetting != 0.0:
-		out.append({"icon": null, "text": "Забвение отряда %s%s" % ["+" if forgetting > 0 else "", str(snappedf(forgetting, 0.01))]})
+		out.append({"icon": null, "text": Tr.t("Забвение отряда %s%s") % ["+" if forgetting > 0 else "", str(snappedf(forgetting, 0.01))]})
 	if bool(_res_prop(outcome, "rum_spell_whole_team_next_battle", false)):
-		out.append({"icon": null, "text": "«Ром» действует на весь отряд в следующем бою"})
+		out.append({"icon": null, "text": Tr.t("«Ром» действует на весь отряд в следующем бою")})
 	var max_fantasy: int = int(_res_prop(outcome, "max_fantasy_bonus_delta", 0))
 	if max_fantasy != 0:
-		out.append({"icon": S.fantasy, "text": "%s к максимуму фантазии" % MissionEffect.signed(max_fantasy)})
+		out.append({"icon": S.fantasy, "text": Tr.t("%s к максимуму фантазии") % MissionEffect.signed(max_fantasy)})
 	var perm_debuff_unit: String = str(_res_prop(outcome, "permanent_enemy_debuff_unit_name", ""))
 	var perm_debuff_accuracy: int = int(_res_prop(outcome, "permanent_enemy_debuff_accuracy", 0))
 	if perm_debuff_unit != "" and perm_debuff_accuracy != 0:
-		out.append({"icon": S.accuracy, "text": "%s — %s навсегда" % [MissionEffect.signed(perm_debuff_accuracy), perm_debuff_unit]})
+		out.append({"icon": S.accuracy, "text": Tr.t("%s — %s навсегда") % [MissionEffect.signed(perm_debuff_accuracy), perm_debuff_unit]})
 	var perm_crit_target = _res_prop(outcome, "permanent_god_crit_bonus_target", null)
 	var perm_crit_amount: float = float(_res_prop(outcome, "permanent_god_crit_bonus_amount", 0.0))
 	if perm_crit_target != null and perm_crit_amount != 0.0:
-		out.append({"icon": S.luck, "text": "%s крит. — %s навсегда" % [_signed_number(perm_crit_amount), _god_name_of(perm_crit_target)]})
+		out.append({"icon": S.luck, "text": Tr.t("%s крит. — %s навсегда") % [_signed_number(perm_crit_amount), _god_name_of(perm_crit_target)]})
 	var perm_hp_target = _res_prop(outcome, "permanent_god_max_hp_bonus_target", null)
 	var perm_hp_amount: int = int(_res_prop(outcome, "permanent_god_max_hp_bonus_amount", 0))
 	if perm_hp_target != null and perm_hp_amount != 0:
-		out.append({"icon": S.health, "text": "%s к макс. здоровью — %s навсегда" % [MissionEffect.signed(perm_hp_amount), _god_name_of(perm_hp_target)]})
+		out.append({"icon": S.health, "text": Tr.t("%s к макс. здоровью — %s навсегда") % [MissionEffect.signed(perm_hp_amount), _god_name_of(perm_hp_target)]})
 	var ha_crit: float = float(_res_prop(outcome, "highest_armor_hero_permanent_crit_bonus", 0.0))
 	if ha_crit != 0.0:
-		out.append({"icon": S.luck, "text": "%s крит. — бог с наибольшей бронёй, навсегда" % _signed_number(ha_crit)})
+		out.append({"icon": S.luck, "text": Tr.t("%s крит. — бог с наибольшей бронёй, навсегда") % _signed_number(ha_crit)})
 	var ha_hp: int = int(_res_prop(outcome, "highest_armor_hero_hp_percent_delta", 0))
 	if ha_hp != 0:
-		out.append({"icon": S.health, "text": "%s%% здоровья — бог с наибольшей бронёй" % MissionEffect.signed(ha_hp)})
+		out.append({"icon": S.health, "text": Tr.t("%s%% здоровья — бог с наибольшей бронёй") % MissionEffect.signed(ha_hp)})
 	var regen: int = int(_res_prop(outcome, "mission_fantasy_regen_per_turn_bonus", 0))
 	if regen != 0:
-		out.append({"icon": S.fantasy, "text": "%s фантазии за ход до конца миссии" % MissionEffect.signed(regen)})
+		out.append({"icon": S.fantasy, "text": Tr.t("%s фантазии за ход до конца миссии") % MissionEffect.signed(regen)})
 	var check_delta: int = int(_res_prop(outcome, "next_check_difficulty_delta", 0))
 	if check_delta != 0:
-		out.append({"icon": null, "text": "Следующая проверка %s на %d%%" % ["сложнее" if check_delta > 0 else "легче", absi(check_delta)]})
+		out.append({"icon": null, "text": Tr.t("Следующая проверка %s на %d%%") % [Tr.t("сложнее") if check_delta > 0 else Tr.t("легче"), absi(check_delta)]})
 	var nemesis_location: String = str(_res_prop(outcome, "nemesis_buff_location_id", "")).strip_edges()
 	if nemesis_location != "":
-		var who := "весь отряд" if bool(_res_prop(outcome, "nemesis_buff_all_heroes", false)) else _god_name_of(_res_prop(outcome, "nemesis_buff_god", null))
+		var who := Tr.t("весь отряд") if bool(_res_prop(outcome, "nemesis_buff_all_heroes", false)) else _god_name_of(_res_prop(outcome, "nemesis_buff_god", null))
 		var nm: int = int(_res_prop(outcome, "nemesis_buff_majesty", 0))
 		if nm != 0:
-			out.append({"icon": S.glory, "text": "%s величия — %s в бою с Немезисом" % [MissionEffect.signed(nm), who]})
+			out.append({"icon": S.glory, "text": Tr.t("%s величия — %s в бою с Немезисом") % [MissionEffect.signed(nm), who]})
 		var stats: Array = []
 		var main_stat = _res_prop(outcome, "nemesis_buff_stat", null)
 		if main_stat != null: stats.append(main_stat)
@@ -512,17 +512,17 @@ func _outcome_summary_entries(outcome) -> Array[Dictionary]:
 		for st in stats:
 			if st is BuffEntry:
 				var d := MissionEffect.describe_buff(st)
-				out.append({"icon": d.icon, "text": "%s — %s в бою с Немезисом" % [d.text, who]})
+				out.append({"icon": d.icon, "text": Tr.t("%s — %s в бою с Немезисом") % [d.text, who]})
 		for eb in _array_prop(outcome, "nemesis_enemy_buffs"):
 			if eb is BuffEntry and eb.value != 0:
 				var d2 := MissionEffect.describe_buff(eb)
-				out.append({"icon": d2.icon, "text": "%s — Немезис" % d2.text})
+				out.append({"icon": d2.icon, "text": Tr.t("%s — Немезис") % d2.text})
 		var nhp: int = int(_res_prop(outcome, "nemesis_enemy_hp_percent", 0))
 		if nhp != 0:
-			out.append({"icon": S.health, "text": "%s%% здоровья Немезиса" % MissionEffect.signed(nhp)})
+			out.append({"icon": S.health, "text": Tr.t("%s%% здоровья Немезиса") % MissionEffect.signed(nhp)})
 		var ohp: int = int(_res_prop(outcome, "nemesis_others_hp_percent", 0))
 		if ohp != 0:
-			out.append({"icon": S.health, "text": "%s%% здоровья его свиты" % MissionEffect.signed(ohp)})
+			out.append({"icon": S.health, "text": Tr.t("%s%% здоровья его свиты") % MissionEffect.signed(ohp)})
 	for effect in _array_prop(outcome, "effects"):
 		if effect is MissionEffect:
 			for d in effect.describe():
@@ -533,11 +533,11 @@ func _outcome_summary_entries(outcome) -> Array[Dictionary]:
 func _amount_with_unit(res: Resource, amount: int) -> String:
 	if res != null and res.resource_path == CampaignState.THOUGHTS_PATH:
 		var n := absi(amount) % 100
-		var word := "мыслей"
+		var word := Tr.t("мыслей")
 		if n < 11 or n > 14:
 			match n % 10:
-				1: word = "мысль"
-				2, 3, 4: word = "мысли"
+				1: word = Tr.t("мысль")
+				2, 3, 4: word = Tr.t("мысли")
 		return "%d %s" % [amount, word]
 	return "%s ×%d" % [_reward_display_name(res), amount]
 
@@ -548,7 +548,7 @@ func _signed_number(v: float) -> String:
 func _god_name_of(god) -> String:
 	if god is CharacterResource:
 		return (god as CharacterResource).get_display_name()
-	return "бог"
+	return Tr.t("бог")
 
 ## Нижняя строка исхода: «Получено / Последствия» — плашки «иконка + текст», при
 ## наведении на награду (иконку или название) — подсказка с её эффектами и бонусами.
@@ -985,7 +985,7 @@ func _show_mission_result_banner(victory: bool) -> void:
 	col.add_child(img)
 
 	var hint := Label.new()
-	hint.text = "Нажмите, чтобы продолжить"
+	hint.text = Tr.t("Нажмите, чтобы продолжить")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.theme_type_variation = &"Label22"
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1041,7 +1041,7 @@ func _show_mission_stats_summary() -> void:
 	margin.add_child(root)
 
 	var title := Label.new()
-	title.text = "Статистика миссии"
+	title.text = Tr.t("Статистика миссии")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label34"
 	root.add_child(title)
@@ -1058,7 +1058,7 @@ func _show_mission_stats_summary() -> void:
 	_populate_mission_stats_summary(content)
 
 	var ok_button := Button.new()
-	ok_button.text = "Далее"
+	ok_button.text = Tr.t("Далее")
 	ok_button.custom_minimum_size = Vector2(0, 58)
 	ok_button.theme_type_variation = &"Button24"
 	ok_button.pressed.connect(_on_mission_stats_continue_pressed)
@@ -1078,7 +1078,7 @@ func _populate_mission_stats_summary(content: VBoxContainer) -> void:
 			hero_paths.append(clean_path)
 	if hero_paths.is_empty():
 		var empty_label := Label.new()
-		empty_label.text = "Нет данных"
+		empty_label.text = Tr.t("Нет данных")
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_label.theme_type_variation = &"Label24"
 		content.add_child(empty_label)
@@ -1127,12 +1127,12 @@ func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, 
 	name_label.theme_type_variation = &"Label20"
 	bars_col.add_child(name_label)
 
-	_add_stat_bar(bars_col, "Урон нанесён", dealt, max_dealt, Color(0.95, 0.72, 0.15))
-	_add_stat_bar(bars_col, "Урон получен", taken, max_taken, Color(0.85, 0.25, 0.2))
-	_add_stat_bar(bars_col, "Исцелено", healed, max_healed, Color(0.3, 0.8, 0.35))
+	_add_stat_bar(bars_col, Tr.t("Урон нанесён"), dealt, max_dealt, Color(0.95, 0.72, 0.15))
+	_add_stat_bar(bars_col, Tr.t("Урон получен"), taken, max_taken, Color(0.85, 0.25, 0.2))
+	_add_stat_bar(bars_col, Tr.t("Исцелено"), healed, max_healed, Color(0.3, 0.8, 0.35))
 	if forgetting_gained > 0.0:
 		var forgetting_label := Label.new()
-		forgetting_label.text = "Забвение: +%s" % _format_forgetting_amount(forgetting_gained)
+		forgetting_label.text = Tr.t("Забвение: +%s") % _format_forgetting_amount(forgetting_gained)
 		forgetting_label.theme_type_variation = &"Label14"
 		forgetting_label.add_theme_color_override("font_color", Color(0.85, 0.55, 0.55))
 		bars_col.add_child(forgetting_label)
@@ -1219,7 +1219,7 @@ func _show_mission_reward_summary() -> void:
 	margin.add_child(root)
 
 	var title := Label.new()
-	title.text = "Награды миссии"
+	title.text = Tr.t("Награды миссии")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label34"
 	root.add_child(title)
@@ -1236,7 +1236,7 @@ func _show_mission_reward_summary() -> void:
 	_populate_reward_summary(content)
 
 	var ok_button := Button.new()
-	ok_button.text = "Продолжить"
+	ok_button.text = Tr.t("Продолжить")
 	ok_button.custom_minimum_size = Vector2(0, 58)
 	ok_button.theme_type_variation = &"Button24"
 	ok_button.pressed.connect(_on_mission_reward_continue_pressed)
@@ -1277,7 +1277,7 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 				god_paths.append(resource_path)
 	if currency_totals.is_empty() and item_paths.is_empty() and god_paths.is_empty() and titled.is_empty():
 		var empty_label := Label.new()
-		empty_label.text = "Наград нет"
+		empty_label.text = Tr.t("Наград нет")
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_label.theme_type_variation = &"Label24"
 		content.add_child(empty_label)
@@ -1351,7 +1351,7 @@ func _reward_icon_bbcode(resource: Resource) -> String:
 
 func _reward_display_name(resource: Resource) -> String:
 	if resource == null:
-		return "Награда"
+		return Tr.t("Награда")
 	for prop in ["name", "item_name", "unit_name", "display_name"]:
 		var value: String = str(_res_prop(resource, prop, "")).strip_edges()
 		if value != "":
@@ -1359,7 +1359,7 @@ func _reward_display_name(resource: Resource) -> String:
 	var path := resource.resource_path
 	if path != "":
 		return path.get_file().get_basename()
-	return "Награда"
+	return Tr.t("Награда")
 
 func _reward_tooltip(resource: Resource) -> String:
 	if resource == null:

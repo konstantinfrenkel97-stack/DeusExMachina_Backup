@@ -46,7 +46,7 @@ static func _show_step(parent: Node, steps: Array, index: int, final_button_text
 	var step = steps[index]
 	var text: String = step if step is String else str(step.get("text", ""))
 	var is_last: bool = index == steps.size() - 1
-	var button_text: String = final_button_text if is_last else "Далее"
+	var button_text: String = final_button_text if is_last else Tr.t("Далее")
 	if step is Dictionary and step.has("button_text"):
 		button_text = str(step["button_text"])
 	var hint := present(parent, text, button_text)
@@ -104,7 +104,7 @@ func _build(text: String, button_text: String) -> void:
 	vb.add_child(btn)
 
 	var disable_btn := Button.new()
-	disable_btn.text = "Отключить обучение"
+	disable_btn.text = Tr.t("Отключить обучение")
 	disable_btn.flat = true
 	disable_btn.focus_mode = Control.FOCUS_NONE
 	disable_btn.theme_type_variation = &"Button13"
@@ -139,8 +139,8 @@ func _on_confirm_pressed() -> void:
 ## (см. запрос пользователя): маленький доп.-оверлей поверх этой же подсказки,
 ## в том же CanvasLayer (рисуется поверх неё, т.к. добавлен позже).
 func _on_disable_pressed() -> void:
-	var dlg := ConfirmDialog.create("Точно отключить обучение? Больше подсказки показываться не будут.", {
-		"confirm_text": "Да, отключить", "panel_width": 440.0, "panel_style": _panel_style(),
+	var dlg := ConfirmDialog.create(Tr.t("Точно отключить обучение? Больше подсказки показываться не будут."), {
+		"confirm_text": Tr.t("Да, отключить"), "panel_width": 440.0, "panel_style": _panel_style(),
 		"message_variation": &"Label17", "message_color": CampaignTheme.ACCENT})
 	dlg.confirmed.connect(_on_disable_confirmed)
 	add_child(dlg)

@@ -63,25 +63,25 @@ func _show_library_read_window() -> void:
 	var vb := _build_library_overlay(CampaignScreen.ROOM_PANEL_SIZE)
 
 	var title := Label.new()
-	title.text = "Бесконечная библиотека"
+	title.text = Tr.t("Бесконечная библиотека")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
-		{"text": "Читать книги", "callback": _show_library_read_window},
-		{"text": "Осмыслять сюжет", "callback": _show_library_spell_upgrade_window},
+		{"text": Tr.t("Читать книги"), "callback": _show_library_read_window},
+		{"text": Tr.t("Осмыслять сюжет"), "callback": _show_library_spell_upgrade_window},
 	], 0)
 
 	var desc := Label.new()
-	desc.text = "Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда." % CampaignState.spells.LIBRARY_READ_FANTASY_BONUS
+	desc.text = Tr.t("Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда.") % CampaignState.spells.LIBRARY_READ_FANTASY_BONUS
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.theme_type_variation = &"Label15"
 	vb.add_child(desc)
 
 	var progress := Label.new()
-	progress.text = "Уже прочитано: +%d к максимальной фантазии" % CampaignState.library_max_fantasy_bonus
+	progress.text = Tr.t("Уже прочитано: +%d к максимальной фантазии") % CampaignState.library_max_fantasy_bonus
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress.theme_type_variation = &"Label14"
 	progress.add_theme_color_override("font_color", Color(0.75, 0.82, 0.95))
@@ -92,7 +92,7 @@ func _show_library_read_window() -> void:
 	var can_afford := thoughts_amount >= cost
 
 	var cost_label := Label.new()
-	cost_label.text = "Стоимость: %d мыслей (есть: %d)" % [cost, thoughts_amount]
+	cost_label.text = Tr.t("Стоимость: %d мыслей (есть: %d)") % [cost, thoughts_amount]
 	cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cost_label.theme_type_variation = &"Label15"
 	if not can_afford:
@@ -100,12 +100,12 @@ func _show_library_read_window() -> void:
 	vb.add_child(cost_label)
 
 	var read_btn := Button.new()
-	read_btn.text = "Читать (%d мыслей)" % cost
+	read_btn.text = Tr.t("Читать (%d мыслей)") % cost
 	read_btn.custom_minimum_size = Vector2(0, 50)
 	read_btn.theme_type_variation = &"Button18"
 	read_btn.disabled = not can_afford
 	if not can_afford:
-		read_btn.tooltip_text = "Недостаточно мыслей"
+		read_btn.tooltip_text = Tr.t("Недостаточно мыслей")
 	read_btn.pressed.connect(_do_read_library_books)
 	vb.add_child(read_btn)
 
@@ -115,8 +115,8 @@ func _do_read_library_books() -> void:
 		return
 	_screen._roster._refresh_currencies()
 	_show_library_result(
-		"Ещё один том прочитан!",
-		"Максимальная фантазия увеличена на %d (итого: +%d)." % [CampaignState.spells.LIBRARY_READ_FANTASY_BONUS, CampaignState.library_max_fantasy_bonus]
+		Tr.t("Ещё один том прочитан!"),
+		Tr.t("Максимальная фантазия увеличена на %d (итого: +%d).") % [CampaignState.spells.LIBRARY_READ_FANTASY_BONUS, CampaignState.library_max_fantasy_bonus]
 	)
 
 ## Возвращает пути ко всем заклинаниям (для карточек улучшения) — сканирует res://Spells
@@ -141,18 +141,18 @@ func _show_library_spell_upgrade_window() -> void:
 	var vb := _build_library_overlay(CampaignScreen.ROOM_PANEL_SIZE)
 
 	var title := Label.new()
-	title.text = "Бесконечная библиотека"
+	title.text = Tr.t("Бесконечная библиотека")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label24"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
-		{"text": "Читать книги", "callback": _show_library_read_window},
-		{"text": "Осмыслять сюжет", "callback": _show_library_spell_upgrade_window},
+		{"text": Tr.t("Читать книги"), "callback": _show_library_read_window},
+		{"text": Tr.t("Осмыслять сюжет"), "callback": _show_library_spell_upgrade_window},
 	], 1)
 
 	var desc := Label.new()
-	desc.text = "Выберите заклинание, чтобы посмотреть, каким оно станет после улучшения."
+	desc.text = Tr.t("Выберите заклинание, чтобы посмотреть, каким оно станет после улучшения.")
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.theme_type_variation = &"Label14"
@@ -177,8 +177,8 @@ func _show_library_spell_upgrade_window() -> void:
 		card.custom_minimum_size = Vector2(150, 130)
 		card.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.theme_type_variation = &"Button15"
-		var level_text := "\n(ур. %d/2)" % level if level > 0 else ""
-		card.text = "%s%s" % [spell.spell_name, level_text]
+		var level_text := Tr.t("\n(ур. %d/2)") % level if level > 0 else ""
+		card.text = "%s%s" % [Tr.t(spell.spell_name), level_text]
 		var icon_tex := spell.get_icon_texture()
 		if icon_tex != null:
 			card.icon = icon_tex
@@ -237,7 +237,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 	var vb := _build_spell_detail_overlay(CampaignScreen.ROOM_PANEL_SIZE)
 
 	var title := Label.new()
-	title.text = spell.spell_name
+	title.text = Tr.t(spell.spell_name)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label26"
 	vb.add_child(title)
@@ -247,7 +247,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 
 	if not can_upgrade:
 		var maxed_label := Label.new()
-		maxed_label.text = "Заклинание улучшено до максимума (уровень 2/2)."
+		maxed_label.text = Tr.t("Заклинание улучшено до максимума (уровень 2/2).")
 		maxed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		maxed_label.theme_type_variation = &"Label16"
 		vb.add_child(maxed_label)
@@ -261,7 +261,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		compare_row.theme_type_variation = &"HBox24"
 		vb.add_child(compare_row)
 
-		var left_panel := _make_spell_stage_panel("Сейчас (ур. %d)" % current_level, spell, current_display)
+		var left_panel := _make_spell_stage_panel(Tr.t("Сейчас (ур. %d)") % current_level, spell, current_display)
 		left_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		left_panel.size_flags_stretch_ratio = 1.0
 		left_panel.custom_minimum_size = Vector2(320, 220)
@@ -282,14 +282,14 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		var essence_path: String = str(cost["essence_path"])
 		var thoughts_amount := CampaignState.currencies.get_currency_amount(CampaignState.THOUGHTS_PATH)
 		var cost_label := Label.new()
-		var cost_text := "%d мыслей" % thoughts_cost
+		var cost_text := Tr.t("%d мыслей") % thoughts_cost
 		if next_level == 2:
 			if essence_path != "":
 				var essence_res := load(essence_path) as ItemResource
-				var essence_name := essence_res.item_name if essence_res != null else "эссенция"
+				var essence_name := essence_res.item_name if essence_res != null else Tr.t("эссенция")
 				cost_text += " + 1 (%s)" % essence_name
 			else:
-				cost_text += " + 1 эссенция (нет в наличии)"
+				cost_text += Tr.t(" + 1 эссенция (нет в наличии)")
 		cost_label.text = cost_text
 		cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cost_label.theme_type_variation = &"Label15"
@@ -299,7 +299,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		arrow_col.add_child(cost_label)
 		compare_row.add_child(arrow_col)
 
-		var right_panel := _make_spell_stage_panel("Станет (ур. %d)" % next_level, spell, next_display)
+		var right_panel := _make_spell_stage_panel(Tr.t("Станет (ур. %d)") % next_level, spell, next_display)
 		right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		right_panel.size_flags_stretch_ratio = 1.0
 		right_panel.custom_minimum_size = Vector2(320, 220)
@@ -310,17 +310,17 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		vb.add_child(upgrade_row)
 
 		var upgrade_btn := Button.new()
-		upgrade_btn.text = "Улучшить"
+		upgrade_btn.text = Tr.t("Улучшить")
 		upgrade_btn.custom_minimum_size = Vector2(220, 48)
 		upgrade_btn.theme_type_variation = &"Button18"
 		upgrade_btn.disabled = not affordable
 		if not affordable:
-			upgrade_btn.tooltip_text = "Недостаточно ресурсов для улучшения"
+			upgrade_btn.tooltip_text = Tr.t("Недостаточно ресурсов для улучшения")
 		upgrade_btn.pressed.connect(_do_upgrade_spell.bind(path))
 		upgrade_row.add_child(upgrade_btn)
 
 	var back_btn := Button.new()
-	back_btn.text = "← Назад"
+	back_btn.text = Tr.t("← Назад")
 	back_btn.custom_minimum_size = Vector2(0, 36)
 	back_btn.theme_type_variation = &"Button14"
 	back_btn.pressed.connect(_show_library_spell_upgrade_window)
@@ -351,13 +351,13 @@ func _make_spell_stage_panel(stage_title: String, spell: SpellResource, display:
 		inner.add_child(icon)
 
 	var name_label := Label.new()
-	name_label.text = spell.spell_name
+	name_label.text = Tr.t(spell.spell_name)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.theme_type_variation = &"Label18"
 	inner.add_child(name_label)
 
 	var cost_label := Label.new()
-	cost_label.text = "Стоимость: %d фантазии" % int(display["cost"])
+	cost_label.text = Tr.t("Стоимость: %d фантазии") % int(display["cost"])
 	cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cost_label.theme_type_variation = &"Label14"
 	inner.add_child(cost_label)
@@ -377,11 +377,11 @@ func _do_upgrade_spell(path: String) -> void:
 		return
 	_screen._roster._refresh_currencies()
 	var spell := load(path) as SpellResource
-	var spell_name := spell.spell_name if spell != null else "Заклинание"
+	var spell_name := Tr.t(spell.spell_name) if spell != null else Tr.t("Заклинание")
 	var new_level := CampaignState.spells.get_spell_upgrade_level(path)
 	_show_library_result(
-		"Сюжет осмыслен!",
-		"«%s» улучшено до уровня %d." % [spell_name, new_level]
+		Tr.t("Сюжет осмыслен!"),
+		Tr.t("«%s» улучшено до уровня %d.") % [spell_name, new_level]
 	)
 
 func _show_library_result(title_text: String, message: String) -> void:
@@ -401,7 +401,7 @@ func _show_library_result(title_text: String, message: String) -> void:
 	vb.add_child(msg)
 
 	var close_btn := Button.new()
-	close_btn.text = "Закрыть"
+	close_btn.text = Tr.t("Закрыть")
 	close_btn.custom_minimum_size = Vector2(0, 48)
 	close_btn.theme_type_variation = &"Button18"
 	close_btn.pressed.connect(_close_library_window)

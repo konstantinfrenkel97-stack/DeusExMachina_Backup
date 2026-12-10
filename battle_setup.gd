@@ -49,10 +49,10 @@ static func apply_location_to_combat_manager(location_id: String) -> bool:
 	if location_id.strip_edges() == "":
 		return false
 	if location_id == "book":
-		CombatManager.selected_location_name = "Книга"
-		CombatManager.selected_location_description = "Без описания"
+		CombatManager.selected_location_name = Tr.t("Книга")
+		CombatManager.selected_location_description = Tr.t("Без описания")
 		CombatManager.selected_location_id = "book"
-		CombatManager.selected_location_category = "Особое"
+		CombatManager.selected_location_category = Tr.t("Особое")
 		CombatManager.selected_background = "res://Background/Book_background.png"
 		CombatManager.selected_fog_background = ""
 		return true
@@ -204,7 +204,7 @@ func _build_ui() -> void:
 	_add_solid_screen_background()
 	_add_screen_background()
 	var back_button := Button.new()
-	back_button.text = "Назад"
+	back_button.text = Tr.t("Назад")
 	back_button.position = Vector2(42, 4)
 	back_button.size = Vector2(150, 38)
 	_apply_setup_button_style(back_button)
@@ -222,7 +222,7 @@ func _build_ui() -> void:
 	_build_slots()
 	_build_picker_panels()
 	_start_button = Button.new()
-	_start_button.text = "В БОЙ!"
+	_start_button.text = Tr.t("В БОЙ!")
 	_start_button.position = Vector2(1054, 4)
 	_start_button.size = Vector2(170, 38)
 	_apply_setup_button_style(_start_button)
@@ -557,7 +557,7 @@ func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
 		# если бог погиб В БОЮ, но забвение не добило до предела, он воскрешён с полным HP и
 		# просто выбыл из ОСТАВШИХСЯ боёв этой миссии (см. battle_scene.gd::_apply_death_fading()) —
 		# вернётся уже со следующей миссии, так что ярлык не должен пугать игрока навсегда.
-		var status_word: String = "Погиб" if CampaignState.gods.is_god_dead(dead_path) else "Выбыл до конца миссии"
+		var status_word: String = Tr.t("Погиб") if CampaignState.gods.is_god_dead(dead_path) else Tr.t("Выбыл до конца миссии")
 		label.text = "%s: %s" % [status_word, _get_name_from_resource(dead_path, "???")]
 		button.disabled = true
 		return
@@ -669,11 +669,11 @@ func _build_character_info_text(res: CharacterResource) -> String:
 	var lines: Array[String] = []
 	lines.append("[b]%s[/b]" % res.get_display_name())
 	lines.append("HP: %d" % res.max_hp)
-	lines.append("Урон: %d | Броня: %d" % [res.damage, res.armor])
-	lines.append("Иниц.: %d | Точн.: %d%%" % [res.initiative, res.accuracy])
-	lines.append("Уклон.: %d%% | Удача: %d%%" % [res.evasion, int(round(res.crit_chance * 100.0))])
+	lines.append(Tr.t("Урон: %d | Броня: %d") % [res.damage, res.armor])
+	lines.append(Tr.t("Иниц.: %d | Точн.: %d%%") % [res.initiative, res.accuracy])
+	lines.append(Tr.t("Уклон.: %d%% | Удача: %d%%") % [res.evasion, int(round(res.crit_chance * 100.0))])
 	if res.special_effect_type.strip_edges() != "":
-		lines.append("Пассивка: %s" % res.special_effect_type)
+		lines.append(Tr.t("Пассивка: %s") % res.special_effect_type)
 	var ability_names: Array[String] = []
 	for ability in res.active_abilities:
 		if ability != null:
@@ -686,7 +686,7 @@ func _build_character_info_text(res: CharacterResource) -> String:
 			if i > 0:
 				ability_text += ", "
 			ability_text += ability_names[i]
-		lines.append("Способности: " + ability_text)
+		lines.append(Tr.t("Способности: ") + ability_text)
 	return "\n".join(lines)
 func _get_name_from_resource(path: String, default_name: String) -> String:
 	if path == "":

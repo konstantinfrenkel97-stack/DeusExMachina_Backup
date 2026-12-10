@@ -90,14 +90,14 @@ func _show_creation_window() -> void:
 	margin.add_child(main_vb)
 
 	var title := Label.new()
-	title.text = "Сад творения"
+	title.text = Tr.t("Сад творения")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label26"
 	main_vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(main_vb, [
-		{"text": "Бог", "callback": _show_creation_window},
-		{"text": "Артефакт", "id": CampaignTabs.TAB_ARTIFACT, "callback": _screen._artifacts._show_artifact_type_window},
+		{"text": Tr.t("Бог"), "callback": _show_creation_window},
+		{"text": Tr.t("Артефакт"), "id": CampaignTabs.TAB_ARTIFACT, "callback": _screen._artifacts._show_artifact_type_window},
 	], 0)
 
 	var row := HBoxContainer.new()
@@ -106,7 +106,7 @@ func _show_creation_window() -> void:
 	main_vb.add_child(row)
 
 	var hint := Label.new()
-	hint.text = "Нажмите на квадрат, чтобы выбрать эссенцию"
+	hint.text = Tr.t("Нажмите на квадрат, чтобы выбрать эссенцию")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.theme_type_variation = &"Label16"
 	main_vb.add_child(hint)
@@ -175,7 +175,7 @@ func _show_creation_window() -> void:
 	_screen._creation_name_label.theme_type_variation = &"Label22"
 	right_col.add_child(_screen._creation_name_label)
 	_screen._creation_create_btn = Button.new()
-	_screen._creation_create_btn.text = "Создать"
+	_screen._creation_create_btn.text = Tr.t("Создать")
 	_screen._creation_create_btn.custom_minimum_size = Vector2(200, 50)
 	_screen._creation_create_btn.theme_type_variation = &"Button20"
 	_screen._creation_create_btn.disabled = true
@@ -217,7 +217,7 @@ func _build_creation_popup() -> void:
 		var res = load(CampaignScreen.CREATION_ESSENCES[ename])
 		var btn := Button.new()
 		btn.custom_minimum_size = essence_btn_size
-		btn.tooltip_text = "%s — количество: %d" % [CampaignScreen.essence_display_name(ename), CampaignState.currencies.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
+		btn.tooltip_text = Tr.t("%s — количество: %d") % [CampaignScreen.essence_display_name(ename), CampaignState.currencies.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
 		_screen._apply_essence_button_style(btn)
 		if res != null and res.icon != null:
 			btn.icon = res.icon
@@ -304,15 +304,15 @@ func _update_creation_view() -> void:
 func _apply_create_button_state(god_path: String) -> void:
 	if god_path == "":
 		_screen._creation_create_btn.disabled = true
-		_screen._creation_create_btn.tooltip_text = "Выберите две эссенции"
+		_screen._creation_create_btn.tooltip_text = Tr.t("Выберите две эссенции")
 		return
 	if CampaignState.available_gods.has(god_path):
 		_screen._creation_create_btn.disabled = true
-		_screen._creation_create_btn.tooltip_text = "Вы уже сотворили этого бога"
+		_screen._creation_create_btn.tooltip_text = Tr.t("Вы уже сотворили этого бога")
 		return
 	if not _has_enough_essences():
 		_screen._creation_create_btn.disabled = true
-		_screen._creation_create_btn.tooltip_text = "Недостаточно эссенций"
+		_screen._creation_create_btn.tooltip_text = Tr.t("Недостаточно эссенций")
 		return
 	_screen._creation_create_btn.disabled = false
 	_screen._creation_create_btn.tooltip_text = ""

@@ -52,19 +52,19 @@ func _show_scales_window() -> void:
 	margin.add_child(root)
 
 	var title := Label.new()
-	title.text = "Весы переосмысления"
+	title.text = Tr.t("Весы переосмысления")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"Label26"
 	root.add_child(title)
 
-	var back_btn := _make_scales_button("Назад", Vector2(120, 40))
+	var back_btn := _make_scales_button(Tr.t("Назад"), Vector2(120, 40))
 	back_btn.add_theme_font_size_override("font_size", 16)
 	back_btn.pressed.connect(_close_scales_window)
 	root.add_child(back_btn)
 
 	_screen._scales_tab_row = _screen._tabs._add_room_tab_bar(root, [
-		{"text": "Додумать", "callback": _set_scales_mode.bind("improve")},
-		{"text": "Передумать", "callback": _set_scales_mode.bind("rethink")},
+		{"text": Tr.t("Додумать"), "callback": _set_scales_mode.bind("improve")},
+		{"text": Tr.t("Передумать"), "callback": _set_scales_mode.bind("rethink")},
 	], 0 if _screen._scales_mode == "improve" else 1)
 
 	_screen._scales_body = VBoxContainer.new()
@@ -104,8 +104,8 @@ func _refresh_scales_window() -> void:
 		var tab_index := _screen._scales_tab_row.get_index()
 		_screen._scales_tab_row.free()
 		_screen._scales_tab_row = _screen._tabs._add_room_tab_bar(tab_parent, [
-			{"text": "Додумать", "callback": _set_scales_mode.bind("improve")},
-			{"text": "Передумать", "callback": _set_scales_mode.bind("rethink")},
+			{"text": Tr.t("Додумать"), "callback": _set_scales_mode.bind("improve")},
+			{"text": Tr.t("Передумать"), "callback": _set_scales_mode.bind("rethink")},
 		], 0 if _screen._scales_mode == "improve" else 1)
 		tab_parent.move_child(_screen._scales_tab_row, tab_index)
 	for child in _screen._scales_body.get_children():
@@ -150,7 +150,7 @@ func _build_scales_improve_tab() -> void:
 	if _scales_selected_item_needs_essence():
 		_build_scales_essence_selector(right)
 
-	var upgrade_btn := _make_scales_button("Улучшить", Vector2(260.0, 58.0))
+	var upgrade_btn := _make_scales_button(Tr.t("Улучшить"), Vector2(260.0, 58.0))
 	upgrade_btn.disabled = _scales_upgrade_error() != ""
 	upgrade_btn.tooltip_text = _scales_upgrade_error()
 	upgrade_btn.pressed.connect(_upgrade_scales_selected_item)
@@ -162,7 +162,7 @@ func _build_scales_improve_tab() -> void:
 func _build_scales_rethink_tab() -> void:
 	var selected_label := Label.new()
 	selected_label.theme_type_variation = &"Label22"
-	selected_label.text = "Мысли: %d" % CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
+	selected_label.text = Tr.t("Мысли: %d") % CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
 	_screen._scales_body.add_child(selected_label)
 
 	_build_scales_essence_selector(_screen._scales_body)
@@ -172,7 +172,7 @@ func _build_scales_rethink_tab() -> void:
 		selected_amount = CampaignState.currencies.get_currency_amount(_screen._scales_selected_essence_path)
 	var amount_label := Label.new()
 	amount_label.theme_type_variation = &"Label22"
-	amount_label.text = "Выбранной эссенции: %d" % selected_amount
+	amount_label.text = Tr.t("Выбранной эссенции: %d") % selected_amount
 	_screen._scales_body.add_child(amount_label)
 
 	var actions := HBoxContainer.new()
@@ -180,18 +180,18 @@ func _build_scales_rethink_tab() -> void:
 	actions.theme_type_variation = &"HBox18"
 	_screen._scales_body.add_child(actions)
 
-	var buy_btn := _make_scales_button("Купить эссенцию\n600 мыслей", Vector2(260.0, 84.0))
+	var buy_btn := _make_scales_button(Tr.t("Купить эссенцию\n600 мыслей"), Vector2(260.0, 84.0))
 	buy_btn.disabled = _screen._scales_selected_essence_path == "" or CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_BUY_ESSENCE_COST
 	buy_btn.pressed.connect(_buy_scales_essence)
 	actions.add_child(buy_btn)
 
-	var sell_btn := _make_scales_button("Продать эссенцию\n400 мыслей", Vector2(260.0, 84.0))
+	var sell_btn := _make_scales_button(Tr.t("Продать эссенцию\n400 мыслей"), Vector2(260.0, 84.0))
 	sell_btn.disabled = _screen._scales_selected_essence_path == "" or selected_amount < 1
 	sell_btn.pressed.connect(_sell_scales_essence)
 	actions.add_child(sell_btn)
 
 func _make_scales_item_slot_button() -> Button:
-	var button := _make_scales_button("Предмет", CampaignScreen.SCALES_ITEM_SLOT_SIZE)
+	var button := _make_scales_button(Tr.t("Предмет"), CampaignScreen.SCALES_ITEM_SLOT_SIZE)
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if _screen._scales_selected_item_path != "":
@@ -208,7 +208,7 @@ func _toggle_scales_item_picker() -> void:
 
 func _build_scales_item_picker() -> void:
 	var title := Label.new()
-	title.text = "Артефакты"
+	title.text = Tr.t("Артефакты")
 	title.theme_type_variation = &"Label24"
 	_screen._scales_body.add_child(title)
 
@@ -229,7 +229,7 @@ func _build_scales_item_picker() -> void:
 	var paths := _unique_treasury_paths()
 	if paths.is_empty():
 		var empty := Label.new()
-		empty.text = "Сокровищница пуста"
+		empty.text = Tr.t("Сокровищница пуста")
 		empty.theme_type_variation = &"Label22"
 		grid.add_child(empty)
 		return
@@ -284,7 +284,7 @@ func _select_scales_item(item_path: String) -> void:
 
 func _build_scales_essence_selector(parent: VBoxContainer) -> void:
 	var label := Label.new()
-	label.text = "Эссенция"
+	label.text = Tr.t("Эссенция")
 	label.theme_type_variation = &"Label22"
 	parent.add_child(label)
 
@@ -313,10 +313,10 @@ func _select_scales_essence(essence_path: String) -> void:
 
 func _scales_selected_item_summary() -> String:
 	if _screen._scales_selected_item_path == "":
-		return "Предмет не выбран"
+		return Tr.t("Предмет не выбран")
 	var item := load(_screen._scales_selected_item_path) as ItemResource
 	if item == null:
-		return "Предмет не загрузился"
+		return Tr.t("Предмет не загрузился")
 	var text := "%s\n%s\n%s" % [item.item_name, item.get_type_name(), item.get_rarity_name()]
 	var bonuses := item.get_bonuses_text()
 	if bonuses != "":
@@ -325,16 +325,16 @@ func _scales_selected_item_summary() -> String:
 
 func _scales_upgrade_cost_text() -> String:
 	if _screen._scales_selected_item_path == "":
-		return "Выберите артефакт"
+		return Tr.t("Выберите артефакт")
 	var item := load(_screen._scales_selected_item_path) as ItemResource
 	if item == null:
-		return "Предмет не загрузился"
+		return Tr.t("Предмет не загрузился")
 	match item.rarity:
 		ItemResource.Rarity.COMMON:
-			return "Стоимость улучшения: 800 мыслей"
+			return Tr.t("Стоимость улучшения: 800 мыслей")
 		ItemResource.Rarity.RARE:
-			return "Стоимость улучшения: 1200 мыслей и 1 выбранная эссенция"
-	return "Этот артефакт пока нельзя улучшить"
+			return Tr.t("Стоимость улучшения: 1200 мыслей и 1 выбранная эссенция")
+	return Tr.t("Этот артефакт пока нельзя улучшить")
 
 func _scales_selected_item_needs_essence() -> bool:
 	if _screen._scales_selected_item_path == "":
@@ -344,23 +344,23 @@ func _scales_selected_item_needs_essence() -> bool:
 
 func _scales_upgrade_error() -> String:
 	if _screen._scales_selected_item_path == "":
-		return "Выберите артефакт"
+		return Tr.t("Выберите артефакт")
 	var item := load(_screen._scales_selected_item_path) as ItemResource
 	if item == null:
-		return "Предмет не загрузился"
+		return Tr.t("Предмет не загрузился")
 	if item.rarity == ItemResource.Rarity.COMMON:
 		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_COMMON_TO_RARE_COST:
-			return "Недостаточно мыслей"
+			return Tr.t("Недостаточно мыслей")
 		return ""
 	if item.rarity == ItemResource.Rarity.RARE:
 		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST:
-			return "Недостаточно мыслей"
+			return Tr.t("Недостаточно мыслей")
 		if _screen._scales_selected_essence_path == "":
-			return "Выберите эссенцию"
+			return Tr.t("Выберите эссенцию")
 		if CampaignState.currencies.get_currency_amount(_screen._scales_selected_essence_path) < 1:
-			return "Недостаточно выбранной эссенции"
+			return Tr.t("Недостаточно выбранной эссенции")
 		return ""
-	return "Нет доступного улучшения"
+	return Tr.t("Нет доступного улучшения")
 
 func _upgrade_scales_selected_item() -> void:
 	if _scales_upgrade_error() != "":

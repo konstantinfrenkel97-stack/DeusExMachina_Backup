@@ -209,10 +209,10 @@ func _ready():
 	state.current_round = 0
 	# Инициализация лимита заклинаний для локации
 	state.max_spells_per_round = 2 if CombatManager.can_cast_two_spells() else 1
-	_log_combat("Бой начался!")
+	_log_combat(Tr.t("Бой начался!"))
 	if CombatManager.selected_location_id != "":
 		var effect_name = DataTables.get_battle_effect_name(CombatManager.selected_location_id)
-		_log_combat("⚔ Локация: %s" % effect_name)
+		_log_combat(Tr.t("⚔ Локация: %s") % effect_name)
 		_menus.show_location_visited_hint_if_needed(CombatManager.selected_location_id)
 		# Боевая музыка локации — только для боёв внутри миссии (см. MusicManager);
 		# возврат к non_battle треку миссии — в _exit_tree() ниже.
@@ -318,16 +318,16 @@ func _escape_bbcode_text(text: String) -> String:
 func _replace_stat_words_with_icons(text: String) -> String:
 	var result := text
 	var replacements := [
-		["Крит. шанс", "luck"],
-		["Фантазии", "fantasy"], ["фантазии", "fantasy"], ["Фантазия", "fantasy"], ["фантазия", "fantasy"], ["фантазию", "fantasy"], ["фантазией", "fantasy"],
-		["Здоровье", "health"], ["здоровья", "health"], ["здоровье", "health"], ["HP", "health"],
-		["Инициатива", "initiative"], ["инициативы", "initiative"], ["инициативе", "initiative"], ["инициатива", "initiative"],
-		["Точность", "accuracy"], ["точности", "accuracy"], ["точность", "accuracy"],
-		["Уклонение", "evasion"], ["уклонения", "evasion"], ["уклонению", "evasion"], ["уклонение", "evasion"],
-		["Величие", "glory"], ["величия", "glory"], ["величие", "glory"],
-		["Броня", "armor"], ["брони", "armor"], ["броне", "armor"], ["броня", "armor"],
-		["Крит", "luck"], ["криту", "luck"], ["удачи", "luck"], ["Удача", "luck"], ["удача", "luck"],
-		["Урон", "attack"], ["урона", "attack"], ["урон", "attack"],
+		[Tr.t("Крит. шанс"), "luck"],
+		[Tr.t("Фантазии"), "fantasy"], [Tr.t("фантазии"), "fantasy"], [Tr.t("Фантазия"), "fantasy"], [Tr.t("фантазия"), "fantasy"], [Tr.t("фантазию"), "fantasy"], [Tr.t("фантазией"), "fantasy"],
+		[Tr.t("Здоровье"), "health"], [Tr.t("здоровья"), "health"], [Tr.t("здоровье"), "health"], ["HP", "health"],
+		[Tr.t("Инициатива"), "initiative"], [Tr.t("инициативы"), "initiative"], [Tr.t("инициативе"), "initiative"], [Tr.t("инициатива"), "initiative"],
+		[Tr.t("Точность"), "accuracy"], [Tr.t("точности"), "accuracy"], [Tr.t("точность"), "accuracy"],
+		[Tr.t("Уклонение"), "evasion"], [Tr.t("уклонения"), "evasion"], [Tr.t("уклонению"), "evasion"], [Tr.t("уклонение"), "evasion"],
+		[Tr.t("Величие"), "glory"], [Tr.t("величия"), "glory"], [Tr.t("величие"), "glory"],
+		[Tr.t("Броня"), "armor"], [Tr.t("брони"), "armor"], [Tr.t("броне"), "armor"], [Tr.t("броня"), "armor"],
+		[Tr.t("Крит"), "luck"], [Tr.t("криту"), "luck"], [Tr.t("удачи"), "luck"], [Tr.t("Удача"), "luck"], [Tr.t("удача"), "luck"],
+		[Tr.t("Урон"), "attack"], [Tr.t("урона"), "attack"], [Tr.t("урон"), "attack"],
 	]
 	for item in replacements:
 		var word := str(item[0])

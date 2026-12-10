@@ -20,6 +20,6 @@ func describe() -> Array[Dictionary]:
 		if buff == null:
 			continue
 		var d := MissionEffect.describe_buff(buff)
-		d.text = "%s — враги в следующем бою" % d.text
+		d.text = Tr.t("%s — враги в следующем бою") % d.text
 		out.append(d)
 	return out

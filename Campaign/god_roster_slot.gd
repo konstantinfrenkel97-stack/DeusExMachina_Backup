@@ -67,7 +67,7 @@ func _ready() -> void:
 	_dialogue_button.offset_bottom = DIALOGUE_BUTTON_SIZE + 4.0
 	_dialogue_button.custom_minimum_size = Vector2(DIALOGUE_BUTTON_SIZE, DIALOGUE_BUTTON_SIZE)
 	_dialogue_button.text = "💬"
-	_dialogue_button.tooltip_text = "Диалог"
+	_dialogue_button.tooltip_text = Tr.t("Диалог")
 	_dialogue_button.flat = true
 	var transparent_button_style := StyleBoxEmpty.new()
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:

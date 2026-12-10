@@ -76,7 +76,7 @@ func on_ability_clicked(ability_index: int):
 		# Марка ставится на позицию, которую выберет игрок.
 		_scene.waiting_for_target = true
 		_scene._hud.hide_ability_controls()
-		_scene._set_status("Выберите позицию для марки: " + _scene.selected_ability.get_display_name())
+		_scene._set_status(Tr.t("Выберите позицию для марки: ") + _scene.selected_ability.get_display_name())
 		update_target_highlights()
 		_scene._menus.show_battle_targeting_tutorial_if_needed()
 		return
@@ -92,7 +92,7 @@ func on_ability_clicked(ability_index: int):
 	
 	_scene.waiting_for_target = true
 	_scene._hud.hide_ability_controls()
-	_scene._set_status("Выберите цель для: " + _scene.selected_ability.get_display_name())
+	_scene._set_status(Tr.t("Выберите цель для: ") + _scene.selected_ability.get_display_name())
 	update_target_highlights()
 	_scene._menus.show_battle_targeting_tutorial_if_needed()
 
@@ -124,7 +124,7 @@ func on_unit_selected(target: Combatant):
 			_scene._set_status("")
 			update_target_highlights()
 		else:
-			_scene._set_status("Нельзя выбрать эту цель для заклинания: %s" % _scene._selected_spell.get_display_name())
+			_scene._set_status(Tr.t("Нельзя выбрать эту цель для заклинания: %s") % _scene._selected_spell.get_display_name())
 		return
 	
 	if not _scene.waiting_for_target or _scene.selected_ability == null:
@@ -138,7 +138,7 @@ func on_unit_selected(target: Combatant):
 		else:
 			side_ok = _state.is_on_enemies_team(target)
 		if not side_ok or target.current_hp <= 0:
-			_scene._set_status("Марку можно поставить только на живого юнита нужной команды.")
+			_scene._set_status(Tr.t("Марку можно поставить только на живого юнита нужной команды."))
 			return
 		_scene.waiting_for_target = false
 		_scene._info.clear_ability_target_preview()
@@ -152,7 +152,7 @@ func on_unit_selected(target: Combatant):
 		return
 	
 	if not can_user_target_unit(_state.active_unit, target, _scene.selected_ability):
-		_scene._set_status("Эту цель нельзя выбрать для " + _scene.selected_ability.get_display_name())
+		_scene._set_status(Tr.t("Эту цель нельзя выбрать для ") + _scene.selected_ability.get_display_name())
 		return
 	
 	_scene.waiting_for_target = false
@@ -184,7 +184,7 @@ func on_ultimate_clicked():
 			_ub_blocked = true
 			break
 	if _ub_blocked:
-		_scene._log_combat("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!" % _state.active_unit.unit_name)
+		_scene._log_combat(Tr.t("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!") % _state.active_unit.unit_name)
 		return
 	var ultimate := _state.active_unit.ultimate_ability
 	if not is_ability_usable(_state.active_unit, ultimate):
@@ -194,7 +194,7 @@ func on_ultimate_clicked():
 		_scene.waiting_for_target = true
 		_scene._waiting_for_ultimate_target = true
 		_scene._hud.hide_ability_controls()
-		_scene._set_status("Выберите цель для ульты: " + ultimate.name)
+		_scene._set_status(Tr.t("Выберите цель для ульты: ") + Tr.t(ultimate.name))
 		update_target_highlights()
 		return
 	var target = _find_valid_target(ultimate)
@@ -211,7 +211,7 @@ func finish_or_continue_turn(ability: AbilityResource) -> void:
 	var unit := _state.active_unit
 	if ability != null and ability.grants_extra_action and unit != null and unit.current_hp > 0 \
 			and _state.battle_running and _state.is_player_hero(unit) and not unit.is_stunned:
-		_scene.events.add_log("⚡ %s получает дополнительный ход!" % unit.unit_name)
+		_scene.events.add_log(Tr.t("⚡ %s получает дополнительный ход!") % unit.unit_name)
 		_scene.waiting_for_player = true
 		_scene.events.player_turn_started.emit(unit)
 		return
@@ -304,7 +304,7 @@ func _restore_usurped_ultimate_after_use(unit: Combatant, used_ultimate: Ability
 		return
 	unit.ultimate_ability = unit.original_ultimate_ability
 	unit.has_usurped_ultimate = false
-	_scene._log_combat("%s возвращает ульту «%s»." % [unit.unit_name, unit.ultimate_ability.name])
+	_scene._log_combat(Tr.t("%s возвращает ульту «%s».") % [unit.unit_name, Tr.t(unit.ultimate_ability.name)])
 
 func _find_valid_target(ability: AbilityResource) -> Combatant:
 	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":

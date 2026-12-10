@@ -134,33 +134,33 @@ func get_god_ability_upgrade_error(path: String, ability_path: String, essence_p
 	ability_path = ability_path.strip_edges()
 	essence_path = essence_path.strip_edges()
 	if path == "" or not ResourceLoader.exists(path):
-		return "Бог не найден"
+		return Tr.t("Бог не найден")
 	if not _c.available_gods.has(path):
-		return "Бог недоступен в кампании"
+		return Tr.t("Бог недоступен в кампании")
 	if ability_path == "" or not ResourceLoader.exists(ability_path):
-		return "Способность не найдена"
+		return Tr.t("Способность не найдена")
 	var resource := load(path) as CharacterResource
 	if resource == null:
-		return "Ресурс бога не загрузился"
+		return Tr.t("Ресурс бога не загрузился")
 	var ability := _find_base_god_ability(resource, ability_path)
 	if ability == null:
-		return "Эта способность не принадлежит богу"
+		return Tr.t("Эта способность не принадлежит богу")
 	if ability.upgraded_ability == null:
-		return "У способности не прописана улучшенная версия"
+		return Tr.t("У способности не прописана улучшенная версия")
 	var upgraded := get_god_upgraded_abilities(path)
 	if upgraded.has(ability_path):
-		return "Способность уже улучшена"
+		return Tr.t("Способность уже улучшена")
 	if upgraded.size() >= get_god_upgrade_slots(path):
-		return "Нет свободного улучшения на текущем уровне"
+		return Tr.t("Нет свободного улучшения на текущем уровне")
 	if _is_ultimate_ability(resource, ability_path) and get_god_level(path) < ULTIMATE_UPGRADE_LEVEL:
-		return "Ультимативную способность можно улучшить только на 6-м уровне"
+		return Tr.t("Ультимативную способность можно улучшить только на 6-м уровне")
 	var allowed_essences := get_god_upgrade_essence_paths(path)
 	if allowed_essences.is_empty():
-		return "Не заданы эссенции для улучшения этого бога"
+		return Tr.t("Не заданы эссенции для улучшения этого бога")
 	if not allowed_essences.has(essence_path):
-		return "Этой эссенцией нельзя улучшать этого бога"
+		return Tr.t("Этой эссенцией нельзя улучшать этого бога")
 	if _c.currencies.get_currency_amount(essence_path) < 1:
-		return "Недостаточно эссенции"
+		return Tr.t("Недостаточно эссенции")
 	return ""
 
 func can_upgrade_god_ability(path: String, ability_path: String, essence_path: String) -> bool:

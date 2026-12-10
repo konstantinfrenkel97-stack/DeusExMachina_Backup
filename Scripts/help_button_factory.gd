@@ -29,7 +29,7 @@ static func create(diameter: float = DIAMETER) -> Button:
 	btn.focus_mode = Control.FOCUS_NONE
 	# Курсор над кнопкой не меняется (остаётся игровая стрелка).
 	btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
-	btn.tooltip_text = "Подсказки"
+	btn.tooltip_text = Tr.t("Подсказки")
 	btn.clip_contents = true
 	btn.expand_icon = true
 	btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER

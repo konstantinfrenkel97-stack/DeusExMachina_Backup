@@ -262,7 +262,7 @@ func _on_exit_button_pressed() -> void:
 
 func _show_load_dialog() -> void:
 	_close_dialog()
-	var dlg := LoadDialog.create("Загрузить кампанию")
+	var dlg := LoadDialog.create(Tr.t("Загрузить кампанию"))
 	dlg.loaded.connect(func(_slot): get_tree().change_scene_to_file(CAMPAIGN_SCREEN_PATH))
 	dlg.tree_exited.connect(func(): if _dialog_overlay == dlg: _dialog_overlay = null)
 	_dialog_overlay = dlg

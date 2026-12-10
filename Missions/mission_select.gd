@@ -80,7 +80,7 @@ func _ready() -> void:
 		_load_and_open_mission(mission_path)
 		return
 	_show_mission_list = true
-	title_label.text = "Выбор миссии"
+	title_label.text = Tr.t("Выбор миссии")
 	_build_mission_list()
 
 func _notification(what: int) -> void:
@@ -127,7 +127,7 @@ func _build_buttons() -> void:
 	if mission == null:
 		return
 	if mission.scenes.is_empty() or mission.scenes[0] == null:
-		title_label.text = "%s\nВ миссии нет первой сцены" % title_label.text
+		title_label.text = Tr.t("%s\nВ миссии нет первой сцены") % title_label.text
 		return
 	call_deferred("_open_mission_prep", mission.scenes[0])
 
@@ -138,7 +138,7 @@ func _build_mission_list() -> void:
 	var paths: Array[String] = _get_available_mission_paths()
 	if paths.is_empty():
 		var empty_label := Label.new()
-		empty_label.text = "Нет доступных миссий"
+		empty_label.text = Tr.t("Нет доступных миссий")
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_label.theme_type_variation = &"Label22"
 		empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -208,7 +208,7 @@ func _load_and_open_mission(path: String) -> void:
 		if loaded is MissionResource:
 			mission = loaded as MissionResource
 	if mission == null:
-		title_label.text = "Миссия не найдена:\n%s" % mission_path
+		title_label.text = Tr.t("Миссия не найдена:\n%s") % mission_path
 		_build_buttons()
 		return
 	if CampaignState.is_mission_completed(mission_path):
@@ -222,7 +222,7 @@ func _load_and_open_mission(path: String) -> void:
 		_reset_back_button_position()
 		for child in grid.get_children():
 			child.queue_free()
-		title_label.text = "Миссия уже пройдена"
+		title_label.text = Tr.t("Миссия уже пройдена")
 		mission = null
 		return
 	title_label.text = Localization.text_from(mission, "mission_name_key", "mission_name", mission.mission_name)
@@ -294,7 +294,7 @@ func _build_prep_panel(scene) -> void:
 	_prep_root.add_child(_help_button)
 
 	_start_button = Button.new()
-	_start_button.text = "Вперед"
+	_start_button.text = Tr.t("Вперед")
 	_start_button.custom_minimum_size = _canvas_size(BUTTON_SIZE)
 	# Размер кнопки в _layout_prep_panel() берётся из back_button.size напрямую
 	# (нескейленные canvas-единицы), а не из _canvas_size(BUTTON_SIZE) — значит и
@@ -696,7 +696,7 @@ func _cancel_mission_selection() -> void:
 		_prep_root = null
 		_reset_back_button_position()
 	if _show_mission_list:
-		title_label.text = "Выбор миссии"
+		title_label.text = Tr.t("Выбор миссии")
 
 func _start_selected_mission() -> void:
 	if _selected_scene == null or not _can_start_mission():
@@ -735,7 +735,7 @@ func _update_prep_ui() -> void:
 			_set_character_button(button, path)
 	if _required_label != null:
 		if _required_god_path != "":
-			_required_label.text = "Нужен: %s" % _get_god_name(_required_god_path)
+			_required_label.text = Tr.t("Нужен: %s") % _get_god_name(_required_god_path)
 		else:
 			_required_label.text = ""
 	if _required_portrait != null:

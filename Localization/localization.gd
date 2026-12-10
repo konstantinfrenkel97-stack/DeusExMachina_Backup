@@ -11,13 +11,8 @@ var _translations: Dictionary = {}
 
 func _ready() -> void:
 	load_translations()
-	var engine_locale: String = TranslationServer.get_locale().to_lower()
-	if engine_locale.begins_with("en"):
-		set_language("en")
-	elif engine_locale.begins_with("es"):
-		set_language("es")
-	else:
-		set_language(DEFAULT_LOCALE)
+	# Язык выбирает GameSettings (сохранённая настройка, по умолчанию русский).
+	TranslationServer.set_locale(current_locale)
 
 func load_translations(path: String = CSV_PATH) -> void:
 	_translations.clear()
@@ -56,24 +51,31 @@ func set_language(locale: String) -> void:
 	TranslationServer.set_locale(current_locale)
 	language_changed.emit(current_locale)
 
-## Языки, для которых в game.csv есть хотя бы один перевод (русский — всегда, это исходный
-## текст игры). Пока таблица пуста, выбор языка в настройках скрыт: без переводов
-## переключение ничего бы не меняло.
+## Языки, для которых есть перевод: русский — всегда (это исходный текст игры), остальные —
+## если зарегистрирован .po-файл перевода (Localization/en.po, es.po) или есть колонка в game.csv.
 func get_available_locales() -> Array[String]:
 	var out: Array[String] = [DEFAULT_LOCALE]
+	var loaded = TranslationServer.get_loaded_locales()
 	for locale: String in SUPPORTED_LOCALES:
 		if locale == DEFAULT_LOCALE:
 			continue
-		for entry_value: Variant in _translations.values():
-			if entry_value is Dictionary and str((entry_value as Dictionary).get(locale, "")).strip_edges() != "":
-				out.append(locale)
-				break
+		var has_it: bool = false
+		for l in loaded:
+			if str(l).to_lower().begins_with(locale):
+				has_it = true
+		if not has_it:
+			for entry_value: Variant in _translations.values():
+				if entry_value is Dictionary and str((entry_value as Dictionary).get(locale, "")).strip_edges() != "":
+					has_it = true
+					break
+		if has_it:
+			out.append(locale)
 	return out
 
 func t(key: String, fallback: String = "") -> String:
 	var clean_key: String = key.strip_edges()
 	if clean_key == "":
-		return fallback
+		return Tr.t(fallback)
 	var entry_value: Variant = _translations.get(clean_key, {})
 	if entry_value is Dictionary:
 		var entry: Dictionary = entry_value
@@ -84,7 +86,7 @@ func t(key: String, fallback: String = "") -> String:
 		if russian.strip_edges() != "":
 			return russian
 	if fallback != "":
-		return fallback
+		return Tr.t(fallback)
 	return clean_key
 
 func f(key: String, values: Dictionary = {}, fallback: String = "") -> String:

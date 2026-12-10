@@ -21,7 +21,7 @@ func _on_back_pressed() -> void:
 
 func _build_menu() -> void:
 	_screen._menu_button = Button.new()
-	_screen._menu_button.text = "☰ Меню"
+	_screen._menu_button.text = Tr.t("☰ Меню")
 	_screen._menu_button.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_screen._menu_button.offset_left = 10
 	_screen._menu_button.offset_top = 10
@@ -37,12 +37,12 @@ func _show_menu_popup() -> void:
 	var vb := VBoxContainer.new()
 	vb.theme_type_variation = &"VBox6"
 	for entry in [
-		{"text": "Продолжить", "action": _menu_continue},
-		{"text": "Сохранить", "action": _menu_save},
-		{"text": "Загрузить", "action": _menu_load},
-		{"text": "Настройки", "action": _menu_settings},
-		{"text": "Помощь", "action": _menu_help},
-		{"text": "Выход", "action": _menu_exit},
+		{"text": Tr.t("Продолжить"), "action": _menu_continue},
+		{"text": Tr.t("Сохранить"), "action": _menu_save},
+		{"text": Tr.t("Загрузить"), "action": _menu_load},
+		{"text": Tr.t("Настройки"), "action": _menu_settings},
+		{"text": Tr.t("Помощь"), "action": _menu_help},
+		{"text": Tr.t("Выход"), "action": _menu_exit},
 	]:
 		var btn := Button.new()
 		btn.text = entry["text"]
@@ -95,13 +95,13 @@ func _show_save_dialog() -> void:
 	_screen._close_dialog()
 	_screen._dialog_overlay = _screen._make_overlay()
 
-	var panel := _screen._make_centered_panel("Сохранить кампанию", Vector2(500, 460))
+	var panel := _screen._make_centered_panel(Tr.t("Сохранить кампанию"), Vector2(500, 460))
 
 	var slots := SaveSystem.get_save_slots()
 	var slot_list: VBoxContainer = null
 	if not slots.is_empty():
 		var existing_lbl := Label.new()
-		existing_lbl.text = "Существующие сохранения (нажмите, чтобы перезаписать):"
+		existing_lbl.text = Tr.t("Существующие сохранения (нажмите, чтобы перезаписать):")
 		existing_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		existing_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		existing_lbl.theme_type_variation = &"Label14"
@@ -118,7 +118,7 @@ func _show_save_dialog() -> void:
 		scroll.add_child(slot_list)
 
 	var name_edit := LineEdit.new()
-	name_edit.placeholder_text = "Введите название сохранения"
+	name_edit.placeholder_text = Tr.t("Введите название сохранения")
 	name_edit.theme_type_variation = &"LineEdit18"
 	name_edit.custom_minimum_size = Vector2(360, 44)
 	panel.add_child(name_edit)
@@ -133,11 +133,11 @@ func _show_save_dialog() -> void:
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	btn_row.theme_type_variation = &"HBox16"
 	var save_btn := Button.new()
-	save_btn.text = "Сохранить"
+	save_btn.text = Tr.t("Сохранить")
 	save_btn.custom_minimum_size = Vector2(140, 44)
 	save_btn.theme_type_variation = &"Button18"
 	var cancel_btn := Button.new()
-	cancel_btn.text = "Отмена"
+	cancel_btn.text = Tr.t("Отмена")
 	cancel_btn.custom_minimum_size = Vector2(140, 44)
 	cancel_btn.theme_type_variation = &"Button18"
 	btn_row.add_child(save_btn)
@@ -149,7 +149,7 @@ func _show_save_dialog() -> void:
 			var row := HBoxContainer.new()
 			row.theme_type_variation = &"HBox10"
 			var info_btn := Button.new()
-			info_btn.text = "«%s»\n%s | Богов: %d" % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
+			info_btn.text = Tr.t("«%s»\n%s | Богов: %d") % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
 			info_btn.theme_type_variation = &"Button14"
 			info_btn.custom_minimum_size = Vector2(400, 44)
 			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -159,22 +159,22 @@ func _show_save_dialog() -> void:
 			var slot_name: String = slot_info["slot"]
 			info_btn.pressed.connect(func():
 				name_edit.text = slot_name
-				status_label.text = "«%s» будет перезаписано при сохранении." % slot_name
+				status_label.text = Tr.t("«%s» будет перезаписано при сохранении.") % slot_name
 				status_label.add_theme_color_override("font_color", Color(0.9, 0.7, 0.3))
 			)
 
 	save_btn.pressed.connect(func():
 		var slot := name_edit.text.strip_edges()
 		if slot == "":
-			status_label.text = "Введите название!"
+			status_label.text = Tr.t("Введите название!")
 			status_label.add_theme_color_override("font_color", Color(0.9, 0.4, 0.3))
 			return
 		var ok := SaveSystem.save_game(slot)
 		if ok:
 			_screen._close_dialog()
-			_screen._show_notification("Игра сохранена")
+			_screen._show_notification(Tr.t("Игра сохранена"))
 		else:
-			status_label.text = "Ошибка сохранения!"
+			status_label.text = Tr.t("Ошибка сохранения!")
 			status_label.add_theme_color_override("font_color", Color(0.9, 0.4, 0.3))
 	)
 	cancel_btn.pressed.connect(_screen._close_dialog)
@@ -189,7 +189,7 @@ func _show_save_dialog() -> void:
 
 func _show_load_dialog() -> void:
 	_screen._close_dialog()
-	var dlg := LoadDialog.create("Загрузить кампанию", true)
+	var dlg := LoadDialog.create(Tr.t("Загрузить кампанию"), true)
 	# Загрузилось — обновляем текущую вкладку кампании.
 	dlg.loaded.connect(func(_slot): _screen._tabs._select_tab(_screen._tabs._current_tab_index()))
 	_screen._dialog_overlay = dlg
