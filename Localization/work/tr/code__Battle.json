@@ -1,4 +1,8 @@
 {
+ "005ad23ecb": {
+  "en": "🔥 [Loki] Ragnarok! Double crit, but no targets.",
+  "es": "🔥 [Loki] ¡Ragnarök! Crítico doble, pero no hay objetivos."
+ },
  "01ea84ca11": {
   "en": "Choose a target for the spell: %s",
   "es": "Elija un objetivo para el hechizo: %s"
@@ -7,17 +11,57 @@
   "en": "  → [Priest of Anubis] %s sacrifices itself: %s is resurrected with full HP (%d)!",
   "es": "  → [Sacerdote de Anubis] %s se sacrifica: ¡%s resucita con todos sus PS (%d)!"
  },
+ "022ffd1b7e": {
+  "en": " (crit!)",
+  "es": " (¡crítico!)"
+ },
+ "0230302afb": {
+  "en": "  → %s is invulnerable! The damage is absorbed.",
+  "es": "  → ¡%s es invulnerable! El daño queda absorbido."
+ },
+ "030f856daf": {
+  "en": "  → [Enter the Dreams] All enemies lose 10 Majesty.",
+  "es": "  → [Colarse en los sueños] Todos los enemigos pierden 10 de majestad."
+ },
+ "033598f288": {
+  "en": "🪲 [Scarab] %s burrows into the sand: +40%% evasion.",
+  "es": "🪲 [Escarabajo] %s se entierra en la arena: +40%% de evasión."
+ },
+ "0394b5fc3a": {
+  "en": "  → %s takes %d damage. HP: %d → %d",
+  "es": "  → %s recibe %d de daño. PS: %d → %d"
+ },
  "03dde21006": {
   "en": "Surrender",
   "es": "Rendirse"
+ },
+ "048ef4625a": {
+  "en": "  → [The Last Battle] All buffs removed from all units.",
+  "es": "  → [La última batalla] Se eliminan todas las mejoras de todas las unidades."
+ },
+ "04a49df488": {
+  "en": "  → [A Terrible End] %s is desperate (HP<50%%) — the attack won't miss and deals true damage!",
+  "es": "  → [Un final terrible] %s está desesperado (PS<50%%): ¡el ataque no fallará e inflige daño puro!"
+ },
+ "04f5cef71a": {
+  "en": "🐍 [Death Shield] %s doesn't die: full HP (%d), Majesty lost (%d → 0). Shields left: %d.",
+  "es": "🐍 [Escudo de la muerte] %s no muere: PS al máximo (%d), majestad perdida (%d → 0). Escudos restantes: %d."
  },
  "05321a5231": {
   "en": "Effects",
   "es": "Efectos"
  },
+ "05de9d2444": {
+  "en": "🪲 [Scarab] %s burrows: +40%% evasion. The sand missed %s.",
+  "es": "🪲 [Escarabajo] %s se entierra: +40%% de evasión. La arena falló contra %s."
+ },
  "07310105ae": {
   "en": "🌊 [Might of the Sea] All allies of %s: +20 damage for 1 turn.",
   "es": "🌊 [Poder del mar] Todos los aliados de %s: +20 de daño durante 1 turno."
+ },
+ "0734e9193a": {
+  "en": "  → [To the Bottom] +%d bonus damage for %d debuff(s).",
+  "es": "  → [Al fondo] +%d de daño adicional por %d penalización(es)."
  },
  "07639ae3c3": {
   "en": "At the start of the round all units take 5 true damage, but not below 1 HP (heroes — up to 10 under \"Praise the Sun\"). The Priest of Ra protects his allies from this damage.",
@@ -31,9 +75,17 @@
   "en": "  → %s is defeated!",
   "es": "  → ¡%s cae derrotado!"
  },
+ "08aa128179": {
+  "en": "  → [Soul Catcher] Not enough Fantasy (%d/15).",
+  "es": "  → [Cazador de almas] Fantasía insuficiente (%d/15)."
+ },
  "08c3046e53": {
   "en": "Triggers %s",
   "es": "Se activa %s"
+ },
+ "091a7ceaa4": {
+  "en": "  → [Flock of Ravens] %s gains +15 accuracy for attacking the marked position (%d turn(s)).",
+  "es": "  → [Bandada de cuervos] %s obtiene +15 de precisión por atacar la posición marcada (%d turno(s))."
  },
  "0994bc237c": {
   "en": "Defeat: all heroes are dead.",
@@ -43,6 +95,22 @@
   "en": "Changing position deals 20 true damage in odd rounds (\"Turbulent Currents\") or heals 10% HP in even ones (\"Calm Waters\").",
   "es": "Cambiar de posición inflige 20 de daño puro en las rondas impares («Corrientes turbulentas») o cura un 10% de PS en las pares («Aguas tranquilas»)."
  },
+ "0a48c0d49f": {
+  "en": "  → [Root Shield] %s takes %d return damage (%d%%). HP: %d → %d",
+  "es": "  → [Escudo de raíces] %s recibe %d de daño de respuesta (%d%%). PS: %d → %d"
+ },
+ "0aaad07a44": {
+  "en": "  → [Karmic Punishment] All enemies: -12 accuracy, -5 evasion.",
+  "es": "  → [Castigo kármico] Todos los enemigos: -12 de precisión, -5 de evasión."
+ },
+ "0adbdf0668": {
+  "en": "  → [Asura] -50%% damage (not a crit).",
+  "es": "  → [Asura] -50%% de daño (no es crítico)."
+ },
+ "0af16d5638": {
+  "en": "  → [Dead Calm] %s: when an enemy moves — 70%% damage.",
+  "es": "  → [Calma chicha] %s: cuando un enemigo se mueve, 70%% de daño."
+ },
  "0c987b488d": {
   "en": "🎲 [Shiva] %s: luck set to %d%%",
   "es": "🎲 [Shiva] %s: suerte fijada en %d%%"
@@ -51,17 +119,57 @@
   "en": "🛡️ [Stone Skin] %s: +20 armor for not moving.",
   "es": "🛡️ [Piel de piedra] %s: +20 de armadura por no moverse."
  },
+ "0e9c4f21a3": {
+  "en": "🌧️ [Oni] Rain of flame! 5 fiery strikes at random enemies.",
+  "es": "🌧️ [Oni] ¡Lluvia de llamas! 5 golpes de fuego contra enemigos al azar."
+ },
+ "0f6f2e3181": {
+  "en": "  → [I Choose You] %s gets a provocation mark for 3 turns.",
+  "es": "  → [Te elijo a ti] %s recibe una marca de provocación durante 3 turnos."
+ },
  "10315e33de": {
   "en": "Victory! All enemies defeated. Moving on to the next scene of the mission...",
   "es": "¡Victoria! Todos los enemigos derrotados. Pasando a la siguiente escena de la misión..."
+ },
+ "1138930a18": {
+  "en": "  → [Wave of Scarabs] %s is pushed back: line %d → %d.",
+  "es": "  → [Oleada de escarabajos] %s retrocede empujado: línea %d → %d."
+ },
+ "1161aa9d24": {
+  "en": "  → [Chaos Strike] %s's luck is set to %d%% for 1 turn.",
+  "es": "  → [Golpe del caos] La suerte de %s queda fijada en %d%% durante 1 turno."
+ },
+ "119fcc4f40": {
+  "en": "  → [For Luck] All allies: +30% luck for 1 turn.",
+  "es": "  → [Para la buena suerte] Todos los aliados: +30% de suerte durante 1 turno."
  },
  "12dce08b87": {
   "en": "In missions you choose a squad of gods, then go through scenes. Choices may require a specific god, test a stat, grant rewards or start a battle.",
   "es": "En las misiones se elige un escuadrón de dioses y luego se recorren las escenas. Las opciones pueden requerir un dios concreto, poner a prueba una característica, dar recompensas o iniciar un combate."
  },
+ "12ef70d63a": {
+  "en": "  → [Only One Way] %s restores %d HP (15%%).",
+  "es": "  → [Solo hay un camino] %s recupera %d PS (15%%)."
+ },
+ "12f565d532": {
+  "en": "  → [Aura of Death] %s: -15%% luck for 2 turns.",
+  "es": "  → [Aura de muerte] %s: -15%% de suerte durante 2 turnos."
+ },
+ "13ac88685f": {
+  "en": "  → [Allfather] All allies gain +1 initiative and +10 armor for %d turn(s).",
+  "es": "  → [Padre de todos] Todos los aliados obtienen +1 de iniciativa y +10 de armadura durante %d turno(s)."
+ },
  "13d38a7796": {
   "en": "🐕 [Three-Headed] %s takes three actions this round (gaining no Majesty for them).",
   "es": "🐕 [Tricéfalo] %s realiza tres acciones en esta ronda (sin obtener majestad por ellas)."
+ },
+ "144393a5f9": {
+  "en": "Saru passive",
+  "es": "Pasiva de Saru"
+ },
+ "15bbcb421e": {
+  "en": "Death Shields",
+  "es": "Escudos contra la muerte"
  },
  "1669eef905": {
   "en": "Each round all gods lose 5 Majesty and the player loses 5 Fantasy.",
@@ -71,9 +179,17 @@
   "en": "%s regains the ultimate \"%s\".",
   "es": "%s recupera la habilidad definitiva «%s»."
  },
+ "16f163b1e0": {
+  "en": "  → [Nightmare] +%d damage for %d missing Majesty.",
+  "es": "  → [Pesadilla] +%d de daño por %d de majestad que falta."
+ },
  "1777fca39a": {
   "en": "Defeat! The mission has failed. Returning to the main menu...",
   "es": "¡Derrota! La misión ha fracasado. Volviendo al menú principal..."
+ },
+ "17a31a5b09": {
+  "en": "  → [Entangle] %s's stance is broken.",
+  "es": "  → [Enredar] Se rompe la postura de %s."
  },
  "17cde277b9": {
   "en": "Morgan passive",
@@ -83,25 +199,101 @@
   "en": "  → [Scarab] %s: last luck! %s heals for %d HP (%d → %d).",
   "es": "  → [Escarabajo] %s: ¡última suerte! %s se cura %d PS (%d → %d)."
  },
+ "18858b9716": {
+  "en": "⚡ %s unleashes the Wrath of the Thunder God — 5 strikes!",
+  "es": "⚡ ¡%s desata la Ira del Dios del Trueno: 5 golpes!"
+ },
+ "1902e88ce6": {
+  "en": "  → [Lightning Hammer] %s takes %d true damage (%d → %d).",
+  "es": "  → [Martillo de rayos] %s recibe %d de daño puro (%d → %d)."
+ },
+ "19471772f5": {
+  "en": "🐺 [Ambush] %s deals %d damage to %s (150%% of attack). HP: %d → %d",
+  "es": "🐺 [Emboscada] %s inflige %d de daño a %s (150%% del ataque). PS: %d → %d"
+ },
+ "19ad1d7036": {
+  "en": "  → [Three-Headed] %s will take three actions next round.",
+  "es": "  → [Tricéfalo] %s realizará tres acciones en la próxima ronda."
+ },
+ "1a6a0d3532": {
+  "en": "  → [Karma] ",
+  "es": "  → [Karma] "
+ },
  "1a9298ab53": {
   "en": "This target can't be chosen for ",
   "es": "No se puede elegir este objetivo para "
+ },
+ "1b83c3878f": {
+  "en": "  → [Crit] %s: condition %s triggers.",
+  "es": "  → [Crítico] %s: se cumple la condición %s."
  },
  "1caa8c296a": {
   "en": "Each round the heroes' initiative decreases by 1 (down to 0).",
   "es": "En cada ronda la iniciativa de los héroes baja en 1 (hasta 0)."
  },
+ "1d76ffeab9": {
+  "en": "  → [Ashes to Ashes] +%d bonus damage for %d debuff(s).",
+  "es": "  → [Polvo eres] +%d de daño adicional por %d penalización(es)."
+ },
  "1da802d004": {
   "en": "%s is stunned and skips the turn.",
   "es": "%s está aturdido y pierde el turno."
+ },
+ "1db63bf41a": {
+  "en": "  → [Valkyrie passive] %s gets +%d %s for %d turn(s).",
+  "es": "  → [Pasiva de la Valquiria] %s obtiene +%d %s durante %d turno(s)."
  },
  "1e7ed4c0a8": {
   "en": "  → %s is defeated by the jaw mark!",
   "es": "  → ¡%s cae derrotado por la marca de las fauces!"
  },
+ "1ead03c951": {
+  "en": "  → [Auto-da-fé] %s takes damage over time (%d) for 3 turns.",
+  "es": "  → [Auto de fe] %s recibe daño periódico (%d) durante 3 turnos."
+ },
+ "1ee51c07f9": {
+  "en": "  → [Devour] Damage over time removed from %s. %s restores %d HP (%d → %d).",
+  "es": "  → [Devorar] Se elimina el daño periódico de %s. %s recupera %d PS (%d → %d)."
+ },
  "1ee59df6a5": {
   "en": "The player surrendered. The battle is over.",
   "es": "El jugador se ha rendido. El combate ha terminado."
+ },
+ "1fd8092f14": {
+  "en": "  → [Stimulate Growth] %s: +4 damage until the end of battle.",
+  "es": "  → [Estimular el crecimiento] %s: +4 de daño hasta el final del combate."
+ },
+ "205c9b0b9e": {
+  "en": "  → [Descent from the Heavens] +%d damage for %d of the target's buff(s).",
+  "es": "  → [Descenso de los cielos] +%d de daño por %d mejora(s) del objetivo."
+ },
+ "207790f044": {
+  "en": "  → [Curse of the Deep] %s takes damage over time (%d) for 5 turns.",
+  "es": "  → [Maldición abisal] %s recibe daño periódico (%d) durante 5 turnos."
+ },
+ "2148a637ea": {
+  "en": "  → [Raise Shields] %s: +20 armor.",
+  "es": "  → [Alzar escudos] %s: +20 de armadura."
+ },
+ "2150c8c92c": {
+  "en": "  → [Troll] %s dealt no damage and stuns itself (1 turn).",
+  "es": "  → [Trol] %s no infligió daño y se aturde a sí mismo (1 turno)."
+ },
+ "215709a30a": {
+  "en": "  → [Unappreciated Beauty] %s deals %d damage to %s. HP: %d → %d",
+  "es": "  → [Belleza incomprendida] %s inflige %d de daño a %s. PS: %d → %d"
+ },
+ "216cdc51c9": {
+  "en": "  → [Banish Evil] %d buff(s) removed from %s.",
+  "es": "  → [Desterrar el mal] Se eliminan %d mejora(s) de %s."
+ },
+ "218fbcbf65": {
+  "en": "  → [Damsel in Distress] %s: provocation mark, +20 evasion.",
+  "es": "  → [Damisela en apuros] %s: marca de provocación, +20 de evasión."
+ },
+ "222bac24f2": {
+  "en": "  → [Voodoo Doll] ",
+  "es": "  → [Muñeco vudú] "
  },
  "237e3336dd": {
   "en": "  → [Garden] %s takes 15 true damage for the song debuff. HP: %d → %d",
@@ -111,6 +303,22 @@
   "en": "Target: %s",
   "es": "Objetivo: %s"
  },
+ "249fc93b71": {
+  "en": "  → [Jagged Trident] %s: -10 armor (2), DoT (%d) (2), forward 1.",
+  "es": "  → [Tridente dentado] %s: -10 de armadura (2), daño periódico (%d) (2), adelante 1."
+ },
+ "2553ee175c": {
+  "en": "  → %s is defeated by the werewolf's ambush!",
+  "es": "  → ¡%s cae derrotado por la emboscada del hombre lobo!"
+ },
+ "2560a9727a": {
+  "en": "  → [Lightning Hammer] %s is stunned.",
+  "es": "  → [Martillo de rayos] %s queda aturdido."
+ },
+ "25a81e57d1": {
+  "en": "  → [I'm Still Learning] %s: +30 evasion.",
+  "es": "  → [Todavía estoy aprendiendo] %s: +30 de evasión."
+ },
  "25d4ead42d": {
   "en": "🌿 %s is entangled in roots and can't move.",
   "es": "🌿 %s está enredado en raíces y no puede moverse."
@@ -119,9 +327,21 @@
   "en": "Campaign",
   "es": "Campaña"
  },
+ "2699eee286": {
+  "en": "  → [Might over Magic] %s: +15 armor, +2 to spell cost.",
+  "es": "  → [La fuerza por encima de la magia] %s: +15 de armadura, +2 al coste de los hechizos."
+ },
+ "26d2dddad5": {
+  "en": "🔱 [Poseidon] %s heals for %d unique buffs: +%d HP (%d → %d)",
+  "es": "🔱 [Poseidón] %s se cura por %d mejoras únicas: +%d PS (%d → %d)"
+ },
  "26e3a5d9e3": {
   "en": "Surrender and end the battle?",
   "es": "¿Rendirse y terminar el combate?"
+ },
+ "276e2b37c9": {
+  "en": "  → [Curse of Despair] %s: the next \"Chaos Strike\" will apply a 0.4 DoT for 5 turns (charges: %d).",
+  "es": "  → [Maldición de la desesperación] %s: el próximo «Golpe del caos» aplicará daño periódico de 0,4 durante 5 turnos (cargas: %d)."
  },
  "27df347b1c": {
   "en": "⛰️ [Bring Down the Ceiling] %s deals %d damage to %s. HP: %d → %d",
@@ -131,6 +351,18 @@
   "en": "🃏 [Jester] %s: +%d%% luck for %d missing Fantasy.",
   "es": "🃏 [Bufón] %s: +%d%% de suerte por %d de fantasía que falta."
  },
+ "28b8410073": {
+  "en": "  → [Riddle] %s is under a riddle: if it wounds the sphinx or moves, it takes 90%% damage.",
+  "es": "  → [Acertijo] %s está bajo un acertijo: si hiere a la esfinge o se mueve, recibirá un 90%% de daño."
+ },
+ "28c884f3f3": {
+  "en": "  → %s misses %s.",
+  "es": "  → %s no acierta a %s."
+ },
+ "2937f7c16a": {
+  "en": "  → [Back Off!] %s already has the maximum life charges.",
+  "es": "  → [¡Atrás!] %s ya tiene el máximo de cargas de vida."
+ },
  "2952e1a503": {
   "en": "The battle has begun!",
   "es": "¡Ha comenzado el combate!"
@@ -138,6 +370,10 @@
  "296329a1e0": {
   "en": "Battle is turn-based. Choose an ability or a spell, then a target. To cancel your selection, press the right mouse button.",
   "es": "El combate es por turnos. Elija una habilidad o un hechizo y, después, un objetivo. Para cancelar la selección, pulse el botón derecho del ratón."
+ },
+ "2970c85f73": {
+  "en": "  → [Touch of Death] Debuffs on %s extended by 1 turn.",
+  "es": "  → [Toque de la muerte] Las penalizaciones de %s se prolongan 1 turno."
  },
  "29b896b05d": {
   "en": "Passive",
@@ -151,6 +387,14 @@
   "en": "💀 [Koschei] %s loses 1 life charge (remaining: %d). HP restored to %d.",
   "es": "💀 [Koschéi] %s pierde 1 carga de vida (quedan: %d). PS restablecidos a %d."
  },
+ "2af73f829b": {
+  "en": "%s uses \"%s\".",
+  "es": "%s usa «%s»."
+ },
+ "2afb956eff": {
+  "en": "  → [Losing Streak] Mark on %s.",
+  "es": "  → [Racha negra] Marca sobre %s."
+ },
  "2bd6c90920": {
   "en": "After the mark, deals %d%% of current attack.",
   "es": "Tras la marca, inflige un %d%% del ataque actual."
@@ -159,13 +403,41 @@
   "en": "Cannot miss.",
   "es": "No puede fallar."
  },
+ "2c3bc7ca05": {
+  "en": "  → [Starfall] All units: +10 crit (2 turns).",
+  "es": "  → [Lluvia de estrellas] Todas las unidades: +10 de crítico (2 turnos)."
+ },
+ "2d3dce02b9": {
+  "en": "  → [Reflection] %s counterattacks %s for %d damage. HP: %d → %d",
+  "es": "  → [Reflejo] %s contraataca a %s y le inflige %d de daño. PS: %d → %d"
+ },
  "2e68ea3f23": {
   "en": "🔥 [Phoenix Feather] %s: death averted, health fully restored!",
   "es": "🔥 [Pluma de fénix] %s: ¡muerte evitada, salud totalmente restablecida!"
  },
+ "2e7e45e3fc": {
+  "en": "  → [Karma] %s: enemies take 50%% damage and copy debuffs.",
+  "es": "  → [Karma] %s: los enemigos reciben un 50%% de daño y copian las penalizaciones."
+ },
+ "2ecad99110": {
+  "en": "  → [Thornbush] %s is protected: an attacker will take 30%% of the Thorn Fairy's damage (3 turns).",
+  "es": "  → [Zarzal] %s está protegido: quien lo ataque recibirá el 30%% del daño del Hada de espinas (3 turnos)."
+ },
  "2f7a465b49": {
   "en": "🌿 [Alraune] %s restores %d HP (%d → %d).",
   "es": "🌿 [Alraune] %s recupera %d PS (%d → %d)."
+ },
+ "312725d79f": {
+  "en": "  → %s takes a stance: %s.",
+  "es": "  → %s adopta una postura: %s."
+ },
+ "314fb430fa": {
+  "en": "  → %s is defeated by the Cycle of Destruction!",
+  "es": "  → ¡%s cae derrotado por el Ciclo de destrucción!"
+ },
+ "316be6be08": {
+  "en": "  → [Sphinx] The riddle remains unsolved! %s takes %d damage (90%% of max HP). HP: %d → %d",
+  "es": "  → [Esfinge] ¡El acertijo sigue sin resolver! %s recibe %d de daño (90%% de los PS máx.). PS: %d → %d"
  },
  "3198c1a658": {
   "en": "permanent",
@@ -179,9 +451,41 @@
   "en": "⚡ %s: %s is pulled forward (line %d → %d).",
   "es": "⚡ %s: %s es atraído hacia delante (línea %d → %d)."
  },
+ "330f30b8ce": {
+  "en": "  → [Plant Venom] %s takes damage over time (%d) for 4 turns.",
+  "es": "  → [Veneno vegetal] %s recibe daño periódico (%d) durante 4 turnos."
+ },
+ "332906b30c": {
+  "en": "  → [Usurp] %s takes the ultimate \"%s\" from %s.",
+  "es": "  → [Usurpar] %s arrebata la habilidad definitiva «%s» a %s."
+ },
  "3345cb5552": {
   "en": "Log +",
   "es": "Registro +"
+ },
+ "33e02579d4": {
+  "en": "  → [Replay/Crit] %s (behind %s) takes damage over time (%d) for 2 turns.",
+  "es": "  → [Otra vez/Crítico] %s (detrás de %s) recibe daño periódico (%d) durante 2 turnos."
+ },
+ "353d3b1000": {
+  "en": "  → [I'm So Cute] %s gets a Mark of Innocence (50%% redirection).",
+  "es": "  → [Soy monísimo] %s recibe una marca de inocencia (50%% de desvío)."
+ },
+ "356c4cfbde": {
+  "en": "  → [Abandon Hope] %s: enemies can't receive buffs; an attempt = 80%% damage.",
+  "es": "  → [No hay esperanza] %s: los enemigos no pueden recibir mejoras; cada intento = 80%% de daño."
+ },
+ "35b49216a1": {
+  "en": "  → [Eel] %s: %s is stunned by the counterattack!",
+  "es": "  → [Anguila] %s: ¡%s queda aturdido por el contraataque!"
+ },
+ "35f71b35a2": {
+  "en": "  → [Life Drain] %s restores %d HP (50%% of the damage).",
+  "es": "  → [Absorber vida] %s recupera %d PS (el 50%% del daño)."
+ },
+ "363b5c61a7": {
+  "en": "  → [Balance] %s reflects %d true damage onto %s. HP: %d → %d",
+  "es": "  → [Equilibrio] %s refleja %d de daño puro sobre %s. PS: %d → %d"
  },
  "36d4e6d165": {
   "en": "☀ [Warrior of Day] %s: +10 max HP, +10 armor and +10 evasion for 3 turns.",
@@ -191,9 +495,29 @@
   "en": "  → [Garden] +15 true damage on a debuff. HP: %d → %d",
   "es": "  → [Jardín] +15 de daño puro al recibir una penalización. PS: %d → %d"
  },
+ "382f816f76": {
+  "en": "  → [Serpent King] Damage over time triggers on %s immediately: %d. HP: %d → %d",
+  "es": "  → [Rey serpiente] El daño periódico de %s se activa de inmediato: %d. PS: %d → %d"
+ },
+ "39f2f0ea78": {
+  "en": "  → [Earthshaker] %s takes %d damage (splash). HP: %d → %d",
+  "es": "  → [Rompetierras] %s recibe %d de daño (salpicadura). PS: %d → %d"
+ },
  "3a07afadb2": {
   "en": "  → [Banshee] Death shriek! All heroes get +20 damage for 1 turn.",
   "es": "  → [Banshee] ¡Alarido agónico! Todos los héroes obtienen +20 de daño durante 1 turno."
+ },
+ "3aa6bc6aab": {
+  "en": "Valkyrie passive",
+  "es": "Pasiva de la Valquiria"
+ },
+ "3b3535c260": {
+  "en": "  → [Quick as Lightning] %s: +%d evasion for the initiative difference (%d).",
+  "es": "  → [Rápido como el rayo] %s: +%d de evasión por la diferencia de iniciativa (%d)."
+ },
+ "3b4d9921a4": {
+  "en": "  → [Wheel of Samsara] %s restores %d HP from critical damage.",
+  "es": "  → [Rueda del samsara] %s recupera %d PS por el daño crítico."
  },
  "3babc0a8c4": {
   "en": "Choose a target for the ultimate: ",
@@ -203,13 +527,41 @@
   "en": "[color=lightblue]🛡 Stun resistance: %d%% (%d turn(s))[/color]",
   "es": "[color=lightblue]🛡 Resistencia al aturdimiento: %d%% (%d turno(s))[/color]"
  },
+ "3bf5b989d4": {
+  "en": "  → [Smith] %s: +5 armor for an ally's buff.",
+  "es": "  → [Herrero] %s: +5 de armadura por la mejora de un aliado."
+ },
+ "3c09831c61": {
+  "en": "🛡️ [Immortal] %s: \"My Fight Isn't Over\" — death shield restored!",
+  "es": "🛡️ [Inmortal] %s: «Mi lucha no ha terminado»: ¡escudo contra la muerte restablecido!"
+ },
+ "3c4c822394": {
+  "en": "  → Missed %s.",
+  "es": "  → Fallo contra %s."
+ },
+ "3c7b26e0de": {
+  "en": "  → [Mighty Blow] %s: +5 damage until the end of battle (total: %d).",
+  "es": "  → [Golpe poderoso] %s: +5 de daño hasta el final del combate (total: %d)."
+ },
  "3d80f78cc6": {
   "en": "🔥 [Hot Heart] %s: damage reflection increased (%d%%).",
   "es": "🔥 [Corazón ardiente] %s: reflejo de daño aumentado (%d%%)."
  },
+ "3e7cec412b": {
+  "en": "  → %s gains %d Majesty.",
+  "es": "  → %s obtiene %d de majestad."
+ },
+ "3f033c8210": {
+  "en": "Born for Battle",
+  "es": "Nacido para la batalla"
+ },
  "3f2ac33539": {
   "en": "🪨 [Growth] %s: +5 damage, +3 armor (permanent).",
   "es": "🪨 [Crecimiento] %s: +5 de daño, +3 de armadura (permanente)."
+ },
+ "405e8c3840": {
+  "en": "  → [Qilin] +%d damage for the initiative difference (%d).",
+  "es": "  → [Qilin] +%d de daño por la diferencia de iniciativa (%d)."
  },
  "41a44b6f24": {
   "en": "🦈 [Jaw Mark] %s deals %d damage to %s. HP: %d → %d",
@@ -219,6 +571,18 @@
   "en": "Spells cost x1.5 Fantasy; up to 2 spells per round in total for the whole team.",
   "es": "Los hechizos cuestan x1,5 de fantasía; como máximo 2 hechizos por ronda para todo el equipo."
  },
+ "426485253e": {
+  "en": "  → %s is defeated (%s)!",
+  "es": "  → ¡%s cae derrotado (%s)!"
+ },
+ "42755dbd41": {
+  "en": "  → [In Harmony with Nature] %s: back 1. Allies are immune to negative effects.",
+  "es": "  → [En armonía con la naturaleza] %s: atrás 1. Los aliados son inmunes a los efectos negativos."
+ },
+ "42be20956f": {
+  "en": "  → [Slumber] ",
+  "es": "  → [Adormecer] "
+ },
  "42f3f69287": {
   "en": "🌊 [Wavecleaver] %s takes %d damage for moving. HP: %d → %d",
   "es": "🌊 [Hiendeolas] %s recibe %d de daño por moverse. PS: %d → %d"
@@ -227,9 +591,21 @@
   "en": "  → [Princess] Dying Curse! %s permanently loses %d armor and gets a provocation mark.",
   "es": "  → [Princesa] ¡Maldición agónica! %s pierde %d de armadura para siempre y recibe una marca de provocación."
  },
+ "436fbb5a05": {
+  "en": "  → [Cruelty] All units: +10 damage, -10 armor (1 turn).",
+  "es": "  → [Crueldad] Todas las unidades: +10 de daño, -10 de armadura (1 turno)."
+ },
  "444c7efc5e": {
   "en": "  → %s is defeated by the Dead Calm!",
   "es": "  → ¡%s cae derrotado por la Calma chicha!"
+ },
+ "448fb57db6": {
+  "en": "  → [Monkey Business] All buffs removed from %s.",
+  "es": "  → [Monerías] Se eliminan todas las mejoras de %s."
+ },
+ "44d2d1d2f7": {
+  "en": "  → [Slumber] %s: %d debuffs (3 needed for a stun).",
+  "es": "  → [Adormecer] %s: %d penalizaciones (se necesitan 3 para aturdir)."
  },
  "44ec84aec5": {
   "en": "A mark can only be placed on a living unit of the right team.",
@@ -243,6 +619,22 @@
   "en": "🎵 [Enchanting Song] %s: enemies lose another 4 attack (total -%d).",
   "es": "🎵 [Canción hechizante] %s: los enemigos pierden otros 4 de ataque (en total -%d)."
  },
+ "45e75e84ba": {
+  "en": "  → [Griffin] %s deals %d return damage to %s (first attack). HP: %d → %d",
+  "es": "  → [Grifo] %s inflige %d de daño de respuesta a %s (primer ataque). PS: %d → %d"
+ },
+ "47252829bd": {
+  "en": "  → [Rear Guard] %s takes 50%% less damage from the rear positions.",
+  "es": "  → [Defensor de la retaguardia] %s recibe un 50%% menos de daño desde las posiciones traseras."
+ },
+ "478bf4cd80": {
+  "en": "  → [Stone Wall] A Boulder is summoned to position %d!",
+  "es": "  → [Muro de piedra] ¡Se invoca un Pedrusco en la posición %d!"
+ },
+ "47bab8d4d3": {
+  "en": "  → [Confession] %s has no debuffs.",
+  "es": "  → [Confesión] %s no tiene penalizaciones."
+ },
  "47c12609ba": {
   "en": "Mark effect: %s [%s]",
   "es": "Efecto de la marca: %s [%s]"
@@ -250,6 +642,10 @@
  "48cce60fc1": {
   "en": "  → [Hades] %s restores %d Fantasy for an enemy's death (total: %d).",
   "es": "  → [Hades] %s recupera %d de fantasía por la muerte de un enemigo (total: %d)."
+ },
+ "4908bd40b8": {
+  "en": "  → [Coatl] %s restores %d HP for a crit.",
+  "es": "  → [Cóatl] %s recupera %d PS por un crítico."
  },
  "492693e8e5": {
   "en": "💧 [Aquarius] %s: +15 damage for not moving (permanent).",
@@ -259,29 +655,117 @@
   "en": "  → [Whirlpool] The enemies' positions are reversed!",
   "es": "  → [Remolino] ¡Las posiciones de los enemigos se invierten!"
  },
+ "4b574cd366": {
+  "en": "  → [Ink Cloud] No living tentacles: %s gains another 30 Majesty.",
+  "es": "  → [Nube de tinta] No quedan tentáculos vivos: %s obtiene otros 30 de majestad."
+ },
  "4c0413bd6d": {
   "en": "Defeat! All heroes are dead. Returning to the main menu...",
   "es": "¡Derrota! Todos los héroes han muerto. Volviendo al menú principal..."
+ },
+ "4c1152d7b7": {
+  "en": "Werewolf passive",
+  "es": "Pasiva del hombre lobo"
+ },
+ "4c3b43ef6c": {
+  "en": "  → [Succubus] -30%% damage from the god %s.",
+  "es": "  → [Súcubo] -30%% de daño del dios %s."
+ },
+ "4c7debb4e5": {
+  "en": "  → [Buccaneer] %s: +10%% luck for a crit (total %d%%)",
+  "es": "  → [Filibustero] %s: +10%% de suerte por un crítico (total %d%%)"
+ },
+ "4cc84ef63e": {
+  "en": "  → [Heart of Nature] %s restores %d HP (%d → %d).",
+  "es": "  → [Corazón de la naturaleza] %s recupera %d PS (%d → %d)."
+ },
+ "4d2305e59c": {
+  "en": "  → [Split Up] %s restores %d HP (%d → %d), -%d damage until the end of battle.",
+  "es": "  → [Separarse] %s recupera %d PS (%d → %d), -%d de daño hasta el final del combate."
+ },
+ "4d442926a7": {
+  "en": "🗡️ %s (\"I Know What I'm Doing\" stance) strikes twice!",
+  "es": "🗡️ ¡%s (postura «Sé lo que hago») golpea dos veces!"
  },
  "4de21dc965": {
   "en": "Rakshasa passive",
   "es": "Pasiva del rakshasa"
  },
+ "4ec29945e4": {
+  "en": "  → [Punishment for the Unworthy] +%d damage (the target has %d Majesty).",
+  "es": "  → [Castigo para los indignos] +%d de daño (el objetivo tiene %d de majestad)."
+ },
+ "4f4b02d3b3": {
+  "en": "  → [Guard] +30 accuracy and +15%% luck against the killer of allies.",
+  "es": "  → [Guardia] +30 de precisión y +15%% de suerte contra el asesino de sus aliados."
+ },
+ "4f788152b1": {
+  "en": "  → [Baleful Touch] +%d damage for %d debuff(s).",
+  "es": "  → [Toque funesto] +%d de daño por %d penalización(es)."
+ },
+ "4fd1e5e78e": {
+  "en": "Troll passive",
+  "es": "Pasiva del trol"
+ },
+ "50284d636b": {
+  "en": "  → [Cycle of Destruction] %s deals %d damage to %s%s.",
+  "es": "  → [Ciclo de destrucción] %s inflige %d de daño a %s%s."
+ },
+ "506884f9f0": {
+  "en": "  → [Terrifying Roar] Allies +10 damage, enemies -10 damage for 3 turns.",
+  "es": "  → [Rugido aterrador] Aliados +10 de daño, enemigos -10 de daño durante 3 turnos."
+ },
  "52a4bc2f13": {
   "en": "✨ [Artifact] %s restores %d HP (%d → %d).",
   "es": "✨ [Artefacto] %s recupera %d PS (%d → %d)."
+ },
+ "52ea635f2f": {
+  "en": "  → [Purifying Horn] +%d true damage for %d debuff(s). HP: %d → %d",
+  "es": "  → [Cuerno purificador] +%d de daño puro por %d penalización(es). PS: %d → %d"
+ },
+ "53b2845372": {
+  "en": "  → [Warrior of Night] %s: +10 evasion.",
+  "es": "  → [Guerrera de la noche] %s: +10 de evasión."
+ },
+ "53c34bb133": {
+  "en": "  → [Voodoo Doll] %s takes %d damage (50%% of %s's). HP: %d → %d",
+  "es": "  → [Muñeco vudú] %s recibe %d de daño (50%% del de %s). PS: %d → %d"
  },
  "545cdad354": {
   "en": "  → %s is defeated by Armageddon!",
   "es": "  → ¡%s cae derrotado por el Armagedón!"
  },
+ "5494348dce": {
+  "en": "  → %s is defeated by root thorns!",
+  "es": "  → ¡%s cae derrotado por las espinas de raíz!"
+ },
+ "54f2b3e725": {
+  "en": "  → [Troll] ",
+  "es": "  → [Trol] "
+ },
  "551311e42a": {
   "en": "🍺 [Sailor] %s restores %d HP from the Rum! HP: %d → %d",
   "es": "🍺 [Marinero] ¡%s recupera %d PS gracias al Ron! PS: %d → %d"
  },
+ "568690ff09": {
+  "en": "  → [Grim Bargain] %s: +3 initiative for 2 turns, ultimate ability blocked for 1 turn.",
+  "es": "  → [Trato siniestro] %s: +3 de iniciativa durante 2 turnos, habilidad definitiva bloqueada durante 1 turno."
+ },
+ "57227f6f52": {
+  "en": "  → [Infernal Guillotine] Mark on %s — it will trigger at the start of the devil's next turn.",
+  "es": "  → [Guillotina infernal] Marca sobre %s: se activará al comienzo del próximo turno del diablo."
+ },
  "572e8abfe1": {
   "en": "⚔ [Excalibur] %s: +%d damage (Fantasy spent).",
   "es": "⚔ [Excalibur] %s: +%d de daño (fantasía gastada)."
+ },
+ "574dcc5441": {
+  "en": "  → [As the Stars Decreed] Allies get the effect of their cells (2 turns).",
+  "es": "  → [Como dictaron las estrellas] Los aliados reciben el efecto de sus casillas (2 turnos)."
+ },
+ "57add737c8": {
+  "en": "  → [%s] %s is stunned by a critical hit!",
+  "es": "  → [%s] ¡%s queda aturdido por un golpe crítico!"
  },
  "57b1a8ba21": {
   "en": "Effects:",
@@ -291,6 +775,54 @@
   "en": "⚡ Spell \"%s\" used (cost: %d⚛). Fantasy: %d/%d.",
   "es": "⚡ Hechizo «%s» usado (coste: %d⚛). Fantasía: %d/%d."
  },
+ "587035ffce": {
+  "en": "  → [Graceful Bearing] %s: +20 armor, +20 evasion.",
+  "es": "  → [Porte grácil] %s: +20 de armadura, +20 de evasión."
+ },
+ "58737d2d2e": {
+  "en": "  → %s is defeated by the Sphinx's Riddle!",
+  "es": "  → ¡%s cae derrotado por el Acertijo de la Esfinge!"
+ },
+ "58aa3884bc": {
+  "en": "  → [Chaos Strike/Curse] %s takes damage over time (%d) for 5 turns.",
+  "es": "  → [Golpe del caos/Maldición] %s recibe daño periódico (%d) durante 5 turnos."
+ },
+ "5a1a25e70c": {
+  "en": "  → [Root Shield] %s: +%d armor, 40%% thorns (%d turns).",
+  "es": "  → [Escudo de raíces] %s: +%d de armadura, espinas 40%% (%d turnos)."
+ },
+ "5b71a1b69e": {
+  "en": "  → [Revelry] All units: +20 luck, +20 evasion, -30 accuracy, -15 armor for 2 turns.",
+  "es": "  → [Jolgorio] Todas las unidades: +20 de suerte, +20 de evasión, -30 de precisión, -15 de armadura durante 2 turnos."
+ },
+ "5c05403bbd": {
+  "en": "  → [Monkey Business] %s's stance is broken.",
+  "es": "  → [Monerías] Se rompe la postura de %s."
+ },
+ "5c76a43994": {
+  "en": "  → [Indestructible] %s: +5 armor for being attacked (3 turns).",
+  "es": "  → [Indestructible] %s: +5 de armadura por ser atacado (3 turnos)."
+ },
+ "5f39c5ec4c": {
+  "en": "  → [Thornbush] %s takes %d return damage. HP: %d → %d",
+  "es": "  → [Zarzal] %s recibe %d de daño de respuesta. PS: %d → %d"
+ },
+ "5fa562a4f8": {
+  "en": "  → [Life Siphon] %s restores %d HP (%d → %d).",
+  "es": "  → [Succionar vida] %s recupera %d PS (%d → %d)."
+ },
+ "60286694b9": {
+  "en": "  → [Hell's Advance] %s: forward 1.",
+  "es": "  → [Avance del infierno] %s: adelante 1."
+ },
+ "602d29d170": {
+  "en": "  → [Entangle] %s is stunned (there was no stance).",
+  "es": "  → [Enredar] %s queda aturdido (no tenía postura)."
+ },
+ "60b35e4d5d": {
+  "en": "  → [Clank of Chains] DoT (%d) for 4 turns, targets forward 1.",
+  "es": "  → [Estrépito de cadenas] Daño periódico (%d) durante 4 turnos, objetivos adelante 1."
+ },
  "617164d0f5": {
   "en": "🔱 [Trident of Poseidon] %s gains +7 to \"%s\" for 1 turn.",
   "es": "🔱 [Tridente de Poseidón] %s obtiene +7 a «%s» durante 1 turno."
@@ -298,6 +830,22 @@
  "61fefc0a8c": {
   "en": "A god in the first position accumulates a debuff (-1 initiative, -5 armor and -5 evasion per turn, stacking while they stay). The Drowned Maiden's \"Down\" can extend the debuff by 1 turn after leaving the position — the stack is kept if the god returns.",
   "es": "Un dios en la primera posición acumula una penalización (-1 de iniciativa, -5 de armadura y -5 de evasión por turno, acumulables mientras permanezca). El «Abajo» de la Ahogada puede prolongar la penalización 1 turno tras abandonar la posición; la acumulación se conserva si el dios vuelve."
+ },
+ "626dfbf7ea": {
+  "en": "Eel passive",
+  "es": "Pasiva de la Anguila"
+ },
+ "65779f5a03": {
+  "en": "  → [Sword Dance] %s heals %d HP for the kill. HP: %d → %d",
+  "es": "  → [Danza de la espada] %s se cura %d PS por la muerte. PS: %d → %d"
+ },
+ "65a7b9ac32": {
+  "en": "  → [Zeus's Thunderbolt] %s takes %d damage over time for %d turns.",
+  "es": "  → [El rayo de Zeus] %s recibe %d de daño periódico durante %d turnos."
+ },
+ "65b3cf13b4": {
+  "en": "  → [Warrior of Day] %s: +10 evasion.",
+  "es": "  → [Guerrera del día] %s: +10 de evasión."
  },
  "67a47fd779": {
   "en": "Choose a target for: ",
@@ -307,9 +855,41 @@
   "en": "🔥 [Hot Heart] %s restores %d HP (%d → %d).",
   "es": "🔥 [Corazón ardiente] %s recupera %d PS (%d → %d)."
  },
+ "682c66847a": {
+  "en": "  → [Dance of the Trickster] %s: +30 evasion (2 turns), %d enemy(ies) lose 10 luck each, +%d luck (2 turns).",
+  "es": "  → [Danza del embaucador] %s: +30 de evasión (2 turnos), %d enemigo(s) pierden 10 de suerte cada uno, +%d de suerte (2 turnos)."
+ },
+ "6921b6d549": {
+  "en": "  → [Burning Kiss] %s: -15 evasion, -15 attack for 4 turns.",
+  "es": "  → [Beso ardiente] %s: -15 de evasión, -15 de ataque durante 4 turnos."
+ },
+ "6a82c83d96": {
+  "en": "  [Strike %d] → %s takes %d damage%s. HP: %d → %d",
+  "es": "  [Golpe %d] → %s recibe %d de daño%s. PS: %d → %d"
+ },
+ "6c01c4850b": {
+  "en": "  → [Fury of the Ocean] No tentacles left — %s takes %d damage (150%%). HP: %d → %d",
+  "es": "  → [Furia del océano] No quedan tentáculos: %s recibe %d de daño (150%%). PS: %d → %d"
+ },
+ "6c10ed5912": {
+  "en": "  → [Loki] ",
+  "es": "  → [Loki] "
+ },
+ "6c9b053025": {
+  "en": "  → [Ancient Curse] Mark on position %d: -2 damage and -2 armor until the end of battle.",
+  "es": "  → [Maldición antigua] Marca en la posición %d: -2 de daño y -2 de armadura hasta el final del combate."
+ },
  "6d0294994c": {
   "en": "🛡 [Death Shield] %s: restores full HP (%d) instead of dying!",
   "es": "🛡 [Escudo de la muerte] %s: ¡restablece todos sus PS (%d) en lugar de morir!"
+ },
+ "6d77b4726d": {
+  "en": "  → %s is defeated by reflected damage!",
+  "es": "  → ¡%s cae derrotado por el daño reflejado!"
+ },
+ "6df6eaf557": {
+  "en": "Revelry",
+  "es": "Jolgorio"
  },
  "6e5d142454": {
   "en": "Gods' and enemies' abilities have usable positions, a target, a cost and effects. Hovering over a button shows a detailed description.",
@@ -319,17 +899,73 @@
   "en": "All clear",
   "es": "Entendido todo"
  },
+ "6ec089f648": {
+  "en": "  → [Tear Apart] Repeat #%d: %s takes %d damage. HP: %d → %d",
+  "es": "  → [Despedazar] Repetición n.º %d: %s recibe %d de daño. PS: %d → %d"
+ },
+ "70529f441a": {
+  "en": "  → %s is defeated by Reflection!",
+  "es": "  → ¡%s cae derrotado por el Reflejo!"
+ },
+ "7067f6a162": {
+  "en": "  → Strike #%d: missed %s.",
+  "es": "  → Golpe n.º %d: fallo contra %s."
+ },
+ "70fc430bbb": {
+  "en": "  → [Raise Shields] %s deals %d return damage to %s. HP: %d → %d",
+  "es": "  → [Alzar escudos] %s inflige %d de daño de respuesta a %s. PS: %d → %d"
+ },
+ "7110bb2303": {
+  "en": "  → [Cannon] Target %d in the chain: %d%% damage (%d).",
+  "es": "  → [Cañón] Objetivo %d de la cadena: %d%% de daño (%d)."
+ },
+ "715230cf8e": {
+  "en": "  → [Oni Fury] %s: HP <50%%, fury! +5 initiative, +15 damage until the end of battle.",
+  "es": "  → [Furia oni] %s: PS <50%%, ¡furia! +5 de iniciativa, +15 de daño hasta el final del combate."
+ },
  "71861380cb": {
   "en": "⚡ %s: %s takes %d damage over time (%d%% of max HP) for %d turn(s).",
   "es": "⚡ %s: %s recibe %d de daño periódico (%d%% de los PS máx.) durante %d turno(s)."
+ },
+ "71c7830f54": {
+  "en": "  → [Trust in Fate] %s restores %d HP (%d%%).",
+  "es": "  → [Confía en el destino] %s recupera %d PS (%d%%)."
+ },
+ "73fc191029": {
+  "en": "  → [Vicious Strike] True damage (target's luck %d%% < 10%%).",
+  "es": "  → [Golpe malicioso] Daño puro (suerte del objetivo %d%% < 10%%)."
  },
  "745d553063": {
   "en": "✨ [Blessing] %s receives a blessing from their idol.",
   "es": "✨ [Bendición] %s recibe la bendición de su ídolo."
  },
+ "752478c125": {
+  "en": "  → %s is defeated by the Griffin's return damage!",
+  "es": "  → ¡%s cae derrotado por el daño de respuesta del Grifo!"
+ },
+ "752816af7d": {
+  "en": "  → [Hound] +%d damage for %d%% of the target's missing HP.",
+  "es": "  → [Sabueso] +%d de daño por el %d%% de PS que le faltan al objetivo."
+ },
  "75e25957cb": {
   "en": "%s skips the turn.",
   "es": "%s pasa el turno."
+ },
+ "77403af2f8": {
+  "en": "  [Lightning %d] → %s takes %d damage%s. HP: %d → %d",
+  "es": "  [Rayo %d] → %s recibe %d de daño%s. PS: %d → %d"
+ },
+ "7767300b39": {
+  "en": "  → [Cycle of Destruction] %s misses %s.",
+  "es": "  → [Ciclo de destrucción] %s falla contra %s."
+ },
+ "7776e0a531": {
+  "en": "  → [Drink with Death] %s and %s take damage over time (%d) for 2 turns.",
+  "es": "  → [Bebe con la muerte] %s y %s reciben daño periódico (%d) durante 2 turnos."
+ },
+ "7781f03e52": {
+  "en": "  → [Sea Cavalry] %s: +20 armor and +20 attack for 3 turns.",
+  "es": "  → [Caballería marina] %s: +20 de armadura y +20 de ataque durante 3 turnos."
  },
  "77eb4e8f63": {
   "en": "🔥 [Phoenix Feather] %s loses %d HP at the start of the turn (%d → %d).",
@@ -343,9 +979,17 @@
   "en": "The spell has already been used the maximum number of times this round.",
   "es": "El hechizo ya se ha usado el número máximo de veces en esta ronda."
  },
+ "7960895824": {
+  "en": "  → [Balance] %s: while allies take damage, the enemies suffer (1/4 as true damage).",
+  "es": "  → [Equilibrio] %s: mientras los aliados reciben daño, los enemigos sufren (1/4 como daño puro)."
+ },
  "799123068e": {
   "en": "✨ [Nemesis] %s: %+d Majesty for the coming encounter with the Nemesis.",
   "es": "✨ [Némesis] %s: %+d de majestad por el próximo encuentro con la Némesis."
+ },
+ "7a4512c295": {
+  "en": "  → [Hammer Strike] Target's armor above 50 — the second strike missed.",
+  "es": "  → [Golpe de martillo] Armadura del objetivo superior a 50: el segundo golpe falló."
  },
  "7b45e8e8be": {
   "en": "⚡ Reread: the battle will start over under the same conditions.",
@@ -363,29 +1007,121 @@
   "en": "⚡ %s: %s is pushed back (line %d → %d).",
   "es": "⚡ %s: %s retrocede empujado (línea %d → %d)."
  },
+ "7d2ba4003d": {
+  "en": "  → [Karma] %s reflects %d damage onto %s. HP: %d → %d",
+  "es": "  → [Karma] %s refleja %d de daño sobre %s. PS: %d → %d"
+ },
+ "7d5c858e70": {
+  "en": "  → [Voodoo Doll] Mark on %s: 50%% of damage and debuffs go to the unit behind (2 turns).",
+  "es": "  → [Muñeco vudú] Marca sobre %s: el 50%% del daño y las penalizaciones pasan a la unidad de detrás (2 turnos)."
+ },
+ "7dbdc39f1c": {
+  "en": "🗿 [Sphinx] %s: Statue Form! +30 armor.",
+  "es": "🗿 [Esfinge] %s: ¡Forma de estatua! +30 de armadura."
+ },
+ "7dd59389eb": {
+  "en": "  → %s: -15 accuracy for 1 turn.",
+  "es": "  → %s: -15 de precisión durante 1 turno."
+ },
  "7e02b21205": {
   "en": "🛡️ %s: spell immunity — \"%s\" dispelled!",
   "es": "🛡️ %s: inmunidad a hechizos: ¡«%s» se disipa!"
+ },
+ "7e78c26ac7": {
+  "en": "🔄 [Transformation] %s (line %d) turns into %s (+20%% HP/damage/accuracy)!",
+  "es": "🔄 [Transformación] ¡%s (línea %d) se convierte en %s (+20%% de PS/daño/precisión)!"
  },
  "7ea4c03e78": {
   "en": "Delayed mark: %s, position %d, side: %s",
   "es": "Marca diferida: %s, posición %d, lado: %s"
  },
+ "7f5d8d9ae7": {
+  "en": "  → [Wasting Away Over Gold] %s restores 15 Fantasy (total: %d) and removes debuffs.",
+  "es": "  → [Consumirse sobre el oro] %s recupera 15 de fantasía (total: %d) y elimina las penalizaciones."
+ },
+ "7fe89cb124": {
+  "en": "Unicorn passive",
+  "es": "Pasiva del Unicornio"
+ },
+ "80dfa7c6de": {
+  "en": "  → [The Last Battle] %s: %d buffs removed, +%d damage.",
+  "es": "  → [La última batalla] %s: %d mejoras eliminadas, +%d de daño."
+ },
+ "81263d00db": {
+  "en": "  → [Banish Evil] ",
+  "es": "  → [Desterrar el mal] "
+ },
+ "81867a0606": {
+  "en": "  → [The Arrow in My Body] %s takes %d true damage. HP: %d → %d",
+  "es": "  → [La flecha en mi cuerpo] %s recibe %d de daño puro. PS: %d → %d"
+ },
  "81aab0bff1": {
   "en": "%d turn(s)",
   "es": "%d turno(s)"
+ },
+ "81ac8c26f5": {
+  "en": "  → [Cobra Strike] %s takes damage over time (%d) for 2 turns.",
+  "es": "  → [Ataque de cobra] %s recibe daño periódico (%d) durante 2 turnos."
  },
  "81df0c4692": {
   "en": "⚡ %s: %s: -%d to %s for %d turn(s).",
   "es": "⚡ %s: %s: -%d a %s durante %d turno(s)."
  },
+ "83bc5c7160": {
+  "en": "  → [On the Head] %s is stunned! (15%% chance).",
+  "es": "  → [En toda la cabeza] ¡%s queda aturdido! (15%% de probabilidad)."
+ },
  "84e25a9ca7": {
   "en": "The heroes have access to the unique spell \"Rum.\"",
   "es": "Los héroes tienen acceso al hechizo único «Ron»."
  },
+ "84ff48a6fc": {
+  "en": "  → [Upgrade Gear] +%d armor, +%d damage (tokens: %d).",
+  "es": "  → [Mejorar el equipo] +%d de armadura, +%d de daño (fichas: %d)."
+ },
+ "850ca10444": {
+  "en": "  → [Soul Catcher] %s heals %s for %d HP (%d → %d). 15 Fantasy spent.",
+  "es": "  → [Cazador de almas] %s cura a %s %d PS (%d → %d). Se gastan 15 de fantasía."
+ },
+ "852202c440": {
+  "en": "  → [Eel] ",
+  "es": "  → [Anguila] "
+ },
+ "855d2716fe": {
+  "en": "  → [Sphinx] %s feeds on the answer: +%d HP (%d → %d).",
+  "es": "  → [Esfinge] %s se alimenta de la respuesta: +%d PS (%d → %d)."
+ },
+ "857c5a5d74": {
+  "en": "  → [Hear My Cry] All enemies gain 1 level of oblivion.",
+  "es": "  → [Escucha mi grito] Todos los enemigos reciben 1 nivel de olvido."
+ },
+ "85eec7ac51": {
+  "en": "🐍 [Medusa] %s absorbs someone's petrification: +%d HP (%d → %d).",
+  "es": "🐍 [Medusa] %s absorbe la petrificación de alguien: +%d PS (%d → %d)."
+ },
  "870b42ecc8": {
   "en": "🐙 %s can't be moved.",
   "es": "🐙 No se puede mover a %s."
+ },
+ "892c49d7e9": {
+  "en": "  → [On the Head] ",
+  "es": "  → [En toda la cabeza] "
+ },
+ "8a0f6389f4": {
+  "en": "  → %s is defeated by Karma!",
+  "es": "  → ¡%s cae derrotado por el Karma!"
+ },
+ "8a7c924890": {
+  "en": "⛈ Zeus's Eternal Storm — %d lightning strike(s)!",
+  "es": "⛈ ¡Tormenta Eterna de Zeus: %d rayo(s)!"
+ },
+ "8a8031ef43": {
+  "en": "  → [Black Lightning] A spell was used — true damage!",
+  "es": "  → [Rayo negro] Se usó un hechizo: ¡daño puro!"
+ },
+ "8ac5ee8bff": {
+  "en": "  → [Razor Wings] %s: -%d armor (5%%) for 4 turns.",
+  "es": "  → [Alas afiladas] %s: -%d de armadura (5%%) durante 4 turnos."
  },
  "8adfa11f2d": {
   "en": "Choose a position for the mark: ",
@@ -395,9 +1131,37 @@
   "en": "A unit with more than 50 armor gains 7% HP regeneration for 1 turn.",
   "es": "Una unidad con más de 50 de armadura obtiene un 7% de regeneración de PS durante 1 turno."
  },
+ "8d8a90e7c9": {
+  "en": "  → [Double Bite] %s puts a jaw mark on %s.",
+  "es": "  → [Doble mordisco] %s pone una marca de las fauces a %s."
+ },
  "8de3e3e58b": {
   "en": "30% chance of a fog round (60% while a Jotunn is alive): all heroes get -20 damage (attack) for 1 turn.",
   "es": "30% de probabilidad de ronda de niebla (60% mientras viva un jotun): todos los héroes reciben -20 de daño (ataque) durante 1 turno."
+ },
+ "8df85bab7c": {
+  "en": "Kraken passive",
+  "es": "Pasiva del Kraken"
+ },
+ "8e546ff748": {
+  "en": "  → [Lion's Bite] %s heals %d HP (half the damage). HP: %d → %d",
+  "es": "  → [Mordisco de león] %s se cura %d PS (la mitad del daño). PS: %d → %d"
+ },
+ "8e9f2784e1": {
+  "en": "  → [Tentacle] %s also gains %d Majesty.",
+  "es": "  → [Tentáculo] %s también obtiene %d de majestad."
+ },
+ "8ea2a5f9d1": {
+  "en": "🎩 [Samedi's Hat] %s takes %d damage for a debuff. HP: %d → %d",
+  "es": "🎩 [Sombrero de Samedi] %s recibe %d de daño por una penalización. PS: %d → %d"
+ },
+ "8eacc0d2cf": {
+  "en": "  → [Into the Sarcophagus] %s is stunned and invulnerable until Set's next turn.",
+  "es": "  → [Al sarcófago] %s queda aturdido e invulnerable hasta el próximo turno de Set."
+ },
+ "8eb79adc83": {
+  "en": "  → [Trust in Fate] Damage reduced by %d%%.",
+  "es": "  → [Confía en el destino] Daño reducido en un %d%%."
  },
  "8f523d2a4c": {
   "en": "[color=red]⚡ Stunned[/color]",
@@ -411,9 +1175,25 @@
   "en": "Danu passive",
   "es": "Pasiva de Danu"
  },
+ "91ca488422": {
+  "en": "  → [Triumph of Evil] %s takes %d damage. HP: %d → %d",
+  "es": "  → [Triunfo del mal] %s recibe %d de daño. PS: %d → %d"
+ },
+ "91fb79d5de": {
+  "en": "  → [Avatar] %s: forward 2, 2 random effects for 3 turns.",
+  "es": "  → [Avatar] %s: adelante 2, 2 efectos aleatorios durante 3 turnos."
+ },
  "931ec5130c": {
   "en": "On the campaign screen you choose sections, open rooms and launch missions. Right-click closes the current window or goes back.",
   "es": "En la pantalla de campaña se eligen secciones, se abren salas y se inician misiones. El clic derecho cierra la ventana actual o vuelve atrás."
+ },
+ "93b42bee3a": {
+  "en": "  → [Hot Heart] %s reflects %d damage (%d%%) onto %s. HP: %d → %d",
+  "es": "  → [Corazón ardiente] %s refleja %d de daño (%d%%) sobre %s. PS: %d → %d"
+ },
+ "93d37f3fb7": {
+  "en": "  → [Maui's Hook] %s: +3 initiative for 2 turns.",
+  "es": "  → [Anzuelo de Maui] %s: +3 de iniciativa durante 2 turnos."
  },
  "9483f3d4f9": {
   "en": "If a god (hero) receives a debuff, they take another 15 true damage.",
@@ -427,6 +1207,10 @@
   "en": "[b]%s[/b] (line %d)",
   "es": "[b]%s[/b] (línea %d)"
  },
+ "95cf6cc59c": {
+  "en": "  → [Move with the Sand] %s advances: line %d → %d.",
+  "es": "  → [Moverse con la arena] %s avanza: línea %d → %d."
+ },
  "9613b44041": {
   "en": "Stance",
   "es": "Postura"
@@ -439,25 +1223,61 @@
   "en": "⚔ Location: %s",
   "es": "⚔ Ubicación: %s"
  },
+ "98cb286a2f": {
+  "en": "  → [Slumber] %s: %d debuffs → stunned for %d turn(s)!",
+  "es": "  → [Adormecer] %s: %d penalizaciones → ¡aturdido durante %d turno(s)!"
+ },
+ "98f2708fa4": {
+  "en": "Mummy's Aura",
+  "es": "Aura de la momia"
+ },
+ "998d5b1267": {
+  "en": "  → %s takes %d damage%s. HP: %d → %d",
+  "es": "  → %s recibe %d de daño%s. PS: %d → %d"
+ },
+ "99a3bc8a22": {
+  "en": "  → [Valiant Strike] An ally fell this round — critical hit!",
+  "es": "  → [Golpe valeroso] Un aliado cayó en esta ronda: ¡golpe crítico!"
+ },
  "99fe4a7c36": {
   "en": "--- Round %d ---",
   "es": "--- Ronda %d ---"
+ },
+ "9ab1eb2673": {
+  "en": "  → [Dance of the Trickster] %s: forward 1 (line %d → %d).",
+  "es": "  → [Danza del embaucador] %s: adelante 1 (línea %d → %d)."
  },
  "9ab9583c6d": {
   "en": "🏹 [Rain of Arrows] %s deals %d damage to %s. HP: %d → %d",
   "es": "🏹 [Lluvia de flechas] %s inflige %d de daño a %s. PS: %d → %d"
  },
+ "9b920be4d1": {
+  "en": "  → [Miss] %s: effect %s triggers.",
+  "es": "  → [Fallo] %s: se activa el efecto %s."
+ },
  "9b958e4da6": {
   "en": "😈 [Nightmare] %s: death shield activated for 1 turn.",
   "es": "😈 [Pesadilla] %s: escudo contra la muerte activado durante 1 turno."
+ },
+ "9c312bab3b": {
+  "en": "🐺 [Werewolf] %s: from round 3, +30 evasion, +30 luck, +30 damage.",
+  "es": "🐺 [Hombre lobo] %s: desde la ronda 3, +30 de evasión, +30 de suerte, +30 de daño."
  },
  "9c3737fff2": {
   "en": "Abilities",
   "es": "Habilidades"
  },
+ "9c85ece3a4": {
+  "en": "  → [Holy Retribution] +%d damage for %d fallen allies. HP: %d → %d",
+  "es": "  → [Castigo sagrado] +%d de daño por %d aliados caídos. PS: %d → %d"
+ },
  "9d5f2ee5d6": {
   "en": "Additionally:",
   "es": "Además:"
+ },
+ "9d63a35c36": {
+  "en": "  → [Enchanting Song] %s: enemies lose 4 attack each round of the stance.",
+  "es": "  → [Canción hechizante] %s: los enemigos pierden 4 de ataque en cada ronda de la postura."
  },
  "9d77a9b5e8": {
   "en": "No unique battle rules — just flavor text at the start of battle.",
@@ -475,13 +1295,45 @@
   "en": " (DEAD)",
   "es": " (MUERTO)"
  },
+ "9fcb0446b1": {
+  "en": "  → [Disobedience] +%d damage for %d%% of Koschei's own armor.",
+  "es": "  → [Desobediencia] +%d de daño por el %d%% de la propia armadura de Koschéi."
+ },
+ "a0065363ed": {
+  "en": "  → [Caress of the Whip] +%d damage for %d debuff(s).",
+  "es": "  → [Caricia del látigo] +%d de daño por %d penalización(es)."
+ },
+ "a04f541b43": {
+  "en": "  → [Auto-da-fé] Mark on position %d for 2 rounds.",
+  "es": "  → [Auto de fe] Marca en la posición %d durante 2 rondas."
+ },
+ "a0facc2a0f": {
+  "en": "  → [Tear Apart] %s loses %d armor for %d turns (%d hits out of %d).",
+  "es": "  → [Despedazar] %s pierde %d de armadura durante %d turnos (%d impactos de %d)."
+ },
  "a109aa86d7": {
   "en": "🌙 [Warrior of Night] %s: +10 damage, +10 accuracy and +10 luck for 3 turns.",
   "es": "🌙 [Guerrera de la noche] %s: +10 de daño, +10 de precisión y +10 de suerte durante 3 turnos."
  },
+ "a15bb913bb": {
+  "en": "  → [Wrath from Above] %s: +10 accuracy and +10 luck permanently.",
+  "es": "  → [Castigo del cielo] %s: +10 de precisión y +10 de suerte para siempre."
+ },
  "a19645f1fd": {
   "en": "Cost: %d Majesty",
   "es": "Coste: %d de majestad"
+ },
+ "a1ed605496": {
+  "en": "💥 %s (\"Bombardment\" stance) unleashes 4 strikes!",
+  "es": "💥 ¡%s (postura «Bombardeo») descarga 4 golpes!"
+ },
+ "a2169898d1": {
+  "en": "  → [Imbalance] +%d true damage (%d%% of missing HP). HP: %d → %d",
+  "es": "  → [Desequilibrio] +%d de daño puro (%d%% de los PS que faltan). PS: %d → %d"
+ },
+ "a269a36181": {
+  "en": "  → [Big] %s missed and takes 15 true damage. HP: %d → %d",
+  "es": "  → [Grande] %s falló y recibe 15 de daño puro. PS: %d → %d"
  },
  "a2c58f0035": {
   "en": "⚡ %s: %s restores %d HP (%d%% of max). HP: %d → %d",
@@ -491,25 +1343,121 @@
   "en": "  → %s is defeated by the collapsing ceiling!",
   "es": "  → ¡%s cae derrotado por el derrumbe del techo!"
  },
+ "a47658c842": {
+  "en": "  → [Nature's Wrath] %s: duration of %d debuff(s) +1.",
+  "es": "  → [Ira de la naturaleza] %s: duración de %d penalización(es) +1."
+ },
+ "a5f32d9653": {
+  "en": "Debuff",
+  "es": "Penalización"
+ },
+ "a6373d75b3": {
+  "en": "  → [Plant Venom] %s now applies damage over time when attacking (3 turns).",
+  "es": "  → [Veneno vegetal] %s ahora aplica daño periódico al atacar (3 turnos)."
+ },
+ "a70f75c110": {
+  "en": "  → [%s] %s takes damage over time (%d) for %d turn(s).",
+  "es": "  → [%s] %s recibe daño periódico (%d) durante %d turno(s)."
+ },
  "a794a6689c": {
   "en": "✨ [Artifact] %s: Majesty %+d (%d → %d).",
   "es": "✨ [Artefacto] %s: majestad %+d (%d → %d)."
+ },
+ "a7cd29a134": {
+  "en": "  → [Symphony of Pain] %d debuffs → allies +%d damage, +%d luck (1 turn).",
+  "es": "  → [Sinfonía del dolor] %d penalizaciones → aliados +%d de daño, +%d de suerte (1 turno)."
  },
  "a9456055e2": {
   "en": "⛔ [Grim Bargain] %s: ultimate ability blocked!",
   "es": "⛔ [Trato siniestro] %s: ¡habilidad definitiva bloqueada!"
  },
+ "a9a58f4211": {
+  "en": "  → [Unicorn] %s loses 15 accuracy for attacking %s (2 turns).",
+  "es": "  → [Unicornio] %s pierde 15 de precisión por atacar a %s (2 turnos)."
+ },
+ "aa3e4ae5b8": {
+  "en": "  → [Ring of Frost] ",
+  "es": "  → [Anillo de escarcha] "
+ },
  "aa46000684": {
   "en": "⚡ %s gets an extra turn!",
   "es": "⚡ ¡%s obtiene un turno extra!"
+ },
+ "aa869f8492": {
+  "en": "  → [Entangle] ",
+  "es": "  → [Enredar] "
+ },
+ "ad5a72ba38": {
+  "en": "  → [Dive] Mark on position %d (200%% damage).",
+  "es": "  → [Picado] Marca en la posición %d (200%% de daño)."
+ },
+ "add5eca10e": {
+  "en": "  → Failed to load the Boulder resource!",
+  "es": "  → ¡Error al cargar el recurso del Pedrusco!"
+ },
+ "ade8af6f89": {
+  "en": "  → [Back Off!] %s restores 1 life charge (remaining: %d).",
+  "es": "  → [¡Atrás!] %s recupera 1 carga de vida (quedan: %d)."
+ },
+ "afbdc8c358": {
+  "en": "%s [%s] %s deals %d damage to %s for acting. HP: %d → %d",
+  "es": "%s [%s] %s inflige %d de daño a %s por actuar. PS: %d → %d"
+ },
+ "b023493d9e": {
+  "en": "  → [Unstoppable Bloom] All enemies: 5%% regeneration + damage over time (%d) for 2 turns.",
+  "es": "  → [Floración imparable] Todos los enemigos: regeneración del 5%% + daño periódico (%d) durante 2 turnos."
  },
  "b04f71eae3": {
   "en": "%s: \"%s\" burns away with its owner's death.",
   "es": "%s: «%s» arde junto con la muerte de su portador."
  },
+ "b0955bea59": {
+  "en": "  → [Reprieve from Death] %s: HP above 40%% — no reprieve needed.",
+  "es": "  → [Prórroga de la muerte] %s: PS por encima del 40%%, no hace falta prórroga."
+ },
+ "b0ddf2586a": {
+  "en": "  → [HP Advantage] +30%% damage (the target is healthier).",
+  "es": "  → [Ventaja de PS] +30%% de daño (el objetivo tiene más salud)."
+ },
+ "b3c00621af": {
+  "en": "  → [Punishment] All allies: +15 accuracy for 1 turn.",
+  "es": "  → [Castigo] Todos los aliados: +15 de precisión durante 1 turno."
+ },
+ "b4d42de440": {
+  "en": "  → [Heavy Strike] +%d damage for %d%% armor.",
+  "es": "  → [Golpe pesado] +%d de daño por el %d%% de armadura."
+ },
  "b532d598ff": {
   "en": "🌿 [Danu] %s restored %d HP this turn → +%d damage for %d turns.",
   "es": "🌿 [Danu] %s recuperó %d PS en este turno → +%d de daño durante %d turnos."
+ },
+ "b67afac0f0": {
+  "en": "  → [Halt, Who Goes There!] All enemies: -20 evasion.",
+  "es": "  → [¡Alto! ¿Quién va?] Todos los enemigos: -20 de evasión."
+ },
+ "b6c3a58600": {
+  "en": "  → [Fury of the Ocean] %s hits %s for %d damage (150%%). HP: %d → %d",
+  "es": "  → [Furia del océano] %s golpea a %s y le inflige %d de daño (150%%). PS: %d → %d"
+ },
+ "b6f6feb0d2": {
+  "en": "    %s takes %d damage. HP: %d → %d",
+  "es": "    %s recibe %d de daño. PS: %d → %d"
+ },
+ "b7912b440b": {
+  "en": "  → [Innocent Touch] %s loses %d buff(s), +%d damage.",
+  "es": "  → [Toque inocente] %s pierde %d mejora(s), +%d de daño."
+ },
+ "b836cfdede": {
+  "en": "  → [Totsuka-no-Tsurugi] +2%% luck (total: %d%%)",
+  "es": "  → [Totsuka-no-Tsurugi] +2%% de suerte (total: %d%%)"
+ },
+ "b9f0c37ef7": {
+  "en": "  → [Forward] %s: passive growth doubled this turn.",
+  "es": "  → [Adelante] %s: el crecimiento de la pasiva se duplica en este turno."
+ },
+ "ba543ff4e2": {
+  "en": "  → %s places the mark \"%s\" on position %d for %d turn(s).",
+  "es": "  → %s pone la marca «%s» en la posición %d durante %d turno(s)."
  },
  "bb03c738a8": {
   "en": "✨ [Osiris] All allies gain %d Majesty.",
@@ -527,21 +1475,69 @@
   "en": "Battle",
   "es": "Combate"
  },
+ "bbdc7a7227": {
+  "en": "  [Strike %d] → Missed %s.",
+  "es": "  [Golpe %d] → Fallo contra %s."
+ },
+ "bc953eaa50": {
+  "en": "🪲 [Scarab] %s: +40%% evasion. %s takes %d damage from the sand. HP: %d → %d",
+  "es": "🪲 [Escarabajo] %s: +40%% de evasión. %s recibe %d de daño de la arena. PS: %d → %d"
+ },
  "bd7cf0bb5b": {
   "en": "Enemies in positions 1-4 get fixed cell bonuses: +10 armor / 10% regeneration / +10% luck / +10 damage.",
   "es": "Los enemigos de las posiciones 1-4 obtienen bonificaciones fijas de casilla: +10 de armadura / 10% de regeneración / +10% de suerte / +10 de daño."
+ },
+ "be1b2c17ea": {
+  "en": "  → %s is defeated by the Bird's return damage!",
+  "es": "  → ¡%s cae derrotado por el daño de respuesta del Pájaro!"
  },
  "be45494d71": {
   "en": "🔨 [Strike While the Iron's Hot] %s: forge token gained (total: %d).",
   "es": "🔨 [Forjar el hierro] %s: obtiene una ficha de forja (total: %d)."
  },
+ "beec226a33": {
+  "en": "  → [Triumph of Evil] The other gods lost %d Majesty. Damage to enemies: %d.",
+  "es": "  → [Triunfo del mal] Los demás dioses perdieron %d de majestad. Daño a los enemigos: %d."
+ },
+ "bf02cbbb75": {
+  "en": " (voodoo doll)",
+  "es": " (muñeco vudú)"
+ },
  "bf1c9f0696": {
   "en": "🃏 [Deadly Blow] %s deals %d damage to %s (60%% of current HP). HP: %d → %d",
   "es": "🃏 [Golpe mortal] %s inflige %d de daño a %s (60%% de los PS actuales). PS: %d → %d"
  },
+ "c063977d62": {
+  "en": "  → [Banish Evil] More than 2 buffs removed — %s is stunned!",
+  "es": "  → [Desterrar el mal] Se eliminaron más de 2 mejoras: ¡%s queda aturdido!"
+ },
  "c0d00cca37": {
   "en": "✨ [Nemesis] %s receives a buff before the encounter with the Nemesis.",
   "es": "✨ [Némesis] %s recibe una mejora antes del encuentro con la Némesis."
+ },
+ "c1572a2fd7": {
+  "en": "  → [I Am Pain] %s also takes damage over time (%d) for %d turns.",
+  "es": "  → [Yo soy el dolor] %s también recibe daño periódico (%d) durante %d turnos."
+ },
+ "c196c7033d": {
+  "en": "🛡️ [Immortal] %s: the shield is still intact — takes 20 damage over time for 2 turns.",
+  "es": "🛡️ [Inmortal] %s: el escudo sigue intacto; recibe 20 de daño periódico durante 2 turnos."
+ },
+ "c22c8f6fa2": {
+  "en": "  → [Move with the Sand] %s: +20 evasion for 2 turns.",
+  "es": "  → [Moverse con la arena] %s: +20 de evasión durante 2 turnos."
+ },
+ "c27b43d01d": {
+  "en": "  → [Reprieve from Death] %s: restores %d HP (%d → %d), +15 damage and accuracy for 3 turns.",
+  "es": "  → [Prórroga de la muerte] %s: recupera %d PS (%d → %d), +15 de daño y precisión durante 3 turnos."
+ },
+ "c293780b77": {
+  "en": "  → [Trident Strike] +%d extra damage for %d buffs. %s's HP: %d.",
+  "es": "  → [Golpe de tridente] +%d de daño adicional por %d mejoras. PS de %s: %d."
+ },
+ "c4097257c5": {
+  "en": "  → [Loki] %s is stunned by a critical hit!",
+  "es": "  → [Loki] ¡%s queda aturdido por un golpe crítico!"
  },
  "c4589ec8d3": {
   "en": "🐍 [Naga] %s gains +7 luck for moving (2 turns).",
@@ -551,13 +1547,25 @@
   "en": "Spells cost Fantasy. Some are only available in certain locations. The limit of casts per round depends on the battle's rules.",
   "es": "Los hechizos cuestan fantasía. Algunos solo están disponibles en ciertas ubicaciones. El límite de usos por ronda depende de las reglas del combate."
  },
+ "c6dbd33981": {
+  "en": "  [Lightning %d] → Missed %s.",
+  "es": "  [Rayo %d] → Fallo contra %s."
+ },
  "c70ec59889": {
   "en": "%s\nCost: %d Fantasy\nTarget type: %s",
   "es": "%s\nCoste: %d de fantasía\nTipo de objetivo: %s"
  },
+ "c715c422e9": {
+  "en": "  → [King of Asgard] %s: %d damage buff(s) extended by 1 turn.",
+  "es": "  → [Rey de Asgard] %s: %d mejora(s) de daño prolongada(s) 1 turno."
+ },
  "c7bf87fe93": {
   "en": "Victory! All enemies defeated. Returning to the main menu...",
   "es": "¡Victoria! Todos los enemigos derrotados. Volviendo al menú principal..."
+ },
+ "c861dc85ea": {
+  "en": "  → [Susanoo] +5%% luck (total: %d%%)",
+  "es": "  → [Susanoo] +5%% de suerte (total: %d%%)"
  },
  "ca6b334552": {
   "en": "Triton passive",
@@ -567,6 +1575,10 @@
   "en": "  → [Dead Calm] %s deals %d damage for %s moving.",
   "es": "  → [Calma chicha] %s inflige %d de daño por el movimiento de %s."
  },
+ "cc1f4adada": {
+  "en": "  → [Secret Magic] %s can use one more spell this round.",
+  "es": "  → [Magia secreta] %s puede usar un hechizo más en esta ronda."
+ },
  "ccdf327f8b": {
   "en": "⚡ [Nemesis] %s starts the battle with a modified stat (%+d).",
   "es": "⚡ [Némesis] %s empieza el combate con una característica modificada (%+d)."
@@ -574,6 +1586,14 @@
  "cd1979380a": {
   "en": "⚡ %s: %s: +%d to %s for %d turn(s).",
   "es": "⚡ %s: %s: +%d a %s durante %d turno(s)."
+ },
+ "cd2bd205f2": {
+  "en": "🔥 [Loki] Ragnarok! All enemies take damage, crit x2!",
+  "es": "🔥 [Loki] ¡Ragnarök! Todos los enemigos reciben daño, ¡crítico x2!"
+ },
+ "cda98c12d6": {
+  "en": "  → [Wave of Scarabs] %s takes %d damage over time for 2 turns.",
+  "es": "  → [Oleada de escarabajos] %s recibe %d de daño periódico durante 2 turnos."
  },
  "cdc05aeb23": {
   "en": "Damage: %d (%d%% of current attack %d)",
@@ -595,29 +1615,93 @@
   "en": "☄️ [Armageddon] %s deals %d damage to %s. HP: %d → %d",
   "es": "☄️ [Armagedón] %s inflige %d de daño a %s. PS: %d → %d"
  },
+ "cf53abd305": {
+  "en": "  → [The Needle's Point] +%d damage for %d lost charges.",
+  "es": "  → [La punta de la aguja] +%d de daño por %d cargas perdidas."
+ },
  "cf86a95c96": {
   "en": "Victory: all enemies defeated.",
   "es": "Victoria: todos los enemigos derrotados."
+ },
+ "d00f7c127e": {
+  "en": "  → [Mummy] %s: -5 max HP (total %d) until the end of battle.",
+  "es": "  → [Momia] %s: -5 de PS máx. (total %d) hasta el final del combate."
+ },
+ "d0453748d0": {
+  "en": "  → [Into Tartarus] Damage = %d (80%% of missing HP %d/%d).",
+  "es": "  → [Al Tártaro] Daño = %d (80%% de los PS que faltan %d/%d)."
+ },
+ "d0ad55bd7f": {
+  "en": "⚔️ [Titan] Born for Battle! But there are no targets in positions 1-2.",
+  "es": "⚔️ [Titán] ¡Nacido para la batalla! Pero no hay objetivos en las posiciones 1-2."
+ },
+ "d0dda6beec": {
+  "en": "  → [Voodoo Doll] %s copies %d debuff(s) from %s.",
+  "es": "  → [Muñeco vudú] %s copia %d penalización(es) de %s."
+ },
+ "d19d265da2": {
+  "en": "  → [Born for Battle] %s: +10 damage for being attacked (2 turns).",
+  "es": "  → [Nacido para la batalla] %s: +10 de daño por ser atacado (2 turnos)."
+ },
+ "d22dc36d97": {
+  "en": "  → [Usurp] You can't usurp your own ultimate.",
+  "es": "  → [Usurpar] No se puede usurpar la propia habilidad definitiva."
+ },
+ "d3348dd473": {
+  "en": "  → [Curse of the Deep] Mark on position %d for 2 turns.",
+  "es": "  → [Maldición abisal] Marca en la posición %d durante 2 turnos."
  },
  "d3bebb3f25": {
   "en": "Your turn: %s%s",
   "es": "Su turno: %s%s"
  },
+ "d6aacd8e52": {
+  "en": "  → [The Arrow in My Body] %s removes %d debuff(s) from itself — the enemies take %d damage each.",
+  "es": "  → [La flecha en mi cuerpo] %s se quita %d penalización(es): los enemigos reciben %d de daño cada uno."
+ },
  "d6b6a5fb21": {
   "en": "✨ [Artifacts] Fantasy restored: %+d (%d → %d).",
   "es": "✨ [Artefactos] Recuperación de fantasía: %+d (%d → %d)."
+ },
+ "d7ec80d413": {
+  "en": "🗿 [Sphinx] %s: Statue Form! +30 armor, restores %d HP (%d → %d).",
+  "es": "🗿 [Esfinge] %s: ¡Forma de estatua! +30 de armadura, recupera %d PS (%d → %d)."
+ },
+ "d80279d248": {
+  "en": "👑 [Set] The True King: stance ended.",
+  "es": "👑 [Set] El verdadero rey: postura terminada."
  },
  "d861861026": {
   "en": "An enemy (not a god) that takes damage and survives gains +10 evasion for 1 turn (stacks; for Cupid, +20).",
   "es": "Un enemigo (que no sea un dios) que recibe daño y sobrevive obtiene +10 de evasión durante 1 turno (acumulable; Cupido, +20)."
  },
+ "d86ef0c93b": {
+  "en": " (armor %d%%)",
+  "es": " (armadura %d%%)"
+ },
+ "d9c300c081": {
+  "en": "  → [Leshy] +%d damage for %d debuff(s) on the target.",
+  "es": "  → [Leshi] +%d de daño por %d penalización(es) del objetivo."
+ },
  "d9db998279": {
   "en": "  → [Collector Crab] %s passes its buffs to %s (%d effect(s)).",
   "es": "  → [Cangrejo coleccionista] %s transfiere sus mejoras a %s (%d efecto(s))."
  },
+ "da617484e1": {
+  "en": "  → %s: %d stack(s) of \"Pick Up the Scent\" removed.",
+  "es": "  → %s: se eliminan %d acumulación(es) de «Seguir el rastro»."
+ },
  "dac4f2673e": {
   "en": "⚡ %s: %s is invulnerable — the damage is absorbed.",
   "es": "⚡ %s: %s es invulnerable; el daño queda absorbido."
+ },
+ "db01d7a894": {
+  "en": "  → [Bomb Sailor] %s: HP <20%%, pushes forward (line %d → %d)!",
+  "es": "  → [Marinero con bomba] %s: PS <20%%, ¡se lanza hacia delante (línea %d → %d)!"
+ },
+ "db2bd18762": {
+  "en": "  → [Provocation] %s draws the attack onto itself!",
+  "es": "  → [Provocación] ¡%s atrae el ataque hacia sí!"
  },
  "db434a7b3b": {
   "en": "⚡ [Quick as Lightning] %s: +1 initiative (total %d).",
@@ -627,6 +1711,10 @@
   "en": "%s found no suitable action and skips the turn.",
   "es": "%s no encontró ninguna acción adecuada y pasa el turno."
  },
+ "dc1db75b9f": {
+  "en": "  → [Acid Breath] The targets take damage over time (%d) and -10 armor for 2 turns.",
+  "es": "  → [Aliento ácido] Los objetivos reciben daño periódico (%d) y -10 de armadura durante 2 turnos."
+ },
  "dc523836b7": {
   "en": "⚡ %s: %s takes %d damage over time for %d turn(s).",
   "es": "⚡ %s: %s recibe %d de daño periódico durante %d turno(s)."
@@ -635,53 +1723,185 @@
   "en": "  → %s is defeated by a deadly blow!",
   "es": "  → ¡%s cae derrotado por un golpe mortal!"
  },
+ "dcb3eaa3cf": {
+  "en": "  → [Bird] %s deals %d damage to %s before dying. HP: %d → %d",
+  "es": "  → [Pájaro] %s inflige %d de daño a %s antes de morir. PS: %d → %d"
+ },
  "dcd3667561": {
   "en": "This target can't be chosen for the spell: %s",
   "es": "No se puede elegir este objetivo para el hechizo: %s"
+ },
+ "dcf2847182": {
+  "en": "  → [Satyr] The attack is redirected from %s to %s!",
+  "es": "  → [Sátiro] ¡El ataque se desvía de %s a %s!"
  },
  "dd73307941": {
   "en": "Damage: %d%% of attack",
   "es": "Daño: %d%% del ataque"
  },
+ "de381f0cd7": {
+  "en": "  → %s is defeated by return damage!",
+  "es": "  → ¡%s cae derrotado por el daño de respuesta!"
+ },
  "de85b7e2d0": {
   "en": "☠ %s dies from the spell %s!",
   "es": "☠ ¡%s muere por el hechizo %s!"
+ },
+ "df364484cf": {
+  "en": "  → [Unicorn Blood] %s loses %d HP, %s restores full HP (%d → %d).",
+  "es": "  → [Sangre de unicornio] %s pierde %d PS, %s recupera todos sus PS (%d → %d)."
+ },
+ "df3cebce36": {
+  "en": "  → [Ring of Frost] %s is stunned! (50%% chance).",
+  "es": "  → [Anillo de escarcha] ¡%s queda aturdido! (50%% de probabilidad)."
+ },
+ "dff5882357": {
+  "en": "  → [Endless Growth] Death shields: %d → %d (maximum %d).",
+  "es": "  → [Crecimiento sin fin] Escudos contra la muerte: %d → %d (máximo %d)."
+ },
+ "e04d1c8baa": {
+  "en": "  → [Sky Spear] +%d damage (%d%% of evasion). HP: %d → %d",
+  "es": "  → [Lanza celeste] +%d de daño (%d%% de la evasión). PS: %d → %d"
  },
  "e0921e4c61": {
   "en": "🏴‍☠️ [Captain] %s: all allies gain +2 initiative.",
   "es": "🏴‍☠️ [Capitán] %s: todos los aliados obtienen +2 de iniciativa."
  },
+ "e1014d1bfb": {
+  "en": "⚔️ [Titan] Born for Battle! 80% damage to positions 1-2.",
+  "es": "⚔️ [Titán] ¡Nacido para la batalla! 80% de daño a las posiciones 1-2."
+ },
+ "e1b5ba1296": {
+  "en": "  → [Flurry of Fists] %s takes %d damage%s.",
+  "es": "  → [Lluvia de puños] %s recibe %d de daño%s."
+ },
  "e1db728242": {
   "en": "  → [Lion] An ally has fallen! %s fully restores HP (%d → %d).",
   "es": "  → [León] ¡Ha caído un aliado! %s restablece todos sus PS (%d → %d)."
+ },
+ "e1eaafded3": {
+  "en": "  → [The True King] %s intercepts %d Majesty. %s gains +%d HP and +10 armor.",
+  "es": "  → [El verdadero rey] %s intercepta %d de majestad. %s obtiene +%d PS y +10 de armadura."
  },
  "e2e0f8f58f": {
   "en": "Ability damage increased by 20% (doesn't apply to damage over time).",
   "es": "El daño de las habilidades aumenta un 20% (no afecta al daño periódico)."
  },
+ "e31fbebc16": {
+  "en": "  → %s gets the Mark of the Eternal Storm (stacks: %d).",
+  "es": "  → %s recibe la Marca de la Tormenta Eterna (acumulaciones: %d)."
+ },
+ "e332dc82e8": {
+  "en": "  → [Mark of Innocence] %s redirects the attack to %s!",
+  "es": "  → [Marca de inocencia] ¡%s desvía el ataque hacia %s!"
+ },
  "e382e98277": {
   "en": "Dying Curse",
   "es": "Maldición agónica"
+ },
+ "e42bcd0a4a": {
+  "en": "  → [Clouds] %s gains +%d evasion for 1 turn (stacks).",
+  "es": "  → [Nubes] %s obtiene +%d de evasión durante 1 turno (acumulable)."
+ },
+ "e543c6e767": {
+  "en": "  → [Fear No Death] %s: -20 armor, +20 damage for 3 turns.",
+  "es": "  → [No temer a la muerte] %s: -20 de armadura, +20 de daño durante 3 turnos."
+ },
+ "e5965ecfc8": {
+  "en": "Cobblestone",
+  "es": "Guijarro"
  },
  "e654787ad7": {
   "en": " (line %d)",
   "es": " (línea %d)"
  },
+ "e690bec3c2": {
+  "en": "  → [Back Off!] %s gains +20 armor for %d turn(s).",
+  "es": "  → [¡Atrás!] %s obtiene +20 de armadura durante %d turno(s)."
+ },
  "e6a08bac95": {
   "en": "Majesty: +%d",
   "es": "Majestad: +%d"
+ },
+ "e6d3883005": {
+  "en": "  → %s takes %d return damage (%d%% of the damage dealt).",
+  "es": "  → %s recibe %d de daño de respuesta (%d%% del infligido)."
  },
  "e7bfd98e53": {
   "en": "Breaks the target's stance.",
   "es": "Rompe la postura del objetivo."
  },
+ "e81dc62949": {
+  "en": "  → [Hammer Strike] Target's armor above 50 — second strike: %d damage. HP: %d → %d",
+  "es": "  → [Golpe de martillo] Armadura del objetivo superior a 50: segundo golpe, %d de daño. PS: %d → %d"
+ },
+ "e832df45e3": {
+  "en": "  → [Blade of the East] +20%% damage (shield active): +%d.",
+  "es": "  → [Hoja de Oriente] +20%% de daño (escudo activo): +%d."
+ },
+ "e92ae10513": {
+  "en": "  → [Spear Strike] %s takes %d of the damage over time already applied. HP: %d → %d",
+  "es": "  → [Golpe de lanza] %s recibe %d del daño periódico que ya tenía. PS: %d → %d"
+ },
+ "eaef4c17a6": {
+  "en": "  → [Saru] %s gains +7%% evasion for a crit (1 turn).",
+  "es": "  → [Saru] %s obtiene +7%% de evasión por un crítico (1 turno)."
+ },
+ "eb359706b0": {
+  "en": "  → Strike #%d: %s takes %d damage. HP: %d → %d",
+  "es": "  → Golpe n.º %d: %s recibe %d de daño. PS: %d → %d"
+ },
+ "ec5c8ed5f5": {
+  "en": "🌸 [Kikimora's Flower] %s restores %d HP from a debuff. HP: %d → %d",
+  "es": "🌸 [Flor de la kikímora] %s recupera %d PS por una penalización. PS: %d → %d"
+ },
+ "ece2a9aa21": {
+  "en": "  → [Karma] %s copies its debuffs onto %s.",
+  "es": "  → [Karma] %s copia sus penalizaciones sobre %s."
+ },
+ "ed42f2f3a9": {
+  "en": "  → [Foresight] All allies: +20 evasion, +15 luck for %d turn(s).",
+  "es": "  → [Previsión] Todos los aliados: +20 de evasión, +15 de suerte durante %d turno(s)."
+ },
+ "ed4fce0bd3": {
+  "en": "☀️ [Priest of Ra] %s: Praise the Sun! Allies +10 evasion, Desert damage to enemies doubled.",
+  "es": "☀️ [Sacerdote de Ra] %s: ¡Alabado sea el sol! Aliados +10 de evasión, el daño del Desierto a los enemigos se duplica."
+ },
+ "edeb270d72": {
+  "en": "  → [Usurp] %s has no ultimate.",
+  "es": "  → [Usurpar] %s no tiene habilidad definitiva."
+ },
+ "ee0210b7a5": {
+  "en": "  → [Triumph of Life] %s: full HP, +10 damage/luck/armor permanently.",
+  "es": "  → [Triunfo de la vida] %s: PS al máximo, +10 de daño/suerte/armadura para siempre."
+ },
+ "ee39a1a5af": {
+  "en": "  → [Avatar] Restores %d%% HP (%d).",
+  "es": "  → [Avatar] Recupera un %d%% de PS (%d)."
+ },
+ "ee543afdbb": {
+  "en": "  → %s misses %s.",
+  "es": "  → %s falla contra %s."
+ },
  "ef9011d7ea": {
   "en": "🐏 [Aries] %s gains the star buffs of the cells passed.",
   "es": "🐏 [Aries] %s obtiene las mejoras estelares de las casillas recorridas."
  },
+ "efc8ba4b0d": {
+  "en": "  → [Cycle of Destruction] %s: forward 2. When an enemy acts — 0.7 damage. Crit — repeat.",
+  "es": "  → [Ciclo de destrucción] %s: adelante 2. Cuando un enemigo actúa, 0,7 de daño. Crítico: repetición."
+ },
+ "f03fa15cb0": {
+  "en": "🧜‍♀️ [Siren] %s: +%d evasion (%d allies).",
+  "es": "🧜‍♀️ [Sirena] %s: +%d de evasión (%d aliados)."
+ },
  "f1517f28d4": {
   "en": "★ Stance: %s",
   "es": "★ Postura: %s"
+ },
+ "f188a86f48": {
+  "en": "  → %s takes %d damage%s%s. HP: %d → %d",
+  "es": "  → %s recibe %d de daño%s%s. PS: %d → %d"
  },
  "f18b3af5f8": {
   "en": ", %d turn(s)",
@@ -699,9 +1919,45 @@
   "en": "👻 [Suffering Soul] %s in position 1: +4 initiative, +20 evasion.",
   "es": "👻 [Alma en pena] %s en la posición 1: +4 de iniciativa, +20 de evasión."
  },
+ "f3e25c8b57": {
+  "en": "🔥 [Loki] Ragnarok! Crit chance doubled: %d%% → %d%%.",
+  "es": "🔥 [Loki] ¡Ragnarök! Probabilidad de crítico duplicada: %d%% → %d%%."
+ },
+ "f440deb313": {
+  "en": "  → [Feather Volley] Mark on position %d (0.7 damage) for 2 turns.",
+  "es": "  → [Lanzar plumas] Marca en la posición %d (0,7 de daño) durante 2 turnos."
+ },
+ "f49d831e11": {
+  "en": "  → No free position to summon the Boulder!",
+  "es": "  → ¡No hay posición libre para invocar al Pedrusco!"
+ },
  "f54d41b6f5": {
   "en": "🌻 [Druid] %s: all allies restore 5%% HP.",
   "es": "🌻 [Druida] %s: todos los aliados recuperan un 5%% de PS."
+ },
+ "f55d59bf37": {
+  "en": "  → %s (Hunt stance) misses %s.",
+  "es": "  → %s (postura de Caza) falla contra %s."
+ },
+ "f5b75e2aa0": {
+  "en": "  → [Bone Crusher] Oni Fury! Critical hit (+20% chance).",
+  "es": "  → [Triturar huesos] ¡Furia oni! Golpe crítico (+20% de probabilidad)."
+ },
+ "f63e362551": {
+  "en": "  → [Dominion of Darkness] %s takes %d damage over time for %d turns (%d debuffs).",
+  "es": "  → [Dominio de las tinieblas] %s recibe %d de daño periódico durante %d turnos (%d penalizaciones)."
+ },
+ "f67142c592": {
+  "en": "  → %s (Hunt stance) deals %d damage%s to %s. HP: %d → %d",
+  "es": "  → %s (postura de Caza) inflige %d de daño%s a %s. PS: %d → %d"
+ },
+ "f6a9da4c6e": {
+  "en": "  → [Confession] %d debuff(s) removed, %d HP restored (%d → %d).",
+  "es": "  → [Confesión] Se eliminan %d penalización(es), se recuperan %d PS (%d → %d)."
+ },
+ "f7830d5962": {
+  "en": "  → [I Am Pain] %s loses %d HP (7%%). %s gets DoT (%d) for %d turns.",
+  "es": "  → [Yo soy el dolor] %s pierde %d PS (7%%). %s recibe daño periódico (%d) durante %d turnos."
  },
  "f7d03a0d91": {
   "en": "  → [Set] %s gains 20 Majesty for killing an enemy.",
@@ -711,13 +1967,33 @@
   "en": "Damage type: %s",
   "es": "Tipo de daño: %s"
  },
+ "f952663a14": {
+  "en": "  → [Tear Apart] Repeat #%d: missed %s.",
+  "es": "  → [Despedazar] Repetición n.º %d: fallo contra %s."
+ },
+ "f9761b99e1": {
+  "en": "  → [Winds of Fate] %s: forward 1, Mark of Innocence for 3 turns.",
+  "es": "  → [Vientos del destino] %s: adelante 1, marca de inocencia durante 3 turnos."
+ },
  "f9e2d0d974": {
   "en": "☠ %s dies from damage over time at the end of the turn.",
   "es": "☠ %s muere por daño periódico al final del turno."
  },
+ "fbb7ba026a": {
+  "en": "🪨 [Pretty Rock] An allied Cobblestone is summoned to position %d!",
+  "es": "🪨 [Piedra bonita] ¡Se invoca un Guijarro aliado en la posición %d!"
+ },
+ "fce5e8a9d9": {
+  "en": "  → %s: %d damage fully absorbed by armor (%d%%).",
+  "es": "  → %s: %d de daño absorbido por completo por la armadura (%d%%)."
+ },
  "ff39fb0455": {
   "en": "Extra targets: +%d",
   "es": "Objetivos adicionales: +%d"
+ },
+ "ff59558255": {
+  "en": "  → [Spear of Horus] %s gains 5 Majesty (total: %d).",
+  "es": "  → [Lanza de Horus] %s obtiene 5 de majestad (total: %d)."
  },
  "ffed36c738": {
   "en": "Enemy turn: %s",
