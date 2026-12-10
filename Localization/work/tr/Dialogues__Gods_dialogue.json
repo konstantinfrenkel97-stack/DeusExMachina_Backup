@@ -7,9 +7,17 @@
   "en": "It seemed like a harmless question.",
   "es": "Me pareció una pregunta inofensiva."
  },
+ "00f738815e": {
+  "en": "Cheating a crook is fun too; they get this face right away: \"I can't believe someone beat me at my own game.\"",
+  "es": "Engañar a un tramposo también es divertido; enseguida ponen esa cara de «no puedo creer que alguien me haya ganado en mi propio juego»."
+ },
  "010a4f0604": {
   "en": "That's actually worthy of respect.",
   "es": "Eso hasta inspira respeto."
+ },
+ "01139d0a6d": {
+  "en": "I'm so sorry! I got carried away.",
+  "es": "¡Perdóneme, por favor! Me he dejado llevar."
  },
  "018b1c03ca": {
   "en": "Ha, denied!",
@@ -23,6 +31,10 @@
   "en": "No, nothing.",
   "es": "No, nada."
  },
+ "01fc06fbc1": {
+  "en": "And what was the question again?",
+  "es": "¿Y cuál era la pregunta?"
+ },
  "0200d85e2f": {
   "en": "And yet this is strange. I remember a coffin...",
   "es": "Pero esto es extraño. Recuerdo un ataúd..."
@@ -34,6 +46,10 @@
  "030b540569": {
   "en": "But an opponent that even you can't defeat? Who could that be?",
   "es": "Pero ¿un rival al que ni siquiera usted puede vencer? ¿Quién podría ser?"
+ },
+ "030b766e68": {
+  "en": "Me too.",
+  "es": "A mí también."
  },
  "0357cea9d0": {
   "en": "Well, look, it's interesting.",
@@ -59,6 +75,10 @@
   "en": "If it's no trouble.",
   "es": "Si no es molestia."
  },
+ "053118f932": {
+  "en": "I feel like this conversation is going nowhere.",
+  "es": "Me parece que esta conversación no lleva a ninguna parte."
+ },
  "053b817645": {
   "en": "You must have been so frightened.",
   "es": "Debiste de pasar muchísimo miedo."
@@ -82,6 +102,10 @@
  "061863a735": {
   "en": "(He sits in the middle of an empty room like a gargoyle; all you hear is a quiet whistle. It takes you a moment to realize it's air being sucked into the void in his face.)",
   "es": "(Está sentado en medio de una habitación vacía como una gárgola; solo oyes un silbido leve. Tardas en darte cuenta de que es el aire que se cuela en el vacío de su rostro.)"
+ },
+ "0693161a26": {
+  "en": "What's the use of smashing a precious vase if nobody finds out and nobody cares?",
+  "es": "¿De qué sirve romper un jarrón valioso si nadie se entera y a todos les da igual?"
  },
  "06bd2a863b": {
   "en": "Ragnarok, yeah.",
@@ -115,9 +139,21 @@
   "en": "The sea is a fickle lady. And you need to know how to read her mood.",
   "es": "El mar es una dama caprichosa. Y hay que saber leerle el humor."
  },
+ "08a19794fd": {
+  "en": "For fun, but not pointlessly.",
+  "es": "Para divertirme, pero no sin sentido."
+ },
  "08b7610d18": {
   "en": "No, I don't think you did take it.",
   "es": "No, no creo que lo hayas entendido."
+ },
+ "09507f7ee0": {
+  "en": "(Though you thought you were moving silently, he smiles when you appear, without opening his eyes.)",
+  "es": "(Aunque creías moverte sin hacer ruido, sonríe al notar tu presencia, sin abrir los ojos.)"
+ },
+ "09ad5fd3c5": {
+  "en": "I can break everything, kill anyone I want, and nothing happens to me for it.",
+  "es": "Puedo romperlo todo, matar a quien quiera, y no me pasa nada."
  },
  "09fda6f7c8": {
   "en": "Fine. Can you keep a secret?",
@@ -126,6 +162,10 @@
  "0a48933ba0": {
   "en": "I must know that I rule by right. It is my duty.",
   "es": "Debo saber que gobierno por derecho. Es mi deber."
+ },
+ "0aac63ccb0": {
+  "en": "Lost control a bit.",
+  "es": "Se me ha ido un poco de las manos."
  },
  "0b36eb2a42": {
   "en": "Thor",
@@ -159,6 +199,14 @@
   "en": "(Osiris's room is a hall of incredible size. Far larger than could ever fit in your castle. At the far end, on a colossal golden throne, sits Osiris himself.)",
   "es": "(La habitación de Osiris es una sala de dimensiones increíbles. Mucho más grande de lo que cabría en tu castillo. Al fondo, en un trono de oro colosal, se sienta el mismísimo Osiris.)"
  },
+ "0e04b09624": {
+  "en": "Ha! It always did.",
+  "es": "¡Ja! Siempre lo ha tenido."
+ },
+ "0e1504833b": {
+  "en": "But also not really.",
+  "es": "Pero también no tanto."
+ },
  "0e2a992806": {
   "en": "Yes, the god of death.",
   "es": "Sí, el dios de la muerte."
@@ -182,6 +230,10 @@
  "0f7e8af554": {
   "en": "Um, yes.",
   "es": "Eh, sí."
+ },
+ "1020ab7607": {
+  "en": "Oh, please. Come on, stop pestering me with your stupid questions.",
+  "es": "Ya, claro. Venga, no me fastidies con tus preguntas tontas."
  },
  "106f737bf9": {
   "en": "Why do you look so disappointed?",
@@ -235,6 +287,10 @@
   "en": "What a strange world. It resembles many I've been to, but there's something about it… That I've never seen anywhere else.",
   "es": "Qué mundo tan extraño. Se parece a muchos de los que he visitado, pero tiene algo… que no he visto en ningún otro sitio."
  },
+ "144a6158a1": {
+  "en": "You have to smash something that's dear to someone. So it makes someone angry.",
+  "es": "Hay que romper algo que a alguien le importe. Para que a alguien le dé rabia."
+ },
  "14a27a513c": {
   "en": "But he always refuses. Says there's no problem at all.",
   "es": "Pero siempre se niega. Dice que no tiene ningún problema."
@@ -250,6 +306,14 @@
  "14cef394ba": {
   "en": "Why would I hide anything from you?",
   "es": "¿Y por qué iba a esconderte nada?"
+ },
+ "14f06c5035": {
+  "en": "Those looks are worth living for.",
+  "es": "Por esas miradas vale la pena vivir."
+ },
+ "15390c18ae": {
+  "en": "Yes, I noticed that too.",
+  "es": "Sí, yo también lo he notado."
  },
  "15645ed67b": {
   "en": "So my time has passed… But now I'm here.",
@@ -275,9 +339,17 @@
   "en": "Still, the tunnels are a strange choice.",
   "es": "Aun así, los túneles son una elección extraña."
  },
+ "1667d4271f": {
+  "en": "I guess there's no point asking why you chose that particular door.",
+  "es": "Supongo que no tiene sentido preguntarle por qué eligió precisamente esa puerta."
+ },
  "1696e6b927": {
   "en": "Hmm, he's a strange guy.",
   "es": "Mmm, es un tipo raro."
+ },
+ "16e608e503": {
+  "en": "Otherwise, what's the point?",
+  "es": "Si no, ¿qué sentido tiene?"
  },
  "17110abd2c": {
   "en": "You know, you're insufferable!",
@@ -286,6 +358,10 @@
  "1714440d42": {
   "en": "The Desert.",
   "es": "El Desierto."
+ },
+ "1728dddb79": {
+  "en": "I shouldn't have said that to you. After all, you're helping me.",
+  "es": "No debí decirte eso. Al fin y al cabo, me estás ayudando."
  },
  "179ad51467": {
   "en": "Father and chief of the Norse gods. King of Asgard, who drank the mead of poetry.",
@@ -299,6 +375,10 @@
   "en": "Listen, there's a row of doors here that need opening. And there's no way to manage without your infinite divine might.",
   "es": "Escuche, aquí hay una serie de puertas que hay que abrir. Y no hay forma de hacerlo sin su infinito poder divino."
  },
+ "185c3967e0": {
+  "en": "Heracles.",
+  "es": "Heracles."
+ },
  "188ce7d7f5": {
   "en": "…Loki?",
   "es": "… Loki?"
@@ -310,6 +390,10 @@
  "191c10214b": {
   "en": "Oh, all right. Something tells me it won't be boring with you around.",
   "es": "Ay, está bien. Algo me dice que con usted no me voy a aburrir."
+ },
+ "19360aec52": {
+  "en": "But that's a lie; the real rules are written in the sky, in the earth and in the human heart.",
+  "es": "Pero eso es un engaño: las verdaderas reglas están escritas en el cielo, en la tierra y en el corazón humano."
  },
  "19757fb101": {
   "en": "The prospect of fighting the god of death frightens me a little.",
@@ -339,6 +423,10 @@
   "en": "I'm Lena. And I don't fully understand how it all works myself. But I need help. An army of monsters wants to kill me.\n",
   "es": "Soy Lena. Y yo misma no termino de entender cómo funciona todo esto. Pero necesito ayuda. Un ejército de monstruos quiere matarme.\n"
  },
+ "1bf64e1a78": {
+  "en": "But don't you see the value in killing the monster now?",
+  "es": "Pero ¿acaso ahora no ve sentido en matar al monstruo?"
+ },
  "1bfd494215": {
   "en": "And by asking a question, you throw a stone into the pond. The ripples will change.",
   "es": "Y al hacer una pregunta, lanzas una piedra al estanque. Las ondas cambiarán."
@@ -363,6 +451,10 @@
   "en": "Besides, against weak enemies my help would be overkill.",
   "es": "Además, contra enemigos débiles mi ayuda sería excesiva."
  },
+ "1da69971b6": {
+  "en": "It's not that I don't want to help or don't see the value.",
+  "es": "No es que no quiera ayudar o no le vea sentido."
+ },
  "1dbc2d7d02": {
   "en": "I want to save myself and get out of here.",
   "es": "Quiero salvarme y salir de aquí."
@@ -374,6 +466,10 @@
  "1f53e228e6": {
   "en": "Don't worry, it's normal.",
   "es": "No te preocupes, es normal."
+ },
+ "1f6d2f1e99": {
+  "en": "You try to think. But you need to live.",
+  "es": "Intentas pensar. Y lo que hay que hacer es vivir."
  },
  "1fc2347df2": {
   "en": "That's who I've long wanted to test my strength against.",
@@ -395,6 +491,10 @@
   "en": "I failed them all...",
   "es": "Les fallé a todos..."
  },
+ "219442fdef": {
+  "en": "Do you doubt it?",
+  "es": "¿Lo dudas?"
+ },
  "2222bf17f2": {
   "en": "The heavenly god of thunder challenges the might of the earth itself. Poetic.",
   "es": "El dios celestial del trueno desafía el poder de la mismísima tierra. Qué poético."
@@ -407,9 +507,17 @@
   "en": "The foundation of a society under the rule of law, yes.",
   "es": "La base de un estado de derecho, sí."
  },
+ "228c397c31": {
+  "en": "I chatted with him. Pleasant fellow.",
+  "es": "Charlé con él. Un tipo agradable."
+ },
  "22ccf0d098": {
   "en": "You're afraid?",
   "es": "¿Tienes miedo?"
+ },
+ "22e4b66fb9": {
+  "en": "Thank you for sharing them with me.",
+  "es": "Gracias por compartirlas conmigo."
  },
  "23186440fe": {
   "en": "Huh?",
@@ -431,9 +539,17 @@
   "en": "He brought destruction on all of us. Spawned all sorts of monsters.",
   "es": "Nos trajo la destrucción a todos. Engendró un montón de monstruos."
  },
+ "241254e4b2": {
+  "en": "I really do hate talking to you.",
+  "es": "De verdad que odio hablar contigo."
+ },
  "242ad6175d": {
   "en": "Oh, it's Odin! For some reason I feel a surge of confidence.",
   "es": "¡Oh, es Odín! No sé por qué, pero siento una oleada de confianza."
+ },
+ "2474688f0a": {
+  "en": "Yes, that's true.",
+  "es": "Sí, es verdad."
  },
  "248d3fa295": {
   "en": "That's the kind of complicated relationship we have.",
@@ -479,6 +595,14 @@
   "en": "A horde of monsters wants me dead, and I need a protector. ",
   "es": "Una horda de monstruos quiere matarme y necesito un protector. "
  },
+ "28311786cc": {
+  "en": "So, why have YOU…",
+  "es": "Bueno, ¿y para qué has venido TÚ…"
+ },
+ "28365b511c": {
+  "en": "(You turn and walk out, but in the doorway Set's voice catches up with you.)",
+  "es": "(Te das la vuelta y sales, pero en la puerta te alcanza la voz de Set.)"
+ },
  "28439a1687": {
   "en": "You... really will?",
   "es": "¿De... de verdad?"
@@ -494,6 +618,10 @@
  "290b036ece": {
   "en": "How are you finding life in the new world?",
   "es": "¿Qué tal le va en el nuevo mundo?"
+ },
+ "29eecf379a": {
+  "en": "Fabulous.",
+  "es": "De lujo."
  },
  "2a0fb595b2": {
   "en": "All right, all right, Miss Know-It-All. Kids these days — no respect for a living legend!\n",
@@ -511,6 +639,10 @@
   "en": "Why are you half-naked?",
   "es": "¿Por qué está medio desnuda?"
  },
+ "2adb365110": {
+  "en": "I, yes, it's happened.",
+  "es": "Yo… sí, me ha pasado."
+ },
  "2b304eda22": {
   "en": "STOLE… MINE… ME…",
   "es": "ROBÓ… LO MÍO… A MÍ…"
@@ -527,9 +659,17 @@
   "en": "Why?",
   "es": "¿Por qué?"
  },
+ "2c04729144": {
+  "en": "Heh.",
+  "es": "Je."
+ },
  "2c162e1b05": {
   "en": "I want to guess why you chose this particular world.",
   "es": "Quiero adivinar por qué elegiste precisamente este mundo."
+ },
+ "2c34432b7b": {
+  "en": "And my journey wasn't long and hard?",
+  "es": "¿Y mi camino no ha sido largo y difícil?"
  },
  "2c73481efc": {
   "en": "Okay, enough chit-chat.",
@@ -595,6 +735,10 @@
   "en": "I think I'm about to cry.",
   "es": "Creo que voy a llorar."
  },
+ "30d70a89e5": {
+  "en": "And I enjoy life.",
+  "es": "Y disfruto de la vida."
+ },
  "30da403b58": {
   "en": "This place is so free and changeable.",
   "es": "Este lugar es tan libre y cambiante."
@@ -606,6 +750,10 @@
  "319fc9f2cd": {
   "en": "Well… Yes, I do.",
   "es": "Bueno… Sí, me lo parece."
+ },
+ "31c7588bd3": {
+  "en": "All of them.",
+  "es": "Todos."
  },
  "31ef03fd3f": {
   "en": "That I simply did not understand my own brother.",
@@ -619,6 +767,14 @@
   "en": "Ah. Okay, fine.",
   "es": "Ah. Bueno, está bien."
  },
+ "326f3188f1": {
+  "en": "He deserved to be torn to pieces. But even then he stayed boring.",
+  "es": "Se merecía que lo hicieran pedazos. Pero hasta en eso siguió siendo aburrido."
+ },
+ "3281c76c46": {
+  "en": "Did you really have fun killing him?",
+  "es": "¿De verdad te divertiste matándolo?"
+ },
  "328b9a5f5f": {
   "en": "I understand. But it hasn't done anything to us.",
   "es": "Lo entiendo. Pero no nos ha hecho nada."
@@ -631,6 +787,10 @@
   "en": "The little things matter here.",
   "es": "Aquí importan los detalles."
  },
+ "32f206848d": {
+  "en": "But as long as I can go to the beach, I can put up with a lot.",
+  "es": "Pero mientras pueda ir a la playa, puedo aguantar mucho."
+ },
  "330658a266": {
   "en": "I never said that. It's just that you oversimplify everything in a strange way.",
   "es": "Yo no he dicho eso. Es que lo simplifica todo de una forma extraña."
@@ -638,6 +798,18 @@
  "3359d4d1b0": {
   "en": "The last thing I remember is Ragnarok. The great battle and… The end of the world?",
   "es": "Lo último que recuerdo es el Ragnarök. La gran batalla y… ¿el fin del mundo?"
+ },
+ "336b28a948": {
+  "en": "Let's stand…",
+  "es": "Quedémonos…"
+ },
+ "338a035dd2": {
+  "en": "To bring my mastery to its peak, to the very end.",
+  "es": "Llevar mi maestría al máximo, hasta el final."
+ },
+ "3399b49247": {
+  "en": "Uh-huh. Okay, have a nice day.",
+  "es": "Ajá. Bueno, que tengas un buen día."
  },
  "33a0e58715": {
   "en": "Of course, and thank you.",
@@ -683,6 +855,10 @@
   "en": "You really are a god, but you're the patron of all evil in Slavic mythology, I'm not sure I should…",
   "es": "Es usted un dios de verdad, pero es el patrón de todo el mal de la mitología eslava; no estoy segura de que deba…"
  },
+ "35f33ed4f0": {
+  "en": "His philosophy is full of wisdom.",
+  "es": "Su filosofía está llena de sabiduría."
+ },
  "3605503b37": {
   "en": "Now I know we're gonna get along.",
   "es": "Ahora sí veo que nos vamos a llevar bien."
@@ -706,6 +882,10 @@
  "3726d5ffc4": {
   "en": "I did.",
   "es": "La elegí."
+ },
+ "38037b3479": {
+  "en": "I'm definitely going to kill him.",
+  "es": "Definitivamente voy a matarlo."
  },
  "38387d470d": {
   "en": "Ha-ha, and what's that supposed to mean?",
@@ -731,6 +911,18 @@
   "en": "…Hades.",
   "es": "… Hades?"
  },
+ "3926457155": {
+  "en": "Pfft, who do you think you're trying to bluff?",
+  "es": "Pff, ¿a quién crees que vas a impresionar con eso?"
+ },
+ "3928d16087": {
+  "en": "As if he doesn't believe in anything I believe in.",
+  "es": "Como si no creyera en nada de lo que creo yo."
+ },
+ "3953c30199": {
+  "en": "Cruel words.",
+  "es": "Palabras crueles."
+ },
  "39a9342c90": {
   "en": "As Zeus belongs to the sky, and Hades to the underworld.",
   "es": "Como Zeus al cielo y Hades al inframundo."
@@ -751,6 +943,10 @@
   "en": "You keep dodging the question.",
   "es": "No deja de esquivar la respuesta."
  },
+ "3a27d8494e": {
+  "en": "(Quiet music plays in his cell, and you smell the scent of an unfamiliar flower. He sits in the lotus position, a bare katana resting across his knees. His fingertips lie on the gleaming blade. His eyes are closed.)",
+  "es": "(En su celda suena una música suave y percibes el aroma de una flor desconocida. Está sentado en la posición del loto, con una katana desenvainada sobre las rodillas. Las yemas de sus dedos descansan sobre la hoja reluciente. Tiene los ojos cerrados.)"
+ },
  "3a3bdd07f9": {
   "en": "You spoke of atonement for your mistakes.",
   "es": "Usted habló de expiar sus errores."
@@ -758,6 +954,10 @@
  "3a47724563": {
   "en": "(His wings begin to tremble, his clawed feet clench and unclench, the pull of the void grows louder and louder, and you can already feel the stream of air being sucked in tugging at the ends of your hair.)",
   "es": "(Sus alas empiezan a temblar, sus patas con garras se contraen y se abren, la atracción del vacío suena cada vez más fuerte y ya sientes cómo la corriente de aire succionado te tira de las puntas del pelo.)"
+ },
+ "3abd7debd9": {
+  "en": "What's troubling you?",
+  "es": "¿Qué le preocupa?"
  },
  "3b2d003000": {
   "en": "(He wasn't in his room. You had to run around to find him: he was looking over the castle's rooms.)",
@@ -819,6 +1019,10 @@
   "en": "See, I'm no slouch myself. But I'm just a guy with a hammer, and I like it that way. And I can plan a battle well enough.",
   "es": "Mira, yo tampoco me quedo atrás. Pero solo soy un tipo con un martillo, y me gusta esa vida. Y un plan de batalla también sé armarlo."
  },
+ "3eca6dc994": {
+  "en": "Uh-huh. That's it?",
+  "es": "Ajá. ¿Y ya está?"
+ },
  "3edd75aec6": {
   "en": "FORWARD…",
   "es": "ADELANTE…"
@@ -835,6 +1039,10 @@
   "en": "Not easy. Can seem gloomy.",
   "es": "Complicado. Puede parecer sombrío."
  },
+ "3ff0977513": {
+  "en": "No, but seriously. I'm less surprised than I expected to be.",
+  "es": "No, en serio. Estoy menos sorprendido de lo que esperaba."
+ },
  "3fff3fdea3": {
   "en": "The law must serve the people, not the people the law.",
   "es": "La ley debe servir al pueblo, no el pueblo a la ley."
@@ -850,6 +1058,14 @@
  "405523a982": {
   "en": "I WILL KILL...",
   "es": "MATARÉ..."
+ },
+ "40a649e7eb": {
+  "en": "What did you want?",
+  "es": "¿Qué querías?"
+ },
+ "40c4c4f0d2": {
+  "en": "A sharp eye. A sharp mind.",
+  "es": "Vista aguda. Mente aguda."
  },
  "40d15fb13f": {
   "en": "…tolerable.",
@@ -891,13 +1107,29 @@
   "en": "Yes, and?",
   "es": "Sí, ¿y?"
  },
+ "42850131df": {
+  "en": "Listen, what do you think about…",
+  "es": "Oiga, ¿qué opina de…"
+ },
  "42a356aad9": {
   "en": "Your reasoning troubles me.",
   "es": "Tus razonamientos me desconciertan."
  },
+ "42d1cc61fb": {
+  "en": "But I didn't want anything. I didn't understand what I was supposed to want.",
+  "es": "Pero yo no quería nada. No entendía qué se suponía que debía querer."
+ },
+ "431dac9c55": {
+  "en": "Heh-heh, I pick this one.",
+  "es": "Je, je, elijo esta."
+ },
  "4429f2df9d": {
   "en": "Not that I don't love dry land.",
   "es": "No es que no me guste la tierra firme."
+ },
+ "4482bf40c6": {
+  "en": "Listen, there's a row of doors here. Could you open one? It takes a god.",
+  "es": "Escuche, aquí hay una serie de puertas. ¿Podría abrir una? Hace falta un dios."
  },
  "449243419d": {
   "en": "I think so, yes.",
@@ -906,6 +1138,10 @@
  "44c4af312b": {
   "en": "Oh yes, everyone on Olympus loves him.",
   "es": "Oh, sí, en el Olimpo todos lo quieren."
+ },
+ "460631a7b5": {
+  "en": "Isn't that obvious to you?",
+  "es": "¿No es evidente?"
  },
  "461e8438c4": {
   "en": "You want to start this conversation again?",
@@ -959,6 +1195,10 @@
   "en": "I never said I wouldn't.",
   "es": "Yo no dije que no fuera a ayudarte."
  },
+ "47c8f72fe7": {
+  "en": "He has four arms and blue skin.",
+  "es": "Tiene cuatro brazos y la piel azul."
+ },
  "48ee341a7e": {
   "en": "Yes, and you can't tell anyone!",
   "es": "¡Sí, y no se lo puedes contar a nadie!"
@@ -995,6 +1235,18 @@
   "en": "I hope you feel better.",
   "es": "Espero que te sientas mejor."
  },
+ "49fffd2127": {
+  "en": "I'm not even sure I want to know what.",
+  "es": "Ni siquiera sé si quiero saber qué."
+ },
+ "4a3d0b6ddb": {
+  "en": "What if it happens again?",
+  "es": "¿Y si vuelve a pasar?"
+ },
+ "4a65c8fbcd": {
+  "en": "Then why'd you start it?",
+  "es": "¿Y para qué la empezaste?"
+ },
  "4a84ea2dcc": {
   "en": "He's like a dog. Or rather, a puppy.",
   "es": "Es como un perro. Mejor dicho, como un cachorro."
@@ -1015,9 +1267,17 @@
   "en": "I have a question.",
   "es": "Tengo una pregunta."
  },
+ "4c71e137a5": {
+  "en": "You try too hard to understand everything.",
+  "es": "Te esfuerzas demasiado en entenderlo todo."
+ },
  "4d83a7ff16": {
   "en": "Is a person guilty if he didn't realize the problems he was causing?",
   "es": "¿Es culpable una persona si no se daba cuenta de los problemas que causaba?"
+ },
+ "4df56acd32": {
+  "en": "It's just that my conversations on each topic are usually pretty long.",
+  "es": "Es que normalmente mis conversaciones sobre cada tema son bastante largas."
  },
  "4df9e73be2": {
   "en": "And what else do you like, besides battles?",
@@ -1043,6 +1303,10 @@
   "en": "Rejoice, maiden, for the greatest of gods has granted you his boundless might!",
   "es": "¡Regocíjate, doncella, pues el más grande de los dioses te ha concedido su poder infinito!"
  },
+ "503b3d8989": {
+  "en": "Whoa, there you are! Come on, entertain me, it's way too quiet in here.",
+  "es": "¡Anda, aquí estás! Venga, entretenme, aquí hay demasiado silencio."
+ },
  "506ed90006": {
   "en": "But I'm still pretty cool!",
   "es": "¡Pero también soy genial!"
@@ -1051,9 +1315,17 @@
   "en": "Never mind. You have interesting thoughts.",
   "es": "No me haga caso. Tiene usted ideas interesantes."
  },
+ "514903c249": {
+  "en": "Ha, yes. I'm not usually this chatty.",
+  "es": "Ja, sí. Normalmente no hablo tanto."
+ },
  "516092028b": {
   "en": "And again — giants.",
   "es": "Y, otra vez, gigantes."
+ },
+ "51d853b5ba": {
+  "en": "They pin all their hopes on those flimsy little ink squiggles.",
+  "es": "Depositan todas sus esperanzas en esos frágiles garabatos de tinta."
  },
  "51fceab549": {
   "en": "I suppose I could…",
@@ -1067,6 +1339,10 @@
   "en": "Or perhaps Valhalla.",
   "es": "O quizá el Valhalla."
  },
+ "52dbe1beff": {
+  "en": "The rules by which the game actually works.",
+  "es": "Las reglas con las que el juego funciona de verdad."
+ },
  "52ffd14267": {
   "en": "The Realm of Fantasy.",
   "es": "El Reino de la Fantasía."
@@ -1078,6 +1354,14 @@
  "53124fe898": {
   "en": "Ugh, finally I found you.",
   "es": "Uf, por fin lo encuentro."
+ },
+ "53401b004d": {
+  "en": "What you're saying is contradictory by definition.",
+  "es": "Lo que dices es contradictorio por definición."
+ },
+ "534bc2a602": {
+  "en": "He's stubborn, thickheaded and boring.",
+  "es": "Es terco, cabeza hueca y aburrido."
  },
  "535e99467d": {
   "en": "What are you mumbling now?",
@@ -1111,6 +1395,10 @@
   "en": "Yes. I wanted to believe him. I wanted it so very much.",
   "es": "Sí, quería creerle. Lo deseaba con toda el alma."
  },
+ "555ace176b": {
+  "en": "The sea, the islands — it brings back memories of my homeland.",
+  "es": "El mar, las islas… me traen recuerdos de mi tierra natal."
+ },
  "55635dc671": {
   "en": "It doesn't matter to you where you are, you only feel the void?",
   "es": "¿Te da igual dónde estés, solo sientes el vacío?"
@@ -1138,6 +1426,14 @@
  "5639d5d03b": {
   "en": "Your brother… Belobog?",
   "es": "Tu hermano… ¿Belobog?"
+ },
+ "56498077f1": {
+  "en": "In this Arena there are people who've come a long way, covered in scars.",
+  "es": "En esta Arena hay gente que ha recorrido un largo camino, cubierta de cicatrices."
+ },
+ "5695735a53": {
+  "en": "That's, well… A long story.",
+  "es": "Es que… es una larga historia."
  },
  "56ad228a61": {
   "en": "All right. The truth is, I really need your help.",
@@ -1203,9 +1499,17 @@
   "en": "That he is.",
   "es": "Eso seguro."
  },
+ "5aad17948b": {
+  "en": "…come to ME?",
+  "es": "… a verme a MÍ?"
+ },
  "5b4682b587": {
   "en": "Um? I guess... Thanks.",
   "es": "¿Eh? Supongo... Gracias."
+ },
+ "5b4ea3879a": {
+  "en": "Susanoo…",
+  "es": "Susanoo…"
  },
  "5b667838b6": {
   "en": "Well, yes, I understand that's going too far.",
@@ -1227,13 +1531,37 @@
   "en": "Oh, get off my back.",
   "es": "Ay, déjame en paz."
  },
+ "5c308202cd": {
+  "en": "I could just stand here tossing a stone in the air, but that's pointless. No fun in that.",
+  "es": "Podría quedarme aquí tirando una piedra hacia arriba, pero no tiene sentido. Así no hay quien se divierta."
+ },
  "5c77eaf892": {
   "en": "Perfect, I shall open this one.",
   "es": "Perfecto, abriré esta."
  },
+ "5c992cf9e1": {
+  "en": "Don't kill him.",
+  "es": "No lo mates."
+ },
  "5cbb5d4e1e": {
   "en": "He's very responsible. I respect him immensely.",
   "es": "Es muy responsable. Lo respeto muchísimo."
+ },
+ "5d024ea680": {
+  "en": "Heh, is it that obvious?",
+  "es": "Je, ¿tanto se nota?"
+ },
+ "5d05122b4e": {
+  "en": "If, at the moment you're one step from freedom, I rip your head off — there'll be a point to that.",
+  "es": "Si, cuando estés a un paso de liberarte, te arranco la cabeza, eso tendrá sentido."
+ },
+ "5d3bf3b290": {
+  "en": "I'm sorry.",
+  "es": "Perdona."
+ },
+ "5d564a44f9": {
+  "en": "Samedi…",
+  "es": "Samedi…"
  },
  "5d664cacb0": {
   "en": "But he didn't. He wants to stay that way.",
@@ -1243,9 +1571,17 @@
   "en": "And the tougher the challenge, the more fun it gets.",
   "es": "Y cuanto más difícil el reto, más divertido."
  },
+ "5d758575bb": {
+  "en": "From anyone else, that would sound sweet.",
+  "es": "En boca de otro, eso sonaría tierno."
+ },
  "5d850b621d": {
   "en": "We're going in there.",
   "es": "Vamos para allá."
+ },
+ "5d9993a064": {
+  "en": "Some consequences, the possibility of punishment.",
+  "es": "Algunas consecuencias, un posible castigo."
  },
  "5dd6800034": {
   "en": "You asked for help, and I'll help you, of course.",
@@ -1275,6 +1611,10 @@
   "en": "I wouldn't want you to suffer.",
   "es": "No querría que sufrieras."
  },
+ "5f81c5f672": {
+  "en": "Uh-huh, so if your actions upset someone, there's a point to them?",
+  "es": "Ajá, ¿o sea, que si tus actos disgustan a alguien, tienen sentido?"
+ },
  "5fa260f0ab": {
   "en": "Oh, maiden, let it be.",
   "es": "Oh, doncella, déjalo estar."
@@ -1282,6 +1622,18 @@
  "5fa94ba4b6": {
   "en": "And once again, I'm sorry for summoning you without asking.",
   "es": "Y, otra vez, perdone por invocarla sin preguntar."
+ },
+ "5fddc40c02": {
+  "en": "But you cheat.",
+  "es": "Pero haces trampa."
+ },
+ "5ff6a931d2": {
+  "en": "Well, well, well, what do we have here?",
+  "es": "Vaya, vaya, vaya, ¿qué tenemos aquí?"
+ },
+ "608613b43b": {
+  "en": "I've heard bits about the lands he comes from.",
+  "es": "He oído retazos sobre las tierras de donde viene."
  },
  "609272a570": {
   "en": "We don't even know if it has anything to do with Belobog!",
@@ -1291,6 +1643,10 @@
   "en": "I'm glad it's you. I was afraid it would be someone… more problematic.",
   "es": "Me alegro de que sea usted. Temía que fuera alguien… más problemático."
  },
+ "60ce5f9b9d": {
+  "en": "We argued. And, to be honest, we had a bit of a falling-out.",
+  "es": "Discutimos. Y, para ser sincero, nos peleamos un poco."
+ },
  "60dde38a53": {
   "en": "Not really, it's the others who overcomplicate things.",
   "es": "Qué va, son los demás los que lo complican todo."
@@ -1299,13 +1655,29 @@
   "en": "By the laws of the world of the dead, those who have died cannot return to life.",
   "es": "Según las leyes del mundo de los muertos, los fallecidos no pueden volver a la vida."
  },
+ "613e799f52": {
+  "en": "If you don't care what I want, why did you decide to help me?",
+  "es": "Si te dan igual mis deseos, ¿por qué decidiste ayudarme?"
+ },
  "619cf3f486": {
   "en": "So if I were being threatened by weak opponents, you wouldn't help?",
   "es": "¿Y si me amenazaran rivales débiles, no me ayudarías?"
  },
+ "61a2f5f190": {
+  "en": "But that's exactly the problem.",
+  "es": "Pero ese es precisamente el problema."
+ },
  "61b5a2090e": {
   "en": "What troubles you, maiden? You have a strange look about you.",
   "es": "¿Qué te ocurre, doncella? Tienes un aspecto extraño."
+ },
+ "61c7ae45ff": {
+  "en": "Everything seems so strange, and anything is possible.",
+  "es": "Todo parece tan extraño y todo es posible."
+ },
+ "621b91b36a": {
+  "en": "That's it. What else do you need?",
+  "es": "Ya está. ¿Qué más quieres?"
  },
  "630eb0127b": {
   "en": "Konnichiwa!",
@@ -1322,6 +1694,10 @@
  "643fb63feb": {
   "en": "That's the secret?",
   "es": "¿Ese es el secreto?"
+ },
+ "6458fd7be7": {
+  "en": "How do you feel about him?",
+  "es": "¿Qué sientes por él?"
  },
  "64b2bf0262": {
   "en": "Never again will I be betrayed.",
@@ -1355,6 +1731,14 @@
   "en": "I'm so terribly sorry.",
   "es": "Lo siento muchísimo."
  },
+ "665e30143f": {
+  "en": "I'd like to hear more.",
+  "es": "Me gustaría saber más."
+ },
+ "66a4c8f953": {
+  "en": "And a sharp tongue.",
+  "es": "Y lengua afilada."
+ },
  "66b4a776d1": {
   "en": "\"I see\" what?",
   "es": "¿«Ajá» qué?"
@@ -1362,6 +1746,10 @@
  "66c8c896b6": {
   "en": "Really? I don't even have to talk you into it?",
   "es": "¿En serio? ¿Ni siquiera tengo que convencerte?"
+ },
+ "67444f874d": {
+  "en": "(Set is sprawled across his floating throne, a bunch of grapes in one hand. When you appear, he springs up into a sitting position and, flinging the bunch to the floor, flies over to you.)",
+  "es": "(Set está tumbado de través en su trono flotante, con un racimo de uvas en la mano. Al verte aparecer, se incorpora de un salto y, tirando el racimo al suelo, se acerca volando.)"
  },
  "6781139c64": {
   "en": "People are as changeable as ripples on water.",
@@ -1383,6 +1771,10 @@
   "en": "I do. But my desires are immeasurably small compared to my duty.",
   "es": "Los siento. Pero mis deseos son infinitamente pequeños en comparación con mi deber."
  },
+ "6997c2a721": {
+  "en": "So what?",
+  "es": "¿Y qué?"
+ },
  "6998de4b9e": {
   "en": "I don't know. Strange.",
   "es": "No lo sé. Raro."
@@ -1391,13 +1783,29 @@
   "en": "Oh! One of the three Olympian brothers. Poseidon, god of the seas.",
   "es": "¡Oh! Uno de los tres hermanos olímpicos. Poseidón, dios de los mares."
  },
+ "6a8f00d299": {
+  "en": "Oh, now this is getting interesting.",
+  "es": "Oh, esto se pone interesante."
+ },
  "6aa4e32361": {
   "en": "Uh-huh.",
   "es": "Ajá."
  },
+ "6aaea701cb": {
+  "en": "The champion of the Arena. The one we're going to have to fight.",
+  "es": "El campeón de la Arena. Contra el que tendremos que luchar."
+ },
+ "6ad3a97fc5": {
+  "en": "I suppose you could say that about a lot of countries.",
+  "es": "Supongo que eso se puede decir de muchos países."
+ },
  "6ada3ef1ef": {
   "en": "\"Watery firmament\" sounds like an oxymoron.",
   "es": "«Firmamento del agua» suena a oxímoron."
+ },
+ "6aefc478e2": {
+  "en": "No… I was just lost in thought.",
+  "es": "No… Solo me he quedado pensando."
  },
  "6b0cf2aa3d": {
   "en": "Chernobog.",
@@ -1406,6 +1814,10 @@
  "6b52775f23": {
   "en": "We're going to get along just fine.",
   "es": "Nos vamos a llevar de maravilla."
+ },
+ "6b5828c56b": {
+  "en": "No need to think about anything. I know why I exist.",
+  "es": "No hace falta pensar en nada. Sé para qué existo."
  },
  "6b5c204ed0": {
   "en": "Thank you. I think I understand what you mean.",
@@ -1463,9 +1875,17 @@
   "en": "That there was something in him I might yet reach.",
   "es": "Que había algo en él que yo aún podía alcanzar."
  },
+ "6f6aeda7c7": {
+  "en": "I hear you.",
+  "es": "Te he oído."
+ },
  "6f768baef9": {
   "en": "You… Oh.",
   "es": "Usted… Ay."
+ },
+ "6f80b54563": {
+  "en": "I was one with my purpose.",
+  "es": "Era uno con mi propósito."
  },
  "6f9a261ed1": {
   "en": "Who but you would open this door?",
@@ -1495,6 +1915,10 @@
   "en": "Who taught you this magic? Show me how you perform the summoning.",
   "es": "¿Quién te enseñó esta magia? Muéstrame cómo realizas la invocación."
  },
+ "71e891bb66": {
+  "en": "I suppose not. I don't regret the choice.",
+  "es": "Supongo que no. No me arrepiento de la elección."
+ },
  "723b90ce98": {
   "en": "Sir.",
   "es": "Señor."
@@ -1502,6 +1926,10 @@
  "7296bb68ff": {
   "en": "You're gonna die anyway, so you might as well have a good time — that's my motto.",
   "es": "Igual te vas a morir, así que al menos disfruta la vida: ese es mi lema."
+ },
+ "72e7511325": {
+  "en": "But if you don't mind, I'd like to be alone.",
+  "es": "Pero, si no te importa, me gustaría estar solo."
  },
  "7329f26cbe": {
   "en": "Your help",
@@ -1515,6 +1943,10 @@
   "en": "Getting used to the new surroundings?",
   "es": "¿Te acostumbras al nuevo entorno?"
  },
+ "7482c5647d": {
+  "en": "I'm talking about him, not you.",
+  "es": "Hablo de él, no de ti."
+ },
  "748c6064af": {
   "en": "Drought and pain. Thistle and thorn. A mirage before the eyes of a weary wanderer.",
   "es": "Sequía y dolor. Ajenjo y abrojo. Un espejismo ante los ojos del caminante exhausto."
@@ -1527,9 +1959,21 @@
   "en": "Open a door",
   "es": "Abrir una puerta"
  },
+ "74e341fe2c": {
+  "en": "Don't worry, it's all right.",
+  "es": "No te preocupes, está bien."
+ },
  "74e487c239": {
   "en": "Never got along with him.",
   "es": "Nunca me he llevado bien con él."
+ },
+ "759c13c7dd": {
+  "en": "Then what is it?",
+  "es": "Entonces, ¿qué pasa?"
+ },
+ "75cf3df0ac": {
+  "en": "I killed him, tore him to pieces and took the throne.",
+  "es": "Lo maté, lo hice pedazos y me quedé con el trono."
  },
  "75da61af08": {
   "en": "There are lots of options, but when I think about it, they're actually pretty similar.",
@@ -1538,6 +1982,10 @@
  "75e4e838dc": {
   "en": "Never again will I suffer a usurper's rule.",
   "es": "Nunca más toleraré el reinado de un usurpador."
+ },
+ "761d8b925b": {
+  "en": "Where am I not giving them a chance? I go out onto the field.",
+  "es": "¿Cuándo no les doy la oportunidad? Si salgo a la pista."
  },
  "762571e98b": {
   "en": "Not really, more often you just get nowhere and do nothing.",
@@ -1550,6 +1998,18 @@
  "763a305fd1": {
   "en": "I think it's good that you have doubts.",
   "es": "Creo que es bueno que dude."
+ },
+ "76f2de7dde": {
+  "en": "It's like he's empty.",
+  "es": "Es como si estuviera vacío."
+ },
+ "7798ce114b": {
+  "en": "You know, at least what you just said makes some kind of sense.",
+  "es": "¿Sabes? Al menos lo que acabas de decir tiene algo de sentido."
+ },
+ "7807c326c9": {
+  "en": "Well, we could just stand here in silence.",
+  "es": "Bueno, podemos quedarnos aquí en silencio."
  },
  "78402d1430": {
   "en": "Yes, I suppose…",
@@ -1643,6 +2103,10 @@
   "en": "Yes, but...",
   "es": "Sí, pero..."
  },
+ "7e879a1137": {
+  "en": "Ha-ha, yes.",
+  "es": "Ja, ja, sí."
+ },
  "7e8a623ade": {
   "en": "Is there anything I could offer you in return?",
   "es": "¿Puedo ofrecerle algo a cambio de su ayuda?"
@@ -1654,6 +2118,14 @@
  "7ef4a1f50c": {
   "en": "I feed the squirrels.",
   "es": "Les doy de comer a las ardillas."
+ },
+ "80595e7f24": {
+  "en": "Heh, true.",
+  "es": "Je, cierto."
+ },
+ "809452b7b2": {
+  "en": "And he says things that sound like nonsense to me.",
+  "es": "Y dice cosas que a mí me parecen disparates."
  },
  "80fb377bb0": {
   "en": "Is that why you lay down in the sarcophagus when he offered it?",
@@ -1706,6 +2178,10 @@
  "842c1ee464": {
   "en": "How can I know there's a better option?",
   "es": "¿Cómo voy a saber que hay una opción mejor?"
+ },
+ "847924609d": {
+  "en": "Oh, all right, listen.",
+  "es": "Bueno, está bien, escucha."
  },
  "8480ecedb4": {
   "en": "Well, listen, there's a row of doors here that only a god can open. Could you help with that?",
@@ -1763,6 +2239,10 @@
   "en": "Hey-hey.",
   "es": "Ey, ey."
  },
+ "86e6b54555": {
+  "en": "Your goal is attaining perfection.",
+  "es": "Su objetivo es alcanzar la perfección."
+ },
  "86e7a436e4": {
   "en": "…Odin.",
   "es": "… Odín."
@@ -1787,25 +2267,57 @@
   "en": "Settling in here?",
   "es": "¿Te vas instalando?"
  },
+ "8891cc0f53": {
+  "en": "Yamata no Orochi. You're thinking about him.",
+  "es": "Yamata no Orochi. Está pensando en él."
+ },
  "889b610373": {
   "en": "Long story short, just pick one and open it.",
   "es": "En resumen: elige una y ábrela."
+ },
+ "8957666aa2": {
+  "en": "No, let me put it differently. Not understood why you're living?",
+  "es": "No, mejor dicho: ¿no has entendido para qué vives?"
  },
  "8966e0822c": {
   "en": "It seems you've managed to bring your lodgings up to your standards.",
   "es": "Parece que ha logrado adaptar su alojamiento a sus exigencias."
  },
+ "89bd25ab98": {
+  "en": "You threatened me into accepting your help.",
+  "es": "Me amenazaste para que aceptara tu ayuda."
+ },
  "89c03fb476": {
   "en": "I do not say he is stronger than I.",
   "es": "No digo que sea más poderoso que yo."
+ },
+ "8a17eb9d12": {
+  "en": "How do you like it here, in the world of fantasy?",
+  "es": "¿Qué tal le va aquí, en el mundo de la fantasía?"
  },
  "8a1fc8ea10": {
   "en": "All the more so gods.",
   "es": "Y más aún de los dioses."
  },
+ "8a6226a6cd": {
+  "en": "We were.",
+  "es": "Sí."
+ },
  "8aa6e6edc1": {
   "en": "I don't understand.",
   "es": "No lo entiendo."
+ },
+ "8ad3c2b649": {
+  "en": "And…",
+  "es": "Y…"
+ },
+ "8aee34441f": {
+  "en": "And to keep from going mad, I set myself a goal.",
+  "es": "Y, para no volverme loco, me fijé un objetivo."
+ },
+ "8aefc00bbf": {
+  "en": "It's just that back then I had a purpose. And then I lost it.",
+  "es": "Es que entonces tenía un propósito. Y luego lo perdí."
  },
  "8af6a277e5": {
   "en": "Listen, what do you think about…",
@@ -1815,6 +2327,10 @@
   "en": "What a strange question.",
   "es": "Qué pregunta tan rara."
  },
+ "8b6ad51549": {
+  "en": "What's that key you've got?",
+  "es": "¿Qué llave es esa que tienes?"
+ },
  "8b9259ccca": {
   "en": "It's fine, I guess.",
   "es": "Está bien, ¿no?"
@@ -1822,6 +2338,10 @@
  "8bb4caeba7": {
   "en": "Well... You're in trouble.",
   "es": "Bueno... Estás en apuros."
+ },
+ "8bb587216d": {
+  "en": "All my life I fought, but at some point I realized my enemies were defeated.",
+  "es": "Toda mi vida he luchado, pero en un momento dado me di cuenta de que mis enemigos habían caído."
  },
  "8bc6d6ac21": {
   "en": "(The hum grows quieter, and he seems to calm down a little, but he starts scraping his clawed feet against the stone floor.)",
@@ -1851,13 +2371,29 @@
   "en": " Who are you, and how did you summon me here? I don't recognize this magic.\n",
   "es": " ¿Quién eres y cómo me has invocado aquí? No reconozco esta magia.\n"
  },
+ "8eb007535b": {
+  "en": "When I fought him the first time…",
+  "es": "Cuando luché contra él la primera vez…"
+ },
  "8ed402ed61": {
   "en": "I used to think he was just an oddball, but little by little his little jokes became less and less…",
   "es": "Antes pensaba que solo era un excéntrico, pero poco a poco sus bromitas se volvieron cada vez menos…"
  },
+ "8eeb9a6405": {
+  "en": "From his descriptions — a very contradictory but vibrant country.",
+  "es": "Según lo que cuenta, es un país muy contradictorio, pero lleno de color."
+ },
+ "8f2e43bbc9": {
+  "en": "Things…",
+  "es": "Cosas…"
+ },
  "8f39fac2f0": {
   "en": "Listen. There's a row of doors here, and I need divine power to open them…",
   "es": "Escucha. Aquí hay una serie de puertas, y necesito poder divino para abrirlas…"
+ },
+ "8f8a7805db": {
+  "en": "I must admit, I showed an unworthy hotheadedness in my conversation with him.",
+  "es": "Debo reconocer que, hablando con él, mostré una vehemencia impropia."
  },
  "8faf3d9244": {
   "en": "Lord of the boundless lands of Egypt!",
@@ -1879,6 +2415,10 @@
   "en": "Just meeting you is already a great honor. Even if you won't help me.",
   "es": "Haberle conocido ya es un gran honor. Aunque no quiera ayudarme."
  },
+ "917cc8687c": {
+  "en": "Why didn't you just start smashing everything?",
+  "es": "¿Por qué no te pusiste a destrozarlo todo y ya?"
+ },
  "918cb209d0": {
   "en": "BOOO!\nHere I am!",
   "es": "¡BUUU!\n¡Aquí estoy!"
@@ -1886,6 +2426,10 @@
  "9198c059f2": {
   "en": "Well, that's what I'm saying.",
   "es": "Pues eso es lo que digo yo."
+ },
+ "91eee75576": {
+  "en": "…Shiva?",
+  "es": "… Shiva?"
  },
  "91ff1ae51e": {
   "en": "It's all right, we'll find the Phoenix and get all the answers from it.",
@@ -1923,6 +2467,14 @@
   "en": "Whom have I been ruling all this time?",
   "es": "¿A quién he gobernado todo este tiempo?"
  },
+ "946d59e880": {
+  "en": "All the sweeter that you keep coming anyway.",
+  "es": "Y por eso es aún más agradable que sigas viniendo."
+ },
+ "949b562129": {
+  "en": "After all, I'm helping you…",
+  "es": "Al fin y al cabo, te estoy ayudando…"
+ },
  "94b2596157": {
   "en": "Please.",
   "es": "Por favor."
@@ -1943,6 +2495,10 @@
   "en": "(Did she just ignore my question?)",
   "es": "(¿Ha ignorado mi pregunta?)"
  },
+ "95c28389e0": {
+  "en": "Oh, come on, it's nothing.",
+  "es": "Bah, no es nada."
+ },
  "95db7da98e": {
   "en": "Heh, lots of people do exactly that. Me included.",
   "es": "Je, mucha gente hace justo eso. Yo incluida."
@@ -1951,9 +2507,21 @@
   "en": "Yeah, that's true.",
   "es": "Sí, es verdad."
  },
+ "968e9a43f8": {
+  "en": "And of course you love that.",
+  "es": "Y eso, claro, te encanta."
+ },
  "96cf88c1f3": {
   "en": "Quite a flattering description.",
   "es": "Una descripción muy halagadora."
+ },
+ "96df53bf3b": {
+  "en": "You didn't expect it because you don't understand anything.",
+  "es": "No te lo esperabas porque no entiendes nada."
+ },
+ "96e34995be": {
+  "en": "So, the Arena. How do you like it?",
+  "es": "Bueno, la Arena. ¿Qué te parece?"
  },
  "97477e100e": {
   "en": "Listen, I have a job that has to be done. And I do whatever will let me do it. Emotions are out of place here.",
@@ -1974,6 +2542,10 @@
  "977994ec36": {
   "en": "Don't be shy. Before you stands Zeus the Thunderer, but there's no need to be afraid. ",
   "es": "No te avergüences. Ante ti está Zeus el Tonante, pero no hay por qué temer. "
+ },
+ "98404e7ca9": {
+  "en": "Fun can't be understood, only felt.",
+  "es": "La diversión no se entiende, solo se siente."
  },
  "98e2f20bea": {
   "en": "Maybe I could conjure up some liquor for you.",
@@ -1999,6 +2571,14 @@
   "en": "A judge can be bribed or moved to pity.",
   "es": "A un juez se le puede sobornar o ablandar."
  },
+ "9a8b3039c4": {
+  "en": "I suppose, since I'm already disturbed, we may as well talk.",
+  "es": "Supongo que, ya que me has interrumpido, podemos hablar."
+ },
+ "9ae0e9cc35": {
+  "en": "Chasing the horizon?",
+  "es": "¿Perseguir el horizonte?"
+ },
  "9ae54aaba1": {
   "en": "You'll just... help me? Like that?",
   "es": "¿Me va a ayudar así, sin más?"
@@ -2010,6 +2590,14 @@
  "9be72b4cf8": {
   "en": "So — will you admit I'm legendary if I help you?",
   "es": "¿Y qué, admitirás que soy legendario si te ayudo?"
+ },
+ "9bea0388c0": {
+  "en": "Shall we discuss it?",
+  "es": "¿Lo comentamos?"
+ },
+ "9c2a7de368": {
+  "en": "Is that why you chose it?",
+  "es": "¿Por eso lo eligió?"
  },
  "9cce2f9e80": {
   "en": "The longer I live, the more I respect my old man. That's what.",
@@ -2027,6 +2615,10 @@
   "en": "It is just... difficult to explain.",
   "es": "Es solo que... es difícil de explicar."
  },
+ "9d3bca7ee2": {
+  "en": "And you have a holy mission — to open people's eyes to the charms of lawlessness?",
+  "es": "¿Y tienes la sagrada misión de abrirle los ojos a la gente sobre los encantos de la anarquía?"
+ },
  "9d5b3c0e08": {
   "en": "I can't say I know the feeling.",
   "es": "No puedo decir que conozca esa sensación."
@@ -2034,6 +2626,10 @@
  "9db4e06ec9": {
   "en": "Either your eyes deceive you, maiden, or you have never beheld true grandeur.",
   "es": "O tus ojos te engañan, doncella, o nunca has contemplado la verdadera grandeza."
+ },
+ "9e795482e0": {
+  "en": "Too often, probably.",
+  "es": "Seguramente demasiado a menudo."
  },
  "9e86e01036": {
   "en": "I don't understand you.",
@@ -2043,6 +2639,10 @@
   "en": "…Odin.",
   "es": "… Odín?"
  },
+ "9f335f859a": {
+  "en": "Well, I figured that would be a nice bonus.",
+  "es": "Bueno, pensé que sería un aliciente extra."
+ },
  "9f6af96053": {
   "en": "Fine. Not a god. ",
   "es": "Bueno, no soy un dios. "
@@ -2051,9 +2651,17 @@
   "en": "It's just — you agreed so easily.",
   "es": "Es que aceptó con tanta facilidad..."
  },
+ "9ff99c4cf0": {
+  "en": "Hmmm.",
+  "es": "Mmm."
+ },
  "a058a2288e": {
   "en": "Your gratitude is accepted, petitioner.",
   "es": "Tu gratitud queda aceptada, suplicante."
+ },
+ "a093ce9be1": {
+  "en": "A goal you can never reach.",
+  "es": "Un objetivo que nunca podrá alcanzar."
  },
  "a0b4c83ff9": {
   "en": "So help me, and then I'll reveal everything I know about this place.",
@@ -2071,6 +2679,18 @@
   "en": "So they were family to you?",
   "es": "¿O sea, que eran su familia?"
  },
+ "a160b31c28": {
+  "en": "Oh, fine. There are a few doors, and I need you to open at least one of them. Can you?",
+  "es": "Ay, bueno. Hay unas cuantas puertas y necesito que abras al menos una. ¿Puedes?"
+ },
+ "a186e8533a": {
+  "en": "His existence makes the world better.",
+  "es": "Su existencia hace que el mundo sea mejor."
+ },
+ "a18d641dc5": {
+  "en": "This door gives off such a relaxed vibe.",
+  "es": "Esta puerta desprende tanta tranquilidad."
+ },
  "a1e9e7f389": {
   "en": "A girl with mysterious powers has summoned me into some oddball world to fight monsters? Then I'll fight monsters.",
   "es": "¿Una chica con poderes misteriosos me ha invocado a un mundo estrafalario para pelear contra monstruos? Pues pelearé contra monstruos."
@@ -2079,6 +2699,10 @@
   "en": "Heh-heh, that's right. You forgot to add — the true ruler of the Egyptian lands.",
   "es": "Je, je, así es. Se te olvidó añadir: el verdadero soberano de las tierras de Egipto."
  },
+ "a211dea9ee": {
+  "en": "Just me and the enemy.",
+  "es": "Solo yo y el enemigo."
+ },
  "a253df6629": {
   "en": "I wanted to thank you once again for helping me.",
   "es": "Quería agradecerle una vez más que me ayude."
@@ -2086,6 +2710,14 @@
  "a2994d374c": {
   "en": "Helping somehow. Sometimes he looks completely worn out.",
   "es": "Ayudarlo de algún modo. A veces se le ve totalmente agotado."
+ },
+ "a2aa90e4ed": {
+  "en": "Osiris",
+  "es": "Osiris"
+ },
+ "a2b6b02d97": {
+  "en": "I don't understand your logic.",
+  "es": "No entiendo tu lógica."
  },
  "a2e7ef84f4": {
   "en": "Which is exactly why it's not worth thinking about. Follow the others' example.",
@@ -2098,6 +2730,18 @@
  "a36cef480d": {
   "en": "That helps a lot of people.",
   "es": "A mucha gente eso le ayuda."
+ },
+ "a36f9a727e": {
+  "en": "That budding hatred for the world.",
+  "es": "Ese odio al mundo que empieza a nacer."
+ },
+ "a3783713d5": {
+  "en": "Uh-huh…",
+  "es": "Ajá…"
+ },
+ "a37d100370": {
+  "en": "You dodged the question.",
+  "es": "Has esquivado la pregunta."
  },
  "a37e477086": {
   "en": "Let's go here.",
@@ -2119,6 +2763,10 @@
   "en": "That's... yes... That's very noble of you.",
   "es": "Eso... sí... Es usted muy noble."
  },
+ "a4c5d26895": {
+  "en": "It's as if he understands something I don't.",
+  "es": "Es como si entendiera algo que yo no entiendo."
+ },
  "a577129fc5": {
   "en": "I did not catch what you just mumbled, mortal.",
   "es": "No he entendido lo que acabas de mascullar, mortal."
@@ -2135,6 +2783,10 @@
   "en": "It's like you're holding something back.",
   "es": "Es como si te callaras algo."
  },
+ "a67657c0cc": {
+  "en": "Well, yes. I often think about all sorts of things.",
+  "es": "Pues sí. A menudo pienso en muchas cosas."
+ },
  "a6cef07776": {
   "en": "I'm... sorry...",
   "es": "Lo... siento..."
@@ -2142,6 +2794,14 @@
  "a703979c1c": {
   "en": "So that I may know once more that I deserve to consider myself a true king.",
   "es": "Para volver a saber que merezco considerarme un verdadero rey."
+ },
+ "a74b6cac05": {
+  "en": "Haha, of course.",
+  "es": "Jaja, claro."
+ },
+ "a74e899f7d": {
+  "en": "Yes, I've thought about that too.",
+  "es": "Sí, yo también lo he pensado."
  },
  "a7c68d51a6": {
   "en": "Belobog has your other half?",
@@ -2151,6 +2811,10 @@
   "en": "But I have a great deal to think about.",
   "es": "Pero tengo mucho en que pensar."
  },
+ "a87c7d2349": {
+  "en": "I just realized…",
+  "es": "Es que me he dado cuenta de…"
+ },
  "a9732256a5": {
   "en": "Honestly, even if you say no. ",
   "es": "Sinceramente, aunque se niegue. "
@@ -2158,6 +2822,14 @@
  "a9bbf1024d": {
   "en": "It is.",
   "es": "Duro, sí."
+ },
+ "aa8935937b": {
+  "en": "Oh, nothing, just curious.",
+  "es": "Nada, solo es curiosidad."
+ },
+ "aabd6cbeb7": {
+  "en": "I really appreciate everything you're doing for me.",
+  "es": "Valoro mucho todo lo que hace por mí."
  },
  "aaea4669c4": {
   "en": "The main thing is — don't get worked up.",
@@ -2186,6 +2858,10 @@
  "ac5167f491": {
   "en": "That's what I'm saying.",
   "es": "Eso es lo que digo."
+ },
+ "acb59bfb9c": {
+  "en": "And you, with your noble gang, can go on shaking your law books, saying the world should work the way it says in there.",
+  "es": "Y ustedes, con su noble pandilla, pueden seguir agitando sus libros de leyes y diciendo que el mundo debe funcionar como pone ahí."
  },
  "acfc78f9d4": {
   "en": "I'll try to solve the problem so you get a more... Majestic room.",
@@ -2231,6 +2907,10 @@
   "en": "I belong to the sea.",
   "es": "Yo pertenezco al mar."
  },
+ "afde6b0424": {
+  "en": "But somehow I got used to it quickly.",
+  "es": "Pero, no sé cómo, me acostumbré enseguida."
+ },
  "afebce6aa3": {
   "en": "And then I realized I couldn't be like that.",
   "es": "Y luego comprendí que no podía seguir así."
@@ -2247,6 +2927,10 @@
   "en": "I fear that my commands may have been unjust.",
   "es": "Temo que mis mandatos hayan sido injustos."
  },
+ "b0bf1f0ae9": {
+  "en": "But to deceive the trusting, and see in their eyes that they still can't believe such a thing could even happen.",
+  "es": "Pero engañar a alguien confiado y ver en sus ojos que todavía no puede creer que algo así pueda pasar…"
+ },
  "b0c395d781": {
   "en": "Many.",
   "es": "Muchas."
@@ -2255,6 +2939,14 @@
   "en": "When you put it like that, I can't understand how anyone could not love it either.",
   "es": "Cuando lo dice así, yo tampoco entiendo cómo se puede no quererlo."
  },
+ "b10ea6feba": {
+  "en": "I hope you're not getting at the idea that I'm secretly a good person.",
+  "es": "Espero que no estés insinuando que en el fondo soy buena persona."
+ },
+ "b134339aeb": {
+  "en": "Who's that?",
+  "es": "¿Quién es ese?"
+ },
  "b14321347b": {
   "en": "That... was actually pretty easy to explain.",
   "es": "Eso... fue bastante fácil de explicar."
@@ -2262,6 +2954,10 @@
  "b1a9e21764": {
   "en": "Set",
   "es": "Set"
+ },
+ "b1e970451d": {
+  "en": "It's just that there are fools who think the rules are what's written on papyrus.",
+  "es": "Es solo que hay necios que creen que las reglas son lo que está escrito en un papiro."
  },
  "b221fcb6ba": {
   "en": "You meant to say awe.",
@@ -2319,13 +3015,29 @@
   "en": "So come on, show me who needs a good thumping.",
   "es": "Así que vamos, muéstrame a quién hay que darle una buena paliza."
  },
+ "b5d22a67dc": {
+  "en": "The point is, breaking the rules is only fun against the honest. And this place just reeks of honesty.",
+  "es": "La cuestión es que saltarse las reglas solo es divertido contra los honrados. Y este sitio apesta a honradez."
+ },
  "b63ed5e178": {
   "en": "I'll relive my youth; that was my favorite pastime.",
   "es": "Recordaré mi juventud: era mi entretenimiento favorito."
  },
+ "b67209d46a": {
+  "en": "I don't know, you have a strange effect on me somehow.",
+  "es": "No sé, tienes un efecto extraño en mí."
+ },
+ "b68d8a0573": {
+  "en": "And it'll entertain me properly.",
+  "es": "Y me divertirá como es debido."
+ },
  "b6cddfb278": {
   "en": "Not if you don't have to live through them.",
   "es": "Si no te toca vivirlas."
+ },
+ "b78be9d65a": {
+  "en": "It's all jokes with you.",
+  "es": "Usted siempre de broma."
  },
  "b7f6aac875": {
   "en": "I just love to explore. And here's a chance to talk with living deities. To get to know you better.",
@@ -2339,9 +3051,17 @@
   "en": "Samedi! Baron Samedi! The trickster and death god of Vodou.",
   "es": "¡Samedi! ¡El Barón Samedi! El embaucador y dios de la muerte del vudú."
  },
+ "b8c4efdeeb": {
+  "en": "Now you, you want to escape from this world and you're putting all your strength into it. There's a point to that.",
+  "es": "Tú, por ejemplo, quieres escapar de este mundo y le pones todo tu empeño. Eso tiene sentido."
+ },
  "b9173a12fe": {
   "en": "Oho, singing a different tune now, are we? ",
   "es": "¡Ajá, conque ahora cambias de canción! "
+ },
+ "b926c97184": {
+  "en": "Well, well.",
+  "es": "Vaya, vaya."
  },
  "b94defe877": {
   "en": "Seems to me you're the one overcomplicating things.",
@@ -2419,6 +3139,10 @@
   "en": "Yes. Faith in the righteousness of the law.",
   "es": "Sí. La fe en la rectitud de la ley."
  },
+ "bd7e7b4cab": {
+  "en": "The Arena? A place with hardly any tricks, just straight-up combat. I didn't expect that.",
+  "es": "¿La Arena? Un sitio donde apenas habrá trucos, solo combate directo. No me lo esperaba."
+ },
  "bdaf73a284": {
   "en": "(Does he just sit on the throne all day?)",
   "es": "(¿Es que se pasa el día entero sentado en el trono?)"
@@ -2447,6 +3171,18 @@
   "en": "HATE…",
   "es": "ODIO…"
  },
+ "be9c7cc0a0": {
+  "en": "That's true…",
+  "es": "Es cierto…"
+ },
+ "bef2f0eb1d": {
+  "en": "Oh no, no. I just live by the rules. I'm the one who actually lives by the rules.",
+  "es": "Oh, no, no. Yo simplemente vivo según las reglas. Precisamente yo vivo según las reglas."
+ },
+ "befb301d7f": {
+  "en": "He inspires people to fight, to become better.",
+  "es": "Inspira a la gente a luchar, a ser mejor."
+ },
  "bf0ceca312": {
   "en": "Whoa! It's Thor!",
   "es": "¡Vaya! ¡Es Thor!"
@@ -2458,6 +3194,10 @@
  "bfe1d999db": {
   "en": "Heh, lots of things. Drinking, partying. Singing songs.",
   "es": "Je, muchas cosas. Beber, irme de juerga. Cantar."
+ },
+ "bff033677b": {
+  "en": "And I don't mean how he looks.",
+  "es": "Y no me refiero a su aspecto."
  },
  "bff0d0be72": {
   "en": "I cannot say. Kings must not doubt. I feel weak.",
@@ -2563,6 +3303,10 @@
   "en": "I don't know why, but your presence is very calming.",
   "es": "No sé por qué, pero su presencia me tranquiliza mucho."
  },
+ "c5a66f38f3": {
+  "en": "Where to begin? Have you ever wanted to die?",
+  "es": "¿Por dónde empiezo? ¿Alguna vez has querido morir?"
+ },
  "c5c0558d6a": {
   "en": "And love him at the same time.",
   "es": "Y lo quiero al mismo tiempo."
@@ -2583,6 +3327,10 @@
   "en": "He's just a good guy. Really. But I don't quite understand him.",
   "es": "Es buena gente. De verdad. Pero no acabo de entenderlo."
  },
+ "c7f399f2fc": {
+  "en": "Ah, dear brother.",
+  "es": "Ah, mi hermanito."
+ },
  "c7ffaa5f39": {
   "en": "Well, it's kind of… Nothing special, no?",
   "es": "Pues no sé… Nada del otro mundo, ¿no?"
@@ -2599,9 +3347,29 @@
   "en": "Let's see… This one here.",
   "es": "A ver… Esta de aquí."
  },
+ "c95dabbff5": {
+  "en": "I think he jokes a lot. You shouldn't take him so seriously.",
+  "es": "Creo que bromea mucho. No debería tomárselo tan en serio."
+ },
+ "c99aaa51b1": {
+  "en": "How do I feel? How do I feel.",
+  "es": "¿Qué siento? Qué siento."
+ },
  "c9a436c224": {
   "en": "Hmm. The river of fate sometimes takes unexpected turns.",
   "es": "Mmm, el río del destino a veces da giros inesperados."
+ },
+ "ca8210273a": {
+  "en": "You're boring.",
+  "es": "Eres aburrida."
+ },
+ "cb9756bd68": {
+  "en": "Wait, aren't you going to ask for an explanation?",
+  "es": "Espera, ¿no vas a pedir explicaciones?"
+ },
+ "cbb82f7ed1": {
+  "en": "Oh, don't listen to my mumbling.",
+  "es": "Ay, no hagas caso de mis murmullos."
  },
  "cbf7e279f2": {
   "en": "The tunnels have nothing to do with it. I can sense giants.",
@@ -2615,6 +3383,10 @@
   "en": "Heh, well then, likewise.",
   "es": "Je, bueno, igualmente."
  },
+ "cc6ae08fb9": {
+  "en": "Think what you like.",
+  "es": "Piensa lo que quieras."
+ },
  "cc7ba47740": {
   "en": "Right, thanks for the constructive dialogue.",
   "es": "Entendido, gracias por el diálogo constructivo."
@@ -2622,6 +3394,10 @@
  "cc836f3b74": {
   "en": "But I think you said something important.",
   "es": "Pero me parece que ha dicho algo importante."
+ },
+ "ccbe1e2c39": {
+  "en": "Why not? Let's take a look.",
+  "es": "¿Por qué no? Echemos un vistazo."
  },
  "cce2e84af7": {
   "en": "But maybe you could just stay home and not kill anyone?",
@@ -2631,9 +3407,21 @@
   "en": "A horde of monsters? All right, lead the way.",
   "es": "¿Una horda de monstruos? Bueno, tú guías."
  },
+ "cd3a66fe73": {
+  "en": "Anything to avoid going back to the void?",
+  "es": "¿Con tal de no volver al vacío?"
+ },
  "ce1c451679": {
   "en": "What the hell was that?",
   "es": "¿Qué demonios ha sido eso?"
+ },
+ "ce34ddbbd4": {
+  "en": "I don't see what's fun about that.",
+  "es": "No veo qué tiene de divertido."
+ },
+ "cef75a5767": {
+  "en": "And what you were talking about. About perfection.",
+  "es": "Y eso de lo que habló. Sobre la perfección."
  },
  "cefb9e1bc7": {
   "en": "But listen, I don't think you and I…",
@@ -2646,6 +3434,10 @@
  "cf8b14f21e": {
   "en": "I can feel it, there's loads of strong opponents in there.",
   "es": "Lo presiento: ahí dentro hay un montón de rivales fuertes."
+ },
+ "cfead1ce09": {
+  "en": "I don't know. We'll see.",
+  "es": "No sé. Ya veremos."
  },
  "cff9c0f8cd": {
   "en": "Of course. The sea is made entirely of laws, and they're far stricter than on land.",
@@ -2663,9 +3455,17 @@
   "en": "If I wanted something, I wouldn't be me.",
   "es": "Si quisiera algo, no sería yo."
  },
+ "d09c9ff285": {
+  "en": "As if he has something I'm missing.",
+  "es": "Como si tuviera algo que a mí me falta."
+ },
  "d0a601c7d3": {
   "en": "Amazing. Nothing like what I'm used to.",
   "es": "Asombroso. Nada que ver con lo que conozco."
+ },
+ "d0daa7d816": {
+  "en": "…Osiris?",
+  "es": "… Osiris?"
  },
  "d1306e7b77": {
   "en": "But you said...",
@@ -2678,6 +3478,10 @@
  "d19a809a9d": {
   "en": "You summoned me without asking my consent, and you ask me to risk myself for your benefit. I see not a single reason to agree.",
   "es": "Me invocaste sin pedir mi consentimiento y me pides que me arriesgue por tu propio bien. No veo ni una sola razón para aceptar."
+ },
+ "d1c8b3de46": {
+  "en": "No reason.",
+  "es": "Porque sí."
  },
  "d203ed733b": {
   "en": "No, I…",
@@ -2699,6 +3503,10 @@
   "en": "I was just afraid I'd summon, you know... the one. But it's you...",
   "es": "Es que temía invocar a, ya sabes, ese. Pero es usted..."
  },
+ "d2a496d3fa": {
+  "en": "I didn't mean to pry.",
+  "es": "No pretendía meterme donde no me llaman."
+ },
  "d2cbe5c666": {
   "en": "(The hum of the vacuum cuts off abruptly, and complete silence hangs in the room. You hear only the beating of your own heart.)",
   "es": "(El zumbido del vacío se corta en seco y en la habitación reina un silencio absoluto. Solo oyes los latidos de tu propio corazón.)"
@@ -2706,6 +3514,10 @@
  "d2ec46d4dc": {
   "en": "I hate Odin.",
   "es": "Odio a Odín."
+ },
+ "d316cda2d8": {
+  "en": "Hm? Yes, I was lost in thought.",
+  "es": "¿Eh? Sí, estaba pensando."
  },
  "d34237d7e1": {
   "en": "Ah… All right, thank you. Could you help me? A horde of mythical creatures wants to kill me.",
@@ -2719,6 +3531,14 @@
   "en": "(He raises his face to you. The white half of a mask with a black hole for an eye, and an endless void to the right of it.)",
   "es": "(Alza el rostro hacia ti. La mitad blanca de una máscara con un agujero negro en lugar de ojo y, a su derecha, un vacío infinito.)"
  },
+ "d38e327ac8": {
+  "en": "Len, I've made a decision.",
+  "es": "Lena, he tomado una decisión."
+ },
+ "d3dc1cb7c6": {
+  "en": "I wanted to say thank you again for helping me.",
+  "es": "Quería darle las gracias otra vez por ayudarme."
+ },
  "d4461e65b0": {
   "en": "Ruling Asgard. All of us.",
   "es": "Gobernar Asgard, a todos nosotros."
@@ -2726,6 +3546,10 @@
  "d4cebba872": {
   "en": "No, it's just. You're spending your time and strength.",
   "es": "No, es solo que… Está gastando su tiempo y sus fuerzas."
+ },
+ "d4fd741d29": {
+  "en": "Sorry, did I lay too much on you?",
+  "es": "Perdona, ¿te he agobiado?"
  },
  "d536386f8e": {
   "en": "Modesty... Yes.",
@@ -2771,6 +3595,14 @@
   "en": "Was.",
   "es": "Lo era."
  },
+ "d754308f40": {
+  "en": "That was fun. But not for long; then I had to rule.",
+  "es": "Fue divertido. Pero duró poco; después tuve que gobernar."
+ },
+ "d7d334f819": {
+  "en": "So how do you like the new world?",
+  "es": "¿Y qué tal en el nuevo mundo?"
+ },
  "d82745a7e7": {
   "en": "It's… Hard to watch someone else suffer.",
   "es": "Es… duro ver sufrir a otra persona."
@@ -2779,6 +3611,10 @@
   "en": "Well, if you want, I'll back out. It's no trouble for me.",
   "es": "Bueno, si quieres, me echo atrás. No me cuesta nada."
  },
+ "d8a338fb66": {
+  "en": "Although, well, you've seen him.",
+  "es": "Aunque, bueno, ya lo has visto."
+ },
  "d8ca2ad2af": {
   "en": "But have you ever thought of trying something different?",
   "es": "Pero ¿nunca ha pensado en probar algo distinto?"
@@ -2786,6 +3622,14 @@
  "d90157e736": {
   "en": "Well, Helheim.",
   "es": "Pues Helheim."
+ },
+ "d9220f77da": {
+  "en": "How can I be of service?",
+  "es": "¿En qué puedo servirte?"
+ },
+ "d9cd5609b8": {
+  "en": "A strange fellow. Never met anyone like him. And I've never been to the lands he comes from.",
+  "es": "Un tipo raro. Nunca he conocido a nadie así. Ni he estado en las tierras de donde viene."
  },
  "d9e3fcf679": {
   "en": "That's… sad…",
@@ -2798,6 +3642,10 @@
  "da35166024": {
   "en": "What you're talking about is judging morality by intention versus by the outcome of an action.",
   "es": "De lo que habla es de juzgar la moral por la intención o por el resultado de la acción."
+ },
+ "da46a8c42e": {
+  "en": "In a good way, I hope.",
+  "es": "En el buen sentido, espero."
  },
  "da4cbda8e7": {
   "en": "Do you sense some connection to your brother in the Phoenix?",
@@ -2831,9 +3679,17 @@
   "en": "HEY! Not so loud!",
   "es": "¡EH! ¡No tan alto!"
  },
+ "dc08a7f97f": {
+  "en": "Yes?..",
+  "es": "¿Sí?.."
+ },
  "dc44b75254": {
   "en": "I'm sorry... Yes.",
   "es": "Lo siento... Sí."
+ },
+ "dc5e5134a1": {
+  "en": "Yes, why do you ask?",
+  "es": "Sí, ¿por qué lo preguntas?"
  },
  "dc755b549f": {
   "en": "Perfection.",
@@ -2871,21 +3727,45 @@
   "en": "The desert door. Just as I expected.",
   "es": "La puerta del desierto. Tal como esperaba."
  },
+ "df3ccb34c9": {
+  "en": "Am I disturbing you?",
+  "es": "¿Lo interrumpo?"
+ },
  "df5d999962": {
   "en": "Really?!",
   "es": "¡¿De verdad?!"
+ },
+ "df94666b14": {
+  "en": "And I didn't know what to do, so I turned to my brother and sister.",
+  "es": "Y no sabía qué hacer, así que acudí a mi hermano y a mi hermana."
+ },
+ "dfb0b3718b": {
+  "en": "An unexpected admission.",
+  "es": "Qué confesión tan inesperada."
  },
  "dff881b2b1": {
   "en": "Well, all right, got carried away with my thoughts. Whatcha we doing?",
   "es": "Bueno, ya, me dejé llevar por mis pensamientos. ¿Qué hacemos?"
  },
+ "e09757754b": {
+  "en": "And you're really ready to rip my head off?",
+  "es": "¿Y de verdad estás dispuesto a arrancarme la cabeza?"
+ },
  "e0c2aa39e3": {
   "en": "Oh, I'll open this one.",
   "es": "Oh, abriré esta."
  },
+ "e1529f334d": {
+  "en": "These are very personal things.",
+  "es": "Son cosas muy personales."
+ },
  "e1c8cc040f": {
   "en": "But where am I? Last thing I remember…",
   "es": "Pero ¿dónde estoy? Lo último que recuerdo…"
+ },
+ "e1c9787e22": {
+  "en": "Heh-heh, not at all.",
+  "es": "Je, je, para nada."
  },
  "e204cd943b": {
   "en": "Many of your offspring are there.",
@@ -2895,13 +3775,25 @@
   "en": "There's your answer.",
   "es": "Ahí tienes tu respuesta."
  },
+ "e2adcce218": {
+  "en": "Yes, of course, and I'll do it.",
+  "es": "Sí, claro, y lo haré."
+ },
  "e2b60a2b70": {
   "en": "I strike fear only into my enemies. With my own, I'm on friendly terms.",
   "es": "Solo infundo miedo a mis enemigos. Con los míos tengo mucha confianza."
  },
+ "e30e04c841": {
+  "en": "Not bad. The crowd hates me.",
+  "es": "No está mal. El público me odia."
+ },
  "e311e8e343": {
   "en": "As I said, emotions are out of place here.",
   "es": "Como te he dicho, las emociones aquí están fuera de lugar."
+ },
+ "e33f33a585": {
+  "en": "Because he's been through a long and hard journey.",
+  "es": "Porque ha recorrido un camino largo y difícil."
  },
  "e34bb66272": {
   "en": "Once I admired him. I thought his firmness of spirit an example that I, as supreme king, should follow.",
@@ -2927,6 +3819,10 @@
   "en": "My old man?",
   "es": "¿De mi viejo?"
  },
+ "e48ee7c3aa": {
+  "en": "Wants to be empty?",
+  "es": "¿Quiere estar vacío?"
+ },
  "e498d27bb0": {
   "en": "(You watch indifferently as the Abyss takes you for its own.)",
   "es": "(Observas con indiferencia cómo el Abismo te reclama para sí.)"
@@ -2938,6 +3834,14 @@
  "e57e6022ac": {
   "en": "Open a little door? I reckon we can manage that.",
   "es": "¿Abrir una puertecita? Eso seguro que está a nuestro alcance."
+ },
+ "e5b62f2630": {
+  "en": "But it's like something's missing.",
+  "es": "Pero es como si faltara algo."
+ },
+ "e62239827b": {
+  "en": "Don't think I can't handle him.",
+  "es": "No pienses que no podré con él."
  },
  "e6237cec52": {
   "en": "You're not angry?",
@@ -2959,6 +3863,10 @@
   "en": "Oh, it's fine, don't mention it.",
   "es": "No pasa nada, no tiene importancia."
  },
+ "e74582d3b2": {
+  "en": "It's simple — I don't like doing pointless things.",
+  "es": "Es muy sencillo: no me gusta hacer cosas sin sentido."
+ },
  "e7616a0d3e": {
   "en": "Wild, free. Didn't think about anything, didn't look for answers.",
   "es": "Impetuoso, libre. No pensaba en nada, no buscaba respuestas."
@@ -2971,9 +3879,17 @@
   "en": "You're tying me in knots.",
   "es": "Me está enredando."
  },
+ "e7b37d2bf6": {
+  "en": "And you take pleasure in trampling their efforts into the sand, not giving them a chance to prove themselves.",
+  "es": "Y tú disfrutas pisoteando su esfuerzo en la arena, sin darles la oportunidad de demostrar lo que valen."
+ },
  "e893b4c772": {
   "en": "Ahem, we have talked too long.",
   "es": "Ejem, nos hemos entretenido demasiado."
+ },
+ "e8ab7490e3": {
+  "en": "To strike down perfection itself.",
+  "es": "Derrotar a la perfección misma."
  },
  "e8b7151025": {
   "en": "He's my king.",
@@ -2983,6 +3899,10 @@
   "en": "What about it?",
   "es": "¿Qué pasa con eso?"
  },
+ "e8e5a1659f": {
+  "en": "You bet!",
+  "es": "¡Y tanto!"
+ },
  "e90aa95613": {
   "en": "Shiva! The Hindu god of destruction!",
   "es": "¡Shiva! ¡El dios hindú de la destrucción!"
@@ -2990,6 +3910,10 @@
  "e9a4c1a09d": {
   "en": "So, yeah. Now I try to do things that actually mean something.",
   "es": "Así que eso. Ahora intento hacer cosas que tengan sentido."
+ },
+ "e9d89d4a38": {
+  "en": "How do you feel about…",
+  "es": "¿Qué sientes por…"
  },
  "ea16d255e9": {
   "en": "Power plus power. I hope I don't summon someone... No. I won't think about it.",
@@ -3003,6 +3927,14 @@
   "en": "You hope to find your brother Belobog in this biome.",
   "es": "Esperas encontrar a tu hermano Belobog en este bioma."
  },
+ "eaf60d8ada": {
+  "en": "You don't? You killed your brother for fun.",
+  "es": "¿Ah, no? Mataste a tu hermano para divertirte."
+ },
+ "eb5405d8e2": {
+  "en": "Enjoy the moment.",
+  "es": "Disfrutar del momento."
+ },
  "eb960f2548": {
   "en": "Oh no, here you've got to feel it.",
   "es": "Qué va, aquí hay que sentirlo."
@@ -3010,6 +3942,10 @@
  "eba2193ff3": {
   "en": "Is that… Why you brought about Ragnarok?",
   "es": "¿Por eso… provocó el Ragnarök?"
+ },
+ "ec82490736": {
+  "en": "I came to the conclusion that it all comes down to the beach.",
+  "es": "Llegué a la conclusión de que todo depende de la playa."
  },
  "ecaceaf03f": {
   "en": "Hm, I see, I see.",
@@ -3026,6 +3962,10 @@
  "ed4547d514": {
   "en": "And I kept thinking about doing something for him.",
   "es": "Y no dejaba de pensar en hacer algo por él."
+ },
+ "ed4f8e00cb": {
+  "en": "Ah, he has a name. Were we told it?",
+  "es": "Ah, tiene nombre. ¿Nos lo dijeron?"
  },
  "ed7a6e2158": {
   "en": "But this is something beyond. As if the usual laws don't work here.",
@@ -3055,6 +3995,10 @@
   "en": "NEW…",
   "es": "NUEVO…"
  },
+ "efba6a39b8": {
+  "en": "That was awkward.",
+  "es": "Eso ha sido incómodo."
+ },
  "efdd293251": {
   "en": "And I can see he's not doing well.",
   "es": "Y yo veo que lo está pasando mal."
@@ -3070,6 +4014,14 @@
  "f059b142ab": {
   "en": "Really? I thought you found your bearings instantly.",
   "es": "¿De verdad? Me pareció que se orientó al instante."
+ },
+ "f06a575f57": {
+  "en": "No, not quite. He wants to be empty.",
+  "es": "No, no es eso. Quiere estar vacío."
+ },
+ "f0a30af01e": {
+  "en": "I said I didn't need your help.",
+  "es": "Dije que no necesitaba tu ayuda."
  },
  "f0db1a919c": {
   "en": "And now you walk the earth and see the people you've been ruling all this time.",
@@ -3095,6 +4047,22 @@
   "en": "Point taken. I'll be quiet.",
   "es": "Entendido. Me callo."
  },
+ "f26ffa8811": {
+  "en": "Unusual.",
+  "es": "Es inusual."
+ },
+ "f276a1ab32": {
+  "en": "Ah, of course, this one.",
+  "es": "Ah, claro, esta."
+ },
+ "f27bf5bff3": {
+  "en": "Hey, you didn't pick the door just because you felt like going to the beach, did you?",
+  "es": "Eh, no habrá elegido la puerta solo porque tenía ganas de ir a la playa, ¿verdad?"
+ },
+ "f36bbded6a": {
+  "en": "And I said it was in your power to refuse, and then I'd do whatever I wanted.",
+  "es": "Y yo dije que estaba en tu mano negarte, y que entonces haría lo que me diera la gana."
+ },
  "f37ee29575": {
   "en": "But I really am trying to understand you.",
   "es": "Pero de verdad intento entenderlo."
@@ -3103,9 +4071,17 @@
   "en": "You only have half a face.",
   "es": "Solo tienes media cara."
  },
+ "f3a40b54d4": {
+  "en": "Hmmm.",
+  "es": "Mmmm."
+ },
  "f3fe820060": {
   "en": "Yeah… You're probably right. Silly question, sorry.",
   "es": "Sí… Seguramente tienes razón. Pregunta tonta, perdona."
+ },
+ "f42343c62c": {
+  "en": "I beat him last time. I'll manage this time too.",
+  "es": "La última vez lo vencí. Esta vez también podré."
  },
  "f46cb7e8fa": {
   "en": "You irresponsibly do whatever pops into your head, and everyone says, oh, come on, he didn't mean any harm.",
@@ -3147,6 +4123,10 @@
   "en": "And what do you think about...",
   "es": "¿Y qué opina de..."
  },
+ "f6d4b9da1c": {
+  "en": "I don't follow — discuss what?",
+  "es": "No entiendo qué quieres comentar."
+ },
  "f6fb7789e5": {
   "en": "I suppose a horde of monsters will let me hone my skills to overcome that enemy.",
   "es": "Supongo que una horda de monstruos me permitirá pulir mis habilidades para derrotar a ese enemigo."
@@ -3167,9 +4147,17 @@
   "en": "Maybe, while mulling over the answer, they'll realize there really is no reason to help you.",
   "es": "Quizá, mientras piensan la respuesta, se den cuenta de que de verdad no hay motivos para ayudarte."
  },
+ "f92fbdf1e6": {
+  "en": "Makes you wonder whether there are any circumstances you can't get used to.",
+  "es": "Hace que una se pregunte si hay circunstancias a las que no se pueda acostumbrar."
+ },
  "f96ec84d0d": {
   "en": "EVERYWHERE…",
   "es": "EN TODAS PARTES…"
+ },
+ "f976c3a5ce": {
+  "en": "They told me to do what I wanted, to just live.",
+  "es": "Me dijeron que hiciera lo que quisiera, que simplemente viviera."
  },
  "f9a065d783": {
   "en": "One way or another, I'm glad to have your company.",
@@ -3203,6 +4191,10 @@
   "en": "STOLE…",
   "es": "ROBÓ…"
  },
+ "faee33c146": {
+  "en": "What, me? Nooo, not at aaall.",
+  "es": "¿Qué dices? Para naaada."
+ },
  "fafd7165d1": {
   "en": "There's a horde of mythical monsters out there trying to tear me to pieces.",
   "es": "Hay una horda de monstruos mitológicos que quiere hacerme pedazos."
@@ -3219,6 +4211,10 @@
   "en": "I do! Thank you so much!",
   "es": "¡Sí quiero! ¡Muchísimas gracias!"
  },
+ "fb44f8efbf": {
+  "en": "My dear, cheating is part of any game.",
+  "es": "Querida, las trampas forman parte de cualquier juego."
+ },
  "fb6126bd52": {
   "en": "And by taking back what he stole — to become whole and never feel the void again.",
   "es": "Y, quitándole lo que te robó, recuperar tu integridad y dejar de sentir el vacío."
@@ -3234,6 +4230,10 @@
  "fc45cc6a31": {
   "en": "You're right, I shouldn't have summoned you here and asked for help for nothing in return.",
   "es": "Tiene razón, no debí invocarla aquí y pedirle ayuda a cambio de nada."
+ },
+ "fc67930924": {
+  "en": "It's part of the rules.",
+  "es": "Son parte de las reglas."
  },
  "fc6cbedf86": {
   "en": "(When you enter his room, Thor is swinging his hammer through practice strikes. Seeing you, he stops.)",
@@ -3271,9 +4271,17 @@
   "en": "Yes, I'm just not used to it. To people like you. Even though you're a god.",
   "es": "Sí, es que no estoy acostumbrada. A gente como usted. Aunque usted sea un dios."
  },
+ "fe4c9ff7f1": {
+  "en": "Don't even look at it!",
+  "es": "¡Ni la mires!"
+ },
  "fe540bd80a": {
   "en": "I don't see why I would.",
   "es": "No veo para qué."
+ },
+ "fe7e154e2c": {
+  "en": "After all, we'll be helping the islanders.",
+  "es": "Al fin y al cabo, ayudaremos a los isleños."
  },
  "fed4eb5048": {
   "en": "And smart as a hundred foxes.",
@@ -3294,6 +4302,10 @@
  "ff52866c9e": {
   "en": "What insolence! I am the One!",
   "es": "¡Qué osadía! ¡«Ese» soy yo!"
+ },
+ "ff6103e11f": {
+  "en": "And that road led me to terrible places…",
+  "es": "Y ese camino me llevó a lugares terribles…"
  },
  "ff710d81cf": {
   "en": "What can I say, I love the sea.",
