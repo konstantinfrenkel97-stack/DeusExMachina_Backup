@@ -1,0 +1,450 @@
+{
+ "0068cb47b2": {
+  "en": "Sadko's Gusli",
+  "es": "El gusli de Sadkó"
+ },
+ "0088e6a047": {
+  "en": "Helm of Hades",
+  "es": "Yelmo de Hades"
+ },
+ "008d0b4076": {
+  "en": "Leather Armor",
+  "es": "Armadura de cuero"
+ },
+ "00c34d0071": {
+  "en": "Shimmering Pearl",
+  "es": "Perla reluciente"
+ },
+ "062d385f59": {
+  "en": "Doubles the Majesty from Osiris's passive. Osiris only.",
+  "es": "Duplica la majestad que otorga la pasiva de Osiris. Solo para Osiris."
+ },
+ "063093da76": {
+  "en": "Koschei's Death",
+  "es": "La muerte de Koschéi"
+ },
+ "07b70b690f": {
+  "en": "Golden Sarcophagus",
+  "es": "Sarcófago dorado"
+ },
+ "0ac190be7c": {
+  "en": "Totsuka-no-Tsurugi",
+  "es": "Totsuka-no-Tsurugi"
+ },
+ "0cd3847e87": {
+  "en": "Artifact from the Castle. Gains +1 Attack until the end of battle for every point of Fantasy spent during the battle.",
+  "es": "Artefacto del Castillo. Obtiene +1 de ataque hasta el final del combate por cada punto de fantasía gastado durante el combate."
+ },
+ "0e39d38b0d": {
+  "en": "Rare armor. Grants 6 Evasion and 10 Accuracy, plus +1 Luck for every point of Fantasy spent during the battle.",
+  "es": "Armadura rara. Otorga 6 de evasión y 10 de precisión, y además +1 de suerte por cada punto de fantasía gastado durante el combate."
+ },
+ "172acd8646": {
+  "en": "Critical hits deal true damage. Loki only.",
+  "es": "Los golpes críticos infligen daño puro. Solo para Loki."
+ },
+ "17e4f42c03": {
+  "en": "Ring",
+  "es": "Anillo"
+ },
+ "19928519e5": {
+  "en": "Susanoo's passive grants an additional +2% Luck per stack. Susanoo only.",
+  "es": "La pasiva de Susanoo otorga un +2 % de suerte adicional por acumulación. Solo para Susanoo."
+ },
+ "210b069cca": {
+  "en": "Thought and Memory",
+  "es": "Pensamiento y Memoria"
+ },
+ "211660b866": {
+  "en": "Coral Goblet",
+  "es": "Copa de coral"
+ },
+ "24ee7c8e48": {
+  "en": "Artifact from the Tunnels. A pickaxe with a knack for finding the richest veins.",
+  "es": "Artefacto de los Túneles. Un pico con un don para dar con las vetas más ricas."
+ },
+ "28bce6251f": {
+  "en": "A crude wooden frog on a string. Lends lightness to the step and a sure aim to the hand.",
+  "es": "Una tosca ranita de madera colgada de un cordel. Aligera el paso y afina la puntería."
+ },
+ "2ab25090e8": {
+  "en": "Rare weapon. Grants +6 Attack, and at the start of battle its owner immediately gains +20 Majesty.",
+  "es": "Arma rara. Otorga +6 de ataque y, al comienzo del combate, su dueño obtiene de inmediato +20 de majestad."
+ },
+ "2edca73fda": {
+  "en": "Thor's hammer. The ultimate ability's effect lasts 1 turn longer. Thor only.",
+  "es": "El martillo de Thor. El efecto de su habilidad definitiva dura 1 turno más. Solo para Thor."
+ },
+ "2fb029f0fb": {
+  "en": "When an enemy receives a debuff, deals it 15% of Samedi's damage. Samedi only.",
+  "es": "Cuando un enemigo recibe una penalización, le inflige un 15 % del daño de Samedi. Solo para Samedi."
+ },
+ "304a22e701": {
+  "en": "Studded Armor",
+  "es": "Armadura tachonada"
+ },
+ "3113e87ba8": {
+  "en": "Kikimora's Flower",
+  "es": "Flor de la kikímora"
+ },
+ "31d396c576": {
+  "en": "Artifact from the Islands. A bone fishhook brimming with divine power. On a critical hit, the owner gains +3 Initiative for 2 turns.",
+  "es": "Artefacto de las Islas. Un anzuelo de hueso rebosante de poder divino. Al asestar un golpe crítico, su dueño obtiene +3 de iniciativa durante 2 turnos."
+ },
+ "3493a84965": {
+  "en": "Dwarven Cuirass",
+  "es": "Coraza enana"
+ },
+ "3c3150e727": {
+  "en": "Guan Dao",
+  "es": "Guandao"
+ },
+ "3e01d477c2": {
+  "en": "Buffs applied to Odin last 1 turn longer. Odin only.",
+  "es": "Las mejoras aplicadas a Odín duran 1 turno más. Solo para Odín."
+ },
+ "3fb075af0a": {
+  "en": "Rare trinket. The wearer loses 5% of max health at the start of their turn, but gains a shield against death: once per battle, death is replaced by a full restoration of health.",
+  "es": "Baratija rara. Su portador pierde un 5 % de la salud máxima al comienzo de su turno, pero obtiene un escudo contra la muerte: una vez por combate, la muerte se sustituye por la recuperación total de la salud."
+ },
+ "4088ef6801": {
+  "en": "Trident of Poseidon",
+  "es": "Tridente de Poseidón"
+ },
+ "40c75dc4a2": {
+  "en": "Hide",
+  "es": "Pellejo"
+ },
+ "4410092202": {
+  "en": "White Mask",
+  "es": "Máscara blanca"
+ },
+ "4631255749": {
+  "en": "Artifact from Helheim. A berserker's savage fury: crushing blows at the cost of defense.",
+  "es": "Artefacto de Helheim. La furia salvaje del berserker: golpes demoledores a costa de la defensa."
+ },
+ "472f6d32cb": {
+  "en": "Regenerates 1% of max health at the start of each turn.",
+  "es": "Regenera un 1 % de la salud máxima al comienzo de cada turno."
+ },
+ "48d229a721": {
+  "en": "Rare weapon. Grants +15 Accuracy and +3 Luck.",
+  "es": "Arma rara. Otorga +15 de precisión y +3 de suerte."
+ },
+ "49bcdac0d2": {
+  "en": "Berserker's Claws",
+  "es": "Garras del berserker"
+ },
+ "4a788cf15f": {
+  "en": "Artifact from the Desert. Each hit on an enemy grants +5 Majesty.",
+  "es": "Artefacto del Desierto. Cada impacto sobre un enemigo otorga +5 de majestad."
+ },
+ "4f54d0bd0b": {
+  "en": "Cup of Everlasting Rum",
+  "es": "Jarra de ron eterno"
+ },
+ "5580a8880c": {
+  "en": "Consumable weapon. Burns up after the mission its owner took part in ends, or immediately if they die during the mission.",
+  "es": "Arma consumible. Se consume al terminar la misión en la que participó su dueño, o en el acto si este muere durante la misión."
+ },
+ "563138b143": {
+  "en": "Rare weapon. The gusli of a drowned musician whose playing once drove an entire shoal of mermaids mad. Grants +10 Evasion and +10 Luck.",
+  "es": "Arma rara. El gusli de un músico ahogado cuya música volvió loco en su día a todo un banco de sirenas. Otorga +10 de evasión y +10 de suerte."
+ },
+ "5781eca43d": {
+  "en": "Earthshaker",
+  "es": "Rompetierras"
+ },
+ "578fcf1a51": {
+  "en": "Lifts the ban on targeting Chernobog with allied abilities — allies can choose him as a target. Chernobog only.",
+  "es": "Levanta la prohibición de que Chernobog sea objetivo de habilidades aliadas: sus aliados pueden elegirlo como objetivo. Solo para Chernobog."
+ },
+ "5ac694913f": {
+  "en": "Spear",
+  "es": "Lanza"
+ },
+ "5b0660d12f": {
+  "en": "Artifact from the Depths. Each time an enemy moves, deals them 15% of the wearer's damage.",
+  "es": "Artefacto de las Profundidades. Cada vez que un enemigo se mueve, le inflige un 15 % del daño de su portador."
+ },
+ "5b2a7c4603": {
+  "en": "Artifact from the Marsh. Restores 3% health to its owner each time they receive a debuff.",
+  "es": "Artefacto de la Ciénaga. Recupera un 3 % de salud a su dueño cada vez que recibe una penalización."
+ },
+ "63f5326291": {
+  "en": "Cloak",
+  "es": "Capa"
+ },
+ "66dea106c1": {
+  "en": "Rare weapon. A prize from the rock-throwing cyclops. When there is free space on the battlefield, summons an allied Boulder.",
+  "es": "Arma rara. Premio del cíclope lanzador. Cuando hay un hueco libre en el campo de batalla, invoca a un Pedrusco aliado."
+ },
+ "6836a7bc2f": {
+  "en": "Cursed Lance",
+  "es": "Lanza maldita"
+ },
+ "69e40372dd": {
+  "en": "Black Mask",
+  "es": "Máscara negra"
+ },
+ "6b223fbc06": {
+  "en": "Artifact from the Garden. The wearer cannot miss.",
+  "es": "Artefacto del Jardín. Su portador no puede fallar."
+ },
+ "6c0c4986ca": {
+  "en": "Druidic Potion of Strength",
+  "es": "Poción druídica de fuerza"
+ },
+ "6c13bcf007": {
+  "en": "Maui's Hook",
+  "es": "Anzuelo de Maui"
+ },
+ "6c62b47da2": {
+  "en": "Critical attacks deal damage over time (30% of damage for 3 turns). Zeus only.",
+  "es": "Los ataques críticos infligen daño periódico (un 30 % del daño durante 3 turnos). Solo para Zeus."
+ },
+ "6e6b7b7e9b": {
+  "en": "Fur Jacket",
+  "es": "Chaqueta de piel"
+ },
+ "6f91cab227": {
+  "en": "Mistletoe Arrow",
+  "es": "Flecha de muérdago"
+ },
+ "70f47f1e92": {
+  "en": "Scimitar",
+  "es": "Cimitarra"
+ },
+ "74defe547d": {
+  "en": "Spear of Horus",
+  "es": "Lanza de Horus"
+ },
+ "751e42ad30": {
+  "en": "Doubles the damage from Morgan's passive. Morgan only.",
+  "es": "Duplica el daño de la pasiva de Morgana. Solo para Morgana."
+ },
+ "76df3724c0": {
+  "en": "Artifact from the Mountains. Damage against bosses is increased by 20%.",
+  "es": "Artefacto de las Montañas. El daño contra jefes aumenta un 20 %."
+ },
+ "77190d2bf7": {
+  "en": "Artifact from the Tunnels. Heavy dwarven armor: sturdy protection at the cost of agility.",
+  "es": "Artefacto de los Túneles. Pesada armadura enana: una protección sólida a costa de la agilidad."
+ },
+ "77aa137834": {
+  "en": "Reduces the cost of \"Usurp\" by 20 Majesty. Set only.",
+  "es": "Reduce en 20 de majestad el coste de «Usurpar». Solo para Set."
+ },
+ "79b519a90a": {
+  "en": "Excalibur",
+  "es": "Excalibur"
+ },
+ "7becbc10e8": {
+  "en": "Axe",
+  "es": "Hacha"
+ },
+ "82a5fd0b23": {
+  "en": "Zeus's Thunderbolt",
+  "es": "El rayo de Zeus"
+ },
+ "8331fc5577": {
+  "en": "Chain Mail",
+  "es": "Cota de malla"
+ },
+ "88f3779d8d": {
+  "en": "Rock with a Face",
+  "es": "Piedra con carita"
+ },
+ "8abcfa36f6": {
+  "en": "Potion",
+  "es": "Poción"
+ },
+ "8e385987fa": {
+  "en": "Morning Star",
+  "es": "Lucero del alba"
+ },
+ "8fe760b87e": {
+  "en": "The god becomes immune to debuffs. Chernobog only.",
+  "es": "El dios se vuelve inmune a las penalizaciones. Solo para Chernobog."
+ },
+ "91983fdbdf": {
+  "en": "Kobold's Pickaxe",
+  "es": "Pico del kobold"
+ },
+ "942bed83c8": {
+  "en": "Froggy Amulet",
+  "es": "Amuleto de la ranita"
+ },
+ "98d089b90c": {
+  "en": "Artifact from the Depths scene \"The Pearl's Magic\" — a pearl taken from a mermaid. It shimmers with every color of the rainbow. Grants 5 Luck and 2 Fantasy regeneration per turn.",
+  "es": "Artefacto de la escena de las Profundidades «La magia de la perla»: una perla arrebatada a una sirena. Reluce con todos los colores del arcoíris. Otorga 5 de suerte y 2 de regeneración de fantasía por turno."
+ },
+ "9c7d3a140f": {
+  "en": "Artifact from the Jungle. Allies restore health equal to 5% of the damage dealt by critical hits (the one who landed the crit is healed).",
+  "es": "Artefacto de la Jungla. Los aliados recuperan salud equivalente al 5 % del daño infligido con golpes críticos (se cura quien asestó el crítico)."
+ },
+ "9cf16a43c6": {
+  "en": "Rare trinket. A glowing stone torn from a volcano's crater — it has fused with one of the gods, taking root around the solar plexus. +8 damage. Gives off warmth: restores 3% health at the start of each turn in battle.",
+  "es": "Baratija rara. Una piedra incandescente arrancada del cráter de un volcán: se ha fundido con uno de los dioses y ha echado raíces a la altura del plexo solar. +8 de daño. Desprende calor: recupera un 3 % de salud al comienzo de cada turno de combate."
+ },
+ "a7258609c3": {
+  "en": "Wheel of Samsara",
+  "es": "Rueda del samsara"
+ },
+ "aa7c442d3f": {
+  "en": "Damaru",
+  "es": "Damaru"
+ },
+ "adbb02ba49": {
+  "en": "At the end of each turn, Poseidon gains +7 to a random stat for 1 turn. Poseidon only.",
+  "es": "Al final de cada turno, Poseidón obtiene +7 a una característica aleatoria durante 1 turno. Solo para Poseidón."
+ },
+ "b36c8b454d": {
+  "en": "Sinner's Cloak",
+  "es": "Capa del pecador"
+ },
+ "b41c6622e7": {
+  "en": "Scale Armor",
+  "es": "Armadura de escamas"
+ },
+ "b84c0f54f9": {
+  "en": "Mjölnir",
+  "es": "Mjölnir"
+ },
+ "b92b001095": {
+  "en": "Powder Keg",
+  "es": "Barril de pólvora"
+ },
+ "b95c464de9": {
+  "en": "Golden Throne",
+  "es": "Trono dorado"
+ },
+ "bae3b34c71": {
+  "en": "Rare weapon. +2% health regeneration per turn in battle. Each time the god restores health outside battle during a mission, they restore another 2% of max health.",
+  "es": "Arma rara. +2 % de regeneración de salud por turno en combate. Cada vez que el dios recupera salud fuera de combate durante una misión, recupera otro 2 % de su salud máxima."
+ },
+ "bb3024931a": {
+  "en": "Artifact from the Tunnels. Critical hits also deal 50% of the damage dealt to adjacent targets.",
+  "es": "Artefacto de los Túneles. Los golpes críticos infligen además un 50 % del daño causado a los objetivos adyacentes."
+ },
+ "bd25b9bb96": {
+  "en": "Battle Axe",
+  "es": "Hacha de guerra"
+ },
+ "c54ee87570": {
+  "en": "Artifact from Hell. When the god has 0 Majesty, they gain +15 Armor and +20 Attack.",
+  "es": "Artefacto del Infierno. Cuando el dios tiene 0 de majestad, obtiene +15 de armadura y +20 de ataque."
+ },
+ "c76a4f26fc": {
+  "en": "Gladius",
+  "es": "Gladius"
+ },
+ "cab2ab526a": {
+  "en": "Rod of Darkness",
+  "es": "Vara de las tinieblas"
+ },
+ "cd8a79749b": {
+  "en": "Wavecleaver",
+  "es": "Hiendeolas"
+ },
+ "cd9591e628": {
+  "en": "Artifact from the Ships. Lets you use the \"Rum\" spell in any location.",
+  "es": "Artefacto de los Barcos. Permite usar el hechizo «Ron» en cualquier lugar."
+ },
+ "cef3c53f98": {
+  "en": "Samedi's Hat",
+  "es": "Sombrero de Samedi"
+ },
+ "cf6f3936c2": {
+  "en": "Amulet",
+  "es": "Amuleto"
+ },
+ "d067c5acb8": {
+  "en": "Artifact from the Castle. A tournament lance bearing Morgan's black ribbon.",
+  "es": "Artefacto del Castillo. Una lanza de torneo con la cinta negra de Morgana."
+ },
+ "d2907c3d97": {
+  "en": "Eye of Baal",
+  "es": "Ojo de Baal"
+ },
+ "d3966508f5": {
+  "en": "Doubles the passive's effect if Hades himself killed the enemy. Hades only.",
+  "es": "Duplica el efecto de la pasiva si el enemigo lo mató el propio Hades. Solo para Hades."
+ },
+ "d7947d0d1b": {
+  "en": "Raises the upper limit of Shiva's passive from 30% to 50%. Shiva only.",
+  "es": "Eleva el límite superior de la pasiva de Shiva del 30 % al 50 %. Solo para Shiva."
+ },
+ "d8dc1ad10f": {
+  "en": "Pretty Rock",
+  "es": "Piedra bonita"
+ },
+ "db1e261184": {
+  "en": "Cuirass",
+  "es": "Coraza"
+ },
+ "dda45426f6": {
+  "en": "One extra life charge. Koschei only.",
+  "es": "Una carga de vida adicional. Solo para Koschéi."
+ },
+ "e0fee8c0aa": {
+  "en": "Horn of the Evil One",
+  "es": "Cuerno del Maligno"
+ },
+ "e1fefa4276": {
+  "en": "Each time Danu uses an ability, the god with the least health restores 10% of max health. Danu only.",
+  "es": "Cada vez que Danu usa una habilidad, el dios con menos salud recupera un 10 % de su salud máxima. Solo para Danu."
+ },
+ "e462ca0e86": {
+  "en": "Jester's Mask",
+  "es": "Máscara de bufón"
+ },
+ "e76950cff0": {
+  "en": "Hammer",
+  "es": "Martillo"
+ },
+ "e819117ba3": {
+  "en": "Yatagan",
+  "es": "Yatagán"
+ },
+ "e8aacb2bed": {
+  "en": "Phoenix Feather",
+  "es": "Pluma de fénix"
+ },
+ "e98cc2611a": {
+  "en": "Petrified Snake",
+  "es": "Serpiente petrificada"
+ },
+ "ed33d90580": {
+  "en": "Scythe of Patricide",
+  "es": "Hoz del parricidio"
+ },
+ "f0a53e73eb": {
+  "en": "Rare armor. A gift from the souls of sinners in Hell. Grants 15 Evasion, but the god loses 1 Majesty at the start of each turn.",
+  "es": "Armadura rara. Un regalo de las almas de los pecadores del Infierno. Otorga 15 de evasión, pero el dios pierde 1 de majestad al comienzo de cada turno."
+ },
+ "f171a4c677": {
+  "en": "Rare trinket. Increases all damage over time dealt by its owner by 20%.",
+  "es": "Baratija rara. Aumenta un 20 % todo el daño periódico que inflige su dueño."
+ },
+ "f1e62a830c": {
+  "en": "Heart of Nature",
+  "es": "Corazón de la naturaleza"
+ },
+ "f785e4abc9": {
+  "en": "Tunic",
+  "es": "Túnica"
+ },
+ "fb4085e655": {
+  "en": "Rare trinket. At the start of battle, grants its wearer +20 Attack for the first round.",
+  "es": "Baratija rara. Al comienzo del combate, otorga a su portador +20 de ataque durante la primera ronda."
+ },
+ "fbc85da0e4": {
+  "en": "Pike",
+  "es": "Pica"
+ },
+ "fd4fb03336": {
+  "en": "Heart of the Volcano",
+  "es": "Corazón del volcán"
+ }
+}

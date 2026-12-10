@@ -1,0 +1,278 @@
+{
+ "051c6553c2": {
+  "en": "Spear Strike",
+  "es": "Golpe de lanza"
+ },
+ "066036745e": {
+  "en": "Steal",
+  "es": "Robar"
+ },
+ "0a076d8f6e": {
+  "en": "Triton",
+  "es": "Tritón"
+ },
+ "0b35815c69": {
+  "en": "Smell Blood",
+  "es": "Olfatear sangre"
+ },
+ "10ef4b798d": {
+  "en": "Poison of the Ancient Folk",
+  "es": "Veneno del pueblo antiguo"
+ },
+ "12759d43bf": {
+  "en": "Pistol",
+  "es": "Pistola"
+ },
+ "16c255b81d": {
+  "en": "Wrath of the Ocean",
+  "es": "Ira del océano"
+ },
+ "1c9624dc38": {
+  "en": "Curse of the Deep",
+  "es": "Maldición abisal"
+ },
+ "1cd6c3bea6": {
+  "en": "To the Bottom",
+  "es": "Al fondo"
+ },
+ "1fe2c03a50": {
+  "en": "Self-Destruct",
+  "es": "Autodetonación"
+ },
+ "3665d409b7": {
+  "en": "Hook Strike",
+  "es": "Golpe de garfio"
+ },
+ "38445af5c5": {
+  "en": "Collector Crab",
+  "es": "Cangrejo coleccionista"
+ },
+ "3d7e4a6deb": {
+  "en": "Angry Waves",
+  "es": "Olas furiosas"
+ },
+ "3dafb94414": {
+  "en": "Drunken Shot",
+  "es": "Disparo borracho"
+ },
+ "41123dd160": {
+  "en": "Catch in a Net",
+  "es": "Atrapar en la red"
+ },
+ "4117a8ca24": {
+  "en": "Hoof Strike",
+  "es": "Coz de pezuñas"
+ },
+ "421b173608": {
+  "en": "Running Start",
+  "es": "Carrerilla"
+ },
+ "470702c71d": {
+  "en": "Hot Heart",
+  "es": "Corazón ardiente"
+ },
+ "57b30ba4b8": {
+  "en": "Kappa Warrior",
+  "es": "Kappa guerrero"
+ },
+ "5be78e1ccd": {
+  "en": "High Tide",
+  "es": "Marea alta"
+ },
+ "5d441010e9": {
+  "en": "Quick as Lightning",
+  "es": "Rápido como el rayo"
+ },
+ "619b2ecc93": {
+  "en": "Cannon",
+  "es": "Cañón"
+ },
+ "626b26dc4a": {
+  "en": "Bomb Sailor",
+  "es": "Marinero con bomba"
+ },
+ "6970cbac54": {
+  "en": "Ebb Tide",
+  "es": "Marea baja"
+ },
+ "6999e0e268": {
+  "en": "Dirty Shiv",
+  "es": "Pincho traicionero"
+ },
+ "6b8f507ff7": {
+  "en": "Unhurried Movement",
+  "es": "Movimiento pausado"
+ },
+ "7122eb537d": {
+  "en": "Captain",
+  "es": "Capitán"
+ },
+ "71948bbfb7": {
+  "en": "Pinch",
+  "es": "Pellizcar"
+ },
+ "749cc4f139": {
+  "en": "Seek Treasure",
+  "es": "Buscar tesoros"
+ },
+ "78cd32d684": {
+  "en": "Take Aim",
+  "es": "¡Apunten!"
+ },
+ "791af2f184": {
+  "en": "Qilin",
+  "es": "Qilin"
+ },
+ "8154cd1aa3": {
+  "en": "Sea Cavalry",
+  "es": "Caballería marina"
+ },
+ "83e2b5d14d": {
+  "en": "Grim Bargain",
+  "es": "Trato siniestro"
+ },
+ "8c9cee9f8d": {
+  "en": "Sailor",
+  "es": "Marinero"
+ },
+ "8cf6c3a5d4": {
+  "en": "Descent from the Heavens",
+  "es": "Descenso de los cielos"
+ },
+ "8ecce96e31": {
+  "en": "Eel",
+  "es": "Anguila"
+ },
+ "900623e9a9": {
+  "en": "Parrot Torture",
+  "es": "Tortura con loro"
+ },
+ "928144f08a": {
+  "en": "Toss on Tusks",
+  "es": "Ensartar con los colmillos"
+ },
+ "97a7c92d21": {
+  "en": "Merman Warrior",
+  "es": "Tritón guerrero"
+ },
+ "9c28f87329": {
+  "en": "Medusa",
+  "es": "Medusa"
+ },
+ "9e1a9e553f": {
+  "en": "Snake Bite",
+  "es": "Mordedura de serpiente"
+ },
+ "ab3e67b872": {
+  "en": "Trident Thrust",
+  "es": "Ensartar con el tridente"
+ },
+ "ab5cb9d14e": {
+  "en": "Lava Boar",
+  "es": "Jabalí de lava"
+ },
+ "ad717c3f01": {
+  "en": "Siren",
+  "es": "Sirena"
+ },
+ "b11656e838": {
+  "en": "Only Forward",
+  "es": "Solo hacia delante"
+ },
+ "b5b3933e10": {
+  "en": "Throw Grenade",
+  "es": "Lanzar granada"
+ },
+ "b732e8ee49": {
+  "en": "Sea Swagger",
+  "es": "Bravuconería marinera"
+ },
+ "b7a332a039": {
+  "en": "Double Bite",
+  "es": "Doble mordisco"
+ },
+ "bf6890a6bd": {
+  "en": "Might of the Sea",
+  "es": "Poder del mar"
+ },
+ "bfae087073": {
+  "en": "Cursed Gaze",
+  "es": "Mirada maldita"
+ },
+ "c05fcf96eb": {
+  "en": "Bombardment",
+  "es": "Bombardeo"
+ },
+ "c30873c053": {
+  "en": "Whirlpool",
+  "es": "Remolino"
+ },
+ "c46e7a1ef2": {
+  "en": "Fire",
+  "es": "¡Fuego!"
+ },
+ "cca01a4f3b": {
+  "en": "Sea Witch",
+  "es": "Bruja del mar"
+ },
+ "cddc02ab82": {
+  "en": "Riding the Wave",
+  "es": "Con la ola"
+ },
+ "d2358b5180": {
+  "en": "Load",
+  "es": "¡Carguen!"
+ },
+ "d40deb6ef1": {
+  "en": "I Know What I'm Doing",
+  "es": "Sé lo que hago"
+ },
+ "d54afa600a": {
+  "en": "Let's Go",
+  "es": "¡Vamos allá!"
+ },
+ "d6cde18999": {
+  "en": "Kappa Shaman",
+  "es": "Kappa chamán"
+ },
+ "dae4f90bc5": {
+  "en": "Devour",
+  "es": "Devorar"
+ },
+ "db0df519bd": {
+  "en": "Motivation",
+  "es": "Motivación"
+ },
+ "deb370981c": {
+  "en": "Tender Call",
+  "es": "Llamada tierna"
+ },
+ "e70b26bd58": {
+  "en": "Nanaue",
+  "es": "Nanaue"
+ },
+ "ed42a47231": {
+  "en": "Buccaneer",
+  "es": "Filibustero"
+ },
+ "ee6bb715d2": {
+  "en": "Rend Flesh",
+  "es": "Desgarrar la carne"
+ },
+ "f6aab1df7a": {
+  "en": "Gentle Song",
+  "es": "Canción dulce"
+ },
+ "f75124fc94": {
+  "en": "Qilin Bite",
+  "es": "Mordisco de qilin"
+ },
+ "f7f860e5e1": {
+  "en": "Harpoon",
+  "es": "Arpón"
+ },
+ "fba415b01a": {
+  "en": "Mermaid Sorceress",
+  "es": "Sirena hechicera"
+ }
+}

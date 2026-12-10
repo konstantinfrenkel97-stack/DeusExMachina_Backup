@@ -1,0 +1,294 @@
+{
+ "03aba62cf8": {
+  "en": "Indigo",
+  "es": "Índigo"
+ },
+ "061443c499": {
+  "en": "I Choose You",
+  "es": "Te elijo a ti"
+ },
+ "0616f56dbb": {
+  "en": "Axe Throw",
+  "es": "Lanzamiento de hacha"
+ },
+ "0962df221e": {
+  "en": "Hellhound",
+  "es": "Sabueso infernal"
+ },
+ "1133a84f0c": {
+  "en": "Forge Flame",
+  "es": "Llama de la fragua"
+ },
+ "11996c176e": {
+  "en": "Hammer Blow",
+  "es": "Martillazo"
+ },
+ "126afd3ba9": {
+  "en": "Watchdog",
+  "es": "Perro guardián"
+ },
+ "183f6e9bfe": {
+  "en": "Only One Way",
+  "es": "Solo hay un camino"
+ },
+ "18cd144e91": {
+  "en": "Unmoving as an Iceberg",
+  "es": "Inmóvil como un iceberg"
+ },
+ "19609aad0c": {
+  "en": "Kobold",
+  "es": "Kobold"
+ },
+ "1bb61e1148": {
+  "en": "Earthquake",
+  "es": "Terremoto"
+ },
+ "1fd6a4e431": {
+  "en": "Guardian's Bite",
+  "es": "Mordisco del guardián"
+ },
+ "23d5472282": {
+  "en": "Caress of the Whip",
+  "es": "Caricia del látigo"
+ },
+ "27f2dcf384": {
+  "en": "Banshee",
+  "es": "Banshee"
+ },
+ "2801ba70d2": {
+  "en": "Symphony of Pain",
+  "es": "Sinfonía del dolor"
+ },
+ "2a80318d2e": {
+  "en": "Draugr Raider",
+  "es": "Draugr saqueador"
+ },
+ "2e51fc7ac2": {
+  "en": "Stone Giant Shaman",
+  "es": "Gigante de piedra chamán"
+ },
+ "2e5f71b6f8": {
+  "en": "Dwarf Shieldbearer",
+  "es": "Enano escudero"
+ },
+ "3578bd017a": {
+  "en": "Furious Crush",
+  "es": "Aplastamiento furioso"
+ },
+ "3c1719476e": {
+  "en": "Pillar Smash",
+  "es": "Golpe de columna"
+ },
+ "41b80e6b19": {
+  "en": "Three-Headed",
+  "es": "Tricéfalo"
+ },
+ "442c9163d3": {
+  "en": "Unstoppable Advance",
+  "es": "Avance imparable"
+ },
+ "486d3aaf68": {
+  "en": "Jagged Trident",
+  "es": "Tridente dentado"
+ },
+ "4892501e25": {
+  "en": "Draugr Juggernaut",
+  "es": "Draugr coloso"
+ },
+ "4caeab6a63": {
+  "en": "Clank of Chains",
+  "es": "Estrépito de cadenas"
+ },
+ "4cfd1bb819": {
+  "en": "Burning Kiss",
+  "es": "Beso ardiente"
+ },
+ "5729ed0a49": {
+  "en": "Forward",
+  "es": "Adelante"
+ },
+ "59133c560f": {
+  "en": "Crush",
+  "es": "Aplastar"
+ },
+ "61aee59012": {
+  "en": "Tear Apart",
+  "es": "Despedazar"
+ },
+ "65c04e53e1": {
+  "en": "Pickaxe Strike",
+  "es": "Golpe de pico"
+ },
+ "660d9e1ac4": {
+  "en": "Enter the Dreams",
+  "es": "Colarse en los sueños"
+ },
+ "6739ee7564": {
+  "en": "Golem",
+  "es": "Gólem"
+ },
+ "690014741c": {
+  "en": "Cry of Pain",
+  "es": "Grito de dolor"
+ },
+ "6935e2b5ab": {
+  "en": "Succubus",
+  "es": "Súcubo"
+ },
+ "69b52eff60": {
+  "en": "Unforgettable",
+  "es": "Inolvidable"
+ },
+ "6dde75cb52": {
+  "en": "Punishment for the Unworthy",
+  "es": "Castigo para los indignos"
+ },
+ "74d67fae12": {
+  "en": "The Hunt",
+  "es": "La cacería"
+ },
+ "7ffb0132ac": {
+  "en": "Stone Fist",
+  "es": "Puño de piedra"
+ },
+ "8b27843532": {
+  "en": "Blind Rage",
+  "es": "Furia ciega"
+ },
+ "920314d9f7": {
+  "en": "Three on One",
+  "es": "Tres contra uno"
+ },
+ "9a83b354c3": {
+  "en": "Devil",
+  "es": "Diablo"
+ },
+ "9b345fdc46": {
+  "en": "Boulder",
+  "es": "Pedrusco"
+ },
+ "9c13ba6fdc": {
+  "en": "Suffering Soul",
+  "es": "Alma en pena"
+ },
+ "9da2a8f2ae": {
+  "en": "Cleaving Strike",
+  "es": "Tajo hendiente"
+ },
+ "a06b818ded": {
+  "en": "Double Strike",
+  "es": "Golpe doble"
+ },
+ "a3af208737": {
+  "en": "Jotunn",
+  "es": "Jotun"
+ },
+ "a5d912239c": {
+  "en": "Tormentor",
+  "es": "Torturador"
+ },
+ "aa6fc21954": {
+  "en": "Stone Giant Warrior",
+  "es": "Gigante de piedra guerrero"
+ },
+ "ae128bc00f": {
+  "en": "Finishing Blow",
+  "es": "Golpe de gracia"
+ },
+ "b307828548": {
+  "en": "Draugr Berserker",
+  "es": "Draugr berserker"
+ },
+ "b38424012a": {
+  "en": "Lunge",
+  "es": "Acometida"
+ },
+ "bc73ef3d52": {
+  "en": "Strength of the Earth",
+  "es": "Fuerza de la tierra"
+ },
+ "bd907b1872": {
+  "en": "Doomed Moan",
+  "es": "Gemido condenado"
+ },
+ "c212409bf1": {
+  "en": "Stone Wall",
+  "es": "Muro de piedra"
+ },
+ "c5132b5538": {
+  "en": "Bring Down the Ceiling",
+  "es": "Derribar el techo"
+ },
+ "ca6ebd49b4": {
+  "en": "Hell's Advance",
+  "es": "Avance del infierno"
+ },
+ "cc838bf7ae": {
+  "en": "Nightmare",
+  "es": "Pesadilla"
+ },
+ "d8f6ff01d5": {
+  "en": "Don't Look!",
+  "es": "¡No mires!"
+ },
+ "d97b083dd8": {
+  "en": "Breath of Winter",
+  "es": "Aliento del invierno"
+ },
+ "dd01108a47": {
+  "en": "Strike While the Iron's Hot",
+  "es": "Forjar el hierro"
+ },
+ "ddf2451947": {
+  "en": "Upgrade Gear",
+  "es": "Mejorar el equipo"
+ },
+ "de5ce6bc2a": {
+  "en": "Frenzied Onslaught",
+  "es": "Embestida frenética"
+ },
+ "e386424c8b": {
+  "en": "Abandon All Hope",
+  "es": "Abandonad toda esperanza"
+ },
+ "e6ac4d4bc3": {
+  "en": "Crippling Strike",
+  "es": "Golpe incapacitante"
+ },
+ "e7347d31ba": {
+  "en": "Might of the Jotunn",
+  "es": "Poder del jotun"
+ },
+ "eb97a59fe3": {
+  "en": "Fear No Death",
+  "es": "No temer a la muerte"
+ },
+ "ecc3d01fc1": {
+  "en": "Infernal Guillotine",
+  "es": "Guillotina infernal"
+ },
+ "ed0035153a": {
+  "en": "Blazing Fangs",
+  "es": "Colmillos ardientes"
+ },
+ "eee8d39d75": {
+  "en": "Pick Up the Scent",
+  "es": "Seguir el rastro"
+ },
+ "ef9f650bf7": {
+  "en": "Hear My Cry",
+  "es": "Escucha mi grito"
+ },
+ "f0d13b9ae5": {
+  "en": "Dwarf Smith",
+  "es": "Enano herrero"
+ },
+ "f12c142eba": {
+  "en": "Cerberus",
+  "es": "Cerbero"
+ },
+ "f8d6e95bdd": {
+  "en": "Dig a Tunnel",
+  "es": "Cavar un túnel"
+ }
+}

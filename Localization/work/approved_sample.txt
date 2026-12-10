@@ -1,0 +1,932 @@
+{"verdict":"allow","rev":19,"data":{"rev":19,"xml":"Deus Ex Machina — пробный перевод диалогов (EN / ES)
+ · 
+Как сделан перевод
+Пять диалогов целиком, строка в строку: русский оригинал, английский и испанский рядом. Перевожу смысл, интонацию и характер, а не слова: шутку или игру слов перестраиваю так, чтобы она работала на другом языке. Где пришлось заметно отойти от буквы, под диалогом есть пометка.
+Голоса персонажей. Лена вежливая, начитанная и ироничная, к богам обращается на «вы». Локи язвит и путает собеседника. Кощей хвастлив и обидчив, говорит как сказочный злодей «старой школы». Самди — гуляка со сленгом. Посейдон простой и прямой, без пафоса.
+«Ты» и «вы». В английском разницы нет, поэтому вежливость Лены держится на выборе слов. В испанском Лена говорит богам usted, боги ей — tú, как в оригинале.
+Какой испанский. Нейтральный, понятный и в Испании, и в Латинской Америке: без vosotros и без сугубо местного сленга. Это самый широкий рынок; если нужен испанский именно Испании, речь станет живее, но часть Латинской Америки будет спотыкаться.
+Звукоподражания заменены на привычные в каждом языке, а не переписаны латиницей.
+Русский
+English
+Español
+Примечание
+Лена
+Lena
+Lena
+Локи
+Loki
+Loki
+Асгард
+Asgard
+Asgard
+Кощей Бессмертный
+Koschei the Deathless
+Koschéi el Inmortal
+Устоявшиеся переводы сказок
+Русь
+Rus'
+la Rus
+Самди, Барон Суббота
+Samedi, Baron Samedi
+Samedi, el Barón Samedi
+Так его знают в англо- и испаноязычной культуре
+Посейдон
+Poseidon
+Poseidón
+план фантазий / мир фантазии
+the Realm of Fantasy
+el Reino de la Fantasía
+Игровой термин: нужно одно название на всю игру
+Хаос, Смерть (эссенции)
+Chaos, Death
+Caos, Muerte
+Как в интерфейсе создания бога
+Вступление: Лена и книга
+Первая сцена игры: Лена в библиотеке, грузчики роняют шкаф, она находит странную книгу. Здесь важно поймать её голос — вежливая, но живая, с бытовым раздражением.
+Кто
+Русский
+English
+Español
+Лена
+Давайте вот сюда.
+Right over here, please.
+Por aquí, por favor.
+Лена
+Только, прошу, осторожней. Многие из этих книг — раритеты.
+Just — please, be careful. A lot of these books are rare editions.
+Pero, por favor, con cuidado. Muchos de estos libros son auténticas rarezas.
+Лена
+ОСТОРОЖНО!
+CAREFUL!
+¡CUIDADO!
+—
+Буууууум!
+BOOOOOM!
+¡BUUUUUM!
+Лена
+Да вы, блин, серьезно?!
+Oh, you have got to be kidding me!
+¡¿Me están tomando el pelo?!
+Лена
+Просто тащите его дальше, я тут сама разберусь.
+Just keep hauling it. I'll deal with this myself.
+Ustedes sigan cargándolo, que de esto me encargo yo.
+Лена
+О боги...
+Oh, gods...
+Ay, dioses...
+—
+*Шурх шурх шурх*
+*Rustle, rustle, rustle*
+*Fru, fru, fru*
+Лена
+А это что?
+And what's this?
+¿Y esto qué es?
+Лена
+Когда тебя принесли? Я не помню такой книги. И эти узоры...
+When did they bring you in? I don't remember this book. And these patterns...
+¿Y a ti cuándo te trajeron? No recuerdo este libro. Y estos grabados...
+Лена
+Как на моем ключе! Странно...
+Just like the ones on my key! Strange...
+¡Igual que los de mi llave! Qué raro...
+Лена
+Не открывается, но я не вижу замка. Только скважина прямо посреди обложки.
+It won't open, but I don't see a lock. Just a keyhole, right in the middle of the cover.
+No se abre, pero no veo ninguna cerradura. Solo un ojo de cerradura justo en mitad de la tapa.
+Лена
+Что, если...
+What if...
+¿Y si...?
+—
+.............
+.............
+.............
+...
+Свобода...
+Freedom...
+Libertad...
+Пометки:
+«Блин» в английском передан интонацией (got to be kidding me), без ругательства: сила реплики та же. В испанском — устойчивое «меня что, разыгрывают?».
+«О боги...» оставлено дословно во всех языках: это первая шутка-предвестие, Лена ещё не знает, что призовёт богов.
+Лена обращается к книге на «ты» — в английском это держит выделенное you, в испанском — a ti.
+Призыв Локи
+Лена соединяет две эссенции Хаоса и получает Локи. Держатся три вещи: сквозная шутка «проблемный», каламбур «путаете — распутаешься» и грубоватый выпад Локи в сторону Тора.
+Кто
+Русский
+English
+Español
+Лена
+Хаос плюс хаос. Точно будет кто-то проблемный…
+Chaos plus chaos. Whoever this is, they're going to be trouble…
+Caos más caos. Seguro que sale alguien problemático…
+Локи
+Какой вздор! Все это стереотипы и поклеп, распускаемый завистниками!
+What nonsense! Stereotypes and slander, all of it — spread by the envious!
+¡Qué disparate! Todo eso son estereotipos y calumnias que hacen correr los envidiosos.
+Лена
+Локи! Ну конечно! Скандинавский бог обмана и хитрости.
+Loki! Of course! The Norse god of lies and cunning.
+¡Loki! ¡Pues claro! El dios nórdico del engaño y la astucia.
+Локи
+И нисколько не проблемный, добавь.
+And not the least bit of trouble — do add that.
+Y nada problemático, añade eso.
+Лена
+Вы, кажется, уничтожили свою родину, Асгард.
+Didn't you destroy your own homeland? Asgard?
+Si no me equivoco, usted destruyó su propia patria, Asgard.
+Локи
+Да, и?
+Yes, and?
+Sí, ¿y?
+Лена
+«Не проблемный»?
+\"Not trouble\"?
+¿«Nada problemático»?
+Локи
+Не вижу связи.
+I fail to see the connection.
+No veo la relación.
+Лена
+Ладно, на самом деле мне очень нужна ваша помощь.
+All right. The truth is, I really need your help.
+Bueno, la verdad es que necesito mucho su ayuda.
+Лена
+Тут орда мифических чудовищ пытается меня разорвать на кусочки.
+There's a horde of mythical monsters out there trying to tear me to pieces.
+Hay una horda de monstruos mitológicos que quiere hacerme pedazos.
+Локи
+Ага… И ты хочешь, чтобы меня разорвали вместе с тобой?
+Uh-huh… And you'd like them to tear me to pieces along with you?
+Ajá… ¿Y quieres que me hagan pedazos contigo?
+Лена
+Я уверена, что такой могучий бог, как вы…
+I'm sure a god as mighty as you…
+Estoy segura de que un dios tan poderoso como usted…
+Локи
+Ой, ну за дурачка-то не держи.
+Oh, please. Don't take me for an idiot.
+Ay, no me tomes por tonto.
+Локи
+Я, по-твоему, старый пердун, который только и делает, что жрет алкоголь и гундит про то, какой он классный, раз в драке не проигрывает?
+What am I, some old fart who does nothing but guzzle booze and drone on about how great he is because he's never lost a fight?
+¿Qué te crees que soy, un viejo pedorro que solo sabe empinar el codo y dar la lata con lo genial que es porque nunca pierde una pelea?
+Лена
+Нет, я…
+No, I…
+No, yo…
+Лена
+Могу я что-то вам предложить за помощь?
+Is there anything I could offer you in return?
+¿Puedo ofrecerle algo a cambio de su ayuda?
+Локи
+Если бы я что-то хотел, не был бы собой.
+If I wanted something, I wouldn't be me.
+Si quisiera algo, no sería yo.
+Лена
+Но тогда вы мне не поможете?
+Then… you won't help me?
+Entonces, ¿no me va a ayudar?
+Локи
+Я не говорил, что не помогу.
+I never said I wouldn't.
+Yo no dije que no fuera a ayudarte.
+Лена
+Вы меня путаете.
+You're tying me in knots.
+Me está enredando.
+Локи
+Главное, пальчик разогни в ту сторону, где находится проблема.
+All you have to do is uncurl that little finger and point it at the problem.
+Tú solo estira el dedito hacia donde esté el problema.
+Локи
+И я пойду, кого-нибудь зарежу, пока ты распутаешься.
+And I'll go stab somebody while you untie yourself.
+Y yo me iré a apuñalar a alguien mientras tú te desenredas.
+Лена
+Я не понимаю вас.
+I don't understand you.
+No le entiendo.
+Локи
+Да.
+Yes.
+Sí.
+Локи
+Вопрос желания.
+It's a matter of wanting to.
+Es cuestión de querer.
+Пометки:
+«Путаете — распутаешься»: в английском каламбур перестроен через узлы (tying me in knots — untie yourself), в испанском через enredar — desenredarse. Смысл тот же: Локи путает и тут же предлагает распутываться самой.
+«Проблемный»: в английском сквозное слово trouble, в испанском problemático — шутка возвращается трижды, как в оригинале.
+Выпад про «старого пердуна» оставлен грубым и узнаваемым: old fart / viejo pedorro, «жрёт алкоголь» — guzzle booze / empinar el codo.
+«Да» в ответ на «Я не понимаю вас» — Локи соглашается, а не переспрашивает; в обоих переводах это сохранено.
+Призыв Кощея
+Кощей — хвастливый сказочный злодей, которого задели за живое. Комедия держится на паузах Лены, современном «я тоже крут» из уст древнего злодея и полунамёке на яйцо в утке.
+Кто
+Русский
+English
+Español
+Лена
+Ох, вы…
+Oh, you're…
+Vaya, usted es…
+Кощей
+Кощей Бессмертный!
+Koschei the Deathless!
+¡Koschéi el Inmortal!
+Лена
+...
+...
+...
+Кощей
+Кощей Бессмертный!
+Koschei the Deathless!
+¡Koschéi el Inmortal!
+Лена
+...
+...
+...
+Кощей
+Почему ты выглядишь разочарованной?
+Why do you look so disappointed?
+¿Por qué pones esa cara de decepción?
+Лена
+Ах! Простите, задумалась.
+Oh! Sorry, I was miles away.
+¡Ay! Perdone, estaba distraída.
+Лена
+Просто я ждала... бога.
+It's just that I was expecting... a god.
+Es que esperaba a... un dios.
+Кощей
+А я, что ли, не бог?
+What, am I not a god?
+¿Y qué, yo no soy un dios?
+Лена
+Ну... нет.
+Well... no.
+Pues... no.
+Кощей
+Ладно, не бог.
+Fine. Not a god.
+Bueno, no soy un dios.
+Кощей
+Но я тоже крут!
+But I'm still pretty cool!
+¡Pero también soy genial!
+Кощей
+Я Кощей Бессмертный! Секрет моей смерти неведом! Сколько царевен я похитил на своем веку! В каких славных битвах участвовал! Вся Русь знает мое имя!
+I am Koschei the Deathless! The secret of my death is known to none! How many tsarevnas have I carried off in my day! What glorious battles I have fought! All of Rus' knows my name!
+¡Soy Koschéi el Inmortal! ¡Nadie conoce el secreto de mi muerte! ¡Cuántas zarevnas he raptado en mis tiempos! ¡En cuántas gloriosas batallas he luchado! ¡Toda la Rus conoce mi nombre!
+Лена
+Да, но...
+Yes, but...
+Sí, pero...
+Лена
+Даже дети знают про яйцо в утке, утка в зайце…
+Even children know about the egg inside the duck, the duck inside the hare…
+Hasta los niños saben lo del huevo dentro del pato, el pato dentro de la liebre…
+Кощей
+ЭЙ! Не так громко!
+HEY! Not so loud!
+¡EH! ¡No tan alto!
+Лена
+Похищать царевен не такое уж достижение. А в битвах вас, как правило, побеждают. Так что…
+Kidnapping tsarevnas isn't much of an achievement. And in battle you usually lose. So…
+Raptar zarevnas no tiene tanto mérito. Y en las batallas, por lo general, lo derrotan. Así que…
+Кощей
+Ладно, ладно, тоже мне. Молодежь пошла, никакого уважения к живой легенде!
+All right, all right, Miss Know-It-All. Kids these days — no respect for a living legend!
+Bueno, bueno, mira la sabelotodo. ¡La juventud de hoy, ni pizca de respeto por una leyenda viva!
+Лена
+Прошу прощения, я правда не хотела вас оскорбить. Мне на самом деле нужна ваша помощь.
+I'm sorry, I truly didn't mean to offend you. I really do need your help.
+Le pido disculpas, de verdad no quería ofenderle. Necesito su ayuda, se lo digo en serio.
+Лена
+Меня хочет убить орда чудовищ, и мне нужен защитник.
+A horde of monsters wants me dead, and I need a protector.
+Una horda de monstruos quiere matarme y necesito un protector.
+Кощей
+Ах, вот как ты запела!
+Oho, singing a different tune now, are we?
+¡Ajá, conque ahora cambias de canción!
+Кощей
+И что, признаешь меня легендарным, если я помогу тебе?
+So — will you admit I'm legendary if I help you?
+¿Y qué, admitirás que soy legendario si te ayudo?
+Лена
+Если честно, даже если откажетесь.
+Honestly, even if you say no.
+Sinceramente, aunque se niegue.
+Лена
+Я была удивлена, но на самом деле я правда считаю вас легендарным воителем.
+You caught me off guard, but I truly do think of you as a legendary warrior.
+Me tomó por sorpresa, pero de verdad le considero un guerrero legendario.
+Лена
+То, что я встретила вас, — уже огромная честь. Даже если вы не станете мне помогать.
+Just meeting you is already a great honor. Even if you won't help me.
+Haberle conocido ya es un gran honor. Aunque no quiera ayudarme.
+Кощей
+Ой, ну не начинай тоже. Засмущала.
+Oh, don't start now. You'll have me blushing.
+Ay, ya, no empieces. Me vas a sonrojar.
+Кощей
+Показывай, кто тут тебя обижает.
+Go on, show me who's been picking on you.
+Anda, muéstrame quién se mete contigo.
+Пометки:
+Яйцо в утке, утка в зайце: оставлено как есть, без пояснений. Кто не знает сказку, поймёт шутку по реакции Кощея — «Не так громко!».
+«Царевны» оставлены царевнами (tsarevnas / zarevnas), чтобы сохранить русский колорит. Если это покажется тяжеловатым, можно princesses / princesas.
+«Я тоже крут» нарочно звучит современно из уст древнего злодея — в переводах так же разговорно.
+«Тоже мне» — пренебрежительное «ишь какая»: Miss Know-It-All / mira la sabelotodo.
+Призыв Барона Самди
+Самди — весёлый бог смерти и гуляка: растянутые слова, «бухал», «вырубило», девиз прожигателя жизни. В переводе держится тот же разговорный, слегка хулиганский тон, без грубого мата.
+Кто
+Русский
+English
+Español
+Лена
+Смерть плюс смерть. Ох, пусть это будет не Жнец с косой.
+Death plus death. Oh, please don't let it be the Reaper with his scythe.
+Muerte más muerte. Ay, que no sea la Parca con su guadaña.
+Лена
+Хоть бы кто-то нестрашный.
+Someone not scary. Anyone.
+Que sea alguien que no dé miedo, por favor.
+Самди
+БУУУ! Вот и я!
+BOOO! Here I am!
+¡BUUU! ¡Aquí estoy!
+Лена
+Ыххх!
+Eeeep!
+¡Iiiih!
+Лена
+Самди! Барон Суббота! Трюкач и бог смерти в вудуизме.
+Samedi! Baron Samedi! The trickster and death god of Vodou.
+¡Samedi! ¡El Barón Samedi! El embaucador y dios de la muerte del vudú.
+Самди
+Трюкач? Ну, я бы сказал, это СИИИИИИИЛЬНОЕ преуменьшение.
+Trickster? Well, I'd call that a HUUUUUGE understatement.
+¿Embaucador? Bueno, yo diría que eso es quedarse MUUUUUY corto.
+Самди
+Но где я? Последнее, что я помню…
+But where am I? Last thing I remember…
+Pero ¿dónde estoy? Lo último que recuerdo…
+Самди
+Я бухал с каким-то подводным чертом с щупальцами на лице, и меня вырубило.
+I was getting hammered with some underwater devil with tentacles on his face, and then — lights out.
+Estaba de parranda con un diablo submarino con tentáculos en la cara, y de repente, apagón.
+Лена
+Вы… Ох.
+You… Oh.
+Usted… Ay.
+Лена
+На самом деле, я призывала вас в план фантазий, чтобы сражаться с бесконечной ордой чудовищ. Если вы не против…
+Actually, I summoned you to the Realm of Fantasy to fight an endless horde of monsters. If you don't mind…
+En realidad, lo invoqué al Reino de la Fantasía para luchar contra una horda infinita de monstruos. Si no le importa…
+Самди
+Бесконечная орда чудовищ?
+An endless horde of monsters?
+¿Una horda infinita de monstruos?
+Самди
+Хм…
+Hmm…
+Mmm…
+Самди
+Ну ладно, и в худших обстоятельствах просыпался.
+Eh, fine. I've woken up in worse.
+Bah, está bien. Me he despertado en sitios peores.
+Лена
+А у вас позитивный настрой.
+You certainly look on the bright side.
+Vaya, qué actitud tan positiva.
+Самди
+Хэй! Живи красиво, умри молодым!
+Hey! Live fast, die young!
+¡Eh! ¡Vive a lo grande, muere joven!
+Самди
+Все равно умрешь, так хоть проживи жизнь в радость – таков мой девиз.
+You're gonna die anyway, so you might as well have a good time — that's my motto.
+Igual te vas a morir, así que al menos disfruta la vida: ese es mi lema.
+Лена
+Но вы же бог, вряд ли вы умрете.
+But you're a god. I doubt you'll die.
+Pero usted es un dios, dudo que vaya a morir.
+Самди
+Эй-эй! А ну не смей разрушать мое оправдание для безответственного распутства.
+Whoa, whoa! Don't you dare wreck my excuse for irresponsible debauchery.
+¡Eh, eh! Ni se te ocurra arruinarme la excusa para mi libertinaje irresponsable.
+Лена
+Ой, ну ладно. Чувствую, скучно с вами точно не будет.
+Oh, all right. Something tells me it won't be boring with you around.
+Ay, está bien. Algo me dice que con usted no me voy a aburrir.
+Лена
+Может, я могу создать для вас какой-нибудь алкоголь.
+Maybe I could conjure up some liquor for you.
+Quizá pueda crear algún licor para usted.
+Самди
+Опа! А музыку можешь?
+Ooh! Can you do music too?
+¡Epa! ¿Y música también puedes?
+Лена
+Могу попробовать.
+I can try.
+Puedo intentarlo.
+Самди
+Вот теперь я вижу, что мы поладим.
+Now I know we're gonna get along.
+Ahora sí veo que nos vamos a llevar bien.
+Пометки:
+«Барон Суббота» — в оригинале имя переведено (Samedi — «суббота»). В английском и испанском он известен как Samedi, поэтому имя остаётся без перевода; игры слов на «субботу» в тексте нет, ничего не теряется.
+«Живи красиво, умри молодым» — в английском взят устойчивый девиз Live fast, die young, он узнаётся сразу.
+«Подводный черт с щупальцами на лице» — отсылка к Ктулху сохранена дословно, без имени, как в оригинале.
+«Ыххх!» — испуганный вскрик, в английском Eeeep!, в испанском ¡Iiiih!.
+Призыв Посейдона
+Посейдон — простой, прямой и немного недоумевающий: он не понимает, почему помочь человеку в беде — это что-то особенное. Здесь главное — не сделать его речь пафоснее, чем в оригинале.
+Кто
+Русский
+English
+Español
+Лена
+О! Один из трех олимпийских братьев. Бог морей Посейдон.
+Oh! One of the three Olympian brothers. Poseidon, god of the seas.
+¡Oh! Uno de los tres hermanos olímpicos. Poseidón, dios de los mares.
+Посейдон
+Прибыл и к вашим услугам!
+Here and at your service!
+¡Presente y a tus órdenes!
+Посейдон
+Где мы и что делаем?
+So where are we, and what are we doing?
+¿Dónde estamos y qué hacemos?
+Лена
+Видите ли, мы в мире фантазии, и я призвала вас, чтобы помочь мне в неравной битве против орды чудовищ.
+You see, we're in the Realm of Fantasy, and I summoned you to help me in a hopeless battle against a horde of monsters.
+Verá, estamos en el Reino de la Fantasía, y lo invoqué para que me ayude en una batalla desigual contra una horda de monstruos.
+Посейдон
+Орды чудовищ? Ну ладно, показывай дорогу.
+A horde of monsters? All right, lead the way.
+¿Una horda de monstruos? Bueno, tú guías.
+Лена
+Вы просто так мне поможете?
+You'll just... help me? Like that?
+¿Me va a ayudar así, sin más?
+Посейдон
+Ну, ты не хочешь?
+Well, don't you want me to?
+Bueno, ¿no quieres?
+Лена
+Хочу! Большое вам спасибо!
+I do! Thank you so much!
+¡Sí quiero! ¡Muchísimas gracias!
+Лена
+Просто вы так легко согласились.
+It's just — you agreed so easily.
+Es que aceptó con tanta facilidad...
+Посейдон
+Ну... Ты же в беде.
+Well... You're in trouble.
+Bueno... Estás en apuros.
+Посейдон
+Что, я тебя просто так оставлю?
+What, am I supposed to just leave you to it?
+¿Qué, te voy a dejar tirada?
+Посейдон
+Мне кажется, все логично. Не то чтобы у меня здесь были какие-то другие дела.
+Seems pretty logical to me. It's not like I've got anything else going on here.
+A mí me parece lo lógico. Tampoco es que tenga otras cosas que hacer por aquí.
+Лена
+Это... да... Вы очень благородны.
+That's... yes... That's very noble of you.
+Eso... sí... Es usted muy noble.
+Посейдон
+Эм? Наверное... Спасибо.
+Um? I guess... Thanks.
+¿Eh? Supongo... Gracias.
+Посейдон
+Я не особо тебя понимаю, если честно.
+I don't really get you, to be honest.
+La verdad, no te entiendo mucho.
+Лена
+Да, я просто не привыкла. К людям, как вы. Хотя вы бог.
+Yes, I'm just not used to it. To people like you. Even though you're a god.
+Sí, es que no estoy acostumbrada. A gente como usted. Aunque usted sea un dios.
+Посейдон
+Ну, я и сам не всегда был таким человеком.
+Well, I wasn't always that kind of person myself.
+Bueno, yo tampoco fui siempre así.
+Посейдон
+Всю юность просто катался на волнах, разгонял штормы.
+Spent my whole youth just riding the waves, kicking up storms.
+Me pasé toda la juventud surfeando olas y levantando tormentas.
+Посейдон
+В один момент просто задал себе вопрос – зачем я вообще это делаю.
+Then one day I just asked myself — why am I even doing this?
+Hasta que un día me pregunté: ¿para qué hago todo esto?
+Посейдон
+Так что вот. Пытаюсь делать то, в чем есть смысл.
+So, yeah. Now I try to do things that actually mean something.
+Así que eso. Ahora intento hacer cosas que tengan sentido.
+Лена
+Я думаю, все пытаются, но у вас это как-то просто звучит.
+I think everyone tries. But somehow, when you say it, it sounds simple.
+Creo que todos lo intentan, pero usted lo dice como si fuera lo más sencillo.
+Посейдон
+Так, а в чем сложность?
+Well, what's complicated about it?
+Bueno, ¿y qué tiene de complicado?
+Посейдон
+Ладно, заболтались мы.
+Okay, enough chit-chat.
+Bueno, ya charlamos bastante.
+Посейдон
+Пойдем, разберемся с твоей ситуацией.
+Come on, let's go sort out this situation of yours.
+Vamos, a arreglar ese lío tuyo.
+Пометки:
+«Катался на волнах» — в переводе Посейдон прямо «сёрфингист» (riding the waves / surfeando olas): это подчёркивает его расслабленность и делает строчку смешнее.
+«Неравная битва» в английском — hopeless battle: дословное unequal battle звучит канцелярски.
+«К людям, как вы. Хотя вы бог» — шутка про «человека» и «бога» сохранена в обоих языках.
+«Прибыл и к вашим услугам!» — Посейдон обращается к Лене на «вы» один раз, по-военному; в испанском это устойчивое ¡Presente y a tus órdenes!.
+Осирис: призыв и разговор о Сете
+Осирис говорит как фараон с фрески: «дева», «ибо», «возрадуйся», торжественный порядок слов — и при этом искренне трагичен, когда речь о брате. В английском архаика лёгкая: maiden, for, would that I knew, без thee/thou, иначе это читалось бы как пародия на Библию короля Якова. В испанском — doncella, pues, regocíjate.
+Призыв. Лена соединяет две эссенции Власти и боится вызвать Яхве.
+Кто
+Русский
+English
+Español
+Лена
+Власть плюс власть – надеюсь, я не призову кого-то... Не буду думать об этом.
+Power plus power. I hope I don't summon someone... No. I won't think about it.
+Poder más poder. Espero no invocar a alguien... No, mejor no pensarlo.
+—
+.......
+.......
+.......
+Лена
+Осирис! Ох, отлично. Царь Египта и бог-отец.
+Osiris! Oh, thank goodness. King of Egypt and the Father God.
+¡Osiris! Ay, menos mal. Rey de Egipto y dios padre.
+Осирис
+Что с тобой, дева? Как-то ты странно выглядишь.
+What troubles you, maiden? You have a strange look about you.
+¿Qué te ocurre, doncella? Tienes un aspecto extraño.
+Лена
+Я просто боялась, что призову, ну знаешь, того самого. А это вы...
+I was just afraid I'd summon, you know... the one. But it's you...
+Es que temía invocar a, ya sabes, ese. Pero es usted...
+Осирис
+Какая дерзость! Я и есть \"тот самый\"!
+What insolence! I am the One!
+¡Qué osadía! ¡«Ese» soy yo!
+Осирис
+Бог богов! Царь царей!
+God of gods! King of kings!
+¡Dios de dioses! ¡Rey de reyes!
+Осирис
+Владыка бескрайних земель египетских!
+Lord of the boundless lands of Egypt!
+¡Señor de las infinitas tierras de Egipto!
+Лена
+Да, я…
+Yes, I…
+Sí, yo…
+Лена
+Очень благодарна и рада, что появились именно вы.
+…am very grateful. And glad that it was you who came.
+…le estoy muy agradecida. Y me alegra que haya venido precisamente usted.
+Лена
+Надеюсь, вы мне поможете, я пытаюсь одолеть орду чудовищ.
+I hope you'll help me. I'm trying to defeat a horde of monsters.
+Espero que me ayude: intento vencer a una horda de monstruos.
+Осирис
+Но это странно. Я помню гроб...
+And yet this is strange. I remember a coffin...
+Pero esto es extraño. Recuerdo un ataúd...
+Осирис
+Мой народ. Мой сын.
+My people. My son.
+Mi pueblo. Mi hijo.
+Осирис
+Я подвел их всех...
+I failed them all...
+Les fallé a todos...
+Лена
+Мне... Жаль...
+I'm... sorry...
+Lo... siento...
+Осирис
+Хмм, река судьбы иногда делает неожиданные повороты.
+Hmm. The river of fate sometimes takes unexpected turns.
+Mmm, el río del destino a veces da giros inesperados.
+Осирис
+Ну ладно же. Раз оказался в этом странном месте, может, я смогу искупить ошибки прошлого.
+Very well, then. Since I find myself in this strange place, perhaps I may atone for the mistakes of the past.
+Muy bien, pues. Ya que he llegado a este extraño lugar, quizá pueda expiar los errores del pasado.
+Осирис
+Возрадуйся, дева, ибо величайший из богов одарил тебя своей бесконечной мощью!
+Rejoice, maiden, for the greatest of gods has granted you his boundless might!
+¡Regocíjate, doncella, pues el más grande de los dioses te ha concedido su poder infinito!
+Лена
+Урааааааааааа!
+Yaaaaaaaaaay!
+¡Bieeeeeeeeeen!
+Разговор о Сете (из первого диалога в храме, ветка «Мнение о богах»).
+Кто
+Русский
+English
+Español
+Лена
+... Сете.
+...Set.
+...Set.
+Осирис
+О Сет!
+Ah, Set!
+¡Oh, Set!
+Осирис
+Засуха и боль. Полынь и ковыль. Мираж в глазах измученного путника.
+Drought and pain. Thistle and thorn. A mirage before the eyes of a weary wanderer.
+Sequía y dolor. Ajenjo y abrojo. Un espejismo ante los ojos del caminante exhausto.
+Лена
+Ого...
+Wow...
+Vaya...
+Осирис
+Желал бы я знать, отчего он таков. Неужто сама природа заложила столько пустой ненависти и злобы в одно тело?
+Would that I knew what made him so. Could nature itself have poured so much empty hatred and malice into a single body?
+Ojalá supiera por qué es así. ¿Acaso la propia naturaleza puso tanto odio vacío y tanta maldad en un solo cuerpo?
+Лена
+Это хороший вопрос.
+That's a good question.
+Es una buena pregunta.
+Осирис
+До самого конца я верил, что в нем есть что-то благое.
+To the very end, I believed there was some good in him.
+Hasta el final creí que había algo bueno en él.
+Осирис
+Что я просто не понимаю собственного брата.
+That I simply did not understand my own brother.
+Que yo simplemente no comprendía a mi propio hermano.
+Осирис
+Но есть в нем что-то, до чего я мог бы дотянуться.
+That there was something in him I might yet reach.
+Que había algo en él que yo aún podía alcanzar.
+Осирис
+...
+...
+...
+Лена
+Поэтому вы легли в саркофаг, когда он предложил вам?
+Is that why you lay down in the sarcophagus when he offered it?
+¿Por eso se tendió en el sarcófago cuando él se lo ofreció?
+Осирис
+Да, я хотел ему верить. Очень хотел.
+Yes. I wanted to believe him. I wanted it so very much.
+Sí, quería creerle. Lo deseaba con toda el alma.
+Осирис
+Но он, смеясь, разорвал мое тело на части и разбросал по земле.
+But he laughed as he tore my body apart and scattered it across the land.
+Pero él, entre risas, despedazó mi cuerpo y lo esparció por la tierra.
+Осирис
+Остатком своего божественного сознания я наблюдал, бессильный.
+With what remained of my divine mind, I watched, powerless.
+Con lo que quedaba de mi conciencia divina, observé, impotente.
+Лена
+Мне ужасно жаль.
+I'm so terribly sorry.
+Lo siento muchísimo.
+Осирис
+Я допустил ошибку. И извлек урок.
+I made a mistake. And I learned from it.
+Cometí un error. Y aprendí la lección.
+Осирис
+Больше я не допущу власти узурпатора.
+Never again will I suffer a usurper's rule.
+Nunca más toleraré el reinado de un usurpador.
+Осирис
+Больше я никем не буду предан.
+Never again will I be betrayed.
+Nunca más volverán a traicionarme.
+Пометки:
+«Того самого» — Лена имеет в виду Яхве, самого могущественного из богов, а Осирис понимает это как «того самого, единственного». В английском игра держится на выделенном the one → the One, в испанском на ese → «Ese» soy yo.
+«Полынь и ковыль» — рифмованная пара; в английском заменена аллитерацией thistle and thorn (чертополох и терн), в испанском созвучием ajenjo y abrojo (полынь и колючка). Образ засушливой степи сохранён.
+Лена с Осирисом на «вы», но в испуге оговаривается «ну знаешь». В испанском оговорка сохранена: ya sabes, а дальше снова usted.
+«Больше я не допущу… Больше я никем не буду…» — анафора сохранена: Never again… Never again…, Nunca más… Nunca más….
+Тор: призыв, «батя» и тайна про белок
+Тор — простой, прямой и добродушный: «батя», «че», «дать по организму», старинное «здорова будь». Он не глупый, просто говорит короткими фразами и не любит лишних слов. С Тором Лена сразу переходит на «ты», поэтому в испанском у неё с ним tú, а не usted, как с остальными богами.
+Призыв.
+Кто
+Русский
+English
+Español
+Лена
+Ого! Это Тор!
+Whoa! It's Thor!
+¡Vaya! ¡Es Thor!
+Лена
+Скандинавский бог грома и сильнейший воин Асгарда!
+The Norse god of thunder and the mightiest warrior in Asgard!
+¡El dios nórdico del trueno y el guerrero más fuerte de Asgard!
+Тор
+Убийца великанов и винных погребов! Да, это я!
+Slayer of giants and wine cellars! Yep, that's me!
+¡Matagigantes y vaciabodegas! ¡Sí, ese soy yo!
+Тор
+Погоди, а где я?
+Wait, where am I?
+Espera, ¿dónde estoy?
+Лена
+Это сложно объяснить...
+It's hard to explain...
+Es difícil de explicar...
+Лена
+Я призвала тебя в мир фантазий, потому что меня пытается убить орда чудовищ, и мне нужна помощь могучего воина.
+I summoned you to the Realm of Fantasy because a horde of monsters is trying to kill me, and I need the help of a mighty warrior.
+Te invoqué al Reino de la Fantasía porque una horda de monstruos intenta matarme y necesito la ayuda de un guerrero poderoso.
+Тор
+Это... было довольно просто объяснить.
+That... was actually pretty easy to explain.
+Eso... fue bastante fácil de explicar.
+Тор
+Хорошо, я в деле!
+All right, I'm in!
+¡Bien, cuenta conmigo!
+Лена
+Правда? Даже не нужно уговаривать?
+Really? I don't even have to talk you into it?
+¿En serio? ¿Ni siquiera tengo que convencerte?
+Тор
+Ты сказала уже все, что нужно.
+You already said everything that matters.
+Ya dijiste todo lo que hacía falta.
+Тор
+Сражаться с чудовищами — это то, ради чего я живу.
+Fighting monsters is what I live for.
+Pelear contra monstruos es para lo que vivo.
+Тор
+И чем сложнее вызов, тем интереснее.
+And the tougher the challenge, the more fun it gets.
+Y cuanto más difícil el reto, más divertido.
+Тор
+Так что давай, показывай, кому тут нужно дать по организму.
+So come on, show me who needs a good thumping.
+Así que vamos, muéstrame a quién hay que darle una buena paliza.
+Лена
+Мы с вами сработаемся.
+We're going to get along just fine.
+Nos vamos a llevar de maravilla.
+Про Одина и белок (из первого диалога в храме).
+Кто
+Русский
+English
+Español
+—
+(Когда ты входишь в его комнату, Тор размахивает молотом в тренировочных ударах. Увидев тебя, останавливается.)
+(When you enter his room, Thor is swinging his hammer through practice strikes. Seeing you, he stops.)
+(Cuando entras en su habitación, Thor está lanzando golpes de práctica con el martillo. Al verte, se detiene.)
+Лена
+Тор.
+Thor.
+Thor.
+Тор
+Здорова будь.
+Well met.
+¡Salud!
+Лена
+Что ты думаешь о… Одине.
+What do you think of… Odin?
+¿Qué opinas de… Odín?
+Тор
+Про батю-то?
+My old man?
+¿De mi viejo?
+Тор
+Хорош, могуч, силен.
+Good. Mighty. Strong.
+Bueno, poderoso, fuerte.
+Тор
+И умный, как сто лисиц.
+And smart as a hundred foxes.
+Y listo como cien zorros.
+Лена
+Это точно.
+That he is.
+Eso seguro.
+Тор
+Понимаешь, я-то и сам не промах. Но я просто парень с молотом, и мне нравится такая жизнь. Да и план боя могу нормально продумать.
+See, I'm no slouch myself. But I'm just a guy with a hammer, and I like it that way. And I can plan a battle well enough.
+Mira, yo tampoco me quedo atrás. Pero solo soy un tipo con un martillo, y me gusta esa vida. Y un plan de batalla también sé armarlo.
+Тор
+Но когда представляю себя на его месте.
+But when I picture myself in his place.
+Pero cuando me imagino en su lugar.
+Тор
+Управлять Асгардом, всеми нами.
+Ruling Asgard. All of us.
+Gobernar Asgard, a todos nosotros.
+Тор
+Чем дольше живу, тем больше батю уважаю, вот что.
+The longer I live, the more I respect my old man. That's what.
+Cuanto más vivo, más respeto a mi viejo. Eso es lo que hay.
+Лена
+Спасибо. Я думаю, я могу понять, о чем ты.
+Thank you. I think I understand what you mean.
+Gracias. Creo que entiendo lo que quieres decir.
+Лена
+А что тебе еще нравится помимо битв?
+And what else do you like, besides battles?
+¿Y qué más te gusta, aparte de las batallas?
+Тор
+Хех, многое. Бухать, веселиться. Песни петь.
+Heh, lots of things. Drinking, partying. Singing songs.
+Je, muchas cosas. Beber, irme de juerga. Cantar.
+Лена
+Хмм…
+Hmm…
+Mmm…
+Тор
+Ой, ну что еще?
+Oh, what now?
+Ay, ¿y ahora qué?
+Лена
+Как будто недоговариваешь что-то.
+It's like you're holding something back.
+Es como si te callaras algo.
+Тор
+Чего?
+Huh?
+¿Qué?
+Тор
+Да зачем мне от тебя что-то скрывать?
+Why would I hide anything from you?
+¿Y por qué iba a esconderte nada?
+Лена
+Да… Наверное, ты прав. Глупый вопрос, прости.
+Yeah… You're probably right. Silly question, sorry.
+Sí… Seguramente tienes razón. Pregunta tonta, perdona.
+Тор
+…
+…
+…
+Лена
+…
+…
+…
+Тор
+Ладно, тайны хранить умеешь?
+Fine. Can you keep a secret?
+Está bien. ¿Sabes guardar un secreto?
+Лена
+Эм, да, конечно.
+Um, yes, of course.
+Eh, sí, claro.
+Тор
+Фххххх…
+Phhhhhew…
+Fffffff…
+Тор
+Я подкармливаю белок.
+I feed the squirrels.
+Les doy de comer a las ardillas.
+Лена
+Ага.
+Uh-huh.
+Ajá.
+Тор
+Вот.
+There.
+Eso.
+Лена
+Это тайна?
+That's the secret?
+¿Ese es el secreto?
+Тор
+Да, и ты никому не должна говорить!
+Yes, and you can't tell anyone!
+¡Sí, y no se lo puedes contar a nadie!
+Лена
+Я… Хорошо, как и обещала, не буду.
+I… All right. Like I promised, I won't.
+Yo… Está bien, como prometí, no lo contaré.
+Лена
+Белок…
+Squirrels…
+Ardillas…
+Пометки:
+«Убийца великанов и винных погребов» — шутка на одном глаголе к двум словам. В английском она держится на slayer of, в испанском на двух составных словах matagigantes y vaciabodegas («убиватель великанов и опустошитель погребов»).
+«Батя» — my old man / mi viejo: так же по-свойски и с уважением. Dad звучало бы слишком по-детски.
+«Дать по организму» — a good thumping / una buena paliza: грубовато-шутливо, без жестокости.
+«Здорова будь» — старинное простонародное приветствие; Well met и ¡Salud! дают тот же оттенок.
+Что нужно решить до полного перевода
+Пять решений по стилю; от них зависит весь остальной текст игры.
+Вариант испанского. Сейчас нейтральный, для Испании и Латинской Америки сразу. Испанский Испании даст больше живых словечек (molar, vosotros), но хуже ляжет в Латинской Америке.
+Название мира. Realm of Fantasy / Reino de la Fantasía — утверждено 9 декабря.
+Царевны. Оставить tsarevnas / zarevnas ради колорита или упростить до princesses / princesas?
+Грубость. Насколько сохранять резкие слова: «старый пердун» Локи переведён так же резко (old fart). Если для англоязычного рынка нужно мягче — скажи.
+Имя Самди. В переводе он Samedi — так его знают в английском и испанском. Если важно сохранить написание как в игре, будет креольское Samdi.
+","complete":true},"frame":{"slug":"562ed06e-38b9-4b0b-bedb-e87a475823cb","url":"https://claude.ai/artifact/BeFTNyWKVB1WBtjDRScEgS","artifactUrl":"https://claude.ai/artifact/BeFTNyWKVB1WBtjDRScEgS"}}
+This doc takes suggestions. Rewording what is already here ("tighten", "improve", "review", "clean up", "this is clunky") → lay the changes in the doc as suggestions: guide( items = ["topic.index", "topic.suggestions"] ) first. Small fixes met on the way (a typo) go in as suggestions with them. The same when asked to suggest, propose or mark up, when the person wants to look before it goes in, and for a question that invites changes ("Any suggestions?", "What would you change?"): suggestions in the doc on this reply, not a list in chat and not comments. An ask for only an exact fix (a typo, a stated fact), new content, a delete or a move → save the edit as usual; the same in a doc you made in this chat, for a rewrite of the whole doc, when told to edit directly, and on an unattended run. While the person is in Suggesting mode, lay it as a suggestion. The person tells you in chat to go ahead with suggestions you laid on an earlier reply ("go ahead", "do the second one") → accept the ones they mean (topic.suggestions), rather than write the change again. Any other question about the doc → answer in chat.

@@ -1,0 +1,74 @@
+{
+ "262f434010": {
+  "en": "The chosen ally gains 10 Luck for 1 turn.",
+  "es": "El aliado elegido obtiene 10 de suerte durante 1 turno."
+ },
+ "2f8dfa0f61": {
+  "en": "All enemies take damage over time equal to 5% of max health for 2 turns.",
+  "es": "Todos los enemigos sufren daño periódico equivalente al 5 % de su salud máxima durante 2 turnos."
+ },
+ "4bea1469da": {
+  "en": "Plot Armor",
+  "es": "Blindaje de guion"
+ },
+ "5cbf87c09f": {
+  "en": "Deal 15 true damage to the chosen enemy",
+  "es": "Inflige 15 de daño puro al enemigo elegido"
+ },
+ "6a5f9729d6": {
+  "en": "Hate on a Character",
+  "es": "Hacer hate a un personaje"
+ },
+ "6f3724d337": {
+  "en": "Gives -20 Accuracy, but +20 Luck. Can be used on an ally or an enemy.",
+  "es": "Da -20 de precisión, pero +20 de suerte. Se puede usar sobre un aliado o un enemigo."
+ },
+ "72a154876d": {
+  "en": "Criticize",
+  "es": "Criticar"
+ },
+ "7a17656760": {
+  "en": "The chosen ally gains 15 Armor for 1 turn.",
+  "es": "El aliado elegido obtiene 15 de armadura durante 1 turno."
+ },
+ "8e24ed3837": {
+  "en": "Rum",
+  "es": "Ron"
+ },
+ "99606f655f": {
+  "en": "The chosen enemy loses 15 Armor for 1 turn.",
+  "es": "El enemigo elegido pierde 15 de armadura durante 1 turno."
+ },
+ "abe70dc9ab": {
+  "en": "LUUUUUCKYYYY",
+  "es": "SUEEEEERTEEEE"
+ },
+ "c2dd772e8c": {
+  "en": "Slow Down",
+  "es": "Frenar"
+ },
+ "caad7e7696": {
+  "en": "Move an ally 1 position back",
+  "es": "Retrasa a un aliado 1 posición"
+ },
+ "dbcfd82aef": {
+  "en": "Move an ally 1 position forward",
+  "es": "Adelanta a un aliado 1 posición"
+ },
+ "dd0bcc7ec9": {
+  "en": "Tear Out a Page",
+  "es": "Arrancar una página"
+ },
+ "e87f484eee": {
+  "en": "Reread",
+  "es": "Releer"
+ },
+ "e96120ea95": {
+  "en": "Restarts the battle from scratch, under the same conditions it began with.",
+  "es": "Reinicia el combate desde cero, en las mismas condiciones en que empezó."
+ },
+ "fa25e092cf": {
+  "en": "Speed Up",
+  "es": "Acelerar"
+ }
+}

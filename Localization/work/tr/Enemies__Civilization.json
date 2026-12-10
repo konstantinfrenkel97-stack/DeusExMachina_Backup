@@ -1,0 +1,274 @@
+{
+ "03cd43ded6": {
+  "en": "Golden Scarab",
+  "es": "Escarabajo dorado"
+ },
+ "040d6b4f49": {
+  "en": "Aura of Death",
+  "es": "Aura de muerte"
+ },
+ "051445c888": {
+  "en": "Back in Line",
+  "es": "¡A la formación!"
+ },
+ "07be5dd40e": {
+  "en": "Might over Magic",
+  "es": "La fuerza por encima de la magia"
+ },
+ "0817a2e7cc": {
+  "en": "Incinerate",
+  "es": "Calcinar"
+ },
+ "0973326695": {
+  "en": "Guard",
+  "es": "Guardia"
+ },
+ "0a0d891339": {
+  "en": "My Fight Isn't Over",
+  "es": "Mi lucha no ha terminado"
+ },
+ "0b95ee901a": {
+  "en": "Deadly Blow",
+  "es": "Golpe mortal"
+ },
+ "0e45df4d9a": {
+  "en": "Priest of Ra",
+  "es": "Sacerdote de Ra"
+ },
+ "12efe0a680": {
+  "en": "For Luck",
+  "es": "Para la buena suerte"
+ },
+ "13501be20e": {
+  "en": "Slack Off",
+  "es": "Escaquearse"
+ },
+ "13521144fd": {
+  "en": "Staff Strike",
+  "es": "Golpe de báculo"
+ },
+ "1775d1cb86": {
+  "en": "Pummel",
+  "es": "Aporrear"
+ },
+ "1bc6e8b899": {
+  "en": "Crushing Paw",
+  "es": "Zarpa aplastante"
+ },
+ "1f24afcf8a": {
+  "en": "Spear Throw",
+  "es": "Lanzamiento de lanza"
+ },
+ "2003af0371": {
+  "en": "Armageddon",
+  "es": "Armagedón"
+ },
+ "23d7e2ffe5": {
+  "en": "Damsel in Distress",
+  "es": "Damisela en apuros"
+ },
+ "2cda5c21c4": {
+  "en": "Scratch",
+  "es": "Arañar"
+ },
+ "2f26e4f0f4": {
+  "en": "Holy Retribution",
+  "es": "Castigo sagrado"
+ },
+ "30b60c99c7": {
+  "en": "Sphinx",
+  "es": "Esfinge"
+ },
+ "341cbd9557": {
+  "en": "Precise Shot",
+  "es": "Disparo certero"
+ },
+ "380e5c3511": {
+  "en": "Wave of Scarabs",
+  "es": "Oleada de escarabajos"
+ },
+ "3dc8315237": {
+  "en": "Blade Dance",
+  "es": "Danza de hojas"
+ },
+ "3f5da2f62f": {
+  "en": "Riddle",
+  "es": "Acertijo"
+ },
+ "4cd33aa92f": {
+  "en": "First Attempts",
+  "es": "Primeros pinitos"
+ },
+ "53ee0e9b9f": {
+  "en": "Tantrum",
+  "es": "Berrinche"
+ },
+ "53efcead93": {
+  "en": "Baleful Touch",
+  "es": "Toque funesto"
+ },
+ "5586fa9923": {
+  "en": "Terrifying Roar",
+  "es": "Rugido aterrador"
+ },
+ "55dc194f45": {
+  "en": "Reprieve from Death",
+  "es": "Prórroga de la muerte"
+ },
+ "59628fc2a4": {
+  "en": "Princess",
+  "es": "Princesa"
+ },
+ "5f1913cfc6": {
+  "en": "Raise Shields",
+  "es": "Alzar escudos"
+ },
+ "61ddb566f6": {
+  "en": "Move with the Sand",
+  "es": "Moverse con la arena"
+ },
+ "62cbb4d5e6": {
+  "en": "Valiant Strike",
+  "es": "Golpe valeroso"
+ },
+ "6848a41a44": {
+  "en": "Magic Missile",
+  "es": "Proyectil mágico"
+ },
+ "6ae0a50a27": {
+  "en": "Auto-da-fé",
+  "es": "Auto de fe"
+ },
+ "6af7c6c121": {
+  "en": "Centaur",
+  "es": "Centauro"
+ },
+ "6f51205407": {
+  "en": "Praise the Sun",
+  "es": "Gloria al sol"
+ },
+ "7355861922": {
+  "en": "Inquisitor",
+  "es": "Inquisidor"
+ },
+ "7c959e1914": {
+  "en": "Poisoned Dagger",
+  "es": "Daga envenenada"
+ },
+ "820ee73a6c": {
+  "en": "Teach a Lesson",
+  "es": "Dar una lección"
+ },
+ "8af7be11e5": {
+  "en": "Ring of Frost",
+  "es": "Anillo de escarcha"
+ },
+ "8f4b4c1601": {
+  "en": "Mentor",
+  "es": "Mentor"
+ },
+ "9b1f8670aa": {
+  "en": "Minotaur",
+  "es": "Minotauro"
+ },
+ "9f4d793fa7": {
+  "en": "Ancient Curse",
+  "es": "Maldición antigua"
+ },
+ "a2a64c9d0a": {
+  "en": "Punishment",
+  "es": "Castigo"
+ },
+ "a41f13d8e2": {
+  "en": "Wizard",
+  "es": "Hechicero"
+ },
+ "a7104dc23c": {
+  "en": "Hoplite",
+  "es": "Hoplita"
+ },
+ "a7fe5a0490": {
+  "en": "Cast Net",
+  "es": "Lanzar la red"
+ },
+ "a851aa0db4": {
+  "en": "Banish Evil",
+  "es": "Desterrar el mal"
+ },
+ "ad52a647a3": {
+  "en": "Knight",
+  "es": "Caballero"
+ },
+ "ad62a2d66e": {
+  "en": "Confession",
+  "es": "Confesión"
+ },
+ "b344015cdb": {
+  "en": "Strike to Kill",
+  "es": "Golpe seguro"
+ },
+ "b773d49acb": {
+  "en": "I'm Still Learning",
+  "es": "Todavía estoy aprendiendo"
+ },
+ "bb20a6354e": {
+  "en": "Gore",
+  "es": "Cornada"
+ },
+ "bb4c1c336a": {
+  "en": "Kick",
+  "es": "Coz"
+ },
+ "c820e7fd21": {
+  "en": "Priest of Anubis",
+  "es": "Sacerdote de Anubis"
+ },
+ "ca449fddfd": {
+  "en": "Impale",
+  "es": "Ensartar"
+ },
+ "caa12b3ca2": {
+  "en": "Mummy",
+  "es": "Momia"
+ },
+ "ce71a2018f": {
+  "en": "Blade of the East",
+  "es": "Hoja de Oriente"
+ },
+ "d147152a69": {
+  "en": "Rookie",
+  "es": "Novato"
+ },
+ "d4bc690a2e": {
+  "en": "Suppressing Fire",
+  "es": "Fuego de supresión"
+ },
+ "d5ebc7e319": {
+  "en": "Gladiator",
+  "es": "Gladiador"
+ },
+ "dcdfb0d26c": {
+  "en": "Burrow into Sand",
+  "es": "Enterrarse en la arena"
+ },
+ "e6e5eb823b": {
+  "en": "Mystic Jester",
+  "es": "Bufón místico"
+ },
+ "ecb05cb493": {
+  "en": "No Funny Business!",
+  "es": "¡Nada de travesuras!"
+ },
+ "f328e267e1": {
+  "en": "Statue Form",
+  "es": "Forma de estatua"
+ },
+ "f46b20278f": {
+  "en": "Halt, Who Goes There!",
+  "es": "¡Alto! ¿Quién va?"
+ },
+ "fde08340a3": {
+  "en": "Immortal",
+  "es": "Inmortal"
+ }
+}
