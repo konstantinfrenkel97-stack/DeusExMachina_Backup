@@ -45,3 +45,9 @@ Koschei the Deathless / Koschéi el Inmortal; Baron Samedi / el Barón Samedi; �
 
 ## Эссенции
 Хаос Chaos/Caos · Смерть Death/Muerte · Природа Nature/Naturaleza · Власть Power/Poder · Сила Strength/Fuerza
+
+## Испанский: правила
+- Нейтральный: «ustedes» вместо vosotros (и в репликах персонажей тоже: «¡Atrapen!», не «¡Atrapad!»).
+- Без сленга одной страны: не «tío, coño, capullo, flipar, pillar, chaval, vale, guay» (Испания) и не «che, güey, pibe, chamba» (Латам).
+  Грубость передаём общепонятным: imbécil, idiota, mierda, maldito, ¡qué diablos!, joder — нельзя; «carajo» — только Латам, тоже не надо.
+- Кавычки в репликах: «…» (как в EN "…").
