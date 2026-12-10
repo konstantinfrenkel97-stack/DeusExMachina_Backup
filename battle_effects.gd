@@ -216,7 +216,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if attacker.has_item_effect("thor_mjolnir_extend_ult"):
 			hol_mark_duration += 1
 		target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": hol_mark_duration, "effect_id": "thor_hammer_of_lightning", "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
-		return Tr.t("%s получает метку Hammer_of_lightning на %d ход(ов).") % [target.unit_name, hol_mark_duration]
+		return Tr.t("%s получает метку громового молота на %d ход(ов).") % [target.unit_name, hol_mark_duration]
 
 	elif effect == "self_thor_fight_me_heal":
 		remove_effect_id(target, "thor_fight_me_heal")
@@ -262,7 +262,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		var chosen_stat = stats[randi() % stats.size()]
 		target.apply_stat_change(chosen_stat, val)
 		target.active_effects.append({"stat": chosen_stat, "value": val, "duration": -1, "effect_id": "crab_search_treasure_%s" % chosen_stat, "source_ability": "crab_search_treasure"})
-		return Tr.t("%s: +%d к %s (перманентно).") % [target.unit_name, val, chosen_stat]
+		return Tr.t("%s: +%d к %s (перманентно).") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat)]
 
 	elif effect == "target_extend_location_effect":
 		# Утопленница «Вниз»: цель помечена — когда она покинет позицию 1, эффект Топи
@@ -281,7 +281,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 			if Combatant._effect_get(e, "stat", "") == "initiative" and Combatant._effect_get(e, "value", 0) < 0:
 				total_init_debuff += Combatant._effect_get(e, "value", 0)
 		if total_init_debuff <= -5 and not target.is_stunned:
-			if target.apply_stun(1, "medusa_curse_initiative"):
+			if target.apply_stun(1, Tr.t("Проклятый взгляд")):
 				_scene._passives.notify_stun_applied(target)
 				curse_note += Tr.t(" Суммарный дебафф инициативы достиг -5 → %s оглушён!") % target.unit_name
 			else:
@@ -314,14 +314,14 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 				target.take_damage(5)
 				garden_note += Tr.t(" [Фея шипов] +5 чистого урона. HP: %d → %d") % [_tf_hp_b, target.current_hp]
 
-			return Tr.t("%s: -%d к %s на %d ход(ов).%s") % [target.unit_name, val, stat, duration, garden_note]
+			return Tr.t("%s: -%d к %s на %d ход(ов).%s") % [target.unit_name, val, DataTables._effect_stat_name(stat), duration, garden_note]
 		elif effect.contains("buff"):
 			if block_buff_for_hopeless_stance(target):
 				return ""
 			target.apply_stat_change(stat, val)
 			target.active_effects.append({"stat": stat, "value": val, "duration": duration, "effect_id": effect, "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
 			check_pegasus_ally_buff(target)
-			return Tr.t("%s: +%d к %s на %d ход(ов).") % [target.unit_name, val, stat, duration]
+			return Tr.t("%s: +%d к %s на %d ход(ов).") % [target.unit_name, val, DataTables._effect_stat_name(stat), duration]
 
 	return ""
 

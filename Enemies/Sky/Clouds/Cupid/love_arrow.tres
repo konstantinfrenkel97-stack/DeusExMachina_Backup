@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Стрела любви"
-description = "1 урон. Цель теряет 40 атаки на 1 ход."
+description = "Цель теряет 40 атаки на 1 ход."
 damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"

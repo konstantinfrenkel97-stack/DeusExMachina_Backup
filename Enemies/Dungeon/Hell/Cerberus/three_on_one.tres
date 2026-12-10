@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Трое на одного"
-description = ""
+description = "Цель теряет 15 величия."
 damage_modifier = 1.5
 majesty_gain = 30
 ability_marker = "cerberus_three_on_one"

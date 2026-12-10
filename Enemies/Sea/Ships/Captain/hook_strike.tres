@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_hs")
 name = "Удар крюком"
-description = "Наносит 100% урона; притягивает цель вперёд на 1 позицию; цель теряет 15 точности на 2 хода."
+description = "Цель притягивается вперёд на 1 и теряет 15 точности на 2 хода."
 damage_modifier = 1.0
 majesty_gain = 0
 effect_types = Array[String](["pull_forward", "target_debuff_accuracy"])

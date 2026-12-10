@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Небесная стрела"
-description = "1 урон. Сбивает стойку противника."
+description = "Сбивает стойку цели."
 damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"

@@ -3,6 +3,10 @@
   "en": "🔥 [Loki] Ragnarok! Double crit, but no targets.",
   "es": "🔥 [Loki] ¡Ragnarök! Crítico doble, pero no hay objetivos."
  },
+ "00a5a00791": {
+  "en": "  → [Crit] %s: %s.",
+  "es": "  → [Crítico] %s: %s."
+ },
  "01ea84ca11": {
   "en": "Choose a target for the spell: %s",
   "es": "Elija un objetivo para el hechizo: %s"
@@ -50,6 +54,10 @@
  "05321a5231": {
   "en": "Effects",
   "es": "Efectos"
+ },
+ "05451e4ed2": {
+  "en": "[Come at Me!] %s restores %d HP when attacked (%d → %d).",
+  "es": "[¡A por mí!] %s recupera %d PS al ser atacado (%d → %d)."
  },
  "05de9d2444": {
   "en": "🪲 [Scarab] %s burrows: +40%% evasion. The sand missed %s.",
@@ -803,6 +811,10 @@
   "en": "  → [Indestructible] %s: +5 armor for being attacked (3 turns).",
   "es": "  → [Indestructible] %s: +5 de armadura por ser atacado (3 turnos)."
  },
+ "5da09b4ab1": {
+  "en": "  → [Lightning Hammer] ",
+  "es": "  → [Martillo de rayos] "
+ },
  "5f39c5ec4c": {
   "en": "  → [Thornbush] %s takes %d return damage. HP: %d → %d",
   "es": "  → [Zarzal] %s recibe %d de daño de respuesta. PS: %d → %d"
@@ -1065,7 +1077,7 @@
  },
  "81df0c4692": {
   "en": "⚡ %s: %s: -%d to %s for %d turn(s).",
-  "es": "⚡ %s: %s: -%d a %s durante %d turno(s)."
+  "es": "⚡ %s: %s: -%d de %s durante %d turno(s)."
  },
  "83bc5c7160": {
   "en": "  → [On the Head] %s is stunned! (15%% chance).",
@@ -1130,6 +1142,10 @@
  "8bbecf1a11": {
   "en": "A unit with more than 50 armor gains 7% HP regeneration for 1 turn.",
   "es": "Una unidad con más de 50 de armadura obtiene un 7% de regeneración de PS durante 1 turno."
+ },
+ "8d2adcdd9f": {
+  "en": "  → [Lightning Hammer] %s takes %d true damage (%d → %d).",
+  "es": "  → [Martillo de rayos] %s recibe %d de daño puro (%d → %d)."
  },
  "8d8a90e7c9": {
   "en": "  → [Double Bite] %s puts a jaw mark on %s.",
@@ -1222,6 +1238,10 @@
  "974db02156": {
   "en": "⚔ Location: %s",
   "es": "⚔ Ubicación: %s"
+ },
+ "98c8ee940c": {
+  "en": "damage",
+  "es": "daño"
  },
  "98cb286a2f": {
   "en": "  → [Slumber] %s: %d debuffs → stunned for %d turn(s)!",
@@ -1495,6 +1515,10 @@
   "en": "🔨 [Strike While the Iron's Hot] %s: forge token gained (total: %d).",
   "es": "🔨 [Forjar el hierro] %s: obtiene una ficha de forja (total: %d)."
  },
+ "bedb703155": {
+  "en": "damage",
+  "es": "daño"
+ },
  "beec226a33": {
   "en": "  → [Triumph of Evil] The other gods lost %d Majesty. Damage to enemies: %d.",
   "es": "  → [Triunfo del mal] Los demás dioses perdieron %d de majestad. Daño a los enemigos: %d."
@@ -1585,7 +1609,7 @@
  },
  "cd1979380a": {
   "en": "⚡ %s: %s: +%d to %s for %d turn(s).",
-  "es": "⚡ %s: %s: +%d a %s durante %d turno(s)."
+  "es": "⚡ %s: %s: +%d de %s durante %d turno(s)."
  },
  "cd2bd205f2": {
   "en": "🔥 [Loki] Ragnarok! All enemies take damage, crit x2!",
@@ -1843,6 +1867,10 @@
   "en": "  → [Spear Strike] %s takes %d of the damage over time already applied. HP: %d → %d",
   "es": "  → [Golpe de lanza] %s recibe %d del daño periódico que ya tenía. PS: %d → %d"
  },
+ "ea0727f912": {
+  "en": "  → [Lightning Hammer] %s is stunned.",
+  "es": "  → [Martillo de rayos] %s queda aturdido."
+ },
  "eaef4c17a6": {
   "en": "  → [Saru] %s gains +7%% evasion for a crit (1 turn).",
   "es": "  → [Saru] %s obtiene +7%% de evasión por un crítico (1 turno)."
@@ -1958,6 +1986,10 @@
  "f7830d5962": {
   "en": "  → [I Am Pain] %s loses %d HP (7%%). %s gets DoT (%d) for %d turns.",
   "es": "  → [Yo soy el dolor] %s pierde %d PS (7%%). %s recibe daño periódico (%d) durante %d turnos."
+ },
+ "f79d4346eb": {
+  "en": "  → [Miss] %s: %s.",
+  "es": "  → [Fallo] %s: %s."
  },
  "f7d03a0d91": {
   "en": "  → [Set] %s gains 20 Majesty for killing an enemy.",

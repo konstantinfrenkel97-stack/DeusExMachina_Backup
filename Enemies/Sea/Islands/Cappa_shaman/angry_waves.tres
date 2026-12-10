@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Злые волны"
-description = "1.0 урона. Сбивает стойки. Цель отталкивается назад на 1."
+description = "Сбивает стойку цели. Цель отлетает назад на 1."
 majesty_gain = 0
 effect_types = Array[String](["push_back"])
 effect_values = Dictionary[String, int]({

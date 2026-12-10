@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_tr")
 name = "Разорвать"
-description = "Наносит 60% урона; цель теряет 10 брони на 2 хода."
+description = "Бьёт цель и противника позади неё; каждый задетый теряет 10 брони на 2 хода. Снимает все бонусы «Взять след»."
 damage_modifier = 0.6
 majesty_gain = 0
 extra_targets_count = 1

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Учуять кровь"
-description = "Вперёд на 2. На 1 ход получает +30 точности и +30 удачи (крит)."
+description = "Нанауэ продвигается вперёд на 2 и получает +30 точности и +30 удачи на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

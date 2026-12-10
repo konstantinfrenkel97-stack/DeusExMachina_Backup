@@ -55,9 +55,17 @@
   "en": "🌿 [Marsh] %s in the first position: stack x%d (total -%d initiative, -%d armor, -%d evasion).",
   "es": "🌿 [Ciénaga] %s en la primera posición: acumulación x%d (en total -%d de iniciativa, -%d de armadura, -%d de evasión)."
  },
+ "11962118b1": {
+  "en": "Location",
+  "es": "Lugar"
+ },
  "128099a41c": {
   "en": "Arena",
   "es": "Arena"
+ },
+ "13d6494321": {
+  "en": "Mark (position mark)",
+  "es": "Marca (marca de posición)"
  },
  "15a29c73b2": {
   "en": "Thor passive",
@@ -183,6 +191,10 @@
   "en": "%s gets the Thunder Hammer mark for %d turn(s).",
   "es": "%s recibe la marca del Martillo del trueno durante %d turno(s)."
  },
+ "3de49828e8": {
+  "en": "Name",
+  "es": "Nombre"
+ },
  "3ecf6ad4fb": {
   "en": "health",
   "es": "salud"
@@ -193,7 +205,11 @@
  },
  "4082aad35a": {
   "en": "%s: -%d to %s for %d turn(s).%s",
-  "es": "%s: -%d a %s durante %d turno(s).%s"
+  "es": "%s: -%d de %s durante %d turno(s).%s"
+ },
+ "40b91133d3": {
+  "en": "Oblivion (fatigue)",
+  "es": "Olvido (fatiga)"
  },
  "430353c01f": {
   "en": "Underworld",
@@ -226,6 +242,10 @@
  "4b3fe0e67e": {
   "en": "%d to %s",
   "es": "%d a %s"
+ },
+ "4c90569b04": {
+  "en": "Island",
+  "es": "Isla"
  },
  "4d7670ad21": {
   "en": "Civilization",
@@ -499,6 +519,10 @@
   "en": "invulnerability",
   "es": "invulnerabilidad"
  },
+ "b043d3f7fc": {
+  "en": "Standard hit effects",
+  "es": "Efectos de golpe estándar"
+ },
  "b19977fd15": {
   "en": "%s %s: the swamp kingdom is active, but the Marsh location effect doesn't work here.",
   "es": "%s %s: el reino del pantano está activo, pero el efecto de ubicación de la Ciénaga no funciona aquí."
@@ -513,7 +537,7 @@
  },
  "b432100d32": {
   "en": "%s: +%d to %s for %d turn(s).",
-  "es": "%s: +%d a %s durante %d turno(s)."
+  "es": "%s: +%d de %s durante %d turno(s)."
  },
  "b48a80b361": {
   "en": "Provocation Mark",
@@ -563,6 +587,10 @@
   "en": "  → [Virgo] %s's buff increased by +%d%% (x%d, total %d).",
   "es": "  → [Virgo] La mejora de %s aumenta un +%d%% (x%d, total %d)."
  },
+ "c10f574517": {
+  "en": "curs",
+  "es": "maldi"
+ },
  "c31207f546": {
   "en": "☀ [Desert] The Priest of Ra protects all allies from the Desert heat.",
   "es": "☀ [Desierto] El Sacerdote de Ra protege a todos sus aliados del calor del Desierto."
@@ -590,6 +618,10 @@
  "cc32b393d7": {
   "en": "Stars",
   "es": "Estrellas"
+ },
+ "cc7368da75": {
+  "en": "%s gets the Thunder Hammer mark for %d turn(s).",
+  "es": "%s obtiene la marca del martillo del trueno durante %d turno(s)."
  },
  "cc75504f5c": {
   "en": "Root Thorns",
@@ -713,11 +745,15 @@
  },
  "f4ef8e1c47": {
   "en": "%s: +%d to %s (permanent).",
-  "es": "%s: +%d a %s (permanente)."
+  "es": "%s: +%d de %s (permanente)."
  },
  "f4f23f04fd": {
   "en": "Init.: %d | Acc.: %d%%",
   "es": "Inic.: %d | Prec.: %d%%"
+ },
+ "f5441f6aee": {
+  "en": "Description",
+  "es": "Descripción"
  },
  "f57ff83bbf": {
   "en": "No fog appears this round.",

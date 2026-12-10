@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Внутри меня водица"
-description = "Отодвигается назад на 2 позиции и восстанавливает 30% здоровья."
+description = "Водяной отходит назад на 2 и восстанавливает 30% максимального здоровья."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

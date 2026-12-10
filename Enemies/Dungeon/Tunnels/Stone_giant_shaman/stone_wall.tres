@@ -6,7 +6,7 @@
 majesty_gain = 0
 script = ExtResource("1_j03pd")
 name = "Каменная стена"
-description = "Призывает Валуна на свободную позицию (провоцирует, не наносит урона)."
+description = "Призывает на свободную позицию Валуна с постоянной меткой провокации: одиночные атаки по союзникам шамана с шансом 50% уходят в Валуна. Валун не атакует."
 damage_modifier = 0.0
 target_type = "Self"
 targetable_positions = Array[bool]([false, false, false, false])

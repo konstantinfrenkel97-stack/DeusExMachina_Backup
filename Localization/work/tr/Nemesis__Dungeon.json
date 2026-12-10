@@ -3,6 +3,10 @@
   "en": "Baldr",
   "es": "Baldr"
  },
+ "463a2eb033": {
+  "en": "Hits the target in position 3 and the enemy behind it. Both targets take 9 damage over time for 2 turns.",
+  "es": "Golpea al objetivo de la posición 3 y al enemigo que tenga detrás. Ambos reciben un daño periódico de 9 durante 2 turnos."
+ },
  "88f31e556a": {
   "en": "Fist of the Immortal",
   "es": "Puño del inmortal"
@@ -10,5 +14,13 @@
  "a5c2089723": {
   "en": "The Arrow in My Body",
   "es": "La flecha en mi cuerpo"
+ },
+ "d309190389": {
+  "en": "Baldr takes {atk:100} true damage and removes all debuffs from himself. All enemies take 5 damage for each debuff removed.",
+  "es": "Baldr recibe un daño puro de {atk:100} y se quita todas las penalizaciones. Todos los enemigos reciben 5 de daño por cada penalización quitada."
+ },
+ "df18b70784": {
+  "en": "The target loses 2 Luck until the end of the battle.",
+  "es": "El objetivo pierde 2 de suerte hasta el final del combate."
  }
 }

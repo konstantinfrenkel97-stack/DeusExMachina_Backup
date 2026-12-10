@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Удар кальмара"
-description = ""
+description = "Цель отлетает назад на 1."
 damage_modifier = 1.0
 majesty_gain = 20
 ability_marker = "kraken_squid_strike"

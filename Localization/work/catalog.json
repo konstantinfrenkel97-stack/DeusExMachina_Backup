@@ -26945,7 +26945,7 @@
 "abil": false
 },
 {
-"ru": "0.7 урона. Цель назад на 3, себя назад на 2.",
+"ru": "Цель отлетает назад на 3, а кентавр отходит назад на 2.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Centaur/kick.tres:description"
@@ -26961,10 +26961,12 @@
 "abil": false
 },
 {
-"ru": "1.2 урона. Никогда не промахивается.",
+"ru": "Не может промахнуться.",
 "group": "Enemies/Civilization",
 "where": [
-"Enemies/Civilization/Arena/Centaur/precise_shot.tres:description"
+"Enemies/Civilization/Arena/Centaur/precise_shot.tres:description",
+"Enemies/Civilization/Castle/Wizard/magic_arrow.tres:description",
+"Gods/Zeus/thunder_strike.tres:description"
 ],
 "abil": true
 },
@@ -26975,6 +26977,14 @@
 "Enemies/Civilization/Arena/Centaur/suppressive_fire.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка до следующего хода кентавра. Пока стойка активна, каждый противник в начале своего хода получает урон {atk:60}.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Arena/Centaur/suppressive_fire.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Гладиатор",
@@ -26993,7 +27003,7 @@
 "abil": false
 },
 {
-"ru": "0.8 урона по 2 целям. При крите — 20% периодического урона на 2 хода.",
+"ru": "Бьёт цель и противника позади неё. При критическом ударе цель получает периодический урон 20% своего максимального здоровья на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Gladiator/blade_dance.tres:description"
@@ -27009,7 +27019,7 @@
 "abil": false
 },
 {
-"ru": "0.2 урона. -30% уклонения на 2 хода.",
+"ru": "Цель теряет 30 уклонения на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Gladiator/throw_net.tres:description"
@@ -27033,7 +27043,7 @@
 "abil": false
 },
 {
-"ru": "0.8 урона. -10 брони на 3 хода.",
+"ru": "Цель теряет 10 брони на 3 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Hoplite/piercing.tres:description"
@@ -27050,20 +27060,20 @@
 "abil": false
 },
 {
+"ru": "Гоплит получает +20 брони и встаёт в стойку до своего следующего хода. Пока стойка активна, каждый, кто его атакует, получает урон {atk:60}.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Arena/Hoplite/raise_shields.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Бросок копья",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Hoplite/spear_throw.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "1.2 урона по задним позициям.",
-"group": "Enemies/Civilization",
-"where": [
-"Enemies/Civilization/Arena/Hoplite/spear_throw.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Наставник",
@@ -27082,7 +27092,7 @@
 "abil": false
 },
 {
-"ru": "Лечит союзника на 20% HP. Союзник продвигается вперёд на 1.",
+"ru": "Союзник восстанавливает 20% максимального здоровья и продвигается вперёд на 1.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Mentor/back_in_formation.tres:description"
@@ -27098,7 +27108,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Все союзники получают +15 точности на 1 ход.",
+"ru": "Все союзники наставника получают +15 точности на 1 ход.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Mentor/punishment.tres:description"
@@ -27114,7 +27124,7 @@
 "abil": false
 },
 {
-"ru": "Союзник: +20% крита и +10 урона на 3 хода.",
+"ru": "Союзник получает +20 удачи и +10 атаки на 3 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Mentor/teach_lesson.tres:description"
@@ -27139,7 +27149,7 @@
 "abil": false
 },
 {
-"ru": "0.8 урона. Себя вперёд на 2, цель назад на 1. Цель: -2 инициативы и -20 точности на 2 хода.",
+"ru": "Минотавр продвигается вперёд на 2, а цель отлетает назад на 1 и теряет 2 инициативы и 20 точности на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Minotaur/gore.tres:description"
@@ -27155,7 +27165,7 @@
 "abil": false
 },
 {
-"ru": "Союзники: +10 урона на 3 хода. Враги: -10 урона на 3 хода.",
+"ru": "Все союзники минотавра получают +10 атаки на 3 хода, а все противники теряют 10 атаки на 3 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Minotaur/intimidating_roar.tres:description"
@@ -27171,7 +27181,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Цель вперёд на 1. Получает метку провокации.",
+"ru": "Цель продвигается вперёд на 1. Минотавр получает метку провокации на 2 хода: одиночные атаки противников по его союзникам с шансом 50% уходят в него.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Minotaur/pummel.tres:description"
@@ -27195,7 +27205,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Себя назад на 2.",
+"ru": "Новичок отходит назад на 2.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Novice/first_efforts.tres:description"
@@ -27211,7 +27221,7 @@
 "abil": false
 },
 {
-"ru": "Стойка. +30 уклонения, пока активна.",
+"ru": "Новичок получает +30 уклонения и встаёт в стойку до своего следующего хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Arena/Novice/just_learning.tres:description"
@@ -27235,6 +27245,14 @@
 "abil": false
 },
 {
+"ru": "Все противники теряют 20 уклонения на 1 ход. Стражник встаёт в стойку до своего следующего хода.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Castle/Guardsman/halt.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Отлынивать",
 "group": "Enemies/Civilization",
 "where": [
@@ -27243,7 +27261,7 @@
 "abil": false
 },
 {
-"ru": "Восстанавливает 15% HP и получает +15 уклонения на 2 хода.",
+"ru": "Стражник восстанавливает 15% максимального здоровья и получает +15 уклонения на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Guardsman/slack_off.tres:description"
@@ -27259,7 +27277,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Цель теряет 15 атаки на 2 хода и отталкивается на 1.",
+"ru": "Цель теряет 15 атаки на 2 хода и отлетает назад на 1.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Guardsman/stop_messing.tres:description"
@@ -27283,7 +27301,7 @@
 "abil": false
 },
 {
-"ru": "Накладывает на цель метку: периодический урон (40% от урона) на 3 хода. Марка держится 2 раунда.",
+"ru": "Цель получает периодический урон {atk:40} на 3 хода. На её позиции 2 хода остаётся метка: каждый, кто на ней окажется, получает тот же периодический урон.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Inquisitor/auto_da_fe.tres:description"
@@ -27299,7 +27317,7 @@
 "abil": false
 },
 {
-"ru": "Снимает все отрицательные эффекты с союзника. Восстанавливает 5% HP за каждый снятый дебафф.",
+"ru": "Снимает с союзника все дебаффы и лечит его на 5% максимального здоровья за каждый снятый дебафф.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Inquisitor/confession.tres:description"
@@ -27315,7 +27333,7 @@
 "abil": false
 },
 {
-"ru": "0.8 урона. +0.5 урона за каждого погибшего союзника с начала боя.",
+"ru": "При попадании наносит дополнительный урон {atk:50} за каждого погибшего союзника инквизитора.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Inquisitor/holy_judgment.tres:description"
@@ -27339,7 +27357,7 @@
 "abil": false
 },
 {
-"ru": "Стойка: в начале следующего хода атакует случайного врага, нанося 60% его текущего здоровья.",
+"ru": "Стойка до следующего хода шута. В начале этого хода случайный противник теряет 60% текущего здоровья.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Jester/deadly_strike.tres:description"
@@ -27355,7 +27373,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Цель получает периодический урон (20% от урона) на 5 ходов.",
+"ru": "При попадании цель получает периодический урон {atk:20} на 5 ходов.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Jester/poison_dagger.tres:description"
@@ -27371,7 +27389,7 @@
 "abil": false
 },
 {
-"ru": "Получает +30 точности на 2 хода.",
+"ru": "Шут получает +30 точности на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Jester/sure_hit.tres:description"
@@ -27395,7 +27413,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 50% урона и снимает все баффы с цели. Если снято больше 2 баффов — цель оглушена на 1 ход.",
+"ru": "Снимает с цели все баффы. Если снято больше 2 баффов, цель оглушается на 1 ход.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Knight/banish_evil.tres:description"
@@ -27411,7 +27429,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Если в этом раунде погиб союзник — удар становится критическим.",
+"ru": "Если в этом раунде погиб союзник рыцаря, удар всегда критический.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Knight/brave_strike.tres:description"
@@ -27425,6 +27443,14 @@
 "Enemies/Civilization/Castle/Knight/magic_supremacy.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Рыцарь продвигается вперёд на 1 и встаёт в стойку до своего следующего хода. Пока стойка активна, он получает +15 брони, а заклинания противника стоят на 2 фантазии дороже.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Castle/Knight/magic_supremacy.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Принцесса",
@@ -27443,7 +27469,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Отталкивается назад на 2. При критическом ударе цель оглушается.",
+"ru": "Принцесса отходит назад на 2. При критическом ударе цель оглушается на 1 ход.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Princess/hysteria.tres:description"
@@ -27459,7 +27485,7 @@
 "abil": false
 },
 {
-"ru": "Стойка: накладывает на себя метку провокации и получает +20 уклонения, пока активна.",
+"ru": "Принцесса получает метку провокации и +20 уклонения на 1 ход и встаёт в стойку до своего следующего хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Princess/in_trouble.tres:description"
@@ -27483,6 +27509,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода волшебника. В начале этого хода все остальные бойцы на поле — и противники, и союзники — получают урон {atk:80}.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Castle/Wizard/armageddon.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Кольцо холода",
 "group": "Enemies/Civilization",
 "where": [
@@ -27491,7 +27525,7 @@
 "abil": false
 },
 {
-"ru": "0.2 урона по цели и соседнему юниту. Цели теряют 4 инициативы на 1 ход. 50% шанс оглушения.",
+"ru": "Бьёт цель и противника позади неё. Каждая задетая цель теряет 4 инициативы на 1 ход и с шансом 50% оглушается на 1 ход.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Castle/Wizard/cold_ring.tres:description"
@@ -27505,14 +27539,6 @@
 "Enemies/Civilization/Castle/Wizard/magic_arrow.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "1 урон. Никогда не промахивается.",
-"group": "Enemies/Civilization",
-"where": [
-"Enemies/Civilization/Castle/Wizard/magic_arrow.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Жрец Анубиса",
@@ -27531,7 +27557,7 @@
 "abil": false
 },
 {
-"ru": "Если у союзника <40% HP: восстанавливает 40% HP и даёт +15 к урону и точности на 3 хода.",
+"ru": "Если у союзника меньше 40% здоровья, он восстанавливает 40% максимального здоровья и получает +15 атаки и +15 точности на 3 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Anubis_Priest/death_delay.tres:description"
@@ -27547,7 +27573,7 @@
 "abil": false
 },
 {
-"ru": "0.6 урона, отталкивает цель на 2, 10% периодического урона на 2 хода.",
+"ru": "При попадании цель отлетает назад на 2 и получает периодический урон 10% своего максимального здоровья на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Anubis_Priest/scarab_wave.tres:description"
@@ -27563,10 +27589,14 @@
 "abil": false
 },
 {
-"ru": "0.8 урона, отталкивает цель на 1.",
+"ru": "Цель отлетает назад на 1.",
 "group": "Enemies/Civilization",
 "where": [
-"Enemies/Civilization/Desert/Anubis_Priest/staff_strike.tres:description"
+"Enemies/Civilization/Desert/Anubis_Priest/staff_strike.tres:description",
+"Enemies/Civilization/Desert/Sphinx/crushing_paw.tres:description",
+"Enemies/Sea/Islands/Crab_collector/pinch.tres:description",
+"Enemies/Sky/Mountains/Cyclopes/cyclops_punch.tres:description",
+"Nemesis/Sea/Depths/Kraken/squid_strike.tres:description"
 ],
 "abil": true
 },
@@ -27587,6 +27617,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода скарабея. В начале этого хода он получает +40 уклонения на 1 ход, а случайный противник получает урон {atk:40} и теряет 15 точности на 1 ход.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Desert/Golden_Scarab/bury_in_sand.tres:description"
+],
+"abil": true
+},
+{
 "ru": "На удачу",
 "group": "Enemies/Civilization",
 "where": [
@@ -27595,7 +27633,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники получают +30% крита на 1 ход.",
+"ru": "Все союзники скарабея получают +30 удачи на 1 ход.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Golden_Scarab/good_luck.tres:description"
@@ -27609,15 +27647,6 @@
 "Enemies/Civilization/Desert/Golden_Scarab/scratch.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "1.0 урона.",
-"group": "Enemies/Civilization",
-"where": [
-"Enemies/Civilization/Desert/Golden_Scarab/scratch.tres:description",
-"Enemies/Sea/Depths/Mermaid_Sorceress/ocean_wrath.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Бессмертный",
@@ -27636,12 +27665,28 @@
 "abil": false
 },
 {
+"ru": "Пока щит смерти бессмертного не потрачен, урон больше на 20%.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Desert/Immortal/eastern_blade.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Мой бой не окончен",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Immortal/my_battle_not_over.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка до следующего хода бессмертного. В начале этого хода, если щит смерти уже потрачен, он восстанавливается; если нет — бессмертный получает периодический урон 20 на 2 хода.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Desert/Immortal/my_battle_not_over.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Двигаться вместе с песком",
@@ -27652,7 +27697,7 @@
 "abil": false
 },
 {
-"ru": "0.7 урона, продвигается вперёд на 1 и +20 уклонения на 2 хода.",
+"ru": "Бессмертный продвигается вперёд на 1 и получает +20 уклонения на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Immortal/sand_step.tres:description"
@@ -27677,7 +27722,7 @@
 "abil": false
 },
 {
-"ru": "Проклинает цель: -2 к урону и -2 к броне до конца боя.",
+"ru": "Цель до конца боя теряет 2 атаки и 2 брони. Её позиция остаётся проклятой до конца боя: каждый, кто на ней окажется, тоже получает это проклятие.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Mummy/ancient_curse.tres:description"
@@ -27693,6 +27738,14 @@
 "abil": false
 },
 {
+"ru": "Урон увеличивается на {atk:20} за каждый дебафф на цели.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Desert/Mummy/corrupting_touch.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Аура смерти",
 "group": "Enemies/Civilization",
 "where": [
@@ -27701,7 +27754,7 @@
 "abil": false
 },
 {
-"ru": "0.2 урона по всем врагам и -15% крита на 2 хода.",
+"ru": "Каждый задетый противник теряет 15 удачи на 2 хода.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Mummy/death_aura.tres:description"
@@ -27725,7 +27778,7 @@
 "abil": false
 },
 {
-"ru": "1.4 урона. Применяется, только если может опустить цель ниже 50% HP.",
+"ru": "Жрец применяет его, только если удар может опустить здоровье цели ниже 50%.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Ra_Priest/incineration.tres:description"
@@ -27739,6 +27792,14 @@
 "Enemies/Civilization/Desert/Ra_Priest/sun_glory.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка до следующего хода жреца. В начале этого хода он отходит назад на 2, все его союзники получают +10 уклонения на 2 хода, а урон Пустыни по противникам удваивается.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Desert/Ra_Priest/sun_glory.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Сфинкс",
@@ -27757,14 +27818,6 @@
 "abil": false
 },
 {
-"ru": "1.0 урона, отталкивает цель на 1.",
-"group": "Enemies/Civilization",
-"where": [
-"Enemies/Civilization/Desert/Sphinx/crushing_paw.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Загадка",
 "group": "Enemies/Civilization",
 "where": [
@@ -27773,7 +27826,7 @@
 "abil": false
 },
 {
-"ru": "0.4 урона и загадка: если цель ранит сфинкса или сдвинется — получит 90% урона, сфинкс исцелится на 10%.",
+"ru": "Цель получает загадку на 2 хода: если она ранит сфинкса или сдвинется с места, то получит урон {atk:90}, а сфинкс восстановит 10% здоровья.",
 "group": "Enemies/Civilization",
 "where": [
 "Enemies/Civilization/Desert/Sphinx/riddle.tres:description"
@@ -27787,6 +27840,14 @@
 "Enemies/Civilization/Desert/Sphinx/statue_form.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка до следующего хода сфинкса. В начале этого хода он получает +30 брони на 1 ход и восстанавливает 20% максимального здоровья.",
+"group": "Enemies/Civilization",
+"where": [
+"Enemies/Civilization/Desert/Sphinx/statue_form.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Банши",
@@ -27806,7 +27867,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 20% урона; цель теряет 10 атаки на 2 хода.",
+"ru": "Каждый задетый противник теряет 10 атаки на 2 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Banshee/cry_of_pain.tres:description"
@@ -27822,7 +27883,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; отходит назад на 2 позиции.",
+"ru": "Банши отходит назад на 2.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Banshee/dont_look.tres:description"
@@ -27838,7 +27899,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 50% урона; цель теряет 20 удачи на 2 хода; цель теряет 20 атаки на 2 хода.",
+"ru": "Цель теряет 20 удачи и 20 атаки на 2 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Banshee/doomed_groan.tres:description"
@@ -27854,7 +27915,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона по 2 целям; сам теряет 40 точности на 1 ход.",
+"ru": "Бьёт цель и противника позади неё. Драугр теряет 40 точности на 1 ход.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_Berserk/blind_fury.tres:description"
@@ -27878,7 +27939,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; после удара сам получает урон, равный 5% нанесённого урона.",
+"ru": "После удара драугр сам получает урон, равный 5% нанесённого.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_Berserk/furious_crush.tres:description"
@@ -27894,7 +27955,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона; сам теряет 5% своего максимального здоровья; продвигается вперёд на 1 позицию.",
+"ru": "Драугр продвигается вперёд на 1 и теряет 5% своего максимального здоровья.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_Berserk/mad_rush.tres:description"
@@ -27918,15 +27979,6 @@
 "abil": false
 },
 {
-"ru": "Наносит 200% урона.",
-"group": "Enemies/Dungeon",
-"where": [
-"Enemies/Dungeon/Helheim/Draugr_Juggernaut/Final_blow.tres:description",
-"Enemies/Dungeon/Tunnels/Golem/Smash.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Рассекающий удар",
 "group": "Enemies/Dungeon",
 "where": [
@@ -27935,7 +27987,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; цель теряет 1 брони на 1 ход.",
+"ru": "Цель теряет 10 брони на 1 ход.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_Juggernaut/shredding_cut.tres:description"
@@ -27951,7 +28003,7 @@
 "abil": false
 },
 {
-"ru": "Продвигается вперёд на 1 позицию; получает +20 брони на 3 хода.",
+"ru": "Драугр продвигается вперёд на 1 и получает +20 брони на 3 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_Juggernaut/unstoppable_advance.tres:description"
@@ -27975,15 +28027,6 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона.",
-"group": "Enemies/Dungeon",
-"where": [
-"Enemies/Dungeon/Helheim/Draugr_raider/axe_through.tres:description",
-"Enemies/Dungeon/Tunnels/Dwarf_shield/Hammer_hit.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Калечащий удар",
 "group": "Enemies/Dungeon",
 "where": [
@@ -27992,7 +28035,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона; цель теряет 3 инициативы на 2 хода.",
+"ru": "Цель теряет 3 инициативы на 2 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_raider/crippling_strike.tres:description"
@@ -28008,11 +28051,13 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона по 2 целям.",
+"ru": "Бьёт цель и противника позади неё.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Draugr_raider/double_strike.tres:description",
-"Enemies/Sky/Mountains/Oni_sorcerer/oni_fiery_palms.tres:description"
+"Enemies/Sea/Ships/Sailor_with_barrel/throw_grenade.tres:description",
+"Enemies/Sky/Clouds/Golden_Valkerie/dawn_blade.tres:description",
+"Enemies/Sky/Stars/Gemini/dance_of_two.tres:description"
 ],
 "abil": true
 },
@@ -28025,11 +28070,10 @@
 "abil": false
 },
 {
-"ru": "Наносит 150% урона.",
+"ru": "Индиго бьёт цель, отходит назад на 1 и встаёт в стойку до своего следующего хода. В начале этого хода он ещё раз атакует случайного противника на 2–3 позиции с тем же уроном. Снимает все бонусы «Взять след».",
 "group": "Enemies/Dungeon",
 "where": [
-"Enemies/Dungeon/Helheim/Indigo/hunt.tres:description",
-"Enemies/Sea/Ships/Filibuster/pistol.tres:description"
+"Enemies/Dungeon/Helheim/Indigo/hunt.tres:description"
 ],
 "abil": true
 },
@@ -28050,7 +28094,7 @@
 "abil": false
 },
 {
-"ru": "Получает +10 атаки до конца боя; получает +10 точности до конца боя.",
+"ru": "Индиго получает +10 атаки и +10 точности. Бонусы складываются и держатся, пока Индиго не применит «Охоту» или «Разорвать».",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Indigo/take_trail.tres:description"
@@ -28067,7 +28111,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона; цель теряет 10 брони на 2 хода.",
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 10 брони на 2 хода. Снимает все бонусы «Взять след».",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Indigo/tear.tres:description"
@@ -28083,7 +28127,7 @@
 "abil": false
 },
 {
-"ru": "Накладывает на себя метку провокации на 3 хода; получает +10 брони на 3 хода.",
+"ru": "Йотун получает метку провокации и +10 брони на 3 хода: одиночные атаки противников по его союзникам с шансом 50% уходят в него.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Jotun/immovable_iceberg.tres:description"
@@ -28107,7 +28151,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; получает бонус точности от тумана на 1 ход.",
+"ru": "Если на поле туман, йотун получает +20 точности на 1 ход.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Jotun/jotun_might.tres:description"
@@ -28123,7 +28167,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 40% урона; цель теряет 1 инициативы на 4 хода; цель теряет 10 точности на 4 хода.",
+"ru": "Бьёт цель и ещё 2 противников позади неё. Каждый задетый теряет 1 инициативы и 10 точности на 4 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Helheim/Jotun/winter_breath.tres:description"
@@ -28137,6 +28181,14 @@
 "Enemies/Dungeon/Hell/Cerberus/bite_of_guard.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Бьёт цель и ещё 2 противников позади неё; каждый задетый теряет 5 брони на 2 хода.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Cerberus/bite_of_guard.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Цербер",
@@ -28155,6 +28207,14 @@
 "abil": false
 },
 {
+"ru": "В следующем раунде Цербер действует трижды, но не получает за эти действия величия.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Cerberus/three_headed.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Трое на одного",
 "group": "Enemies/Dungeon",
 "where": [
@@ -28163,12 +28223,28 @@
 "abil": false
 },
 {
+"ru": "Цель теряет 15 величия.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Cerberus/three_on_one.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Сторожевой пес",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Cerberus/watchdog.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка до следующего хода Цербера. Пока стойка активна, каждый противник в начале своего хода получает урон {atk:50}.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Cerberus/watchdog.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Дьявол",
@@ -28187,6 +28263,14 @@
 "abil": false
 },
 {
+"ru": "Стойка, пока её не прервут. Пока стойка активна, противники не могут получать баффы: вместо каждого баффа противник получает урон {atk:15} и теряет 10 величия.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Devil/abandon_hope.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Адская гильотина",
 "group": "Enemies/Dungeon",
 "where": [
@@ -28195,7 +28279,7 @@
 "abil": false
 },
 {
-"ru": "Марка. В начале следующего хода дьявола марка пропадёт: цель получит 1,0 урона и 0,5 уровня забвения.",
+"ru": "Ставит метку на позицию цели. В начале следующего хода дьявола противник на этой позиции получает урон {atk:100} и 0,5 уровня забвения.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Devil/guillotine.tres:description"
@@ -28211,6 +28295,14 @@
 "abil": false
 },
 {
+"ru": "Если у цели не больше 10 величия, урон больше на 80%.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Devil/punishment.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Рывок",
 "group": "Enemies/Dungeon",
 "where": [
@@ -28219,7 +28311,7 @@
 "abil": false
 },
 {
-"ru": "1,4 урона. Продвигается вперёд на 2.",
+"ru": "Гончая продвигается вперёд на 2.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Hellhound/dash.tres:description"
@@ -28243,7 +28335,7 @@
 "abil": false
 },
 {
-"ru": "На 3 хода теряет 20 брони, но получает 20 урона.",
+"ru": "Гончая получает +20 атаки и теряет 20 брони на 3 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Hellhound/no_fear.tres:description"
@@ -28259,7 +28351,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Цель получает периодический урон 0,3 от урона гончей на 3 хода.",
+"ru": "При попадании цель получает периодический урон {atk:30} на 3 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Hellhound/teeth.tres:description"
@@ -28275,7 +28367,7 @@
 "abil": false
 },
 {
-"ru": "0,3 урона. Все противники. Цель теряет 10 величия.",
+"ru": "Все противники теряют 10 величия.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Nightmare/dreams.tres:description"
@@ -28291,7 +28383,7 @@
 "abil": false
 },
 {
-"ru": "0,7 урона. Вперёд 1. Цель +1 (позади).",
+"ru": "Кошмар продвигается вперёд на 1 и бьёт цель и противника позади неё.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Nightmare/hell_assault.tres:description"
@@ -28315,6 +28407,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода кошмара. В начале этого хода он получает щит смерти на 1 ход: следующий смертельный удар его не убьёт.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Nightmare/unforgettable.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Суккуб",
 "group": "Enemies/Dungeon",
 "where": [
@@ -28331,7 +28431,7 @@
 "abil": false
 },
 {
-"ru": "0,2 урона. Цель получает метку провокации на 3 хода.",
+"ru": "При попадании цель получает метку провокации на 3 хода: одиночные атаки по её союзникам с шансом 50% уходят в неё.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Succubus/choose_you.tres:description"
@@ -28347,7 +28447,7 @@
 "abil": false
 },
 {
-"ru": "0,5 урона. Цель теряет 15 уклонения и 15 атаки на 4 хода.",
+"ru": "При попадании цель теряет 15 уклонения и 15 атаки на 4 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Succubus/kiss.tres:description"
@@ -28361,6 +28461,15 @@
 "Enemies/Dungeon/Hell/Succubus/whip.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Урон увеличивается на 10% за каждый дебафф на цели.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Hell/Succubus/whip.tres:description",
+"Gods/Hades/Ash_to_ash.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Страдающая душа",
@@ -28379,7 +28488,7 @@
 "abil": false
 },
 {
-"ru": "Все враги получают 1 уровень забвения.",
+"ru": "Все противники получают 1 уровень забвения.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Tormented_soul/hear_cry.tres:description"
@@ -28395,7 +28504,7 @@
 "abil": false
 },
 {
-"ru": "Вперёд 1. Восстанавливает 15% здоровья.",
+"ru": "Душа продвигается вперёд на 1 и восстанавливает 15% максимального здоровья.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Tormented_soul/one_path.tres:description"
@@ -28419,7 +28528,7 @@
 "abil": false
 },
 {
-"ru": "0,4 урона. Доп. цель позади. Накладывает периодический урон 0,1 на 4 хода. Обе цели вперёд 1.",
+"ru": "Бьёт цель и противника позади неё. Каждый, по кому удар попал, получает периодический урон {atk:10} на 4 хода и притягивается вперёд на 1.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Tormentor/chains.tres:description"
@@ -28435,7 +28544,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники получают +3 атаки и +3 удачи за каждый дебафф на команде противников.",
+"ru": "Все союзники мучителя получают на 1 ход +3 атаки и +3 удачи за каждый дебафф и каждый периодический урон на противниках.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Tormentor/symphony.tres:description"
@@ -28451,7 +28560,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Цель теряет 10 брони на 2 хода. Накладывает периодический урон 0,3 на 2 хода. Цель вперёд 1.",
+"ru": "При попадании цель теряет 10 брони на 2 хода, получает периодический урон {atk:30} на 2 хода и притягивается вперёд на 1.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Hell/Tormentor/trident.tres:description"
@@ -28483,7 +28592,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона себе; притягивается вперёд на 1 позицию; получает +20 брони на 2 хода.",
+"ru": "Гном продвигается вперёд на 1 и получает +20 брони на 2 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Dwarf_shield/shields_up.tres:description"
@@ -28507,7 +28616,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 30% урона; цель +2; накладывает периодический урон 0,15 от урона на 2 хода; отходит назад на 1 позицию.",
+"ru": "Бьёт цель и ещё 2 противников позади неё. При попадании каждый получает периодический урон {atk:15} на 2 хода. Кузнец отходит назад на 1.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Dwarf_smith/forge_flame.tres:description"
@@ -28523,12 +28632,28 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода кузнеца. В начале этого хода он получает жетон ковки. Каждый жетон удваивает бонус «Улучшить снаряжение»; жетоны не расходуются.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Tunnels/Dwarf_smith/smith.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Улучшить снаряжение",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Dwarf_smith/upgrade.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Союзник получает +5 брони и +5 атаки на 2 хода; каждый жетон ковки удваивает бонус (+10, +20, +40…). Сам кузнец получает +5 брони на 2 хода.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Tunnels/Dwarf_smith/upgrade.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Сокрушение",
@@ -28547,7 +28672,7 @@
 "abil": false
 },
 {
-"ru": "Притягивается вперёд на 1 позицию.",
+"ru": "Голем продвигается вперёд на 1. В конце этого хода его пассивный рост срабатывает дважды.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Golem/forward.tres:description"
@@ -28571,7 +28696,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; цель теряет 7 брони на 4 хода.",
+"ru": "Цель теряет 7 брони на 4 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Kobold/Pike_strike.tres:description"
@@ -28587,7 +28712,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники получают +4 инициативы на 1 ход; все союзники получают +20 удачи на 1 ход.",
+"ru": "Все союзники кобольда получают +4 инициативы и +20 удачи на 1 ход.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Kobold/dig_tunnels.tres:description"
@@ -28611,7 +28736,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона; цель теряет 15 точности на 2 хода; цель теряет 15 уклонения на 2 хода.",
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 15 точности и 15 уклонения на 2 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Stone_giant_shaman/earthquake.tres:description"
@@ -28627,7 +28752,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона; отталкивает цель назад на 1 позицию; получает +15 брони на 1 ход.",
+"ru": "Цель отлетает назад на 1. Шаман получает +15 брони на 1 ход.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Stone_giant_shaman/stone_fist.tres:description"
@@ -28651,7 +28776,7 @@
 "abil": false
 },
 {
-"ru": "Призывает Валуна на свободную позицию (провоцирует, не наносит урона).",
+"ru": "Призывает на свободную позицию Валуна с постоянной меткой провокации: одиночные атаки по союзникам шамана с шансом 50% уходят в Валуна. Валун не атакует.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Stone_giant_shaman/stone_wall.tres:description"
@@ -28667,6 +28792,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода великана. В начале этого хода все противники получают урон {atk:70} и до конца боя теряют 10 брони.",
+"group": "Enemies/Dungeon",
+"where": [
+"Enemies/Dungeon/Tunnels/Stone_giant_warrior/fall_the_ceiling.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Удар колонной",
 "group": "Enemies/Dungeon",
 "where": [
@@ -28675,7 +28808,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 200% урона; цель теряет 30 точности на 2 хода.",
+"ru": "Цель теряет 30 точности на 2 хода.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Stone_giant_warrior/pillar_strike.tres:description"
@@ -28691,7 +28824,7 @@
 "abil": false
 },
 {
-"ru": "Притягивается вперёд на 1 позицию; восстанавливает 10% максимального здоровья.",
+"ru": "Великан продвигается вперёд на 1 и восстанавливает 10% максимального здоровья.",
 "group": "Enemies/Dungeon",
 "where": [
 "Enemies/Dungeon/Tunnels/Stone_giant_warrior/power_from_earth.tres:description"
@@ -28724,7 +28857,7 @@
 "abil": false
 },
 {
-"ru": "0,8 урона. Цель притягивается вперёд на 1. Теряет 3 инициативы на 2 хода.",
+"ru": "Цель притягивается вперёд на 1 и теряет 3 инициативы на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Alraune/entangle.tres:description"
@@ -28740,7 +28873,7 @@
 "abil": false
 },
 {
-"ru": "1,0 урона. Восстанавливает здоровье, равное 30%% от нанесённого урона.",
+"ru": "При попадании альрауне восстанавливает здоровье: {atk:30}.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Alraune/life_drain.tres:description"
@@ -28764,7 +28897,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники получают +15 брони на 2 хода.",
+"ru": "Все союзники друида получают +15 брони на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Druid/hide_in_grass.tres:description"
@@ -28780,7 +28913,7 @@
 "abil": false
 },
 {
-"ru": "1,0 урона. Увеличивает длительность всех дебаффов на цели на 1.",
+"ru": "При попадании все дебаффы на цели длятся на 1 ход дольше (кроме оглушения).",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Druid/natures_wrath.tres:description"
@@ -28796,7 +28929,7 @@
 "abil": false
 },
 {
-"ru": "Союзник на выбранной позиции получает +4 урона до конца боя.",
+"ru": "Союзник на выбранной позиции получает +4 атаки до конца боя.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Druid/stimulate_growth.tres:description"
@@ -28820,7 +28953,7 @@
 "abil": false
 },
 {
-"ru": "На себя. +15 уклонения и +15 удачи на 3 хода. Продвигается вперёд на 1.",
+"ru": "Фея продвигается вперёд на 1 и получает +15 уклонения и +15 удачи на 3 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Flower_fairy/flutter.tres:description"
@@ -28836,7 +28969,7 @@
 "abil": false
 },
 {
-"ru": "0,8 урона. Цель теряет 20 уклонения на 3 хода.",
+"ru": "Цель теряет 20 уклонения на 3 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Flower_fairy/sleeping_pollen.tres:description"
@@ -28852,7 +28985,7 @@
 "abil": false
 },
 {
-"ru": "Все противники получают 5%% регенерации и периодический урон (15%% от урона феи) на 2 хода.",
+"ru": "Все противники на 2 хода получают регенерацию 5% здоровья и периодический урон {atk:15}.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Flower_fairy/unstoppable_bloom.tres:description"
@@ -28866,6 +28999,14 @@
 "Enemies/Forest/Garden/Satyr/charming_song.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка, пока её не прервут. Пока стойка активна, в начале каждого раунда все противники до конца боя теряют 4 атаки; потери накапливаются.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Garden/Satyr/charming_song.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Сатир",
@@ -28884,7 +29025,7 @@
 "abil": false
 },
 {
-"ru": "0,2 урона. Цель придвигается на 1. Получает периодический урон (0,2 от урона феи) на 3 хода.",
+"ru": "Цель притягивается вперёд на 1. При попадании она получает периодический урон {atk:20} на 3 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Thorn_fairy/itching_powder.tres:description"
@@ -28900,7 +29041,7 @@
 "abil": false
 },
 {
-"ru": "0,8 урона. Себя вперёд на 1. Цель теряет 50 точности на 1 ход.",
+"ru": "Фея продвигается вперёд на 1. Цель теряет 50 точности на 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Thorn_fairy/playful_trick.tres:description"
@@ -28916,7 +29057,7 @@
 "abil": false
 },
 {
-"ru": "Марка на позицию союзника (3 хода). Когда союзника под маркой атакуют, атакующий получает 30%% урона феи шипов.",
+"ru": "Ставит колючую метку на союзника на 3 хода. Каждый, кто атакует союзника под меткой, получает урон {atk:30}.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Thorn_fairy/thorn_bush.tres:description"
@@ -28940,7 +29081,7 @@
 "abil": false
 },
 {
-"ru": "1,0 урона +15%% за каждый дебафф на цели. Снимает с цели все дебаффы.",
+"ru": "При попадании наносит дополнительный чистый урон {atk:15} за каждый дебафф на цели, затем снимает с цели все дебаффы.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Unicorn/cleansing_horn.tres:description"
@@ -28954,6 +29095,14 @@
 "Enemies/Forest/Garden/Unicorn/graceful_posture.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка, пока её не прервут. Пока стойка активна, единорог получает +20 брони и +20 уклонения.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Garden/Unicorn/graceful_posture.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Единорог",
@@ -28972,7 +29121,7 @@
 "abil": false
 },
 {
-"ru": "Потерять 10%% здоровья, чтобы полностью восстановить здоровье союзника.",
+"ru": "Единорог теряет 10% максимального здоровья, а союзник полностью восстанавливает здоровье.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Garden/Unicorn/unicorn_blood.tres:description"
@@ -28996,7 +29145,7 @@
 "abil": false
 },
 {
-"ru": "0,6 урона. Цель + 1 позади. На 1 ход меняет базовое значение удачи цели на случайное от 0 до 10.",
+"ru": "Бьёт цель и противника позади неё. При попадании удача цели на 1 ход становится случайной — от 0 до 10%. Если перед этим было применено «Проклятие отчаяния», цель также получает периодический урон {atk:40} на 5 ходов.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Asura/chaos_strike.tres:description"
@@ -29012,7 +29161,7 @@
 "abil": false
 },
 {
-"ru": "Следующая способность «Удар хаоса» наложит 0,4 периодического урона на 5 ходов. Можно наложить на себя несколько раз.",
+"ru": "Следующий «Удар хаоса» наложит на цель периодический урон {atk:40} на 5 ходов. Проклятие можно накопить несколько раз — по одному на каждый следующий удар.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Asura/curse.tres:description"
@@ -29028,7 +29177,7 @@
 "abil": false
 },
 {
-"ru": "0,15 урона. Марка длится 3 хода. Цель в ней получает минус 20 удачи.",
+"ru": "Ставит метку чёрной полосы на позицию цели на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — теряет 20 удачи до конца действия метки.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Asura/streak.tres:description"
@@ -29052,7 +29201,7 @@
 "abil": false
 },
 {
-"ru": "0,3 урона. Цель + 2 позади. Цели получают периодический урон 0,2 и теряют 10 брони на 2 хода.",
+"ru": "Бьёт цель и ещё 2 противников позади неё. Каждый, по кому удар попал, получает периодический урон {atk:20} и теряет 10 брони на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Coatl/acid_breath.tres:description"
@@ -29068,7 +29217,7 @@
 "abil": false
 },
 {
-"ru": "Вперёд 1. Получает метку невинности на 3 хода.",
+"ru": "Коатль продвигается вперёд на 1 и получает метку невинности на 3 хода: атака по нему может уйти в случайного его союзника.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Coatl/winds.tres:description"
@@ -29084,7 +29233,7 @@
 "abil": false
 },
 {
-"ru": "0,5 урона. Назад 3.",
+"ru": "Коатль отходит назад на 3.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Coatl/wings.tres:description"
@@ -29116,7 +29265,7 @@
 "abil": false
 },
 {
-"ru": "Союзник получает 14 атаки и 14 удачи на 1 ход.",
+"ru": "Союзник получает +14 атаки и +14 удачи на 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Naga_Monk/guidance.tres:description"
@@ -29132,7 +29281,7 @@
 "abil": false
 },
 {
-"ru": "Все противники теряют 12 точности и 5 уклонения.",
+"ru": "Все противники теряют 12 точности и 5 уклонения на 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Naga_Monk/karma_punish.tres:description"
@@ -29148,6 +29297,14 @@
 "abil": false
 },
 {
+"ru": "Стойка, пока её не прервут. Пока стойка активна, каждый союзник, получающий бафф, получает ещё +7 удачи на 1 ход и лечится на 7% максимального здоровья.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Jungle/Naga_Monk/universe.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Бросок кобры",
 "group": "Enemies/Forest",
 "where": [
@@ -29156,7 +29313,7 @@
 "abil": false
 },
 {
-"ru": "0,8 урона. Вперёд 1. Цель получает периодический урон 0,3 на 2 хода.",
+"ru": "Нага продвигается вперёд на 1. При попадании цель получает периодический урон {atk:30} на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Naga_warrior/cobra_throw.tres:description"
@@ -29172,7 +29329,7 @@
 "abil": false
 },
 {
-"ru": "Назад 2. Получает 15 точности на 3 хода.",
+"ru": "Нага отходит назад на 2 и получает +15 точности на 3 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Naga_warrior/jungle_dance.tres:description"
@@ -29196,6 +29353,15 @@
 "abil": false
 },
 {
+"ru": "При критическом ударе цель оглушается на 1 ход.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Jungle/Naga_warrior/tail_strike.tres:description",
+"Enemies/Forest/Marsh/Troll/dat_v_zhban.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Дисгармония",
 "group": "Enemies/Forest",
 "where": [
@@ -29204,7 +29370,7 @@
 "abil": false
 },
 {
-"ru": "Стойка. Противники теряют 10 удачи и 10 точности, пока активна.",
+"ru": "Стойка, пока её не прервут. Пока стойка активна, в начале каждого раунда все противники теряют 10 удачи и 10 точности на 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Rakshasa/disharmony.tres:description"
@@ -29228,7 +29394,7 @@
 "abil": false
 },
 {
-"ru": "0,6 урона. Цель теряет 15 уклонения и 2 инициативы на 3 хода.",
+"ru": "Цель теряет 15 уклонения и 2 инициативы на 3 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Rakshasa/sweep.tres:description"
@@ -29242,6 +29408,14 @@
 "Enemies/Forest/Jungle/Rakshasa/vicious_strike.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Если удача цели ниже 10%, урон становится чистым.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Jungle/Rakshasa/vicious_strike.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Сару",
@@ -29260,7 +29434,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Вперёд 2.",
+"ru": "Обезьяна продвигается вперёд на 2.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Saru/leap.tres:description"
@@ -29276,7 +29450,7 @@
 "abil": false
 },
 {
-"ru": "0,2 урона. Назад 2. Получает 15 уклонения на 2 хода и 20 удачи на 1 ход.",
+"ru": "Обезьяна отходит назад на 2 и получает +15 уклонения на 2 хода и +20 удачи на 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Saru/play.tres:description"
@@ -29292,7 +29466,7 @@
 "abil": false
 },
 {
-"ru": "0,7 урона. Цель теряет все баффы, стойки сбиваются.",
+"ru": "При попадании снимает с цели все баффы и сбивает её стойку.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Jungle/Saru/tricks.tres:description"
@@ -29308,7 +29482,7 @@
 "abil": false
 },
 {
-"ru": "Кикимора швыряет грязь во всех противников. Все теряют 10 уклонения.",
+"ru": "Каждый задетый противник теряет 10 уклонения на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Kikimora/bolotnaya_gryaz.tres:description"
@@ -29324,7 +29498,7 @@
 "abil": false
 },
 {
-"ru": "Цель получает 0.5 периодического урона на 2 хода.",
+"ru": "Бьёт цель и противника позади неё. Каждый задетый получает периодический урон 9 на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Kikimora/gryaznye_kogti.tres:description"
@@ -29348,6 +29522,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода кикиморы. Пока стойка активна, каждый раз, когда она получает урон, все противники получают урон {atk:20}.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Marsh/Kikimora/neotsenennaya_krasota.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Леший",
 "group": "Enemies/Forest",
 "where": [
@@ -29364,7 +29546,7 @@
 "abil": false
 },
 {
-"ru": "Цель не может передвигаться на 1 ход.",
+"ru": "Цель не может перемещаться 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Leshy/ni_shagu.tres:description"
@@ -29380,7 +29562,7 @@
 "abil": false
 },
 {
-"ru": "Тянет цель вперёд на 2 позиции.",
+"ru": "Цель притягивается вперёд на 2.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Leshy/ty_prinadlezhish_lesu.tres:description"
@@ -29412,7 +29594,7 @@
 "abil": false
 },
 {
-"ru": "Снижает броню цели на 20 на 2 хода.",
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 20 брони на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Oboroten/drat.tres:description"
@@ -29450,6 +29632,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода оборотня. Первый противник, начавший свой ход, пока стойка активна, получает урон {atk:150}; после этого стойка заканчивается.",
+"group": "Enemies/Forest",
+"where": [
+"Enemies/Forest/Marsh/Oboroten/zasada.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Звериные повадки",
 "group": "Enemies/Forest",
 "where": [
@@ -29458,7 +29648,7 @@
 "abil": false
 },
 {
-"ru": "Оборотень получает 10% регенерации и +15 точности на 3 хода.",
+"ru": "Оборотень получает регенерацию 7% здоровья и +15 точности на 3 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Oboroten/zverinye_povadki.tres:description"
@@ -29472,14 +29662,6 @@
 "Enemies/Forest/Marsh/Troll/dat_v_zhban.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "Удар по голове. В случае крита оглушает цель на 1 ход.",
-"group": "Enemies/Forest",
-"where": [
-"Enemies/Forest/Marsh/Troll/dat_v_zhban.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Тролль",
@@ -29498,7 +29680,7 @@
 "abil": false
 },
 {
-"ru": "Тролль получает 15% регенерации на 5 ходов.",
+"ru": "Тролль получает регенерацию 15% здоровья на 5 ходов.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Troll/trolli_ne_umirayut.tres:description"
@@ -29514,7 +29696,7 @@
 "abil": false
 },
 {
-"ru": "Утопленница скользит вперёд, получая +3 к инициативе.",
+"ru": "Утопленница продвигается вперёд на 1 и получает +3 инициативы на 2 хода.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Utoplennitsa/sredi_vod.tres:description"
@@ -29538,7 +29720,7 @@
 "abil": false
 },
 {
-"ru": "Утопленница тащит цель на дно. Продлевает эффект локации на 1 ход.",
+"ru": "Когда цель уйдёт с позиции 1, эффект Топи продержится на ней ещё 1 ход.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Utoplennitsa/vnis.tres:description"
@@ -29554,7 +29736,7 @@
 "abil": false
 },
 {
-"ru": "Марка висит 2 хода. Копирует эффект локации на отмеченную цель. Нельзя выбрать позицию 1.",
+"ru": "Ставит метку на позицию цели на 2 хода. Если бой идёт на Топи, противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает эффект Топи на 1 ход: -1 инициативы, -5 брони, -5 уклонения.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Vodyanoy/bolotnoe_tsarstvo.tres:description"
@@ -29570,7 +29752,7 @@
 "abil": false
 },
 {
-"ru": "Цель получает +10 к случайной характеристике и -10 ко всем остальным (включая здоровье).",
+"ru": "Цель до конца боя получает +10 к случайной характеристике, но на 1 ход теряет по 10 атаки, брони, точности, уклонения и инициативы.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Vodyanoy/dary_vodyanogo.tres:description"
@@ -29586,7 +29768,7 @@
 "abil": false
 },
 {
-"ru": "Отодвигается назад на 2 позиции и восстанавливает 30% здоровья.",
+"ru": "Водяной отходит назад на 2 и восстанавливает 30% максимального здоровья.",
 "group": "Enemies/Forest",
 "where": [
 "Enemies/Forest/Marsh/Vodyanoy/vnutri_menya_voditsa.tres:description"
@@ -29618,7 +29800,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Себя вперёд на 1. Метка челюсти на 1 ход: в начале следующего хода повторная атака на 100% урона.",
+"ru": "Угорь продвигается вперёд на 1. При попадании он вцепляется в цель: в начале следующего хода угря она получает ещё урон {atk:100}.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Eel/double_bite.tres:description"
@@ -29626,7 +29808,7 @@
 "abil": true
 },
 {
-"ru": "0.8 урона. Цель вперёд на 1. Сбивает стойки. Если у цели не было стойки — оглушает цель.",
+"ru": "Цель продвигается вперёд на 1. При попадании сбивает стойку цели, а если стойки не было — оглушает её на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Eel/entangle.tres:description"
@@ -29658,6 +29840,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода русалки. В начале этого хода все её союзники получают +20 атаки на 1 ход.",
+"group": "Enemies/Sea",
+"where": [
+"Enemies/Sea/Depths/Mermaid_Sorceress/sea_power.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Вместе с волной",
 "group": "Enemies/Sea",
 "where": [
@@ -29666,7 +29856,7 @@
 "abil": false
 },
 {
-"ru": "Цель (союзник) вперёд на 1. Цель получает регенерацию 5% на 3 хода.",
+"ru": "Союзник продвигается вперёд на 1 и получает регенерацию 5% здоровья на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Mermaid_Sorceress/wave_together.tres:description"
@@ -29690,7 +29880,7 @@
 "abil": false
 },
 {
-"ru": "0.3 урона. Цель вперёд на 1, цель теряет 30 уклонения на 2 хода.",
+"ru": "Цель продвигается вперёд на 1 и теряет 30 уклонения на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Merman_Warrior/catch_in_net.tres:description"
@@ -29706,7 +29896,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Вперед на 1.",
+"ru": "Русал продвигается вперёд на 1.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Merman_Warrior/pierce_with_trident.tres:description"
@@ -29730,7 +29920,7 @@
 "abil": false
 },
 {
-"ru": "1.3 урона. Если на цели был периодический урон, он отменяется, а Нанауэ восстанавливает 30% здоровья.",
+"ru": "Если на цели есть периодический урон, удар снимает его, а Нанауэ восстанавливает 30% максимального здоровья.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Nanahue/devour.tres:description"
@@ -29746,7 +29936,7 @@
 "abil": false
 },
 {
-"ru": "0.5 урона. Накладывает 0.5 периодического урона на 2 хода.",
+"ru": "При попадании цель получает периодический урон {atk:50} на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Nanahue/flesh_tear.tres:description"
@@ -29762,7 +29952,7 @@
 "abil": false
 },
 {
-"ru": "Вперёд на 2. На 1 ход получает +30 точности и +30 удачи (крит).",
+"ru": "Нанауэ продвигается вперёд на 2 и получает +30 точности и +30 удачи на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Nanahue/smell_blood.tres:description"
@@ -29786,7 +29976,7 @@
 "abil": false
 },
 {
-"ru": "Марка на позицию врага, висит 2 хода и накладывает периодический урон 0.3 на 5 ходов.",
+"ru": "При попадании цель получает периодический урон {atk:30} на 5 ходов. На её позиции 2 хода остаётся метка: каждый, кто на ней окажется, получает тот же периодический урон.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Sea_Witch/abyssal_curse.tres:description"
@@ -29802,7 +29992,7 @@
 "abil": false
 },
 {
-"ru": "Противник получает +3 инициативы на 2 хода, но не может использовать ультимативную способность 1 ход.",
+"ru": "Противник получает +3 инициативы на 2 хода, но 1 ход не может применять ультимативную способность.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Sea_Witch/dark_deal.tres:description"
@@ -29818,7 +30008,7 @@
 "abil": false
 },
 {
-"ru": "Враги меняются позициями: 1 и 4, 2 и 3. Считается как 4 перемещения для локации.",
+"ru": "Порядок противников меняется на обратный: 1 и 4, 2 и 3. Для эффектов локации это считается четырьмя перемещениями.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Sea_Witch/whirlpool.tres:description"
@@ -29842,7 +30032,7 @@
 "abil": false
 },
 {
-"ru": "Себя вперёд на 2. +4 инициативы на 1 ход.",
+"ru": "Тритон продвигается вперёд на 2 и получает +4 инициативы на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Triton/forward_only.tres:description"
@@ -29858,7 +30048,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Цель назад на 3.",
+"ru": "Цель отлетает назад на 3.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Triton/hoof_strike.tres:description"
@@ -29874,7 +30064,7 @@
 "abil": false
 },
 {
-"ru": "+20 брони и +20 атаки на 3 хода.",
+"ru": "Тритон получает +20 брони и +20 атаки на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Depths/Triton/sea_cavalry.tres:description"
@@ -29890,7 +30080,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Сбивает стойки. Цель отталкивается назад на 1.",
+"ru": "Сбивает стойку цели. Цель отлетает назад на 1.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Cappa_shaman/angry_waves.tres:description"
@@ -29914,7 +30104,7 @@
 "abil": false
 },
 {
-"ru": "Все враги: -8 атаки и -8 уклонения на 3 хода.",
+"ru": "Все противники теряют 8 атаки и 8 уклонения на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Cappa_shaman/ebb.tres:description"
@@ -29930,7 +30120,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники: +8 атаки и +3 инициативы на 3 хода.",
+"ru": "Все союзники шамана получают +8 атаки и +3 инициативы на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Cappa_shaman/flow.tres:description"
@@ -29946,7 +30136,7 @@
 "abil": false
 },
 {
-"ru": "Накладывает периодический урон (15) до конца боя.",
+"ru": "Цель до конца боя получает периодический урон 15.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Cappa_warrior/Ancient_poison.tres:description"
@@ -29962,7 +30152,7 @@
 "abil": false
 },
 {
-"ru": "Продвигается вперёд на 1 линию. Теряет 2 инициативы на 2 хода.",
+"ru": "Каппа продвигается вперёд на 1 и теряет 2 инициативы на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Cappa_warrior/Slow_movement.tres:description"
@@ -29976,6 +30166,14 @@
 "Enemies/Sea/Islands/Cappa_warrior/Spear_strike.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "После попадания весь периодический урон на цели сразу срабатывает ещё раз; его длительность не уменьшается.",
+"group": "Enemies/Sea",
+"where": [
+"Enemies/Sea/Islands/Cappa_warrior/Spear_strike.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Воин каппа",
@@ -30002,14 +30200,6 @@
 "abil": false
 },
 {
-"ru": "0.6 урона. Цель отталкивается назад на 1.",
-"group": "Enemies/Sea",
-"where": [
-"Enemies/Sea/Islands/Crab_collector/pinch.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Искать сокровища",
 "group": "Enemies/Sea",
 "where": [
@@ -30018,7 +30208,7 @@
 "abil": false
 },
 {
-"ru": "Получает +5 к случайной характеристике до конца боя.",
+"ru": "Краб до конца боя получает +5 к случайной характеристике.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Crab_collector/search_treasure.tres:description"
@@ -30034,7 +30224,7 @@
 "abil": false
 },
 {
-"ru": "0.4 урона. Снимает с цели все баффы и переносит их на себя (без изменения длительности).",
+"ru": "Забирает с цели все баффы и переносит их на краба с той же длительностью.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Crab_collector/steal.tres:description"
@@ -30048,6 +30238,14 @@
 "Enemies/Sea/Islands/Kirin/heaven_descent.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Урон увеличивается на 10% за каждый бафф на цели, затем удар снимает с неё все баффы.",
+"group": "Enemies/Sea",
+"where": [
+"Enemies/Sea/Islands/Kirin/heaven_descent.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Кирин",
@@ -30066,7 +30264,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Сам получает +10 удачи на 3 хода.",
+"ru": "Кирин получает +10 удачи на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Kirin/kirin_bite.tres:description"
@@ -30082,7 +30280,7 @@
 "abil": false
 },
 {
-"ru": "Стойка. В начале следующего хода +1 инициатива навсегда.",
+"ru": "Стойка до следующего хода кирина. Пока стойка активна, после каждой атаки по нему он получает +3 уклонения на 1 ход за каждую единицу разницы инициативы с атакующим. В начале следующего хода кирин получает +1 инициативы до конца боя.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Kirin/lightning_fast.tres:description"
@@ -30098,7 +30296,7 @@
 "abil": false
 },
 {
-"ru": "1.2 урона. Себя вперёд на 2. Цель назад на 2. +15 удачи на 3 хода.",
+"ru": "Кабан продвигается вперёд на 2, цель отлетает назад на 2. Кабан получает +15 удачи на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Lava_boar/charge.tres:description"
@@ -30122,7 +30320,7 @@
 "abil": false
 },
 {
-"ru": "1.0 урона. Сбивает стойки. Если атака критическая — цель получает стан.",
+"ru": "Сбивает стойку цели. При критическом ударе цель оглушается на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Lava_boar/tusk_lift.tres:description"
@@ -30138,6 +30336,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода кабана. В начале этого хода он восстанавливает 10% максимального здоровья, а ответный урон его пассивки до конца боя растёт на 5%.",
+"group": "Enemies/Sea",
+"where": [
+"Enemies/Sea/Islands/Lava_boar/warm_heart.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Проклятый взгляд",
 "group": "Enemies/Sea",
 "where": [
@@ -30146,7 +30352,7 @@
 "abil": false
 },
 {
-"ru": "0.5 урона. Цель теряет 3 инициативы на 2 хода. При суммарном дебаффе инициативы -5 цель получает стан.",
+"ru": "Цель теряет 3 инициативы на 2 хода. Если суммарный штраф инициативы на цели достигает -5, она оглушается на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Medusa/cursed_gaze.tres:description"
@@ -30170,7 +30376,7 @@
 "abil": false
 },
 {
-"ru": "0.3 урона. Цель получает периодический урон (30) на 4 хода.",
+"ru": "Цель получает периодический урон 30 на 4 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Islands/Medusa/snake_bite.tres:description"
@@ -30186,7 +30392,7 @@
 "abil": false
 },
 {
-"ru": "Получает +50 точности на 2 хода.",
+"ru": "Пушка получает +50 точности на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Cannon/aim.tres:description"
@@ -30210,7 +30416,7 @@
 "abil": false
 },
 {
-"ru": "Отходит назад на 2 позиции; получает +20 брони на 2 хода.",
+"ru": "Пушка откатывается назад на 2 и получает +20 брони на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Cannon/charge.tres:description"
@@ -30226,11 +30432,11 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; отталкивает цель назад на 1 позицию.",
+"ru": "Бьёт цель и ещё 2 противников позади неё; каждый задетый отлетает назад на 1.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Cannon/fire.tres:description",
-"Enemies/Sky/Mountains/Cyclopes/cyclops_punch.tres:description"
+"Enemies/Sky/Stars/Aquarius/endless_flow.tres:description"
 ],
 "abil": true
 },
@@ -30251,7 +30457,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 150% урона; сам теряет 10 точности на 1 ход; получает +15 удачи на 1 ход.",
+"ru": "Капитан теряет 10 точности, но получает +15 удачи на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Captain/drunk_shot.tres:description"
@@ -30267,7 +30473,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона; притягивает цель вперёд на 1 позицию; цель теряет 15 точности на 2 хода.",
+"ru": "Цель притягивается вперёд на 1 и теряет 15 точности на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Captain/hook_strike.tres:description"
@@ -30283,7 +30489,7 @@
 "abil": false
 },
 {
-"ru": "Снимает штрафы точности; все союзники получают +15 точности на 1 ход.",
+"ru": "Снимает с союзников штрафы точности. Все союзники капитана получают +15 точности на 1 ход.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Captain/motivation.tres:description"
@@ -30299,7 +30505,7 @@
 "abil": false
 },
 {
-"ru": "Ставит метку на 5 ходов.: при срабатывании наносит 40% урона.",
+"ru": "Ставит метку попугая на позицию цели на 5 ходов. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:40}.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Captain/parrot_torture.tres:description"
@@ -30323,7 +30529,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона.",
+"ru": "Стойка до следующего хода флибустьера. В начале этого хода он делает 2 выстрела по случайным противникам; выстрелы не промахиваются.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Filibuster/i_know_what_im_doing.tres:description"
@@ -30347,7 +30553,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона; получает +15 удачи на 2 хода; продвигается вперёд на 1 позицию.",
+"ru": "Флибустьер продвигается вперёд на 1 и получает +15 удачи на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Filibuster/sea_fervor.tres:description"
@@ -30363,7 +30569,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона; притягивает цель вперёд на 2 позиции; продвигается вперёд на 1 позицию; накладывает периодический урон 30 на 2 хода.",
+"ru": "Цель притягивается вперёд на 2 и получает периодический урон 30 на 2 хода. Матрос продвигается вперёд на 1.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Sailor/harpoon.tres:description"
@@ -30379,7 +30585,7 @@
 "abil": false
 },
 {
-"ru": "Продвигается вперёд на 2 позиции; получает +30 точности на 3 хода.",
+"ru": "Матрос продвигается вперёд на 2 и получает +30 точности на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Sailor/lets_go.tres:description"
@@ -30395,7 +30601,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона. При промахе получает 15 уклонения на 2 хода.",
+"ru": "При промахе матрос получает +15 уклонения на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Sailor/nasty_blade.tres:description"
@@ -30419,6 +30625,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода матроса. В начале этого хода он бросает 4 бомбы по случайным противникам.",
+"group": "Enemies/Sea",
+"where": [
+"Enemies/Sea/Ships/Sailor_with_barrel/bombardment.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Матрос с бомбой",
 "group": "Enemies/Sea",
 "where": [
@@ -30435,7 +30649,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 130% урона; сам теряет 100% своего максимального здоровья.",
+"ru": "Матрос взрывается: все противники получают чистый урон, а сам он теряет всё здоровье.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Sailor_with_barrel/self_destruct.tres:description"
@@ -30451,15 +30665,6 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона по 2 целям.",
-"group": "Enemies/Sea",
-"where": [
-"Enemies/Sea/Ships/Sailor_with_barrel/throw_grenade.tres:description",
-"Enemies/Sky/Stars/Gemini/dance_of_two.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Ласковый зов",
 "group": "Enemies/Sea",
 "where": [
@@ -30468,7 +30673,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона; притягивает цель вперёд на 2 позиции; цель теряет 20 точности на 3 хода.",
+"ru": "Цель притягивается вперёд на 2 и теряет 20 точности на 3 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Siren/gentle_call.tres:description"
@@ -30492,7 +30697,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 30% урона; все враги теряют 20 удачи на 2 хода; все враги теряют 20 уклонения на 2 хода.",
+"ru": "Каждый задетый противник теряет 20 удачи и 20 уклонения на 2 хода.",
 "group": "Enemies/Sea",
 "where": [
 "Enemies/Sea/Ships/Siren/tender_song.tres:description"
@@ -30506,6 +30711,14 @@
 "Enemies/Sea/Ships/Siren/to_the_bottom.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Урон увеличивается на {atk:50} за каждый дебафф на цели.",
+"group": "Enemies/Sea",
+"where": [
+"Enemies/Sea/Ships/Siren/to_the_bottom.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Стимфалийская птица",
@@ -30524,7 +30737,7 @@
 "abil": false
 },
 {
-"ru": "0,6 урона. Цель +1. Снижает броню цели на 5% на 4 хода.",
+"ru": "Бьёт цель и противника позади неё. Каждый, по кому удар попал, теряет 5% своей брони (минимум 1) на 4 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Bird_knife_wings/sharp_wings.tres:description"
@@ -30540,7 +30753,7 @@
 "abil": false
 },
 {
-"ru": "Марка на врага. Висит 2 хода, наносит цели 0,7 урона.",
+"ru": "Ставит метку перьев на позицию цели на 2 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:70}.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Bird_knife_wings/throw_feathers.tres:description"
@@ -30564,7 +30777,7 @@
 "abil": false
 },
 {
-"ru": "0,6 урона. Назад 2. Цель получает метку невинности (50% шанс, что атака по ней перенаправится).",
+"ru": "Купидон отходит назад на 2. При попадании цель до конца боя получает метку невинности: одиночные атаки по ней с шансом 50% уходят в случайного её союзника.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Cupid/im_so_cute.tres:description"
@@ -30580,7 +30793,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Цель теряет 40 атаки на 1 ход.",
+"ru": "Цель теряет 40 атаки на 1 ход.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Cupid/love_arrow.tres:description"
@@ -30604,14 +30817,6 @@
 "abil": false
 },
 {
-"ru": "0,8 урона. Цель +1.",
-"group": "Enemies/Sky",
-"where": [
-"Enemies/Sky/Clouds/Golden_Valkerie/dawn_blade.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Луч солнца",
 "group": "Enemies/Sky",
 "where": [
@@ -30620,7 +30825,7 @@
 "abil": false
 },
 {
-"ru": "1,5 урона. Двигаюсь вперёд на 1. Получаю +20 атаки на 1 ход.",
+"ru": "Валькирия продвигается вперёд на 1 и получает +20 атаки на 1 ход.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Golden_Valkerie/sun_ray.tres:description"
@@ -30634,6 +30839,14 @@
 "Enemies/Sky/Clouds/Golden_Valkerie/warrior_of_day.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Валькирия получает +10 уклонения на 1 ход и даёт по +10 уклонения на 1 ход серебряным валькириям. Стойка до её следующего хода: в начале этого хода она получает +10 максимального здоровья до конца боя и +10 брони и +10 уклонения на 3 хода.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Clouds/Golden_Valkerie/warrior_of_day.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Грифон",
@@ -30652,7 +30865,7 @@
 "abil": false
 },
 {
-"ru": "Марка на врага. В начале следующего хода наносит 200% урона.",
+"ru": "Ставит метку на позицию цели. В начале следующего хода грифона противник на этой позиции получает урон {atk:200}.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Griffin/dive.tres:description"
@@ -30668,7 +30881,7 @@
 "abil": false
 },
 {
-"ru": "Вперёд 1. Урон увеличивается на 1% за каждую единицу текущего уклонения.",
+"ru": "Грифон продвигается вперёд на 1. При попадании наносит дополнительный урон: 1% атаки за каждую единицу текущего уклонения грифона.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Griffin/sky_spear.tres:description"
@@ -30684,7 +30897,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 0,8 урона всем врагам.",
+"ru": "Пегас отходит назад на 1 и встаёт в стойку до своего следующего хода. В начале этого хода все противники получают урон {atk:80}.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Pegasus/arrow_rain.tres:description"
@@ -30700,7 +30913,7 @@
 "abil": false
 },
 {
-"ru": "Назад 1. Получаю +10 точности и +10 удачи до конца боя.",
+"ru": "Пегас отходит назад на 1 и до конца боя получает +10 точности и +10 удачи.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Pegasus/judgment_from_sky.tres:description"
@@ -30724,7 +30937,7 @@
 "abil": false
 },
 {
-"ru": "1 урон. Сбивает стойку противника.",
+"ru": "Сбивает стойку цели.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Pegasus/sky_arrow.tres:description"
@@ -30748,7 +30961,7 @@
 "abil": false
 },
 {
-"ru": "90% урона. Цель получает периодический урон (12) на 2 хода.",
+"ru": "Цель получает периодический урон 12 на 2 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Phoenix/fiery_feather.tres:description"
@@ -30764,7 +30977,7 @@
 "abil": false
 },
 {
-"ru": "На себя. Восстанавливает 20% здоровья и получает +15 удачи на 2 хода.",
+"ru": "Феникс восстанавливает 20% максимального здоровья и получает +15 удачи на 2 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Phoenix/rebirth_from_ashes.tres:description"
@@ -30778,14 +30991,6 @@
 "Enemies/Sky/Clouds/Phoenix/solar_flame.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "Ультимативная способность. 70% урона по всем противникам.",
-"group": "Enemies/Sky",
-"where": [
-"Enemies/Sky/Clouds/Phoenix/solar_flame.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Серебряная валькирия",
@@ -30804,7 +31009,7 @@
 "abil": false
 },
 {
-"ru": "0,7 урона. Цель назад 1. Себя назад 1.",
+"ru": "Цель отлетает назад на 1, валькирия отходит назад на 1.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Silver_Valkerie/moon_ray.tres:description"
@@ -30820,7 +31025,7 @@
 "abil": false
 },
 {
-"ru": "1,5 урона. Цель теряет 20 точности на 2 хода.",
+"ru": "Цель теряет 20 точности на 2 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Clouds/Silver_Valkerie/sunset_arrow.tres:description"
@@ -30834,6 +31039,14 @@
 "Enemies/Sky/Clouds/Silver_Valkerie/warrior_of_night.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Валькирия получает +10 уклонения на 1 ход и даёт по +10 уклонения на 1 ход золотым валькириям. Стойка до её следующего хода: в начале этого хода она получает +10 атаки, +10 точности и +10 удачи на 3 хода.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Clouds/Silver_Valkerie/warrior_of_night.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Бронированный титан",
@@ -30852,7 +31065,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона плюс дополнительный урон, равный проценту брони атакующего.",
+"ru": "Урон увеличивается на столько процентов атаки, сколько у титана брони.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Armored_titan/titan_heavy_hit.tres:description"
@@ -30868,6 +31081,14 @@
 "abil": false
 },
 {
+"ru": "Титан получает метку провокации на 1 ход и встаёт в стойку до своего следующего хода. Пока стойка активна, каждая атака по нему даёт ему +5 брони на 3 хода.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Mountains/Armored_titan/titan_indestructible.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Толчок плечом",
 "group": "Enemies/Sky",
 "where": [
@@ -30876,7 +31097,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона; продвигается вперёд на 2 позиции; отталкивает цель назад на 2 позиции.",
+"ru": "Титан продвигается вперёд на 2, цель отлетает назад на 2.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Armored_titan/titan_shoulder_push.tres:description"
@@ -30900,12 +31121,28 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода титана. Пока стойка активна, каждая атака по нему даёт ему +10 атаки на 2 хода. В начале следующего хода он бьёт противников на позициях 1 и 2 с уроном {atk:80}.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Mountains/Attacking_titan/titan_born_to_battle.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Могучий удар",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Attacking_titan/titan_mighty_hit.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Каждое применение навсегда даёт титану +5 атаки.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Mountains/Attacking_titan/titan_mighty_hit.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Топот",
@@ -30916,7 +31153,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 40% урона; цель теряет 10 уклонения на 5 ходов.",
+"ru": "Каждый задетый противник теряет 10 уклонения на 5 ходов.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Attacking_titan/titan_stomp.tres:description"
@@ -30932,7 +31169,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона; цель теряет 15 брони на 2 хода.",
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 15 брони на 2 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Cyclopes/cyclopes_bolder_through.tres:description"
@@ -30956,7 +31193,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 20% урона; получает +20 точности на 3 хода; цель теряет 20 точности на 3 хода.",
+"ru": "Циклоп получает +20 точности, а цель теряет 20 точности — оба эффекта на 3 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Cyclopes/cyclops_gaze.tres:description"
@@ -30988,7 +31225,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона. Лечит атакующего на 50% от нанесённого урона.",
+"ru": "Лев восстанавливает здоровье, равное половине нанесённого урона.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Lernaean_lion/lion_bite.tres:description"
@@ -31004,7 +31241,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона; цель теряет 15 брони на 3 хода.",
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 15 брони на 3 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Lernaean_lion/lion_claw.tres:description"
@@ -31020,7 +31257,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 140% урона; продвигается вперёд на 2 позиции.",
+"ru": "Лев продвигается вперёд на 2.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Lernaean_lion/lion_throw.tres:description"
@@ -31036,6 +31273,14 @@
 "abil": false
 },
 {
+"ru": "Бьёт цель и противника позади неё. Каждый, по кому удар попал, получает периодический урон {atk:40} на 2 хода.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Mountains/Oni_sorcerer/oni_fiery_palms.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Пылающие бусы",
 "group": "Enemies/Sky",
 "where": [
@@ -31044,7 +31289,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона; цель теряет 30 брони на 2 хода.",
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 30 брони на 2 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Oni_sorcerer/oni_flaming_beads.tres:description"
@@ -31058,6 +31303,14 @@
 "Enemies/Sky/Mountains/Oni_sorcerer/oni_flaming_rain.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Стойка до следующего хода Они. В начале этого хода он наносит 5 ударов по случайным противникам; каждый удар наносит урон {atk:30}.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Mountains/Oni_sorcerer/oni_flaming_rain.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Красный Они",
@@ -31076,6 +31329,14 @@
 "abil": false
 },
 {
+"ru": "Пока у Они активна ярость, обычный удар с шансом 20% становится критическим.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Mountains/Oni_warrior/oni_crush_bones.tres:description"
+],
+"abil": true
+},
+{
 "ru": "По голове",
 "group": "Enemies/Sky",
 "where": [
@@ -31084,7 +31345,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона. 15% шанс оглушить цель.",
+"ru": "При попадании с шансом 15% оглушает цель на 1 ход.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Mountains/Oni_warrior/oni_head_blow.tres:description"
@@ -31116,14 +31377,6 @@
 "abil": false
 },
 {
-"ru": "Наносит 40% урона; отталкивает цель назад на 1 позицию.",
-"group": "Enemies/Sky",
-"where": [
-"Enemies/Sky/Stars/Aquarius/endless_flow.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Овен",
 "group": "Enemies/Sky",
 "where": [
@@ -31140,7 +31393,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 50% урона; отходит назад на 2 позиции.",
+"ru": "Овен отходит назад на 2.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Aries/bounce.tres:description"
@@ -31148,7 +31401,7 @@
 "abil": true
 },
 {
-"ru": "Наносит 100% урона; притягивается вперёд на 2 позиции.",
+"ru": "Овен продвигается вперёд на 2.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Aries/horn.tres:description"
@@ -31180,7 +31433,7 @@
 "abil": false
 },
 {
-"ru": "Лечит себя на 50% максимального HP и снижает собственный урон на 50% до конца боя.",
+"ru": "Близнецы восстанавливают 50% максимального здоровья, но до конца боя теряют половину базовой атаки.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Gemini/split.tres:description"
@@ -31196,6 +31449,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода Весов. Пока стойка активна, каждый раз, когда другой союзник Весов получает урон, все противники получают четверть этого урона чистым уроном.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Stars/Libra/balance.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Дисбаланс",
 "group": "Enemies/Sky",
 "where": [
@@ -31204,7 +31465,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 20% урона.",
+"ru": "При попадании наносит дополнительный урон: доля атаки, равная доле недостающего здоровья Весов.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Libra/imbalance.tres:description"
@@ -31228,6 +31489,14 @@
 "abil": false
 },
 {
+"ru": "Все бойцы на поле — и союзники, и противники — получают +10 атаки и теряют 10 брони на 1 ход.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Stars/Scorpio/cruelty.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Ядовитое жало",
 "group": "Enemies/Sky",
 "where": [
@@ -31236,7 +31505,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона.",
+"ru": "При попадании цель получает периодический урон {atk:40} на 3 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Scorpio/poison_sting.tres:description"
@@ -31260,7 +31529,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 100% урона по 2 целям; сам теряет 10 брони на 2 хода.",
+"ru": "Бьёт цель и противника позади неё. Скорпион теряет 10 брони на 2 хода.",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Scorpio/sharp_claws.tres:description"
@@ -31276,6 +31545,14 @@
 "abil": false
 },
 {
+"ru": "Каждый союзник Девы получает на 2 хода бафф звёздной клетки, на которой стоит.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Stars/Virgo/as_stars_decreed.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Невинное касание",
 "group": "Enemies/Sky",
 "where": [
@@ -31284,12 +31561,28 @@
 "abil": false
 },
 {
+"ru": "Дева снимает с себя все баффы и получает +10 атаки на 1 ход за каждый снятый.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Stars/Virgo/innocent_touch.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Звездопад",
 "group": "Enemies/Sky",
 "where": [
 "Enemies/Sky/Stars/Virgo/starfall.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Бьёт цель и противника позади неё. Все бойцы на поле получают +10 удачи на 2 хода.",
+"group": "Enemies/Sky",
+"where": [
+"Enemies/Sky/Stars/Virgo/starfall.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Дева",
@@ -31364,6 +31657,14 @@
 "abil": false
 },
 {
+"ru": "Если у Чернобога меньше 50% здоровья, удар не может промахнуться и наносит чистый урон.",
+"group": "Gods",
+"where": [
+"Gods/Chernobog/chernobog_ab1.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Ужас без конца",
 "group": "Gods",
 "where": [
@@ -31372,7 +31673,7 @@
 "abil": false
 },
 {
-"ru": "3 хода: -10 броня/удача/уклонение, +15 атака/точность",
+"ru": "Ставит метку ужаса на позицию цели на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает -10 брони, -10 удачи и -10 уклонения, но +15 атаки и +15 точности до конца действия метки. Эффекты не складываются, а обновляются.",
 "group": "Gods",
 "where": [
 "Gods/Chernobog/chernobog_ab2.tres:description"
@@ -31388,7 +31689,7 @@
 "abil": false
 },
 {
-"ru": "Теряет 7% здоровья. Плюс 1 цель. 0.2 периодического урона на 3 хода",
+"ru": "Чернобог теряет 7% максимального здоровья. При попадании цель и ещё один случайный противник получают периодический урон {atk:20} на 3 хода.",
 "group": "Gods",
 "where": [
 "Gods/Chernobog/chernobog_ab3.tres:description"
@@ -31404,6 +31705,14 @@
 "abil": false
 },
 {
+"ru": "Стойка, пока её не прервут. Пока стойка активна, противники не могут получать баффы: вместо каждого баффа противник получает урон {atk:80}.",
+"group": "Gods",
+"where": [
+"Gods/Chernobog/chernobog_ab4.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Торжество зла",
 "group": "Gods",
 "where": [
@@ -31412,7 +31721,7 @@
 "abil": false
 },
 {
-"ru": "Все другие боги теряют всё величие. Все противники получают урон: 1% атаки Чернобога за каждую стёртую единицу величия.",
+"ru": "Все другие боги отряда теряют всё величие. Все противники получают урон: 1% атаки Чернобога за каждую потерянную единицу величия.",
 "group": "Gods",
 "where": [
 "Gods/Chernobog/chernobog_ab5.tres:description"
@@ -31436,7 +31745,7 @@
 "abil": false
 },
 {
-"ru": "Союзник с наименьшим здоровьем восстанавливает 50% от нанесённого урона",
+"ru": "Союзник с наименьшим здоровьем восстанавливает 50% нанесённого урона.",
 "group": "Gods",
 "where": [
 "Gods/Danu/duna_ab1.tres:description"
@@ -31452,7 +31761,7 @@
 "abil": false
 },
 {
-"ru": "Союзник получает 20% брони. Атакующие получают 40% урона в ответ",
+"ru": "Союзник получает +20 брони на 3 хода. Пока эффект действует, каждый, кто наносит ему урон, получает 40% этого урона в ответ.",
 "group": "Gods",
 "where": [
 "Gods/Danu/duna_ab2.tres:description"
@@ -31468,7 +31777,7 @@
 "abil": false
 },
 {
-"ru": "При нанесении урона накладывает периодический урон 20% на 4 хода. Эффект длится 3 хода",
+"ru": "3 хода каждое попадание союзника по противнику накладывает на противника периодический урон {atk:20} на 4 хода.",
 "group": "Gods",
 "where": [
 "Gods/Danu/duna_ab3.tres:description"
@@ -31484,7 +31793,7 @@
 "abil": false
 },
 {
-"ru": "Назад 1.",
+"ru": "Дану отходит назад на 1 и встаёт в стойку, пока её не прервут. Пока стойка активна, союзники невосприимчивы к дебаффам: каждый отменённый дебафф лечит союзника на 10% максимального здоровья.",
 "group": "Gods",
 "where": [
 "Gods/Danu/duna_ab4.tres:description"
@@ -31500,7 +31809,7 @@
 "abil": false
 },
 {
-"ru": "Восстанови полное здоровье. Дай 10 урона, 10 удачи и 10 брони до конца боя",
+"ru": "Союзник полностью восстанавливает здоровье и до конца боя получает +10 атаки, +10 удачи и +10 брони.",
 "group": "Gods",
 "where": [
 "Gods/Danu/duna_ab5.tres:description"
@@ -31524,7 +31833,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 120% урона. Продлевает все дебаффы статов на цели на 1 ход (не действует на стан и периодический урон).",
+"ru": "При попадании все дебаффы характеристик на цели длятся на 1 ход дольше. Оглушение и периодический урон не продлеваются.",
 "group": "Gods",
 "where": [
 "Gods/Hades/Death_touch.tres:description"
@@ -31548,6 +31857,14 @@
 "abil": false
 },
 {
+"ru": "Тратит 15 фантазии и лечит союзника на 15% его максимального здоровья. Если фантазии меньше 15, лечения нет.",
+"group": "Gods",
+"where": [
+"Gods/Hades/Soul_catcher.tres:description"
+],
+"abil": true
+},
+{
 "ru": "В Тартар",
 "group": "Gods",
 "where": [
@@ -31556,7 +31873,7 @@
 "abil": false
 },
 {
-"ru": "Наносит урон, равный 80% недостающего здоровья цели.",
+"ru": "Наносит чистый урон, равный 80% недостающего здоровья цели.",
 "group": "Gods",
 "where": [
 "Gods/Hades/To_tartarus.tres:description"
@@ -31572,7 +31889,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона, притягивает цель вперёд на 1 и снижает её инициативу.",
+"ru": "Цель притягивается вперёд на 1 и теряет 4 инициативы на 3 хода.",
 "group": "Gods",
 "where": [
 "Gods/Hades/Underworld_chains.tres:description"
@@ -31588,6 +31905,14 @@
 "abil": false
 },
 {
+"ru": "Урон увеличивается на столько процентов атаки, сколько у Кощея брони.",
+"group": "Gods",
+"where": [
+"Gods/Koschei/Disobedience.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Назад!",
 "group": "Gods",
 "where": [
@@ -31596,7 +31921,7 @@
 "abil": false
 },
 {
-"ru": "Восстанавливает 1 заряд щита смерти, если зарядов меньше максимума, и даёт +20 брони на 1 ход.",
+"ru": "Кощей восстанавливает 1 заряд жизни (если зарядов меньше максимума) и получает +20 брони на 1 ход.",
 "group": "Gods",
 "where": [
 "Gods/Koschei/Go_back.tres:description"
@@ -31612,12 +31937,28 @@
 "abil": false
 },
 {
+"ru": "Кощей снимает с себя все дебаффы и восстанавливает 15 фантазии.",
+"group": "Gods",
+"where": [
+"Gods/Koschei/Hoard_gold.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Неубиваемый",
 "group": "Gods",
 "where": [
 "Gods/Koschei/Immortal.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Кощей продвигается вперёд на 2 и встаёт в стойку до своего следующего хода. Пока стойка активна, он получает +30 брони и метку провокации: одиночные атаки противников по его союзникам с шансом 50% уходят в него.",
+"group": "Gods",
+"where": [
+"Gods/Koschei/Immortal.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Танк с низким уроном, но огромной живучестью",
@@ -31636,6 +31977,14 @@
 "abil": false
 },
 {
+"ru": "Урон увеличивается на {atk:60} за каждый потерянный заряд жизни Кощея.",
+"group": "Gods",
+"where": [
+"Gods/Koschei/Needle_tip.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Подлый удар",
 "group": "Gods",
 "where": [
@@ -31644,7 +31993,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 80% урона; цель теряет инициативу и уклонение.",
+"ru": "Цель теряет 2 инициативы и 20 уклонения на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Loki/Cheap_shot.tres:description"
@@ -31668,7 +32017,7 @@
 "abil": false
 },
 {
-"ru": "Цель теряет броню.",
+"ru": "Цель теряет 40 брони на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Loki/Mistletoe_arrow.tres:description"
@@ -31684,6 +32033,14 @@
 "abil": false
 },
 {
+"ru": "Стойка до следующего хода Локи. В начале этого хода все противники получают урон {atk:50}, а удача Локи удваивается на 1 ход — уже на этот удар и на весь его ход.",
+"group": "Gods",
+"where": [
+"Gods/Loki/Ragnarok.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Переиграть",
 "group": "Gods",
 "where": [
@@ -31692,7 +32049,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона; Локи отходит назад. При критическом ударе юнит позади цели получает периодический урон (15% от урона Локи) на 2 хода.",
+"ru": "Локи отходит назад на 1. При критическом ударе юнит позади цели получает периодический урон {atk:15} на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Loki/Replay.tres:description"
@@ -31708,7 +32065,15 @@
 "abil": false
 },
 {
-"ru": "Ставит на позицию метку на 3 хода: цель получает 20% урона и -15 брони при срабатывании.",
+"ru": "Локи двигается вперёд на 1 и получает 30 уклонения на 1 ход. Все враги теряют 10 удачи на 2 хода, а Локи получает 10 удачи на 2 хода за каждого врага.",
+"group": "Gods",
+"where": [
+"Gods/Loki/Trickster_dance.tres:description"
+],
+"abil": true
+},
+{
+"ru": "Ставит метку проклятия на выбранную позицию противников на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:20} и -15 брони на 1 ход.",
 "group": "Gods",
 "where": [
 "Gods/Morgan/Ancient_curse.tres:description"
@@ -31724,12 +32089,28 @@
 "abil": false
 },
 {
+"ru": "Если в этом раунде уже было применено заклинание, урон становится чистым.",
+"group": "Gods",
+"where": [
+"Gods/Morgan/Black_lightning.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Власть тьмы",
 "group": "Gods",
 "where": [
 "Gods/Morgan/Dark_dominion.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Каждый противник получает периодический урон на 5 ходов: 3% своего максимального здоровья за каждый дебафф на нём.",
+"group": "Gods",
+"where": [
+"Gods/Morgan/Dark_dominion.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Маг с уроном и усилением способностей Лены",
@@ -31748,7 +32129,7 @@
 "abil": false
 },
 {
-"ru": "В этом раунде можно использовать на 1 заклинание больше.",
+"ru": "В этом раунде можно применить на 1 заклинание больше.",
 "group": "Gods",
 "where": [
 "Gods/Morgan/Secret_magic.tres:description"
@@ -31764,7 +32145,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 40% урона. Если на цели 3 или больше дебаффов, оглушает её.",
+"ru": "Если на цели 3 или больше дебаффов, она оглушается на 1 ход.",
 "group": "Gods",
 "where": [
 "Gods/Morgan/Sleep.tres:description"
@@ -31788,7 +32169,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники получают +1 инициативу и +10 брони на 2 хода.",
+"ru": "Все союзники получают +1 инициативы и +10 брони на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Odin/father_of_gods.tres:description"
@@ -31804,7 +32185,7 @@
 "abil": false
 },
 {
-"ru": "Противник получает 10%% урона. После атаки противника под маркой союзник получает +15 точности на 1 ход.",
+"ru": "Ставит метку воронов на позицию цели на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:10}. Союзник, атаковавший противника под меткой, получает +15 точности на 1 ход.",
 "group": "Gods",
 "where": [
 "Gods/Odin/flock_of_ravens.tres:description"
@@ -31820,7 +32201,7 @@
 "abil": false
 },
 {
-"ru": "Стойка. Все союзники получают 20 уклонения и 15 удачи. Эффект сохраняется на 1 ход, если стойку не прервали.",
+"ru": "Стойка, пока её не прервут. Пока стойка активна, все союзники получают +20 уклонения и +15 удачи; бонус обновляется в начале каждого хода Одина.",
 "group": "Gods",
 "where": [
 "Gods/Odin/foresight.tres:description"
@@ -31836,7 +32217,7 @@
 "abil": false
 },
 {
-"ru": "Получает +5 урона на 1 ход. Продлевает действие баффов урона на себе на 1 ход.",
+"ru": "Один получает +5 атаки на 1 ход, а все его уже действующие баффы атаки длятся на 1 ход дольше.",
 "group": "Gods",
 "where": [
 "Gods/Odin/king_of_asgard.tres:description"
@@ -31852,7 +32233,7 @@
 "abil": false
 },
 {
-"ru": "Снимает все баффы с союзников. За каждый бафф они получают 7 урона до конца боя. Также снимает все баффы с противников.",
+"ru": "Снимает все баффы со всех союзников и противников. Каждый союзник до конца боя получает +7 атаки за каждый снятый с него бафф.",
 "group": "Gods",
 "where": [
 "Gods/Odin/last_battle.tres:description"
@@ -31866,14 +32247,6 @@
 "Gods/Osiris/Golden_khopesh.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "Наносит обычный урон и даёт 50 величия.",
-"group": "Gods",
-"where": [
-"Gods/Osiris/Golden_khopesh.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Поддержка, сильно увеличивающая прирост величия",
@@ -31892,7 +32265,7 @@
 "abil": false
 },
 {
-"ru": "Марка союзника (2 хода). Осирис получает 15 величия, а союзник под маркой — +15 уклонения на 2 хода и тоже 15 величия.",
+"ru": "Ставит метку славы на позицию союзника на 2 хода. Союзник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает 15 величия и +15 уклонения на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Osiris/Rays_of_glory.tres:description"
@@ -31908,7 +32281,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона; цель теряет точность и получает периодический урон.",
+"ru": "Цель теряет 15 точности на 3 хода. При попадании цель получает периодический урон {atk:30} на 3 хода.",
 "group": "Gods",
 "where": [
 "Gods/Osiris/Scorching_light.tres:description"
@@ -31924,7 +32297,7 @@
 "abil": false
 },
 {
-"ru": "Все союзники снимают дебаффы и получают регенерацию 7% здоровья на 3 хода.",
+"ru": "Все союзники снимают с себя дебаффы и получают регенерацию 7% максимального здоровья на 3 хода.",
 "group": "Gods",
 "where": [
 "Gods/Osiris/The_King_of_kings.tres:description"
@@ -31940,7 +32313,7 @@
 "abil": false
 },
 {
-"ru": "Притягивает союзника вперёд, даёт ему инициативу и точность.",
+"ru": "Союзник продвигается вперёд на 2 и получает +3 инициативы и +20 точности на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Osiris/royal_order.tres:description"
@@ -31964,6 +32337,14 @@
 "abil": false
 },
 {
+"ru": "Стойка, пока её не прервут. Пока стойка активна, каждый противник, который перемещается, получает урон {atk:70}.",
+"group": "Gods",
+"where": [
+"Gods/Poseidon/calm.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Объятия кракена",
 "group": "Gods",
 "where": [
@@ -31972,7 +32353,7 @@
 "abil": false
 },
 {
-"ru": "Оглушить противника. Дать -3 инициативы на 2 хода.",
+"ru": "Оглушает противника на 1 ход. Противник теряет 3 инициативы на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Poseidon/kraken_embrace.tres:description"
@@ -31988,7 +32369,7 @@
 "abil": false
 },
 {
-"ru": "Вперед 3. Получить 20 уклонения и 15 урона на 3 хода.",
+"ru": "Посейдон продвигается вперёд на 3 и получает +20 уклонения и +15 атаки на 3 хода.",
 "group": "Gods",
 "where": [
 "Gods/Poseidon/ride_the_wave.tres:description"
@@ -32004,7 +32385,7 @@
 "abil": false
 },
 {
-"ru": "Меняет позиции противников на обратные. Наносит 50%% урона.",
+"ru": "Порядок противников меняется на обратный.",
 "group": "Gods",
 "where": [
 "Gods/Poseidon/storm.tres:description"
@@ -32020,7 +32401,7 @@
 "abil": false
 },
 {
-"ru": "Урон увеличивается на 5%% за каждый бафф на мне.",
+"ru": "При попадании наносит дополнительный урон {atk:5} за каждый бафф на Посейдоне.",
 "group": "Gods",
 "where": [
 "Gods/Poseidon/trident_strike.tres:description"
@@ -32044,7 +32425,7 @@
 "abil": false
 },
 {
-"ru": "Я и цель получаем 0.5 периодического урона на 2 хода",
+"ru": "Самди и цель получают периодический урон {atk:50} на 2 хода (цель — только при попадании).",
 "group": "Gods",
 "where": [
 "Gods/Samdi/samdi_ab1.tres:description"
@@ -32060,7 +32441,7 @@
 "abil": false
 },
 {
-"ru": "Цель теряет 20 уклонения и 20 точности на 2 хода",
+"ru": "Цель теряет 20 уклонения и 20 точности на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Samdi/samdi_ab2.tres:description"
@@ -32076,7 +32457,7 @@
 "abil": false
 },
 {
-"ru": "Я получаю 30 уклонения на 2 хода",
+"ru": "Самди отходит назад на 2 и получает +30 уклонения на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Samdi/samdi_ab3.tres:description"
@@ -32092,7 +32473,7 @@
 "abil": false
 },
 {
-"ru": "Все юниты получают 20 удачи и 20 уклонения, но теряют 30 точности и 15 брони",
+"ru": "Все бойцы на поле — и союзники, и противники — получают +20 удачи и +20 уклонения, но теряют 30 точности и 15 брони на 2 хода.",
 "group": "Gods",
 "where": [
 "Gods/Samdi/samdi_ab4.tres:description"
@@ -32108,7 +32489,7 @@
 "abil": false
 },
 {
-"ru": "Метка на противника и стоящего за ним. 2 хода: копирование дебаффов и половины урона",
+"ru": "Связывает цель с ближайшим живым противником позади неё на 2 хода: 50% урона, полученного целью, и копии её новых дебаффов достаются связанному.",
 "group": "Gods",
 "where": [
 "Gods/Samdi/samdi_ab5.tres:description"
@@ -32141,7 +32522,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 40% урона и снижает точность цели.",
+"ru": "Бьёт цель и ещё 2 противников позади неё. Все задетые теряют 40 точности на 1 ход.",
 "group": "Gods",
 "where": [
 "Gods/Set/Sandstorm.tres:description"
@@ -32157,7 +32538,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 60% урона. За каждый бафф на цели повторяет удар на 30% урона и дополнительно снижает броню цели на 5 на 3 хода.",
+"ru": "При попадании Сет бьёт цель ещё раз за каждый бафф на ней: каждый повтор наносит урон {atk:30}. За каждый попавший повтор цель теряет 5 брони на 3 хода.",
 "group": "Gods",
 "where": [
 "Gods/Set/Tear_apart.tres:description"
@@ -32173,7 +32554,7 @@
 "abil": false
 },
 {
-"ru": "Стойка: Сет отходит назад и перехватывает величие союзников.",
+"ru": "Сет отходит назад на 1 и встаёт в стойку до своего следующего хода. Пока стойка активна, величие, которое получают союзники, достаётся Сету, а союзник взамен лечится на 10% максимального здоровья и получает +10 брони на 1 ход.",
 "group": "Gods",
 "where": [
 "Gods/Set/True_king.tres:description"
@@ -32189,7 +32570,7 @@
 "abil": false
 },
 {
-"ru": "Выберите другого живого союзника — Сет временно перенимает его ультимативную способность.",
+"ru": "Сет перенимает ультимативную способность выбранного союзника: следующей ультой Сета будет она.",
 "group": "Gods",
 "where": [
 "Gods/Set/Usurp.tres:description"
@@ -32213,7 +32594,7 @@
 "abil": false
 },
 {
-"ru": "Наносит урон 3 случайным противникам",
+"ru": "Шива наносит 3 удара разным случайным противникам; каждый удар наносит урон {atk:60}.",
 "group": "Gods",
 "where": [
 "Gods/Shiva/shiva_ab1.tres:description"
@@ -32229,7 +32610,7 @@
 "abil": false
 },
 {
-"ru": "Урон уменьшается на случайные 0–30%. Восстанавливает здоровье",
+"ru": "Урон уменьшается на случайные 0–30%. Шива восстанавливает здоровье: 30% максимального здоровья минус это уменьшение.",
 "group": "Gods",
 "where": [
 "Gods/Shiva/shiva_ab2.tres:description"
@@ -32245,7 +32626,7 @@
 "abil": false
 },
 {
-"ru": "Вперед 2. Получи 2 случайных баффа на 3 хода",
+"ru": "Шива продвигается вперёд на 2 и получает 2 разных случайных эффекта из шести: +10 атаки, +10 удачи, +10 уклонения, +10 точности, +10 брони на 3 хода или лечение 10% максимального здоровья.",
 "group": "Gods",
 "where": [
 "Gods/Shiva/shiva_ab3.tres:description"
@@ -32261,12 +32642,28 @@
 "abil": false
 },
 {
+"ru": "Стойка, пока её не прервут. Пока стойка активна, каждый, кто наносит Шиве урон, получает 50% этого урона в ответ и копии всех дебаффов Шивы.",
+"group": "Gods",
+"where": [
+"Gods/Shiva/shiva_ab4.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Цикл разрушения",
 "group": "Gods",
 "where": [
 "Gods/Shiva/shiva_ab5.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Шива продвигается вперёд на 2 и встаёт в стойку, пока её не прервут. Пока стойка активна, каждый противник, который наносит урон, получает урон {atk:70}; при критическом ударе Шива бьёт ещё раз.",
+"group": "Gods",
+"where": [
+"Gods/Shiva/shiva_ab5.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Точный удар",
@@ -32277,14 +32674,6 @@
 "abil": false
 },
 {
-"ru": "Наносит 70% урона, игнорируя броню цели.",
-"group": "Gods",
-"where": [
-"Gods/Susanoo/Armor_pierce.tres:description"
-],
-"abil": true
-},
-{
 "ru": "Рассчитанный удар",
 "group": "Gods",
 "where": [
@@ -32293,7 +32682,7 @@
 "abil": false
 },
 {
-"ru": "Сусаноо отходит назад и ставит одноразовую метку: следующая атака по позиции наносит 140% урона и не промахивается.",
+"ru": "Сусаноо отходит назад на 1 и ставит метку на позицию цели. В начале следующего хода Сусаноо противник на этой позиции получает урон {atk:140}; этот удар не промахивается.",
 "group": "Gods",
 "where": [
 "Gods/Susanoo/Precise_slash.tres:description"
@@ -32309,7 +32698,7 @@
 "abil": false
 },
 {
-"ru": "Стойка: Сусаноо получает 25 уклонения на 1 ход. Пока стойка активна, каждый атаковавший его — даже промахнувшись — получает 40% урона в ответ.",
+"ru": "Сусаноо получает +25 уклонения на 1 ход и встаёт в стойку, пока её не прервут. Пока стойка активна, каждый, кто его атакует — даже промахнувшись, — получает урон {atk:40}.",
 "group": "Gods",
 "where": [
 "Gods/Susanoo/Reflection.tres:description"
@@ -32333,7 +32722,7 @@
 "abil": false
 },
 {
-"ru": "Наносит обычный урон и продвигает Сусаноо вперёд.",
+"ru": "Сусаноо продвигается вперёд на 1.",
 "group": "Gods",
 "where": [
 "Gods/Susanoo/Swift_slash.tres:description"
@@ -32349,6 +32738,14 @@
 "abil": false
 },
 {
+"ru": "Сусаноо отходит назад на 3. За каждого противника, убитого этой способностью, он лечится на 12% максимального здоровья.",
+"group": "Gods",
+"where": [
+"Gods/Susanoo/Sword_dance.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Молот молний",
 "group": "Gods",
 "where": [
@@ -32357,7 +32754,7 @@
 "abil": false
 },
 {
-"ru": "На 2 хода после способностей по противнику все враги получают чистый урон 5% от урона Тора и имеют 10% шанс оглушения. Тор сразу получает дополнительный ход.",
+"ru": "Тор получает метку громового молота на 2 хода и дополнительный ход. Пока активна метка громового молота, каждый раз, когда Тор применяет способность против противника, все противники получают чистый урон {atk:5} и имеют 10% шанс получить оглушение.",
 "group": "Gods",
 "where": [
 "Gods/Thor/Hammer_of_lightning.tres:description"
@@ -32373,7 +32770,7 @@
 "abil": false
 },
 {
-"ru": "Тор восстанавливает здоровье и снимает с себя дебаффы.",
+"ru": "Тор восстанавливает 40% максимального здоровья и снимает с себя все дебаффы.",
 "group": "Gods",
 "where": [
 "Gods/Thor/drink_some_ale.tres:description"
@@ -32389,7 +32786,7 @@
 "abil": false
 },
 {
-"ru": "На 1 ход Тор получает метку провокации и лечится на 7% максимального здоровья каждый раз, когда его атакуют.",
+"ru": "Тор получает метку провокации на 1 ход: одиночные атаки противников по его союзникам с шансом 50% уходят в него. Пока метка активна, каждое попадание по Тору лечит его на 7% максимального здоровья.",
 "group": "Gods",
 "where": [
 "Gods/Thor/fight_me.tres:description"
@@ -32405,7 +32802,7 @@
 "abil": false
 },
 {
-"ru": "Наносит обычный урон и даёт 25 величия. Если броня цели больше 50 — бьёт ещё раз.",
+"ru": "Если броня цели больше 50, Тор сразу бьёт её ещё раз с тем же уроном.",
 "group": "Gods",
 "where": [
 "Gods/Thor/hammer_strike.tres:description"
@@ -32429,7 +32826,7 @@
 "abil": false
 },
 {
-"ru": "Наносит 50% урона и притягивает Тора вперёд.",
+"ru": "Тор продвигается вперёд на 2.",
 "group": "Gods",
 "where": [
 "Gods/Thor/through_mjolnir.tres:description"
@@ -32445,7 +32842,7 @@
 "abil": false
 },
 {
-"ru": "Передвигает Зевса на 2 позиции назад. Снимает с цели положительные эффекты",
+"ru": "Снимает с цели все баффы и сбивает её стойку. Зевс отходит назад на 2.",
 "group": "Gods",
 "where": [
 "Gods/Zeus/cast_down.tres:description"
@@ -32461,7 +32858,7 @@
 "abil": false
 },
 {
-"ru": "В начале хода Зевса молния бьёт по случайному противнику, нанося 60% урона Зевса. За каждую метку — отдельный удар.",
+"ru": "Зевс получает метку нескончаемого шторма до конца боя. В начале каждого хода Зевса молния бьёт случайного противника и наносит урон {atk:60}. Каждая метка даёт отдельный удар.",
 "group": "Gods",
 "where": [
 "Gods/Zeus/neverending_storm.tres:description"
@@ -32477,7 +32874,7 @@
 "abil": false
 },
 {
-"ru": "Отталкивает противника на 2 позиции назад",
+"ru": "Отталкивает цель назад на 2.",
 "group": "Gods",
 "where": [
 "Gods/Zeus/overthelming_winds.tres:description"
@@ -32493,7 +32890,7 @@
 "abil": false
 },
 {
-"ru": "Стойка. В начале следующего хода Зевс нанесёт 5 ударов случайным целям, каждый наносит 30% от его урона.",
+"ru": "Стойка до следующего хода Зевса. В начале этого хода Зевс наносит 5 ударов по случайным противникам; каждый удар наносит урон {atk:30}.",
 "group": "Gods",
 "where": [
 "Gods/Zeus/thunder_god_s_wrath.tres:description"
@@ -32507,14 +32904,6 @@
 "Gods/Zeus/thunder_strike.tres:name"
 ],
 "abil": false
-},
-{
-"ru": "Наносит 120% урона. Атака не может промахнуться.",
-"group": "Gods",
-"where": [
-"Gods/Zeus/thunder_strike.tres:description"
-],
-"abil": true
 },
 {
 "ru": "Боец дальнего боя с низким здоровьем, но очень большим уроном",
@@ -33869,7 +34258,7 @@
 "abil": false
 },
 {
-"ru": "Ультимативная способность.",
+"ru": "Бальдр получает чистый урон {atk:100} и снимает с себя все дебаффы. Все противники получают 5 урона за каждый снятый дебафф.",
 "group": "Nemesis/Dungeon",
 "where": [
 "Nemesis/Dungeon/Helheim/Baldr/arrow_in_my_body.tres:description"
@@ -33877,7 +34266,7 @@
 "abil": true
 },
 {
-"ru": "70% урона по цели на позиции 3 и ещё одной цели рядом с ней. Обе цели получают периодический урон (9) на 2 хода.",
+"ru": "Бьёт цель на позиции 3 и противника позади неё. Обе цели получают периодический урон 9 на 2 хода.",
 "group": "Nemesis/Dungeon",
 "where": [
 "Nemesis/Dungeon/Helheim/Baldr/cry_of_pain.tres:description"
@@ -33893,7 +34282,7 @@
 "abil": false
 },
 {
-"ru": "100% урона. Снижает удачу цели на 2 до конца боя.",
+"ru": "Цель до конца боя теряет 2 удачи.",
 "group": "Nemesis/Dungeon",
 "where": [
 "Nemesis/Dungeon/Helheim/Baldr/immortal_fist.tres:description"
@@ -33925,12 +34314,28 @@
 "abil": false
 },
 {
+"ru": "Бьёт цель и противника позади неё; каждый задетый теряет 15 точности на 2 хода. Если у Кракена не осталось живых щупалец, он дополнительно получает 30 величия.",
+"group": "Nemesis/Sea",
+"where": [
+"Nemesis/Sea/Depths/Kraken/ink_cloud.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Ярость океана",
 "group": "Nemesis/Sea",
 "where": [
 "Nemesis/Sea/Depths/Kraken/ocean_fury.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "За каждое живое щупальце случайный противник получает урон {atk:150}. Если живых щупалец нет, этот урон получает сам Кракен.",
+"group": "Nemesis/Sea",
+"where": [
+"Nemesis/Sea/Depths/Kraken/ocean_fury.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Удар кальмара",
@@ -33965,6 +34370,14 @@
 "abil": false
 },
 {
+"ru": "Цель притягивается вперёд на 1 и с шансом 30% оглушается на 1 ход.",
+"group": "Nemesis/Sea",
+"where": [
+"Nemesis/Sea/Depths/Kraken/tentacle_grip.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Яматано Орочи",
 "group": "Nemesis/Sea",
 "where": [
@@ -33981,6 +34394,14 @@
 "abil": false
 },
 {
+"ru": "Общий запас щитов смерти союзников Орочи вырастает на 1 (максимум 8).",
+"group": "Nemesis/Sea",
+"where": [
+"Nemesis/Sea/Islands/Yamatano_Orochi/endless_growth.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Укус змеи",
 "group": "Nemesis/Sea",
 "where": [
@@ -33989,12 +34410,28 @@
 "abil": false
 },
 {
+"ru": "При попадании цель получает периодический урон {atk:25} на 3 хода.",
+"group": "Nemesis/Sea",
+"where": [
+"Nemesis/Sea/Islands/Yamatano_Orochi/snake_bite.tres:description"
+],
+"abil": true
+},
+{
 "ru": "Змеиный король",
 "group": "Nemesis/Sea",
 "where": [
 "Nemesis/Sea/Islands/Yamatano_Orochi/snake_king.tres:name"
 ],
 "abil": false
+},
+{
+"ru": "Бьёт цель и противника позади неё. У каждой задетой цели весь периодический урон сразу срабатывает ещё раз, и его длительность уменьшается на 1.",
+"group": "Nemesis/Sea",
+"where": [
+"Nemesis/Sea/Islands/Yamatano_Orochi/snake_king.tres:description"
+],
+"abil": true
 },
 {
 "ru": "Замок никак вам не поддается: один за другим боги пробуют, дают друг другу советы и лезут под руку. Когда наконец с щелчком открывается замок, вы замечаете, что окружены со всех сторон.",

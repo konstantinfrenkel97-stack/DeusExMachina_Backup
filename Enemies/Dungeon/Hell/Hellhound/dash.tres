@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Рывок"
-description = "1,4 урона. Продвигается вперёд на 2."
+description = "Гончая продвигается вперёд на 2."
 damage_modifier = 1.4
 majesty_gain = 0
 target_type = "Enemy"

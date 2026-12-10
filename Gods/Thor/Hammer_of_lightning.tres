@@ -23,7 +23,7 @@ metadata/_custom_type_script = ExtResource("4_vl")
 script = ExtResource("1_hlight")
 icon_path = "uid://cpvsqimhl2oef"
 name = "Молот молний"
-description = "На 2 хода после способностей по противнику все враги получают чистый урон 5% от урона Тора и имеют 10% шанс оглушения. Тор сразу получает дополнительный ход."
+description = "Тор получает метку громового молота на 2 хода и дополнительный ход. Пока активна метка громового молота, каждый раз, когда Тор применяет способность против противника, все противники получают чистый урон {atk:5} и имеют 10% шанс получить оглушение."
 damage_modifier = 0.0
 majesty_gain = 0
 majesty_cost = 100
@@ -33,7 +33,7 @@ effect_values = Dictionary[String, int]({
 "self_thor_hammer_of_lightning": 1
 })
 effect_durations = Dictionary[String, int]({
-"self_thor_hammer_of_lightning": 3
+"self_thor_hammer_of_lightning": 2
 })
 usable_from_positions = Array[bool]([true, true, false, false])
 ability_marker = "thor_hammer_of_lightning"

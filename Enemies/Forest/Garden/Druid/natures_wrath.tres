@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Гнев природы"
-description = "1,0 урона. Увеличивает длительность всех дебаффов на цели на 1."
+description = "При попадании все дебаффы на цели длятся на 1 ход дольше (кроме оглушения)."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "druid_natures_wrath"

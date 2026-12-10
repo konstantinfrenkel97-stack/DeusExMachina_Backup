@@ -85,6 +85,9 @@ func _register() -> void:
 		},
 		&"after_damage": {
 			"kappa_spear_strike": _dmg_kappa_spear_strike,
+			# Раньше был в post_stars — после эффектов способности, когда её же
+			# «dispel_debuffs» уже снял все дебаффы, поэтому бонус не срабатывал никогда.
+			"unicorn_cleansing_horn": _unicorn_cleansing_horn,
 		},
 		&"post_hit": {
 			"orochi_snake_king": _orochi_snake_king,
@@ -185,7 +188,6 @@ func _register() -> void:
 			"alraune_life_drain": _alraune_life_drain,
 			"druid_stimulate_growth": _druid_stimulate_growth,
 			"druid_natures_wrath": _druid_natures_wrath,
-			"unicorn_cleansing_horn": _unicorn_cleansing_horn,
 			"unicorn_blood": _unicorn_blood,
 			"orochi_endless_growth": _orochi_endless_growth,
 			"kraken_ocean_fury": _kraken_ocean_fury,
@@ -1408,7 +1410,8 @@ func _druid_natures_wrath(ctx: AbilityContext) -> void:
 
 # Единорог: «Очищающий рог» — +15% урона за каждый дебафф (доп. чистый урон)
 func _unicorn_cleansing_horn(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and ctx.target and ctx.target.current_hp > 0):
+	# Фаза after_damage: удар уже нанесён, дебаффы цели ещё не сняты.
+	if not (ctx.final_damage > 0 and ctx.target and ctx.target.current_hp > 0):
 		return
 	var _ch_debuffs = ctx.target._count_active_debuffs()
 	if _ch_debuffs > 0:

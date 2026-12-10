@@ -3,13 +3,25 @@
   "en": "Ragnarok",
   "es": "Ragnarök"
  },
+ "0284f3427b": {
+  "en": "Places a mark of horror on the target's position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — gets -10 Armor, -10 Luck and -10 Evasion, but +15 Attack and +15 Accuracy for as long as the mark lasts. The effects don't stack; they refresh.",
+  "es": "Coloca una marca de horror en la posición del objetivo durante 3 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe -10 de armadura, -10 de suerte y -10 de evasión, pero +15 de ataque y +15 de precisión mientras dure la marca. Los efectos no se acumulan: se renuevan."
+ },
  "0291a15e41": {
   "en": "Replay",
   "es": "Otra vez"
  },
+ "02b84a2664": {
+  "en": "Loki steps back 1. On a critical hit, the unit behind the target takes {atk:15} damage over time for 2 turns.",
+  "es": "Loki retrocede 1. Con un golpe crítico, la unidad que está detrás del objetivo recibe un daño periódico de {atk:15} durante 2 turnos."
+ },
  "02c838f6c7": {
   "en": "Rays of Glory",
   "es": "Rayos de gloria"
+ },
+ "041eba1fac": {
+  "en": "Susanoo advances 1.",
+  "es": "Susanoo avanza 1."
  },
  "0669f190c1": {
   "en": "The True King",
@@ -19,6 +31,10 @@
   "en": "Tank who recovers health well and controls the enemy",
   "es": "Tanque que recupera bien la salud y controla al enemigo"
  },
+ "09abf5d39e": {
+  "en": "The ally fully restores their health and gets +10 Attack, +10 Luck and +10 Armor until the end of the battle.",
+  "es": "El aliado recupera toda su salud y obtiene +10 de ataque, +10 de suerte y +10 de armadura hasta el final del combate."
+ },
  "0b032554d5": {
   "en": "Touch of Death",
   "es": "Toque de la muerte"
@@ -26,6 +42,10 @@
  "0b66a1a024": {
   "en": "Karma",
   "es": "Karma"
+ },
+ "0cf27c746b": {
+  "en": "On a hit, deals an extra {atk:5} damage for each buff on Poseidon.",
+  "es": "Si acierta, inflige un daño adicional de {atk:5} por cada mejora que tenga Poseidón."
  },
  "0d3e4f5581": {
   "en": "The Party Never Ends",
@@ -35,25 +55,61 @@
   "en": "King of Asgard",
   "es": "Rey de Asgard"
  },
+ "11372ae8ef": {
+  "en": "Shiva strikes 3 different random enemies; each strike deals {atk:60} damage.",
+  "es": "Shiva golpea a 3 enemigos distintos al azar; cada golpe inflige un daño de {atk:60}."
+ },
  "118389afb4": {
   "en": "Plant Venom",
   "es": "Veneno vegetal"
+ },
+ "12a80af7a8": {
+  "en": "The enemies' order is reversed.",
+  "es": "El orden de los enemigos se invierte."
  },
  "138189d76f": {
   "en": "Support who aids allies, with powerful healing",
   "es": "Apoyo que ayuda a sus aliados, con una curación poderosa"
  },
+ "13ec0b5bf1": {
+  "en": "Koschei removes all debuffs from himself and restores 15 Fantasy.",
+  "es": "Koschéi se quita todas las penalizaciones y recupera 15 de fantasía."
+ },
+ "140580779d": {
+  "en": "Loki moves forward 1 and gets 30 Evasion for 1 turn. All enemies lose 10 Luck for 2 turns, and Loki gets 10 Luck for 2 turns for each enemy.",
+  "es": "Loki avanza 1 y obtiene 30 de evasión durante 1 turno. Todos los enemigos pierden 10 de suerte durante 2 turnos, y Loki obtiene 10 de suerte durante 2 turnos por cada enemigo."
+ },
  "1512fd3f07": {
   "en": "Royal Decree",
   "es": "Orden real"
+ },
+ "1742c76af6": {
+  "en": "Set takes over the chosen ally's ultimate: it becomes Set's next ultimate.",
+  "es": "Set se apropia de la habilidad definitiva del aliado elegido: será la próxima habilidad definitiva de Set."
  },
  "18187f1767": {
   "en": "Frontline warrior with high damage who can restore his own health",
   "es": "Guerrero de primera línea con mucho daño y capaz de recuperar su propia salud"
  },
+ "1962300de7": {
+  "en": "All allies get +1 Initiative and +10 Armor for 2 turns.",
+  "es": "Todos los aliados obtienen +1 de iniciativa y +10 de armadura durante 2 turnos."
+ },
+ "1b3ea6fa63": {
+  "en": "Shiva advances 2 and takes a stance until it is broken. While it lasts, every enemy that deals damage takes {atk:70} damage; on a critical hit, Shiva strikes again.",
+  "es": "Shiva avanza 2 y adopta una postura hasta que la rompan. Mientras dure, cada enemigo que inflija daño recibe un daño de {atk:70}; con un golpe crítico, Shiva vuelve a golpear."
+ },
+ "1e6ec0ce56": {
+  "en": "If the target has more than 50 Armor, Thor immediately strikes it again for the same damage.",
+  "es": "Si el objetivo tiene más de 50 de armadura, Thor lo golpea de nuevo al instante con el mismo daño."
+ },
  "1f4338b747": {
   "en": "Slumber",
   "es": "Adormecer"
+ },
+ "2357365cfe": {
+  "en": "Shiva advances 2 and gets 2 different random effects out of six: +10 Attack, +10 Luck, +10 Evasion, +10 Accuracy, +10 Armor for 3 turns, or healing of 10% of max health.",
+  "es": "Shiva avanza 2 y obtiene 2 efectos distintos al azar de entre seis: +10 de ataque, +10 de suerte, +10 de evasión, +10 de precisión, +10 de armadura durante 3 turnos o una curación del 10 % de su salud máxima."
  },
  "2676025605": {
   "en": "Dance of the Trickster",
@@ -75,9 +131,29 @@
   "en": "Quaff Some Ale",
   "es": "Echar un trago de cerveza"
  },
+ "2f984fad76": {
+  "en": "Binds the target to the nearest living enemy behind it for 2 turns: 50% of the damage the target takes, and copies of its new debuffs, go to the bound unit.",
+  "es": "Une al objetivo con el enemigo vivo más cercano que tenga detrás durante 2 turnos: el 50 % del daño que recibe el objetivo y copias de sus nuevas penalizaciones pasan a la unidad unida."
+ },
+ "3002e93c62": {
+  "en": "All allies remove their debuffs and get regeneration of 7% of max health for 3 turns.",
+  "es": "Todos los aliados se quitan las penalizaciones y obtienen una regeneración del 7 % de su salud máxima durante 3 turnos."
+ },
  "309659e630": {
   "en": "Generalist who can use other gods' abilities",
   "es": "Todoterreno capaz de usar las habilidades de otros"
+ },
+ "30c00d6bae": {
+  "en": "Stance until Zeus's next turn. At the start of that turn, Zeus makes 5 strikes at random enemies; each strike deals {atk:30} damage.",
+  "es": "Postura hasta el siguiente turno de Zeus. Al inicio de ese turno, Zeus asesta 5 golpes a enemigos al azar; cada golpe inflige un daño de {atk:30}."
+ },
+ "32afab4367": {
+  "en": "Thor advances 2.",
+  "es": "Thor avanza 2."
+ },
+ "3364fc23ca": {
+  "en": "Places a mark of glory on an ally's position for 2 turns. The ally in that position — immediately, at the start of each of their turns and whenever they step onto it — gains 15 Majesty and +15 Evasion for 2 turns.",
+  "es": "Coloca una marca de gloria en la posición de un aliado durante 2 turnos. El aliado que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— obtiene 15 de majestad y +15 de evasión durante 2 turnos."
  },
  "33e6e0772e": {
   "en": "Sandstorm",
@@ -87,13 +163,29 @@
   "en": "Avatar",
   "es": "Avatar"
  },
+ "355761551a": {
+  "en": "Hits the target and 2 more enemies behind it. Everyone hit loses 40 Accuracy for 1 turn.",
+  "es": "Golpea al objetivo y a 2 enemigos más que tenga detrás. Todos los alcanzados pierden 40 de precisión durante 1 turno."
+ },
  "395f35797c": {
   "en": "Flock of Ravens",
   "es": "Bandada de cuervos"
  },
+ "3e6b8ed6b7": {
+  "en": "You can cast 1 more spell this round.",
+  "es": "En esta ronda puede lanzar 1 hechizo más."
+ },
  "3e7ab46461": {
   "en": "Mistletoe Arrow",
   "es": "Flecha de muérdago"
+ },
+ "3e7e9e968e": {
+  "en": "Places a curse mark on the chosen enemy position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:20} damage and -15 Armor for 1 turn.",
+  "es": "Coloca una marca de maldición en la posición enemiga elegida durante 3 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe un daño de {atk:20} y -15 de armadura durante 1 turno."
+ },
+ "3f103a4eba": {
+  "en": "The target loses 15 Accuracy for 3 turns. On a hit, the target takes {atk:30} damage over time for 3 turns.",
+  "es": "El objetivo pierde 15 de precisión durante 3 turnos. Si acierta, el objetivo recibe un daño periódico de {atk:30} durante 3 turnos."
  },
  "4024623af7": {
   "en": "Crushing Winds",
@@ -111,13 +203,29 @@
   "en": "I Am Pain",
   "es": "Yo soy el dolor"
  },
+ "43fdba03b2": {
+  "en": "Susanoo gets +25 Evasion for 1 turn and takes a stance until it is broken. While it lasts, anyone who attacks him — even if they miss — takes {atk:40} damage.",
+  "es": "Susanoo obtiene +25 de evasión durante 1 turno y adopta una postura hasta que la rompan. Mientras dure, quien lo ataque —aunque falle— recibe un daño de {atk:40}."
+ },
  "4479635711": {
   "en": "Flurry of Fists",
   "es": "Lluvia de puños"
  },
+ "45c4f19beb": {
+  "en": "Danu steps back 1 and takes a stance until it is broken. While it lasts, allies are immune to debuffs: each blocked debuff heals the ally for 10% of their max health.",
+  "es": "Danu retrocede 1 y adopta una postura hasta que la rompan. Mientras dure, los aliados son inmunes a las penalizaciones: cada penalización anulada cura al aliado un 10 % de su salud máxima."
+ },
+ "47c6e68798": {
+  "en": "Susanoo steps back 1 and places a mark on the target's position. At the start of Susanoo's next turn, the enemy in that position takes {atk:140} damage; this strike cannot miss.",
+  "es": "Susanoo retrocede 1 y coloca una marca en la posición del objetivo. Al inicio del siguiente turno de Susanoo, el enemigo que esté en ella recibe un daño de {atk:140}; este golpe no puede fallar."
+ },
  "49b9897227": {
   "en": "Cheap Shot",
   "es": "Golpe bajo"
+ },
+ "4ae403ff8e": {
+  "en": "Susanoo steps back 3. For each enemy killed by this ability, he heals 12% of his max health.",
+  "es": "Susanoo retrocede 3. Por cada enemigo que mate con esta habilidad, se cura un 12 % de su salud máxima."
  },
  "4b8d6cbc3d": {
   "en": "Cast Down",
@@ -135,6 +243,10 @@
   "en": "A Terrible End",
   "es": "Un final terrible"
  },
+ "504a2dc19e": {
+  "en": "Stance, until broken. While it lasts, anyone who damages Shiva takes 50% of that damage back and copies of all of Shiva's debuffs.",
+  "es": "Postura, hasta que la rompan. Mientras dure, quien le cause daño a Shiva recibe de vuelta el 50 % de ese daño y copias de todas sus penalizaciones."
+ },
  "54aa801374": {
   "en": "Reflection",
   "es": "Reflejo"
@@ -151,17 +263,41 @@
   "en": "Ride the Wave",
   "es": "Cabalgar la ola"
  },
+ "5a22b54e49": {
+  "en": "The ally advances 2 and gets +3 Initiative and +20 Accuracy for 2 turns.",
+  "es": "El aliado avanza 2 y obtiene +3 de iniciativa y +20 de precisión durante 2 turnos."
+ },
+ "5c83a03cdd": {
+  "en": "Stance, until broken. While it lasts, every enemy that moves takes {atk:70} damage.",
+  "es": "Postura, hasta que la rompan. Mientras dure, cada enemigo que se desplace recibe un daño de {atk:70}."
+ },
  "5eae09209b": {
   "en": "Swift Strike",
   "es": "Golpe veloz"
+ },
+ "6006c0602f": {
+  "en": "If Chernobog is below 50% health, the strike cannot miss and deals true damage.",
+  "es": "Si Chernobog tiene menos del 50 % de salud, el golpe no puede fallar e inflige daño puro."
+ },
+ "6049ef545a": {
+  "en": "Koschei restores 1 life charge (if he has fewer than the maximum) and gets +20 Armor for 1 turn.",
+  "es": "Koschéi recupera 1 carga de vida (si tiene menos del máximo) y obtiene +20 de armadura durante 1 turno."
  },
  "60f8adb698": {
   "en": "Sword Dance",
   "es": "Danza de la espada"
  },
+ "610830d03d": {
+  "en": "Removes all buffs from every ally and enemy. Each ally gets +7 Attack until the end of the battle for each buff removed from them.",
+  "es": "Quita todas las mejoras a todos los aliados y enemigos. Cada aliado obtiene +7 de ataque hasta el final del combate por cada mejora que se le haya quitado."
+ },
  "62a20e17d7": {
   "en": "Dead Calm",
   "es": "Calma chicha"
+ },
+ "649a1aea67": {
+  "en": "All other gods in the party lose all their Majesty. Every enemy takes damage: 1% of Chernobog's Attack for each point of Majesty lost.",
+  "es": "Todos los demás dioses del grupo pierden toda su majestad. Cada enemigo recibe daño: un 1 % del ataque de Chernobog por cada punto de majestad perdido."
  },
  "64d25c67d4": {
   "en": "Come at Me!",
@@ -171,13 +307,25 @@
   "en": "Precise Strike",
   "es": "Golpe preciso"
  },
+ "6d6a8b9fc4": {
+  "en": "Thor gets a provocation mark for 1 turn: single-target enemy attacks on his allies have a 50% chance to hit him instead. While the mark is active, every hit on Thor heals him for 7% of his max health.",
+  "es": "Thor obtiene una marca de provocación durante 1 turno: los ataques enemigos a un solo objetivo contra sus aliados tienen un 50 % de probabilidad de ir a él. Mientras la marca esté activa, cada golpe que reciba Thor lo cura un 7 % de su salud máxima."
+ },
  "6e02dad4a1": {
   "en": "Triumph of Evil",
   "es": "Triunfo del mal"
  },
+ "71fc877a71": {
+  "en": "On a hit, Set strikes the target again for each buff on it: each repeat deals {atk:30} damage. For each repeat that lands, the target loses 5 Armor for 3 turns.",
+  "es": "Si acierta, Set vuelve a golpear al objetivo por cada mejora que tenga: cada repetición inflige un daño de {atk:30}. Por cada repetición que acierte, el objetivo pierde 5 de armadura durante 3 turnos."
+ },
  "7212548964": {
   "en": "Hurl Mjölnir",
   "es": "Lanzar Mjölnir"
+ },
+ "73d8324269": {
+  "en": "If a spell has already been cast this round, the damage becomes true damage.",
+  "es": "Si en esta ronda ya se ha lanzado un hechizo, el daño pasa a ser puro."
  },
  "77e5f14a88": {
   "en": "The Last Battle",
@@ -186,6 +334,10 @@
  "786475bb6f": {
   "en": "Trust in Fate",
   "es": "Confía en el destino"
+ },
+ "792d74296b": {
+  "en": "Stance until Loki's next turn. At the start of that turn, all enemies take {atk:50} damage and Loki's Luck is doubled for 1 turn — already for this strike and for his whole turn.",
+  "es": "Postura hasta el siguiente turno de Loki. Al inicio de ese turno, todos los enemigos reciben un daño de {atk:50} y la suerte de Loki se duplica durante 1 turno: ya en este golpe y durante todo su turno."
  },
  "79ee842440": {
   "en": "Dance!",
@@ -198,6 +350,10 @@
  "7c48cf264d": {
   "en": "Voodoo Doll",
   "es": "Muñeco vudú"
+ },
+ "7cd8cf793b": {
+  "en": "Odin gets +5 Attack for 1 turn, and all his Attack buffs already in effect last 1 turn longer.",
+  "es": "Odín obtiene +5 de ataque durante 1 turno, y todas sus mejoras de ataque ya activas duran 1 turno más."
  },
  "7d3e027add": {
   "en": "Never-Ending Storm",
@@ -219,13 +375,29 @@
   "en": "Secret Magic",
   "es": "Magia secreta"
  },
+ "83c4044822": {
+  "en": "The ally with the lowest health restores 50% of the damage dealt.",
+  "es": "El aliado con menos salud recupera el 50 % del daño infligido."
+ },
  "84670a4857": {
   "en": "Unkillable",
   "es": "Inmatable"
  },
+ "84caf6fdec": {
+  "en": "Damage increases by {atk:60} for each life charge Koschei has lost.",
+  "es": "El daño aumenta en {atk:60} por cada carga de vida que haya perdido Koschéi."
+ },
  "868b8022e9": {
   "en": "Calculated Strike",
   "es": "Golpe calculado"
+ },
+ "886099d9ed": {
+  "en": "Deals true damage equal to 80% of the target's missing health.",
+  "es": "Inflige daño puro igual al 80 % de la salud que le falta al objetivo."
+ },
+ "8c36bc31a6": {
+  "en": "Thor restores 40% of his max health and removes all debuffs from himself.",
+  "es": "Thor recupera el 40 % de su salud máxima y se quita todas las penalizaciones."
  },
  "8f20c5b101": {
   "en": "Scorching Light",
@@ -235,9 +407,17 @@
   "en": "In Harmony with Nature",
   "es": "En armonía con la naturaleza"
  },
+ "986d3cf156": {
+  "en": "Stuns the enemy for 1 turn. The enemy loses 3 Initiative for 2 turns.",
+  "es": "Aturde al enemigo durante 1 turno. El enemigo pierde 3 de iniciativa durante 2 turnos."
+ },
  "99d60a7a7a": {
   "en": "Tank with low damage but enormous staying power",
   "es": "Tanque con poco daño, pero una resistencia descomunal"
+ },
+ "9aab9a1bd8": {
+  "en": "Places a raven mark on the target's position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:10} damage. An ally who attacks the marked enemy gets +15 Accuracy for 1 turn.",
+  "es": "Coloca una marca de cuervos en la posición del objetivo durante 3 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe un daño de {atk:10}. El aliado que ataque al enemigo marcado obtiene +15 de precisión durante 1 turno."
  },
  "9d74c33b95": {
   "en": "Lightning Hammer",
@@ -247,9 +427,17 @@
   "en": "Assassin with high evasion, strong crits and debuffs",
   "es": "Asesino con mucha evasión, críticos potentes y debilitaciones"
  },
+ "a0a8dcf8b6": {
+  "en": "The ally is stunned and becomes invulnerable until Set's next turn.",
+  "es": "El aliado queda aturdido y se vuelve invulnerable hasta el siguiente turno de Set."
+ },
  "a18bcfa9ea": {
   "en": "Foresight",
   "es": "Previsión"
+ },
+ "a287b47457": {
+  "en": "Damage increases by as many percent of Attack as Koschei has Armor.",
+  "es": "El daño aumenta en tantos puntos porcentuales del ataque como armadura tenga Koschéi."
  },
  "a6078725e9": {
   "en": "Lightning Strike",
@@ -259,6 +447,10 @@
   "en": "Back Off!",
   "es": "¡Atrás!"
  },
+ "a6c0ab52b4": {
+  "en": "Zeus gets the Never-Ending Storm mark until the end of the battle. At the start of each of Zeus's turns, lightning strikes a random enemy for {atk:60} damage. Each mark gives a separate strike.",
+  "es": "Zeus obtiene la marca de la tormenta sin fin hasta el final del combate. Al inicio de cada turno de Zeus, un rayo cae sobre un enemigo al azar e inflige un daño de {atk:60}. Cada marca da un golpe aparte."
+ },
  "a78248c061": {
   "en": "Mobile assassin with little health but very high damage",
   "es": "Asesino ágil con poca salud, pero un daño altísimo"
@@ -267,25 +459,65 @@
   "en": "Cycle of Destruction",
   "es": "Ciclo de destrucción"
  },
+ "b15851df97": {
+  "en": "Set steps back 1 and takes a stance until his next turn. While it lasts, the Majesty his allies would gain goes to Set instead, and the ally is healed for 10% of max health and gets +10 Armor for 1 turn in exchange.",
+  "es": "Set retrocede 1 y adopta una postura hasta su siguiente turno. Mientras dure, la majestad que ganarían sus aliados va a Set, y a cambio el aliado se cura un 10 % de su salud máxima y obtiene +10 de armadura durante 1 turno."
+ },
  "b2198f56b1": {
   "en": "STORM",
   "es": "TEMPESTAD"
+ },
+ "b2d33b6633": {
+  "en": "The ally gets +20 Armor for 3 turns. While the effect lasts, anyone who damages them takes 40% of that damage back.",
+  "es": "El aliado obtiene +20 de armadura durante 3 turnos. Mientras dure el efecto, quien le cause daño recibe de vuelta el 40 % de ese daño."
+ },
+ "b6dd6f7a7f": {
+  "en": "Removes all buffs from the target and breaks its stance. Zeus steps back 2.",
+  "es": "Quita todas las mejoras al objetivo y rompe su postura. Zeus retrocede 2."
  },
  "b930af325b": {
   "en": "Drink with Death",
   "es": "Bebe con la muerte"
  },
+ "b99b7796ab": {
+  "en": "Damage is reduced by a random 0–30%. Shiva restores health: 30% of max health minus that reduction.",
+  "es": "El daño se reduce entre un 0 y un 30 % al azar. Shiva recupera salud: el 30 % de su salud máxima menos esa reducción."
+ },
  "bd30294907": {
   "en": "Chains of the Underworld",
   "es": "Cadenas del inframundo"
+ },
+ "bd70da1baf": {
+  "en": "Koschei advances 2 and takes a stance until his next turn. While it lasts, he gets +30 Armor and a provocation mark: single-target enemy attacks on his allies have a 50% chance to hit him instead.",
+  "es": "Koschéi avanza 2 y adopta una postura hasta su siguiente turno. Mientras dure, obtiene +30 de armadura y una marca de provocación: los ataques enemigos a un solo objetivo contra sus aliados tienen un 50 % de probabilidad de ir a él."
+ },
+ "bed16c98aa": {
+  "en": "Stance, until broken. While it lasts, enemies cannot receive buffs: instead of each buff, the enemy takes {atk:80} damage.",
+  "es": "Postura, hasta que la rompan. Mientras dure, los enemigos no pueden recibir mejoras: en lugar de cada mejora, el enemigo recibe un daño de {atk:80}."
+ },
+ "c21f99f416": {
+  "en": "The target loses 20 Evasion and 20 Accuracy for 2 turns.",
+  "es": "El objetivo pierde 20 de evasión y 20 de precisión durante 2 turnos."
+ },
+ "c4be647402": {
+  "en": "On a hit, every stat debuff on the target lasts 1 turn longer. Stuns and damage over time are not extended.",
+  "es": "Si acierta, cada penalización de atributo del objetivo dura 1 turno más. El aturdimiento y el daño periódico no se prolongan."
  },
  "c64e1f698f": {
   "en": "Shadow Play",
   "es": "Juego de sombras"
  },
+ "c851b98c24": {
+  "en": "Poseidon advances 3 and gets +20 Evasion and +15 Attack for 3 turns.",
+  "es": "Poseidón avanza 3 y obtiene +20 de evasión y +15 de ataque durante 3 turnos."
+ },
  "c87dfcc5ce": {
   "en": "Support specializing in debuffs",
   "es": "Apoyo especializado en debilitaciones"
+ },
+ "cdd5bfc467": {
+  "en": "Samedi and the target take {atk:50} damage over time for 2 turns (the target only on a hit).",
+  "es": "Samedi y el objetivo reciben un daño periódico de {atk:50} durante 2 turnos (el objetivo, solo si acierta)."
  },
  "cf035fb078": {
   "en": "Soul Catcher",
@@ -295,13 +527,33 @@
   "en": "Mage who deals damage and empowers Lena's abilities",
   "es": "Maga que inflige daño y potencia las habilidades de Lena"
  },
+ "d08d05b767": {
+  "en": "Every enemy takes damage over time for 5 turns: 3% of their own max health for each debuff on them.",
+  "es": "Cada enemigo recibe daño periódico durante 5 turnos: un 3 % de su salud máxima por cada penalización que tenga."
+ },
  "d11f5cf2cf": {
   "en": "Allfather",
   "es": "Padre de todos"
  },
+ "d41417bbb2": {
+  "en": "If the target has 3 or more debuffs, it is stunned for 1 turn.",
+  "es": "Si el objetivo tiene 3 o más penalizaciones, queda aturdido durante 1 turno."
+ },
+ "d65ea2fb7d": {
+  "en": "Chernobog loses 7% of his max health. On a hit, the target and one more random enemy take {atk:20} damage over time for 3 turns.",
+  "es": "Chernobog pierde el 7 % de su salud máxima. Si acierta, el objetivo y otro enemigo al azar reciben un daño periódico de {atk:20} durante 3 turnos."
+ },
+ "d8df173da7": {
+  "en": "Knocks the target back 2.",
+  "es": "Empuja al objetivo 2 hacia atrás."
+ },
  "dcb79481ad": {
   "en": "Dominion of Darkness",
   "es": "Dominio de las tinieblas"
+ },
+ "df73ba3b44": {
+  "en": "Every fighter on the field — allies and enemies alike — gets +20 Luck and +20 Evasion but loses 30 Accuracy and 15 Armor for 2 turns.",
+  "es": "Todos los combatientes del campo —aliados y enemigos por igual— obtienen +20 de suerte y +20 de evasión, pero pierden 30 de precisión y 15 de armadura durante 2 turnos."
  },
  "e024d2dca6": {
   "en": "Wasting Away Over Gold",
@@ -311,9 +563,21 @@
   "en": "Into Tartarus",
   "es": "Al Tártaro"
  },
+ "e39233df74": {
+  "en": "Samedi steps back 2 and gets +30 Evasion for 2 turns.",
+  "es": "Samedi retrocede 2 y obtiene +30 de evasión durante 2 turnos."
+ },
  "e4693d2168": {
   "en": "Golden Khopesh",
   "es": "Jopesh dorado"
+ },
+ "e694be9da1": {
+  "en": "Thor gets the Thunder Hammer mark for 2 turns and an extra turn. While the Thunder Hammer mark is active, every time Thor uses an ability against an enemy, all enemies take {atk:5} true damage and have a 10% chance to be stunned.",
+  "es": "Thor obtiene la marca del martillo del trueno durante 2 turnos y un turno adicional. Mientras la marca del martillo del trueno esté activa, cada vez que Thor use una habilidad contra un enemigo, todos los enemigos reciben un daño puro de {atk:5} y tienen un 10 % de probabilidad de quedar aturdidos."
+ },
+ "e718c76bae": {
+  "en": "The target loses 2 Initiative and 20 Evasion for 2 turns.",
+  "es": "El objetivo pierde 2 de iniciativa y 20 de evasión durante 2 turnos."
  },
  "e7c0ce70bc": {
   "en": "Generalist who can do a little of everything",
@@ -327,9 +591,21 @@
   "en": "Kraken's Embrace",
   "es": "Abrazo del kraken"
  },
+ "edfa0ef2b7": {
+  "en": "The target is pulled forward 1 and loses 4 Initiative for 3 turns.",
+  "es": "El objetivo es atraído 1 hacia delante y pierde 4 de iniciativa durante 3 turnos."
+ },
+ "eeda074853": {
+  "en": "The target loses 40 Armor for 2 turns.",
+  "es": "El objetivo pierde 40 de armadura durante 2 turnos."
+ },
  "f0efb50114": {
   "en": "Into the Sarcophagus",
   "es": "Al sarcófago"
+ },
+ "f198e17d7f": {
+  "en": "Spends 15 Fantasy and heals an ally for 15% of their max health. With less than 15 Fantasy, there is no healing.",
+  "es": "Gasta 15 de fantasía y cura a un aliado un 15 % de su salud máxima. Si hay menos de 15 de fantasía, no cura."
  },
  "f1c985e620": {
   "en": "Ranged fighter with low health but very high damage",
@@ -338,6 +614,14 @@
  "f387c187d6": {
   "en": "Hammer Strike",
   "es": "Golpe de martillo"
+ },
+ "f551afe469": {
+  "en": "Stance, until broken. While it lasts, all allies get +20 Evasion and +15 Luck; the bonus is renewed at the start of each of Odin's turns.",
+  "es": "Postura, hasta que la rompan. Mientras dure, todos los aliados obtienen +20 de evasión y +15 de suerte; la bonificación se renueva al inicio de cada turno de Odín."
+ },
+ "f742695b1a": {
+  "en": "For 3 turns, each of the ally's hits on an enemy inflicts {atk:20} damage over time on that enemy for 4 turns.",
+  "es": "Durante 3 turnos, cada golpe del aliado a un enemigo le inflige un daño periódico de {atk:20} durante 4 turnos."
  },
  "fbd6f69e6e": {
   "en": "Support who greatly boosts majesty gain",

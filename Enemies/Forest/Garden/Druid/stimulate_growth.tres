@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Стимулировать рост"
-description = "Союзник на выбранной позиции получает +4 урона до конца боя."
+description = "Союзник на выбранной позиции получает +4 атаки до конца боя."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Position"

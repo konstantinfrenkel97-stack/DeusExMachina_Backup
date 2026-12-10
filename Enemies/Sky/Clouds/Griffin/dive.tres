@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Пикировать"
-description = "Марка на врага. В начале следующего хода наносит 200% урона."
+description = "Ставит метку на позицию цели. В начале следующего хода грифона противник на этой позиции получает урон {atk:200}."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "griffin_dive"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Ты принадлежишь лесу"
-description = "Тянет цель вперёд на 2 позиции."
+description = "Цель притягивается вперёд на 2."
 damage_modifier = 0.7
 majesty_gain = 0
 target_type = "Enemy"

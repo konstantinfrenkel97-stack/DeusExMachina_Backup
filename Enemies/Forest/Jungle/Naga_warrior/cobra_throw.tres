@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Бросок кобры"
-description = "0,8 урона. Вперёд 1. Цель получает периодический урон 0,3 на 2 хода."
+description = "Нага продвигается вперёд на 1. При попадании цель получает периодический урон {atk:30} на 2 хода."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Enemy"

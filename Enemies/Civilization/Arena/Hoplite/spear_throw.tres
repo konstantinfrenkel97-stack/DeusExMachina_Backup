@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Бросок копья"
-description = "1.2 урона по задним позициям."
+description = ""
 damage_modifier = 1.2
 majesty_gain = 0
 ability_marker = "hoplite_spear_throw"

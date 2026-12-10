@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Луч луны"
-description = "0,7 урона. Цель назад 1. Себя назад 1."
+description = "Цель отлетает назад на 1, валькирия отходит назад на 1."
 damage_modifier = 0.7
 majesty_gain = 0
 target_type = "Enemy"

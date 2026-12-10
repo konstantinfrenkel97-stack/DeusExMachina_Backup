@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Ни шагу"
-description = "Цель не может передвигаться на 1 ход."
+description = "Цель не может перемещаться 1 ход."
 damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"

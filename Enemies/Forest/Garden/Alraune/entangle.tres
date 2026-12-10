@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Оплетание"
-description = "0,8 урона. Цель притягивается вперёд на 1. Теряет 3 инициативы на 2 хода."
+description = "Цель притягивается вперёд на 1 и теряет 3 инициативы на 2 хода."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Enemy"

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ht")
 name = "Охота"
-description = "Наносит 150% урона."
+description = "Индиго бьёт цель, отходит назад на 1 и встаёт в стойку до своего следующего хода. В начале этого хода он ещё раз атакует случайного противника на 2–3 позиции с тем же уроном. Снимает все бонусы «Взять след»."
 damage_modifier = 1.5
 majesty_gain = 0
 effect_types = Array[String](["self_push_back"])

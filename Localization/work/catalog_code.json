@@ -253,7 +253,7 @@
 "code": true
 },
 {
-"ru": "%s получает метку Hammer_of_lightning на %d ход(ов).",
+"ru": "%s получает метку громового молота на %d ход(ов).",
 "group": "code/root",
 "where": [
 "battle_effects.gd:219"
@@ -320,6 +320,15 @@
 "group": "code/root",
 "where": [
 "battle_effects.gd:277"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Проклятый взгляд",
+"group": "code/root",
+"where": [
+"battle_effects.gd:284"
 ],
 "abil": false,
 "code": true
@@ -840,7 +849,7 @@
 "group": "code/root",
 "where": [
 "battle_marks.gd:104",
-"combatant_visual.gd:672"
+"combatant_visual.gd:670"
 ],
 "abil": false,
 "code": true
@@ -896,7 +905,7 @@
 "where": [
 "battle_marks.gd:138",
 "Enemy_logic/seawitch_logic.gd:64",
-"Battle/ability_marker_handlers.gd:791"
+"Battle/ability_marker_handlers.gd:793"
 ],
 "abil": false,
 "code": true
@@ -916,7 +925,7 @@
 "where": [
 "battle_marks.gd:142",
 "Enemy_logic/inquisitor_logic.gd:17",
-"Battle/ability_marker_handlers.gd:1130"
+"Battle/ability_marker_handlers.gd:1132"
 ],
 "abil": false,
 "code": true
@@ -935,8 +944,8 @@
 "group": "code/root",
 "where": [
 "battle_marks.gd:147",
-"combatant_visual.gd:673",
-"Battle/battle_abilities.gd:552"
+"combatant_visual.gd:671",
+"Battle/battle_abilities.gd:555"
 ],
 "abil": false,
 "code": true
@@ -1065,8 +1074,8 @@
 "where": [
 "battle_marks.gd:221",
 "battle_marks.gd:222",
-"Battle/ability_marker_handlers.gd:489",
-"Battle/ability_marker_handlers.gd:490"
+"Battle/ability_marker_handlers.gd:491",
+"Battle/ability_marker_handlers.gd:492"
 ],
 "abil": false,
 "code": true
@@ -1086,8 +1095,8 @@
 "where": [
 "battle_marks.gd:229",
 "battle_marks.gd:230",
-"Battle/ability_marker_handlers.gd:1081",
-"Battle/ability_marker_handlers.gd:1082"
+"Battle/ability_marker_handlers.gd:1083",
+"Battle/ability_marker_handlers.gd:1084"
 ],
 "abil": false,
 "code": true
@@ -1188,7 +1197,7 @@
 "where": [
 "battle_setup.gd:34",
 "Scripts/locations.gd:13",
-"Battle/battle_abilities.gd:853"
+"Battle/battle_abilities.gd:856"
 ],
 "abil": false,
 "code": true
@@ -1571,7 +1580,7 @@
 "ru": "Неубиваемый",
 "group": "code/root",
 "where": [
-"combatant.gd:614"
+"combatant.gd:617"
 ],
 "abil": false,
 "code": true
@@ -1580,9 +1589,9 @@
 "ru": "Грациозная осанка",
 "group": "code/root",
 "where": [
-"combatant.gd:617",
-"Battle/battle_abilities.gd:1135",
-"Battle/battle_abilities.gd:1137"
+"combatant.gd:620",
+"Battle/battle_abilities.gd:1138",
+"Battle/battle_abilities.gd:1140"
 ],
 "abil": false,
 "code": true
@@ -1591,7 +1600,7 @@
 "ru": "%s сопротивляется оглушению (шанс %d%%).",
 "group": "code/root",
 "where": [
-"combatant.gd:666"
+"combatant.gd:669"
 ],
 "abil": false,
 "code": true
@@ -1636,7 +1645,7 @@
 "ru": "\nДлительность: %s",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:634"
+"combatant_visual.gd:632"
 ],
 "abil": false,
 "code": true
@@ -1645,7 +1654,7 @@
 "ru": "периодический урон %d",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:639"
+"combatant_visual.gd:637"
 ],
 "abil": false,
 "code": true
@@ -1654,7 +1663,7 @@
 "ru": "регенерация %d%%",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:641",
+"combatant_visual.gd:639",
 "Missions/Effects/mission_effect.gd:62"
 ],
 "abil": false,
@@ -1664,7 +1673,7 @@
 "ru": "оглушение",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:643",
+"combatant_visual.gd:641",
 "Missions/Effects/mission_effect.gd:61"
 ],
 "abil": false,
@@ -1674,7 +1683,7 @@
 "ru": "обездвиживание",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:645"
+"combatant_visual.gd:643"
 ],
 "abil": false,
 "code": true
@@ -1683,7 +1692,7 @@
 "ru": "уникальная метка",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:647"
+"combatant_visual.gd:645"
 ],
 "abil": false,
 "code": true
@@ -1692,7 +1701,7 @@
 "ru": "+%d к %s",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:649"
+"combatant_visual.gd:647"
 ],
 "abil": false,
 "code": true
@@ -1701,7 +1710,7 @@
 "ru": "%d к %s",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:651"
+"combatant_visual.gd:649"
 ],
 "abil": false,
 "code": true
@@ -1710,8 +1719,10 @@
 "ru": "до конца боя",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:659",
-"combatant_visual.gd:691"
+"combatant_visual.gd:657",
+"combatant_visual.gd:689",
+"Scripts/ability_tooltip.gd:96",
+"Scripts/ability_tooltip.gd:125"
 ],
 "abil": false,
 "code": true
@@ -1720,7 +1731,7 @@
 "ru": "заканчивается",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:661"
+"combatant_visual.gd:659"
 ],
 "abil": false,
 "code": true
@@ -1729,7 +1740,9 @@
 "ru": "%d ход(ов)",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:662"
+"combatant_visual.gd:660",
+"Scripts/ability_tooltip.gd:96",
+"Scripts/ability_tooltip.gd:125"
 ],
 "abil": false,
 "code": true
@@ -1738,7 +1751,7 @@
 "ru": "Громовой молот",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:666"
+"combatant_visual.gd:664"
 ],
 "abil": false,
 "code": true
@@ -1747,7 +1760,7 @@
 "ru": "Нескончаемый шторм",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:667"
+"combatant_visual.gd:665"
 ],
 "abil": false,
 "code": true
@@ -1756,7 +1769,7 @@
 "ru": "Провокация Тора",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:668"
+"combatant_visual.gd:666"
 ],
 "abil": false,
 "code": true
@@ -1765,9 +1778,9 @@
 "ru": "Растительный яд",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:669",
-"Battle/ability_marker_handlers.gd:1069",
-"Battle/battle_abilities.gd:573"
+"combatant_visual.gd:667",
+"Battle/ability_marker_handlers.gd:1071",
+"Battle/battle_abilities.gd:576"
 ],
 "abil": false,
 "code": true
@@ -1776,7 +1789,7 @@
 "ru": "Метка невинности",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:670",
+"combatant_visual.gd:668",
 "Scripts/data_tables.gd:62"
 ],
 "abil": false,
@@ -1786,7 +1799,7 @@
 "ru": "Метка провокации",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:671"
+"combatant_visual.gd:669"
 ],
 "abil": false,
 "code": true
@@ -1795,7 +1808,7 @@
 "ru": "Шипы корней",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:674"
+"combatant_visual.gd:672"
 ],
 "abil": false,
 "code": true
@@ -1804,7 +1817,7 @@
 "ru": "Гармония с природой",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:675"
+"combatant_visual.gd:673"
 ],
 "abil": false,
 "code": true
@@ -1813,7 +1826,7 @@
 "ru": "Блокировка ульты",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:676"
+"combatant_visual.gd:674"
 ],
 "abil": false,
 "code": true
@@ -1822,7 +1835,7 @@
 "ru": "Загадка Сфинкса",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:677"
+"combatant_visual.gd:675"
 ],
 "abil": false,
 "code": true
@@ -1831,7 +1844,7 @@
 "ru": "Ослабление",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:681"
+"combatant_visual.gd:679"
 ],
 "abil": false,
 "code": true
@@ -1840,7 +1853,7 @@
 "ru": "Усиление",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:683"
+"combatant_visual.gd:681"
 ],
 "abil": false,
 "code": true
@@ -1849,7 +1862,7 @@
 "ru": "до следующего хода",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:690"
+"combatant_visual.gd:688"
 ],
 "abil": false,
 "code": true
@@ -1858,7 +1871,7 @@
 "ru": "пока стойка не сбита",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:692"
+"combatant_visual.gd:690"
 ],
 "abil": false,
 "code": true
@@ -1867,7 +1880,7 @@
 "ru": "здоровье",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:697",
+"combatant_visual.gd:695",
 "Scripts/stat_icon_formatter.gd:62",
 "Battle/battle_scene.gd:323"
 ],
@@ -1878,7 +1891,7 @@
 "ru": "максимальное здоровье",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:698"
+"combatant_visual.gd:696"
 ],
 "abil": false,
 "code": true
@@ -1887,7 +1900,7 @@
 "ru": "атаку",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:699"
+"combatant_visual.gd:697"
 ],
 "abil": false,
 "code": true
@@ -1896,7 +1909,7 @@
 "ru": "броню",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:700"
+"combatant_visual.gd:698"
 ],
 "abil": false,
 "code": true
@@ -1905,7 +1918,7 @@
 "ru": "точность",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:701",
+"combatant_visual.gd:699",
 "Scripts/stat_icon_formatter.gd:72",
 "Battle/battle_scene.gd:325"
 ],
@@ -1916,7 +1929,7 @@
 "ru": "уклонение",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:702",
+"combatant_visual.gd:700",
 "Scripts/stat_icon_formatter.gd:77",
 "Battle/battle_scene.gd:326"
 ],
@@ -1927,7 +1940,7 @@
 "ru": "удачу",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:703"
+"combatant_visual.gd:701"
 ],
 "abil": false,
 "code": true
@@ -1936,7 +1949,7 @@
 "ru": "инициативу",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:704"
+"combatant_visual.gd:702"
 ],
 "abil": false,
 "code": true
@@ -1945,7 +1958,7 @@
 "ru": "метку провокации",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:705"
+"combatant_visual.gd:703"
 ],
 "abil": false,
 "code": true
@@ -1954,7 +1967,7 @@
 "ru": "неуязвимость",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:706"
+"combatant_visual.gd:704"
 ],
 "abil": false,
 "code": true
@@ -1963,7 +1976,7 @@
 "ru": "шанс крита",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:707"
+"combatant_visual.gd:705"
 ],
 "abil": false,
 "code": true
@@ -1972,7 +1985,7 @@
 "ru": "Промах",
 "group": "code/root",
 "where": [
-"combatant_visual.gd:882"
+"combatant_visual.gd:880"
 ],
 "abil": false,
 "code": true
@@ -2031,7 +2044,205 @@
 "group": "code/Enemy_logic",
 "where": [
 "Enemy_logic/thorn_fairy_logic.gd:26",
-"Battle/ability_marker_handlers.gd:1376"
+"Battle/ability_marker_handlers.gd:1378"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "%s%% от атаки",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:39"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "%s (%s%% от атаки)",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:40"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Чистый урон: %s",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:63"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Урон: %s",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:63"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Стоимость: %d величия",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:66"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Величие: +%d",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:68"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Цель: %s",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:70"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Дополнительные цели: +%d",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:88"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "%d%% макс. здоровья цели",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:105"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "При критическом ударе: ",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:108"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "При попадании: ",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:110"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "периодический урон %s на %d ход(ов).",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:111"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "При критическом ударе оглушает цель на %d ход(ов).",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:113"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Не может промахнуться.",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:115"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Сбивает стойку цели.",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:117"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Стойка.",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:120"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Ставит метку на позицию %d стороны %s",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:128"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "врагов",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:129"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "союзников",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:129"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": " на %d ход(ов)",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:131"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Метка наносит урон: %s.",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:134"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "Метка: %s.",
+"group": "code/Scripts",
+"where": [
+"Scripts/ability_tooltip.gd:136"
 ],
 "abil": false,
 "code": true
@@ -3140,7 +3351,7 @@
 "code": true
 },
 {
-"ru": "Пока стойка активна, величие союзников перехватывается Сетом; союзник вместо этого лечится на 10% HP и получает +10 брони на 2 хода.",
+"ru": "Пока стойка активна, величие союзников перехватывается Сетом; союзник вместо этого лечится на 10% HP и получает +10 брони на 1 ход.",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:205"
@@ -3221,7 +3432,7 @@
 "code": true
 },
 {
-"ru": "Метка провокации: враги должны атаковать эту цель, если могут.",
+"ru": "Метка провокации: одиночные атаки противников по союзникам этого бойца с шансом 50% уходят в него.",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:222"
@@ -3555,7 +3766,7 @@
 "code": true
 },
 {
-"ru": "Дану: в конце хода получает атаку за часть здоровья, восстановленного в этот ход.",
+"ru": "В конце своего хода Дану получает на 3 хода атаку, равную половине здоровья, восстановленного за этот ход",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:259",
@@ -4235,7 +4446,7 @@
 "code": true
 },
 {
-"ru": "Урон и броня растут при потере HP",
+"ru": "+5 атаки и +5 брони за каждые полные 10% недостающего здоровья",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:349"
@@ -4244,7 +4455,7 @@
 "code": true
 },
 {
-"ru": "Множитель урона зависит от позиции цели",
+"ru": "Урон зависит от позиции цели: по 1-й — 80%, по 2-й — 100%, по 3-й — 120%, по 4-й — 150%",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:350"
@@ -4280,7 +4491,7 @@
 "code": true
 },
 {
-"ru": "Каждый крит накладывает стан на цель (1 ход)",
+"ru": "Каждый критический удар Локи оглушает цель на 1 ход",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:354"
@@ -4343,7 +4554,7 @@
 "code": true
 },
 {
-"ru": "В начале хода восстанавливает 5% HP за каждый уникальный бафф",
+"ru": "В начале хода восстанавливает 5% максимального здоровья за каждый бафф из разных источников",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:361"
@@ -4424,7 +4635,7 @@
 "code": true
 },
 {
-"ru": "5 зарядов жизни: при смерти теряет 1 заряд и восстанавливает HP",
+"ru": "5 зарядов жизни: вместо гибели Кощей тратит заряд, восстанавливает 50% здоровья и теряет все эффекты",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:370"
@@ -4442,7 +4653,7 @@
 "code": true
 },
 {
-"ru": "При применении заклинания на врага: 10% периодического урона на 2 хода",
+"ru": "Когда на противника применяют заклинание, он получает периодический урон 10% своего максимального здоровья на 2 хода",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:372"
@@ -4982,7 +5193,7 @@
 "code": true
 },
 {
-"ru": "Продлевает дебаффы на противниках",
+"ru": "Дебаффы отряда Самди на противниках с шансом 50% длятся на 1 ход дольше",
 "group": "code/Scripts",
 "where": [
 "Scripts/data_tables.gd:436"
@@ -5525,7 +5736,7 @@
 "Battle/battle_scene.gd:42",
 "Battle/battle_scene.gd:328",
 "Battle/battle_unit_info.gd:252",
-"Campaign/campaign_god_detail.gd:337",
+"Campaign/campaign_god_detail.gd:259",
 "Campaign/campaign_screen.gd:135",
 "Campaign/campaign_screen.gd:730",
 "Items/item_resource.gd:95",
@@ -5708,7 +5919,7 @@
 "ru": "Доступно с линий: %s",
 "group": "code/Scripts",
 "where": [
-"Scripts/stat_icon_formatter.gd:134"
+"Scripts/stat_icon_formatter.gd:135"
 ],
 "abil": false,
 "code": true
@@ -5717,7 +5928,7 @@
 "ru": "Цель на линиях: %s",
 "group": "code/Scripts",
 "where": [
-"Scripts/stat_icon_formatter.gd:138"
+"Scripts/stat_icon_formatter.gd:139"
 ],
 "abil": false,
 "code": true
@@ -5887,7 +6098,7 @@
 "code": true
 },
 {
-"ru": "Забвение — плата за то, что боги созданы человеком. Каждая пройденная миссия добавляет богам отряда 0,5 забвения, а гибель в бою или сдача — сразу 2 уровня. Каждый полный уровень снижает все характеристики бога на 10%%. Набрав 5 уровней, бог растворяется навсегда.",
+"ru": "Забвение — плата за то, что боги созданы человеком. Каждая пройденная миссия добавляет богам отряда 0,5 забвения, а гибель в бою или сдача — сразу 2 уровня. Каждый полный уровень снижает все характеристики бога на 10%%. Набрав 5 уровней, бог растворяется навсегда.\n\nЗабвение снимается в Колодце памяти: «Вспомнить прошлое» убирает 1 уровень за %d мыслей. Миф дал вам %d мыслей — загляните в колодец.",
 "group": "code/Scripts",
 "where": [
 "Scripts/tutorial_texts.gd:74"
@@ -5899,7 +6110,7 @@
 "ru": "Сад творения — здесь вы создаёте новых богов и артефакты.",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:85"
+"Scripts/tutorial_texts.gd:83"
 ],
 "abil": false,
 "code": true
@@ -5908,7 +6119,7 @@
 "ru": "Весы переосмысления — можно улучшить артефакт («Додумать») или обменять мысли на эссенцию («Передумать»).",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:86"
+"Scripts/tutorial_texts.gd:84"
 ],
 "abil": false,
 "code": true
@@ -5917,7 +6128,7 @@
 "ru": "Бесконечная библиотека — здесь вы можете увеличивать фантазию и улучшать способности Лены.",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:87"
+"Scripts/tutorial_texts.gd:85"
 ],
 "abil": false,
 "code": true
@@ -5926,7 +6137,7 @@
 "ru": "Колодец памяти — здесь вы можете полностью исцелить бога («Забыть боль») или снять с него один уровень забвения («Вспомнить прошлое»).",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:88"
+"Scripts/tutorial_texts.gd:86"
 ],
 "abil": false,
 "code": true
@@ -5935,7 +6146,7 @@
 "ru": "У каждого бога есть личная страница — она открывается, если кликнуть на портрет. Там же экипировка - она делится на три группы: оружие, броня и безделушки. Бог может носить по одному предмету каждого типа.",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:89"
+"Scripts/tutorial_texts.gd:87"
 ],
 "abil": false,
 "code": true
@@ -5944,7 +6155,7 @@
 "ru": "Обязательные боги",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:96"
+"Scripts/tutorial_texts.gd:94"
 ],
 "abil": false,
 "code": true
@@ -5953,7 +6164,7 @@
 "ru": "Некоторым миссиям нужен конкретный бог в отряде — это видно по надписи «Нужен: …» и его портрету на экране выбора отряда. Пока такого бога нет среди выбранных, кнопка «Вперёд» неактивна — миссия не начнётся.",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:97"
+"Scripts/tutorial_texts.gd:95"
 ],
 "abil": false,
 "code": true
@@ -5962,7 +6173,7 @@
 "ru": "Позиции в отряде",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:99"
+"Scripts/tutorial_texts.gd:97"
 ],
 "abil": false,
 "code": true
@@ -5971,7 +6182,7 @@
 "ru": "У отряда 4 позиции. Правые позиции (ближе к врагу) — для воинов и танков: тех, кто наносит и принимает удары в ближнем бою. Левые позиции (дальше от врага) — для стрелков и поддержки: тех, кто атакует издалека, лечит или усиливает союзников. У каждого бога есть приоритетные позиции — они подсвечиваются при выборе.",
 "group": "code/Scripts",
 "where": [
-"Scripts/tutorial_texts.gd:100"
+"Scripts/tutorial_texts.gd:98"
 ],
 "abil": false,
 "code": true
@@ -6533,7 +6744,7 @@
 "ru": "  → [Змеиный король] У %s немедленно срабатывает периодический урон: %d. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:209"
+"Battle/ability_marker_handlers.gd:211"
 ],
 "abil": false,
 "code": true
@@ -6542,7 +6753,7 @@
 "ru": "  → [Удар молота] Броня цели выше 50 — повторный удар: %d урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:222"
+"Battle/ability_marker_handlers.gd:224"
 ],
 "abil": false,
 "code": true
@@ -6551,13 +6762,13 @@
 "ru": "  → %s повержен!",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:225",
-"Battle/ability_marker_handlers.gd:267",
-"Battle/ability_marker_handlers.gd:886",
-"Battle/ability_marker_handlers.gd:972",
-"Battle/ability_marker_handlers.gd:1172",
-"Battle/battle_abilities.gd:780",
-"Battle/battle_abilities.gd:887",
+"Battle/ability_marker_handlers.gd:227",
+"Battle/ability_marker_handlers.gd:269",
+"Battle/ability_marker_handlers.gd:888",
+"Battle/ability_marker_handlers.gd:974",
+"Battle/ability_marker_handlers.gd:1174",
+"Battle/battle_abilities.gd:783",
+"Battle/battle_abilities.gd:890",
 "Battle/battle_formation.gd:139",
 "Battle/battle_passives.gd:344",
 "Battle/battle_passives.gd:381",
@@ -6577,7 +6788,7 @@
 "ru": "  → [Удар молота] Броня цели выше 50 — повторный удар промахнулся.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:236"
+"Battle/ability_marker_handlers.gd:238"
 ],
 "abil": false,
 "code": true
@@ -6586,7 +6797,7 @@
 "ru": "  → [Танец меча] %s исцеляется на %d HP за убийство. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:246"
+"Battle/ability_marker_handlers.gd:248"
 ],
 "abil": false,
 "code": true
@@ -6595,7 +6806,7 @@
 "ru": "  → [Разорвать] Повтор #%d: %s получает %d урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:264"
+"Battle/ability_marker_handlers.gd:266"
 ],
 "abil": false,
 "code": true
@@ -6604,7 +6815,7 @@
 "ru": "  → [Разорвать] Повтор #%d: промах по %s.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:278"
+"Battle/ability_marker_handlers.gd:280"
 ],
 "abil": false,
 "code": true
@@ -6613,7 +6824,7 @@
 "ru": "Разорвать",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:282"
+"Battle/ability_marker_handlers.gd:284"
 ],
 "abil": false,
 "code": true
@@ -6622,7 +6833,7 @@
 "ru": "  → [Разорвать] %s теряет %d брони на %d хода (%d попаданий из %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:283"
+"Battle/ability_marker_handlers.gd:285"
 ],
 "abil": false,
 "code": true
@@ -6631,8 +6842,8 @@
 "ru": "В саркофаг",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:292",
-"Battle/ability_marker_handlers.gd:293"
+"Battle/ability_marker_handlers.gd:294",
+"Battle/ability_marker_handlers.gd:295"
 ],
 "abil": false,
 "code": true
@@ -6641,7 +6852,7 @@
 "ru": "  → [В саркофаг] %s оглушён и неуязвим до следующего хода Сета.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:294"
+"Battle/ability_marker_handlers.gd:296"
 ],
 "abil": false,
 "code": true
@@ -6650,7 +6861,7 @@
 "ru": "  → [Узурпировать] %s забирает ульту «%s» у %s.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:304"
+"Battle/ability_marker_handlers.gd:306"
 ],
 "abil": false,
 "code": true
@@ -6659,7 +6870,7 @@
 "ru": "  → [Узурпировать] Нельзя узурпировать собственную ульту.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:307"
+"Battle/ability_marker_handlers.gd:309"
 ],
 "abil": false,
 "code": true
@@ -6668,7 +6879,7 @@
 "ru": "  → [Узурпировать] У %s нет ульты.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:309"
+"Battle/ability_marker_handlers.gd:311"
 ],
 "abil": false,
 "code": true
@@ -6677,9 +6888,9 @@
 "ru": "Танец бога обмана",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:317",
-"Battle/ability_marker_handlers.gd:330",
-"Battle/ability_marker_handlers.gd:335"
+"Battle/ability_marker_handlers.gd:319",
+"Battle/ability_marker_handlers.gd:332",
+"Battle/ability_marker_handlers.gd:337"
 ],
 "abil": false,
 "code": true
@@ -6688,7 +6899,7 @@
 "ru": "  → [Танец бога обмана] %s: вперёд 1 (линия %d → %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:322"
+"Battle/ability_marker_handlers.gd:324"
 ],
 "abil": false,
 "code": true
@@ -6697,7 +6908,7 @@
 "ru": "  → [Танец бога обмана] %s: +30 уклонения (2 хода), %d враг(ов) теряют по 10 удачи, +%d удачи (2 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:336"
+"Battle/ability_marker_handlers.gd:338"
 ],
 "abil": false,
 "code": true
@@ -6706,7 +6917,7 @@
 "ru": "  → [Чахнуть над златом] %s восстанавливает 15 фантазии (итого: %d) и снимает дебаффы.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:343"
+"Battle/ability_marker_handlers.gd:345"
 ],
 "abil": false,
 "code": true
@@ -6715,7 +6926,7 @@
 "ru": "  → [Назад!] %s восстанавливает 1 заряд жизни (осталось: %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:350"
+"Battle/ability_marker_handlers.gd:352"
 ],
 "abil": false,
 "code": true
@@ -6724,7 +6935,7 @@
 "ru": "  → [Назад!] %s уже имеет максимум зарядов жизни.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:353"
+"Battle/ability_marker_handlers.gd:355"
 ],
 "abil": false,
 "code": true
@@ -6733,7 +6944,7 @@
 "ru": "Назад!",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:356"
+"Battle/ability_marker_handlers.gd:358"
 ],
 "abil": false,
 "code": true
@@ -6742,7 +6953,7 @@
 "ru": "  → [Назад!] %s получает +20 брони на %d ход(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:357"
+"Battle/ability_marker_handlers.gd:359"
 ],
 "abil": false,
 "code": true
@@ -6751,7 +6962,7 @@
 "ru": "  → [Касание смерти] Дебаффы на %s продлены на 1 ход.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:369"
+"Battle/ability_marker_handlers.gd:371"
 ],
 "abil": false,
 "code": true
@@ -6760,7 +6971,7 @@
 "ru": "  → [Ловец душ] %s исцеляет %s на %d HP (%d → %d). Потрачено 15 фантазии.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:381"
+"Battle/ability_marker_handlers.gd:383"
 ],
 "abil": false,
 "code": true
@@ -6769,7 +6980,7 @@
 "ru": "  → [Ловец душ] Недостаточно фантазии (%d/15).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:385"
+"Battle/ability_marker_handlers.gd:387"
 ],
 "abil": false,
 "code": true
@@ -6778,7 +6989,7 @@
 "ru": "Усыпление",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:394"
+"Battle/ability_marker_handlers.gd:396"
 ],
 "abil": false,
 "code": true
@@ -6787,7 +6998,7 @@
 "ru": "  → [Усыпление] %s: %d дебаффов → оглушение на %d ход(ов)!",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:395"
+"Battle/ability_marker_handlers.gd:397"
 ],
 "abil": false,
 "code": true
@@ -6796,7 +7007,7 @@
 "ru": "  → [Усыпление] ",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:397"
+"Battle/ability_marker_handlers.gd:399"
 ],
 "abil": false,
 "code": true
@@ -6805,7 +7016,7 @@
 "ru": "  → [Усыпление] %s: %d дебаффов (нужно 3 для оглушения).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:399"
+"Battle/ability_marker_handlers.gd:401"
 ],
 "abil": false,
 "code": true
@@ -6814,7 +7025,7 @@
 "ru": "  → [Тайная магия] %s может использовать ещё одно заклинание в этом раунде.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:404"
+"Battle/ability_marker_handlers.gd:406"
 ],
 "abil": false,
 "code": true
@@ -6823,7 +7034,7 @@
 "ru": "Власть тьмы",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:414"
+"Battle/ability_marker_handlers.gd:416"
 ],
 "abil": false,
 "code": true
@@ -6832,7 +7043,7 @@
 "ru": "  → [Власть тьмы] %s получает %d периодического урона на %d ходов (%d дебаффов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:415"
+"Battle/ability_marker_handlers.gd:417"
 ],
 "abil": false,
 "code": true
@@ -6841,7 +7052,7 @@
 "ru": "По голове",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:423"
+"Battle/ability_marker_handlers.gd:425"
 ],
 "abil": false,
 "code": true
@@ -6850,7 +7061,7 @@
 "ru": "  → [По голове] %s оглушён! (15%% шанс).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:424"
+"Battle/ability_marker_handlers.gd:426"
 ],
 "abil": false,
 "code": true
@@ -6859,7 +7070,7 @@
 "ru": "  → [По голове] ",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:426"
+"Battle/ability_marker_handlers.gd:428"
 ],
 "abil": false,
 "code": true
@@ -6868,7 +7079,7 @@
 "ru": "  → [Львиный укус] %s исцеляется на %d HP (половина урона). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:436"
+"Battle/ability_marker_handlers.gd:438"
 ],
 "abil": false,
 "code": true
@@ -6877,7 +7088,7 @@
 "ru": "  → [Могучий удар] %s: +5 урона до конца боя (итого: %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:442"
+"Battle/ability_marker_handlers.gd:444"
 ],
 "abil": false,
 "code": true
@@ -6886,7 +7097,7 @@
 "ru": "  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:449"
+"Battle/ability_marker_handlers.gd:451"
 ],
 "abil": false,
 "code": true
@@ -6895,7 +7106,7 @@
 "ru": "Двигаться вместе с песком",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:451"
+"Battle/ability_marker_handlers.gd:453"
 ],
 "abil": false,
 "code": true
@@ -6904,7 +7115,7 @@
 "ru": "  → [Двигаться с песком] %s: +20 уклонения на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:452"
+"Battle/ability_marker_handlers.gd:454"
 ],
 "abil": false,
 "code": true
@@ -6913,7 +7124,7 @@
 "ru": "  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:461"
+"Battle/ability_marker_handlers.gd:463"
 ],
 "abil": false,
 "code": true
@@ -6922,7 +7133,7 @@
 "ru": "Волна скарабеев",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:464"
+"Battle/ability_marker_handlers.gd:466"
 ],
 "abil": false,
 "code": true
@@ -6931,7 +7142,7 @@
 "ru": "  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:465"
+"Battle/ability_marker_handlers.gd:467"
 ],
 "abil": false,
 "code": true
@@ -6940,8 +7151,8 @@
 "ru": "Отсрочка от смерти",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:476",
-"Battle/ability_marker_handlers.gd:478"
+"Battle/ability_marker_handlers.gd:478",
+"Battle/ability_marker_handlers.gd:480"
 ],
 "abil": false,
 "code": true
@@ -6950,7 +7161,7 @@
 "ru": "  → [Отсрочка от смерти] %s: восстановление %d HP (%d → %d), +15 урона и точности на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:479"
+"Battle/ability_marker_handlers.gd:481"
 ],
 "abil": false,
 "code": true
@@ -6959,7 +7170,7 @@
 "ru": "  → [Отсрочка от смерти] %s: HP выше 40%% — отсрочка не требуется.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:481"
+"Battle/ability_marker_handlers.gd:483"
 ],
 "abil": false,
 "code": true
@@ -6968,7 +7179,7 @@
 "ru": "  → [Древнее проклятие] Метка на позиции %d: -2 урона и -2 брони до конца боя.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:499"
+"Battle/ability_marker_handlers.gd:501"
 ],
 "abil": false,
 "code": true
@@ -6977,7 +7188,7 @@
 "ru": "Аура смерти",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:506"
+"Battle/ability_marker_handlers.gd:508"
 ],
 "abil": false,
 "code": true
@@ -6986,7 +7197,7 @@
 "ru": "  → [Аура смерти] %s: -15%% удачи на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:507"
+"Battle/ability_marker_handlers.gd:509"
 ],
 "abil": false,
 "code": true
@@ -6995,7 +7206,7 @@
 "ru": "Загадка",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:513"
+"Battle/ability_marker_handlers.gd:515"
 ],
 "abil": false,
 "code": true
@@ -7004,7 +7215,7 @@
 "ru": "  → [Загадка] %s под загадкой: ранит сфинкса или сдвинется — получит 90%% урона.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:514"
+"Battle/ability_marker_handlers.gd:516"
 ],
 "abil": false,
 "code": true
@@ -7013,8 +7224,8 @@
 "ru": "Не бояться смерти",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:521",
-"Battle/ability_marker_handlers.gd:522"
+"Battle/ability_marker_handlers.gd:523",
+"Battle/ability_marker_handlers.gd:524"
 ],
 "abil": false,
 "code": true
@@ -7023,7 +7234,7 @@
 "ru": "  → [Не бояться смерти] %s: -20 брони, +20 урона на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:523"
+"Battle/ability_marker_handlers.gd:525"
 ],
 "abil": false,
 "code": true
@@ -7032,7 +7243,7 @@
 "ru": "  → [Лишь один путь] %s восстанавливает %d HP (15%%).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:530"
+"Battle/ability_marker_handlers.gd:532"
 ],
 "abil": false,
 "code": true
@@ -7041,7 +7252,7 @@
 "ru": "Услышь мой крик",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:539"
+"Battle/ability_marker_handlers.gd:541"
 ],
 "abil": false,
 "code": true
@@ -7050,7 +7261,7 @@
 "ru": "  → [Услышь мой крик] Все враги получают 1 уровень забвения.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:540"
+"Battle/ability_marker_handlers.gd:542"
 ],
 "abil": false,
 "code": true
@@ -7059,8 +7270,8 @@
 "ru": "Зазубренный трезубец",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:547",
-"Battle/ability_marker_handlers.gd:550"
+"Battle/ability_marker_handlers.gd:549",
+"Battle/ability_marker_handlers.gd:552"
 ],
 "abil": false,
 "code": true
@@ -7069,7 +7280,7 @@
 "ru": "  → [Зазубренный трезубец] %s: -10 брони (2), DoT (%d) (2), вперёд 1.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:554"
+"Battle/ability_marker_handlers.gd:556"
 ],
 "abil": false,
 "code": true
@@ -7078,7 +7289,7 @@
 "ru": "Лязг цепей",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:561"
+"Battle/ability_marker_handlers.gd:563"
 ],
 "abil": false,
 "code": true
@@ -7087,7 +7298,7 @@
 "ru": "  → [Лязг цепей] DoT (%d) на 4 хода, цели вперёд 1.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:567"
+"Battle/ability_marker_handlers.gd:569"
 ],
 "abil": false,
 "code": true
@@ -7096,8 +7307,8 @@
 "ru": "Симфония боли",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:588",
-"Battle/ability_marker_handlers.gd:591"
+"Battle/ability_marker_handlers.gd:590",
+"Battle/ability_marker_handlers.gd:593"
 ],
 "abil": false,
 "code": true
@@ -7106,7 +7317,7 @@
 "ru": "  → [Симфония боли] %d дебаффов → союзники +%d урона, +%d удачи (1 ход).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:592"
+"Battle/ability_marker_handlers.gd:594"
 ],
 "abil": false,
 "code": true
@@ -7115,8 +7326,8 @@
 "ru": "Пылающий поцелуй",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:600",
-"Battle/ability_marker_handlers.gd:601"
+"Battle/ability_marker_handlers.gd:602",
+"Battle/ability_marker_handlers.gd:603"
 ],
 "abil": false,
 "code": true
@@ -7125,7 +7336,7 @@
 "ru": "  → [Пылающий поцелуй] %s: -15 уклонения, -15 атаки на 4 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:602"
+"Battle/ability_marker_handlers.gd:604"
 ],
 "abil": false,
 "code": true
@@ -7134,7 +7345,7 @@
 "ru": "Я выбираю тебя",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:608"
+"Battle/ability_marker_handlers.gd:610"
 ],
 "abil": false,
 "code": true
@@ -7143,7 +7354,7 @@
 "ru": "  → [Я выбираю тебя] %s получает метку провокации на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:609"
+"Battle/ability_marker_handlers.gd:611"
 ],
 "abil": false,
 "code": true
@@ -7152,7 +7363,7 @@
 "ru": "  → [Наступление ада] %s: вперёд 1.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:617"
+"Battle/ability_marker_handlers.gd:619"
 ],
 "abil": false,
 "code": true
@@ -7161,7 +7372,7 @@
 "ru": "  → [Проникнуть в сны] Все враги теряют 10 величия.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:627"
+"Battle/ability_marker_handlers.gd:629"
 ],
 "abil": false,
 "code": true
@@ -7170,7 +7381,7 @@
 "ru": "  → [Адская гильотина] Марка на %s — сработает в начале след. хода дьявола.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:640"
+"Battle/ability_marker_handlers.gd:642"
 ],
 "abil": false,
 "code": true
@@ -7179,7 +7390,7 @@
 "ru": "  → [Обезьяньи трюки] Стойка %s сбита.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:650"
+"Battle/ability_marker_handlers.gd:652"
 ],
 "abil": false,
 "code": true
@@ -7188,7 +7399,7 @@
 "ru": "  → [Обезьяньи трюки] С %s сняты все баффы.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:651"
+"Battle/ability_marker_handlers.gd:653"
 ],
 "abil": false,
 "code": true
@@ -7197,7 +7408,7 @@
 "ru": "Бросок кобры",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:661"
+"Battle/ability_marker_handlers.gd:663"
 ],
 "abil": false,
 "code": true
@@ -7206,7 +7417,7 @@
 "ru": "  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:662"
+"Battle/ability_marker_handlers.gd:664"
 ],
 "abil": false,
 "code": true
@@ -7215,8 +7426,8 @@
 "ru": "Кармическое наказание",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:673",
-"Battle/ability_marker_handlers.gd:674"
+"Battle/ability_marker_handlers.gd:675",
+"Battle/ability_marker_handlers.gd:676"
 ],
 "abil": false,
 "code": true
@@ -7225,7 +7436,7 @@
 "ru": "  → [Кармическое наказание] Все враги: -12 точности, -5 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:675"
+"Battle/ability_marker_handlers.gd:677"
 ],
 "abil": false,
 "code": true
@@ -7234,8 +7445,8 @@
 "ru": "Кислотное дыхание",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:685",
-"Battle/ability_marker_handlers.gd:687"
+"Battle/ability_marker_handlers.gd:687",
+"Battle/ability_marker_handlers.gd:689"
 ],
 "abil": false,
 "code": true
@@ -7244,7 +7455,7 @@
 "ru": "  → [Кислотное дыхание] Цели получают периодический урон (%d) и -10 брони на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:689"
+"Battle/ability_marker_handlers.gd:691"
 ],
 "abil": false,
 "code": true
@@ -7253,7 +7464,7 @@
 "ru": "Ветра судьбы",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:695"
+"Battle/ability_marker_handlers.gd:697"
 ],
 "abil": false,
 "code": true
@@ -7262,7 +7473,7 @@
 "ru": "  → [Ветра судьбы] %s: вперёд 1, метка невинности на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:696"
+"Battle/ability_marker_handlers.gd:698"
 ],
 "abil": false,
 "code": true
@@ -7271,7 +7482,7 @@
 "ru": "  → [Проклятие отчаяния] %s: следующий «Удар хаоса» наложит DoT 0.4 на 5 ходов (зарядов: %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:702"
+"Battle/ability_marker_handlers.gd:704"
 ],
 "abil": false,
 "code": true
@@ -7280,7 +7491,7 @@
 "ru": "Проклятие отчаяния",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:715"
+"Battle/ability_marker_handlers.gd:717"
 ],
 "abil": false,
 "code": true
@@ -7289,7 +7500,7 @@
 "ru": "  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:716"
+"Battle/ability_marker_handlers.gd:718"
 ],
 "abil": false,
 "code": true
@@ -7298,7 +7509,7 @@
 "ru": "  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:718"
+"Battle/ability_marker_handlers.gd:720"
 ],
 "abil": false,
 "code": true
@@ -7307,7 +7518,7 @@
 "ru": "  → [Чёрная полоса] Марка на %s.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:725"
+"Battle/ability_marker_handlers.gd:727"
 ],
 "abil": false,
 "code": true
@@ -7316,7 +7527,7 @@
 "ru": "На удачу",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:733"
+"Battle/ability_marker_handlers.gd:735"
 ],
 "abil": false,
 "code": true
@@ -7325,7 +7536,7 @@
 "ru": "  → [На удачу] Все союзники: +30% удачи на 1 ход.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:734"
+"Battle/ability_marker_handlers.gd:736"
 ],
 "abil": false,
 "code": true
@@ -7334,8 +7545,8 @@
 "ru": "Устрашающий рёв",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:743",
-"Battle/ability_marker_handlers.gd:747"
+"Battle/ability_marker_handlers.gd:745",
+"Battle/ability_marker_handlers.gd:749"
 ],
 "abil": false,
 "code": true
@@ -7344,7 +7555,7 @@
 "ru": "  → [Устрашающий рёв] Союзники +10 урона, враги -10 урона на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:748"
+"Battle/ability_marker_handlers.gd:750"
 ],
 "abil": false,
 "code": true
@@ -7353,7 +7564,7 @@
 "ru": "Наказание",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:756"
+"Battle/ability_marker_handlers.gd:758"
 ],
 "abil": false,
 "code": true
@@ -7362,7 +7573,7 @@
 "ru": "  → [Наказание] Все союзники: +15 точности на 1 ход.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:757"
+"Battle/ability_marker_handlers.gd:759"
 ],
 "abil": false,
 "code": true
@@ -7371,7 +7582,7 @@
 "ru": "  → [Поглотить] Периодический урон с %s снят. %s восстанавливает %d HP (%d → %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:775"
+"Battle/ability_marker_handlers.gd:777"
 ],
 "abil": false,
 "code": true
@@ -7380,7 +7591,7 @@
 "ru": "  → [Глубоководное проклятие] %s получает периодический урон (%d) на 5 ходов.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:792"
+"Battle/ability_marker_handlers.gd:794"
 ],
 "abil": false,
 "code": true
@@ -7389,7 +7600,7 @@
 "ru": "  → [Глубоководное проклятие] Марка на позиции %d на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:803"
+"Battle/ability_marker_handlers.gd:805"
 ],
 "abil": false,
 "code": true
@@ -7398,8 +7609,8 @@
 "ru": "Мрачная сделка",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:810",
-"Battle/ability_marker_handlers.gd:812"
+"Battle/ability_marker_handlers.gd:812",
+"Battle/ability_marker_handlers.gd:814"
 ],
 "abil": false,
 "code": true
@@ -7408,7 +7619,7 @@
 "ru": "  → [Мрачная сделка] %s: +3 инициативы на 2 хода, ультимативная способность заблокирована на 1 ход.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:813"
+"Battle/ability_marker_handlers.gd:815"
 ],
 "abil": false,
 "code": true
@@ -7417,7 +7628,7 @@
 "ru": "Двойной укус",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:820"
+"Battle/ability_marker_handlers.gd:822"
 ],
 "abil": false,
 "code": true
@@ -7426,7 +7637,7 @@
 "ru": "  → [Двойной укус] %s ставит метку челюсти на %s.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:821"
+"Battle/ability_marker_handlers.gd:823"
 ],
 "abil": false,
 "code": true
@@ -7435,7 +7646,7 @@
 "ru": "  → [Удар трезубцем] +%d доп. урона за %d баффов. HP %s: %d.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:831"
+"Battle/ability_marker_handlers.gd:833"
 ],
 "abil": false,
 "code": true
@@ -7444,8 +7655,8 @@
 "ru": "Выпей со смертью",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:839",
-"Battle/ability_marker_handlers.gd:842"
+"Battle/ability_marker_handlers.gd:841",
+"Battle/ability_marker_handlers.gd:844"
 ],
 "abil": false,
 "code": true
@@ -7454,7 +7665,7 @@
 "ru": "  → [Выпей со смертью] %s и %s получают периодический урон (%d) на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:843"
+"Battle/ability_marker_handlers.gd:845"
 ],
 "abil": false,
 "code": true
@@ -7463,10 +7674,10 @@
 "ru": "Веселье",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:853",
-"Battle/ability_marker_handlers.gd:854",
 "Battle/ability_marker_handlers.gd:855",
-"Battle/ability_marker_handlers.gd:856"
+"Battle/ability_marker_handlers.gd:856",
+"Battle/ability_marker_handlers.gd:857",
+"Battle/ability_marker_handlers.gd:858"
 ],
 "abil": false,
 "code": true
@@ -7475,7 +7686,7 @@
 "ru": "  → [Веселье] Все юниты: +20 удачи, +20 уклонения, -30 точности, -15 брони на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:857"
+"Battle/ability_marker_handlers.gd:859"
 ],
 "abil": false,
 "code": true
@@ -7484,7 +7695,7 @@
 "ru": "  → [Кукла вуду] Метка на %s: 50%% урона и дебаффы уходят юниту позади (2 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:864"
+"Battle/ability_marker_handlers.gd:866"
 ],
 "abil": false,
 "code": true
@@ -7493,7 +7704,7 @@
 "ru": "  → [Шквал кулаков] %s получает %d урона%s.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:884"
+"Battle/ability_marker_handlers.gd:886"
 ],
 "abil": false,
 "code": true
@@ -7502,9 +7713,9 @@
 "ru": " (крит!)",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:884",
-"Battle/battle_abilities.gd:594",
-"Battle/battle_abilities.gd:859",
+"Battle/ability_marker_handlers.gd:886",
+"Battle/battle_abilities.gd:597",
+"Battle/battle_abilities.gd:862",
 "Battle/battle_passives.gd:339",
 "Battle/battle_passives.gd:374",
 "Battle/battle_passives.gd:427",
@@ -7519,7 +7730,7 @@
 "ru": "  → [Доверься судьбе] %s восстанавливает %d HP (%d%%).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:900"
+"Battle/ability_marker_handlers.gd:902"
 ],
 "abil": false,
 "code": true
@@ -7528,7 +7739,7 @@
 "ru": "Аватара",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:920"
+"Battle/ability_marker_handlers.gd:922"
 ],
 "abil": false,
 "code": true
@@ -7537,7 +7748,7 @@
 "ru": "  → [Аватара] Восстановление %d%% HP (%d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:925"
+"Battle/ability_marker_handlers.gd:927"
 ],
 "abil": false,
 "code": true
@@ -7546,7 +7757,7 @@
 "ru": "  → [Аватара] %s: вперёд 2, 2 случайных эффекта на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:926"
+"Battle/ability_marker_handlers.gd:928"
 ],
 "abil": false,
 "code": true
@@ -7555,8 +7766,8 @@
 "ru": "Я и есть боль",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:937",
-"Battle/ability_marker_handlers.gd:945"
+"Battle/ability_marker_handlers.gd:939",
+"Battle/ability_marker_handlers.gd:947"
 ],
 "abil": false,
 "code": true
@@ -7565,7 +7776,7 @@
 "ru": "  → [Я и есть боль] %s тоже получает периодический урон (%d) на %d хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:946"
+"Battle/ability_marker_handlers.gd:948"
 ],
 "abil": false,
 "code": true
@@ -7574,7 +7785,7 @@
 "ru": "  → [Я и есть боль] %s теряет %d HP (7%%). %s получает DoT (%d) на %d хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:947"
+"Battle/ability_marker_handlers.gd:949"
 ],
 "abil": false,
 "code": true
@@ -7583,7 +7794,7 @@
 "ru": "  → [Торжество зла] Другие боги потеряли %d величия. Урон по противникам: %d.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:962"
+"Battle/ability_marker_handlers.gd:964"
 ],
 "abil": false,
 "code": true
@@ -7592,7 +7803,7 @@
 "ru": "  → [Торжество зла] %s получает %d урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:970"
+"Battle/ability_marker_handlers.gd:972"
 ],
 "abil": false,
 "code": true
@@ -7601,9 +7812,9 @@
 "ru": "Торжество жизни",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:992",
 "Battle/ability_marker_handlers.gd:994",
-"Battle/ability_marker_handlers.gd:996"
+"Battle/ability_marker_handlers.gd:996",
+"Battle/ability_marker_handlers.gd:998"
 ],
 "abil": false,
 "code": true
@@ -7612,7 +7823,7 @@
 "ru": "  → [Торжество жизни] %s: полное HP, +10 урона/удачи/брони навсегда.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:997"
+"Battle/ability_marker_handlers.gd:999"
 ],
 "abil": false,
 "code": true
@@ -7621,7 +7832,7 @@
 "ru": "  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1015"
+"Battle/ability_marker_handlers.gd:1017"
 ],
 "abil": false,
 "code": true
@@ -7630,7 +7841,7 @@
 "ru": "Последняя битва",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1033"
+"Battle/ability_marker_handlers.gd:1035"
 ],
 "abil": false,
 "code": true
@@ -7639,7 +7850,7 @@
 "ru": "  → [Последняя битва] %s: снято %d баффов, +%d урона.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1034"
+"Battle/ability_marker_handlers.gd:1036"
 ],
 "abil": false,
 "code": true
@@ -7648,7 +7859,7 @@
 "ru": "  → [Последняя битва] Все баффы сняты со всех юнитов.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1035"
+"Battle/ability_marker_handlers.gd:1037"
 ],
 "abil": false,
 "code": true
@@ -7657,8 +7868,8 @@
 "ru": "Отец богов",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1043",
-"Battle/ability_marker_handlers.gd:1044"
+"Battle/ability_marker_handlers.gd:1045",
+"Battle/ability_marker_handlers.gd:1046"
 ],
 "abil": false,
 "code": true
@@ -7667,7 +7878,7 @@
 "ru": "  → [Отец богов] Все союзники получают +1 инициативы и +10 брони на %d ход(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1046"
+"Battle/ability_marker_handlers.gd:1048"
 ],
 "abil": false,
 "code": true
@@ -7676,7 +7887,7 @@
 "ru": "  → [Король Асгарда] %s: продлено %d бафф(ов) урона на 1 ход.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1062"
+"Battle/ability_marker_handlers.gd:1064"
 ],
 "abil": false,
 "code": true
@@ -7685,7 +7896,7 @@
 "ru": "  → [Растительный яд] %s теперь накладывает периодический урон при атаке (3 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1070"
+"Battle/ability_marker_handlers.gd:1072"
 ],
 "abil": false,
 "code": true
@@ -7694,7 +7905,7 @@
 "ru": "  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1083"
+"Battle/ability_marker_handlers.gd:1085"
 ],
 "abil": false,
 "code": true
@@ -7703,7 +7914,7 @@
 "ru": "  → [Оплетание] Стойка %s сбита.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1092"
+"Battle/ability_marker_handlers.gd:1094"
 ],
 "abil": false,
 "code": true
@@ -7712,7 +7923,7 @@
 "ru": "Оплетание",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1094"
+"Battle/ability_marker_handlers.gd:1096"
 ],
 "abil": false,
 "code": true
@@ -7721,7 +7932,7 @@
 "ru": "  → [Оплетание] %s оглушён (стойки не было).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1095"
+"Battle/ability_marker_handlers.gd:1097"
 ],
 "abil": false,
 "code": true
@@ -7730,7 +7941,7 @@
 "ru": "  → [Оплетание] ",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1097"
+"Battle/ability_marker_handlers.gd:1099"
 ],
 "abil": false,
 "code": true
@@ -7739,7 +7950,7 @@
 "ru": "  → [Изгнать зло] Снято %d бафф(ов) с %s.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1105"
+"Battle/ability_marker_handlers.gd:1107"
 ],
 "abil": false,
 "code": true
@@ -7748,7 +7959,7 @@
 "ru": "Изгнать зло",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1107"
+"Battle/ability_marker_handlers.gd:1109"
 ],
 "abil": false,
 "code": true
@@ -7757,7 +7968,7 @@
 "ru": "  → [Изгнать зло] Более 2 баффов снято — %s оглушён!",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1109"
+"Battle/ability_marker_handlers.gd:1111"
 ],
 "abil": false,
 "code": true
@@ -7766,7 +7977,7 @@
 "ru": "  → [Изгнать зло] ",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1111"
+"Battle/ability_marker_handlers.gd:1113"
 ],
 "abil": false,
 "code": true
@@ -7775,7 +7986,7 @@
 "ru": "Кольцо холода",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1118"
+"Battle/ability_marker_handlers.gd:1120"
 ],
 "abil": false,
 "code": true
@@ -7784,7 +7995,7 @@
 "ru": "  → [Кольцо холода] %s оглушён! (50%% шанс).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1120"
+"Battle/ability_marker_handlers.gd:1122"
 ],
 "abil": false,
 "code": true
@@ -7793,7 +8004,7 @@
 "ru": "  → [Кольцо холода] ",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1122"
+"Battle/ability_marker_handlers.gd:1124"
 ],
 "abil": false,
 "code": true
@@ -7802,7 +8013,7 @@
 "ru": "  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1131"
+"Battle/ability_marker_handlers.gd:1133"
 ],
 "abil": false,
 "code": true
@@ -7811,7 +8022,7 @@
 "ru": "  → [Аутодафе] Марка на позиции %d на 2 раунда.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1141"
+"Battle/ability_marker_handlers.gd:1143"
 ],
 "abil": false,
 "code": true
@@ -7820,7 +8031,7 @@
 "ru": "  → [Исповедь] Снято %d дебафф(ов), восстановлено %d HP (%d → %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1153"
+"Battle/ability_marker_handlers.gd:1155"
 ],
 "abil": false,
 "code": true
@@ -7829,7 +8040,7 @@
 "ru": "  → [Исповедь] У %s нет дебаффов.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1155"
+"Battle/ability_marker_handlers.gd:1157"
 ],
 "abil": false,
 "code": true
@@ -7838,7 +8049,7 @@
 "ru": "  → [Священная кара] +%d урона за %d погибших союзников. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1170"
+"Battle/ability_marker_handlers.gd:1172"
 ],
 "abil": false,
 "code": true
@@ -7847,7 +8058,7 @@
 "ru": "Морская кавалерия",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1180"
+"Battle/ability_marker_handlers.gd:1182"
 ],
 "abil": false,
 "code": true
@@ -7856,7 +8067,7 @@
 "ru": "  → [Морская кавалерия] %s: +20 брони и +20 атаки на 3 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1181"
+"Battle/ability_marker_handlers.gd:1183"
 ],
 "abil": false,
 "code": true
@@ -7865,7 +8076,7 @@
 "ru": "Острые крылья",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1191"
+"Battle/ability_marker_handlers.gd:1193"
 ],
 "abil": false,
 "code": true
@@ -7874,7 +8085,7 @@
 "ru": "  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1192"
+"Battle/ability_marker_handlers.gd:1194"
 ],
 "abil": false,
 "code": true
@@ -7883,7 +8094,7 @@
 "ru": "  → [Метать перья] Марка на позиции %d (0,7 урона) на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1206"
+"Battle/ability_marker_handlers.gd:1208"
 ],
 "abil": false,
 "code": true
@@ -7892,7 +8103,7 @@
 "ru": "Я такой милый",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1212"
+"Battle/ability_marker_handlers.gd:1214"
 ],
 "abil": false,
 "code": true
@@ -7901,7 +8112,7 @@
 "ru": "  → [Я такой милый] %s получает метку невинности (50%% перенаправление).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1213"
+"Battle/ability_marker_handlers.gd:1215"
 ],
 "abil": false,
 "code": true
@@ -7910,8 +8121,8 @@
 "ru": "Кара с небес",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1219",
-"Battle/ability_marker_handlers.gd:1220"
+"Battle/ability_marker_handlers.gd:1221",
+"Battle/ability_marker_handlers.gd:1222"
 ],
 "abil": false,
 "code": true
@@ -7920,7 +8131,7 @@
 "ru": "  → [Кара с небес] %s: +10 точности и +10 удачи навсегда.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1221"
+"Battle/ability_marker_handlers.gd:1223"
 ],
 "abil": false,
 "code": true
@@ -7929,7 +8140,7 @@
 "ru": "  → [Пикировать] Марка на позиции %d (200%% урона).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1235"
+"Battle/ability_marker_handlers.gd:1237"
 ],
 "abil": false,
 "code": true
@@ -7938,7 +8149,7 @@
 "ru": "  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1246"
+"Battle/ability_marker_handlers.gd:1248"
 ],
 "abil": false,
 "code": true
@@ -7947,7 +8158,7 @@
 "ru": "  → [Облако чернил] Нет живых щупалец: %s получает ещё 30 величия.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1258"
+"Battle/ability_marker_handlers.gd:1260"
 ],
 "abil": false,
 "code": true
@@ -7956,8 +8167,8 @@
 "ru": "Улучшить снаряжение",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1267",
-"Battle/ability_marker_handlers.gd:1268"
+"Battle/ability_marker_handlers.gd:1269",
+"Battle/ability_marker_handlers.gd:1270"
 ],
 "abil": false,
 "code": true
@@ -7966,7 +8177,7 @@
 "ru": "  → [Улучшить снаряжение] +%d брони, +%d урона (жетоны: %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1269"
+"Battle/ability_marker_handlers.gd:1271"
 ],
 "abil": false,
 "code": true
@@ -7975,7 +8186,7 @@
 "ru": "Пассивка",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1272",
+"Battle/ability_marker_handlers.gd:1274",
 "Battle/battle_turns.gd:27",
 "Battle/battle_turns.gd:34",
 "Battle/battle_turns.gd:170",
@@ -7988,7 +8199,7 @@
 "ru": "  → [Кузнец] %s: +5 брони за бафф союзника.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1273"
+"Battle/ability_marker_handlers.gd:1275"
 ],
 "abil": false,
 "code": true
@@ -7997,7 +8208,7 @@
 "ru": "  → [Вперёд] %s: рост пассивки удвоен в этом ходу.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1278"
+"Battle/ability_marker_handlers.gd:1280"
 ],
 "abil": false,
 "code": true
@@ -8006,7 +8217,7 @@
 "ru": "  → [Дисбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1294"
+"Battle/ability_marker_handlers.gd:1296"
 ],
 "abil": false,
 "code": true
@@ -8015,8 +8226,8 @@
 "ru": "Жестокость",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1309",
-"Battle/ability_marker_handlers.gd:1311"
+"Battle/ability_marker_handlers.gd:1311",
+"Battle/ability_marker_handlers.gd:1313"
 ],
 "abil": false,
 "code": true
@@ -8025,7 +8236,7 @@
 "ru": "  → [Жестокость] Все юниты: +10 урона, -10 брони (1 ход).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1312"
+"Battle/ability_marker_handlers.gd:1314"
 ],
 "abil": false,
 "code": true
@@ -8034,7 +8245,7 @@
 "ru": "Звездопад",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1322"
+"Battle/ability_marker_handlers.gd:1324"
 ],
 "abil": false,
 "code": true
@@ -8043,7 +8254,7 @@
 "ru": "  → [Звездопад] Все юниты: +10 крита (2 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1323"
+"Battle/ability_marker_handlers.gd:1325"
 ],
 "abil": false,
 "code": true
@@ -8052,7 +8263,7 @@
 "ru": "Невинное касание",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1334"
+"Battle/ability_marker_handlers.gd:1336"
 ],
 "abil": false,
 "code": true
@@ -8061,7 +8272,7 @@
 "ru": "  → [Невинное касание] %s теряет %d бафф(ов), +%d урона.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1335"
+"Battle/ability_marker_handlers.gd:1337"
 ],
 "abil": false,
 "code": true
@@ -8070,7 +8281,7 @@
 "ru": "  → [Как повелели звёзды] Союзники получают эффект своих клеток (2 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1347"
+"Battle/ability_marker_handlers.gd:1349"
 ],
 "abil": false,
 "code": true
@@ -8079,7 +8290,7 @@
 "ru": "Разделиться",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1358"
+"Battle/ability_marker_handlers.gd:1360"
 ],
 "abil": false,
 "code": true
@@ -8088,7 +8299,7 @@
 "ru": "  → [Разделиться] %s восстанавливает %d HP (%d → %d), -%d урона до конца боя.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1359"
+"Battle/ability_marker_handlers.gd:1361"
 ],
 "abil": false,
 "code": true
@@ -8097,8 +8308,8 @@
 "ru": "Неудержимое цветение",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1367",
-"Battle/ability_marker_handlers.gd:1369"
+"Battle/ability_marker_handlers.gd:1369",
+"Battle/ability_marker_handlers.gd:1371"
 ],
 "abil": false,
 "code": true
@@ -8107,7 +8318,7 @@
 "ru": "  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1370"
+"Battle/ability_marker_handlers.gd:1372"
 ],
 "abil": false,
 "code": true
@@ -8116,7 +8327,7 @@
 "ru": "  → [Колючий куст] %s под защитой: атаковавший получит 30%% урона феи шипов (3 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1377"
+"Battle/ability_marker_handlers.gd:1379"
 ],
 "abil": false,
 "code": true
@@ -8125,7 +8336,7 @@
 "ru": "  → [Высасывание жизни] %s восстанавливает %d HP (%d → %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1387"
+"Battle/ability_marker_handlers.gd:1389"
 ],
 "abil": false,
 "code": true
@@ -8134,7 +8345,7 @@
 "ru": "Стимулировать рост",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1393"
+"Battle/ability_marker_handlers.gd:1395"
 ],
 "abil": false,
 "code": true
@@ -8143,7 +8354,7 @@
 "ru": "  → [Стимулировать рост] %s: +4 урона до конца боя.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1394"
+"Battle/ability_marker_handlers.gd:1396"
 ],
 "abil": false,
 "code": true
@@ -8152,7 +8363,7 @@
 "ru": "  → [Гнев природы] %s: длительность %d дебафф(ов) +1.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1407"
+"Battle/ability_marker_handlers.gd:1409"
 ],
 "abil": false,
 "code": true
@@ -8161,7 +8372,7 @@
 "ru": "  → [Очищающий рог] +%d чистого урона за %d дебафф(ов). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1419"
+"Battle/ability_marker_handlers.gd:1422"
 ],
 "abil": false,
 "code": true
@@ -8170,7 +8381,7 @@
 "ru": "  → [Кровь единорога] %s теряет %d HP, %s восстанавливает полное HP (%d → %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1429"
+"Battle/ability_marker_handlers.gd:1432"
 ],
 "abil": false,
 "code": true
@@ -8179,7 +8390,7 @@
 "ru": "  → [Нескончаемый рост] Щитов смерти: %d → %d (максимум %d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1437"
+"Battle/ability_marker_handlers.gd:1440"
 ],
 "abil": false,
 "code": true
@@ -8188,7 +8399,7 @@
 "ru": "  → [Ярость океана] Щупалец не осталось — %s получает %d урона (150%%). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1449"
+"Battle/ability_marker_handlers.gd:1452"
 ],
 "abil": false,
 "code": true
@@ -8197,7 +8408,7 @@
 "ru": "  → [Ярость океана] %s бьёт %s на %d урона (150%%). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1463"
+"Battle/ability_marker_handlers.gd:1466"
 ],
 "abil": false,
 "code": true
@@ -8206,7 +8417,7 @@
 "ru": "  → [Трехголовый] %s в следующем раунде совершит три действия.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1476"
+"Battle/ability_marker_handlers.gd:1479"
 ],
 "abil": false,
 "code": true
@@ -8215,7 +8426,7 @@
 "ru": "  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1486"
+"Battle/ability_marker_handlers.gd:1489"
 ],
 "abil": false,
 "code": true
@@ -8224,7 +8435,7 @@
 "ru": "  → [Стрела в моём теле] %s снимает с себя %d дебафф(ов) — противники получают по %d урона.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1492"
+"Battle/ability_marker_handlers.gd:1495"
 ],
 "abil": false,
 "code": true
@@ -8233,7 +8444,7 @@
 "ru": "    %s получает %d урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1497"
+"Battle/ability_marker_handlers.gd:1500"
 ],
 "abil": false,
 "code": true
@@ -8242,7 +8453,7 @@
 "ru": "  → [На дно] +%d бонусного урона за %d дебафф(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1517"
+"Battle/ability_marker_handlers.gd:1520"
 ],
 "abil": false,
 "code": true
@@ -8251,7 +8462,7 @@
 "ru": "  → [Ласка кнута] +%d урона за %d дебафф(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1526"
+"Battle/ability_marker_handlers.gd:1529"
 ],
 "abil": false,
 "code": true
@@ -8260,7 +8471,7 @@
 "ru": "  → [Наказание для недостойных] +%d урона (у цели %d величия).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1534"
+"Battle/ability_marker_handlers.gd:1537"
 ],
 "abil": false,
 "code": true
@@ -8269,7 +8480,7 @@
 "ru": "  → [Злобный удар] Урон чистый (удача цели %d%% < 10%%).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1541"
+"Battle/ability_marker_handlers.gd:1544"
 ],
 "abil": false,
 "code": true
@@ -8278,7 +8489,7 @@
 "ru": "  → [Нисхождение с небес] +%d урона за %d бафф(ов) цели.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1548"
+"Battle/ability_marker_handlers.gd:1551"
 ],
 "abil": false,
 "code": true
@@ -8287,7 +8498,7 @@
 "ru": "  → [Непослушание] +%d урона за %d%% собственной брони Кощея.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1555"
+"Battle/ability_marker_handlers.gd:1558"
 ],
 "abil": false,
 "code": true
@@ -8296,7 +8507,7 @@
 "ru": "  → [Кончик иглы] +%d урона за %d потерянных зарядов.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1563"
+"Battle/ability_marker_handlers.gd:1566"
 ],
 "abil": false,
 "code": true
@@ -8305,7 +8516,7 @@
 "ru": "  → [Прах к праху] +%d бонусного урона за %d дебафф(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1571"
+"Battle/ability_marker_handlers.gd:1574"
 ],
 "abil": false,
 "code": true
@@ -8314,7 +8525,7 @@
 "ru": "  → [В Тартар] Урон = %d (80%% от недостающего HP %d/%d).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1577"
+"Battle/ability_marker_handlers.gd:1580"
 ],
 "abil": false,
 "code": true
@@ -8323,7 +8534,7 @@
 "ru": "  → [Крошить кости] Ярость Они! Критический удар (+20% шанс).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1591"
+"Battle/ability_marker_handlers.gd:1594"
 ],
 "abil": false,
 "code": true
@@ -8332,7 +8543,7 @@
 "ru": "  → [Отважный удар] Союзник пал в этом раунде — критический удар!",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1601"
+"Battle/ability_marker_handlers.gd:1604"
 ],
 "abil": false,
 "code": true
@@ -8341,7 +8552,7 @@
 "ru": "  → [Тяжёлый удар] +%d урона за %d%% брони.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1608"
+"Battle/ability_marker_handlers.gd:1611"
 ],
 "abil": false,
 "code": true
@@ -8350,7 +8561,7 @@
 "ru": "  → [Клинок востока] +20%% урона (щит активен): +%d.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1620"
+"Battle/ability_marker_handlers.gd:1623"
 ],
 "abil": false,
 "code": true
@@ -8359,7 +8570,7 @@
 "ru": "  → [Пагубное касание] +%d урона за %d дебафф(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1628"
+"Battle/ability_marker_handlers.gd:1631"
 ],
 "abil": false,
 "code": true
@@ -8368,7 +8579,7 @@
 "ru": "  → [Чёрная молния] Заклинание использовано — чистый урон!",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1635"
+"Battle/ability_marker_handlers.gd:1638"
 ],
 "abil": false,
 "code": true
@@ -8377,7 +8588,7 @@
 "ru": "  → [Доверься судьбе] Урон уменьшен на %d%%.",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1642"
+"Battle/ability_marker_handlers.gd:1645"
 ],
 "abil": false,
 "code": true
@@ -8386,7 +8597,7 @@
 "ru": "  → [Удар копья] %s получает %d уже висящего периодического урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/ability_marker_handlers.gd:1654"
+"Battle/ability_marker_handlers.gd:1657"
 ],
 "abil": false,
 "code": true
@@ -8449,7 +8660,7 @@
 "ru": "  → %s промахивается мимо %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:204"
+"Battle/battle_abilities.gd:207"
 ],
 "abil": false,
 "code": true
@@ -8458,7 +8669,7 @@
 "ru": "Несокрушимый",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:219"
+"Battle/battle_abilities.gd:222"
 ],
 "abil": false,
 "code": true
@@ -8467,7 +8678,7 @@
 "ru": "  → [Несокрушимый] %s: +5 брони за атаку по нему (3 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:220"
+"Battle/battle_abilities.gd:223"
 ],
 "abil": false,
 "code": true
@@ -8476,7 +8687,7 @@
 "ru": "Рождённый для битвы",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:223"
+"Battle/battle_abilities.gd:226"
 ],
 "abil": false,
 "code": true
@@ -8485,7 +8696,7 @@
 "ru": "  → [Рождённый для битвы] %s: +10 урона за атаку по нему (2 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:224"
+"Battle/battle_abilities.gd:227"
 ],
 "abil": false,
 "code": true
@@ -8494,7 +8705,7 @@
 "ru": "  → [Быстрый как молния] %s: +%d уклонения за разницу инициатив (%d).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:232"
+"Battle/battle_abilities.gd:235"
 ],
 "abil": false,
 "code": true
@@ -8503,7 +8714,7 @@
 "ru": "  → [Поднять щиты] %s наносит %d ответного урона %s. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:239"
+"Battle/battle_abilities.gd:242"
 ],
 "abil": false,
 "code": true
@@ -8512,7 +8723,7 @@
 "ru": "  → %s повержен ответным уроном!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:241"
+"Battle/battle_abilities.gd:244"
 ],
 "abil": false,
 "code": true
@@ -8521,7 +8732,7 @@
 "ru": "Пассивка Единорога",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:250"
+"Battle/battle_abilities.gd:253"
 ],
 "abil": false,
 "code": true
@@ -8530,7 +8741,7 @@
 "ru": "  → [Единорог] %s теряет 15 точности за атаку по %s (2 хода).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:251"
+"Battle/battle_abilities.gd:254"
 ],
 "abil": false,
 "code": true
@@ -8539,7 +8750,7 @@
 "ru": "  → [Колючий куст] %s получает %d ответного урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:262"
+"Battle/battle_abilities.gd:265"
 ],
 "abil": false,
 "code": true
@@ -8548,7 +8759,7 @@
 "ru": "  → [Ужасный конец] %s в отчаянии (HP<50%%) — атака не промахнётся и наносит чистый урон!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:284"
+"Battle/battle_abilities.gd:287"
 ],
 "abil": false,
 "code": true
@@ -8557,7 +8768,7 @@
 "ru": "  → [Стражник] +30 точности и +15%% удачи против убийцы союзников.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:290"
+"Battle/battle_abilities.gd:293"
 ],
 "abil": false,
 "code": true
@@ -8566,7 +8777,7 @@
 "ru": "  → %s промахивается по %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:295"
+"Battle/battle_abilities.gd:298"
 ],
 "abil": false,
 "code": true
@@ -8575,16 +8786,16 @@
 "ru": "  → [Большой] %s промахнулся и получает 15 чистого урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:300"
+"Battle/battle_abilities.gd:303"
 ],
 "abil": false,
 "code": true
 },
 {
-"ru": "  → [Промах] %s: срабатывает эффект %s.",
+"ru": "  → [Промах] %s: %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:304"
+"Battle/battle_abilities.gd:307"
 ],
 "abil": false,
 "code": true
@@ -8593,8 +8804,8 @@
 "ru": "  → [Отражение] %s контратакует %s на %d урона. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:312",
-"Battle/battle_abilities.gd:494"
+"Battle/battle_abilities.gd:315",
+"Battle/battle_abilities.gd:497"
 ],
 "abil": false,
 "code": true
@@ -8603,8 +8814,8 @@
 "ru": "  → %s повержен Отражением!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:314",
-"Battle/battle_abilities.gd:496"
+"Battle/battle_abilities.gd:317",
+"Battle/battle_abilities.gd:499"
 ],
 "abil": false,
 "code": true
@@ -8613,7 +8824,7 @@
 "ru": "  → [Преимущество HP] +30%% урона (цель здоровее).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:327"
+"Battle/battle_abilities.gd:330"
 ],
 "abil": false,
 "code": true
@@ -8622,7 +8833,7 @@
 "ru": "  → [Леший] +%d урона за %d дебафф(ов) на цели.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:336"
+"Battle/battle_abilities.gd:339"
 ],
 "abil": false,
 "code": true
@@ -8631,7 +8842,7 @@
 "ru": "  → [Защитник тыла] %s получает на 50%% меньше урона с задних позиций.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:341"
+"Battle/battle_abilities.gd:344"
 ],
 "abil": false,
 "code": true
@@ -8640,7 +8851,7 @@
 "ru": "  → [Гончая] +%d урона за %d%% недостающего HP цели.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:360"
+"Battle/battle_abilities.gd:363"
 ],
 "abil": false,
 "code": true
@@ -8649,7 +8860,7 @@
 "ru": "  → [Кошмар] +%d урона за %d недостающего величия.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:368"
+"Battle/battle_abilities.gd:371"
 ],
 "abil": false,
 "code": true
@@ -8658,7 +8869,7 @@
 "ru": "  → [Суккуб] -30%% урона от бога %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:374"
+"Battle/battle_abilities.gd:377"
 ],
 "abil": false,
 "code": true
@@ -8667,7 +8878,7 @@
 "ru": "  → [Асура] -50%% урона (не крит).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:378"
+"Battle/battle_abilities.gd:381"
 ],
 "abil": false,
 "code": true
@@ -8676,7 +8887,7 @@
 "ru": "  → [Кирин] +%d урона за разницу инициатив (%d).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:396"
+"Battle/battle_abilities.gd:399"
 ],
 "abil": false,
 "code": true
@@ -8685,7 +8896,7 @@
 "ru": "  → [Пушка] Цель %d по цепочке: урон %d%% (%d).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:413"
+"Battle/battle_abilities.gd:416"
 ],
 "abil": false,
 "code": true
@@ -8694,7 +8905,7 @@
 "ru": "  → %s неуязвим! Урон поглощён.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:434"
+"Battle/battle_abilities.gd:437"
 ],
 "abil": false,
 "code": true
@@ -8703,7 +8914,7 @@
 "ru": "  → [Карма] %s отражает %d урона в %s. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:464"
+"Battle/battle_abilities.gd:467"
 ],
 "abil": false,
 "code": true
@@ -8712,7 +8923,7 @@
 "ru": "  → %s повержен Кармой!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:466"
+"Battle/battle_abilities.gd:469"
 ],
 "abil": false,
 "code": true
@@ -8721,7 +8932,7 @@
 "ru": "  → [Карма] ",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:479"
+"Battle/battle_abilities.gd:482"
 ],
 "abil": false,
 "code": true
@@ -8730,7 +8941,7 @@
 "ru": "  → [Карма] %s копирует свои дебаффы на %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:486"
+"Battle/battle_abilities.gd:489"
 ],
 "abil": false,
 "code": true
@@ -8739,7 +8950,7 @@
 "ru": "  → [Кукла вуду] %s получает %d урона (50%% от %s). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:513"
+"Battle/battle_abilities.gd:516"
 ],
 "abil": false,
 "code": true
@@ -8748,7 +8959,7 @@
 "ru": "  → [Защита из корней] %s получает %d ответного урона (%d%%). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:524"
+"Battle/battle_abilities.gd:527"
 ],
 "abil": false,
 "code": true
@@ -8757,7 +8968,7 @@
 "ru": "  → %s повержен шипами корней!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:526"
+"Battle/battle_abilities.gd:529"
 ],
 "abil": false,
 "code": true
@@ -8766,7 +8977,7 @@
 "ru": "  → [Стая воронов] %s получает +15 точности за атаку меченой позиции (%d ход(ов)).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:553"
+"Battle/battle_abilities.gd:556"
 ],
 "abil": false,
 "code": true
@@ -8775,7 +8986,7 @@
 "ru": "Пассивка тролля",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:558"
+"Battle/battle_abilities.gd:561"
 ],
 "abil": false,
 "code": true
@@ -8784,7 +8995,7 @@
 "ru": "  → [Тролль] %s не нанёс урона и оглушает себя (1 ход).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:560"
+"Battle/battle_abilities.gd:563"
 ],
 "abil": false,
 "code": true
@@ -8793,7 +9004,7 @@
 "ru": "  → [Тролль] ",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:562"
+"Battle/battle_abilities.gd:565"
 ],
 "abil": false,
 "code": true
@@ -8802,7 +9013,7 @@
 "ru": "  → [Растительный яд] %s получает периодический урон (%d) на 4 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:574"
+"Battle/battle_abilities.gd:577"
 ],
 "abil": false,
 "code": true
@@ -8811,7 +9022,7 @@
 "ru": "  → [Цикл разрушения] %s промахивается по %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:590"
+"Battle/battle_abilities.gd:593"
 ],
 "abil": false,
 "code": true
@@ -8820,7 +9031,7 @@
 "ru": "  → [Цикл разрушения] %s наносит %d урона %s%s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:594"
+"Battle/battle_abilities.gd:597"
 ],
 "abil": false,
 "code": true
@@ -8829,7 +9040,7 @@
 "ru": "  → %s повержен Циклом разрушения!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:596"
+"Battle/battle_abilities.gd:599"
 ],
 "abil": false,
 "code": true
@@ -8838,7 +9049,7 @@
 "ru": "  → [Грифон] %s наносит %d ответного урона %s (первая атака). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:610"
+"Battle/battle_abilities.gd:613"
 ],
 "abil": false,
 "code": true
@@ -8847,7 +9058,7 @@
 "ru": "  → %s повержен ответным уроном Грифона!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:612"
+"Battle/battle_abilities.gd:615"
 ],
 "abil": false,
 "code": true
@@ -8856,7 +9067,7 @@
 "ru": "  → [Птица] %s наносит %d урона %s перед смертью. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:625"
+"Battle/battle_abilities.gd:628"
 ],
 "abil": false,
 "code": true
@@ -8865,7 +9076,7 @@
 "ru": "  → %s повержен ответным уроном Птицы!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:627"
+"Battle/battle_abilities.gd:630"
 ],
 "abil": false,
 "code": true
@@ -8874,7 +9085,7 @@
 "ru": "  → [Неоценённая красота] %s наносит %d урона %s. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:650"
+"Battle/battle_abilities.gd:653"
 ],
 "abil": false,
 "code": true
@@ -8883,7 +9094,7 @@
 "ru": "  → [Равновесие] %s отражает %d чистого урона на %s. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:664"
+"Battle/battle_abilities.gd:667"
 ],
 "abil": false,
 "code": true
@@ -8892,7 +9103,7 @@
 "ru": "Пассивка Угря",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:670"
+"Battle/battle_abilities.gd:673"
 ],
 "abil": false,
 "code": true
@@ -8901,7 +9112,7 @@
 "ru": "  → [Угорь] %s: %s оглушён контратакой!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:671"
+"Battle/battle_abilities.gd:674"
 ],
 "abil": false,
 "code": true
@@ -8910,7 +9121,7 @@
 "ru": "  → [Угорь] ",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:673"
+"Battle/battle_abilities.gd:676"
 ],
 "abil": false,
 "code": true
@@ -8919,7 +9130,7 @@
 "ru": "Аура мумии",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:677"
+"Battle/battle_abilities.gd:680"
 ],
 "abil": false,
 "code": true
@@ -8928,7 +9139,7 @@
 "ru": "  → [Мумия] %s: -5 макс. HP (итого %d) до конца боя.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:680"
+"Battle/battle_abilities.gd:683"
 ],
 "abil": false,
 "code": true
@@ -8937,7 +9148,7 @@
 "ru": "  → [Горячее сердце] %s отражает %d урона (%d%%) на %s. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:688"
+"Battle/battle_abilities.gd:691"
 ],
 "abil": false,
 "code": true
@@ -8946,7 +9157,7 @@
 "ru": "  → %s повержен отражённым уроном!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:691"
+"Battle/battle_abilities.gd:694"
 ],
 "abil": false,
 "code": true
@@ -8955,7 +9166,7 @@
 "ru": "  → [Матрос с бомбой] %s: HP <20%%, толкается вперёд (линия %d → %d)!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:709"
+"Battle/battle_abilities.gd:712"
 ],
 "abil": false,
 "code": true
@@ -8964,7 +9175,7 @@
 "ru": "  → [Ярость Они] %s: HP <50%%, ярость! +5 инициативы, +15 урона до конца боя.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:723"
+"Battle/battle_abilities.gd:726"
 ],
 "abil": false,
 "code": true
@@ -8973,7 +9184,7 @@
 "ru": "  → [Флибустьер] %s: +10%% к удаче за крит (итого %d%%)",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:728"
+"Battle/battle_abilities.gd:731"
 ],
 "abil": false,
 "code": true
@@ -8982,7 +9193,7 @@
 "ru": "  → [Сусаноо] +5%% к удаче (итого: %d%%)",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:733"
+"Battle/battle_abilities.gd:736"
 ],
 "abil": false,
 "code": true
@@ -8991,7 +9202,7 @@
 "ru": "  → [Тоцука-но цуруги] +2%% к удаче (итого: %d%%)",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:737"
+"Battle/battle_abilities.gd:740"
 ],
 "abil": false,
 "code": true
@@ -9000,7 +9211,7 @@
 "ru": "  → [Копьё Гора] %s получает 5 величия (итого: %d).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:744"
+"Battle/battle_abilities.gd:747"
 ],
 "abil": false,
 "code": true
@@ -9009,7 +9220,7 @@
 "ru": "Молния Зевса",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:751"
+"Battle/battle_abilities.gd:754"
 ],
 "abil": false,
 "code": true
@@ -9018,7 +9229,7 @@
 "ru": "  → [Молния Зевса] %s получает %d периодического урона на %d хода.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:752"
+"Battle/battle_abilities.gd:755"
 ],
 "abil": false,
 "code": true
@@ -9027,7 +9238,7 @@
 "ru": "Крючок Мауи",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:765"
+"Battle/battle_abilities.gd:768"
 ],
 "abil": false,
 "code": true
@@ -9036,7 +9247,7 @@
 "ru": "  → [Крючок Мауи] %s: +3 инициативы на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:766"
+"Battle/battle_abilities.gd:769"
 ],
 "abil": false,
 "code": true
@@ -9045,7 +9256,7 @@
 "ru": "  → [Сокрушающий землю] %s получает %d урона (сплэш). HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:778"
+"Battle/battle_abilities.gd:781"
 ],
 "abil": false,
 "code": true
@@ -9054,7 +9265,7 @@
 "ru": "  → [Колесо сансары] %s восстанавливает %d HP от критического урона.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:796"
+"Battle/battle_abilities.gd:799"
 ],
 "abil": false,
 "code": true
@@ -9063,7 +9274,7 @@
 "ru": "  → [Локи] %s оглушён критическим ударом!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:803"
+"Battle/battle_abilities.gd:806"
 ],
 "abil": false,
 "code": true
@@ -9072,7 +9283,7 @@
 "ru": "  → [Локи] ",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:805"
+"Battle/battle_abilities.gd:808"
 ],
 "abil": false,
 "code": true
@@ -9081,7 +9292,7 @@
 "ru": "Пассивка Сару",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:816"
+"Battle/battle_abilities.gd:819"
 ],
 "abil": false,
 "code": true
@@ -9090,7 +9301,7 @@
 "ru": "  → [Сару] %s получает +7%% уклонения за крит (1 ход).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:817"
+"Battle/battle_abilities.gd:820"
 ],
 "abil": false,
 "code": true
@@ -9099,7 +9310,7 @@
 "ru": "  → [Коатль] %s восстанавливает %d HP за крит.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:823"
+"Battle/battle_abilities.gd:826"
 ],
 "abil": false,
 "code": true
@@ -9108,7 +9319,7 @@
 "ru": "Переиграть",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:840"
+"Battle/battle_abilities.gd:843"
 ],
 "abil": false,
 "code": true
@@ -9117,16 +9328,16 @@
 "ru": "  → [Переиграть/Крит] %s (за %s) получает периодический урон (%d) на 2 хода.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:841"
+"Battle/battle_abilities.gd:844"
 ],
 "abil": false,
 "code": true
 },
 {
-"ru": "  → [Крит] %s: срабатывает условие %s.",
+"ru": "  → [Крит] %s: %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:845"
+"Battle/battle_abilities.gd:848"
 ],
 "abil": false,
 "code": true
@@ -9135,7 +9346,7 @@
 "ru": "  → [Облака] %s получает +%d уклонения на 1 ход (складывается).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:855"
+"Battle/battle_abilities.gd:858"
 ],
 "abil": false,
 "code": true
@@ -9144,7 +9355,7 @@
 "ru": " (броня %d%%)",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:862"
+"Battle/battle_abilities.gd:865"
 ],
 "abil": false,
 "code": true
@@ -9153,7 +9364,7 @@
 "ru": "  → %s получает %d урона%s%s. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:863"
+"Battle/battle_abilities.gd:866"
 ],
 "abil": false,
 "code": true
@@ -9162,7 +9373,7 @@
 "ru": "  → %s: урон %d полностью поглощён броней (%d%%).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:876"
+"Battle/battle_abilities.gd:879"
 ],
 "abil": false,
 "code": true
@@ -9171,7 +9382,7 @@
 "ru": "  → %s получает %d ответного урона (%d%% от нанесённого).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1003"
+"Battle/battle_abilities.gd:1006"
 ],
 "abil": false,
 "code": true
@@ -9180,7 +9391,7 @@
 "ru": "  → %s получает %d величия.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1008"
+"Battle/battle_abilities.gd:1011"
 ],
 "abil": false,
 "code": true
@@ -9189,7 +9400,7 @@
 "ru": "  → [Щупальце] %s тоже получает %d величия.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1014"
+"Battle/battle_abilities.gd:1017"
 ],
 "abil": false,
 "code": true
@@ -9198,7 +9409,7 @@
 "ru": "  → %s входит в стойку: %s.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1081"
+"Battle/battle_abilities.gd:1084"
 ],
 "abil": false,
 "code": true
@@ -9207,7 +9418,7 @@
 "ru": "Я только учусь",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1089"
+"Battle/battle_abilities.gd:1092"
 ],
 "abil": false,
 "code": true
@@ -9216,7 +9427,7 @@
 "ru": "  → [Я только учусь] %s: +30 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1090"
+"Battle/battle_abilities.gd:1093"
 ],
 "abil": false,
 "code": true
@@ -9225,7 +9436,7 @@
 "ru": "Поднять щиты",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1094"
+"Battle/battle_abilities.gd:1097"
 ],
 "abil": false,
 "code": true
@@ -9234,7 +9445,7 @@
 "ru": "  → [Поднять щиты] %s: +20 брони.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1095"
+"Battle/battle_abilities.gd:1098"
 ],
 "abil": false,
 "code": true
@@ -9243,7 +9454,7 @@
 "ru": "Воин дня",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1099",
+"Battle/battle_abilities.gd:1102",
 "Battle/battle_turns.gd:423",
 "Battle/battle_turns.gd:425"
 ],
@@ -9254,7 +9465,7 @@
 "ru": "  → [Воин дня] %s: +10 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1100"
+"Battle/battle_abilities.gd:1103"
 ],
 "abil": false,
 "code": true
@@ -9263,7 +9474,7 @@
 "ru": "Воин ночи",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1105",
+"Battle/battle_abilities.gd:1108",
 "Battle/battle_turns.gd:430",
 "Battle/battle_turns.gd:432",
 "Battle/battle_turns.gd:434"
@@ -9275,7 +9486,7 @@
 "ru": "  → [Воин ночи] %s: +10 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1106"
+"Battle/battle_abilities.gd:1109"
 ],
 "abil": false,
 "code": true
@@ -9284,8 +9495,8 @@
 "ru": "В беде",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1110",
-"Battle/battle_abilities.gd:1112"
+"Battle/battle_abilities.gd:1113",
+"Battle/battle_abilities.gd:1115"
 ],
 "abil": false,
 "code": true
@@ -9294,7 +9505,7 @@
 "ru": "  → [В беде] %s: метка провокации, +20 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1113"
+"Battle/battle_abilities.gd:1116"
 ],
 "abil": false,
 "code": true
@@ -9303,8 +9514,8 @@
 "ru": "Сила превыше магии",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1117",
-"Battle/battle_abilities.gd:1118"
+"Battle/battle_abilities.gd:1120",
+"Battle/battle_abilities.gd:1121"
 ],
 "abil": false,
 "code": true
@@ -9313,7 +9524,7 @@
 "ru": "  → [Сила превыше магии] %s: +15 брони, +2 к стоимости заклинаний.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1119"
+"Battle/battle_abilities.gd:1122"
 ],
 "abil": false,
 "code": true
@@ -9322,7 +9533,7 @@
 "ru": "Стой, кто идёт!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1126"
+"Battle/battle_abilities.gd:1129"
 ],
 "abil": false,
 "code": true
@@ -9331,7 +9542,7 @@
 "ru": "  → [Стой, кто идёт!] Все враги: -20 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1127"
+"Battle/battle_abilities.gd:1130"
 ],
 "abil": false,
 "code": true
@@ -9340,7 +9551,7 @@
 "ru": "  → [Равновесие] %s: пока союзники получают урон, враги страдают (1/4 чистым).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1131"
+"Battle/battle_abilities.gd:1134"
 ],
 "abil": false,
 "code": true
@@ -9349,7 +9560,7 @@
 "ru": "  → [Грациозная осанка] %s: +20 брони, +20 уклонения.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1138"
+"Battle/battle_abilities.gd:1141"
 ],
 "abil": false,
 "code": true
@@ -9358,7 +9569,7 @@
 "ru": "  → [Чарующая песня] %s: враги теряют по 4 атаки каждый раунд стойки.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1142"
+"Battle/battle_abilities.gd:1145"
 ],
 "abil": false,
 "code": true
@@ -9367,7 +9578,7 @@
 "ru": "В гармонии с природой",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1152",
+"Battle/battle_abilities.gd:1155",
 "Battle/battle_unit_events.gd:84"
 ],
 "abil": false,
@@ -9377,7 +9588,7 @@
 "ru": "  → [В гармонии с природой] %s: назад 1. Союзники иммунны к негативным эффектам.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1153"
+"Battle/battle_abilities.gd:1156"
 ],
 "abil": false,
 "code": true
@@ -9386,7 +9597,7 @@
 "ru": "  → [Карма] %s: противники получают 50%% урона и копируют дебаффы.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1158"
+"Battle/battle_abilities.gd:1161"
 ],
 "abil": false,
 "code": true
@@ -9395,7 +9606,7 @@
 "ru": "  → [Надежды нет] %s: противники не могут получать баффы; попытка = 80%% урона.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1161"
+"Battle/battle_abilities.gd:1164"
 ],
 "abil": false,
 "code": true
@@ -9404,7 +9615,7 @@
 "ru": "  → [Штиль] %s: при движении противника — 70%% урона.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1164"
+"Battle/battle_abilities.gd:1167"
 ],
 "abil": false,
 "code": true
@@ -9413,7 +9624,7 @@
 "ru": "  → [Цикл разрушения] %s: вперёд 2. При действии врага — 0.7 урона. Крит — повтор.",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1168"
+"Battle/battle_abilities.gd:1171"
 ],
 "abil": false,
 "code": true
@@ -9422,8 +9633,8 @@
 "ru": "  → %s накладывает марку «%s» на позицию %d на %d ход(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1192",
-"Battle/battle_abilities.gd:1217"
+"Battle/battle_abilities.gd:1195",
+"Battle/battle_abilities.gd:1220"
 ],
 "abil": false,
 "code": true
@@ -9432,7 +9643,7 @@
 "ru": "  → [%s] %s получает периодический урон (%d) на %d ход(ов).",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1249"
+"Battle/battle_abilities.gd:1252"
 ],
 "abil": false,
 "code": true
@@ -9441,7 +9652,7 @@
 "ru": "  → [%s] %s оглушён критическим ударом!",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1258"
+"Battle/battle_abilities.gd:1261"
 ],
 "abil": false,
 "code": true
@@ -9450,7 +9661,7 @@
 "ru": "🎩 [Шляпа Самди] %s получает %d урона за дебафф. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1300"
+"Battle/battle_abilities.gd:1303"
 ],
 "abil": false,
 "code": true
@@ -9459,7 +9670,7 @@
 "ru": "🌸 [Цветок кикиморы] %s восстанавливает %d HP от дебаффа. HP: %d → %d",
 "group": "code/Battle",
 "where": [
-"Battle/battle_abilities.gd:1308"
+"Battle/battle_abilities.gd:1311"
 ],
 "abil": false,
 "code": true
@@ -10438,7 +10649,7 @@
 "code": true
 },
 {
-"ru": "[fight_me] %s восстанавливает %d HP при атаке (%d → %d).",
+"ru": "[На меня!] %s восстанавливает %d HP при атаке (%d → %d).",
 "group": "code/Battle",
 "where": [
 "Battle/battle_passives.gd:729"
@@ -10447,7 +10658,7 @@
 "code": true
 },
 {
-"ru": "  → [Hammer_of_lightning] %s получает %d чистого урона (%d → %d).",
+"ru": "  → [Молот молний] %s получает %d чистого урона (%d → %d).",
 "group": "code/Battle",
 "where": [
 "Battle/battle_passives.gd:752"
@@ -10456,10 +10667,28 @@
 "code": true
 },
 {
-"ru": "  → [Hammer_of_lightning] %s оглушён.",
+"ru": "Молот молний",
+"group": "code/Battle",
+"where": [
+"Battle/battle_passives.gd:761"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "  → [Молот молний] %s оглушён.",
 "group": "code/Battle",
 "where": [
 "Battle/battle_passives.gd:763"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "  → [Молот молний] ",
+"group": "code/Battle",
+"where": [
+"Battle/battle_passives.gd:765"
 ],
 "abil": false,
 "code": true
@@ -11757,204 +11986,6 @@
 "code": true
 },
 {
-"ru": "Урон: %d (%d%% от текущей атаки %d)",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:280"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Урон: %d%% от атаки",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:282",
-"Campaign/campaign_god_detail.gd:235"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Тип урона: %s",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:284",
-"Campaign/campaign_god_detail.gd:237"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Стоимость: %d величия",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:286",
-"Campaign/campaign_god_detail.gd:239"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Величие: +%d",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:288",
-"Campaign/campaign_god_detail.gd:241"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Цель: %s",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:290",
-"Campaign/campaign_god_detail.gd:243"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Доп. цели: +%d цель",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:292",
-"Campaign/campaign_god_detail.gd:245"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Эффекты:",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:296",
-"Campaign/campaign_god_detail.gd:248"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "навсегда",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:300",
-"Battle/battle_unit_info.gd:331",
-"Battle/battle_unit_info.gd:345",
-"Campaign/campaign_god_detail.gd:252",
-"Campaign/campaign_god_detail.gd:278",
-"Campaign/campaign_god_detail.gd:292",
-"Missions/Effects/hero_buff_effect.gd:67"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "%d ход.",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:300",
-"Battle/battle_unit_info.gd:331",
-"Battle/battle_unit_info.gd:345",
-"Campaign/campaign_god_detail.gd:252",
-"Campaign/campaign_god_detail.gd:278",
-"Campaign/campaign_god_detail.gd:292"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Не может промахнуться.",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:312",
-"Campaign/campaign_god_detail.gd:259"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Сбивает стойку цели.",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:314",
-"Campaign/campaign_god_detail.gd:261"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Стойка",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:316",
-"Campaign/campaign_god_detail.gd:263"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Срабатывает %s",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:327",
-"Campaign/campaign_god_detail.gd:274"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Отложенная метка: %s, позиция %d, сторона: %s",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:336",
-"Campaign/campaign_god_detail.gd:283"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": ", %d ход.",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:338",
-"Campaign/campaign_god_detail.gd:285"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "После метки наносит %d%% от текущей атаки.",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:343",
-"Campaign/campaign_god_detail.gd:290"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Эффект метки: %s [%s]",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:346",
-"Campaign/campaign_god_detail.gd:293"
-],
-"abil": false,
-"code": true
-},
-{
-"ru": "Дополнительно:",
-"group": "code/Battle",
-"where": [
-"Battle/battle_unit_info.gd:355",
-"Campaign/campaign_god_detail.gd:302"
-],
-"abil": false,
-"code": true
-},
-{
 "ru": "← Назад",
 "group": "code/Doors",
 "where": [
@@ -12223,7 +12254,7 @@
 "ru": "Оружие",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:336",
+"Campaign/campaign_god_detail.gd:258",
 "Campaign/campaign_screen.gd:259",
 "Campaign/campaign_screen.gd:730",
 "Items/item_resource.gd:94"
@@ -12235,7 +12266,7 @@
 "ru": "Безделушка",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:338",
+"Campaign/campaign_god_detail.gd:260",
 "Campaign/campaign_screen.gd:259",
 "Campaign/campaign_screen.gd:730",
 "Items/item_resource.gd:96"
@@ -12247,7 +12278,7 @@
 "ru": "Забвение",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:360"
+"Campaign/campaign_god_detail.gd:282"
 ],
 "abil": false,
 "code": true
@@ -12256,7 +12287,7 @@
 "ru": "Приоритетные позиции: %s",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:377"
+"Campaign/campaign_god_detail.gd:299"
 ],
 "abil": false,
 "code": true
@@ -12265,7 +12296,7 @@
 "ru": "Пусто",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:404"
+"Campaign/campaign_god_detail.gd:326"
 ],
 "abil": false,
 "code": true
@@ -12274,7 +12305,7 @@
 "ru": "Выбор: %s",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:483"
+"Campaign/campaign_god_detail.gd:405"
 ],
 "abil": false,
 "code": true
@@ -12283,7 +12314,7 @@
 "ru": "Снять экипировку",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:489"
+"Campaign/campaign_god_detail.gd:411"
 ],
 "abil": false,
 "code": true
@@ -12292,7 +12323,7 @@
 "ru": "[i]Наведите на артефакт, чтобы увидеть описание[/i]",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:525"
+"Campaign/campaign_god_detail.gd:447"
 ],
 "abil": false,
 "code": true
@@ -12301,7 +12332,7 @@
 "ru": "Нет подходящих предметов",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:556"
+"Campaign/campaign_god_detail.gd:478"
 ],
 "abil": false,
 "code": true
@@ -12310,7 +12341,7 @@
 "ru": "Урон %+d",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:610"
+"Campaign/campaign_god_detail.gd:532"
 ],
 "abil": false,
 "code": true
@@ -12319,7 +12350,7 @@
 "ru": "Броня %+d",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:612"
+"Campaign/campaign_god_detail.gd:534"
 ],
 "abil": false,
 "code": true
@@ -12328,7 +12359,7 @@
 "ru": "Иниц %+d",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:614"
+"Campaign/campaign_god_detail.gd:536"
 ],
 "abil": false,
 "code": true
@@ -12337,7 +12368,7 @@
 "ru": "Точ %+d",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:616"
+"Campaign/campaign_god_detail.gd:538"
 ],
 "abil": false,
 "code": true
@@ -12346,7 +12377,7 @@
 "ru": "Укл %+d",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:618"
+"Campaign/campaign_god_detail.gd:540"
 ],
 "abil": false,
 "code": true
@@ -12355,7 +12386,7 @@
 "ru": "Крит %+d%%",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:620"
+"Campaign/campaign_god_detail.gd:542"
 ],
 "abil": false,
 "code": true
@@ -12364,7 +12395,7 @@
 "ru": "Величие %+d",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:622"
+"Campaign/campaign_god_detail.gd:544"
 ],
 "abil": false,
 "code": true
@@ -12373,7 +12404,7 @@
 "ru": "Фантазия %+d/ход",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:624"
+"Campaign/campaign_god_detail.gd:546"
 ],
 "abil": false,
 "code": true
@@ -12382,7 +12413,7 @@
 "ru": "Величие %+d/ход",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:626"
+"Campaign/campaign_god_detail.gd:548"
 ],
 "abil": false,
 "code": true
@@ -12391,7 +12422,7 @@
 "ru": "Реген %+.0f%%/ход",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:628"
+"Campaign/campaign_god_detail.gd:550"
 ],
 "abil": false,
 "code": true
@@ -12400,8 +12431,8 @@
 "ru": "%+d/ход",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:657",
-"Campaign/campaign_god_detail.gd:659"
+"Campaign/campaign_god_detail.gd:579",
+"Campaign/campaign_god_detail.gd:581"
 ],
 "abil": false,
 "code": true
@@ -12410,7 +12441,7 @@
 "ru": "%+.0f%%/ход",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:661"
+"Campaign/campaign_god_detail.gd:583"
 ],
 "abil": false,
 "code": true
@@ -12419,7 +12450,7 @@
 "ru": "Только для: %s",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:674",
+"Campaign/campaign_god_detail.gd:596",
 "Campaign/campaign_tabs.gd:172"
 ],
 "abil": false,
@@ -12429,7 +12460,7 @@
 "ru": "[b]Характеристики:[/b]",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:678"
+"Campaign/campaign_god_detail.gd:600"
 ],
 "abil": false,
 "code": true
@@ -12438,7 +12469,7 @@
 "ru": "[b]Эффект:[/b]",
 "group": "code/Campaign",
 "where": [
-"Campaign/campaign_god_detail.gd:682"
+"Campaign/campaign_god_detail.gd:604"
 ],
 "abil": false,
 "code": true
@@ -14179,6 +14210,15 @@
 "group": "code/Missions/Effects",
 "where": [
 "Missions/Effects/hero_buff_effect.gd:66"
+],
+"abil": false,
+"code": true
+},
+{
+"ru": "навсегда",
+"group": "code/Missions/Effects",
+"where": [
+"Missions/Effects/hero_buff_effect.gd:67"
 ],
 "abil": false,
 "code": true

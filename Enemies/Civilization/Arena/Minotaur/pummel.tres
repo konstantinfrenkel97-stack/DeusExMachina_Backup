@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Колошматить"
-description = "1.0 урона. Цель вперёд на 1. Получает метку провокации."
+description = "Цель продвигается вперёд на 1. Минотавр получает метку провокации на 2 хода: одиночные атаки противников по его союзникам с шансом 50% уходят в него."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "minotaur_pummel"

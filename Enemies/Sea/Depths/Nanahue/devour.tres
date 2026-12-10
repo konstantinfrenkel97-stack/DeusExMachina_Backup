@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Поглотить"
-description = "1.3 урона. Если на цели был периодический урон, он отменяется, а Нанауэ восстанавливает 30% здоровья."
+description = "Если на цели есть периодический урон, удар снимает его, а Нанауэ восстанавливает 30% максимального здоровья."
 damage_modifier = 1.3
 majesty_gain = 0
 ability_marker = "nanau_consume"

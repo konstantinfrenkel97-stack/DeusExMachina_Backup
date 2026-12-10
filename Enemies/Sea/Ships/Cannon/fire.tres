@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_fr")
 name = "Пли"
-description = "Наносит 100% урона; отталкивает цель назад на 1 позицию."
+description = "Бьёт цель и ещё 2 противников позади неё; каждый задетый отлетает назад на 1."
 majesty_gain = 0
 extra_targets_count = 2
 effect_types = Array[String](["push_back"])

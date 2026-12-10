@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Стрела заката"
-description = "1,5 урона. Цель теряет 20 точности на 2 хода."
+description = "Цель теряет 20 точности на 2 хода."
 damage_modifier = 1.5
 majesty_gain = 0
 target_type = "Enemy"

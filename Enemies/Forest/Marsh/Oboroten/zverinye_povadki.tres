@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Звериные повадки"
-description = "Оборотень получает 10% регенерации и +15 точности на 3 хода."
+description = "Оборотень получает регенерацию 7% здоровья и +15 точности на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

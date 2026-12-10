@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "В беде"
-description = "Стойка: накладывает на себя метку провокации и получает +20 уклонения, пока активна."
+description = "Принцесса получает метку провокации и +20 уклонения на 1 ход и встаёт в стойку до своего следующего хода."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "На удачу"
-description = "Все союзники получают +30% крита на 1 ход."
+description = "Все союзники скарабея получают +30 удачи на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "All_Allies"

@@ -3,6 +3,10 @@
   "en": "Indigo",
   "es": "Índigo"
  },
+ "041b9ec804": {
+  "en": "Places a mark on the target's position. At the start of the devil's next turn, the enemy in that position takes {atk:100} damage and 0.5 levels of oblivion.",
+  "es": "Coloca una marca en la posición del objetivo. Al inicio del siguiente turno del diablo, el enemigo que esté en ella recibe un daño de {atk:100} y 0,5 niveles de olvido."
+ },
  "061443c499": {
   "en": "I Choose You",
   "es": "Te elijo a ti"
@@ -14,6 +18,18 @@
  "0962df221e": {
   "en": "Hellhound",
   "es": "Sabueso infernal"
+ },
+ "0c700ed962": {
+  "en": "The hound advances 2.",
+  "es": "El sabueso avanza 2."
+ },
+ "0d6c123e55": {
+  "en": "Hits the target and the enemy behind it.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás."
+ },
+ "0eec309092": {
+  "en": "Stance until the smith's next turn. At the start of that turn, he gets a forging token. Each token doubles the Upgrade Gear bonus; tokens are never spent.",
+  "es": "Postura hasta el siguiente turno del herrero. Al inicio de ese turno, obtiene una ficha de forja. Cada ficha duplica la bonificación de «Mejorar el equipo»; las fichas no se gastan."
  },
  "1133a84f0c": {
   "en": "Forge Flame",
@@ -39,6 +55,10 @@
   "en": "Kobold",
   "es": "Kobold"
  },
+ "1b0070f9c3": {
+  "en": "Summons a Boulder into a free position with a permanent provocation mark: single-target attacks on the shaman's allies have a 50% chance to hit the Boulder instead. The Boulder doesn't attack.",
+  "es": "Invoca un Pedrusco en una posición libre con una marca de provocación permanente: los ataques a un solo objetivo contra los aliados del chamán tienen un 50 % de probabilidad de ir al Pedrusco. El Pedrusco no ataca."
+ },
  "1bb61e1148": {
   "en": "Earthquake",
   "es": "Terremoto"
@@ -47,9 +67,17 @@
   "en": "Guardian's Bite",
   "es": "Mordisco del guardián"
  },
+ "21765f9815": {
+  "en": "On a hit, the target gets a provocation mark for 3 turns: single-target attacks on its allies have a 50% chance to hit it instead.",
+  "es": "Si acierta, el objetivo obtiene una marca de provocación durante 3 turnos: los ataques a un solo objetivo contra sus aliados tienen un 50 % de probabilidad de ir a él."
+ },
  "23d5472282": {
   "en": "Caress of the Whip",
   "es": "Caricia del látigo"
+ },
+ "25b4a06ffa": {
+  "en": "Stance until the nightmare's next turn. At the start of that turn, it gets a death shield for 1 turn: the next fatal blow won't kill it.",
+  "es": "Postura hasta el siguiente turno de la pesadilla. Al inicio de ese turno, obtiene un escudo de la muerte durante 1 turno: el siguiente golpe mortal no la matará."
  },
  "27f2dcf384": {
   "en": "Banshee",
@@ -71,13 +99,41 @@
   "en": "Dwarf Shieldbearer",
   "es": "Enano escudero"
  },
+ "3261c34b90": {
+  "en": "The draugr advances 1 and loses 5% of his max health.",
+  "es": "El draugr avanza 1 y pierde el 5 % de su salud máxima."
+ },
+ "3383fa5b98": {
+  "en": "All of the tormentor's allies get +3 Attack and +3 Luck for 1 turn for each debuff and each damage-over-time effect on the enemies.",
+  "es": "Todos los aliados del torturador obtienen +3 de ataque y +3 de suerte durante 1 turno por cada penalización y cada daño periódico que tengan los enemigos."
+ },
+ "34032932b7": {
+  "en": "The hound gets +20 Attack and loses 20 Armor for 3 turns.",
+  "es": "El sabueso obtiene +20 de ataque y pierde 20 de armadura durante 3 turnos."
+ },
  "3578bd017a": {
   "en": "Furious Crush",
   "es": "Aplastamiento furioso"
  },
+ "3770470c66": {
+  "en": "On a hit, the target loses 10 Armor for 2 turns, takes {atk:30} damage over time for 2 turns and is pulled forward 1.",
+  "es": "Si acierta, el objetivo pierde 10 de armadura durante 2 turnos, recibe un daño periódico de {atk:30} durante 2 turnos y es atraído 1 hacia delante."
+ },
+ "385d8bb98f": {
+  "en": "The jotunn gets a provocation mark and +10 Armor for 3 turns: single-target enemy attacks on his allies have a 50% chance to hit him instead.",
+  "es": "El jotun obtiene una marca de provocación y +10 de armadura durante 3 turnos: los ataques enemigos a un solo objetivo contra sus aliados tienen un 50 % de probabilidad de ir a él."
+ },
  "3c1719476e": {
   "en": "Pillar Smash",
   "es": "Golpe de columna"
+ },
+ "3d44ba8685": {
+  "en": "Next round, Cerberus acts three times but gains no Majesty for those actions.",
+  "es": "En la siguiente ronda, Cerbero actúa tres veces, pero no gana majestad por esas acciones."
+ },
+ "4046e32106": {
+  "en": "The target loses 20 Luck and 20 Attack for 2 turns.",
+  "es": "El objetivo pierde 20 de suerte y 20 de ataque durante 2 turnos."
  },
  "41b80e6b19": {
   "en": "Three-Headed",
@@ -87,6 +143,10 @@
   "en": "Unstoppable Advance",
   "es": "Avance imparable"
  },
+ "4565519f41": {
+  "en": "The golem advances 1. At the end of this turn, its passive growth triggers twice.",
+  "es": "El gólem avanza 1. Al final de este turno, su crecimiento pasivo se activa dos veces."
+ },
  "486d3aaf68": {
   "en": "Jagged Trident",
   "es": "Tridente dentado"
@@ -94,6 +154,10 @@
  "4892501e25": {
   "en": "Draugr Juggernaut",
   "es": "Draugr coloso"
+ },
+ "4a5b51ca8b": {
+  "en": "Hits the target and 2 more enemies behind it; each one hit loses 5 Armor for 2 turns.",
+  "es": "Golpea al objetivo y a 2 enemigos más que tenga detrás; cada alcanzado pierde 5 de armadura durante 2 turnos."
  },
  "4caeab6a63": {
   "en": "Clank of Chains",
@@ -103,6 +167,26 @@
   "en": "Burning Kiss",
   "es": "Beso ardiente"
  },
+ "4fb085ca1e": {
+  "en": "The dwarf advances 1 and gets +20 Armor for 2 turns.",
+  "es": "El enano avanza 1 y obtiene +20 de armadura durante 2 turnos."
+ },
+ "506f0b49bb": {
+  "en": "Stance until Cerberus's next turn. While it lasts, each enemy takes {atk:50} damage at the start of its turn.",
+  "es": "Postura hasta el siguiente turno de Cerbero. Mientras dure, cada enemigo recibe un daño de {atk:50} al inicio de su turno."
+ },
+ "51b677f998": {
+  "en": "The draugr advances 1 and gets +20 Armor for 3 turns.",
+  "es": "El draugr avanza 1 y obtiene +20 de armadura durante 3 turnos."
+ },
+ "52eba244b7": {
+  "en": "On a hit, the target loses 15 Evasion and 15 Attack for 4 turns.",
+  "es": "Si acierta, el objetivo pierde 15 de evasión y 15 de ataque durante 4 turnos."
+ },
+ "538fabe931": {
+  "en": "The target loses 15 Majesty.",
+  "es": "El objetivo pierde 15 de majestad."
+ },
  "5729ed0a49": {
   "en": "Forward",
   "es": "Adelante"
@@ -110,6 +194,14 @@
  "59133c560f": {
   "en": "Crush",
   "es": "Aplastar"
+ },
+ "5db3f1d2b4": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 15 Accuracy and 15 Evasion for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 15 de precisión y 15 de evasión durante 2 turnos."
+ },
+ "5defd69120": {
+  "en": "Stance until the giant's next turn. At the start of that turn, all enemies take {atk:70} damage and lose 10 Armor until the end of the battle.",
+  "es": "Postura hasta el siguiente turno del gigante. Al inicio de ese turno, todos los enemigos reciben un daño de {atk:70} y pierden 10 de armadura hasta el final del combate."
  },
  "61aee59012": {
   "en": "Tear Apart",
@@ -135,6 +227,14 @@
   "en": "Succubus",
   "es": "Súcubo"
  },
+ "694f31b198": {
+  "en": "Each enemy hit loses 10 Attack for 2 turns.",
+  "es": "Cada enemigo alcanzado pierde 10 de ataque durante 2 turnos."
+ },
+ "696908815a": {
+  "en": "The banshee steps back 2.",
+  "es": "La banshee retrocede 2."
+ },
  "69b52eff60": {
   "en": "Unforgettable",
   "es": "Inolvidable"
@@ -142,6 +242,14 @@
  "6dde75cb52": {
   "en": "Punishment for the Unworthy",
   "es": "Castigo para los indignos"
+ },
+ "708bed09a4": {
+  "en": "The target is knocked back 1. The shaman gets +15 Armor for 1 turn.",
+  "es": "El objetivo sale despedido 1 hacia atrás. El chamán obtiene +15 de armadura durante 1 turno."
+ },
+ "735aa147e0": {
+  "en": "The target loses 10 Armor for 1 turn.",
+  "es": "El objetivo pierde 10 de armadura durante 1 turno."
  },
  "74d67fae12": {
   "en": "The Hunt",
@@ -151,9 +259,29 @@
   "en": "Stone Fist",
   "es": "Puño de piedra"
  },
+ "85b5f0460c": {
+  "en": "The target loses 3 Initiative for 2 turns.",
+  "es": "El objetivo pierde 3 de iniciativa durante 2 turnos."
+ },
+ "874ac2559d": {
+  "en": "On a hit, the target takes {atk:30} damage over time for 3 turns.",
+  "es": "Si acierta, el objetivo recibe un daño periódico de {atk:30} durante 3 turnos."
+ },
+ "888fadadfb": {
+  "en": "Indigo gets +10 Attack and +10 Accuracy. The bonuses stack and last until Indigo uses The Hunt or Tear Apart.",
+  "es": "Índigo obtiene +10 de ataque y +10 de precisión. Las bonificaciones se acumulan y duran hasta que Índigo use «La cacería» o «Despedazar»."
+ },
  "8b27843532": {
   "en": "Blind Rage",
   "es": "Furia ciega"
+ },
+ "8ea0b6d850": {
+  "en": "The giant advances 1 and restores 10% of his max health.",
+  "es": "El gigante avanza 1 y recupera el 10 % de su salud máxima."
+ },
+ "91f2811c8f": {
+  "en": "After the strike, the draugr takes damage equal to 5% of the damage dealt.",
+  "es": "Tras el golpe, el draugr recibe un daño igual al 5 % del infligido."
  },
  "920314d9f7": {
   "en": "Three on One",
@@ -183,9 +311,21 @@
   "en": "Jotunn",
   "es": "Jotun"
  },
+ "a3d6edcf52": {
+  "en": "All of the kobold's allies get +4 Initiative and +20 Luck for 1 turn.",
+  "es": "Todos los aliados del kobold obtienen +4 de iniciativa y +20 de suerte durante 1 turno."
+ },
+ "a5a521d641": {
+  "en": "If the target has 10 Majesty or less, damage is 80% higher.",
+  "es": "Si el objetivo tiene 10 de majestad o menos, el daño es un 80 % mayor."
+ },
  "a5d912239c": {
   "en": "Tormentor",
   "es": "Torturador"
+ },
+ "aa15a2c121": {
+  "en": "Hits the target and 2 more enemies behind it. Everyone it lands on takes {atk:15} damage over time for 2 turns. The smith steps back 1.",
+  "es": "Golpea al objetivo y a 2 enemigos más que tenga detrás. Cada uno al que acierte recibe un daño periódico de {atk:15} durante 2 turnos. El herrero retrocede 1."
  },
  "aa6fc21954": {
   "en": "Stone Giant Warrior",
@@ -203,6 +343,18 @@
   "en": "Lunge",
   "es": "Acometida"
  },
+ "b71814a7ef": {
+  "en": "The target loses 7 Armor for 4 turns.",
+  "es": "El objetivo pierde 7 de armadura durante 4 turnos."
+ },
+ "b996810b9d": {
+  "en": "All enemies get 1 level of oblivion.",
+  "es": "Todos los enemigos reciben 1 nivel de olvido."
+ },
+ "b9bcdd4282": {
+  "en": "If there is fog on the field, the jotunn gets +20 Accuracy for 1 turn.",
+  "es": "Si hay niebla en el campo, el jotun obtiene +20 de precisión durante 1 turno."
+ },
  "bc73ef3d52": {
   "en": "Strength of the Earth",
   "es": "Fuerza de la tierra"
@@ -210,6 +362,10 @@
  "bd907b1872": {
   "en": "Doomed Moan",
   "es": "Gemido condenado"
+ },
+ "bf6330f339": {
+  "en": "The soul advances 1 and restores 15% of its max health.",
+  "es": "El alma avanza 1 y recupera el 15 % de su salud máxima."
  },
  "c212409bf1": {
   "en": "Stone Wall",
@@ -219,6 +375,18 @@
   "en": "Bring Down the Ceiling",
   "es": "Derribar el techo"
  },
+ "c7c5f06859": {
+  "en": "Hits the target and the enemy behind it. Everyone it lands on takes {atk:10} damage over time for 4 turns and is pulled forward 1.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Cada uno al que acierte recibe un daño periódico de {atk:10} durante 4 turnos y es atraído 1 hacia delante."
+ },
+ "c99923bbdb": {
+  "en": "Indigo strikes the target, steps back 1 and takes a stance until his next turn. At the start of that turn, he attacks a random enemy in position 2–3 again for the same damage. Removes all Pick Up the Scent bonuses.",
+  "es": "Índigo golpea al objetivo, retrocede 1 y adopta una postura hasta su siguiente turno. Al inicio de ese turno, vuelve a atacar a un enemigo al azar de la posición 2 o 3 con el mismo daño. Elimina todas las bonificaciones de «Seguir el rastro»."
+ },
+ "ca68864cd0": {
+  "en": "The ally gets +5 Armor and +5 Attack for 2 turns; each forging token doubles the bonus (+10, +20, +40…). The smith himself gets +5 Armor for 2 turns.",
+  "es": "El aliado obtiene +5 de armadura y +5 de ataque durante 2 turnos; cada ficha de forja duplica la bonificación (+10, +20, +40…). El propio herrero obtiene +5 de armadura durante 2 turnos."
+ },
  "ca6ebd49b4": {
   "en": "Hell's Advance",
   "es": "Avance del infierno"
@@ -226,6 +394,10 @@
  "cc838bf7ae": {
   "en": "Nightmare",
   "es": "Pesadilla"
+ },
+ "cebde3558e": {
+  "en": "Hits the target and the enemy behind it. The draugr loses 40 Accuracy for 1 turn.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. El draugr pierde 40 de precisión durante 1 turno."
  },
  "d8f6ff01d5": {
   "en": "Don't Look!",
@@ -239,6 +411,10 @@
   "en": "Strike While the Iron's Hot",
   "es": "Forjar el hierro"
  },
+ "dd592da673": {
+  "en": "Stance, until broken. While it lasts, enemies cannot receive buffs: instead of each buff, the enemy takes {atk:15} damage and loses 10 Majesty.",
+  "es": "Postura, hasta que la rompan. Mientras dure, los enemigos no pueden recibir mejoras: en lugar de cada mejora, el enemigo recibe un daño de {atk:15} y pierde 10 de majestad."
+ },
  "ddf2451947": {
   "en": "Upgrade Gear",
   "es": "Mejorar el equipo"
@@ -250,6 +426,10 @@
  "e386424c8b": {
   "en": "Abandon All Hope",
   "es": "Abandona toda esperanza"
+ },
+ "e52cadcdf3": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 10 Armor for 2 turns. Removes all Pick Up the Scent bonuses.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 10 de armadura durante 2 turnos. Elimina todas las bonificaciones de «Seguir el rastro»."
  },
  "e6ac4d4bc3": {
   "en": "Crippling Strike",
@@ -271,6 +451,10 @@
   "en": "Blazing Fangs",
   "es": "Colmillos ardientes"
  },
+ "edf0611722": {
+  "en": "The target loses 30 Accuracy for 2 turns.",
+  "es": "El objetivo pierde 30 de precisión durante 2 turnos."
+ },
  "eee8d39d75": {
   "en": "Pick Up the Scent",
   "es": "Seguir el rastro"
@@ -279,6 +463,14 @@
   "en": "Hear My Cry",
   "es": "Escucha mi grito"
  },
+ "efa4e736d8": {
+  "en": "Hits the target and 2 more enemies behind it. Each one hit loses 1 Initiative and 10 Accuracy for 4 turns.",
+  "es": "Golpea al objetivo y a 2 enemigos más que tenga detrás. Cada alcanzado pierde 1 de iniciativa y 10 de precisión durante 4 turnos."
+ },
+ "efd737ff0f": {
+  "en": "All enemies lose 10 Majesty.",
+  "es": "Todos los enemigos pierden 10 de majestad."
+ },
  "f0d13b9ae5": {
   "en": "Dwarf Smith",
   "es": "Enano herrero"
@@ -286,6 +478,10 @@
  "f12c142eba": {
   "en": "Cerberus",
   "es": "Cerbero"
+ },
+ "f5c23affe0": {
+  "en": "The nightmare advances 1 and hits the target and the enemy behind it.",
+  "es": "La pesadilla avanza 1 y golpea al objetivo y al enemigo que tenga detrás."
  },
  "f8d6e95bdd": {
   "en": "Dig a Tunnel",

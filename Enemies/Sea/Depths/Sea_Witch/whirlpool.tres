@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Водоворот"
-description = "Враги меняются позициями: 1 и 4, 2 и 3. Считается как 4 перемещения для локации."
+description = "Порядок противников меняется на обратный: 1 и 4, 2 и 3. Для эффектов локации это считается четырьмя перемещениями."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "seawitch_whirlpool"

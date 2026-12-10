@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ac")
 name = "Древнее проклятие"
-description = "Ставит на позицию метку на 3 хода: цель получает 20% урона и -15 брони при срабатывании."
+description = "Ставит метку проклятия на выбранную позицию противников на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:20} и -15 брони на 1 ход."
 damage_modifier = 0.0
 target_type = "Position"
 usable_from_positions = Array[bool]([false, false, true, true])

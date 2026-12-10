@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Первые потуги"
-description = "1.0 урона. Себя назад на 2."
+description = "Новичок отходит назад на 2."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "novice_first_efforts"

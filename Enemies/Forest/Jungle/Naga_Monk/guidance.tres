@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Наставление"
-description = "Союзник получает 14 атаки и 14 удачи на 1 ход."
+description = "Союзник получает +14 атаки и +14 удачи на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Ally"

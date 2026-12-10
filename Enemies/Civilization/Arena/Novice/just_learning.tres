@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Я только учусь"
-description = "Стойка. +30 уклонения, пока активна."
+description = "Новичок получает +30 уклонения и встаёт в стойку до своего следующего хода."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "novice_just_learning"

@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("1_ab")
+damage_modifier = 0.0
 name = "Кровь единорога"
-description = "Потерять 10%% здоровья, чтобы полностью восстановить здоровье союзника."
+description = "Единорог теряет 10% максимального здоровья, а союзник полностью восстанавливает здоровье."
 majesty_gain = 0
 ability_marker = "unicorn_blood"
 target_type = "Ally"

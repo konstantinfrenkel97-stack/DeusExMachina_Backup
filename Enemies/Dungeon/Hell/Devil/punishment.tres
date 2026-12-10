@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Наказание для недостойных"
-description = ""
+description = "Если у цели не больше 10 величия, урон больше на 80%."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Enemy"

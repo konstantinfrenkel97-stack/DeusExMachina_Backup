@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Пылающий поцелуй"
-description = "0,5 урона. Цель теряет 15 уклонения и 15 атаки на 4 хода."
+description = "При попадании цель теряет 15 уклонения и 15 атаки на 4 хода."
 damage_modifier = 0.5
 majesty_gain = 0
 target_type = "Enemy"

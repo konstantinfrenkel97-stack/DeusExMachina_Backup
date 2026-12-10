@@ -1,11 +1,31 @@
 {
+ "05895ccf3c": {
+  "en": "The valkyrie advances 1 and gets +20 Attack for 1 turn.",
+  "es": "La valquiria avanza 1 y obtiene +20 de ataque durante 1 turno."
+ },
  "07ed0ed124": {
   "en": "Scorpio",
   "es": "Escorpio"
  },
+ "0829c9e199": {
+  "en": "Aries advances 2.",
+  "es": "Aries avanza 2."
+ },
  "09d457932c": {
   "en": "Cyclops",
   "es": "Cíclope"
+ },
+ "0a091df4d7": {
+  "en": "Places a mark on the target's position. At the start of the griffin's next turn, the enemy in that position takes {atk:200} damage.",
+  "es": "Coloca una marca en la posición del objetivo. Al inicio del siguiente turno del grifo, el enemigo que esté en ella recibe un daño de {atk:200}."
+ },
+ "0db1381ff3": {
+  "en": "The titan advances 2, and the target is knocked back 2.",
+  "es": "El titán avanza 2 y el objetivo sale despedido 2 hacia atrás."
+ },
+ "0db278b723": {
+  "en": "The target takes 12 damage over time for 2 turns.",
+  "es": "El objetivo recibe un daño periódico de 12 durante 2 turnos."
  },
  "0e525f93ee": {
   "en": "Fire Feather",
@@ -27,6 +47,10 @@
   "en": "Balance",
   "es": "Equilibrio"
  },
+ "1767b661d1": {
+  "en": "On a hit, deals extra damage: the share of Attack equal to the share of Libra's missing health.",
+  "es": "Si acierta, inflige daño adicional: la parte del ataque igual a la parte de salud que le falta a Libra."
+ },
  "1a0d09e3ee": {
   "en": "On the Head",
   "es": "En toda la cabeza"
@@ -34,6 +58,10 @@
  "1a722c19bb": {
   "en": "Shoulder Shove",
   "es": "Empujón con el hombro"
+ },
+ "1aa552b31b": {
+  "en": "Damage increases by as many percent of Attack as the titan has Armor.",
+  "es": "El daño aumenta en tantos puntos porcentuales del ataque como armadura tenga el titán."
  },
  "1bea6c0f9e": {
   "en": "Cyclops' Gaze",
@@ -47,9 +75,29 @@
   "en": "Blade of Dawn",
   "es": "Hoja del alba"
  },
+ "25d13441a2": {
+  "en": "The target is knocked back 1, and the valkyrie steps back 1.",
+  "es": "El objetivo sale despedido 1 hacia atrás y la valquiria retrocede 1."
+ },
+ "2ba686908e": {
+  "en": "Places a feather mark on the target's position for 2 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:70} damage.",
+  "es": "Coloca una marca de plumas en la posición del objetivo durante 2 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe un daño de {atk:70}."
+ },
+ "2e653d19fa": {
+  "en": "The lion restores health equal to half the damage dealt.",
+  "es": "El león recupera salud igual a la mitad del daño infligido."
+ },
+ "2f3804d279": {
+  "en": "Hits the target and the enemy behind it. Everyone it lands on takes {atk:40} damage over time for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Cada uno al que acierte recibe un daño periódico de {atk:40} durante 2 turnos."
+ },
  "320e54ea4e": {
   "en": "Sunbeam",
   "es": "Rayo de sol"
+ },
+ "3217190493": {
+  "en": "The phoenix restores 20% of its max health and gets +15 Luck for 2 turns.",
+  "es": "El fénix recupera el 20 % de su salud máxima y obtiene +15 de suerte durante 2 turnos."
  },
  "37382b231f": {
   "en": "Split Up",
@@ -67,6 +115,14 @@
   "en": "Blue Oni",
   "es": "Oni azul"
  },
+ "442f1d85b6": {
+  "en": "Aries steps back 2.",
+  "es": "Aries retrocede 2."
+ },
+ "47261645a7": {
+  "en": "Each of Virgo's allies gets the buff of the star cell they stand on for 2 turns.",
+  "es": "Cada aliado de Virgo obtiene durante 2 turnos la mejora de la casilla estelar en la que está."
+ },
  "55354775ea": {
   "en": "Griffin",
   "es": "Grifo"
@@ -79,13 +135,37 @@
   "en": "I'm So Cute",
   "es": "Soy monísimo"
  },
+ "5d9ed12ac1": {
+  "en": "Virgo removes all her buffs and gets +10 Attack for 1 turn for each one removed.",
+  "es": "Virgo se quita todas sus mejoras y obtiene +10 de ataque durante 1 turno por cada una quitada."
+ },
  "5f4e7dee76": {
   "en": "Rain of Flame",
   "es": "Lluvia de llamas"
  },
+ "6028bbcf17": {
+  "en": "Hits the target and the enemy behind it. Every fighter on the field gets +10 Luck for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Todos los combatientes del campo obtienen +10 de suerte durante 2 turnos."
+ },
+ "61a7128ce7": {
+  "en": "The target loses 20 Accuracy for 2 turns.",
+  "es": "El objetivo pierde 20 de precisión durante 2 turnos."
+ },
+ "623c705d8d": {
+  "en": "The valkyrie gets +10 Evasion for 1 turn and gives +10 Evasion for 1 turn to each silver valkyrie. Stance until her next turn: at the start of that turn, she gets +10 max health until the end of the battle and +10 Armor and +10 Evasion for 3 turns.",
+  "es": "La valquiria obtiene +10 de evasión durante 1 turno y da +10 de evasión durante 1 turno a cada valquiria plateada. Postura hasta su siguiente turno: al inicio de ese turno, obtiene +10 de salud máxima hasta el final del combate y +10 de armadura y +10 de evasión durante 3 turnos."
+ },
  "64eeca7425": {
   "en": "Phoenix",
   "es": "Fénix"
+ },
+ "67788c1107": {
+  "en": "On a hit, the target takes {atk:40} damage over time for 3 turns.",
+  "es": "Si acierta, el objetivo recibe un daño periódico de {atk:40} durante 3 turnos."
+ },
+ "68437adf95": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 15 Armor for 3 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 15 de armadura durante 3 turnos."
  },
  "6893ddc0e0": {
   "en": "Rise from the Ashes",
@@ -131,6 +211,10 @@
   "en": "Pegasus",
   "es": "Pegaso"
  },
+ "77e3b65af3": {
+  "en": "Stance until the oni's next turn. At the start of that turn, he makes 5 strikes at random enemies; each strike deals {atk:30} damage.",
+  "es": "Postura hasta el siguiente turno del oni. Al inicio de ese turno, asesta 5 golpes a enemigos al azar; cada golpe inflige un daño de {atk:30}."
+ },
  "7a6404e43b": {
   "en": "Solar Flame",
   "es": "Llama solar"
@@ -139,9 +223,17 @@
   "en": "Endless Flow",
   "es": "Flujo incesante"
  },
+ "7ce1248398": {
+  "en": "Stance until Libra's next turn. While it lasts, every time another of Libra's allies takes damage, all enemies take a quarter of that damage as true damage.",
+  "es": "Postura hasta el siguiente turno de Libra. Mientras dure, cada vez que otro aliado de Libra reciba daño, todos los enemigos reciben una cuarta parte de ese daño como daño puro."
+ },
  "7dc576c699": {
   "en": "Dive",
   "es": "Picado"
+ },
+ "829a4fd3bd": {
+  "en": "Each enemy hit loses 10 Evasion for 5 turns.",
+  "es": "Cada enemigo alcanzado pierde 10 de evasión durante 5 turnos."
  },
  "83141098c4": {
   "en": "Aries",
@@ -163,6 +255,22 @@
   "en": "Sky Arrow",
   "es": "Flecha celeste"
  },
+ "89d4fc8b6f": {
+  "en": "Hits the target and the enemy behind it. Everyone it lands on loses 5% of their Armor (at least 1) for 4 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Cada uno al que acierte pierde un 5 % de su armadura (al menos 1) durante 4 turnos."
+ },
+ "8ac9f865ea": {
+  "en": "Pegasus steps back 1 and takes a stance until its next turn. At the start of that turn, all enemies take {atk:80} damage.",
+  "es": "Pegaso retrocede 1 y adopta una postura hasta su siguiente turno. Al inicio de ese turno, todos los enemigos reciben un daño de {atk:80}."
+ },
+ "8b1e9a72b1": {
+  "en": "The cyclops gets +20 Accuracy and the target loses 20 Accuracy — both for 3 turns.",
+  "es": "El cíclope obtiene +20 de precisión y el objetivo pierde 20 de precisión, ambos durante 3 turnos."
+ },
+ "8bf5694326": {
+  "en": "Hits the target and the enemy behind it. Scorpio loses 10 Armor for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Escorpio pierde 10 de armadura durante 2 turnos."
+ },
  "8c57daa210": {
   "en": "Assault Titan",
   "es": "Titán de asalto"
@@ -170,6 +278,14 @@
  "8d338ceda1": {
   "en": "Strike",
   "es": "Golpe"
+ },
+ "943021b9eb": {
+  "en": "The titan gets a provocation mark for 1 turn and takes a stance until its next turn. While it lasts, every attack on it gives it +5 Armor for 3 turns.",
+  "es": "El titán obtiene una marca de provocación durante 1 turno y adopta una postura hasta su siguiente turno. Mientras dure, cada ataque contra él le da +5 de armadura durante 3 turnos."
+ },
+ "95e16d8187": {
+  "en": "Every fighter on the field — allies and enemies alike — gets +10 Attack and loses 10 Armor for 1 turn.",
+  "es": "Todos los combatientes del campo —aliados y enemigos por igual— obtienen +10 de ataque y pierden 10 de armadura durante 1 turno."
  },
  "96f8fef101": {
   "en": "Innocent Touch",
@@ -191,17 +307,49 @@
   "en": "Heavy Blow",
   "es": "Golpe pesado"
  },
+ "a7f1e2ac35": {
+  "en": "The griffin advances 1. On a hit, deals extra damage: 1% of Attack for each point of the griffin's current Evasion.",
+  "es": "El grifo avanza 1. Si acierta, inflige daño adicional: un 1 % del ataque por cada punto de evasión actual del grifo."
+ },
+ "ae15ce0440": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 15 Armor for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 15 de armadura durante 2 turnos."
+ },
+ "aece2b08ac": {
+  "en": "On a hit, has a 15% chance to stun the target for 1 turn.",
+  "es": "Si acierta, tiene un 15 % de probabilidad de aturdir al objetivo durante 1 turno."
+ },
+ "b2a525b29e": {
+  "en": "Stance until the titan's next turn. While it lasts, every attack on it gives it +10 Attack for 2 turns. At the start of its next turn, it strikes the enemies in positions 1 and 2 for {atk:80} damage.",
+  "es": "Postura hasta el siguiente turno del titán. Mientras dure, cada ataque contra él le da +10 de ataque durante 2 turnos. Al inicio de su siguiente turno, golpea a los enemigos de las posiciones 1 y 2 con un daño de {atk:80}."
+ },
  "b4573cc4f3": {
   "en": "Pounce",
   "es": "Salto"
+ },
+ "b4bb8e977f": {
+  "en": "Pegasus steps back 1 and gets +10 Accuracy and +10 Luck until the end of the battle.",
+  "es": "Pegaso retrocede 1 y obtiene +10 de precisión y +10 de suerte hasta el final del combate."
  },
  "b4da38d435": {
   "en": "Aquarius",
   "es": "Acuario"
  },
+ "bb12188a7e": {
+  "en": "The valkyrie gets +10 Evasion for 1 turn and gives +10 Evasion for 1 turn to each golden valkyrie. Stance until her next turn: at the start of that turn, she gets +10 Attack, +10 Accuracy and +10 Luck for 3 turns.",
+  "es": "La valquiria obtiene +10 de evasión durante 1 turno y da +10 de evasión durante 1 turno a cada valquiria dorada. Postura hasta su siguiente turno: al inicio de ese turno, obtiene +10 de ataque, +10 de precisión y +10 de suerte durante 3 turnos."
+ },
  "bd97be2977": {
   "en": "Warrior of Day",
   "es": "Guerrera del día"
+ },
+ "becfee5006": {
+  "en": "Gemini restore 50% of their max health but lose half of their base Attack until the end of the battle.",
+  "es": "Géminis recuperan el 50 % de su salud máxima, pero pierden la mitad de su ataque base hasta el final del combate."
+ },
+ "bf1824effe": {
+  "en": "The lion advances 2.",
+  "es": "El león avanza 2."
  },
  "bf529643cb": {
   "en": "Gemini",
@@ -214,6 +362,10 @@
  "c1b090c4a9": {
   "en": "Sunset Arrow",
   "es": "Flecha del ocaso"
+ },
+ "c1fcd94bb6": {
+  "en": "Each use permanently gives the titan +5 Attack.",
+  "es": "Cada uso le da al titán +5 de ataque de forma permanente."
  },
  "cb8a0ee288": {
   "en": "Silver Valkyrie",
@@ -239,6 +391,10 @@
   "en": "Lion's Bite",
   "es": "Mordisco de león"
  },
+ "dfe193cc12": {
+  "en": "The target loses 40 Attack for 1 turn.",
+  "es": "El objetivo pierde 40 de ataque durante 1 turno."
+ },
  "e2355d899d": {
   "en": "Cruelty",
   "es": "Crueldad"
@@ -246,6 +402,14 @@
  "e559551956": {
   "en": "Sharp Pincers",
   "es": "Pinzas afiladas"
+ },
+ "f1034a4e61": {
+  "en": "While the oni's rage is active, a normal strike has a 20% chance to become critical.",
+  "es": "Mientras la furia del oni esté activa, un golpe normal tiene un 20 % de probabilidad de volverse crítico."
+ },
+ "f90a294d96": {
+  "en": "Cupid steps back 2. On a hit, the target gets an innocence mark until the end of the battle: single-target attacks on it have a 50% chance to go to a random ally of its own.",
+  "es": "Cupido retrocede 2. Si acierta, el objetivo recibe una marca de inocencia hasta el final del combate: los ataques a un solo objetivo contra él tienen un 50 % de probabilidad de ir a uno de sus aliados al azar."
  },
  "fbe93e8500": {
   "en": "Red Oni",
@@ -262,5 +426,9 @@
  "ff4a7147fd": {
   "en": "Mighty Blow",
   "es": "Golpe poderoso"
+ },
+ "ff67a101fa": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 30 Armor for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 30 de armadura durante 2 turnos."
  }
 }

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Дисбаланс"
-description = "Наносит 20% урона."
+description = "При попадании наносит дополнительный урон: доля атаки, равная доле недостающего здоровья Весов."
 damage_modifier = 0.2
 majesty_gain = 0
 ability_marker = "libra_imbalance"

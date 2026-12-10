@@ -726,7 +726,7 @@ func trigger_thor_fight_me_heal(unit: Combatant) -> String:
 	var heal_amount: int = maxi(1, int(unit.max_hp * 0.07))
 	var hp_before: int = unit.current_hp
 	unit.apply_stat_change("hp", heal_amount)
-	return Tr.t("[fight_me] %s восстанавливает %d HP при атаке (%d → %d).") % [unit.unit_name, unit.current_hp - hp_before, hp_before, unit.current_hp]
+	return Tr.t("[На меня!] %s восстанавливает %d HP при атаке (%d → %d).") % [unit.unit_name, unit.current_hp - hp_before, hp_before, unit.current_hp]
 
 func should_trigger_thor_hammer_of_lightning(attacker: Combatant, ability: AbilityResource) -> bool:
 	if attacker == null or ability == null:
@@ -749,7 +749,7 @@ func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Stri
 		_scene.events.attack_flash.emit(attacker.ultimate_ability, enemy)
 		var hp_before: int = enemy.current_hp
 		enemy.take_damage(pure_damage)
-		log_lines.append(Tr.t("  → [Hammer_of_lightning] %s получает %d чистого урона (%d → %d).") % [enemy.unit_name, pure_damage, hp_before, enemy.current_hp])
+		log_lines.append(Tr.t("  → [Молот молний] %s получает %d чистого урона (%d → %d).") % [enemy.unit_name, pure_damage, hp_before, enemy.current_hp])
 		if enemy.current_hp <= 0:
 			enemy.killed_by = attacker
 			log_lines.append(Tr.t("  → %s повержен!") % enemy.unit_name)
@@ -758,11 +758,11 @@ func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Stri
 			continue
 		if randf() < 0.10 and not enemy.is_stunned:
 			var _hol_duration = _scene._abilities.compute_effect_duration(attacker, enemy, 1, true)
-			if enemy.apply_stun(_hol_duration, "Hammer_of_lightning"):
+			if enemy.apply_stun(_hol_duration, Tr.t("Молот молний")):
 				notify_stun_applied(enemy)
-				log_lines.append(Tr.t("  → [Hammer_of_lightning] %s оглушён.") % enemy.unit_name)
+				log_lines.append(Tr.t("  → [Молот молний] %s оглушён.") % enemy.unit_name)
 			else:
-				log_lines.append("  → [Hammer_of_lightning] " + enemy.stun_resisted_text())
+				log_lines.append(Tr.t("  → [Молот молний] ") + enemy.stun_resisted_text())
 
 func trigger_storm_marks(attacker: Combatant):
 	var mark_count = 0

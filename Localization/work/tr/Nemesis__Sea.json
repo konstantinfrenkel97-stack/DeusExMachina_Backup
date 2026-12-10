@@ -1,7 +1,15 @@
 {
+ "148cbfa3a9": {
+  "en": "On a hit, the target takes {atk:25} damage over time for 3 turns.",
+  "es": "Si acierta, el objetivo recibe un daño periódico de {atk:25} durante 3 turnos."
+ },
  "1a6e150d8c": {
   "en": "Fury of the Ocean",
   "es": "Furia del océano"
+ },
+ "2c217d6892": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 15 Accuracy for 2 turns. If the Kraken has no living tentacles left, it also gains 30 Majesty.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 15 de precisión durante 2 turnos. Si al Kraken no le quedan tentáculos vivos, gana además 30 de majestad."
  },
  "30add7044c": {
   "en": "Serpent Bite",
@@ -11,9 +19,21 @@
   "en": "Squid Strike",
   "es": "Golpe de calamar"
  },
+ "5e0aaf1322": {
+  "en": "Four tentacles strike the whole enemy line at once. 55% damage to each target.",
+  "es": "Cuatro tentáculos golpean a la vez toda la línea enemiga. Un 55 % de daño a cada objetivo."
+ },
  "75d6517423": {
   "en": "Kraken Tentacle",
   "es": "Tentáculo del kraken"
+ },
+ "7df41276ed": {
+  "en": "The target is pulled forward 1 and has a 30% chance to be stunned for 1 turn.",
+  "es": "El objetivo es atraído 1 hacia delante y tiene un 30 % de probabilidad de quedar aturdido durante 1 turno."
+ },
+ "9335113af0": {
+  "en": "Hits the target and the enemy behind it. For each target hit, all its damage over time triggers once more right away, and its duration decreases by 1.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. A cada objetivo alcanzado se le activa al instante una vez más todo su daño periódico, y su duración disminuye en 1."
  },
  "a64966844f": {
   "en": "Serpent King",
@@ -31,6 +51,10 @@
   "en": "Endless Growth",
   "es": "Crecimiento sin fin"
  },
+ "df35f174de": {
+  "en": "The shared pool of death shields of Orochi's allies grows by 1 (up to 8).",
+  "es": "La reserva común de escudos de la muerte de los aliados de Orochi aumenta en 1 (hasta un máximo de 8)."
+ },
  "e08e742f3a": {
   "en": "Tentacle Grab",
   "es": "Agarre de tentáculo"
@@ -42,5 +66,9 @@
  "f2e41edd76": {
   "en": "Yamata no Orochi",
   "es": "Yamata no Orochi"
+ },
+ "feffe2135e": {
+  "en": "For each living tentacle, a random enemy takes {atk:150} damage. If there are no living tentacles, the Kraken takes that damage itself.",
+  "es": "Por cada tentáculo vivo, un enemigo al azar recibe un daño de {atk:150}. Si no quedan tentáculos vivos, ese daño lo recibe el propio Kraken."
  }
 }

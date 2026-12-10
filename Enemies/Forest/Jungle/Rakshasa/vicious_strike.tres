@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Злобный удар"
-description = ""
+description = "Если удача цели ниже 10%, урон становится чистым."
 damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Лягнуть"
-description = "0.7 урона. Цель назад на 3, себя назад на 2."
+description = "Цель отлетает назад на 3, а кентавр отходит назад на 2."
 damage_modifier = 0.7
 majesty_gain = 0
 ability_marker = "centaur_kick"

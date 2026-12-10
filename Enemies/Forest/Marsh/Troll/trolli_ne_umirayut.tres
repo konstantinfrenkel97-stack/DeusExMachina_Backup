@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Тролли не умирают"
-description = "Тролль получает 15% регенерации на 5 ходов."
+description = "Тролль получает регенерацию 15% здоровья на 5 ходов."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

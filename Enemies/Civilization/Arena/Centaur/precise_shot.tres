@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Точный выстрел"
-description = "1.2 урона. Никогда не промахивается."
+description = "Не может промахнуться."
 damage_modifier = 1.2
 majesty_gain = 0
 ability_marker = "centaur_precise_shot"

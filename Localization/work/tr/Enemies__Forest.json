@@ -3,13 +3,57 @@
   "en": "Pounce",
   "es": "Abalanzarse"
  },
+ "06f0f87537": {
+  "en": "Stance, until broken. While it lasts, the unicorn gets +20 Armor and +20 Evasion.",
+  "es": "Postura, hasta que la rompan. Mientras dure, el unicornio obtiene +20 de armadura y +20 de evasión."
+ },
+ "08fb375166": {
+  "en": "Stance until the werewolf's next turn. The first enemy to start their turn while it lasts takes {atk:150} damage; then the stance ends.",
+  "es": "Postura hasta el siguiente turno del hombre lobo. El primer enemigo que empiece su turno mientras dure recibe un daño de {atk:150}; después, la postura termina."
+ },
+ "0a43a16491": {
+  "en": "Hits the target and the enemy behind it. On a hit, the target's Luck becomes random — from 0 to 10% — for 1 turn. If Curse of Despair was used beforehand, the target also takes {atk:40} damage over time for 5 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Si acierta, la suerte del objetivo pasa a ser aleatoria —entre 0 y 10 %— durante 1 turno. Si antes se usó «Maldición de la desesperación», el objetivo también recibe un daño periódico de {atk:40} durante 5 turnos."
+ },
+ "0b6ffc1228": {
+  "en": "Hits the target and the enemy behind it. Each one hit takes 9 damage over time for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás. Cada alcanzado recibe un daño periódico de 9 durante 2 turnos."
+ },
  "0b8114f924": {
   "en": "You Belong to the Forest",
   "es": "Perteneces al bosque"
  },
+ "0d5b646f00": {
+  "en": "Hits the target and the enemy behind it; each one hit loses 20 Armor for 2 turns.",
+  "es": "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde 20 de armadura durante 2 turnos."
+ },
+ "0e67e27580": {
+  "en": "The troll gets regeneration of 15% health for 5 turns.",
+  "es": "El trol obtiene una regeneración del 15 % de salud durante 5 turnos."
+ },
  "1152c4ba42": {
   "en": "Vodyanoy",
   "es": "Vodianói"
+ },
+ "126f59c6c7": {
+  "en": "The target gets +10 to a random stat until the end of the battle, but loses 10 Attack, Armor, Accuracy, Evasion and Initiative each for 1 turn.",
+  "es": "El objetivo obtiene +10 a un atributo al azar hasta el final del combate, pero pierde 10 de ataque, armadura, precisión, evasión e iniciativa durante 1 turno."
+ },
+ "134a955c8f": {
+  "en": "The werewolf gets regeneration of 7% health and +15 Accuracy for 3 turns.",
+  "es": "El hombre lobo obtiene una regeneración del 7 % de salud y +15 de precisión durante 3 turnos."
+ },
+ "134d3fac3f": {
+  "en": "The coatl advances 1 and gets an innocence mark for 3 turns: an attack on it may go to a random ally of its own.",
+  "es": "El cóatl avanza 1 y obtiene una marca de inocencia durante 3 turnos: un ataque contra él puede ir a uno de sus aliados al azar."
+ },
+ "14ce882c28": {
+  "en": "The naga steps back 2 and gets +15 Accuracy for 3 turns.",
+  "es": "La naga retrocede 2 y obtiene +15 de precisión durante 3 turnos."
+ },
+ "17ff45529c": {
+  "en": "The target is pulled forward 2.",
+  "es": "El objetivo es atraído 2 hacia delante."
  },
  "1bf3269dd4": {
   "en": "Leg Sweep",
@@ -23,6 +67,10 @@
   "en": "Sleeping Pollen",
   "es": "Polen soporífero"
  },
+ "1ffdf259e3": {
+  "en": "The monkey steps back 2 and gets +15 Evasion for 2 turns and +20 Luck for 1 turn.",
+  "es": "El mono retrocede 2 y obtiene +15 de evasión durante 2 turnos y +20 de suerte durante 1 turno."
+ },
  "25ebffc1d3": {
   "en": "Kikimora",
   "es": "Kikímora"
@@ -34,6 +82,10 @@
  "27a9ada5c1": {
   "en": "Rakshasa",
   "es": "Rakshasa"
+ },
+ "27b5cb9e86": {
+  "en": "The target can't move for 1 turn.",
+  "es": "El objetivo no puede desplazarse durante 1 turno."
  },
  "27bf140228": {
   "en": "Naga Warrior",
@@ -50,6 +102,10 @@
  "2cafe006dd": {
   "en": "Leshy",
   "es": "Leshi"
+ },
+ "2cdfbb556a": {
+  "en": "On a critical hit, the target is stunned for 1 turn.",
+  "es": "Con un golpe crítico, el objetivo queda aturdido durante 1 turno."
  },
  "31d62c4575": {
   "en": "Satyr",
@@ -83,13 +139,25 @@
   "en": "Thorn Fairy",
   "es": "Hada de espinas"
  },
+ "3a2b82a249": {
+  "en": "Places a mark on the target's position for 2 turns. If the battle is in the Marsh, the enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — gets the Marsh effect for 1 turn: -1 Initiative, -5 Armor, -5 Evasion.",
+  "es": "Coloca una marca en la posición del objetivo durante 2 turnos. Si el combate es en la Ciénaga, el enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe el efecto de la Ciénaga durante 1 turno: -1 de iniciativa, -5 de armadura y -5 de evasión."
+ },
  "3aece036e2": {
   "en": "Druid",
   "es": "Druida"
  },
+ "3c261b724a": {
+  "en": "The monkey advances 2.",
+  "es": "El mono avanza 2."
+ },
  "3f4a5f9290": {
   "en": "Monkey King",
   "es": "Rey Mono"
+ },
+ "465caa5649": {
+  "en": "The ally gets +14 Attack and +14 Luck for 1 turn.",
+  "es": "El aliado obtiene +14 de ataque y +14 de suerte durante 1 turno."
  },
  "488abaa17e": {
   "en": "Among the Waters",
@@ -99,6 +167,14 @@
   "en": "Beastly Habits",
   "es": "Costumbres de bestia"
  },
+ "4930cdf4fe": {
+  "en": "The vodyanoy steps back 2 and restores 30% of his max health.",
+  "es": "El vodianói retrocede 2 y recupera el 30 % de su salud máxima."
+ },
+ "4fbf1c23a5": {
+  "en": "The naga advances 1. On a hit, the target takes {atk:30} damage over time for 2 turns.",
+  "es": "La naga avanza 1. Si acierta, el objetivo recibe un daño periódico de {atk:30} durante 2 turnos."
+ },
  "56489d99bf": {
   "en": "Guidance",
   "es": "Enseñanza"
@@ -106,6 +182,18 @@
  "57c40ea71b": {
   "en": "Coatl",
   "es": "Cóatl"
+ },
+ "594d31bdb4": {
+  "en": "The target loses 15 Evasion and 2 Initiative for 3 turns.",
+  "es": "El objetivo pierde 15 de evasión y 2 de iniciativa durante 3 turnos."
+ },
+ "5ea68ad129": {
+  "en": "The unicorn loses 10% of its max health, and the ally fully restores their health.",
+  "es": "El unicornio pierde el 10 % de su salud máxima y el aliado recupera toda su salud."
+ },
+ "5f93905c20": {
+  "en": "The fairy advances 1 and gets +15 Evasion and +15 Luck for 3 turns.",
+  "es": "El hada avanza 1 y obtiene +15 de evasión y +15 de suerte durante 3 turnos."
  },
  "624834785a": {
   "en": "Smack in the Mug",
@@ -118,6 +206,10 @@
  "686a231b73": {
   "en": "Trolls Don't Die",
   "es": "Los troles no mueren"
+ },
+ "6dc8f67281": {
+  "en": "For 2 turns, all enemies get regeneration of 5% health and {atk:15} damage over time.",
+  "es": "Durante 2 turnos, todos los enemigos reciben una regeneración del 5 % de salud y un daño periódico de {atk:15}."
  },
  "7150401cee": {
   "en": "Hide in the Grass",
@@ -143,6 +235,22 @@
   "en": "Down Below",
   "es": "Hacia el fondo"
  },
+ "7eb58fb9b1": {
+  "en": "On a hit, deals an extra {atk:15} true damage for each debuff on the target, then removes all debuffs from the target.",
+  "es": "Si acierta, inflige un daño puro adicional de {atk:15} por cada penalización del objetivo y luego le quita todas las penalizaciones."
+ },
+ "7f2f1b35ef": {
+  "en": "When the target leaves position 1, the Marsh effect stays on it for 1 more turn.",
+  "es": "Cuando el objetivo abandone la posición 1, el efecto de la Ciénaga le durará 1 turno más."
+ },
+ "811d6bf80b": {
+  "en": "All of the druid's allies get +15 Armor for 2 turns.",
+  "es": "Todos los aliados del druida obtienen +15 de armadura durante 2 turnos."
+ },
+ "87e5f452c5": {
+  "en": "Stance, until broken. While it lasts, at the start of each round all enemies lose 4 Attack until the end of the battle; the losses add up.",
+  "es": "Postura, hasta que la rompan. Mientras dure, al inicio de cada ronda todos los enemigos pierden 4 de ataque hasta el final del combate; las pérdidas se acumulan."
+ },
  "88aa8fb3c9": {
   "en": "Asura",
   "es": "Asura"
@@ -159,6 +267,10 @@
   "en": "Vicious Strike",
   "es": "Golpe malicioso"
  },
+ "8c28d29110": {
+  "en": "The coatl steps back 3.",
+  "es": "El cóatl retrocede 3."
+ },
  "8f07202690": {
   "en": "Karmic Punishment",
   "es": "Castigo kármico"
@@ -174,6 +286,18 @@
  "92a322d898": {
   "en": "Gifts of the Vodyanoy",
   "es": "Dones del vodianói"
+ },
+ "9b3e767be3": {
+  "en": "The target loses 20 Evasion for 3 turns.",
+  "es": "El objetivo pierde 20 de evasión durante 3 turnos."
+ },
+ "9c4091dcea": {
+  "en": "The next Chaos Strike will inflict {atk:40} damage over time on the target for 5 turns. The curse can be stacked several times — one per subsequent strike.",
+  "es": "El próximo «Golpe del caos» infligirá al objetivo un daño periódico de {atk:40} durante 5 turnos. La maldición puede acumularse varias veces: una por cada golpe siguiente."
+ },
+ "9c7bddaf95": {
+  "en": "All enemies lose 12 Accuracy and 5 Evasion for 1 turn.",
+  "es": "Todos los enemigos pierden 12 de precisión y 5 de evasión durante 1 turno."
  },
  "a265352e5d": {
   "en": "Horse Around",
@@ -203,6 +327,10 @@
   "en": "Alraune",
   "es": "Alraune"
  },
+ "af4b5969d9": {
+  "en": "Stance until the kikimora's next turn. While it lasts, every time she takes damage, all enemies take {atk:20} damage.",
+  "es": "Postura hasta el siguiente turno de la kikímora. Mientras dure, cada vez que reciba daño, todos los enemigos reciben un daño de {atk:20}."
+ },
  "afd2105441": {
   "en": "Graceful Bearing",
   "es": "Porte grácil"
@@ -215,17 +343,65 @@
   "en": "Thornbush",
   "es": "Zarzal"
  },
+ "b6cbd80587": {
+  "en": "The fairy advances 1. The target loses 50 Accuracy for 1 turn.",
+  "es": "El hada avanza 1. El objetivo pierde 50 de precisión durante 1 turno."
+ },
+ "b716e66713": {
+  "en": "Places a thorny mark on an ally for 3 turns. Anyone who attacks the marked ally takes {atk:30} damage.",
+  "es": "Coloca una marca espinosa en un aliado durante 3 turnos. Quien ataque al aliado marcado recibe un daño de {atk:30}."
+ },
+ "ba04755edd": {
+  "en": "Places a losing-streak mark on the target's position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — loses 20 Luck for as long as the mark lasts.",
+  "es": "Coloca una marca de mala racha en la posición del objetivo durante 3 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— pierde 20 de suerte mientras dure la marca."
+ },
  "ba2247cfa9": {
   "en": "Losing Streak",
   "es": "Racha negra"
+ },
+ "be2c0c4dd4": {
+  "en": "Each enemy hit loses 10 Evasion for 2 turns.",
+  "es": "Cada enemigo alcanzado pierde 10 de evasión durante 2 turnos."
  },
  "c2dd38b98f": {
   "en": "Purifying Horn",
   "es": "Cuerno purificador"
  },
+ "c43483c974": {
+  "en": "Stance, until broken. While it lasts, at the start of each round all enemies lose 10 Luck and 10 Accuracy for 1 turn.",
+  "es": "Postura, hasta que la rompan. Mientras dure, al inicio de cada ronda todos los enemigos pierden 10 de suerte y 10 de precisión durante 1 turno."
+ },
+ "c4a89b5271": {
+  "en": "The target is pulled forward 1. On a hit, it takes {atk:20} damage over time for 3 turns.",
+  "es": "El objetivo es atraído 1 hacia delante. Si acierta, recibe un daño periódico de {atk:20} durante 3 turnos."
+ },
+ "c4c00e2709": {
+  "en": "On a hit, removes all buffs from the target and breaks its stance.",
+  "es": "Si acierta, quita todas las mejoras al objetivo y rompe su postura."
+ },
+ "cbb58f49dd": {
+  "en": "The drowned maiden advances 1 and gets +3 Initiative for 2 turns.",
+  "es": "La ahogada avanza 1 y obtiene +3 de iniciativa durante 2 turnos."
+ },
+ "cc512e5a7e": {
+  "en": "On a hit, the alraune restores health: {atk:30}.",
+  "es": "Si acierta, la alraune recupera salud: {atk:30}."
+ },
+ "cf929cfd25": {
+  "en": "On a hit, every debuff on the target lasts 1 turn longer (except stuns).",
+  "es": "Si acierta, cada penalización del objetivo dura 1 turno más (salvo el aturdimiento)."
+ },
  "d16a11357d": {
   "en": "Stimulate Growth",
   "es": "Estimular el crecimiento"
+ },
+ "d1894a0d01": {
+  "en": "Stance, until broken. While it lasts, each ally who receives a buff also gets +7 Luck for 1 turn and heals 7% of their max health.",
+  "es": "Postura, hasta que la rompan. Mientras dure, cada aliado que reciba una mejora obtiene además +7 de suerte durante 1 turno y se cura un 7 % de su salud máxima."
+ },
+ "d36c06df6f": {
+  "en": "The ally in the chosen position gets +4 Attack until the end of the battle.",
+  "es": "El aliado de la posición elegida obtiene +4 de ataque hasta el final del combate."
  },
  "d57fb6aeb7": {
   "en": "Enchanting Song",
@@ -251,6 +427,10 @@
   "en": "Itching Powder",
   "es": "Polvos picapica"
  },
+ "f566881e36": {
+  "en": "All enemies lose 10 Accuracy, 10 Evasion and 10 Luck for 3 turns.",
+  "es": "Todos los enemigos pierden 10 de precisión, 10 de evasión y 10 de suerte durante 3 turnos."
+ },
  "f9abc686d2": {
   "en": "Naga Monk",
   "es": "Naga monje"
@@ -259,6 +439,10 @@
   "en": "Entangle",
   "es": "Enredar"
  },
+ "fb95df3653": {
+  "en": "The target is pulled forward 1 and loses 3 Initiative for 2 turns.",
+  "es": "El objetivo es atraído 1 hacia delante y pierde 3 de iniciativa durante 2 turnos."
+ },
  "fbe62cb13d": {
   "en": "Water Within Me",
   "es": "Llevo el agua dentro"
@@ -266,6 +450,10 @@
  "fd7d934bff": {
   "en": "Playful Trick",
   "es": "Truco juguetón"
+ },
+ "fdd3f37d54": {
+  "en": "Hits the target and 2 more enemies behind it. Everyone it lands on takes {atk:20} damage over time and loses 10 Armor for 2 turns.",
+  "es": "Golpea al objetivo y a 2 enemigos más que tenga detrás. Cada uno al que acierte recibe un daño periódico de {atk:20} y pierde 10 de armadura durante 2 turnos."
  },
  "fea1b93138": {
   "en": "Monkey Business",

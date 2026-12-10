@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Разгон"
-description = "1.2 урона. Себя вперёд на 2. Цель назад на 2. +15 удачи на 3 хода."
+description = "Кабан продвигается вперёд на 2, цель отлетает назад на 2. Кабан получает +15 удачи на 3 хода."
 damage_modifier = 1.2
 majesty_gain = 0
 ability_marker = "lava_boar_charge"

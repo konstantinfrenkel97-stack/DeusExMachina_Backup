@@ -317,6 +317,10 @@ func _escape_bbcode_text(text: String) -> String:
 
 func _replace_stat_words_with_icons(text: String) -> String:
 	var result := text
+	# Иконки вместо слов — только в русском логе: в EN/ES «damage», «attack» и т.п. —
+	# обычные слова фраз (и части других слов), замена ломала бы текст.
+	if not String(TranslationServer.get_locale()).begins_with("ru"):
+		return result
 	var replacements := [
 		[Tr.t("Крит. шанс"), "luck"],
 		[Tr.t("Фантазии"), "fantasy"], [Tr.t("фантазии"), "fantasy"], [Tr.t("Фантазия"), "fantasy"], [Tr.t("фантазия"), "fantasy"], [Tr.t("фантазию"), "fantasy"], [Tr.t("фантазией"), "fantasy"],

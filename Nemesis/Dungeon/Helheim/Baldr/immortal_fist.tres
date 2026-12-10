@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Кулак бессмертного"
-description = "100% урона. Снижает удачу цели на 2 до конца боя."
+description = "Цель до конца боя теряет 2 удачи."
 damage_modifier = 1.0
 majesty_gain = 10
 target_type = "Enemy"

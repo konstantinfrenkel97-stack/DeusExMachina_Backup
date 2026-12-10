@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Драть плоть"
-description = "0.5 урона. Накладывает 0.5 периодического урона на 2 хода."
+description = "При попадании цель получает периодический урон {atk:50} на 2 хода."
 damage_modifier = 0.5
 majesty_gain = 0
 ability_marker = "nanau_flesh_tear"

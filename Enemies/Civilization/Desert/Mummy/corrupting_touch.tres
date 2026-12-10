@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Пагубное касание"
-description = ""
+description = "Урон увеличивается на {atk:20} за каждый дебафф на цели."
 damage_modifier = 0.8
 majesty_gain = 0
 ability_marker = "mummy_corrupting_touch"

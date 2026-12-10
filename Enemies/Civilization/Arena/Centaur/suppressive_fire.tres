@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Подавляющий обстрел"
-description = ""
+description = "Стойка до следующего хода кентавра. Пока стойка активна, каждый противник в начале своего хода получает урон {atk:60}."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "centaur_suppressive_fire"

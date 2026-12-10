@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Небесное копье"
-description = "Вперёд 1. Урон увеличивается на 1% за каждую единицу текущего уклонения."
+description = "Грифон продвигается вперёд на 1. При попадании наносит дополнительный урон: 1% атаки за каждую единицу текущего уклонения грифона."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "griffin_sky_spear"

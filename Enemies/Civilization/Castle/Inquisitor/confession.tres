@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Исповедь"
-description = "Снимает все отрицательные эффекты с союзника. Восстанавливает 5% HP за каждый снятый дебафф."
+description = "Снимает с союзника все дебаффы и лечит его на 5% максимального здоровья за каждый снятый дебафф."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Ally"

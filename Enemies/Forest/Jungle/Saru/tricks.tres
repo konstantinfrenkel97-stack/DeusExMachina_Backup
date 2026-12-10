@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Обезьяньи трюки"
-description = "0,7 урона. Цель теряет все баффы, стойки сбиваются."
+description = "При попадании снимает с цели все баффы и сбивает её стойку."
 damage_modifier = 0.7
 majesty_gain = 0
 target_type = "Enemy"

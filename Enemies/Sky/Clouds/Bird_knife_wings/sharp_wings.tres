@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Острые крылья"
-description = "0,6 урона. Цель +1. Снижает броню цели на 5% на 4 хода."
+description = "Бьёт цель и противника позади неё. Каждый, по кому удар попал, теряет 5% своей брони (минимум 1) на 4 хода."
 damage_modifier = 0.6
 majesty_gain = 0
 extra_targets_count = 1

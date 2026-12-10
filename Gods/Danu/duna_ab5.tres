@@ -6,7 +6,7 @@
 script = ExtResource("1_ab")
 icon_path = "uid://22vcwtmxf4wj"
 name = "Торжество жизни"
-description = "Восстанови полное здоровье. Дай 10 урона, 10 удачи и 10 брони до конца боя"
+description = "Союзник полностью восстанавливает здоровье и до конца боя получает +10 атаки, +10 удачи и +10 брони."
 damage_modifier = 0.0
 majesty_gain = 0
 majesty_cost = 100

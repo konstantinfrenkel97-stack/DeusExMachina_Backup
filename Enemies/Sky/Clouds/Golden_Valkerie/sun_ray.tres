@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Луч солнца"
-description = "1,5 урона. Двигаюсь вперёд на 1. Получаю +20 атаки на 1 ход."
+description = "Валькирия продвигается вперёд на 1 и получает +20 атаки на 1 ход."
 damage_modifier = 1.5
 majesty_gain = 0
 target_type = "Enemy"

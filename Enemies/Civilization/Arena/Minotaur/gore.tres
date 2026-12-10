@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Боднуть"
-description = "0.8 урона. Себя вперёд на 2, цель назад на 1. Цель: -2 инициативы и -20 точности на 2 хода."
+description = "Минотавр продвигается вперёд на 2, а цель отлетает назад на 1 и теряет 2 инициативы и 20 точности на 2 хода."
 damage_modifier = 0.8
 majesty_gain = 0
 ability_marker = "minotaur_gore"

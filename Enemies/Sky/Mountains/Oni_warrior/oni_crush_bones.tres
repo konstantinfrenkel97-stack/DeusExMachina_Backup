@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Крошить кости"
-description = ""
+description = "Пока у Они активна ярость, обычный удар с шансом 20% становится критическим."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "oni_crush_bones"

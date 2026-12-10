@@ -6,7 +6,7 @@
 script = ExtResource("1_ab")
 icon_path = "uid://0tp35ub5ky52"
 name = "Растительный яд"
-description = "При нанесении урона накладывает периодический урон 20% на 4 хода. Эффект длится 3 хода"
+description = "3 хода каждое попадание союзника по противнику накладывает на противника периодический урон {atk:20} на 4 хода."
 damage_modifier = 0.0
 majesty_gain = 10
 target_type = "Ally"

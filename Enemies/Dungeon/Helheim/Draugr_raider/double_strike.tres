@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_rnj0k")
 name = "Двойной удар"
-description = "Наносит 60% урона по 2 целям."
+description = "Бьёт цель и противника позади неё."
 damage_modifier = 0.6
 majesty_gain = 0
 extra_targets_count = 1

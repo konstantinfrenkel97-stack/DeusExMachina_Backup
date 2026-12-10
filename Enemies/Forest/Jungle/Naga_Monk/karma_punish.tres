@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Кармическое наказание"
-description = "Все противники теряют 12 точности и 5 уклонения."
+description = "Все противники теряют 12 точности и 5 уклонения на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "All_Enemies"

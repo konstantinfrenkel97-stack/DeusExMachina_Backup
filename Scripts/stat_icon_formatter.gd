@@ -109,6 +109,7 @@ const REPLACEMENTS := [
 
 ## Кружки позиций в тултипах умений. В тексте тултипа стоят токены (фигурные скобки
 ## переживают escape_bbcode_text), format_text() превращает их в [img].
+const GOLD_COLOR := "#f2c14e"
 const POSITION_ICON_SIZE := 22
 const POSITION_ICON_PATHS := {
 	"{pos_off}": "res://Icons/Positions/pos_off.png",
@@ -154,9 +155,18 @@ static func format_text(text: String) -> String:
 	for token in POSITION_ICON_PATHS:
 		if result.contains(token):
 			result = result.replace(token, "[img width=%d height=%d]%s[/img]" % [POSITION_ICON_SIZE, POSITION_ICON_SIZE, POSITION_ICON_PATHS[token]])
+	# Живые значения в описаниях умений (AbilityTooltip.gold) — золотым.
+	result = result.replace("{gold}", "[color=%s]" % GOLD_COLOR).replace("{/gold}", "[/color]")
+	# Слова характеристик меняются на иконки только в русском тексте: там английские
+	# слова встречаются лишь как служебные id. В EN/ES «damage», «attack», «health» —
+	# обычные слова текста, и замена на иконку ломала бы фразы; там меняем только id
+	# с подчёркиванием (buff_accuracy и т.п.).
+	var words_too := String(TranslationServer.get_locale()).begins_with("ru")
 	for item in REPLACEMENTS:
 		var word := str(item[0])
 		var key := str(item[1])
+		if not words_too and not word.contains("_"):
+			continue
 		var icon := stat_icon_bbcode(key)
 		if icon != "":
 			result = result.replace(word, icon)

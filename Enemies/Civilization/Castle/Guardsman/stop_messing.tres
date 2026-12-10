@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Не безобразничать!"
-description = "1 урон. Цель теряет 15 атаки на 2 хода и отталкивается на 1."
+description = "Цель теряет 15 атаки на 2 хода и отлетает назад на 1."
 damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"

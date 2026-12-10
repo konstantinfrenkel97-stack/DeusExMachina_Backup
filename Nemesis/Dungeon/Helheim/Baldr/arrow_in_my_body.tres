@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Стрела в моём теле"
-description = "Ультимативная способность."
+description = "Бальдр получает чистый урон {atk:100} и снимает с себя все дебаффы. Все противники получают 5 урона за каждый снятый дебафф."
 damage_modifier = 0.0
 majesty_gain = 0
 majesty_cost = 100

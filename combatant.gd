@@ -611,6 +611,9 @@ func break_stance():
 	var broken_effect_type := active_stance.stance_effect_type if active_stance != null else ""
 	# «Неубиваемый» Кощея: броня и метка провокации действуют только пока активна стойка.
 	if broken_effect_type == "koschei_immortal":
+		# Эффекты из данных способности хранят исходное (русское) имя, а эффекты из кода —
+		# переведённое: снимаем оба варианта, иначе в EN/ES броня оставалась навсегда.
+		_strip_effects_by_source("Неубиваемый")  #tr-skip — исходное имя из данных
 		_strip_effects_by_source(Tr.t("Неубиваемый"))
 	# «Грациозная осанка» единорога: броня и уклонение действуют только пока активна стойка.
 	elif broken_effect_type == "unicorn_grace":

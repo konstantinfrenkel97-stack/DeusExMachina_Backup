@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Высасывание жизни"
-description = "1,0 урона. Восстанавливает здоровье, равное 30%% от нанесённого урона."
+description = "При попадании альрауне восстанавливает здоровье: {atk:30}."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "alraune_life_drain"

@@ -6,7 +6,7 @@
 script = ExtResource("1_dd")
 icon_path = "uid://blfkbwtfaca8w"
 name = "Власть тьмы"
-description = ""
+description = "Каждый противник получает периодический урон на 5 ходов: 3% своего максимального здоровья за каждый дебафф на нём."
 damage_modifier = 0.0
 majesty_gain = 0
 majesty_cost = 100

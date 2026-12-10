@@ -51,6 +51,10 @@
   "en": "Forward",
   "es": "Adelante"
  },
+ "25ccce284a": {
+  "en": "Formation",
+  "es": "Formación"
+ },
  "2fcf6efb65": {
   "en": "\"Rum\" affects the whole squad in the next battle",
   "es": "El «Ron» afecta a todo el escuadrón en el próximo combate"
@@ -74,6 +78,10 @@
  "4a41cc633b": {
   "en": "harder",
   "es": "más difícil"
+ },
+ "4a821b91d8": {
+  "en": "Max HP",
+  "es": "PS máx."
  },
  "51e6ffe32f": {
   "en": "legendary",

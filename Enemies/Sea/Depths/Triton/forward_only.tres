@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Только вперёд"
-description = "Себя вперёд на 2. +4 инициативы на 1 ход."
+description = "Тритон продвигается вперёд на 2 и получает +4 инициативы на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

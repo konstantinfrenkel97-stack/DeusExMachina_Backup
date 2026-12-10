@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Священная кара"
-description = "0.8 урона. +0.5 урона за каждого погибшего союзника с начала боя."
+description = "При попадании наносит дополнительный урон {atk:50} за каждого погибшего союзника инквизитора."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Enemy"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Рожденный для битвы"
-description = ""
+description = "Стойка до следующего хода титана. Пока стойка активна, каждая атака по нему даёт ему +10 атаки на 2 хода. В начале следующего хода он бьёт противников на позициях 1 и 2 с уроном {atk:80}."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

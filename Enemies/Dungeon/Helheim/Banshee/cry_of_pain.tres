@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_cp")
 name = "Крик боли"
-description = "Наносит 20% урона; цель теряет 10 атаки на 2 хода."
+description = "Каждый задетый противник теряет 10 атаки на 2 хода."
 damage_modifier = 0.2
 majesty_gain = 0
 target_type = "All_Enemies"

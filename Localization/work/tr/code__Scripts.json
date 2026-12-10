@@ -1,7 +1,227 @@
 {
+ "0003d0f3fb": {
+  "en": "Restores 6 Fantasy points when an enemy dies",
+  "es": "Recupera 6 puntos de fantasía cuando muere un enemigo"
+ },
+ "0083618e3f": {
+  "en": "When attacked, the attacker loses 15 Accuracy for 2 turns (even on a miss)",
+  "es": "Al ser atacado, el atacante pierde 15 de precisión durante 2 turnos (aunque falle)"
+ },
+ "01d86764ac": {
+  "en": "When a spell is cast on an enemy, it takes damage over time of 10% of its max health for 2 turns",
+  "es": "Cuando se lanza un hechizo sobre un enemigo, este recibe un daño periódico del 10 % de su salud máxima durante 2 turnos"
+ },
+ "0275056bc4": {
+  "en": "If its attack deals no damage (a miss), it stuns itself for 1 turn",
+  "es": "Si su ataque no inflige daño (falla), se aturde a sí mismo durante 1 turno"
+ },
+ "03b0448d83": {
+  "en": "Marsh: location penalty.",
+  "es": "Ciénaga: penalización del lugar."
+ },
+ "03b7541c02": {
+  "en": "-%d to %s%s",
+  "es": "-%d de %s%s"
+ },
+ "03df14eb0a": {
+  "en": "on a critical hit",
+  "es": "con un golpe crítico"
+ },
+ "0480f3bec5": {
+  "en": "Stars (buffs by enemy position)",
+  "es": "Estrellas (mejoras según la posición del enemigo)"
+ },
+ "04b1170e68": {
+  "en": "After moving, gets +7 Luck for 2 turns.",
+  "es": "Tras desplazarse, obtiene +7 de suerte durante 2 turnos."
+ },
+ "0534b8686c": {
+  "en": "On activation, all enemies get -20 Evasion.",
+  "es": "Al activarse, todos los enemigos reciben -20 de evasión."
+ },
+ "05cdab1539": {
+  "en": "Allies in adjacent cells get Libra's star buff",
+  "es": "Los aliados de las casillas adyacentes obtienen la mejora estelar de Libra"
+ },
+ "067174eedc": {
+  "en": "Baldr takes 100% true damage and removes all debuffs from himself. For each debuff removed, the enemies take 5 damage.",
+  "es": "Baldr recibe un 100 % de daño puro y se quita todas las penalizaciones. Por cada penalización quitada, los enemigos reciben 5 de daño."
+ },
+ "07660aa38d": {
+  "en": "Clouds (an enemy who survives a hit gets +10 Evasion)",
+  "es": "Nubes (un enemigo que sobrevive a un golpe obtiene +10 de evasión)"
+ },
+ "08ebb71b3f": {
+  "en": "Every hit gives +5% Luck permanently",
+  "es": "Cada golpe acertado da +5 % de suerte de forma permanente"
+ },
+ "0a702e1790": {
+  "en": "Statue Form: +30 Armor for 1 turn and healing of 20% of max HP.",
+  "es": "Forma de estatua: +30 de armadura durante 1 turno y curación del 20 % de los PS máximos."
+ },
+ "0ac08df7eb": {
+  "en": "Kikimora: while she lives, her team's debuffs on heroes last 1 turn longer.",
+  "es": "Kikímora: mientras viva, las penalizaciones de su equipo a los héroes duran 1 turno más."
+ },
+ "0b20aa18f4": {
+  "en": "All allies get the buff of their star cell for 2 turns.",
+  "es": "Todos los aliados obtienen la mejora de su casilla estelar durante 2 turnos."
+ },
+ "0ba000bc2b": {
+  "en": "When an enemy gets a debuff, all allies get +3 Evasion for 1 turn",
+  "es": "Cuando un enemigo recibe una penalización, todos los aliados obtienen +3 de evasión durante 1 turno"
+ },
+ "0bb3b38b52": {
+  "en": "Innocence mark: an attack may be redirected to a random ally of the target.",
+  "es": "Marca de inocencia: un ataque puede desviarse a un aliado del objetivo al azar."
+ },
+ "0bc0a039c4": {
+  "en": "Aura of Death: enemies hit by the ability get -15 Luck for 2 turns.",
+  "es": "Aura de muerte: los enemigos alcanzados por la habilidad reciben -15 de suerte durante 2 turnos."
+ },
+ "0e3b9a5ba6": {
+  "en": "+5 Attack when hit",
+  "es": "+5 de ataque al recibir un golpe"
+ },
+ "0e49f78377": {
+  "en": "Steps back 1 position on entering the stance. At the start of the next turn, attacks an available target in position 2–3 for 150% damage.",
+  "es": "Retrocede 1 posición al adoptar la postura. Al inicio del siguiente turno, ataca a un objetivo disponible de la posición 2 o 3 con un 150 % de daño."
+ },
+ "0e8b66ce76": {
+  "en": "Ancient Curse: -2 Attack and -2 Armor until the end of the battle.",
+  "es": "Maldición antigua: -2 de ataque y -2 de armadura hasta el final del combate."
+ },
+ "0ea6c451e7": {
+  "en": "Reprieve from Death: if the target is below 40% HP, heals 40% of max HP and gives +15 Attack and +15 Accuracy for 3 turns.",
+  "es": "Prórroga de la muerte: si el objetivo tiene menos del 40 % de PS, lo cura un 40 % de sus PS máximos y le da +15 de ataque y +15 de precisión durante 3 turnos."
+ },
+ "0f69453cc5": {
+  "en": "Island (-1 Initiative every round)",
+  "es": "Isla (-1 de iniciativa cada ronda)"
+ },
+ "0fad9d36dd": {
+  "en": "Takes less damage from gods",
+  "es": "Recibe menos daño de los dioses"
+ },
+ "1024b1b0b5": {
+  "en": "Found treasure: a permanent random bonus.",
+  "es": "Tesoro encontrado: una bonificación aleatoria permanente."
+ },
+ "1182e2a15f": {
+  "en": "If Baldr's Armor decreases, his Attack increases by the same amount",
+  "es": "Si la armadura de Baldr disminuye, su ataque aumenta en la misma cantidad"
+ },
+ "13625c1f06": {
+  "en": "At the start of the next turn, gets a death shield for 1 turn.",
+  "es": "Al inicio del siguiente turno, obtiene un escudo de la muerte durante 1 turno."
+ },
+ "14fd18ad80": {
+  "en": "The next enemy to act takes 150% of the werewolf's damage.",
+  "es": "El siguiente enemigo que actúe recibe el 150 % del daño del hombre lobo."
+ },
+ "1516fd8672": {
+  "en": "Provocation mark: single-target enemy attacks on this fighter's allies have a 50% chance to hit them instead.",
+  "es": "Marca de provocación: los ataques enemigos a un solo objetivo contra los aliados de este combatiente tienen un 50 % de probabilidad de ir a él."
+ },
+ "15823b2cab": {
+  "en": "Thunder Hammer: after an ability against an enemy, all enemies take true damage from Thor's Attack and may be stunned.",
+  "es": "Martillo del trueno: tras una habilidad contra un enemigo, todos los enemigos reciben daño puro según el ataque de Thor y pueden quedar aturdidos."
+ },
+ "15e0a80bba": {
+  "en": "Damage: %s",
+  "es": "Daño: %s"
+ },
  "162e97bead": {
   "en": "Oblivion is the price of gods being created by a human. Every completed mission adds 0.5 oblivion to the gods in the squad, while dying in battle or surrendering adds 2 levels at once. Each full level lowers all of a god's stats by 10%%. At 5 levels, the god dissolves forever.",
   "es": "El olvido es el precio de que los dioses hayan sido creados por una humana. Cada misión completada suma 0,5 de olvido a los dioses del escuadrón, y morir en combate o rendirse suma 2 niveles de golpe. Cada nivel completo reduce todas las características del dios en un 10%%. Al llegar a 5 niveles, el dios se disuelve para siempre."
+ },
+ "181f710103": {
+  "en": "On entering the stance, gets +10 Evasion for 1 turn and gives +10 Evasion for 1 turn to the golden valkyries. At the start of the next turn, gets +10 Attack, +10 Accuracy and +10 Luck for 3 turns.",
+  "es": "Al adoptar la postura, obtiene +10 de evasión durante 1 turno y da +10 de evasión durante 1 turno a las valquirias doradas. Al inicio del siguiente turno, obtiene +10 de ataque, +10 de precisión y +10 de suerte durante 3 turnos."
+ },
+ "18471f18f1": {
+  "en": "Hot Heart: base counter-damage 10%; each stack adds another +5%.",
+  "es": "Corazón ardiente: daño de respuesta base del 10 %; cada acumulación añade otro +5 %."
+ },
+ "197c790c18": {
+  "en": "Any unit (ally or enemy)",
+  "es": "Cualquier unidad (aliada o enemiga)"
+ },
+ "1a017c43b0": {
+  "en": "+%d Attack",
+  "es": "+%d de ataque"
+ },
+ "1a0a52b65c": {
+  "en": "Warrior of Night: +10 Attack, +10 Accuracy and +10 Luck for 3 turns.",
+  "es": "Guerrera de la noche: +10 de ataque, +10 de precisión y +10 de suerte durante 3 turnos."
+ },
+ "1b3612ecd3": {
+  "en": "Each target's damage over time ticks immediately; its duration decreases.",
+  "es": "A cada objetivo se le activa de inmediato el daño periódico; su duración disminuye."
+ },
+ "1c01217ae6": {
+  "en": "%s%% of attack",
+  "es": "%s%% del ataque"
+ },
+ "1c0a41cabb": {
+  "en": "damage over time %s for %d turn(s).",
+  "es": "daño periódico de %s durante %d turno(s)."
+ },
+ "1d67cb6b32": {
+  "en": "In the Marsh, the first-position penalty additionally increases the accumulated loss of Initiative, Armor and Evasion.",
+  "es": "En la Ciénaga, la penalización de la primera posición aumenta además la pérdida acumulada de iniciativa, armadura y evasión."
+ },
+ "1eb13e0c51": {
+  "en": "+15 Attack permanently if it didn't move last round",
+  "es": "+15 de ataque permanente si no se desplazó en la ronda anterior"
+ },
+ "1f03352bea": {
+  "en": "While the stance lasts, each enemy that moves takes 70% of Poseidon's damage.",
+  "es": "Mientras dure la postura, cada enemigo que se desplace recibe un 70 % del daño de Poseidón."
+ },
+ "1f95e0ec27": {
+  "en": "Removes debuffs",
+  "es": "Quita penalizaciones"
+ },
+ "20ae0fe304": {
+  "en": "Steps back %d",
+  "es": "Retrocede %d"
+ },
+ "2145116cb7": {
+  "en": "Copies the chosen ally's ultimate until it is used: the icon and effect become those of the copied ultimate; after use, Usurp returns.",
+  "es": "Copia la habilidad definitiva del aliado elegido hasta que se use: el icono y el efecto pasan a ser los de la definitiva copiada; tras usarla, vuelve «Usurpar»."
+ },
+ "21f53552b7": {
+  "en": "+%d Evasion to an ally",
+  "es": "+%d de evasión a un aliado"
+ },
+ "23db22c271": {
+  "en": "In the Marsh, may stun the target when the marsh penalty triggers.",
+  "es": "En la Ciénaga, puede aturdir al objetivo cuando se activa la penalización del pantano."
+ },
+ "23ed351323": {
+  "en": "At the start of his turn, restores 5% of max health for each buff from a different source",
+  "es": "Al inicio de su turno, recupera un 5 % de su salud máxima por cada mejora de una fuente distinta"
+ },
+ "240b0570d2": {
+  "en": "Tear Apart: the target loses 5 Armor for 3 turns for each buff on it.",
+  "es": "Despedazar: el objetivo pierde 5 de armadura durante 3 turnos por cada mejora que tenga."
+ },
+ "24b5d101a1": {
+  "en": "Roots the target",
+  "es": "Inmoviliza al objetivo"
+ },
+ "254e0eda02": {
+  "en": "-50% damage from attackers in positions 3–4",
+  "es": "-50 % de daño de los atacantes de las posiciones 3 y 4"
+ },
+ "25fccd3181": {
+  "en": "Book (no effects)",
+  "es": "Libro (sin efectos)"
+ },
+ "264f43832a": {
+  "en": "The target takes damage over time equal to 25% of Orochi's Attack for 3 turns.",
+  "es": "El objetivo recibe un daño periódico igual al 25 % del ataque de Orochi durante 3 turnos."
  },
  "26ac6db285": {
   "en": "Valid targets are highlighted. The hit chance shows how likely the attack is to reach its target.",
@@ -11,9 +231,77 @@
   "en": "Really disable the tutorial? Hints won't be shown anymore.",
   "es": "¿Seguro que quiere desactivar el tutorial? Las pistas ya no volverán a mostrarse."
  },
+ "28097195b3": {
+  "en": "At the start of the next turn, gets +40% Evasion for 1 turn; a random enemy takes 40% of the scarab's damage and -15 Accuracy for 1 turn.",
+  "es": "Al inicio del siguiente turno, obtiene +40 % de evasión durante 1 turno; un enemigo al azar recibe un 40 % del daño del escarabajo y -15 de precisión durante 1 turno."
+ },
+ "2858d05f14": {
+  "en": "+%d to a random stat",
+  "es": "+%d a un atributo al azar"
+ },
+ "28c3f4c5ef": {
+  "en": "Initiative",
+  "es": "iniciativa"
+ },
+ "29b9dbda19": {
+  "en": "Copies the current location's effect",
+  "es": "Copia el efecto del lugar actual"
+ },
+ "29ec4f5464": {
+  "en": "Heals %d HP",
+  "es": "Cura %d PS"
+ },
+ "29fe3a596e": {
+  "en": "While the stance lasts, at the start of each round all enemies lose another 4 Attack. The effect stacks.",
+  "es": "Mientras dure la postura, al inicio de cada ronda todos los enemigos pierden otros 4 de ataque. El efecto se acumula."
+ },
+ "2a021b6ec2": {
+  "en": "enemies",
+  "es": "enemigos"
+ },
  "2a3bfe4b24": {
   "en": "A squad has 4 positions. The right positions (closer to the enemy) are for warriors and tanks: those who deal and take blows in melee. The left positions (farther from the enemy) are for ranged attackers and support: those who attack from afar, heal or buff allies. Each god has priority positions — they're highlighted when selecting.",
   "es": "El escuadrón tiene 4 posiciones. Las de la derecha (más cerca del enemigo) son para guerreros y tanques: quienes golpean y reciben golpes cuerpo a cuerpo. Las de la izquierda (más lejos del enemigo) son para tiradores y apoyo: quienes atacan a distancia, curan o refuerzan a los aliados. Cada dios tiene posiciones prioritarias, que se resaltan al elegir."
+ },
+ "2b3580c532": {
+  "en": "Never-Ending Storm mark",
+  "es": "Marca de la tormenta sin fin"
+ },
+ "2b44cda7dc": {
+  "en": "Attack",
+  "es": "ataque"
+ },
+ "2c7bde5733": {
+  "en": "Thor's passive: +5 Attack for every full 10% of missing HP; recalculated when health changes.",
+  "es": "Pasiva de Thor: +5 de ataque por cada 10 % completo de PS que le falte; se recalcula al cambiar la salud."
+ },
+ "2cc54c0312": {
+  "en": "-%d Luck to the target",
+  "es": "-%d de suerte al objetivo"
+ },
+ "2d8d0cc0d5": {
+  "en": "Draugr Juggernaut: when hit, gets +5 Armor until the end of the battle.",
+  "es": "Draugr coloso: al recibir un golpe, obtiene +5 de armadura hasta el final del combate."
+ },
+ "2e4d97cb40": {
+  "en": "+5% Luck when hit",
+  "es": "+5 % de suerte al recibir un golpe"
+ },
+ "2f5676b89f": {
+  "en": "Thunder Hammer mark: after attacks on an enemy, hits all enemies",
+  "es": "Marca del martillo del trueno: tras atacar a un enemigo, alcanza a todos los enemigos"
+ },
+ "2f5b9b6b0d": {
+  "en": "Twice as sensitive to Accuracy changes",
+  "es": "Doblemente sensible a los cambios de precisión"
+ },
+ "2f78839c50": {
+  "en": "All Armor effects are doubled",
+  "es": "Todos los efectos de armadura se duplican"
+ },
+ "317e749dcb": {
+  "en": "Removes buffs",
+  "es": "Quita mejoras"
  },
  "3187b047f7": {
   "en": "Choose two essences and press \"Create.\"",
@@ -27,116 +315,1364 @@
   "en": "Yes, disable",
   "es": "Sí, desactivar"
  },
+ "32bb02a61a": {
+  "en": "Thor heals 7% of his max health every time he is hit by an attack.",
+  "es": "Thor se cura un 7 % de su salud máxima cada vez que lo alcanza un ataque."
+ },
+ "32d4a84dc9": {
+  "en": "Gemini copy: copies a buff received by an ally onto itself.",
+  "es": "Copia de Géminis: copia en sí misma una mejora que recibe un aliado."
+ },
+ "32dda53c5e": {
+  "en": "Praise the Sun: all allies get +10 Evasion for 2 turns; the Desert's damage to enemies is doubled.",
+  "es": "Gloria al sol: todos los aliados obtienen +10 de evasión durante 2 turnos; el daño del Desierto a los enemigos se duplica."
+ },
+ "33a7ec4dde": {
+  "en": "Bring Down the Ceiling: the target loses 10 Armor.",
+  "es": "Derribar el techo: el objetivo pierde 10 de armadura."
+ },
+ "34193224de": {
+  "en": "The first time HP hits 0, restores full HP instead of dying",
+  "es": "La primera vez que sus PS llegan a 0, los recupera todos en lugar de morir"
+ },
+ "344f7ffe17": {
+  "en": "Heals %d%% HP",
+  "es": "Cura un %d%% de PS"
+ },
+ "34a6dc9af0": {
+  "en": "Sphinx's Riddle: the target is marked with a riddle.",
+  "es": "Acertijo de la esfinge: el objetivo está marcado con un acertijo."
+ },
+ "34ab1cf33f": {
+  "en": "Tunnels (regeneration with Armor >50%)",
+  "es": "Túneles (regeneración con armadura >50 %)"
+ },
  "34c4ebf5f6": {
   "en": "This location has a special property that applies in every battle — you can read its description in the top right corner.",
   "es": "Esta ubicación tiene una propiedad especial que se aplica en cada combate; puede leer su descripción en la esquina superior derecha."
+ },
+ "34eafb9fb8": {
+  "en": "Helheim (fog: -20 damage to heroes)",
+  "es": "Helheim (niebla: -20 de daño a los héroes)"
+ },
+ "3530a1e3e5": {
+  "en": "At the start of the next turn, makes 4 strikes at random enemies, each dealing 50% damage.",
+  "es": "Al inicio del siguiente turno, asesta 4 golpes a enemigos al azar, cada uno con un 50 % de daño."
+ },
+ "356c17c277": {
+  "en": "In the Raging Depths, heals instead of taking damage (only herself, not her allies)",
+  "es": "En las Profundidades embravecidas, se cura en lugar de recibir daño (solo ella, no sus aliados)"
+ },
+ "35c9b98737": {
+  "en": "Every critical hit by Loki stuns the target for 1 turn",
+  "es": "Cada golpe crítico de Loki aturde al objetivo durante 1 turno"
+ },
+ "3646a48367": {
+  "en": "Permanent provocation mark",
+  "es": "Marca de provocación permanente"
+ },
+ "36b04eed12": {
+  "en": "50% of the damage taken passes to the unit behind",
+  "es": "El 50 % del daño recibido pasa a la unidad de detrás"
+ },
+ "37336929a4": {
+  "en": "Regeneration: %d%% HP/turn",
+  "es": "Regeneración: %d%% de PS/turno"
+ },
+ "3821531e00": {
+  "en": "Oblivion is the price the gods pay for being created by humans. Every completed mission adds 0.5 oblivion to the gods in the party, and dying in battle or surrendering adds 2 levels at once. Each full level lowers all of a god's stats by 10%%. At 5 levels, the god dissolves forever.\n\nOblivion is removed at the Well of Memory: Remember the Past removes 1 level for %d thoughts. The Myth has given you %d thoughts — take a look at the well.",
+  "es": "El olvido es el precio que pagan los dioses por haber sido creados por el ser humano. Cada misión superada añade 0,5 de olvido a los dioses del grupo, y morir en combate o rendirse añade 2 niveles de golpe. Cada nivel completo reduce un 10 %% todos los atributos del dios. Al llegar a 5 niveles, el dios se disuelve para siempre.\n\nEl olvido se elimina en el Pozo de la Memoria: «Recordar el pasado» quita 1 nivel por %d pensamientos. El Mito le ha dado %d pensamientos: eche un vistazo al pozo."
+ },
+ "38ccfdc305": {
+  "en": "Never-Ending Storm: active until the end of the battle. At the start of the mark owner's turn, lightning strikes a random enemy.",
+  "es": "Tormenta sin fin: activa hasta el final del combate. Al inicio del turno del portador de la marca, un rayo cae sobre un enemigo al azar."
+ },
+ "39ff4c0f6b": {
+  "en": "Damage is randomly reduced by 0–30%.",
+  "es": "El daño se reduce al azar entre un 0 y un 30 %."
+ },
+ "3aaef6618b": {
+  "en": "Advances %d",
+  "es": "Avanza %d"
+ },
+ "3b13577023": {
+  "en": "Damage increases by 20% for each debuff on the target.",
+  "es": "El daño aumenta un 20 % por cada penalización del objetivo."
  },
  "3b5e0fca17": {
   "en": "Disable tutorial",
   "es": "Desactivar tutorial"
  },
+ "3b7787b328": {
+  "en": "Health",
+  "es": "salud"
+ },
+ "3b780f7c6f": {
+  "en": "At the start of the round, all allies restore 5% health",
+  "es": "Al inicio de la ronda, todos los aliados recuperan un 5 % de salud"
+ },
+ "3b90e808d3": {
+  "en": "Rakshasa's aura: lowers the enemies' Luck.",
+  "es": "Aura del rakshasa: reduce la suerte de los enemigos."
+ },
+ "3cb60e0b9b": {
+  "en": "At the start of the next turn, deals 80% damage to every other unit: allies and enemies.",
+  "es": "Al inicio del siguiente turno, inflige un 80 % de daño a todas las demás unidades: aliados y enemigos."
+ },
+ "3cfe67c459": {
+  "en": "Unicorn: the attacker loses Accuracy for attacking the target.",
+  "es": "Unicornio: el atacante pierde precisión por atacar al objetivo."
+ },
+ "3d0525cdf0": {
+  "en": "Nightmare: +1% damage for each point of Majesty the target is short of 100.",
+  "es": "Pesadilla: +1 % de daño por cada punto de majestad que le falte al objetivo para llegar a 100."
+ },
+ "3da73f2fba": {
+  "en": "Heals %d%% of max health when hit",
+  "es": "Se cura un %d%% de su salud máxima al recibir un golpe"
+ },
+ "3dc46c77de": {
+  "en": "Ultimate blocked.",
+  "es": "Habilidad definitiva bloqueada."
+ },
+ "3f31775343": {
+  "en": "Changes form depending on its position",
+  "es": "Cambia de forma según su posición"
+ },
+ "3fb0f69279": {
+  "en": "Mummy's aura: max health reduced until the end of the battle.",
+  "es": "Aura de la momia: salud máxima reducida hasta el final del combate."
+ },
+ "402b3066b8": {
+  "en": "Brings down the ceiling at the start of the next turn.",
+  "es": "Derrumba el techo al inicio del siguiente turno."
+ },
+ "413cd3c3bb": {
+  "en": "At the end of her turn, Danu gets Attack for 3 turns equal to half the health restored that turn",
+  "es": "Al final de su turno, Danu obtiene durante 3 turnos un ataque igual a la mitad de la salud recuperada en ese turno"
+ },
+ "41a23b6135": {
+  "en": "Arena (+20% damage to everyone)",
+  "es": "Arena (+20 % de daño a todos)"
+ },
+ "41a4878bb1": {
+  "en": "The horror doesn't end after triggering",
+  "es": "El horror no termina tras activarse"
+ },
+ "425e3c201f": {
+  "en": "Curse: applies the negative effect set by this ability.",
+  "es": "Maldición: aplica el efecto negativo que define esta habilidad."
+ },
+ "426ce9b7b1": {
+  "en": "Removes debuffs from itself and restores 15 Fantasy.",
+  "es": "Se quita las penalizaciones y recupera 15 de fantasía."
+ },
+ "431921efe1": {
+  "en": "Warrior of Day: +10 max HP permanently, +10 Armor and +10 Evasion for 3 turns.",
+  "es": "Guerrera del día: +10 de PS máximos de forma permanente, +10 de armadura y +10 de evasión durante 3 turnos."
+ },
+ "43cebfa796": {
+  "en": "Draugr Berserker: when hit, gets +5 Attack until the end of the battle.",
+  "es": "Draugr berserker: al recibir un golpe, obtiene +5 de ataque hasta el final del combate."
+ },
+ "43ee4a5b7a": {
+  "en": "Part of the Universe: Luck and healing when an ally gets a buff.",
+  "es": "Parte del universo: suerte y curación cuando un aliado recibe una mejora."
+ },
+ "44352758cf": {
+  "en": "Helheim Fog: -20 Attack for 1 turn.",
+  "es": "Niebla de Helheim: -20 de ataque durante 1 turno."
+ },
+ "4510e3c585": {
+  "en": "Stuns the target for %d turn(s) on a critical hit.",
+  "es": "Con un golpe crítico, aturde al objetivo durante %d turno(s)."
+ },
+ "45a1d4286c": {
+  "en": "Removes debuffs from itself",
+  "es": "Se quita las penalizaciones"
+ },
+ "464cf4f989": {
+  "en": "Each of the smith's forging tokens doubles the bonus: +5 → +10 → +20 → +40 (tokens are never spent).",
+  "es": "Cada ficha de forja del herrero duplica la bonificación: +5 → +10 → +20 → +40 (las fichas no se gastan)."
+ },
+ "4714fc961a": {
+  "en": "One enemy",
+  "es": "Un enemigo"
+ },
  "471f05fdc2": {
   "en": "Scales of Reconsideration — you can improve an artifact (\"Think Further\") or trade thoughts for essence (\"Reconsider\").",
   "es": "Balanza de la Reconsideración: puede mejorar un artefacto («Profundizar») o cambiar pensamientos por esencia («Reconsiderar»)."
+ },
+ "48dad2b2a8": {
+  "en": " (all enemies)",
+  "es": " (todos los enemigos)"
+ },
+ "49d4840963": {
+  "en": "+5 Armor when hit",
+  "es": "+5 de armadura al recibir un golpe"
+ },
+ "4b89a8c3fc": {
+  "en": "Move with the Sand: advances 1 and gets +20 Evasion for 2 turns.",
+  "es": "Moverse con la arena: avanza 1 y obtiene +20 de evasión durante 2 turnos."
+ },
+ "4dfbe81a56": {
+  "en": "Removes effects",
+  "es": "Quita efectos"
+ },
+ "4e149b702c": {
+  "en": "-%d Initiative to the target",
+  "es": "-%d de iniciativa al objetivo"
+ },
+ "4e7e8e27da": {
+  "en": "While alive, enemies lose 10 Luck",
+  "es": "Mientras viva, los enemigos pierden 10 de suerte"
+ },
+ "4f2937667f": {
+  "en": "one-time",
+  "es": "de un solo uso"
+ },
+ "4fac24dfe7": {
+  "en": "%s: file not found",
+  "es": "%s: archivo no encontrado"
+ },
+ "4fc88d2586": {
+  "en": "The Kraken also gets all the Majesty it gains. The tentacle can't be moved.",
+  "es": "El Kraken también recibe toda la majestad que gana. El tentáculo no puede ser desplazado."
+ },
+ "5018f68879": {
+  "en": "Stars: position 1 gives +10 Armor, position 2 regeneration 10%, position 3 +10 Luck, position 4 +10 Attack.",
+  "es": "Estrellas: la posición 1 da +10 de armadura, la 2 una regeneración del 10 %, la 3 +10 de suerte y la 4 +10 de ataque."
+ },
+ "503f21e85f": {
+  "en": "On a critical hit: ",
+  "es": "Con un golpe crítico: "
  },
  "51ac22aae8": {
   "en": "When attacking, the target's %s is subtracted from the attacker's %s, and that gives the hit chance.\n%s Armor reduces incoming damage by a percentage — but not damage over time or true damage. %s Attack is multiplied by a certain percentage, and that determines how much damage an ability deals.\nSometimes an attack is %s — the damage is doubled.",
   "es": "Al atacar, a la %s del atacante se le resta la %s del objetivo, y así se calcula la probabilidad de impacto.\n%s La armadura reduce el daño recibido en un porcentaje, pero no el daño periódico ni el daño puro. %s El ataque se multiplica por un porcentaje determinado, y así se calcula cuánto daño hace una habilidad.\nA veces un ataque es %s: el daño se duplica."
  },
+ "5201ee7644": {
+  "en": "Tormentor's passive: regeneration from an ally's damage over time.",
+  "es": "Pasiva del torturador: regeneración por el daño periódico de un aliado."
+ },
+ "532d005d08": {
+  "en": " (target)",
+  "es": " (objetivo)"
+ },
+ "5352a025ce": {
+  "en": "The shared pool of death shields grows by 1 (up to 8).",
+  "es": "La reserva común de escudos de la muerte aumenta en 1 (hasta 8)."
+ },
+ "536ca918bf": {
+  "en": "Jungle (crit x3)",
+  "es": "Jungla (crítico x3)"
+ },
+ "53cb9b148d": {
+  "en": "On activation, gets +30 Armor and a provocation mark for 1 turn.",
+  "es": "Al activarse, obtiene +30 de armadura y una marca de provocación durante 1 turno."
+ },
+ "53f2c5a4cb": {
+  "en": "Luck",
+  "es": "suerte"
+ },
+ "555cacc99a": {
+  "en": "5 life charges: instead of dying, Koschei spends a charge, restores 50% health and loses all effects",
+  "es": "5 cargas de vida: en lugar de morir, Koschéi gasta una carga, recupera el 50 % de su salud y pierde todos los efectos"
+ },
+ "55ed4b2b25": {
+  "en": "When an enemy gets a debuff, it takes 5 true damage",
+  "es": "Cuando un enemigo recibe una penalización, recibe 5 de daño puro"
+ },
+ "56088113b4": {
+  "en": "Large. Restores 30% health every turn. Damage over time disables the regeneration.",
+  "es": "Grande. Recupera un 30 % de salud cada turno. El daño periódico desactiva la regeneración."
+ },
+ "56acdef8f1": {
+  "en": "Leshy: deals extra damage for each debuff on the target.",
+  "es": "Leshi: inflige daño adicional por cada penalización del objetivo."
+ },
+ "57c5cd8766": {
+  "en": "Mountains (no place for little ones)",
+  "es": "Montañas (aquí no hay sitio para los pequeños)"
+ },
+ "58e6d7afc5": {
+  "en": "Knocks the target back %d",
+  "es": "Empuja al objetivo %d hacia atrás"
+ },
+ "59acab87da": {
+  "en": "-%d Evasion to the target",
+  "es": "-%d de evasión al objetivo"
+ },
+ "5bcba580ac": {
+  "en": "Back Off!: Koschei restores 1 life charge and gets +20 Armor.",
+  "es": "¡Atrás!: Koschéi recupera 1 carga de vida y obtiene +20 de armadura."
+ },
+ "5c63dba38c": {
+  "en": "+%d Accuracy in fog",
+  "es": "+%d de precisión con niebla"
+ },
  "5cc4a67da5": {
   "en": "%s determines the order of turns in battle. The higher a unit's initiative, the earlier it acts. The row of portraits at the top of the screen is the queue: on the left is whoever is acting now, then the next ones in order. With equal initiative, a god always acts first.",
   "es": "La %s determina el orden de los turnos en combate. Cuanto mayor es la iniciativa de una unidad, antes actúa. La fila de retratos de la parte superior de la pantalla es la cola: a la izquierda está quien actúa ahora y, a continuación, los siguientes por orden. Con la misma iniciativa, siempre actúa antes un dios."
+ },
+ "5d630c09bd": {
+  "en": "Ally",
+  "es": "Aliado"
+ },
+ "5ded270f61": {
+  "en": "Ignores half of the target's Armor",
+  "es": "Ignora la mitad de la armadura del objetivo"
+ },
+ "5e2b63dfd5": {
+  "en": "At the start of the next turn, all enemies take 50% damage; Loki's current Luck is doubled for 1 turn.",
+  "es": "Al inicio del siguiente turno, todos los enemigos reciben un 50 % de daño; la suerte actual de Loki se duplica durante 1 turno."
+ },
+ "5e95e9c3ae": {
+  "en": "Restores health for spent Fantasy",
+  "es": "Recupera salud por la fantasía gastada"
  },
  "5faa057c5c": {
   "en": "Every god has a personal page — it opens when you click their portrait. Equipment is there too, in three groups: weapons, armor and trinkets. A god can wear one item of each type.",
   "es": "Cada dios tiene una página personal, que se abre al hacer clic en su retrato. Allí también está el equipo, dividido en tres grupos: armas, armaduras y baratijas. Un dios puede llevar un objeto de cada tipo."
  },
+ "5ff6b90349": {
+  "en": " (self)",
+  "es": " (sí mismo)"
+ },
+ "6210b794e9": {
+  "en": "Extends the current penalty or bonus from the chosen location on the target by %d turn(s).",
+  "es": "Prolonga en el objetivo la penalización o la bonificación actual del lugar elegido %d turno(s)."
+ },
+ "6219319178": {
+  "en": "Unique ability mark.",
+  "es": "Marca única de habilidad."
+ },
+ "627df0716e": {
+  "en": "Buffs received by allies are increased by +100% of their original value for each living Virgo on the team (stacks linearly)",
+  "es": "Las mejoras que reciben los aliados aumentan un +100 % de su valor original por cada Virgo viva del equipo (se acumula de forma lineal)"
+ },
+ "627eed4896": {
+  "en": "For the duration of the stance, gets +15 Armor, and the enemy's spells cost 2 more.",
+  "es": "Mientras dure la postura, obtiene +15 de armadura y los hechizos del enemigo cuestan 2 más."
+ },
+ "629663011e": {
+  "en": "%d%% of the target's max health",
+  "es": "%d%% de la salud máxima del objetivo"
+ },
+ "62d3fdea71": {
+  "en": "While the death shield is unspent, damage is increased by 20%.",
+  "es": "Mientras el escudo de la muerte no se haya gastado, el daño aumenta un 20 %."
+ },
+ "636cf08eed": {
+  "en": "%d%% chance to stun the target",
+  "es": "%d%% de probabilidad de aturdir al objetivo"
+ },
+ "655520bfec": {
+  "en": "Damage increases by 10% for each debuff on the target.",
+  "es": "El daño aumenta un 10 % por cada penalización del objetivo."
+ },
+ "6556d7c641": {
+  "en": "+%d Evasion",
+  "es": "+%d de evasión"
+ },
+ "66043d3c70": {
+  "en": "Immune to all debuffs",
+  "es": "Inmune a todas las penalizaciones"
+ },
+ "660ffba763": {
+  "en": "Immune to spells",
+  "es": "Inmune a los hechizos"
+ },
+ "66a66d5a77": {
+  "en": "Knocks the enemy back %d",
+  "es": "Empuja al enemigo %d hacia atrás"
+ },
+ "6735ad9994": {
+  "en": "On entering the stance, gets a provocation mark for 1 turn. Every time the titan is attacked, it gets +5 Armor for 3 turns.",
+  "es": "Al adoptar la postura, obtiene una marca de provocación durante 1 turno. Cada vez que atacan al titán, obtiene +5 de armadura durante 3 turnos."
+ },
+ "67aab43608": {
+  "en": "Gets +25 Evasion in a foggy round",
+  "es": "Obtiene +25 de evasión en una ronda con niebla"
+ },
+ "683946286a": {
+  "en": "If the target has killed one of the Guard's allies, the Guard gets +30 Accuracy and +15% Luck for attacks on it.",
+  "es": "Si el objetivo ha matado a un aliado del Guardia, el Guardia obtiene +30 de precisión y +15 % de suerte al atacarlo."
+ },
  "68a2a78610": {
   "en": "Damage",
   "es": "Daño"
+ },
+ "68bc5ef06c": {
+  "en": "Pulls an ally forward %d",
+  "es": "Atrae a un aliado %d hacia delante"
+ },
+ "699b0a74fb": {
+  "en": "At the start of the next turn, if the death shield has been spent, restores it; otherwise takes 20 damage over time for 2 turns.",
+  "es": "Al inicio del siguiente turno, si el escudo de la muerte se ha gastado, lo restaura; si no, recibe un daño periódico de 20 durante 2 turnos."
+ },
+ "69b3fe6c29": {
+  "en": " for %d turn(s)",
+  "es": " durante %d turno(s)"
+ },
+ "69d70f2357": {
+  "en": "On a critical hit, restores health to allies",
+  "es": "Con un golpe crítico, recupera salud a los aliados"
+ },
+ "6bb7cf9829": {
+  "en": "The death shield has already triggered: there will be no full recovery on the next death.",
+  "es": "El escudo de la muerte ya se ha activado: en la próxima muerte no habrá recuperación completa."
+ },
+ "6d539d76e2": {
+  "en": "Attacks the target and the next position for 70% damage; all living units get +10 Luck for 2 turns.",
+  "es": "Ataca al objetivo y a la posición siguiente con un 70 % de daño; todas las unidades vivas obtienen +10 de suerte durante 2 turnos."
+ },
+ "6de654b2f5": {
+  "en": "At the start of the next turn, restores 10% HP and adds +5% to the passive's counter-damage until the end of the battle.",
+  "es": "Al inicio del siguiente turno, recupera un 10 % de PS y añade +5 % al daño de respuesta de la pasiva hasta el final del combate."
+ },
+ "6ebc26cd15": {
+  "en": "Three actions per round (from the next round); they earn no Majesty.",
+  "es": "Tres acciones por ronda (a partir de la siguiente); no dan majestad."
+ },
+ "6ef9e9708d": {
+  "en": "If the target's Luck is below 10%, the damage becomes true damage.",
+  "es": "Si la suerte del objetivo es inferior al 10 %, el daño pasa a ser puro."
+ },
+ "6f342e305a": {
+  "en": "Born for Battle: after being attacked, gets +10 Attack for 2 turns.",
+  "es": "Nacido para la batalla: tras recibir un ataque, obtiene +10 de ataque durante 2 turnos."
  },
  "6f526b3fb5": {
   "en": "%s Majesty is a special resource of the gods. It grows in battle and is spent on powerful ultimate abilities. These always cost 100 Majesty.",
   "es": "%s La majestad es un recurso especial de los dioses. Aumenta en combate y se gasta en poderosas habilidades definitivas, que siempre cuestan 100 de majestad."
  },
+ "70075cdea9": {
+  "en": "Depths (damage/healing when changing position)",
+  "es": "Profundidades (daño o curación al cambiar de posición)"
+ },
+ "70bd14a9ee": {
+  "en": "On death, all heroes get +20 Attack for 1 turn",
+  "es": "Al morir, todos los héroes obtienen +20 de ataque durante 1 turno"
+ },
+ "71d3e94d27": {
+  "en": "If the Kraken has no living tentacles, it also gains 30 Majesty.",
+  "es": "Si al Kraken no le quedan tentáculos vivos, gana además 30 de majestad."
+ },
  "735ce22a44": {
   "en": "Fantasy",
   "es": "Fantasía"
+ },
+ "737c258c8b": {
+  "en": "Helheim Fog: +25 Evasion for 1 turn.",
+  "es": "Niebla de Helheim: +25 de evasión durante 1 turno."
+ },
+ "73e8d84836": {
+  "en": "Kappa Shaman's aura: the unit in front gets Armor.",
+  "es": "Aura del kappa chamán: la unidad de delante obtiene armadura."
+ },
+ "73f18c0144": {
+  "en": "Thor's passive: +5 Armor for every full 10% of missing HP; recalculated when health changes.",
+  "es": "Pasiva de Thor: +5 de armadura por cada 10 % completo de PS que le falte; se recalcula al cambiar la salud."
+ },
+ "7451ae26b3": {
+  "en": "Fully restores HP when an ally dies",
+  "es": "Recupera todos sus PS cuando muere un aliado"
+ },
+ "745b437abb": {
+  "en": "Desert (5 true damage to everyone)",
+  "es": "Desierto (5 de daño puro a todos)"
+ },
+ "77ca801094": {
+  "en": "For each kill with this ability, Susanoo heals 12% of max HP.",
+  "es": "Por cada muerte con esta habilidad, Susanoo se cura un 12 % de sus PS máximos."
+ },
+ "7986074b21": {
+  "en": "+5% damage for each debuff on itself",
+  "es": "+5 % de daño por cada penalización que tenga"
+ },
+ "7adb2d6ad1": {
+  "en": "+%d Accuracy to all allies",
+  "es": "+%d de precisión a todos los aliados"
+ },
+ "7b2c85a27d": {
+  "en": "Dance of the Trickster: Loki gets +10 Luck for 2 turns for each enemy.",
+  "es": "Danza del embaucador: Loki obtiene +10 de suerte durante 2 turnos por cada enemigo."
+ },
+ "7c9c7639f5": {
+  "en": "Valkyrie's passive: when the paired valkyrie gets +10 Evasion from her stance, this valkyrie also gets +10 Evasion for 1 turn.",
+  "es": "Pasiva de la valquiria: cuando la valquiria pareja obtiene +10 de evasión por su postura, esta valquiria también obtiene +10 de evasión durante 1 turno."
+ },
+ "7cc7387078": {
+  "en": "Large. If Cerberus misses an attack, he takes 15 true damage.",
+  "es": "Grande. Si Cerbero falla un ataque, recibe 15 de daño puro."
+ },
+ "7d136ea5cd": {
+  "en": "Clears all effects",
+  "es": "Elimina todos los efectos"
+ },
+ "7d87bca7c1": {
+  "en": "Heals the target for %d%% HP",
+  "es": "Cura al objetivo un %d%% de PS"
+ },
+ "7ee5179e70": {
+  "en": "%s: expected %s, but this is %s",
+  "es": "%s: se esperaba %s, pero es %s"
+ },
+ "807ffce803": {
+  "en": "Gains 20 Majesty for each enemy killed",
+  "es": "Gana 20 de majestad por cada enemigo que mata"
+ },
+ "80911414e3": {
+  "en": "On death, heals the other allies for 15% HP",
+  "es": "Al morir, cura a los demás aliados un 15 % de PS"
+ },
+ "81679d2e77": {
+  "en": "Damage over time to the enemy: %d/turn",
+  "es": "Daño periódico al enemigo: %d/turno"
+ },
+ "818500a83b": {
+  "en": "The unicorn gets +20 Armor and +20 Evasion while the stance lasts.",
+  "es": "El unicornio obtiene +20 de armadura y +20 de evasión mientras dure la postura."
+ },
+ "81957508da": {
+  "en": "Clouds: Evasion after being hit.",
+  "es": "Nubes: evasión tras recibir un golpe."
+ },
+ "81a068e919": {
+  "en": "Stance.",
+  "es": "Postura."
  },
  "825c4bb328": {
   "en": "armor",
   "es": "armadura"
  },
+ "831cdb76f4": {
+  "en": "Voodoo Doll: part of the damage and any debuffs applied pass to the bound unit.",
+  "es": "Muñeco vudú: parte del daño y las penalizaciones aplicadas pasan a la unidad unida."
+ },
+ "832f0660de": {
+  "en": "Pulls forward %d",
+  "es": "Atrae %d hacia delante"
+ },
+ "85e440f3fa": {
+  "en": "If the oni's rage is active, gets +20% Luck for this strike.",
+  "es": "Si la furia del oni está activa, obtiene +20 % de suerte en este golpe."
+ },
+ "8727ca7f81": {
+  "en": "Special effect: ",
+  "es": "Efecto especial: "
+ },
+ "8775562d80": {
+  "en": "If the target has 10 Majesty or less, damage increases by 80%.",
+  "es": "Si el objetivo tiene 10 de majestad o menos, el daño aumenta un 80 %."
+ },
+ "87daabfa19": {
+  "en": "At the start of the next turn, unleashes a rain of arrows on the enemies.",
+  "es": "Al inicio del siguiente turno, lanza una lluvia de flechas sobre los enemigos."
+ },
+ "87f4ec30ad": {
+  "en": "Kappa Warrior's aura: the unit behind gets Armor.",
+  "es": "Aura del kappa guerrero: la unidad de detrás obtiene armadura."
+ },
+ "8a9a9ec385": {
+  "en": "If Chernobog is below 50% HP, the strike cannot miss and deals true damage.",
+  "es": "Si Chernobog tiene menos del 50 % de PS, el golpe no puede fallar e inflige daño puro."
+ },
+ "8bc7a99665": {
+  "en": "For each debuff on the target, inflicts damage over time of 3% of the target's max HP for 5 turns.",
+  "es": "Por cada penalización del objetivo, le inflige un daño periódico del 3 % de sus PS máximos durante 5 turnos."
+ },
+ "8d03e535d6": {
+  "en": "The Bomb Sailor has already made his low-health dash.",
+  "es": "El marinero con bomba ya ha hecho su embestida con poca salud."
+ },
+ "8d4e882c3b": {
+  "en": "Suffering Soul: in the first position, gets +4 Initiative and +20 Evasion for 1 turn.",
+  "es": "Alma en pena: en la primera posición, obtiene +4 de iniciativa y +20 de evasión durante 1 turno."
+ },
+ "8d64d1af70": {
+  "en": "While the stance lasts, when an ally takes damage, the enemies take 25% of that damage as true damage.",
+  "es": "Mientras dure la postura, cuando un aliado recibe daño, los enemigos reciben el 25 % de ese daño como daño puro."
+ },
+ "8e4048472e": {
+  "en": "May stun the attacker when attacked",
+  "es": "Puede aturdir al atacante cuando lo atacan"
+ },
+ "8eb6975f37": {
+  "en": "All allies get +15 Accuracy",
+  "es": "Todos los aliados obtienen +15 de precisión"
+ },
+ "8f125e13ba": {
+  "en": "Gets a provocation mark",
+  "es": "Obtiene una marca de provocación"
+ },
+ "8f440bf688": {
+  "en": "Plant Venom: for 3 turns, an ally's hit on an enemy inflicts damage over time of 20% of Danu's Attack for 4 turns.",
+  "es": "Veneno vegetal: durante 3 turnos, el golpe de un aliado a un enemigo le inflige un daño periódico del 20 % del ataque de Danu durante 4 turnos."
+ },
+ "8f9bf98520": {
+  "en": "allies",
+  "es": "aliados"
+ },
+ "8fe5a4f388": {
+  "en": "Damage over time: %d/turn",
+  "es": "Daño periódico: %d/turno"
+ },
+ "916c3f98f9": {
+  "en": "Damage increases by Koschei's Armor percentage.",
+  "es": "El daño aumenta en el porcentaje de armadura de Koschéi."
+ },
+ "91f95a9b00": {
+  "en": "Removes debuffs",
+  "es": "Quita penalizaciones"
+ },
  "959b184449": {
   "en": "Evasion",
   "es": "evasión"
+ },
+ "95a61c79da": {
+  "en": "Pushes the target forward %d",
+  "es": "Empuja al objetivo %d hacia delante"
+ },
+ "960eca68f4": {
+  "en": "Root Shield: the attacker takes counter-damage when hitting the target.",
+  "es": "Escudo de raíces: el atacante recibe daño de respuesta al golpear al objetivo."
+ },
+ "98f0eb237a": {
+  "en": "All allies",
+  "es": "Todos los aliados"
+ },
+ "996cc743bc": {
+  "en": "When she is hit, the attacker loses 5 max HP until the end of the battle",
+  "es": "Cuando la golpean, el atacante pierde 5 de PS máximos hasta el final del combate"
+ },
+ "9988a13a66": {
+  "en": "Hellhound: +1% damage for each 1% of the target's missing HP.",
+  "es": "Sabueso infernal: +1 % de daño por cada 1 % de PS que le falte al objetivo."
+ },
+ "9a71f495ff": {
+  "en": "Damage increases by 10% for each buff on the target.",
+  "es": "El daño aumenta un 10 % por cada mejora del objetivo."
+ },
+ "9a739fcc51": {
+  "en": "The True King: Armor after intercepting Majesty.",
+  "es": "El verdadero rey: armadura tras interceptar majestad."
+ },
+ "9b43d0727a": {
+  "en": "The target loses %d Majesty",
+  "es": "El objetivo pierde %d de majestad"
  },
  "9c714cf25e": {
   "en": "Next",
   "es": "Siguiente"
  },
+ "9cafea4dda": {
+  "en": "While the stance lasts, an ally who receives a buff gets +7 Luck for 1 turn and heals 7% HP.",
+  "es": "Mientras dure la postura, un aliado que reciba una mejora obtiene +7 de suerte durante 1 turno y se cura un 7 % de PS."
+ },
+ "9d376c11c2": {
+  "en": "When he is hit, the attacker takes damage (10%+)",
+  "es": "Cuando lo golpean, el atacante recibe daño (10 % o más)"
+ },
  "9d6a4c9328": {
   "en": "Infinite Library — here you can increase Fantasy and improve Lena's abilities.",
   "es": "Biblioteca Infinita: aquí puede aumentar la fantasía y mejorar las habilidades de Lena."
+ },
+ "9eb6708c17": {
+  "en": "While alive, the chance of a foggy round is increased",
+  "es": "Mientras viva, aumenta la probabilidad de una ronda con niebla"
+ },
+ "9f4d1bfbc0": {
+  "en": "Takes 50% less damage from non-critical attacks",
+  "es": "Recibe un 50 % menos de daño de los ataques no críticos"
+ },
+ "9f9a82ba3c": {
+  "en": "Damage depends on the target's position: 80% against the 1st, 100% against the 2nd, 120% against the 3rd, 150% against the 4th",
+  "es": "El daño depende de la posición del objetivo: 80 % contra la 1.ª, 100 % contra la 2.ª, 120 % contra la 3.ª y 150 % contra la 4.ª"
+ },
+ "9fab756811": {
+  "en": "The unit behind gets +10 Armor",
+  "es": "La unidad de detrás obtiene +10 de armadura"
+ },
+ "9fbe86132e": {
+  "en": "Removes buffs",
+  "es": "Quita mejoras"
+ },
+ "a00ab7e42f": {
+  "en": "Knight: while he lives, all spells cost 2 more Fantasy; with his stance, 2 more again.",
+  "es": "Caballero: mientras viva, todos los hechizos cuestan 2 de fantasía más; con su postura, otros 2 más."
  },
  "a04c9d61f8": {
   "en": "Usable from lines: %s",
   "es": "Se usa desde las líneas: %s"
  },
+ "a0f7983178": {
+  "en": "All allies get +2 Initiative",
+  "es": "Todos los aliados obtienen +2 de iniciativa"
+ },
+ "a10da3c791": {
+  "en": "Extra targets: +%d",
+  "es": "Objetivos adicionales: +%d"
+ },
+ "a1742c885a": {
+  "en": " (ally)",
+  "es": " (aliado)"
+ },
+ "a4386cc79e": {
+  "en": "The unit in front gets +10 Armor",
+  "es": "La unidad de delante obtiene +10 de armadura"
+ },
+ "a4d73a9acb": {
+  "en": "Garden (a god gets +15 damage if debuffed)",
+  "es": "Jardín (un dios recibe +15 de daño si tiene una penalización)"
+ },
+ "a5152332a4": {
+  "en": "Triton's passive: when an enemy moves, that enemy gets -10 Armor for 1 turn.",
+  "es": "Pasiva del tritón: cuando un enemigo se desplaza, ese enemigo recibe -10 de armadura durante 1 turno."
+ },
+ "a5a0937f88": {
+  "en": "+20 Armor and Evasion for each living ally. The Kraken and its allies can't be moved.",
+  "es": "+20 de armadura y de evasión por cada aliado vivo. Ni el Kraken ni sus aliados pueden ser desplazados."
+ },
+ "a5ac7e5bd5": {
+  "en": "Steals buffs",
+  "es": "Roba mejoras"
+ },
  "a5c9455f1e": {
   "en": "armor",
   "es": "armadura"
+ },
+ "a6efebf1e7": {
+  "en": "+20 Armor if it didn't move last round",
+  "es": "+20 de armadura si no se desplazó en la ronda anterior"
+ },
+ "a73b6b6b3d": {
+  "en": "Ships (unique spell Rum)",
+  "es": "Barcos (hechizo único «Ron»)"
+ },
+ "a8e720555e": {
+  "en": "Removes Accuracy penalties",
+  "es": "Quita las penalizaciones de precisión"
+ },
+ "a9cff8301a": {
+  "en": "When the silver valkyrie gets +10 Evasion from her stance, the golden valkyrie also gets +10 Evasion for 1 turn",
+  "es": "Cuando la valquiria plateada obtiene +10 de evasión por su postura, la valquiria dorada también obtiene +10 de evasión durante 1 turno"
+ },
+ "a9e2e5e13f": {
+  "en": "lasting",
+  "es": "duradera"
+ },
+ "aa93a5cb90": {
+  "en": "On death, revives another dead ally with full HP",
+  "es": "Al morir, resucita a otro aliado muerto con todos sus PS"
+ },
+ "ac8a47cdd5": {
+  "en": "Self",
+  "es": "Uno mismo"
  },
  "ad14365dbf": {
   "en": "On your turn, choose a god's ability. Note that abilities are restricted in where they can be used from and what they can target. The \"Wait\" button moves you to the end of the queue; the \"Skip Turn\" button ends your turn.",
   "es": "En su turno, elija una habilidad del dios. Tenga en cuenta que las habilidades tienen restricciones sobre desde dónde se pueden usar y a qué objetivo. El botón «Esperar» lo envía al final de la cola y el botón «Pasar turno» termina el turno."
  },
+ "ad817bd14e": {
+  "en": "-%d Accuracy to the target",
+  "es": "-%d de precisión al objetivo"
+ },
+ "adfb3d0913": {
+  "en": "At the start of the next turn, makes a fiery strike against the enemies.",
+  "es": "Al inicio del siguiente turno, asesta un golpe de fuego a los enemigos."
+ },
+ "ae247bf506": {
+  "en": "True damage: %s",
+  "es": "Daño puro: %s"
+ },
+ "af33142c45": {
+  "en": "Gets regeneration when an ally inflicts damage over time",
+  "es": "Obtiene regeneración cuando un aliado inflige daño periódico"
+ },
+ "b02e9e61c7": {
+  "en": "Hell (-5 Majesty, -5 Fantasy)",
+  "es": "Infierno (-5 de majestad, -5 de fantasía)"
+ },
+ "b1253d896f": {
+  "en": "Damage increases by 60% for each life charge Koschei has lost.",
+  "es": "El daño aumenta un 60 % por cada carga de vida que haya perdido Koschéi."
+ },
+ "b1a14b421b": {
+  "en": "After attacking the marked target, the attacker gets +%d Accuracy",
+  "es": "Tras atacar al objetivo marcado, el atacante obtiene +%d de precisión"
+ },
+ "b2806ab327": {
+  "en": "When moving, gets +10 Luck for 1 turn.",
+  "es": "Al desplazarse, obtiene +10 de suerte durante 1 turno."
+ },
+ "b3062f9238": {
+  "en": "Banshee: on death, all heroes get +20 Attack for 1 turn.",
+  "es": "Banshee: al morir, todos los héroes obtienen +20 de ataque durante 1 turno."
+ },
+ "b33b6c62cc": {
+  "en": "Sarcophagus: the target is stunned.",
+  "es": "Sarcófago: el objetivo está aturdido."
+ },
+ "b37a4a47c0": {
+  "en": "+%d%% Luck",
+  "es": "+%d%% de suerte"
+ },
+ "b42c7e9b19": {
+  "en": "+5% damage for each point of Initiative difference with the target",
+  "es": "+5 % de daño por cada punto de diferencia de iniciativa con el objetivo"
+ },
+ "b4fc013448": {
+  "en": "Castle (spells x1.5, up to 2 per round per team)",
+  "es": "Castillo (hechizos x1,5, hasta 2 por ronda por equipo)"
+ },
  "b53e2c19b7": {
   "en": "Fantasy",
   "es": "fantasía"
+ },
+ "b67c670f58": {
+  "en": "Dance of the Trickster: each enemy gets -10 Luck for 2 turns.",
+  "es": "Danza del embaucador: cada enemigo recibe -10 de suerte durante 2 turnos."
  },
  "b6d0b00f92": {
   "en": "Required gods",
   "es": "Dioses obligatorios"
  },
+ "b793bcabe9": {
+  "en": "name",
+  "es": "nombre"
+ },
+ "b803a5d86c": {
+  "en": "On death, copies its buffs to all allies",
+  "es": "Al morir, copia sus mejoras a todos los aliados"
+ },
+ "b87c829005": {
+  "en": "All buffs on allies last 1 round longer",
+  "es": "Todas las mejoras de los aliados duran 1 ronda más"
+ },
+ "b941dd3966": {
+  "en": "On entering the stance, gets +10 Evasion for 1 turn and gives +10 Evasion for 1 turn to the silver valkyries. At the start of the next turn, gets +10 max HP permanently, plus +10 Armor and +10 Evasion for 3 turns.",
+  "es": "Al adoptar la postura, obtiene +10 de evasión durante 1 turno y da +10 de evasión durante 1 turno a las valquirias plateadas. Al inicio del siguiente turno, obtiene +10 de PS máximos de forma permanente, y +10 de armadura y +10 de evasión durante 3 turnos."
+ },
+ "b96d8abcd0": {
+  "en": "-%d Attack to the target",
+  "es": "-%d de ataque al objetivo"
+ },
+ "b9b2990ecd": {
+  "en": "Deals %d%% of the damage dealt to itself",
+  "es": "Se inflige un %d%% del daño infligido"
+ },
+ "ba89c02f66": {
+  "en": "On a critical hit, +10% Luck until the end of the battle",
+  "es": "Con un golpe crítico, +10 % de suerte hasta el final del combate"
+ },
+ "bb1b23e2db": {
+  "en": "While the stance lasts, all allies get +20 Evasion and +15 Luck.",
+  "es": "Mientras dure la postura, todos los aliados obtienen +20 de evasión y +15 de suerte."
+ },
+ "bb22f97962": {
+  "en": "Accuracy",
+  "es": "precisión"
+ },
+ "bbb681b8ae": {
+  "en": "Foggy round: Accuracy increased.",
+  "es": "Ronda con niebla: precisión aumentada."
+ },
+ "bc838ac38b": {
+  "en": "Shared pool of death shields: %d of 8.",
+  "es": "Reserva común de escudos de la muerte: %d de 8."
+ },
+ "bc84a38ddd": {
+  "en": "The mark deals damage: %s.",
+  "es": "La marca inflige daño: %s."
+ },
+ "bc9b72da7e": {
+  "en": "Sand Blindness: the target gets -15 Accuracy for 1 turn.",
+  "es": "Ceguera de arena: el objetivo recibe -15 de precisión durante 1 turno."
+ },
+ "bcd6051352": {
+  "en": "Princess: on death, her killer permanently loses 15% of their current Armor and gets a provocation mark until the end of the battle.",
+  "es": "Princesa: al morir, quien la mate pierde para siempre el 15 % de su armadura actual y recibe una marca de provocación hasta el final del combate."
+ },
  "bd7f6d19cd": {
   "en": "Well of Memory — here you can fully heal a god (\"Forget the Pain\") or remove one level of oblivion (\"Remember the Past\").",
   "es": "Pozo de la Memoria: aquí puede curar por completo a un dios («Olvidar el dolor») o quitarle un nivel de olvido («Recordar el pasado»)."
+ },
+ "be0aa74ef0": {
+  "en": "Burrow into Sand: +40 Evasion for 1 turn, then a random enemy takes a strike of 40% of Attack.",
+  "es": "Enterrarse en la arena: +40 de evasión durante 1 turno; después, un enemigo al azar recibe un golpe del 40 % del ataque."
+ },
+ "be23134d4a": {
+  "en": "Disharmony: the enemies lose Luck and Accuracy.",
+  "es": "Desarmonía: los enemigos pierden suerte y precisión."
+ },
+ "be7ede4568": {
+  "en": "At the start of the next turn, gets +30 Armor for 1 turn and heals 20% of max HP.",
+  "es": "Al inicio del siguiente turno, obtiene +30 de armadura durante 1 turno y se cura un 20 % de sus PS máximos."
+ },
+ "bf50cb0f65": {
+  "en": "Flock of Ravens: attacking the marked target gives the attacker Accuracy.",
+  "es": "Bandada de cuervos: atacar al objetivo marcado le da precisión al atacante."
+ },
+ "bffea7a5a7": {
+  "en": "For each living tentacle, a random enemy takes 150% of the Kraken's damage. If all tentacles are dead, the Kraken takes 150% damage.",
+  "es": "Por cada tentáculo vivo, un enemigo al azar recibe el 150 % del daño del Kraken. Si todos los tentáculos han muerto, el Kraken recibe un 150 % de daño."
+ },
+ "c0b19b55b0": {
+  "en": "On a hit: ",
+  "es": "Si acierta: "
+ },
+ "c36615da4b": {
+  "en": "Moves forward %d",
+  "es": "Hace avanzar %d"
+ },
+ "c3c24a8587": {
+  "en": "If a spell has been cast this round, the damage becomes true damage.",
+  "es": "Si en esta ronda se ha lanzado un hechizo, el daño pasa a ser puro."
+ },
+ "c4114128c5": {
+  "en": "Damage increases by 50% for each debuff on the target.",
+  "es": "El daño aumenta un 50 % por cada penalización del objetivo."
  },
  "c418f5f725": {
   "en": "Hints",
   "es": "Pistas"
  },
+ "c4aa0b21ad": {
+  "en": "When the golden valkyrie gets +10 Evasion from her stance, the silver valkyrie also gets +10 Evasion for 1 turn",
+  "es": "Cuando la valquiria dorada obtiene +10 de evasión por su postura, la valquiria plateada también obtiene +10 de evasión durante 1 turno"
+ },
+ "c4cfd8da7c": {
+  "en": "Strike While the Iron's Hot: gets a forging token. Each token doubles the bonus of Upgrade Gear.",
+  "es": "Forjar el hierro: obtiene una ficha de forja. Cada ficha duplica la bonificación de «Mejorar el equipo»."
+ },
+ "c4e66ac58a": {
+  "en": "on a kill",
+  "es": "al matar"
+ },
+ "c4ea5b1236": {
+  "en": "Mark: %s.",
+  "es": "Marca: %s."
+ },
+ "c556cc00ce": {
+  "en": "After a hit, the target's damage over time triggers immediately.",
+  "es": "Tras acertar, el daño periódico del objetivo se activa de inmediato."
+ },
+ "c57a96dfee": {
+  "en": "At the start of the next turn, all allies get +20 Attack for 1 turn.",
+  "es": "Al inicio del siguiente turno, todos los aliados obtienen +20 de ataque durante 1 turno."
+ },
+ "c5a04a086c": {
+  "en": "On entering the stance, gets +20 Armor. When the hoplite is attacked, he deals 60% counter-damage to the attacker.",
+  "es": "Al adoptar la postura, obtiene +20 de armadura. Cuando atacan al hoplita, inflige al atacante un 60 % de daño de respuesta."
+ },
+ "c5d053f895": {
+  "en": "Sarcophagus: the target is invulnerable until Set's next turn.",
+  "es": "Sarcófago: el objetivo es invulnerable hasta el siguiente turno de Set."
+ },
+ "c6373ec594": {
+  "en": "Restarts the battle under the same conditions",
+  "es": "Reinicia el combate en las mismas condiciones"
+ },
+ "c66853e469": {
+  "en": "Innocence mark: 50% chance that an attack on it goes to a random ally",
+  "es": "Marca de inocencia: 50 % de probabilidad de que un ataque contra él vaya a un aliado al azar"
+ },
+ "c67fccfa41": {
+  "en": "While the stance lasts, the allies' Majesty is intercepted by Set; instead, the ally heals 10% HP and gets +10 Armor for 1 turn.",
+  "es": "Mientras dure la postura, Set intercepta la majestad de los aliados; a cambio, el aliado se cura un 10 % de PS y obtiene +10 de armadura durante 1 turno."
+ },
+ "c67ff16244": {
+  "en": "Ragnarok: Loki's crit chance is doubled for this strike.",
+  "es": "Ragnarök: la probabilidad de crítico de Loki se duplica en este golpe."
+ },
+ "c74ffb5bdf": {
+  "en": "-%d Armor to the target",
+  "es": "-%d de armadura al objetivo"
+ },
+ "c82fdef230": {
+  "en": "Grants Evasion while the stance lasts.",
+  "es": "Da evasión mientras dure la postura."
+ },
+ "c835fc20c2": {
+  "en": "Naga Monk: buffs on allies last 1 turn longer.",
+  "es": "Naga monje: las mejoras de los aliados duran 1 turno más."
+ },
+ "c8956a9f14": {
+  "en": "At the start of the next turn, makes 2 strikes at random enemies (they can't miss).",
+  "es": "Al inicio del siguiente turno, asesta 2 golpes a enemigos al azar (no pueden fallar)."
+ },
  "c89fa73940": {
   "en": "Garden of Creation — here you create new gods and artifacts.",
   "es": "Jardín de la Creación: aquí se crean nuevos dioses y artefactos."
+ },
+ "c8f6024d08": {
+  "en": "Deals %d%% of max health to itself",
+  "es": "Se inflige un %d%% de su salud máxima"
+ },
+ "c921003c7c": {
+  "en": "Stuns the target on a critical hit",
+  "es": "Aturde al objetivo con un golpe crítico"
+ },
+ "c929cd18b7": {
+  "en": "+%d to %s%s",
+  "es": "+%d de %s%s"
+ },
+ "c99d0dbf6b": {
+  "en": "on a miss",
+  "es": "al fallar"
  },
  "c9a366c215": {
   "en": "Some missions require a specific god in the squad — you can see this from the \"Required: …\" label and the god's portrait on the squad selection screen. Until that god is among those selected, the \"Forward\" button is inactive and the mission won't start.",
   "es": "Algunas misiones requieren un dios concreto en el escuadrón: se ve por el rótulo «Necesario: …» y su retrato en la pantalla de selección del escuadrón. Mientras ese dios no esté entre los elegidos, el botón «Adelante» estará inactivo y la misión no empezará."
  },
+ "caaa85099b": {
+  "en": "Attacks the target for 100% damage. The caster loses all her buffs and gets +10 Attack for 1 turn for each buff removed.",
+  "es": "Ataca al objetivo con un 100 % de daño. La lanzadora pierde todas sus mejoras y obtiene +10 de ataque durante 1 turno por cada mejora quitada."
+ },
+ "cb56bb0c29": {
+  "en": "Home (no effects)",
+  "es": "Hogar (sin efectos)"
+ },
+ "ccc0bde873": {
+  "en": "Indestructible: after being attacked, gets +5 Armor for 3 turns.",
+  "es": "Indestructible: tras recibir un ataque, obtiene +5 de armadura durante 3 turnos."
+ },
+ "ccf1ba87f2": {
+  "en": "All enemies",
+  "es": "Todos los enemigos"
+ },
+ "cd5a145cc2": {
+  "en": "Gets +1% Luck for each missing point of Fantasy.",
+  "es": "Obtiene +1 % de suerte por cada punto de fantasía que falte."
+ },
+ "cdeab43c9b": {
+  "en": "Restores 10% HP when the Rum spell is cast on him",
+  "es": "Recupera un 10 % de PS al recibir el hechizo «Ron»"
+ },
+ "cea2c42203": {
+  "en": "Deals 50% more damage to targets with damage over time",
+  "es": "Inflige un 50 % más de daño a los objetivos con daño periódico"
+ },
+ "cfa919b926": {
+  "en": "+5 Attack and +5 Armor for every full 10% of missing health",
+  "es": "+5 de ataque y +5 de armadura por cada 10 % completo de salud que falte"
+ },
+ "d03ea62894": {
+  "en": "Majesty",
+  "es": "majestad"
+ },
+ "d1222572c7": {
+  "en": "Sea Witch: the Depths effect applies to her at double strength.",
+  "es": "Bruja del mar: el efecto de las Profundidades se le aplica con el doble de fuerza."
+ },
+ "d13fe02d87": {
+  "en": "Stuns the target on a critical hit.",
+  "es": "Aturde al objetivo con un golpe crítico."
+ },
+ "d1ec6492dd": {
+  "en": "Each use gives the titan +5 damage permanently.",
+  "es": "Cada uso le da al titán +5 de daño de forma permanente."
+ },
+ "d23a9dee23": {
+  "en": "In the first position, gets +4 Initiative and +20 Evasion",
+  "es": "En la primera posición, obtiene +4 de iniciativa y +20 de evasión"
+ },
+ "d270ffef0d": {
+  "en": "Damage over time to the target: %d/turn",
+  "es": "Daño periódico al objetivo: %d/turno"
+ },
+ "d2957c72e7": {
+  "en": "While the stance lasts, every time an enemy acts, it takes 50% of Cerberus's damage.",
+  "es": "Mientras dure la postura, cada vez que un enemigo actúa, recibe un 50 % del daño de Cerbero."
+ },
+ "d2b7ce7ec2": {
+  "en": "Flock of Ravens: the attacker gained Accuracy for hitting the marked target.",
+  "es": "Bandada de cuervos: el atacante ganó precisión por golpear al objetivo marcado."
+ },
+ "d2f2df79a2": {
+  "en": "In Harmony with Nature: the debuff is blocked and the target is healed.",
+  "es": "En armonía con la naturaleza: la penalización se anula y el objetivo se cura."
+ },
+ "d329b9de41": {
+  "en": "All allies share a pool of death shields (8 at the start and at most). When a shield saves an ally from death, they restore full HP and lose their accumulated Majesty.",
+  "es": "Todos los aliados comparten una reserva de escudos de la muerte (8 al inicio y como máximo). Cuando un escudo salva a un aliado de la muerte, este recupera todos sus PS y pierde la majestad acumulada."
+ },
+ "d4261450d9": {
+  "en": "When killed by a strike, deals 80% of its Attack to the killer",
+  "es": "Si muere por un golpe, inflige al asesino un 80 % de su ataque"
+ },
+ "d52bd2b886": {
+  "en": "Below 50% HP, Rage activates: +5 Initiative and +15 damage until the end of the battle",
+  "es": "Con menos del 50 % de PS, se activa la Furia: +5 de iniciativa y +15 de daño hasta el final del combate"
+ },
+ "d5b886dd1d": {
+  "en": "Pulls the target forward %d",
+  "es": "Atrae al objetivo %d hacia delante"
+ },
+ "d6e87654c9": {
+  "en": "While alive, allies take no damage from the location",
+  "es": "Mientras viva, los aliados no reciben daño del lugar"
+ },
+ "d9fe0deea3": {
+  "en": "When moving, gets the buff of each cell it passes through (1 turn)",
+  "es": "Al desplazarse, obtiene la mejora de cada casilla por la que pasa (1 turno)"
+ },
+ "dc9d6a37f4": {
+  "en": "While the stance lasts, allies are immune to debuffs; a blocked debuff heals the target for 10% HP.",
+  "es": "Mientras dure la postura, los aliados son inmunes a las penalizaciones; una penalización anulada cura al objetivo un 10 % de PS."
+ },
+ "dcd7607e26": {
+  "en": "%s (%s%% of attack)",
+  "es": "%s (%s%% del ataque)"
+ },
+ "dd6aa2b506": {
+  "en": "+%d Accuracy",
+  "es": "+%d de precisión"
+ },
+ "de7a7505cd": {
+  "en": "Position (mark)",
+  "es": "Posición (marca)"
+ },
+ "dea2e9b7d2": {
+  "en": "At the start of the battle, all allies gain +15 Majesty",
+  "es": "Al inicio del combate, todos los aliados obtienen +15 de majestad"
+ },
+ "ded919523f": {
+  "en": "Armor",
+  "es": "armadura"
+ },
  "e1da32773f": {
   "en": "Besides the gods' abilities, there are spells — Lena's abilities. They cost %s (the bar at the top) and are available at any moment in battle, but only one spell can be cast per round.",
   "es": "Además de las habilidades de los dioses, están los hechizos: las habilidades de Lena. Cuestan %s (la barra de arriba) y se pueden usar en cualquier momento del combate, pero solo se puede lanzar un hechizo por ronda."
+ },
+ "e3a4b96452": {
+  "en": "Oni's Rage: +5 Initiative and +15 Attack until the end of the battle.",
+  "es": "Furia del oni: +5 de iniciativa y +15 de ataque hasta el final del combate."
+ },
+ "e41d36ed3d": {
+  "en": "While the stance lasts, the attacker takes 50% of the damage dealt back and copies Shiva's debuffs.",
+  "es": "Mientras dure la postura, el atacante recibe de vuelta el 50 % del daño infligido y copia las penalizaciones de Shiva."
+ },
+ "e434b0dced": {
+  "en": "+30 Evasion to Loki for 1 turn, forward 1; each enemy gets -10 Luck for 2 turns; Loki gets +10 Luck for each enemy for 2 turns.",
+  "es": "+30 de evasión para Loki durante 1 turno, avanza 1; cada enemigo recibe -10 de suerte durante 2 turnos; Loki obtiene +10 de suerte por cada enemigo durante 2 turnos."
+ },
+ "e504a03c20": {
+  "en": "Next round, Cerberus acts three times but gains no Majesty for it.",
+  "es": "En la siguiente ronda, Cerbero actúa tres veces, pero no gana majestad por ello."
+ },
+ "e5a11956df": {
+  "en": "Oblivion: reduces Luck (crit) by 10% per stack level.",
+  "es": "Olvido: reduce la suerte (crítico) un 10 % por cada nivel acumulado."
+ },
+ "e6210b9d6d": {
+  "en": "+%d Armor",
+  "es": "+%d de armadura"
+ },
+ "e7729d67f7": {
+  "en": "Removes Accuracy penalties",
+  "es": "Quita las penalizaciones de precisión"
+ },
+ "e8c2526e4c": {
+  "en": "At the start of the round, Luck takes a random value from 0 to 30%",
+  "es": "Al inicio de la ronda, la suerte toma un valor aleatorio entre 0 y 30 %"
+ },
+ "e977ec1cb6": {
+  "en": "Saru: on a critical hit, all allied Saru get +7% Evasion for 1 turn.",
+  "es": "Saru: con un golpe crítico, todos los Saru aliados obtienen +7 % de evasión durante 1 turno."
+ },
+ "e98f92950d": {
+  "en": "Piercing (Armor is ignored)",
+  "es": "Perforación (se ignora la armadura)"
+ },
+ "e9a2821d6a": {
+  "en": "Evasion",
+  "es": "evasión"
+ },
+ "e9b8a12907": {
+  "en": "Debuffs from Samedi's party on enemies have a 50% chance to last 1 turn longer",
+  "es": "Las penalizaciones del grupo de Samedi a los enemigos tienen un 50 % de probabilidad de durar 1 turno más"
+ },
+ "e9ebf5ca75": {
+  "en": "All damage effects are doubled",
+  "es": "Todos los efectos de daño se duplican"
+ },
+ "eb045b7f2b": {
+  "en": "Death shield: the target won't die from the next fatal damage.",
+  "es": "Escudo de la muerte: el objetivo no morirá por el siguiente daño mortal."
+ },
+ "ec985dcb52": {
+  "en": "Cupid gets the penalty or bonus that the chosen location applies to him a second time.",
+  "es": "Cupido recibe por segunda vez la penalización o bonificación que le aplica el lugar elegido."
+ },
+ "edae28d0b8": {
+  "en": "Allies can't target him with abilities and marks",
+  "es": "Los aliados no pueden elegirlo como objetivo de habilidades ni de marcas"
  },
  "edb92acde8": {
   "en": "You can talk with the gods. The story may depend on it.",
   "es": "Puede hablar con los dioses. De ello puede depender el rumbo de la historia."
  },
+ "ee0a790a48": {
+  "en": "When triggered again, the effect refreshes instead of stacking anew.",
+  "es": "Al volver a activarse, el efecto se renueva en lugar de acumularse de nuevo."
+ },
+ "ee1fd75eda": {
+  "en": "At the end of its turn, +5 Attack and +3 Armor permanently",
+  "es": "Al final de su turno, +5 de ataque y +3 de armadura de forma permanente"
+ },
+ "ee42799326": {
+  "en": "Removes debuffs from all allies",
+  "es": "Quita las penalizaciones a todos los aliados"
+ },
+ "ee4e4da0f5": {
+  "en": "+5 Armor (2 turns) when an ally gets a buff",
+  "es": "+5 de armadura (2 turnos) cuando un aliado recibe una mejora"
+ },
+ "eff28c5ca8": {
+  "en": "Roots: the target can't move.",
+  "es": "Raíces: el objetivo no puede desplazarse."
+ },
+ "f0879e06a4": {
+  "en": "+30% damage against targets with more HP than itself",
+  "es": "+30 % de daño contra objetivos con más PS que él"
+ },
+ "f0ed7538be": {
+  "en": "Every time the titan is attacked, it gets +10 Attack for 2 turns. At the start of the next turn, deals 80% damage to targets in positions 1–2.",
+  "es": "Cada vez que atacan al titán, obtiene +10 de ataque durante 2 turnos. Al inicio del siguiente turno, inflige un 80 % de daño a los objetivos de las posiciones 1 y 2."
+ },
  "f127f2a1ee": {
   "en": "Got it",
   "es": "Entendido"
+ },
+ "f15a575bd7": {
+  "en": "+10 Evasion for each ally",
+  "es": "+10 de evasión por cada aliado"
+ },
+ "f18bbecfab": {
+  "en": "The first attack on the Griffin each round triggers counter-damage equal to the Griffin's Attack.",
+  "es": "El primer ataque contra el Grifo en cada ronda provoca un daño de respuesta igual al ataque del Grifo."
+ },
+ "f1b556d4fd": {
+  "en": "Pegasus's passive: Attack increased after an ally's buff.",
+  "es": "Pasiva de Pegaso: el ataque aumentó tras la mejora de un aliado."
+ },
+ "f25740b12c": {
+  "en": "Places a mark on position %d of the %s",
+  "es": "Coloca una marca en la posición %d de los %s"
+ },
+ "f25d9fff48": {
+  "en": "Fog of War (-20% damage to everyone)",
+  "es": "Niebla de guerra (-20 % de daño a todos)"
+ },
+ "f2c2e8c5b1": {
+  "en": "Quick as Lightning: after being attacked, gets +3 Evasion for 1 turn for each point of Initiative difference with the attacker.",
+  "es": "Rápido como el rayo: tras recibir un ataque, obtiene +3 de evasión durante 1 turno por cada punto de diferencia de iniciativa con el atacante."
+ },
+ "f2dd0d4d91": {
+  "en": "Draugr Raider: when hit, gets +5% Luck until the end of the battle.",
+  "es": "Draugr saqueador: al recibir un golpe, obtiene +5 % de suerte hasta el final del combate."
+ },
+ "f4475ee0eb": {
+  "en": "Might of the Sea: allies get Attack.",
+  "es": "Poder del mar: los aliados obtienen ataque."
+ },
+ "f45a636051": {
+  "en": "Knocks back %d",
+  "es": "Empuja %d hacia atrás"
  },
  "f4ba395d9d": {
   "en": "Islands",
   "es": "Islas"
  },
+ "f543e2a22e": {
+  "en": "While the stance lasts, each enemy that acts takes 60% of the centaur's damage.",
+  "es": "Mientras dure la postura, cada enemigo que actúe recibe un 60 % del daño del centauro."
+ },
+ "f58d7f2dad": {
+  "en": "If there are 15 Fantasy, spends 15 Fantasy and heals the chosen ally for 15% of their max HP.",
+  "es": "Si hay 15 de fantasía, gasta 15 y cura al aliado elegido un 15 % de sus PS máximos."
+ },
+ "f613a40d8a": {
+  "en": "Stun",
+  "es": "Aturdimiento"
+ },
+ "f61e988184": {
+  "en": "Arena (+20% damage from abilities)",
+  "es": "Arena (+20 % de daño de las habilidades)"
+ },
+ "f6578dbf91": {
+  "en": "All living units get +10 Attack and -10 Armor for 1 turn.",
+  "es": "Todas las unidades vivas obtienen +10 de ataque y -10 de armadura durante 1 turno."
+ },
+ "f67518969d": {
+  "en": "While the stance lasts, enemies don't receive buffs: instead of a buff, they take 15% damage and lose 10 Majesty.",
+  "es": "Mientras dure la postura, los enemigos no reciben mejoras: en lugar de una mejora, reciben un 15 % de daño y pierden 10 de majestad."
+ },
+ "f71c442881": {
+  "en": "description",
+  "es": "descripción"
+ },
+ "f78498f4cc": {
+  "en": "When an ally gets a buff, Pegasus gets +5 Attack permanently",
+  "es": "Cuando un aliado recibe una mejora, Pegaso obtiene +5 de ataque de forma permanente"
+ },
+ "f8686cd896": {
+  "en": "While the stance lasts, when the kikimora takes damage, she deals 20% of her damage to all enemies.",
+  "es": "Mientras dure la postura, cuando la kikímora recibe daño, inflige un 20 % de su daño a todos los enemigos."
+ },
+ "f8859cbafa": {
+  "en": "Unkillable: on entering the stance, gets +30 Armor and a provocation mark for 1 turn.",
+  "es": "Inmatable: al adoptar la postura, obtiene +30 de armadura y una marca de provocación durante 1 turno."
+ },
+ "f890d99d04": {
+  "en": "Heals 15% HP whenever any unit is stunned",
+  "es": "Se cura un 15 % de PS cada vez que se aturde a cualquier unidad"
+ },
+ "f8b41d5147": {
+  "en": "From the third round, the werewolf permanently gets +30 Evasion, +30 Luck and +30 damage.",
+  "es": "A partir de la tercera ronda, el hombre lobo obtiene de forma permanente +30 de evasión, +30 de suerte y +30 de daño."
+ },
+ "f93c700b01": {
+  "en": "Marsh (stacking debuff in the first position)",
+  "es": "Ciénaga (penalización acumulable en la primera posición)"
+ },
+ "f9df8a1836": {
+  "en": "Damage is dealt along a chain of targets: 150% to the first, 120% to the second, 90% to the third, and decreasing from there",
+  "es": "El daño se inflige en cadena: 150 % al primer objetivo, 120 % al segundo, 90 % al tercero y así, cada vez menos"
+ },
+ "faf550a5b0": {
+  "en": "Below 20% HP, dashes forward 2 and uses Self-Destruct",
+  "es": "Con menos del 20 % de PS, avanza 2 de golpe y usa «Autodetonación»"
+ },
+ "fb70914cea": {
+  "en": "Steps back 2 lines; all allies get +10 Evasion for 2 turns; the Desert's damage to enemies is doubled.",
+  "es": "Retrocede 2 líneas; todos los aliados obtienen +10 de evasión durante 2 turnos; el daño del Desierto a los enemigos se duplica."
+ },
+ "fc3ed48a7f": {
+  "en": "While the stance lasts, enemies don't receive buffs: instead of a buff, they take 80% damage.",
+  "es": "Mientras dure la postura, los enemigos no reciben mejoras: en lugar de una mejora, reciben un 80 % de daño."
+ },
+ "fc62da7445": {
+  "en": "Forward 2. While the stance lasts, when an enemy acts, Shiva deals 70% damage to it; a critical hit repeats the strike.",
+  "es": "Avanza 2. Mientras dure la postura, cuando un enemigo actúa, Shiva le inflige un 70 % de daño; un golpe crítico repite el golpe."
+ },
  "fd3adc566a": {
   "en": "Targets on lines: %s",
   "es": "Objetivos en las líneas: %s"
  },
+ "fd5f0bc903": {
+  "en": " (all allies)",
+  "es": " (todos los aliados)"
+ },
  "fdfc87454a": {
   "en": "Squad positions",
   "es": "Posiciones del escuadrón"
+ },
+ "fee51cc101": {
+  "en": "When an ally gets a buff, copies it onto itself",
+  "es": "Cuando un aliado recibe una mejora, la copia en sí misma"
  }
 }

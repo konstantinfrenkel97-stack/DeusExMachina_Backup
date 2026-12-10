@@ -191,7 +191,10 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 		# Флибустьер «Я знаю, что делаю» / Матрос с бомбой «Бомбардировка»: damage_modifier
 		# здесь используется только отложенным триггером стойки (2/4 удара в начале след. хода) —
 		# сам момент входа в стойку не должен наносить немедленный удар по цели.
-		if ability.stance_effect_type == "filibuster_double_hit" or ability.stance_effect_type == "bombardment_stance":
+		# Красный Они «Пламенный дождь» — то же самое: 0.3 — множитель 5 ударов в начале
+		# следующего хода; раньше вход в стойку бил по самому Они (цель «На себя»).
+		if ability.stance_effect_type == "filibuster_double_hit" or ability.stance_effect_type == "bombardment_stance" \
+				or ability.stance_effect_type == "oni_flaming_rain":
 			deals_damage = false
 		# Применять ли эффекты/дебаффы по цели: на союзника (или себя) — всегда;
 		# на врага — по проверке точности vs уклонения, даже если способность не наносит
@@ -301,7 +304,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				# ═══ OnMiss: способность «Подлая заточка» и аналогичные ═══
 				if "condition" in ability and ability.condition == "OnMiss":
 					_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, ability)
-					log_lines.append(Tr.t("  → [Промах] %s: срабатывает эффект %s.") % [attacker.unit_name, ability.condition_effect])
+					log_lines.append(Tr.t("  → [Промах] %s: %s.") % [attacker.unit_name, DataTables.describe_effect(ability.condition_effect, ability.condition_effect_value)])
 				# Сусаноо «Отражение»: контратакует и промахнувшихся по нему
 				if target.active_stance != null and target.active_stance.stance_effect_type == "susanoo_reflection" and target.current_hp > 0 and attacker.current_hp > 0:
 					var _refl_miss_result = CombatCalculator.calculate_fixed_damage(target, attacker, 0.4)
@@ -842,7 +845,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								break
 					else:
 						_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, ability)
-						log_lines.append(Tr.t("  → [Крит] %s: срабатывает условие %s.") % [attacker.unit_name, ability.condition_effect])
+						log_lines.append(Tr.t("  → [Крит] %s: %s.") % [attacker.unit_name, DataTables.describe_effect(ability.condition_effect, ability.condition_effect_value)])
 				
 				# ═══ Локация: Облака — после попадания по врагу (не богу) ═══
 				if CombatManager.selected_location_id == "clouds" and target.is_enemy and final_damage > 0 and target.current_hp > 0:

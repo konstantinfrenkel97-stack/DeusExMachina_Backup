@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Игривый трюк"
-description = "0,8 урона. Себя вперёд на 1. Цель теряет 50 точности на 1 ход."
+description = "Фея продвигается вперёд на 1. Цель теряет 50 точности на 1 ход."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Enemy"

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Обратно в строй"
-description = "Лечит союзника на 20% HP. Союзник продвигается вперёд на 1."
+description = "Союзник восстанавливает 20% максимального здоровья и продвигается вперёд на 1."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "mentor_back_in_formation"

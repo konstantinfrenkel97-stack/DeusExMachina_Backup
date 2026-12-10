@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Играться"
-description = "0,2 урона. Назад 2. Получает 15 уклонения на 2 хода и 20 удачи на 1 ход."
+description = "Обезьяна отходит назад на 2 и получает +15 уклонения на 2 хода и +20 удачи на 1 ход."
 damage_modifier = 0.2
 majesty_gain = 0
 target_type = "Enemy"

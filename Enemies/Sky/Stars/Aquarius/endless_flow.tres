@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Нескончаемый поток"
-description = "Наносит 40% урона; отталкивает цель назад на 1 позицию."
+description = "Бьёт цель и ещё 2 противников позади неё; каждый задетый отлетает назад на 1."
 damage_modifier = 0.4
 majesty_gain = 0
 extra_targets_count = 2

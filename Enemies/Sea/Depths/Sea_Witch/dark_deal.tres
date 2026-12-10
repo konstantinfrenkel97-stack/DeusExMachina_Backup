@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Мрачная сделка"
-description = "Противник получает +3 инициативы на 2 хода, но не может использовать ультимативную способность 1 ход."
+description = "Противник получает +3 инициативы на 2 хода, но 1 ход не может применять ультимативную способность."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "seawitch_dark_deal"

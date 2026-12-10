@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Стой, кто идёт!"
-description = ""
+description = "Все противники теряют 20 уклонения на 1 ход. Стражник встаёт в стойку до своего следующего хода."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Облако чернил"
-description = ""
+description = "Бьёт цель и противника позади неё; каждый задетый теряет 15 точности на 2 хода. Если у Кракена не осталось живых щупалец, он дополнительно получает 30 величия."
 damage_modifier = 0.3
 majesty_gain = 20
 ability_marker = "kraken_ink_cloud"

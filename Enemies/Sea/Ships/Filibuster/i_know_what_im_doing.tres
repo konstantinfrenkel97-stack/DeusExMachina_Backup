@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ik")
 name = "Я знаю, что делаю"
-description = "Наносит 80% урона."
+description = "Стойка до следующего хода флибустьера. В начале этого хода он делает 2 выстрела по случайным противникам; выстрелы не промахиваются."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Self"

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Ущипнуть"
-description = "0.6 урона. Цель отталкивается назад на 1."
+description = "Цель отлетает назад на 1."
 damage_modifier = 0.6
 majesty_gain = 0
 ability_marker = "crab_pinch"

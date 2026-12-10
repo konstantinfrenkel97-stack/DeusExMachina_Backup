@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Горячее сердце"
-description = ""
+description = "Стойка до следующего хода кабана. В начале этого хода он восстанавливает 10% максимального здоровья, а ответный урон его пассивки до конца боя растёт на 5%."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "lava_boar_warm_heart"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Невинное касание"
-description = ""
+description = "Дева снимает с себя все баффы и получает +10 атаки на 1 ход за каждый снятый."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "virgo_innocent_touch"

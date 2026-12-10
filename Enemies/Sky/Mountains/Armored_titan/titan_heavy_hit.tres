@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Тяжелый удар"
-description = "Наносит 100% урона плюс дополнительный урон, равный проценту брони атакующего."
+description = "Урон увеличивается на столько процентов атаки, сколько у титана брони."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "titan_heavy_hit"

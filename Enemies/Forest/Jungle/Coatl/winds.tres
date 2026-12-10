@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Ветра судьбы"
-description = "Вперёд 1. Получает метку невинности на 3 хода."
+description = "Коатль продвигается вперёд на 1 и получает метку невинности на 3 хода: атака по нему может уйти в случайного его союзника."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Болотная грязь"
-description = "Кикимора швыряет грязь во всех противников. Все теряют 10 уклонения."
+description = "Каждый задетый противник теряет 10 уклонения на 2 хода."
 damage_modifier = 0.3
 majesty_gain = 0
 target_type = "All_Enemies"

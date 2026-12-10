@@ -7,9 +7,33 @@
   "en": "Main menu",
   "es": "Menú principal"
  },
+ "3978f83185": {
+  "en": "Danger",
+  "es": "Peligro"
+ },
+ "4af2530fc3": {
+  "en": "Left",
+  "es": "Izquierda"
+ },
+ "5695330ffb": {
+  "en": "Auto",
+  "es": "Auto"
+ },
+ "600c48eb0b": {
+  "en": "Right",
+  "es": "Derecha"
+ },
  "67ade741ae": {
   "en": "Log",
   "es": "Registro"
+ },
+ "794e06ab14": {
+  "en": "Option",
+  "es": "Opción"
+ },
+ "a97d07b28b": {
+  "en": "No change",
+  "es": "Sin cambios"
  },
  "d5a4497b5d": {
   "en": "Line log",

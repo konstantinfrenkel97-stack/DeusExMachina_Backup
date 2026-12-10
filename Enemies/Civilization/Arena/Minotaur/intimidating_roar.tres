@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Устрашающий рёв"
-description = "Союзники: +10 урона на 3 хода. Враги: -10 урона на 3 хода."
+description = "Все союзники минотавра получают +10 атаки на 3 хода, а все противники теряют 10 атаки на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "minotaur_intimidating_roar"

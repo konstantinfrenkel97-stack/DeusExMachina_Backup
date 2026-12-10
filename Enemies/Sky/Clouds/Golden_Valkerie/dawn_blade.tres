@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Клинок рассвета"
-description = "0,8 урона. Цель +1."
+description = "Бьёт цель и противника позади неё."
 damage_modifier = 0.8
 majesty_gain = 0
 target_type = "Enemy"

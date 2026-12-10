@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_eswp2")
 name = "Ковать железо"
-description = ""
+description = "Стойка до следующего хода кузнеца. В начале этого хода он получает жетон ковки. Каждый жетон удваивает бонус «Улучшить снаряжение»; жетоны не расходуются."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

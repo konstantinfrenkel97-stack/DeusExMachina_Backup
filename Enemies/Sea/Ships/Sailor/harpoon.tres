@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_hp")
 name = "Гарпун"
-description = "Наносит 60% урона; притягивает цель вперёд на 2 позиции; продвигается вперёд на 1 позицию; накладывает периодический урон 30 на 2 хода."
+description = "Цель притягивается вперёд на 2 и получает периодический урон 30 на 2 хода. Матрос продвигается вперёд на 1."
 damage_modifier = 0.6
 majesty_gain = 0
 effect_types = Array[String](["pull_forward", "self_push_forward", "periodic_damage"])

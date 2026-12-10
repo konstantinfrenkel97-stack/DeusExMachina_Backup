@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Прилив"
-description = "Все союзники: +8 атаки и +3 инициативы на 3 хода."
+description = "Все союзники шамана получают +8 атаки и +3 инициативы на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "All_Allies"

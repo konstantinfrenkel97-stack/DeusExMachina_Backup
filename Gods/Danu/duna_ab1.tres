@@ -6,7 +6,7 @@
 script = ExtResource("1_ab")
 icon_path = "uid://cy884a2kf8y76"
 name = "Поглощение жизни"
-description = "Союзник с наименьшим здоровьем восстанавливает 50% от нанесённого урона"
+description = "Союзник с наименьшим здоровьем восстанавливает 50% нанесённого урона."
 majesty_gain = 15
 usable_from_positions = Array[bool]([false, true, true, true])
 ability_marker = "duna_life_steal"

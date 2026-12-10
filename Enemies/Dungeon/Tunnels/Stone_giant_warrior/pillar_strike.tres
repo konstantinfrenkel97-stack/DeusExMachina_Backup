@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_gimt4")
 name = "Удар колонной"
-description = "Наносит 200% урона; цель теряет 30 точности на 2 хода."
+description = "Цель теряет 30 точности на 2 хода."
 damage_modifier = 2.0
 majesty_gain = 0
 effect_types = Array[String](["enemy_debuff_accuracy"])

@@ -6,7 +6,7 @@
 majesty_gain = 0
 script = ExtResource("1_ab")
 name = "Жестокость"
-description = ""
+description = "Все бойцы на поле — и союзники, и противники — получают +10 атаки и теряют 10 брони на 1 ход."
 damage_modifier = 0.0
 target_type = "Self"
 usable_from_positions = Array[bool]([true, true, true, true])

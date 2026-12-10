@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Преподать урок"
-description = "Союзник: +20% крита и +10 урона на 3 хода."
+description = "Союзник получает +20 удачи и +10 атаки на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "mentor_teach_lesson"

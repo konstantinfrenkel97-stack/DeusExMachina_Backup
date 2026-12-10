@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Нисхождение с небес"
-description = ""
+description = "Урон увеличивается на 10% за каждый бафф на цели, затем удар снимает с неё все баффы."
 damage_modifier = 0.8
 majesty_gain = 0
 effect_types = Array[String](["dispel_buffs"])

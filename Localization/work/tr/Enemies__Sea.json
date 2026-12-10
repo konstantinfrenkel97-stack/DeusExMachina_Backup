@@ -1,4 +1,8 @@
 {
+ "0253d0c130": {
+  "en": "The cannon gets +50 Accuracy for 2 turns.",
+  "es": "El cañón obtiene +50 de precisión durante 2 turnos."
+ },
  "051c6553c2": {
   "en": "Spear Strike",
   "es": "Golpe de lanza"
@@ -6,6 +10,10 @@
  "066036745e": {
   "en": "Steal",
   "es": "Robar"
+ },
+ "09a2db719f": {
+  "en": "Each enemy hit loses 20 Luck and 20 Evasion for 2 turns.",
+  "es": "Cada enemigo alcanzado pierde 20 de suerte y 20 de evasión durante 2 turnos."
  },
  "0a076d8f6e": {
   "en": "Triton",
@@ -23,9 +31,21 @@
   "en": "Pistol",
   "es": "Pistola"
  },
+ "14b7f6e726": {
+  "en": "All enemies lose 8 Attack and 8 Evasion for 3 turns.",
+  "es": "Todos los enemigos pierden 8 de ataque y 8 de evasión durante 3 turnos."
+ },
  "16c255b81d": {
   "en": "Wrath of the Ocean",
   "es": "Ira del océano"
+ },
+ "1aa3c824a8": {
+  "en": "Stance until the qilin's next turn. While it lasts, after each attack on it, it gets +3 Evasion for 1 turn for each point of Initiative difference with the attacker. At the start of its next turn, the qilin gets +1 Initiative until the end of the battle.",
+  "es": "Postura hasta el siguiente turno del qilin. Mientras dure, tras cada ataque contra él obtiene +3 de evasión durante 1 turno por cada punto de diferencia de iniciativa con el atacante. Al inicio de su siguiente turno, el qilin obtiene +1 de iniciativa hasta el final del combate."
+ },
+ "1b9b1f31a8": {
+  "en": "After a hit, all the damage over time on the target triggers once more right away; its duration doesn't decrease.",
+  "es": "Tras acertar, todo el daño periódico del objetivo se activa una vez más al instante; su duración no disminuye."
  },
  "1c9624dc38": {
   "en": "Curse of the Deep",
@@ -35,9 +55,25 @@
   "en": "To the Bottom",
   "es": "Al fondo"
  },
+ "1f9e840010": {
+  "en": "The qilin gets +10 Luck for 3 turns.",
+  "es": "El qilin obtiene +10 de suerte durante 3 turnos."
+ },
  "1fe2c03a50": {
   "en": "Self-Destruct",
   "es": "Autodetonación"
+ },
+ "240f5b846b": {
+  "en": "The enemy gets +3 Initiative for 2 turns but can't use their ultimate for 1 turn.",
+  "es": "El enemigo obtiene +3 de iniciativa durante 2 turnos, pero no puede usar su habilidad definitiva durante 1 turno."
+ },
+ "24316fdb1b": {
+  "en": "The target loses 3 Initiative for 2 turns. If the target's total Initiative penalty reaches -5, it is stunned for 1 turn.",
+  "es": "El objetivo pierde 3 de iniciativa durante 2 turnos. Si su penalización total de iniciativa llega a -5, queda aturdido durante 1 turno."
+ },
+ "34e6767398": {
+  "en": "The crab gets +5 to a random stat until the end of the battle.",
+  "es": "El cangrejo obtiene +5 a un atributo al azar hasta el final del combate."
  },
  "3665d409b7": {
   "en": "Hook Strike",
@@ -47,6 +83,10 @@
   "en": "Collector Crab",
   "es": "Cangrejo coleccionista"
  },
+ "3cdf0a4203": {
+  "en": "The cannon rolls back 2 and gets +20 Armor for 2 turns.",
+  "es": "El cañón retrocede 2 y obtiene +20 de armadura durante 2 turnos."
+ },
  "3d7e4a6deb": {
   "en": "Angry Waves",
   "es": "Olas furiosas"
@@ -54,6 +94,10 @@
  "3dafb94414": {
   "en": "Drunken Shot",
   "es": "Disparo borracho"
+ },
+ "406dc8a2a4": {
+  "en": "If the target has damage over time on it, the strike removes it and the Nanaue restores 30% of its max health.",
+  "es": "Si el objetivo tiene daño periódico, el golpe se lo quita y el Nanaue recupera el 30 % de su salud máxima."
  },
  "41123dd160": {
   "en": "Catch in a Net",
@@ -67,17 +111,45 @@
   "en": "Running Start",
   "es": "Carrerilla"
  },
+ "4624c53001": {
+  "en": "Breaks the target's stance. The target is knocked back 1.",
+  "es": "Rompe la postura del objetivo. El objetivo sale despedido 1 hacia atrás."
+ },
  "470702c71d": {
   "en": "Hot Heart",
   "es": "Corazón ardiente"
+ },
+ "492ce3f8db": {
+  "en": "The captain loses 10 Accuracy but gets +15 Luck for 1 turn.",
+  "es": "El capitán pierde 10 de precisión, pero obtiene +15 de suerte durante 1 turno."
+ },
+ "505000112a": {
+  "en": "Places a parrot mark on the target's position for 5 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:40} damage.",
+  "es": "Coloca una marca de loro en la posición del objetivo durante 5 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe un daño de {atk:40}."
  },
  "57b30ba4b8": {
   "en": "Kappa Warrior",
   "es": "Kappa guerrero"
  },
+ "5899169843": {
+  "en": "The triton advances 2 and gets +4 Initiative for 1 turn.",
+  "es": "El tritón avanza 2 y obtiene +4 de iniciativa durante 1 turno."
+ },
+ "591cff87a6": {
+  "en": "Removes Accuracy penalties from allies. All of the captain's allies get +15 Accuracy for 1 turn.",
+  "es": "Quita a los aliados las penalizaciones de precisión. Todos los aliados del capitán obtienen +15 de precisión durante 1 turno."
+ },
+ "5aaa05173a": {
+  "en": "The ally advances 1 and gets regeneration of 5% health for 3 turns.",
+  "es": "El aliado avanza 1 y obtiene una regeneración del 5 % de salud durante 3 turnos."
+ },
  "5be78e1ccd": {
   "en": "High Tide",
   "es": "Marea alta"
+ },
+ "5d1ad8c3b3": {
+  "en": "The target takes 15 damage over time until the end of the battle.",
+  "es": "El objetivo recibe un daño periódico de 15 hasta el final del combate."
  },
  "5d441010e9": {
   "en": "Quick as Lightning",
@@ -87,9 +159,21 @@
   "en": "Cannon",
   "es": "Cañón"
  },
+ "620b8a6bd9": {
+  "en": "The target is knocked back 3.",
+  "es": "El objetivo sale despedido 3 hacia atrás."
+ },
  "626b26dc4a": {
   "en": "Bomb Sailor",
   "es": "Marinero con bomba"
+ },
+ "63c6e2c23c": {
+  "en": "The kappa advances 1 and loses 2 Initiative for 2 turns.",
+  "es": "El kappa avanza 1 y pierde 2 de iniciativa durante 2 turnos."
+ },
+ "678c285de5": {
+  "en": "The sailor advances 2 and gets +30 Accuracy for 3 turns.",
+  "es": "El marinero avanza 2 y obtiene +30 de precisión durante 3 turnos."
  },
  "6970cbac54": {
   "en": "Ebb Tide",
@@ -103,6 +187,14 @@
   "en": "Unhurried Movement",
   "es": "Movimiento pausado"
  },
+ "6ca30c9876": {
+  "en": "On a hit, the target takes {atk:50} damage over time for 2 turns.",
+  "es": "Si acierta, el objetivo recibe un daño periódico de {atk:50} durante 2 turnos."
+ },
+ "6fa1d0f832": {
+  "en": "The eel advances 1. On a hit, it latches onto the target: at the start of the eel's next turn, the target takes another {atk:100} damage.",
+  "es": "La anguila avanza 1. Si acierta, se aferra al objetivo: al inicio del siguiente turno de la anguila, el objetivo recibe otro daño de {atk:100}."
+ },
  "7122eb537d": {
   "en": "Captain",
   "es": "Capitán"
@@ -111,9 +203,17 @@
   "en": "Pinch",
   "es": "Pellizcar"
  },
+ "74492f47d2": {
+  "en": "The target is pulled forward 2 and takes 30 damage over time for 2 turns. The sailor advances 1.",
+  "es": "El objetivo es atraído 2 hacia delante y recibe un daño periódico de 30 durante 2 turnos. El marinero avanza 1."
+ },
  "749cc4f139": {
   "en": "Seek Treasure",
   "es": "Buscar tesoros"
+ },
+ "74ffb6fb65": {
+  "en": "The triton gets +20 Armor and +20 Attack for 3 turns.",
+  "es": "El tritón obtiene +20 de armadura y +20 de ataque durante 3 turnos."
  },
  "78cd32d684": {
   "en": "Take Aim",
@@ -123,6 +223,10 @@
   "en": "Qilin",
   "es": "Qilin"
  },
+ "7f9b2fa112": {
+  "en": "All of the shaman's allies get +8 Attack and +3 Initiative for 3 turns.",
+  "es": "Todos los aliados del chamán obtienen +8 de ataque y +3 de iniciativa durante 3 turnos."
+ },
  "8154cd1aa3": {
   "en": "Sea Cavalry",
   "es": "Caballería marina"
@@ -131,9 +235,21 @@
   "en": "Grim Bargain",
   "es": "Trato siniestro"
  },
+ "8507940751": {
+  "en": "The boar advances 2 and the target is knocked back 2. The boar gets +15 Luck for 3 turns.",
+  "es": "El jabalí avanza 2 y el objetivo sale despedido 2 hacia atrás. El jabalí obtiene +15 de suerte durante 3 turnos."
+ },
+ "8a0a7a84a9": {
+  "en": "The target is pulled forward 1 and loses 15 Accuracy for 2 turns.",
+  "es": "El objetivo es atraído 1 hacia delante y pierde 15 de precisión durante 2 turnos."
+ },
  "8c9cee9f8d": {
   "en": "Sailor",
   "es": "Marinero"
+ },
+ "8cec6afe88": {
+  "en": "Stance until the boar's next turn. At the start of that turn, it restores 10% of its max health, and the counter-damage of its passive grows by 5% until the end of the battle.",
+  "es": "Postura hasta el siguiente turno del jabalí. Al inicio de ese turno, recupera el 10 % de su salud máxima y el daño de respuesta de su pasiva aumenta un 5 % hasta el final del combate."
  },
  "8cf6c3a5d4": {
   "en": "Descent from the Heavens",
@@ -151,6 +267,14 @@
   "en": "Toss on Tusks",
   "es": "Ensartar con los colmillos"
  },
+ "93ae38f664": {
+  "en": "The buccaneer advances 1 and gets +15 Luck for 2 turns.",
+  "es": "El filibustero avanza 1 y obtiene +15 de suerte durante 2 turnos."
+ },
+ "975fd0de63": {
+  "en": "Takes all buffs from the target and moves them to the crab with the same duration.",
+  "es": "Le quita al objetivo todas las mejoras y se las pasa al cangrejo con la misma duración."
+ },
  "97a7c92d21": {
   "en": "Merman Warrior",
   "es": "Tritón guerrero"
@@ -159,9 +283,21 @@
   "en": "Medusa",
   "es": "Medusa"
  },
+ "9d0a94ce3c": {
+  "en": "Damage increases by 10% for each buff on the target, then the strike removes all its buffs.",
+  "es": "El daño aumenta un 10 % por cada mejora del objetivo, y después el golpe le quita todas las mejoras."
+ },
  "9e1a9e553f": {
   "en": "Snake Bite",
   "es": "Mordedura de serpiente"
+ },
+ "a464ee3b65": {
+  "en": "The sailor blows himself up: all enemies take true damage, and he loses all his health.",
+  "es": "El marinero se hace estallar: todos los enemigos reciben daño puro y él pierde toda su salud."
+ },
+ "a49215126b": {
+  "en": "Damage increases by {atk:50} for each debuff on the target.",
+  "es": "El daño aumenta en {atk:50} por cada penalización del objetivo."
  },
  "ab3e67b872": {
   "en": "Trident Thrust",
@@ -175,13 +311,33 @@
   "en": "Siren",
   "es": "Sirena"
  },
+ "ae64532ddd": {
+  "en": "Stance until the buccaneer's next turn. At the start of that turn, he fires 2 shots at random enemies; the shots never miss.",
+  "es": "Postura hasta el siguiente turno del filibustero. Al inicio de ese turno, dispara 2 veces a enemigos al azar; los disparos no fallan."
+ },
+ "afc28e6991": {
+  "en": "On a miss, the sailor gets +15 Evasion for 2 turns.",
+  "es": "Si falla, el marinero obtiene +15 de evasión durante 2 turnos."
+ },
  "b11656e838": {
   "en": "Only Forward",
   "es": "Solo hacia delante"
  },
+ "b4b44becf7": {
+  "en": "The merman advances 1.",
+  "es": "El tritón avanza 1."
+ },
+ "b580f42329": {
+  "en": "The target moves forward 1 and loses 30 Evasion for 2 turns.",
+  "es": "El objetivo avanza 1 y pierde 30 de evasión durante 2 turnos."
+ },
  "b5b3933e10": {
   "en": "Throw Grenade",
   "es": "Lanzar granada"
+ },
+ "b72d9da9fb": {
+  "en": "Stance until the mermaid's next turn. At the start of that turn, all her allies get +20 Attack for 1 turn.",
+  "es": "Postura hasta el siguiente turno de la sirena. Al inicio de ese turno, todos sus aliados obtienen +20 de ataque durante 1 turno."
  },
  "b732e8ee49": {
   "en": "Sea Swagger",
@@ -191,6 +347,10 @@
   "en": "Double Bite",
   "es": "Doble mordisco"
  },
+ "b7d99e32aa": {
+  "en": "On a hit, the target takes {atk:30} damage over time for 5 turns. A mark stays on its position for 2 turns: anyone who ends up on it takes the same damage over time.",
+  "es": "Si acierta, el objetivo recibe un daño periódico de {atk:30} durante 5 turnos. En su posición queda una marca durante 2 turnos: quien acabe en ella recibe el mismo daño periódico."
+ },
  "bf6890a6bd": {
   "en": "Might of the Sea",
   "es": "Poder del mar"
@@ -198,6 +358,10 @@
  "bfae087073": {
   "en": "Cursed Gaze",
   "es": "Mirada maldita"
+ },
+ "c0254516be": {
+  "en": "The target is pulled forward 2 and loses 20 Accuracy for 3 turns.",
+  "es": "El objetivo es atraído 2 hacia delante y pierde 20 de precisión durante 3 turnos."
  },
  "c05fcf96eb": {
   "en": "Bombardment",
@@ -214,6 +378,10 @@
  "cca01a4f3b": {
   "en": "Sea Witch",
   "es": "Bruja del mar"
+ },
+ "cca92dad41": {
+  "en": "Stance until the sailor's next turn. At the start of that turn, he throws 4 bombs at random enemies.",
+  "es": "Postura hasta el siguiente turno del marinero. Al inicio de ese turno, lanza 4 bombas a enemigos al azar."
  },
  "cddc02ab82": {
   "en": "Riding the Wave",
@@ -239,6 +407,10 @@
   "en": "Devour",
   "es": "Devorar"
  },
+ "daf20e8284": {
+  "en": "The target takes 30 damage over time for 4 turns.",
+  "es": "El objetivo recibe un daño periódico de 30 durante 4 turnos."
+ },
  "db0df519bd": {
   "en": "Motivation",
   "es": "Motivación"
@@ -247,13 +419,25 @@
   "en": "Tender Call",
   "es": "Llamada tierna"
  },
+ "e56ba76e99": {
+  "en": "The Nanaue advances 2 and gets +30 Accuracy and +30 Luck for 1 turn.",
+  "es": "El Nanaue avanza 2 y obtiene +30 de precisión y +30 de suerte durante 1 turno."
+ },
  "e70b26bd58": {
   "en": "Nanaue",
   "es": "Nanaue"
  },
+ "eca562a6d2": {
+  "en": "The enemies' order is reversed: 1 and 4, 2 and 3 swap places. For location effects, this counts as four moves.",
+  "es": "El orden de los enemigos se invierte: se intercambian el 1 con el 4 y el 2 con el 3. Para los efectos del lugar, cuenta como cuatro desplazamientos."
+ },
  "ed42a47231": {
   "en": "Buccaneer",
   "es": "Filibustero"
+ },
+ "edb6004a7f": {
+  "en": "The target moves forward 1. On a hit, breaks the target's stance, or stuns it for 1 turn if it had no stance.",
+  "es": "El objetivo avanza 1. Si acierta, rompe su postura y, si no tenía postura, lo aturde durante 1 turno."
  },
  "ee6bb715d2": {
   "en": "Rend Flesh",
@@ -263,6 +447,10 @@
   "en": "Gentle Song",
   "es": "Canción dulce"
  },
+ "f6e5727229": {
+  "en": "Breaks the target's stance. On a critical hit, the target is stunned for 1 turn.",
+  "es": "Rompe la postura del objetivo. Con un golpe crítico, el objetivo queda aturdido durante 1 turno."
+ },
  "f75124fc94": {
   "en": "Qilin Bite",
   "es": "Mordisco de qilin"
@@ -270,6 +458,10 @@
  "f7f860e5e1": {
   "en": "Harpoon",
   "es": "Arpón"
+ },
+ "fac7c82e67": {
+  "en": "Hits the target and 2 more enemies behind it; each one hit is knocked back 1.",
+  "es": "Golpea al objetivo y a 2 enemigos más que tenga detrás; cada alcanzado sale despedido 1 hacia atrás."
  },
  "fba415b01a": {
   "en": "Mermaid Sorceress",

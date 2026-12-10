@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Вниз"
-description = "Утопленница тащит цель на дно. Продлевает эффект локации на 1 ход."
+description = "Когда цель уйдёт с позиции 1, эффект Топи продержится на ней ещё 1 ход."
 damage_modifier = 1.0
 majesty_gain = 0
 target_type = "Enemy"

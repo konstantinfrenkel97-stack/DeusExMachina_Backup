@@ -7,7 +7,7 @@
 script = ExtResource("1_ab")
 icon_path = "uid://bwnx7gqb35pta"
 name = "Защита из корней"
-description = "Союзник получает 20% брони. Атакующие получают 40% урона в ответ"
+description = "Союзник получает +20 брони на 3 хода. Пока эффект действует, каждый, кто наносит ему урон, получает 40% этого урона в ответ."
 damage_modifier = 0.0
 majesty_gain = 15
 target_type = "Ally"

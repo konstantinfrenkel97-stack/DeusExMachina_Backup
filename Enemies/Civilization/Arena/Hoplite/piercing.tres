@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Пронзание"
-description = "0.8 урона. -10 брони на 3 хода."
+description = "Цель теряет 10 брони на 3 хода."
 damage_modifier = 0.8
 majesty_gain = 0
 ability_marker = "hoplite_piercing"

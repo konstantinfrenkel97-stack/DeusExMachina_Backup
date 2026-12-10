@@ -67,7 +67,7 @@ func _run():
 	scn._targeting.on_ability_clicked(0)
 	scn._targeting.on_unit_selected(enemy)
 	await RealTimeWait.wait(self, 3.0)
-	var lightning := log.slice(log_before).filter(func(t): return t.contains("[Hammer_of_lightning]"))
+	var lightning := log.slice(log_before).filter(func(t): return t.contains("[Молот молний]"))
 	print("EXTRA ACTION log: ", log.slice(log_before, log_before + 8))
 	if lightning.is_empty(): _f("Молот молний не сработал на доп. ходу")
 	if scn.state.active_unit == thor and scn.waiting_for_player: _f("после доп. действия ход Тора не закончился")

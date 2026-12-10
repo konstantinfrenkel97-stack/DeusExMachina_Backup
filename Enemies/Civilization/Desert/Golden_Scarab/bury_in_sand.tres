@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Зарыться в песок"
-description = ""
+description = "Стойка до следующего хода скарабея. В начале этого хода он получает +40 уклонения на 1 ход, а случайный противник получает урон {atk:40} и теряет 15 точности на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

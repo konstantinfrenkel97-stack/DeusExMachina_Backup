@@ -529,7 +529,7 @@ func _build_effect_icon_entries() -> Array[Dictionary]:
 			grouped[category] = []
 		grouped[category].append(_format_effect_tooltip_line(effect))
 	if data.active_stance != null:
-		grouped["stance"] = [_StatIcons.format_text(_format_stance_tooltip_line(data.active_stance))]
+		grouped["stance"] = [_StatIcons.format_text(_format_stance_tooltip_line(data.active_stance, data.damage))]
 	if data.special_effect_type == "satyr_redirect":
 		if not grouped.has("innocence_mark"):
 			grouped["innocence_mark"] = []
@@ -619,17 +619,15 @@ func _stat_icon_key(stat: String) -> String:
 		"hp", "max_hp": return "health"
 	return ""
 
-func _format_stance_tooltip_line(stance: AbilityResource) -> String:
+func _format_stance_tooltip_line(stance: AbilityResource, attack: int = -1) -> String:
 	var details := Tr.t("Стойка: %s") % Tr.t(stance.name)
-	if stance.stance_effect_type != "":
-		var description := DataTables.get_stance_effect_description(stance.stance_effect_type)
-		# Пусто в общей таблице — не редкость (часть способностей полностью описывает
-		# себя в собственном description, без дублирующего автотекста). Тогда просто
-		# показываем этот собственный текст способности вместо служебного stance_effect_type.
-		if description == "":
-			description = stance.get_display_description().strip_edges()
-		if description != "":
-			details += "\n%s" % description
+	# Собственное описание способности — выверенный текст с числами; общая таблица
+	# стоек — только запасной вариант для способностей без описания.
+	var description := stance.get_display_description().strip_edges()
+	if DataTables.is_placeholder_description(description) and stance.stance_effect_type != "":
+		description = DataTables.get_stance_effect_description(stance.stance_effect_type)
+	if description != "":
+		details += "\n%s" % AbilityTooltip.expand_tokens(description, attack)
 	if stance.stance_duration_type != "":
 		details += Tr.t("\nДлительность: %s") % _stance_duration_text(stance.stance_duration_type)
 	return details
@@ -689,7 +687,7 @@ func _stance_duration_text(duration_type: String) -> String:
 	match duration_type:
 		"UntilNextTurn": return Tr.t("до следующего хода")
 		"UntilBattleEnd": return Tr.t("до конца боя")
-		"UntilStanceBroken": return Tr.t("пока стойка не сбита")
+		"UntilStanceBroken", "UntilBroken": return Tr.t("пока стойка не сбита")
 		_: return duration_type
 
 func _effect_stat_title(stat: String) -> String:

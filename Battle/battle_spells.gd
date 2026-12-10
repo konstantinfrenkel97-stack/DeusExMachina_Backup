@@ -325,14 +325,14 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 					var hp_before_g = target.current_hp
 					target.take_damage(15)
 					_scene.events.add_log(Tr.t("  → [Сад] +15 чистого урона при дебаффе. HP: %d → %d") % [hp_before_g, target.current_hp])
-				_scene.events.add_log(Tr.t("⚡ %s: %s: -%d к %s на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, val, stat, spell_debuff_duration])
+				_scene.events.add_log(Tr.t("⚡ %s: %s: -%d к %s на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, val, DataTables._effect_stat_name(stat), spell_debuff_duration])
 			elif effect.contains("buff"):
 				if _scene.effects.block_buff_for_hopeless_stance(target):
 					return
 				var spell_buff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, false)
 				target.apply_stat_change(stat, val)
 				target.active_effects.append({"stat": stat, "value": val, "duration": spell_buff_duration, "source_ability": spell.spell_name})
-				_scene.events.add_log(Tr.t("⚡ %s: %s: +%d к %s на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, val, stat, spell_buff_duration])
+				_scene.events.add_log(Tr.t("⚡ %s: %s: +%d к %s на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, val, DataTables._effect_stat_name(stat), spell_buff_duration])
 				_scene.effects.check_pegasus_ally_buff(target)
 	
 	# Матрос: пассивка sailor_rum_heal — восстанавливает 10% HP при получении заклинания «Ром»

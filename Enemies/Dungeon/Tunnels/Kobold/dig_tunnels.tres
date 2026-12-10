@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_osg44")
 name = "Прокопать тоннель"
-description = "Все союзники получают +4 инициативы на 1 ход; все союзники получают +20 удачи на 1 ход."
+description = "Все союзники кобольда получают +4 инициативы и +20 удачи на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "All_Allies"

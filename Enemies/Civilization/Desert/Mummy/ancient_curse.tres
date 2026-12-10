@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Древнее проклятие"
-description = "Проклинает цель: -2 к урону и -2 к броне до конца боя."
+description = "Цель до конца боя теряет 2 атаки и 2 брони. Её позиция остаётся проклятой до конца боя: каждый, кто на ней окажется, тоже получает это проклятие."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "mummy_ancient_curse"

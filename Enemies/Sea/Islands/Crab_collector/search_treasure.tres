@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Искать сокровища"
-description = "Получает +5 к случайной характеристике до конца боя."
+description = "Краб до конца боя получает +5 к случайной характеристике."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "crab_search_treasure"

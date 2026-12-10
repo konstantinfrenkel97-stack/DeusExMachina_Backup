@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Украсть"
-description = "0.4 урона. Снимает с цели все баффы и переносит их на себя (без изменения длительности)."
+description = "Забирает с цели все баффы и переносит их на краба с той же длительностью."
 damage_modifier = 0.4
 majesty_gain = 0
 ability_marker = "crab_steal"

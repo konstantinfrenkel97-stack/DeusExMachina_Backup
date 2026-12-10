@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Метать перья"
-description = "Марка на врага. Висит 2 хода, наносит цели 0,7 урона."
+description = "Ставит метку перьев на позицию цели на 2 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:70}."
 damage_modifier = 0.0
 majesty_gain = 0
 ability_marker = "bird_feather_mark"

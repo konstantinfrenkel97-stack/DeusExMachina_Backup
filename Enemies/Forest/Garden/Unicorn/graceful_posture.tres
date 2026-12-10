@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Грациозная осанка"
-description = ""
+description = "Стойка, пока её не прервут. Пока стойка активна, единорог получает +20 брони и +20 уклонения."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

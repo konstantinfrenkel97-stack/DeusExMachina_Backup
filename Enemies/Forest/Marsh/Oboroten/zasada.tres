@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Засада"
-description = ""
+description = "Стойка до следующего хода оборотня. Первый противник, начавший свой ход, пока стойка активна, получает урон {atk:150}; после этого стойка заканчивается."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

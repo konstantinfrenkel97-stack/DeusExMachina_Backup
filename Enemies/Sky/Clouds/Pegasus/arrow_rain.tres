@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Дождь стрел"
-description = "Наносит 0,8 урона всем врагам."
+description = "Пегас отходит назад на 1 и встаёт в стойку до своего следующего хода. В начале этого хода все противники получают урон {atk:80}."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_yaow6")
 name = "Калечащий удар"
-description = "Наносит 80% урона; цель теряет 3 инициативы на 2 хода."
+description = "Цель теряет 3 инициативы на 2 хода."
 damage_modifier = 0.8
 majesty_gain = 0
 effect_types = Array[String](["enemy_debuff_initiative"])

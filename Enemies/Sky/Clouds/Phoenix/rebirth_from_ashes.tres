@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Возрождение из пепла"
-description = "На себя. Восстанавливает 20% здоровья и получает +15 удачи на 2 хода."
+description = "Феникс восстанавливает 20% максимального здоровья и получает +15 удачи на 2 хода."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

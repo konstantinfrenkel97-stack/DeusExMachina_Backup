@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Ярость океана"
-description = ""
+description = "За каждое живое щупальце случайный противник получает урон {atk:150}. Если живых щупалец нет, этот урон получает сам Кракен."
 damage_modifier = 0.0
 majesty_gain = 0
 majesty_cost = 100

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Наступление ада"
-description = "0,7 урона. Вперёд 1. Цель +1 (позади)."
+description = "Кошмар продвигается вперёд на 1 и бьёт цель и противника позади неё."
 damage_modifier = 0.7
 majesty_gain = 0
 target_type = "Enemy"

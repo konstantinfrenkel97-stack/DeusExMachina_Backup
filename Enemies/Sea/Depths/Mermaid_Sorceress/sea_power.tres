@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 name = "Сила моря"
-description = ""
+description = "Стойка до следующего хода русалки. В начале этого хода все её союзники получают +20 атаки на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0
 target_type = "Self"

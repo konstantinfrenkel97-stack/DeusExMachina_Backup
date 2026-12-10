@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_23gqy")
 name = "Удар копья"
-description = ""
+description = "После попадания весь периодический урон на цели сразу срабатывает ещё раз; его длительность не уменьшается."
 damage_modifier = 1.0
 majesty_gain = 0
 ability_marker = "kappa_spear_strike"
