@@ -30,6 +30,13 @@ func _run():
 	print("BEFORE_DOORS active=", DialogueManager.is_active(), " bg=", bg != null and is_instance_valid(bg), " doors=", doors)
 	if not DialogueManager.is_active(): _f("диалог Before_doors не запустился")
 	if doors != 15: _f("на фоне не 15 дверей: %d" % doors)
+	# Карта мира должна быть ровно размером с экран, как на экране дверей, — без
+	# увеличения и обрезки (была ошибка: фон выходил вдвое больше экрана).
+	var vp_size := get_viewport().get_visible_rect().size
+	if bg != null and is_instance_valid(bg):
+		print("BG size=", bg.size, " map size=", bg.get_child(0).size, " viewport=", vp_size)
+		if not bg.size.is_equal_approx(vp_size) or not bg.get_child(0).size.is_equal_approx(vp_size):
+			_f("фон Before_doors не совпадает с экраном: %s, карта %s, экран %s" % [bg.size, bg.get_child(0).size, vp_size])
 	get_viewport().get_texture().get_image().save_png("user://before_doors_bg.png")
 	# доиграть диалог — фон должен исчезнуть вместе с ним
 	var n := 0

@@ -90,7 +90,9 @@ func set_background_node(node: Control) -> void:
 		node.queue_free()
 		return
 	_bg_node = node
-	_bg_node.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Именно anchors_and_offsets: set_anchors_preset оставил бы прежние отступы
+	# (offset_right = ширина экрана), и узел стал бы вдвое больше экрана.
+	_bg_node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_player_layer.add_child(_bg_node)
 	_player_layer.move_child(_bg_node, 0)
 
