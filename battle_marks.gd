@@ -56,7 +56,7 @@ func place_mark(caster: Combatant, ability: AbilityResource, position_override: 
 	if not caster.is_enemy and ability.majesty_gain > 0:
 		caster.modify_majesty(ability.majesty_gain)
 	_scene.events.add_log(Tr.t("%s накладывает марку на позицию %d (%s).") % [
-		caster.unit_name, mark_position + 1, ability.mark_target_team
+		caster.unit_name, mark_position + 1, Tr.t("союзников") if ability.mark_target_team == "ally" else Tr.t("противников")
 	])
 	var target = get_unit_at_mark(mark)
 	# Персистентная марка срабатывает сразу при размещении (но не чаще раза за раунд);
@@ -221,14 +221,9 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			target.active_effects.append({"stat": "damage", "value": -_mc_val, "duration": -1, "effect_id": _mc_id, "source_ability": Tr.t("Древнее проклятие")})
 			target.active_effects.append({"stat": "armor", "value": -_mc_val, "duration": -1, "effect_id": _mc_id, "source_ability": Tr.t("Древнее проклятие")})
 		_scene.events.add_log(Tr.t("%s %s: древнее проклятие (-%d урона, -%d брони) до конца боя.") % [log_prefix, target.unit_name, int(mark["effect_value"]), int(mark["effect_value"])])
-	# Дану: «Защита из корней» (безопасность — марочный вариант, если марка размещена на союзнике)
+	# Дану: «Защита из корней» — действует на того, кто СТОИТ на позиции под меткой.
 	elif mark["effect_type"] == "root_protection":
-		var _rp_bonus = int(target.base_armor * 0.2)
-		target.armor_modifier += _rp_bonus
-		var _rp_duration = _scene._abilities.compute_effect_duration(caster, target, maxi(1, mark["rounds_left"]), false)
-		target.active_effects.append({"stat": "armor", "value": _rp_bonus, "duration": _rp_duration, "effect_id": "root_protection", "source_ability": Tr.t("Защита из корней")})
-		target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": _rp_duration, "effect_id": "root_thorns", "source_ability": Tr.t("Защита из корней")})
-		_scene.events.add_log(Tr.t("%s %s: +%d брони, шипы 40%%.") % [log_prefix, target.unit_name, _rp_bonus])
+		sync_root_protection()
 	elif mark["effect_type"] != "":
 		var fake_ab = AbilityResource.new()
 		# effect_values/effect_durations — типизированные Dictionary[String, int],
@@ -261,6 +256,7 @@ func tick() -> void:
 				position_marks.remove_at(i)
 				continue
 		i += 1
+	sync_root_protection()
 
 
 func trigger_once_for_caster(caster: Combatant) -> void:
@@ -279,6 +275,7 @@ func trigger_once_for_caster(caster: Combatant) -> void:
 
 
 func trigger_persistent_for_unit(unit: Combatant) -> void:
+	sync_root_protection()
 	for mark in position_marks:
 		if mark["type"] != "persistent":
 			continue
@@ -293,6 +290,8 @@ func trigger_persistent_for_unit(unit: Combatant) -> void:
 
 
 func check_on_move(unit: Combatant) -> void:
+	# Ушедший с позиции под «Защитой из корней» теряет её сразу, вошедший — сразу получает.
+	sync_root_protection()
 	for mark in position_marks:
 		if mark["type"] != "persistent":
 			continue
@@ -303,3 +302,44 @@ func check_on_move(unit: Combatant) -> void:
 		mark["triggered_units_this_round"].append(unit)
 		_scene.events.add_log(Tr.t("⚑ Марка на позиции %d срабатывает на вошедшего %s!") % [mark["position"] + 1, unit.unit_name])
 		apply_mark_to_unit(mark, unit)
+
+
+## Дану «Защита из корней»: +20 брони и шипы 40% (урон в ответ атакующему в момент
+## удара) — у каждого, кто стоит на позиции с активной меткой, и только пока он там стоит.
+## Эффекты без своей длительности: их ставит и снимает эта синхронизация (при
+## размещении метки, движении юнитов, начале хода и истечении метки).
+const ROOT_ARMOR := 20
+const ROOT_THORNS_PCT := 40
+func sync_root_protection() -> void:
+	var covered: Array = []
+	for mark in position_marks:
+		if mark.get("effect_type", "") == "root_protection":
+			var u = get_unit_at_mark(mark)
+			if u:
+				covered.append(u)
+	for team in [_state.heroes_team, _state.enemies_team]:
+		for u in team:
+			if u == null:
+				continue
+			var has := false
+			for e in u.active_effects:
+				if Combatant._effect_get(e, "effect_id", "") == "root_protection":
+					has = true
+					break
+			if u in covered and not has and u.current_hp > 0:
+				u.apply_stat_change("armor", ROOT_ARMOR)
+				u.active_effects.append({"stat": "armor", "value": ROOT_ARMOR, "duration": -1, "effect_id": "root_protection", "source_ability": Tr.t("Защита из корней"), "dispellable": false})
+				u.active_effects.append({"stat": "trigger_marker", "value": ROOT_THORNS_PCT, "duration": -1, "effect_id": "root_thorns", "source_ability": Tr.t("Защита из корней"), "dispellable": false})
+				_scene.events.add_log(Tr.t("  → [Защита из корней] %s: +%d брони, шипы %d%%, пока стоит под меткой.") % [u.unit_name, ROOT_ARMOR, ROOT_THORNS_PCT])
+				_scene.notify_units_changed()
+			elif has and not (u in covered):
+				for i in range(u.active_effects.size() - 1, -1, -1):
+					var e = u.active_effects[i]
+					var eid = Combatant._effect_get(e, "effect_id", "")
+					if eid == "root_protection":
+						u.apply_stat_change("armor", -int(Combatant._effect_get(e, "value", 0)))
+						u.active_effects.remove_at(i)
+					elif eid == "root_thorns":
+						u.active_effects.remove_at(i)
+				_scene.events.add_log(Tr.t("  → [Защита из корней] %s больше не под меткой.") % u.unit_name)
+				_scene.notify_units_changed()

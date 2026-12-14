@@ -171,6 +171,10 @@
   "en": "Flock of Ravens",
   "es": "Bandada de cuervos"
  },
+ "3e0212ba14": {
+  "en": "Thor gets the Thunder Hammer mark for 2 turns and an extra turn. While the Thunder Hammer mark is active, every time Thor uses an ability against an enemy, all enemies take {atk:17} true damage and have a 10% chance to be stunned.",
+  "es": "Thor obtiene la marca del martillo del trueno durante 2 turnos y un turno adicional. Mientras la marca del martillo del trueno esté activa, cada vez que Thor use una habilidad contra un enemigo, todos los enemigos reciben un daño puro de {atk:17} y tienen un 10 % de probabilidad de quedar aturdidos."
+ },
  "3e6b8ed6b7": {
   "en": "You can cast 1 more spell this round.",
   "es": "En esta ronda puede lanzar 1 hechizo más."
@@ -399,6 +403,10 @@
   "en": "Thor restores 40% of his max health and removes all debuffs from himself.",
   "es": "Thor recupera el 40 % de su salud máxima y se quita todas las penalizaciones."
  },
+ "8d89858cc1": {
+  "en": "Places a root mark on an ally's position for 3 turns. Whoever stands in that position gets +20 Armor, and every enemy that damages them immediately takes 40% of that damage back. Leaving the position removes the protection; stepping onto it grants it.",
+  "es": "Coloca una marca de raíces en la posición de un aliado durante 3 turnos. Quien esté en esa posición obtiene +20 de armadura, y cada enemigo que le cause daño recibe al instante de vuelta el 40 % de ese daño. Quien abandona la posición pierde la protección; quien entra en ella, la obtiene."
+ },
  "8f20c5b101": {
   "en": "Scorching Light",
   "es": "Luz abrasadora"
@@ -410,6 +418,10 @@
  "986d3cf156": {
   "en": "Stuns the enemy for 1 turn. The enemy loses 3 Initiative for 2 turns.",
   "es": "Aturde al enemigo durante 1 turno. El enemigo pierde 3 de iniciativa durante 2 turnos."
+ },
+ "99b57d041d": {
+  "en": "Places a raven mark on the target's position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:30} damage. An ally who attacks the marked enemy gets +15 Accuracy for 1 turn.",
+  "es": "Coloca una marca de cuervos en la posición del objetivo durante 3 turnos. El enemigo que esté en ella —de inmediato, al inicio de cada uno de sus turnos y al entrar en ella— recibe un daño de {atk:30}. El aliado que ataque al enemigo marcado obtiene +15 de precisión durante 1 turno."
  },
  "99d60a7a7a": {
   "en": "Tank with low damage but enormous staying power",

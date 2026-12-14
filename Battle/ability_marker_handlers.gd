@@ -155,7 +155,6 @@ func _register() -> void:
 			"odin_father_of_gods": _odin_father_of_gods,
 			"odin_king_of_asgard": _odin_king_of_asgard,
 			"duna_plant_poison": _duna_plant_poison,
-			"duna_root_protection": _duna_root_protection,
 			"eel_entangle": _eel_entangle,
 			"knight_banish_evil": _knight_banish_evil,
 			"wizard_cold_ring": _wizard_cold_ring,
@@ -1070,20 +1069,6 @@ func _duna_plant_poison(ctx: AbilityContext) -> void:
 	ctx.target.set_meta("plant_poison_attacker_dmg", ctx.attacker.damage)
 	ctx.target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": 3, "effect_id": "plant_poison_buff", "source_ability": Tr.t("Растительный яд")})
 	ctx.log_lines.append(Tr.t("  → [Растительный яд] %s теперь накладывает периодический урон при атаке (3 хода).") % ctx.target.unit_name)
-
-# ═══ Дану: «Защита из корней» — союзник +20% брони, атакующие получают 40% урона (3 хода) ═══
-# Броня и так в процентах снижения урона: «+20% брони» = +20 к броне (раньше бралось
-# 20% от базовой брони цели, т.е. всего +1..+4).
-func _duna_root_protection(ctx: AbilityContext) -> void:
-	if not (ctx.attack_landed and ctx.target.current_hp > 0):
-		return
-	var _rp_bonus = 20
-	var _rp_cast_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, false)
-	ctx.target.armor_modifier += _rp_bonus
-	ctx.target.active_effects.append({"stat": "armor", "value": _rp_bonus, "duration": _rp_cast_duration, "effect_id": "root_protection", "source_ability": Tr.t("Защита из корней")})
-	ctx.target.active_effects.append({"stat": "trigger_marker", "value": 40, "duration": _rp_cast_duration, "effect_id": "root_thorns", "source_ability": Tr.t("Защита из корней")})
-	ctx.log_lines.append(Tr.t("  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода).") % [ctx.target.unit_name, _rp_bonus, _rp_cast_duration])
-	_scene.notify_units_changed()
 
 # ═══ Угорь: «Оплетание» — сбивает стойку; если стойки не было — оглушает ═══
 func _eel_entangle(ctx: AbilityContext) -> void:

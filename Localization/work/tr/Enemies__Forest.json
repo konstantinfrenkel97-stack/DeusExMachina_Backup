@@ -195,6 +195,10 @@
   "en": "The fairy advances 1 and gets +15 Evasion and +15 Luck for 3 turns.",
   "es": "El hada avanza 1 y obtiene +15 de evasión y +15 de suerte durante 3 turnos."
  },
+ "61c89b1d3f": {
+  "en": "The target gets +10 to a random stat for 3 turns, but for the same 3 turns loses 10 Attack, Armor, Accuracy, Evasion and Initiative each.",
+  "es": "El objetivo obtiene +10 a un atributo al azar durante 3 turnos, pero durante esos mismos 3 turnos pierde 10 de ataque, armadura, precisión, evasión e iniciativa."
+ },
  "624834785a": {
   "en": "Smack in the Mug",
   "es": "Mamporro"

@@ -291,8 +291,8 @@ static func describe_active_effect(effect_id: String, stat: String, value: int, 
 		_:
 			if key.ends_with("_gemini_copy"):
 				return Tr.t("Копия Близнецов: копирует полученный союзником бафф на себя.")
-			if key.begins_with("crab_search_treasure_"):
-				return Tr.t("Найденное сокровище: постоянный случайный бонус.")
+			if key.begins_with("random_stat_buff_") or key.begins_with("crab_search_treasure_"):
+				return Tr.t("Бонус к случайной характеристике.")
 			if key.contains("voodoo") or key.contains("curse"):
 				return Tr.t("Проклятие: накладывает отрицательный эффект, заданный этой способностью.")
 			if stat == "trigger_marker":

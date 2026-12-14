@@ -8,11 +8,14 @@
 [resource]
 script = ExtResource("1_dekkl")
 name = "Рассекающий удар"
-description = "Цель теряет 10 брони на 1 ход."
+description = "Цель теряет 10 брони на 4 хода."
 majesty_gain = 0
 effect_types = Array[String](["enemy_debuff_armor"])
 effect_values = {
 "enemy_debuff_armor": 10
+}
+effect_durations = {
+"enemy_debuff_armor": 4
 }
 usable_from_positions = Array[bool]([true, true, false, false])
 targetable_positions = Array[bool]([true, true, false, false])

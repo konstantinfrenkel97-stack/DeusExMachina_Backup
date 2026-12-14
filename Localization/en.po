@@ -1514,9 +1514,6 @@ msgstr "King of Asgard"
 msgid "Тоже мне. Давай, не досаждай своими глупыми вопросами."
 msgstr "Oh, please. Come on, stop pestering me with your stupid questions."
 
-msgid "Найденное сокровище: постоянный случайный бонус."
-msgstr "Found treasure: a permanent random bonus."
-
 msgid "Победа! Все враги повержены. Переход к следующей сцене миссии..."
 msgstr "Victory! All enemies defeated. Moving on to the next scene of the mission..."
 
@@ -1719,9 +1716,6 @@ msgstr "Verily."
 
 msgid "Сторожевой пес"
 msgstr "Watchdog"
-
-msgid "Цель до конца боя получает +10 к случайной характеристике, но на 1 ход теряет по 10 атаки, брони, точности, уклонения и инициативы."
-msgstr "The target gets +10 to a random stat until the end of the battle, but loses 10 Attack, Armor, Accuracy, Evasion and Initiative each for 1 turn."
 
 msgid "Пистоль"
 msgstr "Pistol"
@@ -4807,6 +4801,9 @@ msgstr "The last thing I remember is Ragnarok. The great battle and… The end o
 msgid "Ставит метку славы на позицию союзника на 2 хода. Союзник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает 15 величия и +15 уклонения на 2 хода."
 msgstr "Places a mark of glory on an ally's position for 2 turns. The ally in that position — immediately, at the start of each of their turns and whenever they step onto it — gains 15 Majesty and +15 Evasion for 2 turns."
 
+msgid "  → [Защита из корней] %s: +%d брони, шипы %d%%, пока стоит под меткой."
+msgstr "  → [Root Shield] %s: +%d Armor, thorns %d%%, while standing under the mark."
+
 msgid "Давай постоим…"
 msgstr "Let's stand…"
 
@@ -5839,6 +5836,9 @@ msgstr "Take the star with you"
 msgid "Баффы, накладываемые на Одина, длятся ещё на 1 ход дольше. Только для Одина."
 msgstr "Buffs applied to Odin last 1 turn longer. Odin only."
 
+msgid "Тор получает метку громового молота на 2 хода и дополнительный ход. Пока активна метка громового молота, каждый раз, когда Тор применяет способность против противника, все противники получают чистый урон {atk:17} и имеют 10% шанс получить оглушение."
+msgstr "Thor gets the Thunder Hammer mark for 2 turns and an extra turn. While the Thunder Hammer mark is active, every time Thor uses an ability against an enemy, all enemies take {atk:17} true damage and have a 10% chance to be stunned."
+
 msgid "Я не смела думать."
 msgstr "I wouldn't dare think it."
 
@@ -5883,6 +5883,9 @@ msgstr "Ahead on the road is a black figure with an amphora, from which flows a 
 
 msgid "Понимаешь, я-то и сам не промах. Но я просто парень с молотом, и мне нравится такая жизнь. Да и план боя могу нормально продумать."
 msgstr "See, I'm no slouch myself. But I'm just a guy with a hammer, and I like it that way. And I can plan a battle well enough."
+
+msgid "  → [Защита из корней] %s больше не под меткой."
+msgstr "  → [Root Shield] %s is no longer under the mark."
 
 msgid "…Посейдону."
 msgstr "…Poseidon."
@@ -8333,9 +8336,6 @@ msgstr "Sky"
 msgid "Он не сомневается, верит в свои силы и своих друзей. Это похвально."
 msgstr "He doesn't doubt; he believes in his strength and in his friends. That's commendable."
 
-msgid "  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода)."
-msgstr "  → [Root Shield] %s: +%d armor, 40%% thorns (%d turns)."
-
 msgid ""
 "Вы переглядываетесь и, пошарив по карманам, повязываете на копье первое, что попалось под руку, — обрывок бечевки. Рыцарь на мгновение замирает, потом поджимает губы и с гордым видом гарцует прочь. С лож доносятся смешки.\n"
 "Звучит труба. Кони срываются с места, копья опускаются. Треск дерева, лязг металла — и серебряный рыцарь грузно падает в песок. Оруженосцы бегут к нему, а над полем, зацепившись за обломок копья, жалко покачивается ваша бечевка.\n"
@@ -9024,6 +9024,9 @@ msgstr "What troubles you, maiden? You have a strange look about you."
 
 msgid "Вроде все так странно и все возможно."
 msgstr "Everything seems so strange, and anything is possible."
+
+msgid "Цель получает +10 к случайной характеристике на 3 хода, но на те же 3 хода теряет по 10 атаки, брони, точности, уклонения и инициативы."
+msgstr "The target gets +10 to a random stat for 3 turns, but for the same 3 turns loses 10 Attack, Armor, Accuracy, Evasion and Initiative each."
 
 msgid "Ну эм... В общем, большое вам спасибо."
 msgstr "Well, um... Anyway, thank you very much."
@@ -10673,9 +10676,6 @@ msgstr "Inquisitor"
 msgid "Сказать, что они делают все неправильно"
 msgstr "Tell them they're doing it all wrong"
 
-msgid "Цель теряет 10 брони на 1 ход."
-msgstr "The target loses 10 Armor for 1 turn."
-
 msgid "Фантазия"
 msgstr "Fantasy"
 
@@ -10699,6 +10699,9 @@ msgstr ""
 
 msgid "Туман Хельхейма: +25 уклонения на 1 ход."
 msgstr "Helheim Fog: +25 Evasion for 1 turn."
+
+msgid "Индиго отходит назад на 1 и встаёт в стойку до своего следующего хода; сейчас урона нет. В начале следующего хода он атакует случайного противника на 2–3 позиции. Снимает все бонусы «Взять след»."
+msgstr "Indigo steps back 1 and takes a stance until his next turn; he deals no damage now. At the start of his next turn, he attacks a random enemy in position 2–3. Removes all Pick Up the Scent bonuses."
 
 msgid "Это поначалу кажется, что сплошная чаща и топь и орды нечисти."
 msgstr "At first it just seems like nothing but thicket and bog and hordes of evil spirits."
@@ -12926,6 +12929,9 @@ msgstr ""
 "Suddenly a green downpour crashes over you. From the trees, from the bushes, seemingly even from the sky itself, the kappa spit their poison at you. You form up in battle order as the turtle-folk surround you and keep you at spear's length, apparently waiting for the poison covering you from head to toe to do its work.\n"
 "Having no other way out, you charge."
 
+msgid "Ставит метку корней на позицию союзника на 3 хода. Тот, кто стоит на этой позиции, получает +20 брони, а каждый противник, нанёсший ему урон, сразу получает 40% этого урона в ответ. Ушедший с позиции теряет защиту, вставший на неё — получает."
+msgstr "Places a root mark on an ally's position for 3 turns. Whoever stands in that position gets +20 Armor, and every enemy that damages them immediately takes 40% of that damage back. Leaving the position removes the protection; stepping onto it grants it."
+
 msgid "  → [Двойной укус] %s ставит метку челюсти на %s."
 msgstr "  → [Double Bite] %s puts a jaw mark on %s."
 
@@ -14108,6 +14114,9 @@ msgstr "The maids?"
 msgid "Волна душ настигает вас. В голове звенит, один за другим боги падают на землю. Когда вы открываете глаза, вы не знаете, сколько времени прошло, но вам очень плохо, а на вас с яростью смотрят глаза рогатых тюремщиков."
 msgstr "The wave of souls overtakes you. Your heads ring; one after another the gods fall to the ground. When you open your eyes, you don't know how much time has passed, but you feel awful, and the eyes of horned jailers are glaring at you furiously."
 
+msgid "Ставит метку воронов на позицию цели на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:30}. Союзник, атаковавший противника под меткой, получает +15 точности на 1 ход."
+msgstr "Places a raven mark on the target's position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:30} damage. An ally who attacks the marked enemy gets +15 Accuracy for 1 turn."
+
 msgid "Нет сохранений"
 msgstr "No saves"
 
@@ -14202,9 +14211,6 @@ msgstr "You wade through the downy whiteness. At one point you find yourselves c
 
 msgid "В отличие от остальных."
 msgstr "Unlike the others."
-
-msgid "Ставит метку воронов на позицию цели на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:10}. Союзник, атаковавший противника под меткой, получает +15 точности на 1 ход."
-msgstr "Places a raven mark on the target's position for 3 turns. The enemy in that position — immediately, at the start of each of its turns and whenever it steps onto it — takes {atk:10} damage. An ally who attacks the marked enemy gets +15 Accuracy for 1 turn."
 
 msgid "  → [Танец бога обмана] %s: вперёд 1 (линия %d → %d)."
 msgstr "  → [Dance of the Trickster] %s: forward 1 (line %d → %d)."
@@ -16524,9 +16530,6 @@ msgstr "Knowing you."
 
 msgid "Корабль, на котором вы шли, петляя между рифами, зашёл в бухту. Вашим удивлённым глазам открывается скрытое среди скал поселение. Дома из каркасов кораблей. Пирсы, суда, чёрные флаги. Вы прибыли на пиратский остров. Матросы радостно сходят на пирс — у вас тоже есть возможность осмотреться."
 msgstr "The ship you were sailing on, weaving between reefs, has entered a bay. Before your astonished eyes a settlement hidden among the rocks comes into view. Houses built from the frames of ships. Piers, vessels, black flags. You've arrived at a pirate island. The sailors happily disembark onto the pier — you have a chance to look around too."
-
-msgid "Союзник получает +20 брони на 3 хода. Пока эффект действует, каждый, кто наносит ему урон, получает 40% этого урона в ответ."
-msgstr "The ally gets +20 Armor for 3 turns. While the effect lasts, anyone who damages them takes 40% of that damage back."
 
 msgid "Слушать и запоминать"
 msgstr "Listen and remember"
@@ -18875,9 +18878,6 @@ msgstr "Is helping me a burden for you?"
 msgid "Ты представляешь?"
 msgstr "Can you imagine?"
 
-msgid "Индиго бьёт цель, отходит назад на 1 и встаёт в стойку до своего следующего хода. В начале этого хода он ещё раз атакует случайного противника на 2–3 позиции с тем же уроном. Снимает все бонусы «Взять след»."
-msgstr "Indigo strikes the target, steps back 1 and takes a stance until his next turn. At the start of that turn, he attacks a random enemy in position 2–3 again for the same damage. Removes all Pick Up the Scent bonuses."
-
 msgid "Как отношусь? Как отношусь."
 msgstr "How do I feel? How do I feel."
 
@@ -20329,6 +20329,9 @@ msgstr "How can I be of service?"
 msgid "Войдя в пещеру, вы наблюдаете диковинное зрелище. Один великан, покрытый каменными наростами, упирается руками в землю, и из каменного пола поднимается огромный булыжник. Второй, также покрытый наростами, упершись кончиками пальцев, начинает давить на булыжник, из-за чего тот погружается обратно в землю. Оба великана рычат и упираются, а каменная громада то выдвигается дальше из земли, то погружается обратно."
 msgstr "Entering the cave, you witness a curious sight. One giant, covered in stony growths, presses his hands against the ground, and a huge boulder rises out of the stone floor. The second, also covered in growths, braces his fingertips against the boulder and starts pushing on it, making it sink back into the ground. Both giants growl and strain, and the stone mass alternately pushes farther out of the ground and sinks back in."
 
+msgid "противников"
+msgstr "enemies"
+
 msgid ""
 "Девушка пытается возразить, но вы не оставляете ей выбора. Всю дорогу вверх по течению она плачет и умоляет вас одуматься. Вскоре среди деревьев показываются соломенные крыши. Завидев несостоявшуюся жертву, деревенские бледнеют. Кто-то роняет корзину, матери хватают детей и запираются в домах. Навстречу вам выходят старейшины.\n"
 "Они требуют немедленно вернуть девушку реке. Перебивая друг друга, старики рассказывают о затопленных полях, пропавших рыбаках и белых змеиных головах, появляющихся у берега. Выслушав их, вы отвечаете, что проклятие, требующее крови невинных, заслуживает не почитания, а уничтожения. Если Яматано Орочи явится за новой жертвой, вместо беззащитной девушки он встретит вас.\n"
@@ -21280,6 +21283,9 @@ msgstr "It doesn't matter. Whichever you like best."
 msgid "Ярость Они: +5 инициативы и +15 атаки до конца боя."
 msgstr "Oni's Rage: +5 Initiative and +15 Attack until the end of the battle."
 
+msgid "Цель теряет 10 брони на 4 хода."
+msgstr "The target loses 10 Armor for 4 turns."
+
 msgid ""
 "Неподалеку вы видели человеческую деревню. Негоже мальчику расти в таких условиях, возможно, из него еще выйдет человек. Быстро переговорив, трое богов незаметно берутся за оружие, а один выходит вперед. В мгновение ока мальчик оказывается схвачен в охапку, а трое других богов оружием начали отгонять волков.\n"
 "Они бросались в безумном отчаянии, пытаясь высвободить мальчишку, который кусался и лягался. Но оружие удерживало животных на расстоянии. Медленно ваша процессия выдвинулась под крик, рык и вой.\n"
@@ -21514,9 +21520,6 @@ msgstr "I see. Off you go."
 msgid "  → [Назад!] %s получает +20 брони на %d ход(ов)."
 msgstr "  → [Back Off!] %s gains +20 armor for %d turn(s)."
 
-msgid "Тор получает метку громового молота на 2 хода и дополнительный ход. Пока активна метка громового молота, каждый раз, когда Тор применяет способность против противника, все противники получают чистый урон {atk:5} и имеют 10% шанс получить оглушение."
-msgstr "Thor gets the Thunder Hammer mark for 2 turns and an extra turn. While the Thunder Hammer mark is active, every time Thor uses an ability against an enemy, all enemies take {atk:5} true damage and have a 10% chance to be stunned."
-
 msgid "Величие: +%d"
 msgstr "Majesty: +%d"
 
@@ -21685,9 +21688,6 @@ msgstr "At the start of the round, Luck takes a random value from 0 to 30%"
 
 msgid "А что там?"
 msgstr "What about it?"
-
-msgid "%s %s: +%d брони, шипы 40%%."
-msgstr "%s %s: +%d armor, 40%% thorns."
 
 msgid "Еще бы!"
 msgstr "You bet!"
@@ -21969,6 +21969,9 @@ msgstr "Does it matter?"
 
 msgid "Адская гильотина"
 msgstr "Infernal Guillotine"
+
+msgid "Бонус к случайной характеристике."
+msgstr "Bonus to a random stat."
 
 msgid "Моргана"
 msgstr "Morgan"

@@ -257,12 +257,15 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		return steal_buffs_from_to(target, attacker)
 
 	elif effect == "random_stat_buff":
-		# +val к случайной характеристике (перманентно). target == self.
+		# +val к случайной характеристике: duration -1 — до конца боя (краб «Искать сокровища»),
+		# иначе на duration ходов (водяной «Дары водяного»).
 		var stats = ["damage", "armor", "initiative", "accuracy", "evasion", "crit"]
 		var chosen_stat = stats[randi() % stats.size()]
 		target.apply_stat_change(chosen_stat, val)
-		target.active_effects.append({"stat": chosen_stat, "value": val, "duration": -1, "effect_id": "crab_search_treasure_%s" % chosen_stat, "source_ability": "crab_search_treasure"})
-		return Tr.t("%s: +%d к %s (перманентно).") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat)]
+		target.active_effects.append({"stat": chosen_stat, "value": val, "duration": duration, "effect_id": "random_stat_buff_%s" % chosen_stat, "source_ability": ability.ability_marker if ability.ability_marker != "" else ability.name})
+		if duration == -1:
+			return Tr.t("%s: +%d к %s (перманентно).") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat)]
+		return Tr.t("%s: +%d к %s на %d ход(ов).") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat), duration]
 
 	elif effect == "target_extend_location_effect":
 		# Утопленница «Вниз»: цель помечена — когда она покинет позицию 1, эффект Топи

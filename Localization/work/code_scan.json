@@ -452,9 +452,9 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 265,
-"col": 14,
-"end": 43,
+"line": 267,
+"col": 15,
+"end": 44,
 "ru": "%s: +%d к %s (перманентно).",
 "quote": "\"",
 "decision": "done",
@@ -463,7 +463,18 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 272,
+"line": 268,
+"col": 14,
+"end": 43,
+"ru": "%s: +%d к %s на %d ход(ов).",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "return Tr.t(\"%s: +%d к %s на %d ход(ов).\") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat), duration]"
+},
+{
+"file": "battle_effects.gd",
+"line": 275,
 "col": 14,
 "end": 105,
 "ru": "%s помечен(а): эффект локации будет держаться на %d ход(ов) дольше после ухода с позиции.",
@@ -474,7 +485,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 277,
+"line": 280,
 "col": 24,
 "end": 61,
 "ru": "%s: -%d к инициативе на %d ход(ов).",
@@ -485,7 +496,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 284,
+"line": 287,
 "col": 32,
 "end": 50,
 "ru": "Проклятый взгляд",
@@ -496,7 +507,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 286,
+"line": 289,
 "col": 23,
 "end": 77,
 "ru": " Суммарный дебафф инициативы достиг -5 → %s оглушён!",
@@ -507,7 +518,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 303,
+"line": 306,
 "col": 23,
 "end": 74,
 "ru": " [Сад] +15 чистого урона при дебаффе. HP: %d → %d",
@@ -518,7 +529,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 311,
+"line": 314,
 "col": 151,
 "end": 175,
 "ru": "Пассивка феи лепестков",
@@ -529,7 +540,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 315,
+"line": 318,
 "col": 24,
 "end": 68,
 "ru": " [Фея шипов] +5 чистого урона. HP: %d → %d",
@@ -540,7 +551,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 317,
+"line": 320,
 "col": 15,
 "end": 46,
 "ru": "%s: -%d к %s на %d ход(ов).%s",
@@ -551,7 +562,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 324,
+"line": 327,
 "col": 15,
 "end": 44,
 "ru": "%s: +%d к %s на %d ход(ов).",
@@ -562,7 +573,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 424,
+"line": 427,
 "col": 14,
 "end": 43,
 "ru": "%s крадёт %d бафф(ов) у %s.",
@@ -573,7 +584,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 425,
+"line": 428,
 "col": 13,
 "end": 45,
 "ru": "%s: нет баффов для кражи у %s.",
@@ -584,7 +595,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 434,
+"line": 437,
 "col": 156,
 "end": 175,
 "ru": "Пассивка Мучителя",
@@ -595,7 +606,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 435,
+"line": 438,
 "col": 30,
 "end": 115,
 "ru": "⛓ [Мучитель] %s получает регенерацию %d%% на %d ход(ов) за наложение DoT союзником.",
@@ -606,7 +617,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 453,
+"line": 456,
 "col": 32,
 "end": 97,
 "ru": "  → [Надежды нет] %s не может получить бафф! Получает %d урона.",
@@ -617,7 +628,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 455,
+"line": 458,
 "col": 33,
 "end": 74,
 "ru": "  → %s повержен эффектом «Надежды нет»!",
@@ -628,7 +639,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 460,
+"line": 463,
 "col": 32,
 "end": 87,
 "ru": "  → [Надежды нет] %s не может получить бафф (промах).",
@@ -639,7 +650,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 467,
+"line": 470,
 "col": 31,
 "end": 112,
 "ru": "  → [Оставь надежду] %s не может получить бафф! Получает %d урона, -10 величия.",
@@ -650,7 +661,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 469,
+"line": 472,
 "col": 32,
 "end": 76,
 "ru": "  → %s повержен эффектом «Оставь надежду»!",
@@ -661,7 +672,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 487,
+"line": 490,
 "col": 130,
 "end": 147,
 "ru": "Часть вселенной",
@@ -672,7 +683,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 496,
+"line": 499,
 "col": 138,
 "end": 162,
 "ru": "Пассивка гнома-кузнеца",
@@ -683,7 +694,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 505,
+"line": 508,
 "col": 25,
 "end": 92,
 "ru": "%s защищён природой — дебафф отменён, восстановлено %d HP (10%%).",
@@ -694,7 +705,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 519,
+"line": 522,
 "col": 24,
 "end": 77,
 "ru": "  → [Дева] Бафф %s усилен на +%d%% (x%d, итого %d).",
@@ -705,7 +716,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 527,
+"line": 530,
 "col": 154,
 "end": 174,
 "ru": " (копия Близнецов)",
@@ -716,7 +727,7 @@
 },
 {
 "file": "battle_effects.gd",
-"line": 529,
+"line": 532,
 "col": 25,
 "end": 68,
 "ru": "  → [Близнецы] %s получает копию: +%d %s.",
@@ -1222,6 +1233,28 @@
 },
 {
 "file": "battle_marks.gd",
+"line": 59,
+"col": 44,
+"end": 55,
+"ru": "союзников",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "caster.unit_name, mark_position + 1, Tr.t(\"союзников\") if ability.mark_target_team == \"ally\" else Tr.t(\"противников\")"
+},
+{
+"file": "battle_marks.gd",
+"line": 59,
+"col": 105,
+"end": 118,
+"ru": "противников",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "caster.unit_name, mark_position + 1, Tr.t(\"союзников\") if ability.mark_target_team == \"ally\" else Tr.t(\"противников\")"
+},
+{
+"file": "battle_marks.gd",
 "line": 104,
 "col": 147,
 "end": 159,
@@ -1530,40 +1563,7 @@
 },
 {
 "file": "battle_marks.gd",
-"line": 229,
-"col": 150,
-"end": 168,
-"ru": "Защита из корней",
-"quote": "\"",
-"decision": "done",
-"static": false,
-"src": "target.active_effects.append({\"stat\": \"armor\", \"value\": _rp_bonus, \"duration\": _rp_duration, \"effect_id\": \"root_protection\", \"source_ability\": Tr.t(\"Защита из к"
-},
-{
-"file": "battle_marks.gd",
-"line": 230,
-"col": 147,
-"end": 165,
-"ru": "Защита из корней",
-"quote": "\"",
-"decision": "done",
-"static": false,
-"src": "target.active_effects.append({\"stat\": \"trigger_marker\", \"value\": 0, \"duration\": _rp_duration, \"effect_id\": \"root_thorns\", \"source_ability\": Tr.t(\"Защита из корн"
-},
-{
-"file": "battle_marks.gd",
-"line": 231,
-"col": 29,
-"end": 59,
-"ru": "%s %s: +%d брони, шипы 40%%.",
-"quote": "\"",
-"decision": "done",
-"static": false,
-"src": "_scene.events.add_log(Tr.t(\"%s %s: +%d брони, шипы 40%%.\") % [log_prefix, target.unit_name, _rp_bonus])"
-},
-{
-"file": "battle_marks.gd",
-"line": 260,
+"line": 255,
 "col": 31,
 "end": 61,
 "ru": "Марка на позиции %d истекла.",
@@ -1574,7 +1574,7 @@
 },
 {
 "file": "battle_marks.gd",
-"line": 273,
+"line": 269,
 "col": 31,
 "end": 79,
 "ru": "⚑ Одноразовая марка срабатывает на позиции %d!",
@@ -1585,7 +1585,7 @@
 },
 {
 "file": "battle_marks.gd",
-"line": 291,
+"line": 288,
 "col": 29,
 "end": 71,
 "ru": "⚑ Марка на позиции %d срабатывает на %s!",
@@ -1596,7 +1596,7 @@
 },
 {
 "file": "battle_marks.gd",
-"line": 304,
+"line": 303,
 "col": 29,
 "end": 81,
 "ru": "⚑ Марка на позиции %d срабатывает на вошедшего %s!",
@@ -1604,6 +1604,50 @@
 "decision": "done",
 "static": false,
 "src": "_scene.events.add_log(Tr.t(\"⚑ Марка на позиции %d срабатывает на вошедшего %s!\") % [mark[\"position\"] + 1, unit.unit_name])"
+},
+{
+"file": "battle_marks.gd",
+"line": 331,
+"col": 138,
+"end": 156,
+"ru": "Защита из корней",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "u.active_effects.append({\"stat\": \"armor\", \"value\": ROOT_ARMOR, \"duration\": -1, \"effect_id\": \"root_protection\", \"source_ability\": Tr.t(\"Защита из корней\"), \"disp"
+},
+{
+"file": "battle_marks.gd",
+"line": 332,
+"col": 148,
+"end": 166,
+"ru": "Защита из корней",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "u.active_effects.append({\"stat\": \"trigger_marker\", \"value\": ROOT_THORNS_PCT, \"duration\": -1, \"effect_id\": \"root_thorns\", \"source_ability\": Tr.t(\"Защита из корне"
+},
+{
+"file": "battle_marks.gd",
+"line": 333,
+"col": 31,
+"end": 104,
+"ru": "  → [Защита из корней] %s: +%d брони, шипы %d%%, пока стоит под меткой.",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "_scene.events.add_log(Tr.t(\"  → [Защита из корней] %s: +%d брони, шипы %d%%, пока стоит под меткой.\") % [u.unit_name, ROOT_ARMOR, ROOT_THORNS_PCT])"
+},
+{
+"file": "battle_marks.gd",
+"line": 344,
+"col": 31,
+"end": 80,
+"ru": "  → [Защита из корней] %s больше не под меткой.",
+"quote": "\"",
+"decision": "done",
+"static": false,
+"src": "_scene.events.add_log(Tr.t(\"  → [Защита из корней] %s больше не под меткой.\") % u.unit_name)"
 },
 {
 "file": "battle_setup.gd",
@@ -5668,12 +5712,12 @@
 "file": "Scripts/data_tables.gd",
 "line": 295,
 "col": 16,
-"end": 66,
-"ru": "Найденное сокровище: постоянный случайный бонус.",
+"end": 51,
+"ru": "Бонус к случайной характеристике.",
 "quote": "\"",
 "decision": "done",
 "static": true,
-"src": "return Tr.t(\"Найденное сокровище: постоянный случайный бонус.\")"
+"src": "return Tr.t(\"Бонус к случайной характеристике.\")"
 },
 {
 "file": "Scripts/data_tables.gd",
@@ -9318,7 +9362,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 211,
+"line": 210,
 "col": 28,
 "end": 114,
 "ru": "  → [Змеиный король] У %s немедленно срабатывает периодический урон: %d. HP: %d → %d",
@@ -9329,7 +9373,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 224,
+"line": 223,
 "col": 28,
 "end": 106,
 "ru": "  → [Удар молота] Броня цели выше 50 — повторный удар: %d урона. HP: %d → %d",
@@ -9340,7 +9384,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 227,
+"line": 226,
 "col": 29,
 "end": 47,
 "ru": "  → %s повержен!",
@@ -9351,7 +9395,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 238,
+"line": 237,
 "col": 28,
 "end": 96,
 "ru": "  → [Удар молота] Броня цели выше 50 — повторный удар промахнулся.",
@@ -9362,7 +9406,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 248,
+"line": 247,
 "col": 28,
 "end": 94,
 "ru": "  → [Танец меча] %s исцеляется на %d HP за убийство. HP: %d → %d",
@@ -9373,7 +9417,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 266,
+"line": 265,
 "col": 29,
 "end": 92,
 "ru": "  → [Разорвать] Повтор #%d: %s получает %d урона. HP: %d → %d",
@@ -9384,7 +9428,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 269,
+"line": 268,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -9395,7 +9439,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 280,
+"line": 279,
 "col": 29,
 "end": 72,
 "ru": "  → [Разорвать] Повтор #%d: промах по %s.",
@@ -9406,7 +9450,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 284,
+"line": 283,
 "col": 164,
 "end": 175,
 "ru": "Разорвать",
@@ -9417,7 +9461,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 285,
+"line": 284,
 "col": 28,
 "end": 97,
 "ru": "  → [Разорвать] %s теряет %d брони на %d хода (%d попаданий из %d).",
@@ -9428,7 +9472,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 294,
+"line": 293,
 "col": 47,
 "end": 59,
 "ru": "В саркофаг",
@@ -9439,7 +9483,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 295,
+"line": 294,
 "col": 160,
 "end": 172,
 "ru": "В саркофаг",
@@ -9450,7 +9494,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 296,
+"line": 295,
 "col": 27,
 "end": 92,
 "ru": "  → [В саркофаг] %s оглушён и неуязвим до следующего хода Сета.",
@@ -9461,7 +9505,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 306,
+"line": 305,
 "col": 28,
 "end": 77,
 "ru": "  → [Узурпировать] %s забирает ульту «%s» у %s.",
@@ -9472,7 +9516,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 309,
+"line": 308,
 "col": 28,
 "end": 87,
 "ru": "  → [Узурпировать] Нельзя узурпировать собственную ульту.",
@@ -9483,7 +9527,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 311,
+"line": 310,
 "col": 28,
 "end": 64,
 "ru": "  → [Узурпировать] У %s нет ульты.",
@@ -9494,7 +9538,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 319,
+"line": 318,
 "col": 158,
 "end": 177,
 "ru": "Танец бога обмана",
@@ -9505,7 +9549,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 324,
+"line": 323,
 "col": 28,
 "end": 83,
 "ru": "  → [Танец бога обмана] %s: вперёд 1 (линия %d → %d).",
@@ -9516,7 +9560,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 332,
+"line": 331,
 "col": 163,
 "end": 182,
 "ru": "Танец бога обмана",
@@ -9527,7 +9571,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 337,
+"line": 336,
 "col": 172,
 "end": 191,
 "ru": "Танец бога обмана",
@@ -9538,7 +9582,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 338,
+"line": 337,
 "col": 27,
 "end": 132,
 "ru": "  → [Танец бога обмана] %s: +30 уклонения (2 хода), %d враг(ов) теряют по 10 удачи, +%d удачи (2 хода).",
@@ -9549,7 +9593,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 345,
+"line": 344,
 "col": 27,
 "end": 115,
 "ru": "  → [Чахнуть над златом] %s восстанавливает 15 фантазии (итого: %d) и снимает дебаффы.",
@@ -9560,7 +9604,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 352,
+"line": 351,
 "col": 28,
 "end": 91,
 "ru": "  → [Назад!] %s восстанавливает 1 заряд жизни (осталось: %d).",
@@ -9571,7 +9615,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 355,
+"line": 354,
 "col": 28,
 "end": 79,
 "ru": "  → [Назад!] %s уже имеет максимум зарядов жизни.",
@@ -9582,7 +9626,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 358,
+"line": 357,
 "col": 154,
 "end": 162,
 "ru": "Назад!",
@@ -9593,7 +9637,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 359,
+"line": 358,
 "col": 27,
 "end": 78,
 "ru": "  → [Назад!] %s получает +20 брони на %d ход(ов).",
@@ -9604,7 +9648,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 371,
+"line": 370,
 "col": 27,
 "end": 82,
 "ru": "  → [Касание смерти] Дебаффы на %s продлены на 1 ход.",
@@ -9615,7 +9659,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 383,
+"line": 382,
 "col": 29,
 "end": 104,
 "ru": "  → [Ловец душ] %s исцеляет %s на %d HP (%d → %d). Потрачено 15 фантазии.",
@@ -9626,7 +9670,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 387,
+"line": 386,
 "col": 28,
 "end": 76,
 "ru": "  → [Ловец душ] Недостаточно фантазии (%d/15).",
@@ -9637,7 +9681,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 396,
+"line": 395,
 "col": 51,
 "end": 62,
 "ru": "Усыпление",
@@ -9648,7 +9692,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 397,
+"line": 396,
 "col": 29,
 "end": 89,
 "ru": "  → [Усыпление] %s: %d дебаффов → оглушение на %d ход(ов)!",
@@ -9659,7 +9703,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 399,
+"line": 398,
 "col": 29,
 "end": 47,
 "ru": "  → [Усыпление] ",
@@ -9670,7 +9714,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 401,
+"line": 400,
 "col": 28,
 "end": 86,
 "ru": "  → [Усыпление] %s: %d дебаффов (нужно 3 для оглушения).",
@@ -9681,7 +9725,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 406,
+"line": 405,
 "col": 27,
 "end": 104,
 "ru": "  → [Тайная магия] %s может использовать ещё одно заклинание в этом раунде.",
@@ -9692,7 +9736,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 416,
+"line": 415,
 "col": 128,
 "end": 141,
 "ru": "Власть тьмы",
@@ -9703,7 +9747,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 417,
+"line": 416,
 "col": 28,
 "end": 110,
 "ru": "  → [Власть тьмы] %s получает %d периодического урона на %d ходов (%d дебаффов).",
@@ -9714,7 +9758,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 425,
+"line": 424,
 "col": 35,
 "end": 46,
 "ru": "По голове",
@@ -9725,7 +9769,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 426,
+"line": 425,
 "col": 29,
 "end": 71,
 "ru": "  → [По голове] %s оглушён! (15%% шанс).",
@@ -9736,7 +9780,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 428,
+"line": 427,
 "col": 29,
 "end": 47,
 "ru": "  → [По голове] ",
@@ -9747,7 +9791,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 438,
+"line": 437,
 "col": 28,
 "end": 101,
 "ru": "  → [Львиный укус] %s исцеляется на %d HP (половина урона). HP: %d → %d",
@@ -9758,7 +9802,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 444,
+"line": 443,
 "col": 27,
 "end": 86,
 "ru": "  → [Могучий удар] %s: +5 урона до конца боя (итого: %d).",
@@ -9769,7 +9813,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 451,
+"line": 450,
 "col": 28,
 "end": 93,
 "ru": "  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d.",
@@ -9780,7 +9824,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 453,
+"line": 452,
 "col": 142,
 "end": 169,
 "ru": "Двигаться вместе с песком",
@@ -9791,7 +9835,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 454,
+"line": 453,
 "col": 27,
 "end": 82,
 "ru": "  → [Двигаться с песком] %s: +20 уклонения на 2 хода.",
@@ -9802,7 +9846,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 463,
+"line": 462,
 "col": 28,
 "end": 90,
 "ru": "  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.",
@@ -9813,7 +9857,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 466,
+"line": 465,
 "col": 120,
 "end": 137,
 "ru": "Волна скарабеев",
@@ -9824,7 +9868,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 467,
+"line": 466,
 "col": 28,
 "end": 98,
 "ru": "  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.",
@@ -9835,7 +9879,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 478,
+"line": 477,
 "col": 144,
 "end": 164,
 "ru": "Отсрочка от смерти",
@@ -9846,7 +9890,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 480,
+"line": 479,
 "col": 146,
 "end": 166,
 "ru": "Отсрочка от смерти",
@@ -9857,7 +9901,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 481,
+"line": 480,
 "col": 28,
 "end": 122,
 "ru": "  → [Отсрочка от смерти] %s: восстановление %d HP (%d → %d), +15 урона и точности на 3 хода.",
@@ -9868,7 +9912,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 483,
+"line": 482,
 "col": 28,
 "end": 96,
 "ru": "  → [Отсрочка от смерти] %s: HP выше 40%% — отсрочка не требуется.",
@@ -9879,7 +9923,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 491,
+"line": 490,
 "col": 146,
 "end": 165,
 "ru": "Древнее проклятие",
@@ -9890,7 +9934,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 492,
+"line": 491,
 "col": 145,
 "end": 164,
 "ru": "Древнее проклятие",
@@ -9901,7 +9945,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 501,
+"line": 500,
 "col": 27,
 "end": 107,
 "ru": "  → [Древнее проклятие] Метка на позиции %d: -2 урона и -2 брони до конца боя.",
@@ -9912,7 +9956,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 508,
+"line": 507,
 "col": 136,
 "end": 149,
 "ru": "Аура смерти",
@@ -9923,7 +9967,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 509,
+"line": 508,
 "col": 27,
 "end": 73,
 "ru": "  → [Аура смерти] %s: -15%% удачи на 2 хода.",
@@ -9934,7 +9978,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 515,
+"line": 514,
 "col": 138,
 "end": 147,
 "ru": "Загадка",
@@ -9945,7 +9989,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 516,
+"line": 515,
 "col": 27,
 "end": 109,
 "ru": "  → [Загадка] %s под загадкой: ранит сфинкса или сдвинется — получит 90%% урона.",
@@ -9956,7 +10000,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 523,
+"line": 522,
 "col": 140,
 "end": 159,
 "ru": "Не бояться смерти",
@@ -9967,7 +10011,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 524,
+"line": 523,
 "col": 140,
 "end": 159,
 "ru": "Не бояться смерти",
@@ -9978,7 +10022,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 525,
+"line": 524,
 "col": 27,
 "end": 88,
 "ru": "  → [Не бояться смерти] %s: -20 брони, +20 урона на 3 хода.",
@@ -9989,7 +10033,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 532,
+"line": 531,
 "col": 28,
 "end": 83,
 "ru": "  → [Лишь один путь] %s восстанавливает %d HP (15%%).",
@@ -10000,7 +10044,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 541,
+"line": 540,
 "col": 31,
 "end": 48,
 "ru": "Услышь мой крик",
@@ -10011,7 +10055,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 542,
+"line": 541,
 "col": 27,
 "end": 89,
 "ru": "  → [Услышь мой крик] Все враги получают 1 уровень забвения.",
@@ -10022,7 +10066,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 549,
+"line": 548,
 "col": 138,
 "end": 160,
 "ru": "Зазубренный трезубец",
@@ -10033,7 +10077,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 552,
+"line": 551,
 "col": 120,
 "end": 142,
 "ru": "Зазубренный трезубец",
@@ -10044,7 +10088,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 556,
+"line": 555,
 "col": 27,
 "end": 98,
 "ru": "  → [Зазубренный трезубец] %s: -10 брони (2), DoT (%d) (2), вперёд 1.",
@@ -10055,7 +10099,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 563,
+"line": 562,
 "col": 120,
 "end": 132,
 "ru": "Лязг цепей",
@@ -10066,7 +10110,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 569,
+"line": 568,
 "col": 27,
 "end": 80,
 "ru": "  → [Лязг цепей] DoT (%d) на 4 хода, цели вперёд 1.",
@@ -10077,7 +10121,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 590,
+"line": 589,
 "col": 147,
 "end": 162,
 "ru": "Симфония боли",
@@ -10088,7 +10132,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 593,
+"line": 592,
 "col": 145,
 "end": 160,
 "ru": "Симфония боли",
@@ -10099,7 +10143,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 594,
+"line": 593,
 "col": 27,
 "end": 101,
 "ru": "  → [Симфония боли] %d дебаффов → союзники +%d урона, +%d удачи (1 ход).",
@@ -10110,7 +10154,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 602,
+"line": 601,
 "col": 136,
 "end": 154,
 "ru": "Пылающий поцелуй",
@@ -10121,7 +10165,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 603,
+"line": 602,
 "col": 135,
 "end": 153,
 "ru": "Пылающий поцелуй",
@@ -10132,7 +10176,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 604,
+"line": 603,
 "col": 27,
 "end": 91,
 "ru": "  → [Пылающий поцелуй] %s: -15 уклонения, -15 атаки на 4 хода.",
@@ -10143,7 +10187,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 610,
+"line": 609,
 "col": 146,
 "end": 162,
 "ru": "Я выбираю тебя",
@@ -10154,7 +10198,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 611,
+"line": 610,
 "col": 27,
 "end": 89,
 "ru": "  → [Я выбираю тебя] %s получает метку провокации на 3 хода.",
@@ -10165,7 +10209,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 619,
+"line": 618,
 "col": 27,
 "end": 64,
 "ru": "  → [Наступление ада] %s: вперёд 1.",
@@ -10176,7 +10220,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 629,
+"line": 628,
 "col": 27,
 "end": 80,
 "ru": "  → [Проникнуть в сны] Все враги теряют 10 величия.",
@@ -10187,7 +10231,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 642,
+"line": 641,
 "col": 27,
 "end": 104,
 "ru": "  → [Адская гильотина] Марка на %s — сработает в начале след. хода дьявола.",
@@ -10198,7 +10242,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 652,
+"line": 651,
 "col": 28,
 "end": 68,
 "ru": "  → [Обезьяньи трюки] Стойка %s сбита.",
@@ -10209,7 +10253,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 653,
+"line": 652,
 "col": 27,
 "end": 72,
 "ru": "  → [Обезьяньи трюки] С %s сняты все баффы.",
@@ -10220,7 +10264,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 663,
+"line": 662,
 "col": 119,
 "end": 133,
 "ru": "Бросок кобры",
@@ -10231,7 +10275,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 664,
+"line": 663,
 "col": 28,
 "end": 95,
 "ru": "  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.",
@@ -10242,7 +10286,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 675,
+"line": 674,
 "col": 131,
 "end": 154,
 "ru": "Кармическое наказание",
@@ -10253,7 +10297,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 676,
+"line": 675,
 "col": 129,
 "end": 152,
 "ru": "Кармическое наказание",
@@ -10264,7 +10308,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 677,
+"line": 676,
 "col": 27,
 "end": 95,
 "ru": "  → [Кармическое наказание] Все враги: -12 точности, -5 уклонения.",
@@ -10275,7 +10319,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 687,
+"line": 686,
 "col": 116,
 "end": 135,
 "ru": "Кислотное дыхание",
@@ -10286,7 +10330,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 689,
+"line": 688,
 "col": 128,
 "end": 147,
 "ru": "Кислотное дыхание",
@@ -10297,7 +10341,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 691,
+"line": 690,
 "col": 28,
 "end": 114,
 "ru": "  → [Кислотное дыхание] Цели получают периодический урон (%d) и -10 брони на 2 хода.",
@@ -10308,7 +10352,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 697,
+"line": 696,
 "col": 145,
 "end": 159,
 "ru": "Ветра судьбы",
@@ -10319,7 +10363,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 698,
+"line": 697,
 "col": 27,
 "end": 89,
 "ru": "  → [Ветра судьбы] %s: вперёд 1, метка невинности на 3 хода.",
@@ -10330,7 +10374,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 704,
+"line": 703,
 "col": 27,
 "end": 122,
 "ru": "  → [Проклятие отчаяния] %s: следующий «Удар хаоса» наложит DoT 0.4 на 5 ходов (зарядов: %d).",
@@ -10341,7 +10385,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 717,
+"line": 716,
 "col": 120,
 "end": 140,
 "ru": "Проклятие отчаяния",
@@ -10352,7 +10396,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 718,
+"line": 717,
 "col": 29,
 "end": 105,
 "ru": "  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.",
@@ -10363,7 +10407,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 720,
+"line": 719,
 "col": 27,
 "end": 84,
 "ru": "  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.",
@@ -10374,7 +10418,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 727,
+"line": 726,
 "col": 27,
 "end": 61,
 "ru": "  → [Чёрная полоса] Марка на %s.",
@@ -10385,7 +10429,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 735,
+"line": 734,
 "col": 135,
 "end": 145,
 "ru": "На удачу",
@@ -10396,7 +10440,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 736,
+"line": 735,
 "col": 27,
 "end": 78,
 "ru": "  → [На удачу] Все союзники: +30% удачи на 1 ход.",
@@ -10407,7 +10451,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 745,
+"line": 744,
 "col": 139,
 "end": 156,
 "ru": "Устрашающий рёв",
@@ -10418,7 +10462,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 749,
+"line": 748,
 "col": 141,
 "end": 158,
 "ru": "Устрашающий рёв",
@@ -10429,7 +10473,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 750,
+"line": 749,
 "col": 27,
 "end": 97,
 "ru": "  → [Устрашающий рёв] Союзники +10 урона, враги -10 урона на 3 хода.",
@@ -10440,7 +10484,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 758,
+"line": 757,
 "col": 140,
 "end": 151,
 "ru": "Наказание",
@@ -10451,7 +10495,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 759,
+"line": 758,
 "col": 27,
 "end": 81,
 "ru": "  → [Наказание] Все союзники: +15 точности на 1 ход.",
@@ -10462,7 +10506,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 777,
+"line": 776,
 "col": 28,
 "end": 111,
 "ru": "  → [Поглотить] Периодический урон с %s снят. %s восстанавливает %d HP (%d → %d).",
@@ -10473,7 +10517,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 793,
+"line": 792,
 "col": 116,
 "end": 141,
 "ru": "Глубоководное проклятие",
@@ -10484,7 +10528,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 794,
+"line": 793,
 "col": 28,
 "end": 107,
 "ru": "  → [Глубоководное проклятие] %s получает периодический урон (%d) на 5 ходов.",
@@ -10495,7 +10539,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 805,
+"line": 804,
 "col": 27,
 "end": 89,
 "ru": "  → [Глубоководное проклятие] Марка на позиции %d на 2 хода.",
@@ -10506,7 +10550,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 812,
+"line": 811,
 "col": 147,
 "end": 163,
 "ru": "Мрачная сделка",
@@ -10517,7 +10561,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 814,
+"line": 813,
 "col": 144,
 "end": 160,
 "ru": "Мрачная сделка",
@@ -10528,7 +10572,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 815,
+"line": 814,
 "col": 27,
 "end": 128,
 "ru": "  → [Мрачная сделка] %s: +3 инициативы на 2 хода, ультимативная способность заблокирована на 1 ход.",
@@ -10539,7 +10583,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 822,
+"line": 821,
 "col": 142,
 "end": 156,
 "ru": "Двойной укус",
@@ -10550,7 +10594,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 823,
+"line": 822,
 "col": 27,
 "end": 78,
 "ru": "  → [Двойной укус] %s ставит метку челюсти на %s.",
@@ -10561,7 +10605,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 833,
+"line": 832,
 "col": 28,
 "end": 90,
 "ru": "  → [Удар трезубцем] +%d доп. урона за %d баффов. HP %s: %d.",
@@ -10572,7 +10616,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 841,
+"line": 840,
 "col": 139,
 "end": 157,
 "ru": "Выпей со смертью",
@@ -10583,7 +10627,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 844,
+"line": 843,
 "col": 135,
 "end": 153,
 "ru": "Выпей со смертью",
@@ -10594,7 +10638,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 845,
+"line": 844,
 "col": 27,
 "end": 103,
 "ru": "  → [Выпей со смертью] %s и %s получают периодический урон (%d) на 2 хода.",
@@ -10605,7 +10649,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 855,
+"line": 854,
 "col": 163,
 "end": 172,
 "ru": "Веселье",
@@ -10616,7 +10660,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 856,
+"line": 855,
 "col": 169,
 "end": 178,
 "ru": "Веселье",
@@ -10627,7 +10671,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 857,
+"line": 856,
 "col": 175,
 "end": 184,
 "ru": "Веселье",
@@ -10638,7 +10682,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 858,
+"line": 857,
 "col": 169,
 "end": 178,
 "ru": "Веселье",
@@ -10649,7 +10693,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 859,
+"line": 858,
 "col": 27,
 "end": 114,
 "ru": "  → [Веселье] Все юниты: +20 удачи, +20 уклонения, -30 точности, -15 брони на 2 хода.",
@@ -10660,7 +10704,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 866,
+"line": 865,
 "col": 27,
 "end": 109,
 "ru": "  → [Кукла вуду] Метка на %s: 50%% урона и дебаффы уходят юниту позади (2 хода).",
@@ -10671,7 +10715,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 886,
+"line": 885,
 "col": 29,
 "end": 74,
 "ru": "  → [Шквал кулаков] %s получает %d урона%s.",
@@ -10682,7 +10726,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 886,
+"line": 885,
 "col": 113,
 "end": 123,
 "ru": " (крит!)",
@@ -10693,7 +10737,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 888,
+"line": 887,
 "col": 29,
 "end": 47,
 "ru": "  → %s повержен!",
@@ -10704,7 +10748,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 902,
+"line": 901,
 "col": 28,
 "end": 84,
 "ru": "  → [Доверься судьбе] %s восстанавливает %d HP (%d%%).",
@@ -10715,7 +10759,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 922,
+"line": 921,
 "col": 157,
 "end": 166,
 "ru": "Аватара",
@@ -10726,7 +10770,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 927,
+"line": 926,
 "col": 30,
 "end": 74,
 "ru": "  → [Аватара] Восстановление %d%% HP (%d).",
@@ -10737,7 +10781,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 928,
+"line": 927,
 "col": 27,
 "end": 87,
 "ru": "  → [Аватара] %s: вперёд 2, 2 случайных эффекта на 3 хода.",
@@ -10748,7 +10792,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 939,
+"line": 938,
 "col": 127,
 "end": 142,
 "ru": "Я и есть боль",
@@ -10759,7 +10803,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 947,
+"line": 946,
 "col": 119,
 "end": 134,
 "ru": "Я и есть боль",
@@ -10770,7 +10814,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 948,
+"line": 947,
 "col": 28,
 "end": 102,
 "ru": "  → [Я и есть боль] %s тоже получает периодический урон (%d) на %d хода.",
@@ -10781,7 +10825,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 949,
+"line": 948,
 "col": 27,
 "end": 104,
 "ru": "  → [Я и есть боль] %s теряет %d HP (7%%). %s получает DoT (%d) на %d хода.",
@@ -10792,7 +10836,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 964,
+"line": 963,
 "col": 27,
 "end": 106,
 "ru": "  → [Торжество зла] Другие боги потеряли %d величия. Урон по противникам: %d.",
@@ -10803,7 +10847,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 972,
+"line": 971,
 "col": 30,
 "end": 85,
 "ru": "  → [Торжество зла] %s получает %d урона. HP: %d → %d",
@@ -10814,7 +10858,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 974,
+"line": 973,
 "col": 31,
 "end": 49,
 "ru": "  → %s повержен!",
@@ -10825,7 +10869,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 994,
+"line": 993,
 "col": 122,
 "end": 139,
 "ru": "Торжество жизни",
@@ -10836,7 +10880,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 996,
+"line": 995,
 "col": 120,
 "end": 137,
 "ru": "Торжество жизни",
@@ -10847,7 +10891,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 998,
+"line": 997,
 "col": 121,
 "end": 138,
 "ru": "Торжество жизни",
@@ -10858,7 +10902,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 999,
+"line": 998,
 "col": 27,
 "end": 97,
 "ru": "  → [Торжество жизни] %s: полное HP, +10 урона/удачи/брони навсегда.",
@@ -10869,7 +10913,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1017,
+"line": 1016,
 "col": 28,
 "end": 94,
 "ru": "  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона).",
@@ -10880,7 +10924,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1035,
+"line": 1034,
 "col": 144,
 "end": 161,
 "ru": "Последняя битва",
@@ -10891,7 +10935,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1036,
+"line": 1035,
 "col": 30,
 "end": 85,
 "ru": "  → [Последняя битва] %s: снято %d баффов, +%d урона.",
@@ -10902,7 +10946,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1037,
+"line": 1036,
 "col": 27,
 "end": 82,
 "ru": "  → [Последняя битва] Все баффы сняты со всех юнитов.",
@@ -10913,7 +10957,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1045,
+"line": 1044,
 "col": 107,
 "end": 119,
 "ru": "Отец богов",
@@ -10924,7 +10968,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1046,
+"line": 1045,
 "col": 103,
 "end": 115,
 "ru": "Отец богов",
@@ -10935,7 +10979,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1048,
+"line": 1047,
 "col": 28,
 "end": 109,
 "ru": "  → [Отец богов] Все союзники получают +1 инициативы и +10 брони на %d ход(ов).",
@@ -10946,7 +10990,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1064,
+"line": 1063,
 "col": 28,
 "end": 91,
 "ru": "  → [Король Асгарда] %s: продлено %d бафф(ов) урона на 1 ход.",
@@ -10957,7 +11001,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1071,
+"line": 1070,
 "col": 145,
 "end": 162,
 "ru": "Растительный яд",
@@ -10968,7 +11012,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1072,
+"line": 1071,
 "col": 27,
 "end": 111,
 "ru": "  → [Растительный яд] %s теперь накладывает периодический урон при атаке (3 хода).",
@@ -10979,40 +11023,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1083,
-"col": 158,
-"end": 176,
-"ru": "Защита из корней",
-"quote": "\"",
-"decision": "done",
-"static": false,
-"src": "ctx.target.active_effects.append({\"stat\": \"armor\", \"value\": _rp_bonus, \"duration\": _rp_cast_duration, \"effect_id\": \"root_protection\", \"source_ability\": Tr.t(\"За"
-},
-{
-"file": "Battle/ability_marker_handlers.gd",
-"line": 1084,
-"col": 156,
-"end": 174,
-"ru": "Защита из корней",
-"quote": "\"",
-"decision": "done",
-"static": false,
-"src": "ctx.target.active_effects.append({\"stat\": \"trigger_marker\", \"value\": 40, \"duration\": _rp_cast_duration, \"effect_id\": \"root_thorns\", \"source_ability\": Tr.t(\"Защи"
-},
-{
-"file": "Battle/ability_marker_handlers.gd",
-"line": 1085,
-"col": 27,
-"end": 87,
-"ru": "  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода).",
-"quote": "\"",
-"decision": "done",
-"static": false,
-"src": "ctx.log_lines.append(Tr.t(\"  → [Защита из корней] %s: +%d брони, шипы 40%% (%d хода).\") % [ctx.target.unit_name, _rp_bonus, _rp_cast_duration])"
-},
-{
-"file": "Battle/ability_marker_handlers.gd",
-"line": 1094,
+"line": 1079,
 "col": 28,
 "end": 62,
 "ru": "  → [Оплетание] Стойка %s сбита.",
@@ -11023,7 +11034,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1096,
+"line": 1081,
 "col": 35,
 "end": 46,
 "ru": "Оплетание",
@@ -11034,7 +11045,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1097,
+"line": 1082,
 "col": 29,
 "end": 75,
 "ru": "  → [Оплетание] %s оглушён (стойки не было).",
@@ -11045,7 +11056,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1099,
+"line": 1084,
 "col": 29,
 "end": 47,
 "ru": "  → [Оплетание] ",
@@ -11056,7 +11067,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1107,
+"line": 1092,
 "col": 27,
 "end": 70,
 "ru": "  → [Изгнать зло] Снято %d бафф(ов) с %s.",
@@ -11067,7 +11078,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1109,
+"line": 1094,
 "col": 35,
 "end": 48,
 "ru": "Изгнать зло",
@@ -11078,7 +11089,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1111,
+"line": 1096,
 "col": 29,
 "end": 83,
 "ru": "  → [Изгнать зло] Более 2 баффов снято — %s оглушён!",
@@ -11089,7 +11100,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1113,
+"line": 1098,
 "col": 29,
 "end": 49,
 "ru": "  → [Изгнать зло] ",
@@ -11100,7 +11111,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1120,
+"line": 1105,
 "col": 35,
 "end": 50,
 "ru": "Кольцо холода",
@@ -11111,7 +11122,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1122,
+"line": 1107,
 "col": 29,
 "end": 75,
 "ru": "  → [Кольцо холода] %s оглушён! (50%% шанс).",
@@ -11122,7 +11133,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1124,
+"line": 1109,
 "col": 29,
 "end": 51,
 "ru": "  → [Кольцо холода] ",
@@ -11133,7 +11144,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1132,
+"line": 1117,
 "col": 119,
 "end": 129,
 "ru": "Аутодафе",
@@ -11144,7 +11155,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1133,
+"line": 1118,
 "col": 28,
 "end": 91,
 "ru": "  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.",
@@ -11155,7 +11166,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1143,
+"line": 1128,
 "col": 27,
 "end": 76,
 "ru": "  → [Аутодафе] Марка на позиции %d на 2 раунда.",
@@ -11166,7 +11177,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1155,
+"line": 1140,
 "col": 28,
 "end": 96,
 "ru": "  → [Исповедь] Снято %d дебафф(ов), восстановлено %d HP (%d → %d).",
@@ -11177,7 +11188,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1157,
+"line": 1142,
 "col": 28,
 "end": 63,
 "ru": "  → [Исповедь] У %s нет дебаффов.",
@@ -11188,7 +11199,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1172,
+"line": 1157,
 "col": 28,
 "end": 98,
 "ru": "  → [Священная кара] +%d урона за %d погибших союзников. HP: %d → %d",
@@ -11199,7 +11210,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1174,
+"line": 1159,
 "col": 29,
 "end": 47,
 "ru": "  → %s повержен!",
@@ -11210,7 +11221,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1182,
+"line": 1167,
 "col": 144,
 "end": 163,
 "ru": "Морская кавалерия",
@@ -11221,7 +11232,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1183,
+"line": 1168,
 "col": 27,
 "end": 89,
 "ru": "  → [Морская кавалерия] %s: +20 брони и +20 атаки на 3 хода.",
@@ -11232,7 +11243,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1193,
+"line": 1178,
 "col": 141,
 "end": 156,
 "ru": "Острые крылья",
@@ -11243,7 +11254,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1194,
+"line": 1179,
 "col": 27,
 "end": 79,
 "ru": "  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.",
@@ -11254,7 +11265,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1208,
+"line": 1193,
 "col": 27,
 "end": 90,
 "ru": "  → [Метать перья] Марка на позиции %d (0,7 урона) на 2 хода.",
@@ -11265,7 +11276,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1214,
+"line": 1199,
 "col": 144,
 "end": 159,
 "ru": "Я такой милый",
@@ -11276,7 +11287,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1215,
+"line": 1200,
 "col": 27,
 "end": 101,
 "ru": "  → [Я такой милый] %s получает метку невинности (50%% перенаправление).",
@@ -11287,7 +11298,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1221,
+"line": 1206,
 "col": 146,
 "end": 160,
 "ru": "Кара с небес",
@@ -11298,7 +11309,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1222,
+"line": 1207,
 "col": 143,
 "end": 157,
 "ru": "Кара с небес",
@@ -11309,7 +11320,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1223,
+"line": 1208,
 "col": 27,
 "end": 86,
 "ru": "  → [Кара с небес] %s: +10 точности и +10 удачи навсегда.",
@@ -11320,7 +11331,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1237,
+"line": 1222,
 "col": 27,
 "end": 80,
 "ru": "  → [Пикировать] Марка на позиции %d (200%% урона).",
@@ -11331,7 +11342,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1248,
+"line": 1233,
 "col": 28,
 "end": 93,
 "ru": "  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d",
@@ -11342,7 +11353,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1260,
+"line": 1245,
 "col": 27,
 "end": 95,
 "ru": "  → [Облако чернил] Нет живых щупалец: %s получает ещё 30 величия.",
@@ -11353,7 +11364,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1269,
+"line": 1254,
 "col": 147,
 "end": 168,
 "ru": "Улучшить снаряжение",
@@ -11364,7 +11375,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1270,
+"line": 1255,
 "col": 148,
 "end": 169,
 "ru": "Улучшить снаряжение",
@@ -11375,7 +11386,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1271,
+"line": 1256,
 "col": 28,
 "end": 90,
 "ru": "  → [Улучшить снаряжение] +%d брони, +%d урона (жетоны: %d).",
@@ -11386,7 +11397,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1274,
+"line": 1259,
 "col": 140,
 "end": 150,
 "ru": "Пассивка",
@@ -11397,7 +11408,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1275,
+"line": 1260,
 "col": 27,
 "end": 72,
 "ru": "  → [Кузнец] %s: +5 брони за бафф союзника.",
@@ -11408,7 +11419,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1280,
+"line": 1265,
 "col": 27,
 "end": 79,
 "ru": "  → [Вперёд] %s: рост пассивки удвоен в этом ходу.",
@@ -11419,7 +11430,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1296,
+"line": 1281,
 "col": 28,
 "end": 99,
 "ru": "  → [Дисбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d",
@@ -11430,7 +11441,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1311,
+"line": 1296,
 "col": 100,
 "end": 112,
 "ru": "Жестокость",
@@ -11441,7 +11452,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1313,
+"line": 1298,
 "col": 150,
 "end": 162,
 "ru": "Жестокость",
@@ -11452,7 +11463,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1314,
+"line": 1299,
 "col": 27,
 "end": 86,
 "ru": "  → [Жестокость] Все юниты: +10 урона, -10 брони (1 ход).",
@@ -11463,7 +11474,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1324,
+"line": 1309,
 "col": 92,
 "end": 103,
 "ru": "Звездопад",
@@ -11474,7 +11485,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1325,
+"line": 1310,
 "col": 27,
 "end": 75,
 "ru": "  → [Звездопад] Все юниты: +10 крита (2 хода).",
@@ -11485,7 +11496,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1336,
+"line": 1321,
 "col": 114,
 "end": 132,
 "ru": "Невинное касание",
@@ -11496,7 +11507,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1337,
+"line": 1322,
 "col": 27,
 "end": 85,
 "ru": "  → [Невинное касание] %s теряет %d бафф(ов), +%d урона.",
@@ -11507,7 +11518,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1349,
+"line": 1334,
 "col": 27,
 "end": 102,
 "ru": "  → [Как повелели звёзды] Союзники получают эффект своих клеток (2 хода).",
@@ -11518,7 +11529,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1360,
+"line": 1345,
 "col": 147,
 "end": 160,
 "ru": "Разделиться",
@@ -11529,7 +11540,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1361,
+"line": 1346,
 "col": 27,
 "end": 106,
 "ru": "  → [Разделиться] %s восстанавливает %d HP (%d → %d), -%d урона до конца боя.",
@@ -11540,7 +11551,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1369,
+"line": 1354,
 "col": 147,
 "end": 169,
 "ru": "Неудержимое цветение",
@@ -11551,7 +11562,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1371,
+"line": 1356,
 "col": 117,
 "end": 139,
 "ru": "Неудержимое цветение",
@@ -11562,7 +11573,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1372,
+"line": 1357,
 "col": 27,
 "end": 124,
 "ru": "  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода.",
@@ -11573,7 +11584,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1378,
+"line": 1363,
 "col": 139,
 "end": 153,
 "ru": "Колючий куст",
@@ -11584,7 +11595,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1379,
+"line": 1364,
 "col": 27,
 "end": 114,
 "ru": "  → [Колючий куст] %s под защитой: атаковавший получит 30%% урона феи шипов (3 хода).",
@@ -11595,7 +11606,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1389,
+"line": 1374,
 "col": 28,
 "end": 89,
 "ru": "  → [Высасывание жизни] %s восстанавливает %d HP (%d → %d).",
@@ -11606,7 +11617,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1395,
+"line": 1380,
 "col": 95,
 "end": 115,
 "ru": "Стимулировать рост",
@@ -11617,7 +11628,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1396,
+"line": 1381,
 "col": 27,
 "end": 80,
 "ru": "  → [Стимулировать рост] %s: +4 урона до конца боя.",
@@ -11628,7 +11639,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1409,
+"line": 1394,
 "col": 27,
 "end": 82,
 "ru": "  → [Гнев природы] %s: длительность %d дебафф(ов) +1.",
@@ -11639,7 +11650,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1422,
+"line": 1407,
 "col": 29,
 "end": 98,
 "ru": "  → [Очищающий рог] +%d чистого урона за %d дебафф(ов). HP: %d → %d",
@@ -11650,7 +11661,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1432,
+"line": 1417,
 "col": 27,
 "end": 107,
 "ru": "  → [Кровь единорога] %s теряет %d HP, %s восстанавливает полное HP (%d → %d).",
@@ -11661,7 +11672,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1440,
+"line": 1425,
 "col": 27,
 "end": 89,
 "ru": "  → [Нескончаемый рост] Щитов смерти: %d → %d (максимум %d).",
@@ -11672,7 +11683,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1452,
+"line": 1437,
 "col": 28,
 "end": 113,
 "ru": "  → [Ярость океана] Щупалец не осталось — %s получает %d урона (150%%). HP: %d → %d",
@@ -11683,7 +11694,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1466,
+"line": 1451,
 "col": 29,
 "end": 94,
 "ru": "  → [Ярость океана] %s бьёт %s на %d урона (150%%). HP: %d → %d",
@@ -11694,7 +11705,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1479,
+"line": 1464,
 "col": 27,
 "end": 91,
 "ru": "  → [Трехголовый] %s в следующем раунде совершит три действия.",
@@ -11705,7 +11716,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1489,
+"line": 1474,
 "col": 27,
 "end": 95,
 "ru": "  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d",
@@ -11716,7 +11727,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1495,
+"line": 1480,
 "col": 29,
 "end": 122,
 "ru": "  → [Стрела в моём теле] %s снимает с себя %d дебафф(ов) — противники получают по %d урона.",
@@ -11727,7 +11738,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1500,
+"line": 1485,
 "col": 31,
 "end": 70,
 "ru": "    %s получает %d урона. HP: %d → %d",
@@ -11738,7 +11749,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1520,
+"line": 1505,
 "col": 28,
 "end": 80,
 "ru": "  → [На дно] +%d бонусного урона за %d дебафф(ов).",
@@ -11749,7 +11760,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1529,
+"line": 1514,
 "col": 28,
 "end": 75,
 "ru": "  → [Ласка кнута] +%d урона за %d дебафф(ов).",
@@ -11760,7 +11771,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1537,
+"line": 1522,
 "col": 27,
 "end": 91,
 "ru": "  → [Наказание для недостойных] +%d урона (у цели %d величия).",
@@ -11771,7 +11782,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1544,
+"line": 1529,
 "col": 27,
 "end": 85,
 "ru": "  → [Злобный удар] Урон чистый (удача цели %d%% < 10%%).",
@@ -11782,7 +11793,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1551,
+"line": 1536,
 "col": 28,
 "end": 86,
 "ru": "  → [Нисхождение с небес] +%d урона за %d бафф(ов) цели.",
@@ -11793,7 +11804,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1558,
+"line": 1543,
 "col": 28,
 "end": 91,
 "ru": "  → [Непослушание] +%d урона за %d%% собственной брони Кощея.",
@@ -11804,7 +11815,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1566,
+"line": 1551,
 "col": 28,
 "end": 83,
 "ru": "  → [Кончик иглы] +%d урона за %d потерянных зарядов.",
@@ -11815,7 +11826,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1574,
+"line": 1559,
 "col": 28,
 "end": 86,
 "ru": "  → [Прах к праху] +%d бонусного урона за %d дебафф(ов).",
@@ -11826,7 +11837,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1580,
+"line": 1565,
 "col": 27,
 "end": 86,
 "ru": "  → [В Тартар] Урон = %d (80%% от недостающего HP %d/%d).",
@@ -11837,7 +11848,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1594,
+"line": 1579,
 "col": 28,
 "end": 91,
 "ru": "  → [Крошить кости] Ярость Они! Критический удар (+20% шанс).",
@@ -11848,7 +11859,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1604,
+"line": 1589,
 "col": 28,
 "end": 95,
 "ru": "  → [Отважный удар] Союзник пал в этом раунде — критический удар!",
@@ -11859,7 +11870,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1611,
+"line": 1596,
 "col": 28,
 "end": 73,
 "ru": "  → [Тяжёлый удар] +%d урона за %d%% брони.",
@@ -11870,7 +11881,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1623,
+"line": 1608,
 "col": 28,
 "end": 82,
 "ru": "  → [Клинок востока] +20%% урона (щит активен): +%d.",
@@ -11881,7 +11892,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1631,
+"line": 1616,
 "col": 28,
 "end": 80,
 "ru": "  → [Пагубное касание] +%d урона за %d дебафф(ов).",
@@ -11892,7 +11903,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1638,
+"line": 1623,
 "col": 27,
 "end": 87,
 "ru": "  → [Чёрная молния] Заклинание использовано — чистый урон!",
@@ -11903,7 +11914,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1645,
+"line": 1630,
 "col": 27,
 "end": 73,
 "ru": "  → [Доверься судьбе] Урон уменьшен на %d%%.",
@@ -11914,7 +11925,7 @@
 },
 {
 "file": "Battle/ability_marker_handlers.gd",
-"line": 1657,
+"line": 1642,
 "col": 28,
 "end": 108,
 "ru": "  → [Удар копья] %s получает %d уже висящего периодического урона. HP: %d → %d",
@@ -13960,7 +13971,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 88,
+"line": 92,
 "col": 63,
 "end": 71,
 "ru": "Сирена",
@@ -13971,7 +13982,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 90,
+"line": 94,
 "col": 31,
 "end": 80,
 "ru": "🧜‍♀️ [Сирена] %s: +%d уклонения (%d союзников).",
@@ -13982,7 +13993,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 115,
+"line": 119,
 "col": 143,
 "end": 154,
 "ru": "Наставник",
@@ -13993,7 +14004,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 129,
+"line": 133,
 "col": 31,
 "end": 47,
 "ru": "Сторожевой пес",
@@ -14004,7 +14015,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 129,
+"line": 133,
 "col": 73,
 "end": 94,
 "ru": "Подавляющий обстрел",
@@ -14015,7 +14026,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 134,
+"line": 138,
 "col": 31,
 "end": 88,
 "ru": "%s [%s] %s наносит %d урона %s за действие. HP: %d → %d",
@@ -14026,7 +14037,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 136,
+"line": 140,
 "col": 32,
 "end": 55,
 "ru": "  → %s повержен (%s)!",
@@ -14037,7 +14048,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 158,
+"line": 162,
 "col": 31,
 "end": 93,
 "ru": "🐺 [Засада] %s наносит %d урона %s (150%% атаки). HP: %d → %d",
@@ -14048,7 +14059,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 160,
+"line": 164,
 "col": 32,
 "end": 67,
 "ru": "  → %s повержен засадой оборотня!",
@@ -14059,7 +14070,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 185,
+"line": 189,
 "col": 21,
 "end": 32,
 "ru": "Гладиатор",
@@ -14070,7 +14081,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 188,
+"line": 192,
 "col": 21,
 "end": 29,
 "ru": "Гоплит",
@@ -14081,7 +14092,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 212,
+"line": 216,
 "col": 23,
 "end": 100,
 "ru": "🔄 [Трансформация] %s (линия %d) превращается в %s (+20%% HP/урон/точность)!",
@@ -14092,7 +14103,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 237,
+"line": 241,
 "col": 140,
 "end": 159,
 "ru": "Пассивка Оборотня",
@@ -14103,7 +14114,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 238,
+"line": 242,
 "col": 137,
 "end": 156,
 "ru": "Пассивка Оборотня",
@@ -14114,7 +14125,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 239,
+"line": 243,
 "col": 139,
 "end": 158,
 "ru": "Пассивка Оборотня",
@@ -14125,7 +14136,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 240,
+"line": 244,
 "col": 30,
 "end": 100,
 "ru": "🐺 [Оборотень] %s: с 3-го раунда +30 уклонения, +30 удачи, +30 урона.",
@@ -14136,7 +14147,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 254,
+"line": 258,
 "col": 24,
 "end": 71,
 "ru": "  → Нет свободной позиции для призыва Валуна!",
@@ -14147,7 +14158,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 258,
+"line": 262,
 "col": 24,
 "end": 61,
 "ru": "  → Ошибка загрузки ресурса Валуна!",
@@ -14158,7 +14169,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 270,
+"line": 274,
 "col": 144,
 "end": 151,
 "ru": "Валун",
@@ -14169,7 +14180,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 277,
+"line": 281,
 "col": 23,
 "end": 74,
 "ru": "  → [Каменная стена] Призван Валун на позицию %d!",
@@ -14180,7 +14191,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 292,
+"line": 296,
 "col": 22,
 "end": 32,
 "ru": "Булыжник",
@@ -14191,7 +14202,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 302,
+"line": 306,
 "col": 144,
 "end": 161,
 "ru": "Красивый камень",
@@ -14202,7 +14213,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 308,
+"line": 312,
 "col": 28,
 "end": 89,
 "ru": "🪨 [Красивый камень] Призван союзный Булыжник на позицию %d!",
@@ -14213,7 +14224,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 318,
+"line": 322,
 "col": 28,
 "end": 73,
 "ru": "⚡ %s обрушивает Гнев Бога Грома — 5 ударов!",
@@ -14224,7 +14235,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 329,
+"line": 333,
 "col": 30,
 "end": 59,
 "ru": "  [Удар %d] → Промах по %s.",
@@ -14235,7 +14246,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 339,
+"line": 343,
 "col": 23,
 "end": 33,
 "ru": " (крит!)",
@@ -14246,7 +14257,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 340,
+"line": 344,
 "col": 29,
 "end": 80,
 "ru": "  [Удар %d] → %s получает %d урона%s. HP: %d → %d",
@@ -14257,7 +14268,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 344,
+"line": 348,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -14268,7 +14279,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 370,
+"line": 374,
 "col": 29,
 "end": 73,
 "ru": "  → %s (стойка Охота) промахивается по %s.",
@@ -14279,7 +14290,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 374,
+"line": 378,
 "col": 22,
 "end": 32,
 "ru": " (крит!)",
@@ -14290,7 +14301,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 375,
+"line": 379,
 "col": 28,
 "end": 86,
 "ru": "  → %s (стойка Охота) наносит %d урона%s %s. HP: %d → %d",
@@ -14301,7 +14312,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 381,
+"line": 385,
 "col": 29,
 "end": 47,
 "ru": "  → %s повержен!",
@@ -14312,7 +14323,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 395,
+"line": 399,
 "col": 12,
 "end": 24,
 "ru": "Взять след",
@@ -14323,7 +14334,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 405,
+"line": 409,
 "col": 24,
 "end": 65,
 "ru": "  → %s: снято %d стак(ов) «Взять след».",
@@ -14334,7 +14345,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 414,
+"line": 418,
 "col": 28,
 "end": 81,
 "ru": "🗡️ %s (стойка «Я знаю, что делаю») наносит 2 удара!",
@@ -14345,7 +14356,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 424,
+"line": 428,
 "col": 30,
 "end": 59,
 "ru": "  [Удар %d] → Промах по %s.",
@@ -14356,7 +14367,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 427,
+"line": 431,
 "col": 23,
 "end": 33,
 "ru": " (крит!)",
@@ -14367,7 +14378,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 428,
+"line": 432,
 "col": 29,
 "end": 80,
 "ru": "  [Удар %d] → %s получает %d урона%s. HP: %d → %d",
@@ -14378,7 +14389,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 433,
+"line": 437,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -14389,7 +14400,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 446,
+"line": 450,
 "col": 28,
 "end": 79,
 "ru": "💥 %s (стойка «Бомбардировка») обрушивает 4 удара!",
@@ -14400,7 +14411,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 456,
+"line": 460,
 "col": 30,
 "end": 59,
 "ru": "  [Удар %d] → Промах по %s.",
@@ -14411,7 +14422,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 459,
+"line": 463,
 "col": 23,
 "end": 33,
 "ru": " (крит!)",
@@ -14422,7 +14433,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 460,
+"line": 464,
 "col": 29,
 "end": 80,
 "ru": "  [Удар %d] → %s получает %d урона%s. HP: %d → %d",
@@ -14433,7 +14444,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 465,
+"line": 469,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -14444,7 +14455,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 484,
+"line": 488,
 "col": 147,
 "end": 165,
 "ru": "Настоящий король",
@@ -14455,7 +14466,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 485,
+"line": 489,
 "col": 25,
 "end": 110,
 "ru": "  → [Настоящий король] %s перехватывает %d величия. %s получает +%d HP и +10 брони.",
@@ -14466,7 +14477,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 510,
+"line": 514,
 "col": 145,
 "end": 157,
 "ru": "Предвидеть",
@@ -14477,7 +14488,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 512,
+"line": 516,
 "col": 142,
 "end": 154,
 "ru": "Предвидеть",
@@ -14488,7 +14499,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 513,
+"line": 517,
 "col": 28,
 "end": 100,
 "ru": "  → [Предвидеть] Все союзники: +20 уклонения, +15 удачи на %d ход(ов).",
@@ -14499,7 +14510,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 516,
+"line": 520,
 "col": 28,
 "end": 73,
 "ru": "👑 [Сет] Настоящий король: стойка завершена.",
@@ -14510,7 +14521,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 525,
+"line": 529,
 "col": 160,
 "end": 170,
 "ru": "Рагнарек",
@@ -14521,7 +14532,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 526,
+"line": 530,
 "col": 28,
 "end": 80,
 "ru": "🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%.",
@@ -14532,7 +14543,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 529,
+"line": 533,
 "col": 29,
 "end": 77,
 "ru": "🔥 [Локи] Рагнарек! Двойной крит, но целей нет.",
@@ -14543,7 +14554,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 531,
+"line": 535,
 "col": 28,
 "end": 82,
 "ru": "🔥 [Локи] Рагнарек! Все враги получают урон, крит x2!",
@@ -14554,7 +14565,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 538,
+"line": 542,
 "col": 30,
 "end": 49,
 "ru": "  → Промах по %s.",
@@ -14565,7 +14576,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 541,
+"line": 545,
 "col": 23,
 "end": 33,
 "ru": " (крит!)",
@@ -14576,7 +14587,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 542,
+"line": 546,
 "col": 29,
 "end": 70,
 "ru": "  → %s получает %d урона%s. HP: %d → %d",
@@ -14587,7 +14598,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 545,
+"line": 549,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -14598,7 +14609,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 565,
+"line": 569,
 "col": 29,
 "end": 99,
 "ru": "🛡️ [Бессмертный] %s: «Мой бой не окончен» — щит смерти восстановлен!",
@@ -14609,7 +14620,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 567,
+"line": 571,
 "col": 108,
 "end": 128,
 "ru": "Мой бой не окончен",
@@ -14620,7 +14631,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 568,
+"line": 572,
 "col": 29,
 "end": 109,
 "ru": "🛡️ [Бессмертный] %s: щит ещё цел — получает 20 периодического урона на 2 хода.",
@@ -14631,7 +14642,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 581,
+"line": 585,
 "col": 138,
 "end": 152,
 "ru": "Слава солнцу",
@@ -14642,7 +14653,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 584,
+"line": 588,
 "col": 28,
 "end": 115,
 "ru": "☀️ [Жрец Ра] %s: Слава солнцу! Союзники +10 уклонения, урон Пустыни по врагам удвоен.",
@@ -14653,7 +14664,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 590,
+"line": 594,
 "col": 133,
 "end": 147,
 "ru": "Облик статуи",
@@ -14664,7 +14675,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 595,
+"line": 599,
 "col": 29,
 "end": 102,
 "ru": "🗿 [Сфинкс] %s: Облик статуи! +30 брони, восстановление %d HP (%d → %d).",
@@ -14675,7 +14686,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 597,
+"line": 601,
 "col": 29,
 "end": 70,
 "ru": "🗿 [Сфинкс] %s: Облик статуи! +30 брони.",
@@ -14686,7 +14697,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 603,
+"line": 607,
 "col": 135,
 "end": 153,
 "ru": "Зарыться в песок",
@@ -14697,7 +14708,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 611,
+"line": 615,
 "col": 30,
 "end": 108,
 "ru": "🪲 [Скарабей] %s: +40%% уклонения. %s получает %d урона из песка. HP: %d → %d",
@@ -14708,7 +14719,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 614,
+"line": 618,
 "col": 31,
 "end": 49,
 "ru": "  → %s повержен!",
@@ -14719,7 +14730,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 618,
+"line": 622,
 "col": 30,
 "end": 101,
 "ru": "🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s.",
@@ -14730,7 +14741,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 621,
+"line": 625,
 "col": 139,
 "end": 157,
 "ru": "Зарыться в песок",
@@ -14741,7 +14752,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 622,
+"line": 626,
 "col": 30,
 "end": 62,
 "ru": "  → %s: -15 точности на 1 ход.",
@@ -14752,7 +14763,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 624,
+"line": 628,
 "col": 29,
 "end": 83,
 "ru": "🪲 [Скарабей] %s зарывается в песок: +40%% уклонения.",
@@ -14763,7 +14774,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 641,
+"line": 645,
 "col": 17,
 "end": 103,
 "ru": "  → [Сфинкс] Загадка не разгадана! %s получает %d урона (90%% макс. HP). HP: %d → %d",
@@ -14774,7 +14785,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 653,
+"line": 657,
 "col": 20,
 "end": 75,
 "ru": "  → [Сфинкс] %s питается разгадкой: +%d HP (%d → %d).",
@@ -14785,7 +14796,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 660,
+"line": 664,
 "col": 19,
 "end": 54,
 "ru": "  → %s повержен Загадкой Сфинкса!",
@@ -14796,7 +14807,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 672,
+"line": 676,
 "col": 28,
 "end": 94,
 "ru": "🌧️ [Они] Пламенный дождь! 5 огненных ударов по случайным врагам.",
@@ -14807,7 +14818,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 682,
+"line": 686,
 "col": 30,
 "end": 59,
 "ru": "  → Удар #%d: промах по %s.",
@@ -14818,7 +14829,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 685,
+"line": 689,
 "col": 29,
 "end": 78,
 "ru": "  → Удар #%d: %s получает %d урона. HP: %d → %d",
@@ -14829,7 +14840,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 688,
+"line": 692,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -14840,7 +14851,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 701,
+"line": 705,
 "col": 29,
 "end": 92,
 "ru": "⚔️ [Титан] Рождённый для битвы! Но целей на позициях 1-2 нет.",
@@ -14851,7 +14862,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 704,
+"line": 708,
 "col": 28,
 "end": 88,
 "ru": "⚔️ [Титан] Рождённый для битвы! 80% урона по позициям 1-2.",
@@ -14862,7 +14873,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 710,
+"line": 714,
 "col": 30,
 "end": 49,
 "ru": "  → Промах по %s.",
@@ -14873,7 +14884,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 713,
+"line": 717,
 "col": 29,
 "end": 68,
 "ru": "  → %s получает %d урона. HP: %d → %d",
@@ -14884,7 +14895,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 716,
+"line": 720,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -14895,7 +14906,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 729,
+"line": 733,
 "col": 13,
 "end": 71,
 "ru": "[На меня!] %s восстанавливает %d HP при атаке (%d → %d).",
@@ -14906,7 +14917,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 752,
+"line": 756,
 "col": 24,
 "end": 84,
 "ru": "  → [Молот молний] %s получает %d чистого урона (%d → %d).",
@@ -14917,7 +14928,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 755,
+"line": 759,
 "col": 25,
 "end": 43,
 "ru": "  → %s повержен!",
@@ -14928,7 +14939,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 761,
+"line": 765,
 "col": 43,
 "end": 57,
 "ru": "Молот молний",
@@ -14939,7 +14950,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 763,
+"line": 767,
 "col": 26,
 "end": 58,
 "ru": "  → [Молот молний] %s оглушён.",
@@ -14950,7 +14961,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 765,
+"line": 769,
 "col": 26,
 "end": 47,
 "ru": "  → [Молот молний] ",
@@ -14961,7 +14972,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 777,
+"line": 781,
 "col": 28,
 "end": 72,
 "ru": "⛈ Вечная буря Зевса — %d удар(ов) молнией!",
@@ -14972,7 +14983,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 787,
+"line": 791,
 "col": 30,
 "end": 61,
 "ru": "  [Молния %d] → Промах по %s.",
@@ -14983,7 +14994,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 793,
+"line": 797,
 "col": 23,
 "end": 33,
 "ru": " (крит!)",
@@ -14994,7 +15005,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 794,
+"line": 798,
 "col": 29,
 "end": 82,
 "ru": "  [Молния %d] → %s получает %d урона%s. HP: %d → %d",
@@ -15005,7 +15016,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 798,
+"line": 802,
 "col": 30,
 "end": 48,
 "ru": "  → %s повержен!",
@@ -15016,7 +15027,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 819,
+"line": 823,
 "col": 140,
 "end": 160,
 "ru": "Пассивка Валькирии",
@@ -15027,7 +15038,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 820,
+"line": 824,
 "col": 25,
 "end": 81,
 "ru": "  → [Пассивка Валькирии] %s получает +%d %s на %d ход.",
@@ -15038,7 +15049,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 855,
+"line": 859,
 "col": 167,
 "end": 180,
 "ru": "Щиты смерти",
@@ -15049,7 +15060,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 868,
+"line": 872,
 "col": 28,
 "end": 123,
 "ru": "🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d.",
@@ -15060,7 +15071,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 897,
+"line": 901,
 "col": 137,
 "end": 155,
 "ru": "Пассивка Кракена",
@@ -15071,7 +15082,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 898,
+"line": 902,
 "col": 141,
 "end": 159,
 "ru": "Пассивка Кракена",
@@ -15082,7 +15093,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 927,
+"line": 931,
 "col": 28,
 "end": 95,
 "ru": "🔱 [Посейдон] %s лечится за %d уникальных баффов: +%d HP (%d → %d)",
@@ -15093,7 +15104,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 940,
+"line": 944,
 "col": 32,
 "end": 94,
 "ru": "🐍 [Медуза] %s поглощает чьё-то оцепенение: +%d HP (%d → %d).",
@@ -15104,7 +15115,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 1013,
+"line": 1017,
 "col": 24,
 "end": 43,
 "ru": "  → [Кукла вуду] ",
@@ -15115,7 +15126,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 1018,
+"line": 1022,
 "col": 69,
 "end": 77,
 "ru": "Дебафф",
@@ -15126,7 +15137,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 1019,
+"line": 1023,
 "col": 51,
 "end": 66,
 "ru": " (кукла вуду)",
@@ -15137,7 +15148,7 @@
 },
 {
 "file": "Battle/battle_passives.gd",
-"line": 1034,
+"line": 1038,
 "col": 23,
 "end": 73,
 "ru": "  → [Кукла вуду] %s копирует %d дебафф(ов) с %s.",
@@ -15280,7 +15291,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 321,
+"line": 325,
 "col": 8,
 "end": 20,
 "ru": "Крит. шанс",
@@ -15291,7 +15302,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 322,
+"line": 326,
 "col": 8,
 "end": 18,
 "ru": "Фантазии",
@@ -15302,7 +15313,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 322,
+"line": 326,
 "col": 39,
 "end": 49,
 "ru": "фантазии",
@@ -15313,7 +15324,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 322,
+"line": 326,
 "col": 70,
 "end": 80,
 "ru": "Фантазия",
@@ -15324,7 +15335,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 322,
+"line": 326,
 "col": 101,
 "end": 111,
 "ru": "фантазия",
@@ -15335,7 +15346,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 322,
+"line": 326,
 "col": 132,
 "end": 142,
 "ru": "фантазию",
@@ -15346,7 +15357,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 322,
+"line": 326,
 "col": 163,
 "end": 174,
 "ru": "фантазией",
@@ -15357,7 +15368,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 323,
+"line": 327,
 "col": 8,
 "end": 18,
 "ru": "Здоровье",
@@ -15368,7 +15379,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 323,
+"line": 327,
 "col": 38,
 "end": 48,
 "ru": "здоровья",
@@ -15379,7 +15390,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 323,
+"line": 327,
 "col": 68,
 "end": 78,
 "ru": "здоровье",
@@ -15390,7 +15401,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 324,
+"line": 328,
 "col": 8,
 "end": 20,
 "ru": "Инициатива",
@@ -15401,7 +15412,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 324,
+"line": 328,
 "col": 44,
 "end": 56,
 "ru": "инициативы",
@@ -15412,7 +15423,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 324,
+"line": 328,
 "col": 80,
 "end": 92,
 "ru": "инициативе",
@@ -15423,7 +15434,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 324,
+"line": 328,
 "col": 116,
 "end": 128,
 "ru": "инициатива",
@@ -15434,7 +15445,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 325,
+"line": 329,
 "col": 8,
 "end": 18,
 "ru": "Точность",
@@ -15445,7 +15456,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 325,
+"line": 329,
 "col": 40,
 "end": 50,
 "ru": "точности",
@@ -15456,7 +15467,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 325,
+"line": 329,
 "col": 72,
 "end": 82,
 "ru": "точность",
@@ -15467,7 +15478,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 326,
+"line": 330,
 "col": 8,
 "end": 19,
 "ru": "Уклонение",
@@ -15478,7 +15489,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 326,
+"line": 330,
 "col": 40,
 "end": 51,
 "ru": "уклонения",
@@ -15489,7 +15500,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 326,
+"line": 330,
 "col": 72,
 "end": 83,
 "ru": "уклонению",
@@ -15500,7 +15511,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 326,
+"line": 330,
 "col": 104,
 "end": 115,
 "ru": "уклонение",
@@ -15511,7 +15522,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 327,
+"line": 331,
 "col": 8,
 "end": 17,
 "ru": "Величие",
@@ -15522,7 +15533,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 327,
+"line": 331,
 "col": 36,
 "end": 45,
 "ru": "величия",
@@ -15533,7 +15544,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 327,
+"line": 331,
 "col": 64,
 "end": 73,
 "ru": "величие",
@@ -15544,7 +15555,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 328,
+"line": 332,
 "col": 8,
 "end": 15,
 "ru": "Броня",
@@ -15555,7 +15566,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 328,
+"line": 332,
 "col": 34,
 "end": 41,
 "ru": "брони",
@@ -15566,7 +15577,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 328,
+"line": 332,
 "col": 60,
 "end": 67,
 "ru": "броне",
@@ -15577,7 +15588,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 328,
+"line": 332,
 "col": 86,
 "end": 93,
 "ru": "броня",
@@ -15588,7 +15599,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 329,
+"line": 333,
 "col": 8,
 "end": 14,
 "ru": "Крит",
@@ -15599,7 +15610,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 329,
+"line": 333,
 "col": 32,
 "end": 39,
 "ru": "криту",
@@ -15610,7 +15621,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 329,
+"line": 333,
 "col": 57,
 "end": 64,
 "ru": "удачи",
@@ -15621,7 +15632,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 329,
+"line": 333,
 "col": 82,
 "end": 89,
 "ru": "Удача",
@@ -15632,7 +15643,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 329,
+"line": 333,
 "col": 107,
 "end": 114,
 "ru": "удача",
@@ -15643,7 +15654,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 330,
+"line": 334,
 "col": 8,
 "end": 14,
 "ru": "Урон",
@@ -15654,7 +15665,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 330,
+"line": 334,
 "col": 34,
 "end": 41,
 "ru": "урона",
@@ -15665,7 +15676,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 330,
+"line": 334,
 "col": 61,
 "end": 67,
 "ru": "урон",
@@ -15676,7 +15687,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 427,
+"line": 431,
 "col": 12,
 "end": 106,
 "ru": "30% шанс туманного раунда (60%, пока жив Йотун): у всех героев -20 к урону (атаке) на 1 ход.",
@@ -15687,7 +15698,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 428,
+"line": 432,
 "col": 9,
 "end": 75,
 "ru": "Каждый раунд все боги теряют 5 величия, игрок теряет 5 фантазии.",
@@ -15698,7 +15709,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 429,
+"line": 433,
 "col": 12,
 "end": 72,
 "ru": "Юнит с бронёй выше 50 получает регенерацию 7% HP на 1 ход.",
@@ -15709,7 +15720,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 430,
+"line": 434,
 "col": 11,
 "end": 128,
 "ru": "Враг (не бог), получивший урон и оставшийся в живых, получает +10 уклонения на 1 ход (стакается; у Купидона — +20).",
@@ -15720,7 +15731,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 431,
+"line": 435,
 "col": 10,
 "end": 125,
 "ru": "Враги на позициях 1-4 получают фиксированные бонусы клетки: +10 брони / регенерация 10% / +10% удачи / +10 урона.",
@@ -15731,7 +15742,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 432,
+"line": 436,
 "col": 14,
 "end": 81,
 "ru": "Уникальных боевых правил нет — только флейвор-текст в начале боя.",
@@ -15742,7 +15753,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 433,
+"line": 437,
 "col": 10,
 "end": 86,
 "ru": "Урон от способностей увеличен на 20% (не действует на периодический урон).",
@@ -15753,7 +15764,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 434,
+"line": 438,
 "col": 11,
 "end": 91,
 "ru": "Заклинания стоят x1.5 фантазии; всего до 2 заклинаний за раунд на всю команду.",
@@ -15764,7 +15775,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 435,
+"line": 439,
 "col": 11,
 "end": 165,
 "ru": "В начале раунда все юниты получают 5 чистого урона, но не ниже 1 HP (герои — до 10 при «Славе солнцу»). Жрец Ра защищает своих союзников от этого урона.",
@@ -15775,7 +15786,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 436,
+"line": 440,
 "col": 11,
 "end": 136,
 "ru": "Смена позиции наносит 20 чистого урона в нечётные раунды («Бурные потоки») или лечит на 10% HP в чётные («Спокойные воды»).",
@@ -15786,7 +15797,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 437,
+"line": 441,
 "col": 11,
 "end": 66,
 "ru": "Каждый раунд инициатива героев снижается на 1 (до 0).",
@@ -15797,7 +15808,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 438,
+"line": 442,
 "col": 10,
 "end": 56,
 "ru": "Героям доступно уникальное заклинание «Ром».",
@@ -15808,7 +15819,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 439,
+"line": 443,
 "col": 11,
 "end": 66,
 "ru": "Критический удар наносит x3 урона вместо обычного x2.",
@@ -15819,7 +15830,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 440,
+"line": 444,
 "col": 11,
 "end": 81,
 "ru": "Если бог (герой) получает дебафф — он получает ещё 15 чистого урона.",
@@ -15830,7 +15841,7 @@
 },
 {
 "file": "Battle/battle_scene.gd",
-"line": 441,
+"line": 445,
 "col": 10,
 "end": 230,
 "ru": "Бог на первой позиции копит дебафф (-1 инициатива, -5 брони и -5 уклонения за ход, суммируется, пока стоит). Утопленница «Вниз» может продлить дебафф на 1 ход после ухода с позиции — стек сохранится, если бог вернётся.",

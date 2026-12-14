@@ -194,7 +194,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 		# Красный Они «Пламенный дождь» — то же самое: 0.3 — множитель 5 ударов в начале
 		# следующего хода; раньше вход в стойку бил по самому Они (цель «На себя»).
 		if ability.stance_effect_type == "filibuster_double_hit" or ability.stance_effect_type == "bombardment_stance" \
-				or ability.stance_effect_type == "oni_flaming_rain":
+				or ability.stance_effect_type == "oni_flaming_rain" or ability.stance_effect_type == "indigo_hunt_stance":
 			deals_damage = false
 		# Применять ли эффекты/дебаффы по цели: на союзника (или себя) — всегда;
 		# на врага — по проверке точности vs уклонения, даже если способность не наносит
@@ -303,7 +303,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					log_lines.append(Tr.t("  → [Большой] %s промахнулся и получает 15 чистого урона. HP: %d → %d") % [attacker.unit_name, _cb_hp_b, attacker.current_hp])
 				# ═══ OnMiss: способность «Подлая заточка» и аналогичные ═══
 				if "condition" in ability and ability.condition == "OnMiss":
-					_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, ability)
+					_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, _condition_ability(ability))
 					log_lines.append(Tr.t("  → [Промах] %s: %s.") % [attacker.unit_name, DataTables.describe_effect(ability.condition_effect, ability.condition_effect_value)])
 				# Сусаноо «Отражение»: контратакует и промахнувшихся по нему
 				if target.active_stance != null and target.active_stance.stance_effect_type == "susanoo_reflection" and target.current_hp > 0 and attacker.current_hp > 0:
@@ -844,7 +844,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 									log_lines.append(Tr.t("  → [Переиграть/Крит] %s (за %s) получает периодический урон (%d) на 2 хода.") % [behind_unit.unit_name, target.unit_name, pdmg])
 								break
 					else:
-						_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, ability)
+						_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, _condition_ability(ability))
 						log_lines.append(Tr.t("  → [Крит] %s: %s.") % [attacker.unit_name, DataTables.describe_effect(ability.condition_effect, ability.condition_effect_value)])
 				
 				# ═══ Локация: Облака — после попадания по врагу (не богу) ═══
@@ -881,7 +881,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					])
 		
 		if "condition" in ability and ability.condition == "OnKill" and target.current_hp <= 0:
-			_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, ability)
+			_scene.effects.apply_effect_to_target(attacker, attacker, ability.condition_effect, _condition_ability(ability))
 		
 		# Примечание: щиты "Кощей: заряды жизни" и "Бессмертный: щит смерти" теперь
 		# проверяются прямо в Combatant.take_damage(), ДО died.emit() — см. звук/лог
@@ -1317,3 +1317,18 @@ func compute_effect_duration(attacker: Combatant, target: Combatant, base_durati
 # ══════════════════════════════════════════════
 #  ПАССИВНЫЕ СПОСОБНОСТИ ПЕРСОНАЖЕЙ
 # ══════════════════════════════════════════════
+
+
+## Условный эффект (OnMiss/OnCrit/…) хранит значение и длительность в condition_effect_value/
+## condition_effect_duration, а apply_effect_to_target читает effect_values/effect_durations.
+## Раньше туда передавалась сама способность — и значение было 0 (матрос «Подлая заточка»
+## давал +0 уклонения вместо +15).
+func _condition_ability(ability: AbilityResource) -> AbilityResource:
+	var ab := ability.duplicate() as AbilityResource
+	var vals: Dictionary[String, int] = {}
+	vals[ability.condition_effect] = ability.condition_effect_value
+	ab.effect_values = vals
+	var durs: Dictionary[String, int] = {}
+	durs[ability.condition_effect] = ability.condition_effect_duration
+	ab.effect_durations = durs
+	return ab

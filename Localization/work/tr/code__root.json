@@ -163,6 +163,10 @@
   "en": "%s %s: an ancient curse (-%d damage, -%d armor) until the end of battle.",
   "es": "%s %s: una maldición antigua (-%d de daño, -%d de armadura) hasta el final del combate."
  },
+ "3369548065": {
+  "en": "  → [Root Shield] %s: +%d Armor, thorns %d%%, while standing under the mark.",
+  "es": "  → [Escudo de raíces] %s: +%d de armadura, espinas %d%%, mientras esté bajo la marca."
+ },
  "346136cdb3": {
   "en": "Armor: %d\n",
   "es": "Armadura: %d\n"
@@ -194,6 +198,10 @@
  "3de49828e8": {
   "en": "Name",
   "es": "Nombre"
+ },
+ "3ea9282fc0": {
+  "en": "  → [Root Shield] %s is no longer under the mark.",
+  "es": "  → [Escudo de raíces] %s ya no está bajo la marca."
  },
  "3ecf6ad4fb": {
   "en": "health",
@@ -650,6 +658,10 @@
  "d282eddb80": {
   "en": " [Garden] +15 true damage on a debuff. HP: %d → %d",
   "es": " [Jardín] +15 de daño puro al recibir una penalización. PS: %d → %d"
+ },
+ "d94d60aade": {
+  "en": "enemies",
+  "es": "enemigos"
  },
  "db57ecd790": {
   "en": "Crit: %d%%",

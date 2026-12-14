@@ -251,6 +251,10 @@
   "en": "The target loses 10 Armor for 1 turn.",
   "es": "El objetivo pierde 10 de armadura durante 1 turno."
  },
+ "738cd46a3f": {
+  "en": "Indigo steps back 1 and takes a stance until his next turn; he deals no damage now. At the start of his next turn, he attacks a random enemy in position 2–3. Removes all Pick Up the Scent bonuses.",
+  "es": "Índigo retrocede 1 y adopta una postura hasta su siguiente turno; de momento no inflige daño. Al inicio de su siguiente turno, ataca a un enemigo al azar de la posición 2 o 3. Elimina todas las bonificaciones de «Seguir el rastro»."
+ },
  "74d67fae12": {
   "en": "The Hunt",
   "es": "La cacería"
@@ -426,6 +430,10 @@
  "e386424c8b": {
   "en": "Abandon All Hope",
   "es": "Abandona toda esperanza"
+ },
+ "e3b557ecc6": {
+  "en": "The target loses 10 Armor for 4 turns.",
+  "es": "El objetivo pierde 10 de armadura durante 4 turnos."
  },
  "e52cadcdf3": {
   "en": "Hits the target and the enemy behind it; each one hit loses 10 Armor for 2 turns. Removes all Pick Up the Scent bonuses.",

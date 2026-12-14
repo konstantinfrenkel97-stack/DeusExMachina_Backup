@@ -1,6 +1,10 @@
 extends RefCounted
 class_name BattlePassives
 
+## Тор «Молот молний»: чистый урон всем противникам = доля атаки Тора. 17% — в среднем
+## 5 урона при базовой атаке Тора 30 (владелец, 2026-12-14).
+const HOL_DAMAGE_RATIO := 0.17
+
 ## Пассивные способности и ауры юнитов, призывы, вуду, Орочи/Кракен, отражение урона.
 ##
 ## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
@@ -739,7 +743,7 @@ func should_trigger_thor_hammer_of_lightning(attacker: Combatant, ability: Abili
 
 func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[String]) -> void:
 	var enemy_team: Array = _state.enemies_team if not attacker.is_enemy else _state.heroes_team
-	var pure_damage: int = maxi(1, int(attacker.damage * 0.05))
+	var pure_damage: int = maxi(1, int(attacker.damage * HOL_DAMAGE_RATIO))
 	# Один звук молнии на весь проц (не на каждого врага), но вспышка — на КАЖДОМ
 	# враге, все одновременно (без паузы между ними, в отличие от Гнева Бога Грома).
 	_scene.events.attack_sfx.emit(attacker.ultimate_ability)
