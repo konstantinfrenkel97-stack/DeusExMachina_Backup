@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_l3hle")
+id = &"danu"
 unit_name = "Дану"
 role_description = "Поддержка, помогающая союзникам, с сильным исцелением"
 priority_positions = Array[int]([3, 4])

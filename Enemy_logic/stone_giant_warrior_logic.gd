@@ -5,7 +5,7 @@ class_name StoneGiantWarriorLogic
 ## «Сила от земли» используется только если HP < 60% и позиция 4 (index 3).
 ## В остальных случаях — случайный выбор.
 
-const POWER_FROM_EARTH = "res://Enemies/Dungeon/Tunnels/Stone_giant_warrior/power_from_earth.tres"  # «сила от земли»
+const POWER_FROM_EARTH := &"stone_giant_warrior.power_from_earth"  # «сила от земли»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var power := find_ability(monster, POWER_FROM_EARTH)

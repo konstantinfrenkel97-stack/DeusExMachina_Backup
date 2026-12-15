@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"flower_fairy.sleeping_pollen"
 name = "Усыпляющая пыльца"
 description = "Цель теряет 20 уклонения на 3 хода."
 damage_modifier = 0.8

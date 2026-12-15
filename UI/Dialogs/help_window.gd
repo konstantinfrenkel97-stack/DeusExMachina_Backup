@@ -60,7 +60,7 @@ func _ready() -> void:
 	_back.theme_type_variation = _p.back_variation
 	for topic_name in topics.keys():
 		var btn := Button.new()
-		btn.text = str(topic_name)
+		btn.text = Tr.t(str(topic_name))  # ключ темы — русский текст; переводится при показе
 		btn.custom_minimum_size = _p.topic_button
 		btn.theme_type_variation = _p.topic_button_variation
 		if _p.topic_button_centered:
@@ -82,9 +82,9 @@ func show_list() -> void:
 
 func show_topic(topic_name: String) -> void:
 	showing_topic = true
-	_title.text = topic_name
+	_title.text = Tr.t(topic_name)
 	_title.theme_type_variation = &"Label32"
-	_body.text = str(topics.get(topic_name, ""))
+	_body.text = Tr.t(str(topics.get(topic_name, "")))
 	_scroll.visible = false
 	_disable.visible = false
 	_body.visible = true

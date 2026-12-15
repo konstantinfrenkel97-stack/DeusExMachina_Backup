@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"danu.duna_ab1"
 icon_path = "uid://cy884a2kf8y76"
 name = "Поглощение жизни"
 description = "Союзник с наименьшим здоровьем восстанавливает 50% нанесённого урона."

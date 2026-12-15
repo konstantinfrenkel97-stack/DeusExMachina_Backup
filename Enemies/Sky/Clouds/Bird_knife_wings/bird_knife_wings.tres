@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"bird_knife_wings"
 unit_name = "Стимфалийская птица"
 max_hp = 26
 damage = 10

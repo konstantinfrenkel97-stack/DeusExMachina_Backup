@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"filibuster"
 unit_name = "Флибустьер"
 max_hp = 77
 damage = 32

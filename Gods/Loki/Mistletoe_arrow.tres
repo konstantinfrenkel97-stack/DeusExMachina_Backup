@@ -26,6 +26,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ma")
+id = &"loki.mistletoe_arrow"
 icon_path = "uid://0rkfk0rrdgs4"
 name = "Стрела из омелы"
 description = "Цель теряет 40 брони на 2 хода."

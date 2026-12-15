@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"attacking_titan.titan_stomp"
 name = "Топот"
 description = "Каждый задетый противник теряет 10 уклонения на 5 ходов."
 damage_modifier = 0.4

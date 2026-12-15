@@ -42,7 +42,7 @@ func _run():
 				got = true
 				var has := chunk.contains("[Суккуб]")
 				print("%s → Суккуб: резист %s" % [h.unit_name, has])
-				var want: bool = not GameIds.SUCCUBUS_RESIST_IGNORED_BY.has(h.source_resource_path)
+				var want: bool = not GameIds.SUCCUBUS_RESIST_IGNORED_BY.has(h.unit_id)
 				if has != want: _f("%s: резист %s, ожидалось %s" % [h.unit_name, has, want])
 				break
 		if not got: _f("%s не попал за 15 ударов" % h.unit_name)

@@ -26,6 +26,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_s4dxo")
+id = &"osiris.the_king_of_kings"
 icon_path = "uid://bjj2cyr6mjphj"
 name = "Король королей"
 description = "Все союзники снимают с себя дебаффы и получают регенерацию 7% максимального здоровья на 3 хода."

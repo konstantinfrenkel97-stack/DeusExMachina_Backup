@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.excalibur"
 item_name = "Экскалибур"
 item_type = 0
 rarity = 3

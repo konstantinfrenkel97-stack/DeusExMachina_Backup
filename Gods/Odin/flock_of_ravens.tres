@@ -27,6 +27,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"odin.flock_of_ravens"
 icon_path = "uid://cxi34kss5ryod"
 name = "Стая воронов"
 description = "Ставит метку воронов на позицию цели на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:30}. Союзник, атаковавший противника под меткой, получает +15 точности на 1 ход."

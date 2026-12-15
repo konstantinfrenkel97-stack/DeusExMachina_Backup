@@ -399,11 +399,21 @@ func _restore_after_dialogue() -> void:
 			node.visible = true
 	_hidden_for_dialogue.clear()
 
+## Экран кампании перестраивается заново после смены языка (тексты строятся кодом).
+## Всё состояние — в CampaignState, экран его только показывает, поэтому пересборка
+## ничего не теряет. Музыку при этом не перезапускаем.
+static var _rebuilding_for_language := false
+var _language_rebuild_pending := false
+
+
 func _ready() -> void:
 	# Музыка кампании — всегда сначала, даже если это тот же трек, что уже играл
 	# (напр. вернулись из дверей, не выбрав локацию): просили именно перезапуск,
 	# а не бесшовное продолжение.
-	MusicManager.play_campaign()
+	if not _rebuilding_for_language:
+		MusicManager.play_campaign()
+	_rebuilding_for_language = false
+	Localization.language_changed.connect(_on_language_changed)
 	help = CampaignHelp.new(self)
 	_build_ui()
 	_menu._build_menu()
@@ -434,6 +444,20 @@ func _ready() -> void:
 	# боя), уже никогда не возвращалось: после диалога пропадал весь интерфейс.
 	if DialogueManager.is_active():
 		_on_any_dialogue_started("")
+
+
+## Смена языка: пересобрать экран, когда закроют окно настроек и закончится диалог
+## (если язык сменили из них), — тогда всё на экране сразу на новом языке.
+func _on_language_changed(_locale: String) -> void:
+	if _language_rebuild_pending:
+		return
+	_language_rebuild_pending = true
+	while is_inside_tree() and (not get_tree().get_nodes_in_group(SettingsPanel.GROUP).is_empty() or DialogueManager.is_active()):
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	_rebuilding_for_language = true
+	get_tree().reload_current_scene()
 
 
 # ════════════════════════════════════════════════════════════

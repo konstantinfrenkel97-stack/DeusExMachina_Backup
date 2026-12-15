@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"gladiator"
 unit_name = "Гладиатор"
 max_hp = 55
 damage = 22

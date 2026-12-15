@@ -1,9 +1,11 @@
 extends Resource
 class_name CharacterResource
+## Неизменяемый id (не зависит от языка и места файла). Выдаётся Tools/ids/assign_ids.py.
+## Логика игры ссылается на ресурс только по нему; текст — только для показа.
+@export var id: StringName = &""
 
 @export var unit_name: String
 @export_group("Localization")
-@export var unit_name_key: String = ""
 @export_group("")
 @export var sprite_path: String # Сюда будем вписывать путь к файлу картинки, например "res://assets/cyclops.png"
 @export var face_sprite: String # Путь к спрайту лица персонажа, например "res://Gods/Thor/Thor_Face.png"
@@ -110,10 +112,13 @@ class_name CharacterResource
 @export var ultimate_ability: AbilityResource
 	
 @export var ai_script: GDScript # Сюда ты перетащишь файл с логикой в инспекторе
+## ИИ, заданный данными (шаблон «особая способность с шансом, иначе случайная»). Если задан —
+## используется вместо ai_script. См. Enemy_logic/weighted_ai.gd.
+@export var ai_rule: WeightedAI
 
 
 func get_display_name() -> String:
-	return Localization.t(unit_name_key, unit_name)
+	return Tr.t(unit_name)
 
 func get_clamped_level() -> int:
 	return clampi(god_level, 1, 6)

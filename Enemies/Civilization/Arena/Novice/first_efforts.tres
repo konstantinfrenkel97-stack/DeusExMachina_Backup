@@ -7,11 +7,11 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"novice.first_efforts"
 name = "Первые потуги"
 description = "Новичок отходит назад на 2."
 damage_modifier = 1.0
 majesty_gain = 0
-ability_marker = "novice_first_efforts"
 target_type = "Enemy"
 effect_types = Array[String](["self_push_back"])
 effect_values = Dictionary[String, int]({

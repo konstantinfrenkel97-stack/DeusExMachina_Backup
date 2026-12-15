@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"poseidon.calm"
 icon_path = "uid://ryq5fipwogn"
 name = "Штиль"
 description = "Стойка, пока её не прервут. Пока стойка активна, каждый противник, который перемещается, получает урон {atk:70}."

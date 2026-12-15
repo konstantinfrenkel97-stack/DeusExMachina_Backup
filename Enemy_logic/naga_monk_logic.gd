@@ -23,7 +23,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			ally_count += 1
 	# 2+ союзника → Часть вселенной 70%
 	if ally_count >= 2 and universe_ab != null and randf() < 0.70:
-		if universe_ab.usable_from_positions.size() > monster.position_index and universe_ab.usable_from_positions[monster.position_index]:
+		if is_usable(monster, universe_ab):
 			return {"ability": universe_ab, "target": monster}
 	# Иначе Наставление на другого союзника
 	if ally_count >= 2 and guidance_ab != null:
@@ -31,7 +31,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			if a != null and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, guidance_ab):
 				return {"ability": guidance_ab, "target": a}
 	# < 2 союзников → Кармическое наказание, иначе Наставление
-	if karma_ab != null and (karma_ab.usable_from_positions.size() > monster.position_index and karma_ab.usable_from_positions[monster.position_index]):
+	if karma_ab != null and (is_usable(monster, karma_ab)):
 		return {"ability": karma_ab, "target": monster}
 	if guidance_ab != null:
 		for a in allies:

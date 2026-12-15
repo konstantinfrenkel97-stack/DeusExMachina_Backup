@@ -51,7 +51,7 @@ result_text = "Вы обращаетесь к кобольдам. Вам сам�
 Они кричат и показывают на вас пальцем.
 
 «Герои! Герои! Герои подземного народа!»"
-permanent_enemy_debuff_unit_name = "Кобольд"
+permanent_enemy_debuff_unit = ExtResource("enemy_kobold")
 permanent_enemy_debuff_accuracy = -3
 metadata/_custom_type_script = ExtResource("outcome_script")
 
@@ -118,7 +118,7 @@ result_text = "«Что вы стоите? Совсем сдурели? Там �
 «Спаситель! Спаситель! Друг подземного народа! Друг подземного народа!»
 
 Тор торжествующе улыбается на руках маленьких человечков, когда внезапно, под общее ликование, его куда-то понесли. Вы бросаетесь в погоню, прежде чем друга подземного народа унесли прочь от отряда."
-permanent_enemy_debuff_unit_name = "Кобольд"
+permanent_enemy_debuff_unit = ExtResource("enemy_kobold")
 permanent_enemy_debuff_accuracy = -5
 effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_out_thor_success_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")

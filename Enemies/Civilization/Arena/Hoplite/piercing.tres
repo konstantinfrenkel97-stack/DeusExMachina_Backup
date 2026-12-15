@@ -7,11 +7,11 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"hoplite.piercing"
 name = "Пронзание"
 description = "Цель теряет 10 брони на 3 хода."
 damage_modifier = 0.8
 majesty_gain = 0
-ability_marker = "hoplite_piercing"
 target_type = "Enemy"
 effect_types = Array[String](["target_debuff_armor"])
 effect_values = Dictionary[String, int]({

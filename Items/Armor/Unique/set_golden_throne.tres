@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.set_golden_throne"
 item_name = "Золотой трон"
 item_type = 1
 rarity = 3

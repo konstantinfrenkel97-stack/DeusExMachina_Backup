@@ -5,6 +5,7 @@
 [resource]
 majesty_gain = 0
 script = ExtResource("1_ab")
+id = &"virgo.as_stars_decreed"
 damage_modifier = 0.0
 name = "Как повелели звезды"
 description = "Каждый союзник Девы получает на 2 хода бафф звёздной клетки, на которой стоит."

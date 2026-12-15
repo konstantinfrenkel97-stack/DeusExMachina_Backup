@@ -11,19 +11,15 @@ const PUNISHMENT_TARGET_MAJESTY := 20
 const PUNISHMENT_BONUS_MAJESTY := 10
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var pun_ab = null
 	var guil_ab = null
 	var hope_ab = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			match ab.ability_marker:
-				"devil_punishment": pun_ab = ab
-				"devil_guillotine": guil_ab = ab
-				"": if ab.is_stance: hope_ab = ab
+	for ab in usable:
+		match ab.ability_marker:
+			"devil_punishment": pun_ab = ab
+			"devil_guillotine": guil_ab = ab
+			"": if ab.is_stance: hope_ab = ab
 	if usable.is_empty():
 		return {}
 	# Есть ли противник, у которого меньше 20 величия?

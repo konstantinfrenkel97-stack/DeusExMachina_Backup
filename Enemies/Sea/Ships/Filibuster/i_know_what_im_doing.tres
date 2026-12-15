@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ik")
+id = &"filibuster.i_know_what_im_doing"
 name = "Я знаю, что делаю"
 description = "Стойка до следующего хода флибустьера. В начале этого хода он делает 2 выстрела по случайным противникам; выстрелы не промахиваются."
 damage_modifier = 0.8

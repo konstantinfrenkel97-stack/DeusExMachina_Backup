@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_sf")
+id = &"filibuster.sea_fervor"
 name = "Морской кураж"
 description = "Флибустьер продвигается вперёд на 1 и получает +15 удачи на 2 хода."
 damage_modifier = 0.7

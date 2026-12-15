@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"virgo.starfall"
 name = "Звездопад"
 description = "Бьёт цель и противника позади неё. Все бойцы на поле получают +10 удачи на 2 хода."
 damage_modifier = 0.7

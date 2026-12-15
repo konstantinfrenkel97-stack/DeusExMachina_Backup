@@ -3,18 +3,18 @@ class_name SatyrLogic
 
 ## Сатир: всегда использует «Чарующую песню».
 
-const CHARMING_SONG_PATH = "res://Enemies/Forest/Garden/Satyr/charming_song.tres"  # «Чарующая песня»
+const CHARMING_SONG_ID := &"satyr.charming_song"  # «Чарующая песня»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if ab.resource_path == CHARMING_SONG_PATH:
-			if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
+		if ab.id == CHARMING_SONG_ID:
+			if is_usable(monster, ab):
 				return {"ability": ab, "target": monster}
 	# fallback: любой доступный
 	for ab in monster.active_abilities:
-		if ab and ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
+		if ab and is_usable(monster, ab):
 			return {"ability": ab, "target": monster}
 	return {}
 

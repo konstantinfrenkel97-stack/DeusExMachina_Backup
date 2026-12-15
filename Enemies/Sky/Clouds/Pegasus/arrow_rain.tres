@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"pegasus.arrow_rain"
 name = "Дождь стрел"
 description = "Пегас отходит назад на 1 и встаёт в стойку до своего следующего хода. В начале этого хода все противники получают урон {atk:80}."
 damage_modifier = 0.0

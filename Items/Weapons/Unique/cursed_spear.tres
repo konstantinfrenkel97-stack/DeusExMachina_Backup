@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.cursed_spear"
 item_name = "Проклятое копьё"
 item_type = 0
 rarity = 3

@@ -7,15 +7,10 @@ class_name BaldrLogic
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var ultimate: AbilityResource = monster.ultimate_ability
 	if ultimate != null and ultimate.majesty_cost > 0 and monster.current_majesty >= ultimate.majesty_cost:
-		if ultimate.usable_from_positions.size() > monster.position_index and ultimate.usable_from_positions[monster.position_index]:
+		if is_usable(monster, ultimate):
 			return {"ability": ultimate, "target": monster}
 
-	var usable: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
+	var usable: Array = usable_abilities(monster)
 	if usable.is_empty():
 		return {}
 	usable.shuffle()

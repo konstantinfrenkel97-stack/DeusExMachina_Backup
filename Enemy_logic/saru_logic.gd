@@ -3,8 +3,8 @@ class_name SaruLogic
 
 ## ИИ Сару: 2+ союзника и можно «Играться» → она; нет 2 союзников и можно «Обезьяньи трюки» → они; иначе «Напрыгнуть».
 
-const PLAY_PATH = "res://Enemies/Forest/Jungle/Saru/play.tres"  # «Играться»
-const LEAP_PATH = "res://Enemies/Forest/Jungle/Saru/leap.tres"  # «Напрыгнуть»
+const PLAY_ID := &"saru.play"  # «Играться»
+const LEAP_ID := &"saru.leap"  # «Напрыгнуть»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var play_ab = null
@@ -13,13 +13,13 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if not (ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]):
+		if not (is_usable(monster, ab)):
 			continue
 		match ab.ability_marker:
 			"saru_tricks": tricks_ab = ab
 			_: 
-				if ab.resource_path == PLAY_PATH: play_ab = ab
-				elif ab.resource_path == LEAP_PATH: leap_ab = ab
+				if ab.id == PLAY_ID: play_ab = ab
+				elif ab.id == LEAP_ID: leap_ab = ab
 	# Живые союзники кроме себя
 	var ally_count = 0
 	for a in allies:

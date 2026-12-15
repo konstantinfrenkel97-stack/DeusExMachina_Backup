@@ -3,12 +3,12 @@ class_name GriffinLogic
 
 ## Грифон: 40% «Пикировать», 60% «Небесное копьё».
 
-const DIVE_PATH = "res://Enemies/Sky/Clouds/Griffin/dive.tres"  # «Пикировать»
-const SKY_SPEAR_PATH = "res://Enemies/Sky/Clouds/Griffin/sky_spear.tres"  # «Небесное копье»
+const DIVE_ID := &"griffin.dive"  # «Пикировать»
+const SKY_SPEAR_ID := &"griffin.sky_spear"  # «Небесное копье»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var dive_ab := find_ability(monster, DIVE_PATH)
-	var spear_ab := find_ability(monster, SKY_SPEAR_PATH)
+	var dive_ab := find_ability(monster, DIVE_ID)
+	var spear_ab := find_ability(monster, SKY_SPEAR_ID)
 	if randf() < 0.40 and dive_ab != null and is_usable_from_position(dive_ab, monster.position_index):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, dive_ab):

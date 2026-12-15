@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"aquarius.endless_flow"
 name = "Нескончаемый поток"
 description = "Бьёт цель и ещё 2 противников позади неё; каждый задетый отлетает назад на 1."
 damage_modifier = 0.4

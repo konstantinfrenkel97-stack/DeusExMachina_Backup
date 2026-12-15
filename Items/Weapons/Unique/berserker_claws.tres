@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.berserker_claws"
 item_name = "Когти берсерка"
 item_type = 0
 rarity = 3

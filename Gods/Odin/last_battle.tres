@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"odin.last_battle"
 icon_path = "uid://c4ulupqi0bbqo"
 name = "Последняя битва"
 description = "Снимает все баффы со всех союзников и противников. Каждый союзник до конца боя получает +7 атаки за каждый снятый с него бафф."

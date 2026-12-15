@@ -20,12 +20,12 @@ func _run():
 	_check_paths()
 	await _rare("helheim", "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Draugr_Juggernaut.tres",
 		"res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Final_blow.tres",
-		[{"stat": "armor", "value": -35, "duration": 2, "source_ability": "Рассекающий удар"}])
+		[{"stat": "armor", "value": -35, "duration": 2, "source_id": &"draugr_juggernaut.shredding_cut"}])
 	await _rare("ships", "res://Enemies/Sea/Ships/Siren/siren.tres",
 		"res://Enemies/Sea/Ships/Siren/to_the_bottom.tres",
-		[{"stat": "accuracy", "value": -10, "duration": 2, "source_ability": "A"},
-		 {"stat": "evasion", "value": -10, "duration": 2, "source_ability": "B"},
-		 {"stat": "armor", "value": -10, "duration": 2, "source_ability": "C"}])
+		[{"stat": "accuracy", "value": -10, "duration": 2, "source_id": "A"},
+		 {"stat": "evasion", "value": -10, "duration": 2, "source_id": "B"},
+		 {"stat": "armor", "value": -10, "duration": 2, "source_id": "C"}])
 	print("ENEMY AI PATHS TEST FAILS=%d" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
 
@@ -43,21 +43,22 @@ func _check_paths() -> void:
 		if not f.ends_with("_logic.gd"): continue
 		var sp := "res://Enemy_logic/" + f
 		var src := FileAccess.get_file_as_string(sp)
-		var re := RegEx.create_from_string("(?m)^const (\\w+) = \"(res://[^\"]+\\.tres)\"\\s*# «([^»]+)»")
+		var re := RegEx.create_from_string("(?m)^const (\\w+) := &\"([a-z0-9_.]+)\"\\s*# «([^»]+)»")
 		for m in re.search_all(src):
 			n += 1
-			var path := m.get_string(2)
-			var ab := load(path) as AbilityResource
-			if ab == null: _f("%s %s: %s — не способность" % [f, m.get_string(1), path]); continue
+			var id := StringName(m.get_string(2))
+			var path := GameRegistry.path_of(id)
+			var ab := GameRegistry.get_resource(id) as AbilityResource
+			if ab == null: _f("%s %s: %s — не способность" % [f, m.get_string(1), id]); continue
 			if ab.name.to_lower() != m.get_string(3).to_lower():
 				_f("%s %s: у способности имя «%s», а искали «%s»" % [f, m.get_string(1), ab.name, m.get_string(3)])
 			var owners := 0
 			for r in by_script.get(sp, []):
 				for a in r.active_abilities:
-					if a != null and a.resource_path == path: owners += 1
+					if a != null and a.id == id: owners += 1
 			if owners == 0: _f("%s %s: ни у одного врага со скриптом нет %s" % [f, m.get_string(1), path])
-	print("константы-пути: %d" % n)
-	if n < 60: _f("слишком мало констант-путей (%d)" % n)
+	print("константы-id: %d" % n)
+	if n < 60: _f("слишком мало констант-id (%d)" % n)
 
 func _rare(location: String, enemy_path: String, want_ability: String, effects: Array) -> void:
 	CampaignState.reset_all()

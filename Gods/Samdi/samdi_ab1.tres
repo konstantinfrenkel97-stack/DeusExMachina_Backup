@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"samdi.samdi_ab1"
 icon_path = "uid://bo05cjrh10ruo"
 name = "Выпей со смертью"
 description = "Самди и цель получают периодический урон {atk:50} на 2 хода (цель — только при попадании)."

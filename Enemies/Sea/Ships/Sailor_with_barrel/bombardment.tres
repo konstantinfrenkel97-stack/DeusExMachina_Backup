@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_bd")
+id = &"sailor_with_barrel.bombardment"
 name = "Бомбардировка"
 description = "Стойка до следующего хода матроса. В начале этого хода он бросает 4 бомбы по случайным противникам."
 damage_modifier = 0.5

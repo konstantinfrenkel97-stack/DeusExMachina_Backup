@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"druid.stimulate_growth"
 name = "Стимулировать рост"
 description = "Союзник на выбранной позиции получает +4 атаки до конца боя."
 damage_modifier = 0.0

@@ -3,18 +3,14 @@ class_name FlowerFairyLogic
 
 ## Фея лепестков: 30% шанс применить «Неудержимое цветение», если доступно. Иначе другой навык.
 
-const UNSTOPPABLE_BLOOM_PATH = "res://Enemies/Forest/Garden/Flower_fairy/unstoppable_bloom.tres"  # «Неудержимое цветение»
+const UNSTOPPABLE_BLOOM_ID := &"flower_fairy.unstoppable_bloom"  # «Неудержимое цветение»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var bloom: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			if ab.resource_path == UNSTOPPABLE_BLOOM_PATH:
-				bloom = ab
+	for ab in usable:
+		if ab.id == UNSTOPPABLE_BLOOM_ID:
+			bloom = ab
 	if usable.is_empty():
 		return {}
 	# 30% — Неудержимое цветение (если доступно с текущей позиции)

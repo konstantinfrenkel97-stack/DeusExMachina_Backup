@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"mentor.punishment"
 name = "Наказание"
 description = "Все союзники наставника получают +15 точности на 1 ход."
 damage_modifier = 1.0

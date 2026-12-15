@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_gimt4")
+id = &"stone_giant_warrior.pillar_strike"
 name = "Удар колонной"
 description = "Цель теряет 30 точности на 2 хода."
 damage_modifier = 2.0

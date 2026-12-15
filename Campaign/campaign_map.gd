@@ -224,15 +224,30 @@ func _campaign_section_at_position(position: Vector2) -> String:
 		return ""
 	return str(room["section"])
 
-## Комнаты храма (код-ревью п.12): имя комнаты — и подпись при наведении, и id раздела;
-## код сравнивает только с этими константами, а не со строками по месту.
-const SECTION_LIBRARY := "Бесконечная библиотека"
-const SECTION_MEMORY_WELL := "Колодец памяти"
-const SECTION_ALTAR := "Алтарь восхваления"
-const SECTION_GATES := "Ворота"
-const SECTION_CREATION_GARDEN := "Сад творения"
-const SECTION_DECORATION_HALLS := "Залы декораций"
-const SECTION_SCALES := "Весы переосмысления"
+## Комнаты храма: неизменяемые id разделов (от языка не зависят — код сравнивает только
+## с ними). Название для игрока — section_label(), переводится в момент показа.
+const SECTION_LIBRARY := "library"
+const SECTION_MEMORY_WELL := "memory_well"
+const SECTION_ALTAR := "altar"
+const SECTION_GATES := "gates"
+const SECTION_CREATION_GARDEN := "creation_garden"
+const SECTION_DECORATION_HALLS := "decoration_halls"
+const SECTION_SCALES := "scales"
+
+## id раздела → русское название (ключ перевода).
+const SECTION_LABELS := {
+	SECTION_LIBRARY: "Бесконечная библиотека",
+	SECTION_MEMORY_WELL: "Колодец памяти",
+	SECTION_ALTAR: "Алтарь восхваления",
+	SECTION_GATES: "Ворота",
+	SECTION_CREATION_GARDEN: "Сад творения",
+	SECTION_DECORATION_HALLS: "Залы декораций",
+	SECTION_SCALES: "Весы переосмысления",
+}
+
+## Название комнаты на текущем языке.
+static func section_label(section: String) -> String:
+	return Tr.t(str(SECTION_LABELS.get(section, section)))
 
 ## Комнаты храма в порядке приоритета: section, маска подсветки, рамка для подписи
 ## (в долях фона). Индекс комнаты = номер в карте попаданий ROOMS_HITMAP_PATH.
@@ -319,13 +334,14 @@ func _update_campaign_hover(position: Vector2) -> void:
 	_screen._campaign_hover_fill.texture = _hover_texture(str(room.get("mask", "")))
 	var room_rect: Rect2 = room.get("rect", Rect2())
 	var bg_size: Vector2 = _get_campaign_background_display_size()
-	_screen._campaign_hover_label.text = section
+	var section_text := section_label(section)
+	_screen._campaign_hover_label.text = section_text
 	# Ширина плашки — по фактической ширине текста (не по ширине зоны наведения,
 	# та бывает у'же длинных названий вроде "Весы переосмысления" — раньше текст
 	# из-за этого обрезался). Плашка также не должна вылезать за края экрана.
 	var label_font := _screen._campaign_hover_label.get_theme_font("font")
 	var label_font_size := _screen._campaign_hover_label.get_theme_font_size("font_size")
-	var text_width: float = label_font.get_string_size(section, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size).x if label_font != null else 200.0
+	var text_width: float = label_font.get_string_size(section_text, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size).x if label_font != null else 200.0
 	var panel_width: float = minf(bg_size.x - 16.0, text_width + 32.0)
 	var panel_height := 40.0
 	_screen._campaign_hover_label_panel.size = Vector2(panel_width, panel_height)

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.odin_thought_memory"
 item_name = "Мысль и память"
 item_type = 1
 rarity = 3

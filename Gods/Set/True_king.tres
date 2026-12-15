@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_tk")
+id = &"set.true_king"
 icon_path = "uid://bewjldtx3ca6n"
 name = "Настоящий король"
 description = "Сет отходит назад на 1 и встаёт в стойку до своего следующего хода. Пока стойка активна, величие, которое получают союзники, достаётся Сету, а союзник взамен лечится на 10% максимального здоровья и получает +10 брони на 1 ход."

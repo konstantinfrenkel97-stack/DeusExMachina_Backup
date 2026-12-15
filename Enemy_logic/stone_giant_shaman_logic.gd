@@ -5,7 +5,7 @@ class_name StoneGiantShamanLogic
 ## «Каменная стена» (призыв Валуна) — приоритет, если ещё не использована в этом бою.
 ## В остальных случаях — случайный выбор.
 
-const STONE_WALL = "res://Enemies/Dungeon/Tunnels/Stone_giant_shaman/stone_wall.tres"  # «каменная стена»
+const STONE_WALL := &"stone_giant_shaman.stone_wall"  # «каменная стена»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var wall := find_ability(monster, STONE_WALL)

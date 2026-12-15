@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"rakshasa.sweep"
 name = "Подсечка"
 description = "Цель теряет 15 уклонения и 2 инициативы на 3 хода."
 damage_modifier = 0.6

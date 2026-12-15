@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"eel"
 unit_name = "Угорь"
 sprite_path = "res://Enemies/Sea/Depths/Eel/Eel.png"
 face_sprite = "res://Enemies/Sea/Depths/Eel/Eel_Face.png"

@@ -5,16 +5,11 @@ class_name OborotenLogic
 ## Иначе применяет другой доступный навык.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var buff_ability: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				usable.append(ab)
-				if ab.ability_marker == "zverinye_povadki":
-					buff_ability = ab
+	for ab in usable:
+		if ab.ability_marker == "zverinye_povadki":
+			buff_ability = ab
 
 	if usable.is_empty():
 		return {}
@@ -22,8 +17,8 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Проверяем, активен ли бафф от "Звериные повадки"
 	var buff_active = false
 	for e in monster.active_effects:
-		var src = Combatant._effect_get(e, "source_ability", "")
-		if src == "zverinye_povadki":
+		var src = Combatant._effect_get(e, "source_id", "")
+		if src == &"oboroten.zverinye_povadki":
 			buff_active = true
 			break
 

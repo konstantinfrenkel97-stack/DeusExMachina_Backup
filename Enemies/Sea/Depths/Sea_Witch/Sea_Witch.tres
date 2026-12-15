@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"sea_witch"
 unit_name = "Морская ведьма"
 max_hp = 94
 damage = 22

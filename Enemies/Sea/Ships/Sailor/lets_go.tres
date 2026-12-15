@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_lg")
+id = &"sailor.lets_go"
 name = "Погнали"
 description = "Матрос продвигается вперёд на 2 и получает +30 точности на 3 хода."
 damage_modifier = 0.0

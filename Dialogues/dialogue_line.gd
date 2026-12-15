@@ -13,8 +13,6 @@ const MUSIC_CUE_DANGER := 2
 @export var speaker_name: String = ""
 @export_multiline var text: String = ""
 @export_group("Localization")
-@export var speaker_name_key: String = ""
-@export var text_key: String = ""
 @export_group("")
 @export var sprite: Texture2D
 @export var mirror_layout: bool = false

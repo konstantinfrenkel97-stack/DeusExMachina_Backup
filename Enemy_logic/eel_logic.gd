@@ -6,12 +6,12 @@ class_name EelLogic
 ## - Бурные потоки (is_raging=true) → с шансом 70% «Двойной укус».
 ## - Иначе — другой доступный навык.
 
-const ENTANGLE_PATH = "res://Enemies/Sea/Depths/Eel/entangle.tres"  # «Оплетание»
-const DOUBLE_BITE_PATH = "res://Enemies/Sea/Depths/Eel/double_bite.tres"  # «Двойной укус»
+const ENTANGLE_ID := &"eel.entangle"  # «Оплетание»
+const DOUBLE_BITE_ID := &"eel.double_bite"  # «Двойной укус»
 
 static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
-	var entangle_ab := find_ability(monster, ENTANGLE_PATH)
-	var bite_ab := find_ability(monster, DOUBLE_BITE_PATH)
+	var entangle_ab := find_ability(monster, ENTANGLE_ID)
+	var bite_ab := find_ability(monster, DOUBLE_BITE_ID)
 
 	if not is_raging and entangle_ab != null and is_usable_from_position(entangle_ab, monster.position_index):
 		if randf() < 0.70:

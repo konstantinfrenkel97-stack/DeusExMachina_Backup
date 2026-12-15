@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_i2ty1")
+id = &"cyclopes.cyclops"
 unit_name = "Циклоп"
 max_hp = 87
 damage = 24

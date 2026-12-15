@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"lava_boar"
 unit_name = "Лавовый кабан"
 max_hp = 172
 damage = 50

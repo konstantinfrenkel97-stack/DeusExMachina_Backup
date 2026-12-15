@@ -1,7 +1,7 @@
 extends EnemyAI
 class_name ArmoredTitanLogic
 
-const INDESTRUCTIBLE_PATH = "res://Enemies/Sky/Mountains/Armored_titan/titan_indestructible.tres"  # «несокрушимый»
+const INDESTRUCTIBLE_ID := &"armored_titan.titan_indestructible"  # «несокрушимый»
 
 ## Бронированный титан: 70% Несокрушимый если нет баффа на броню.
 ## Иначе случайная способность.
@@ -12,10 +12,9 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Нет баффа брони и Несокрушимый доступен — 70% шанс
 	if not has_armor_buff and indestructible != null:
-		if indestructible.usable_from_positions.size() > monster.position_index:
-			if indestructible.usable_from_positions[monster.position_index]:
-				if randf() < 0.70:
-					return {"ability": indestructible, "target": monster}
+		if is_usable(monster, indestructible):
+			if randf() < 0.70:
+				return {"ability": indestructible, "target": monster}
 
 	# Иначе случайная доступная способность
 	var usable = usable_abilities(monster)
@@ -29,7 +28,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _find_indestructible(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
-		if ab and ab.resource_path == INDESTRUCTIBLE_PATH:
+		if ab and ab.id == INDESTRUCTIBLE_ID:
 			return ab
 	return null
 

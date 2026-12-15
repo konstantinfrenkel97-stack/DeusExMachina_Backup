@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"ra_priest"
 unit_name = "Жрец Ра"
 max_hp = 69
 damage = 33

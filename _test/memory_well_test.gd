@@ -40,7 +40,7 @@ func _run():
 	var TH: String = CampaignScreen.THOUGHTS_PATH
 	if CampaignState.currencies.get_currency_amount(TH) < 1500: CampaignState.currencies.add_currency_amount(TH, 1500)
 	var t0 := CampaignState.currencies.get_currency_amount(TH)
-	cs._on_section_button("Колодец памяти")
+	cs._on_section_button(CampaignMap.SECTION_MEMORY_WELL)
 	for k in 5: await get_tree().process_frame
 	var ov = cs._memory_well_overlay
 	if ov == null: _f("колодец не открылся"); _end(); return

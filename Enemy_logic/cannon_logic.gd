@@ -4,16 +4,16 @@ class_name CannonLogic
 ## Пушка: всегда стреляет в строгом порядке — Заряжай → Цельсь → Пли → повтор.
 ## Использует meta-счётчик (надёжнее, чем active_effects, которые истекают).
 
-const CHARGE_PATH = "res://Enemies/Sea/Ships/Cannon/charge.tres"  # «Заряжай»
-const AIM_PATH = "res://Enemies/Sea/Ships/Cannon/aim.tres"  # «Цельсь»
-const FIRE_PATH = "res://Enemies/Sea/Ships/Cannon/fire.tres"  # «Пли»
+const CHARGE_ID := &"cannon.charge"  # «Заряжай»
+const AIM_ID := &"cannon.aim"  # «Цельсь»
+const FIRE_ID := &"cannon.fire"  # «Пли»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var step = int(monster.get_meta("cannon_step", 0))
 	
-	var charge = find_ability(monster, CHARGE_PATH)
-	var aim = find_ability(monster, AIM_PATH)
-	var fire = find_ability(monster, FIRE_PATH)
+	var charge = find_ability(monster, CHARGE_ID)
+	var aim = find_ability(monster, AIM_ID)
+	var fire = find_ability(monster, FIRE_ID)
 	
 	match step:
 		0:
@@ -50,12 +50,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 
 static func _get_usable_abilities(monster: Combatant) -> Array:
-	var abilities: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			abilities.append(ab)
+	var abilities: Array = usable_abilities(monster)
 	return abilities
 
 static func _get_target_for_ability(monster: Combatant, heroes: Array, ab: AbilityResource) -> Combatant:

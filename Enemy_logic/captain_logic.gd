@@ -5,30 +5,30 @@ class_name CaptainLogic
 ## «Пьяный выстрел» применяет только если на него нанесено заклинание «Ром».
 ## Иначе применяет другой доступный скилл.
 
-const MOTIVATION_PATH = "res://Enemies/Sea/Ships/Captain/motivation.tres"  # «Мотивация»
-const DRUNK_SHOT_PATH = "res://Enemies/Sea/Ships/Captain/drunk_shot.tres"  # «Пьяный выстрел»
-const PARROT_PATH = "res://Enemies/Sea/Ships/Captain/parrot_torture.tres"  # «Пытка попугаем»
-const HOOK_PATH = "res://Enemies/Sea/Ships/Captain/hook_strike.tres"  # «Удар крюком»
+const MOTIVATION_ID := &"captain.motivation"  # «Мотивация»
+const DRUNK_SHOT_ID := &"captain.drunk_shot"  # «Пьяный выстрел»
+const PARROT_ID := &"captain.parrot_torture"  # «Пытка попугаем»
+const HOOK_ID := &"captain.hook_strike"  # «Удар крюком»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var allies: Array = _get_allies(monster)
 	
 	# 1. Проверяем, есть ли у союзника дебафф меткости → Мотивация
 	if _has_ally_accuracy_debuff(allies):
-		var motivation = find_ability(monster, MOTIVATION_PATH)
+		var motivation = find_ability(monster, MOTIVATION_ID)
 		if motivation and is_usable(monster, motivation):
 			return {"ability": motivation, "target": monster}
 	
 	# 2. Пьяный выстрел — только если на капитане есть эффект от «Ром»
 	if _has_rum_effect(monster):
-		var drunk = find_ability(monster, DRUNK_SHOT_PATH)
+		var drunk = find_ability(monster, DRUNK_SHOT_ID)
 		if drunk and is_usable(monster, drunk):
 			var target = random_target(heroes, drunk)
 			if target:
 				return {"ability": drunk, "target": target}
 	
 	# 3. Другие доступные навыки (кроме Пьяного выстрела и Мотивации)
-	var usable = usable_abilities_except(monster, [DRUNK_SHOT_PATH, MOTIVATION_PATH])
+	var usable = usable_abilities_except(monster, [DRUNK_SHOT_ID, MOTIVATION_ID])
 	if not usable.is_empty():
 		for ab in usable:
 			if ab.target_type == "Self" or ab.target_type == "All_Allies":
@@ -61,8 +61,8 @@ static func _has_ally_accuracy_debuff(allies: Array) -> bool:
 
 static func _has_rum_effect(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		var src = Combatant._effect_get(eff, "source_ability", "")
-		if src == GameIds.rum_spell_name():
+		var src = Combatant._effect_get(eff, "source_id", "")
+		if src == GameIds.RUM_SPELL:
 			return true
 	return false
 
@@ -77,20 +77,20 @@ static func _get_allies(monster: Combatant) -> Array:
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	# 1. Проверяем, есть ли у союзника дебафф меткости → Мотивация
 	if _has_ally_accuracy_debuff(allies):
-		var motivation = find_ability(monster, MOTIVATION_PATH)
+		var motivation = find_ability(monster, MOTIVATION_ID)
 		if motivation and is_usable(monster, motivation):
 			return {"ability": motivation, "target": monster}
 	
 	# 2. Пьяный выстрел — только если на капитане есть эффект от «Ром»
 	if _has_rum_effect(monster):
-		var drunk = find_ability(monster, DRUNK_SHOT_PATH)
+		var drunk = find_ability(monster, DRUNK_SHOT_ID)
 		if drunk and is_usable(monster, drunk):
 			var target = random_target(heroes, drunk)
 			if target:
 				return {"ability": drunk, "target": target}
 	
 	# 3. Другие доступные навыки
-	var usable = usable_abilities_except(monster, [DRUNK_SHOT_PATH, MOTIVATION_PATH])
+	var usable = usable_abilities_except(monster, [DRUNK_SHOT_ID, MOTIVATION_ID])
 	if not usable.is_empty():
 		for ab in usable:
 			if ab.target_type == "Self" or ab.target_type == "All_Allies":

@@ -291,13 +291,13 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 		elif effect == "periodic_damage":
 			var _spell_dot_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			var _spell_dot_val = int(round(val * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
-			target.active_effects.append({"stat": "periodic_damage", "value": _spell_dot_val, "duration": _spell_dot_duration, "source_ability": spell.spell_name})
+			target.active_effects.append({"stat": "periodic_damage", "value": _spell_dot_val, "duration": _spell_dot_duration, "source_id": spell.id})
 			_scene.events.add_log(Tr.t("⚡ %s: %s получает %d периодического урона на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, _spell_dot_val, _spell_dot_duration])
 		elif effect == "periodic_damage_percent":
 			var _pct_dot_val = int(round(int(target.max_hp * val / 100.0) * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
 			var _pct_dot_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			if _pct_dot_val > 0:
-				target.active_effects.append({"stat": "periodic_damage", "value": _pct_dot_val, "duration": _pct_dot_duration, "source_ability": spell.spell_name})
+				target.active_effects.append({"stat": "periodic_damage", "value": _pct_dot_val, "duration": _pct_dot_duration, "source_id": spell.id})
 				_scene.events.add_log(Tr.t("⚡ %s: %s получает %d периодического урона (%d%% от макс. HP) на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, _pct_dot_val, val, _pct_dot_duration])
 		elif effect == "target_heal_percent":
 			var _heal_amount = int(target.max_hp * val / 100.0)
@@ -319,7 +319,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 			if effect.contains("debuff"):
 				var spell_debuff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 				target.apply_stat_change(stat, -val)
-				target.active_effects.append({"stat": stat, "value": -val, "duration": spell_debuff_duration, "source_ability": spell.spell_name})
+				target.active_effects.append({"stat": stat, "value": -val, "duration": spell_debuff_duration, "source_id": spell.id})
 				# Локация: Сад — при дебаффе на союзника
 				if CombatManager.selected_location_id == "garden" and not target.is_enemy and target.current_hp > 0:
 					var hp_before_g = target.current_hp
@@ -331,7 +331,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 					return
 				var spell_buff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, false)
 				target.apply_stat_change(stat, val)
-				target.active_effects.append({"stat": stat, "value": val, "duration": spell_buff_duration, "source_ability": spell.spell_name})
+				target.active_effects.append({"stat": stat, "value": val, "duration": spell_buff_duration, "source_id": spell.id})
 				_scene.events.add_log(Tr.t("⚡ %s: %s: +%d к %s на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, val, DataTables._effect_stat_name(stat), spell_buff_duration])
 				_scene.effects.check_pegasus_ally_buff(target)
 	
@@ -353,7 +353,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				var mp_dmg = int(target.max_hp * _mp_pct)
 				if mp_dmg > 0:
 					var _mp_duration = _scene._abilities.compute_effect_duration(hero, target, 2, true)
-					target.active_effects.append({"stat": "periodic_damage", "value": mp_dmg, "duration": _mp_duration, "source_ability": Tr.t("Пассивка Морганы")})
+					target.active_effects.append({"stat": "periodic_damage", "value": mp_dmg, "duration": _mp_duration, "source_id": &"passive.morgan"})
 					_scene.events.add_log(Tr.t("🌙 [Моргана] %s получает %d периодического урона на %d хода от пассивки.") % [target.unit_name, mp_dmg, _mp_duration])
 				break
 	
@@ -385,7 +385,7 @@ func _restart_battle_from_spell() -> void:
 
 func deduct_spell(spell: SpellResource):
 	_scene.events.unit_info_cleared.emit()
-	_scene.events.ability_banner.emit(spell.get_display_name())
+	_scene.events.ability_banner.emit(spell)
 	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 	_state.current_fantasy = maxi(_state.current_fantasy - cost, 0)
 	_state.spells_used_this_round += 1

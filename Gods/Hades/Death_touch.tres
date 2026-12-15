@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_dt")
+id = &"hades.death_touch"
 icon_path = "uid://cinx62efkst5m"
 name = "Касание смерти"
 description = "При попадании все дебаффы характеристик на цели длятся на 1 ход дольше. Оглушение и периодический урон не продлеваются."

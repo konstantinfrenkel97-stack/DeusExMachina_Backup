@@ -182,6 +182,8 @@ func _ready():
 	# Смена скорости боя через «Настройки» прямо во время боя применяется сразу
 	# (с учётом паузы: во время вспышки/звука удара time_scale остаётся 0).
 	GameSettings.settings_changed.connect(_refresh_battle_pause_time_scale)
+	# Язык можно сменить в настройках прямо в бою — интерфейс перерисовывается на месте.
+	Localization.language_changed.connect(_on_language_changed)
 	_combat_log_collapsed = not GameSettings.combat_log_expanded_default
 	# Бесконечная библиотека — "Читать книги" даёт постоянный бонус к максимальной фантазии.
 	state.max_fantasy += CampaignState.library_max_fantasy_bonus
@@ -240,6 +242,9 @@ var _active_attack_effects: int = 0
 
 func _is_battle_paused() -> bool:
 	return _active_tutorial_hints > 0 or _active_attack_effects > 0
+
+func _on_language_changed(_locale: String) -> void:
+	_hud.refresh_texts_for_language()
 
 func _refresh_battle_pause_time_scale() -> void:
 	Engine.time_scale = 0.0 if _is_battle_paused() else GameSettings.battle_speed
@@ -321,17 +326,18 @@ func _replace_stat_words_with_icons(text: String) -> String:
 	# обычные слова фраз (и части других слов), замена ломала бы текст.
 	if not String(TranslationServer.get_locale()).begins_with("ru"):
 		return result
+	# Русские слова (функция работает только в русском логе) — не переводятся.
 	var replacements := [
-		[Tr.t("Крит. шанс"), "luck"],
-		[Tr.t("Фантазии"), "fantasy"], [Tr.t("фантазии"), "fantasy"], [Tr.t("Фантазия"), "fantasy"], [Tr.t("фантазия"), "fantasy"], [Tr.t("фантазию"), "fantasy"], [Tr.t("фантазией"), "fantasy"],
-		[Tr.t("Здоровье"), "health"], [Tr.t("здоровья"), "health"], [Tr.t("здоровье"), "health"], ["HP", "health"],
-		[Tr.t("Инициатива"), "initiative"], [Tr.t("инициативы"), "initiative"], [Tr.t("инициативе"), "initiative"], [Tr.t("инициатива"), "initiative"],
-		[Tr.t("Точность"), "accuracy"], [Tr.t("точности"), "accuracy"], [Tr.t("точность"), "accuracy"],
-		[Tr.t("Уклонение"), "evasion"], [Tr.t("уклонения"), "evasion"], [Tr.t("уклонению"), "evasion"], [Tr.t("уклонение"), "evasion"],
-		[Tr.t("Величие"), "glory"], [Tr.t("величия"), "glory"], [Tr.t("величие"), "glory"],
-		[Tr.t("Броня"), "armor"], [Tr.t("брони"), "armor"], [Tr.t("броне"), "armor"], [Tr.t("броня"), "armor"],
-		[Tr.t("Крит"), "luck"], [Tr.t("криту"), "luck"], [Tr.t("удачи"), "luck"], [Tr.t("Удача"), "luck"], [Tr.t("удача"), "luck"],
-		[Tr.t("Урон"), "attack"], [Tr.t("урона"), "attack"], [Tr.t("урон"), "attack"],
+		["Крит. шанс", "luck"],
+		["Фантазии", "fantasy"], ["фантазии", "fantasy"], ["Фантазия", "fantasy"], ["фантазия", "fantasy"], ["фантазию", "fantasy"], ["фантазией", "fantasy"],
+		["Здоровье", "health"], ["здоровья", "health"], ["здоровье", "health"], ["HP", "health"],
+		["Инициатива", "initiative"], ["инициативы", "initiative"], ["инициативе", "initiative"], ["инициатива", "initiative"],
+		["Точность", "accuracy"], ["точности", "accuracy"], ["точность", "accuracy"],
+		["Уклонение", "evasion"], ["уклонения", "evasion"], ["уклонению", "evasion"], ["уклонение", "evasion"],
+		["Величие", "glory"], ["величия", "glory"], ["величие", "glory"],
+		["Броня", "armor"], ["брони", "armor"], ["броне", "armor"], ["броня", "armor"],
+		["Крит", "luck"], ["криту", "luck"], ["удачи", "luck"], ["Удача", "luck"], ["удача", "luck"],
+		["Урон", "attack"], ["урона", "attack"], ["урон", "attack"],
 	]
 	for item in replacements:
 		var word := str(item[0])

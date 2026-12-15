@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"chernobog.chernobog_ab1"
 icon_path = "uid://nn3027xylu8b"
 name = "Ужасный конец"
 description = "Если у Чернобога меньше 50% здоровья, удар не может промахнуться и наносит чистый урон."

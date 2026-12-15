@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_e")
+id = &"essence.essence_death"
 name = "Эссенция смерти"
 icon = ExtResource("1_k53iw")
 amount = 2

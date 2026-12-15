@@ -48,6 +48,8 @@ func _get_random_ai_decision(monster: Combatant) -> Dictionary:
 func get_ai_decision(monster: Combatant) -> Dictionary:
 	# Скрипт ИИ врага (Enemy_logic/*_logic.gd, наследник EnemyAI) сам решает, что делать:
 	# BattleAI только собирает данные боя в EnemyAI.Context и вызывает его decide().
+	if monster.ai_rule != null:
+		return monster.ai_rule.decide(monster, make_ai_context())
 	if monster.ai_script == null or not monster.ai_script.has_method("decide"):
 		return _get_random_ai_decision(monster)
 	return monster.ai_script.call("decide", monster, make_ai_context())

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_test/settings_save_test.gd" id="1"]
+
+[node name="SettingsSaveTest" type="Node"]
+script = ExtResource("1")

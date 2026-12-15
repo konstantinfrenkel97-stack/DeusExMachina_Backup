@@ -26,6 +26,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_tt")
+id = &"hades.to_tartarus"
 icon_path = "uid://bcoouqni5mesp"
 name = "В Тартар"
 description = "Наносит чистый урон, равный 80% недостающего здоровья цели."

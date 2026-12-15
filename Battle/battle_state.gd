@@ -99,7 +99,7 @@ func count_debuffs_on_unit(unit: Combatant) -> int:
 	for eff in unit.active_effects:
 		var val = Combatant._effect_get(eff, "value", 0)
 		if val < 0:
-			var src = Combatant._effect_get(eff, "source_ability", "")
+			var src = Combatant._effect_get(eff, "source_id", "")
 			var eid = Combatant._effect_get(eff, "effect_id", "")
 			var key = src if src != "" else eid
 			if key != "":
@@ -114,7 +114,7 @@ func count_buffs_on_unit(unit: Combatant) -> int:
 	for eff in unit.active_effects:
 		var val = Combatant._effect_get(eff, "value", 0)
 		if val > 0:
-			var src = Combatant._effect_get(eff, "source_ability", "")
+			var src = Combatant._effect_get(eff, "source_id", "")
 			var eid = Combatant._effect_get(eff, "effect_id", "")
 			var key = src if src != "" else eid
 			if key != "":

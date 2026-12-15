@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"thorn_fairy.thorn_bush"
 name = "Колючий куст"
 description = "Ставит колючую метку на союзника на 3 хода. Каждый, кто атакует союзника под меткой, получает урон {atk:30}."
 damage_modifier = 0.0

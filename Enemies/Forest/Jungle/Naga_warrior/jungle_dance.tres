@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"naga_warrior.jungle_dance"
 name = "Танец джунглей"
 description = "Нага отходит назад на 2 и получает +15 точности на 3 хода."
 damage_modifier = 0.0

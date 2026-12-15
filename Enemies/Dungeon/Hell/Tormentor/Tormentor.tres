@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"tormentor"
 unit_name = "Мучитель"
 max_hp = 60
 damage = 14

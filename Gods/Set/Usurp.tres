@@ -26,6 +26,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_us")
+id = &"set.usurp"
 icon_path = "uid://bbr5cwp2ahjw1"
 name = "Узурпировать"
 description = "Сет перенимает ультимативную способность выбранного союзника: следующей ультой Сета будет она."

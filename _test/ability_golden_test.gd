@@ -9,6 +9,10 @@ extends Node
 ##
 ##   --record=user://ability_golden.json   записать эталон (до рефакторинга)
 ##   --compare=user://ability_golden.json  сравнить с эталоном (после) — FAILS=число расхождений
+##   без аргументов — сравнить с хэшами эталона в репозитории (HASHES_PATH): так тест идёт в
+##       общем прогоне. Расхождение называет способность; подробности — --record/--compare
+##       на старом и новом коде.
+##   --record-hashes  записать хэши эталона в HASHES_PATH (после намеренной правки механики)
 ##   --only=подстрока                      только способности/владельцы с этой подстрокой
 ##   --casts=N                             применений на способность (по умолчанию 12)
 
@@ -19,6 +23,8 @@ var casts := 12
 var only := ""
 var record_path := ""
 var compare_path := ""
+const HASHES_PATH := "res://_test/data/golden/ability_golden_hashes.json"
+var hashes_mode := "compare"  # compare | record | off
 var fails := 0
 
 func _f(m: String) -> void:
@@ -31,6 +37,10 @@ func _ready() -> void:
 		elif a.begins_with("--only="): only = a.substr(7)
 		elif a.begins_with("--record="): record_path = a.substr(9)
 		elif a.begins_with("--compare="): compare_path = a.substr(10)
+		elif a == "--record-hashes": hashes_mode = "record"
+	if hashes_mode == "compare" and (record_path != "" or compare_path != "" or only != ""): hashes_mode = "off"
+	# Журнал боя — часть эталона: всегда на русском, какой бы язык ни был в настройках.
+	Localization.set_language("ru")
 	get_tree().current_scene = null
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run.call_deferred()
@@ -68,6 +78,24 @@ func _run() -> void:
 	if compare_path != "":
 		for k in golden.keys():
 			if not out.has(k) and (only == "" or str(k).contains(only)): _f("в прогоне нет способности из эталона: " + str(k))
+	if hashes_mode != "off":
+		var hashes := {}
+		for k in out: hashes[k] = JSON.stringify(out[k]).sha256_text()
+		if hashes_mode == "record":
+			DirAccess.make_dir_recursive_absolute(HASHES_PATH.get_base_dir())
+			var fh := FileAccess.open(HASHES_PATH, FileAccess.WRITE)
+			fh.store_string(JSON.stringify(hashes, "\t", true))
+			fh.close()
+			print("GOLDEN хэши записаны: %s (%d)" % [HASHES_PATH, hashes.size()])
+		else:
+			var ref = JSON.parse_string(FileAccess.get_file_as_string(HASHES_PATH))
+			if not (ref is Dictionary): _f("нет хэшей эталона " + HASHES_PATH)
+			else:
+				for k in ref:
+					if not hashes.has(k): _f("в прогоне нет способности из эталона: " + str(k))
+					elif hashes[k] != ref[k]: _f("%s: поведение изменилось (хэш эталона не совпал)" % k)
+				for k in hashes:
+					if not ref.has(k): _f("способности нет в эталоне: %s — перезапишите хэши (--record-hashes)" % k)
 	if record_path != "":
 		var fa := FileAccess.open(record_path, FileAccess.WRITE)
 		fa.store_string(JSON.stringify(out))
@@ -215,9 +243,37 @@ func _state(scn) -> String:
 			var d := {}
 			for p in u.get_property_list():
 				if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE): continue
-				d[p.name] = _plain(u.get(p.name), 0)
+				if IGNORED_FIELDS.has(p.name): continue
+				var v = u.get(p.name)
+				if p.name == "active_effects": v = _canon_sources(v)
+				d[p.name] = _plain(v, 0)
 			parts.append(JSON.stringify(d, "", true))
 	return "|".join(parts)
+
+## Служебные поля, которых нет в старом коде (id юнита, исходное имя): не влияют на механику.
+const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai_script", "ai_rule"]
+const SOURCE_KEYS := ["source_ability", "source_id"]
+
+## Источник эффекта сравнивается по СТРУКТУРЕ, а не по значению: у каждого бойца источники
+## нумеруются по порядку первого появления (#0, #1…). Так эталон, записанный, когда в эффекте
+## лежал текст («Грациозная осанка»), сравним с кодом, где лежит id (unicorn.graceful_posture),
+## но любое изменение группировки (какие эффекты считаются одним источником) будет видно.
+func _canon_sources(effects) -> Array:
+	var out: Array = []
+	var seen := {}
+	for e in effects:
+		if e is Dictionary:
+			var c: Dictionary = e.duplicate()
+			for k in SOURCE_KEYS:
+				if c.has(k):
+					var key := str(c[k])
+					if not seen.has(key): seen[key] = "#%d" % seen.size()
+					c.erase(k)
+					c["source"] = seen[key]
+			out.append(c)
+		else:
+			out.append(e)
+	return out
 
 func _plain(v, depth: int):
 	if depth > 4: return "…"

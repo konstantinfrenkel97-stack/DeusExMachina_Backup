@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.osiris_golden_sarcophagus"
 item_name = "Золотой саркофаг"
 item_type = 1
 rarity = 3

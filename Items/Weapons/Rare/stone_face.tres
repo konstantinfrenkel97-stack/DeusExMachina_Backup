@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.stone_face"
 metadata/_custom_type_script = ExtResource("item_script")
 item_name = "Камень с мордочкой"
 item_type = 0

@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_do")
+id = &"koschei.disobedience"
 icon_path = "uid://bosm54ksuf02l"
 name = "Непослушание"
 description = "Урон увеличивается на столько процентов атаки, сколько у Кощея брони."

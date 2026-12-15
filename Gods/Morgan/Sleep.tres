@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_sl")
+id = &"morgan.sleep"
 icon_path = "uid://d12ycnju5p0oc"
 name = "Усыпление"
 description = "Если на цели 3 или больше дебаффов, она оглушается на 1 ход."

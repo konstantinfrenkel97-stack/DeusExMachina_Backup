@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp02")
+id = &"spell.decelerate"
 icon_path = "res://Icons/Spells/Slow_down.png"
 spell_name = "Притормозить"
 description = "Передвинуть союзника на 1 позицию назад"

@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("2_kb7e8")
+id = &"bolder"
 unit_name = "Валун"
 sprite_path = "res://Enemies/Dungeon/Tunnels/Bolder/Boulder.png"
 face_sprite = "res://Enemies/Dungeon/Tunnels/Bolder/Boulder_face.png"

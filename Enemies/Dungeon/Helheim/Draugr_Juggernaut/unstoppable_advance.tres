@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_7tnlv")
+id = &"draugr_juggernaut.unstoppable_advance"
 name = "Неостановимое наступление"
 description = "Драугр продвигается вперёд на 1 и получает +20 брони на 3 хода."
 damage_modifier = 0.0

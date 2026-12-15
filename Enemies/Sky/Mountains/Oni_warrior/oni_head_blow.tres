@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"oni_warrior.oni_head_blow"
 name = "По голове"
 description = "При попадании с шансом 15% оглушает цель на 1 ход."
 damage_modifier = 0.7

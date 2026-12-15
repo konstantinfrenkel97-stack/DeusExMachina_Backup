@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"pegasus.sky_arrow"
 name = "Небесная стрела"
 description = "Сбивает стойку цели."
 damage_modifier = 1.0

@@ -14,7 +14,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	if auto_ab != null and is_usable_from_position(auto_ab, monster.position_index):
 		var has_auto = false
 		for h in heroes:
-			if h and h.current_hp > 0 and _has_effect_source(h, Tr.t("Аутодафе")):
+			if h and h.current_hp > 0 and _has_effect_source(h, &"inquisitor.auto_da_fe"):
 				has_auto = true
 				break
 		if not has_auto:
@@ -37,9 +37,9 @@ static func _find_best_debuffed_ally(monster: Combatant, allies: Array, confessi
 	return best_ally
 
 
-static func _has_effect_source(unit: Combatant, source: String) -> bool:
+static func _has_effect_source(unit: Combatant, source: StringName) -> bool:
 	for e in unit.active_effects:
-		if Combatant._effect_get(e, "source_ability", "") == source:
+		if Combatant._effect_get(e, "source_id", "") == source:
 			return true
 	return false
 

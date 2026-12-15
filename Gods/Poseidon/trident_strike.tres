@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"poseidon.trident_strike"
 icon_path = "uid://d21h8apcve6a4"
 name = "Удар трезубцем"
 description = "При попадании наносит дополнительный урон {atk:5} за каждый бафф на Посейдоне."

@@ -68,7 +68,6 @@ const REQUIRED_GOD_PATHS: Array[String] = [
 
 @export var mission_name: String = "Миссия"
 @export_group("Localization")
-@export var mission_name_key: String = ""
 @export_group("")
 @export var scenes: Array[MissionSceneResource] = []
 @export var location: Location = Location.NONE

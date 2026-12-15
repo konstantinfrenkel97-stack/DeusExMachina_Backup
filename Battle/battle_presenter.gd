@@ -20,7 +20,7 @@ func connect_to(events: BattleEvents) -> void:
 	events.marks_changed.connect(_queue_marks_refresh)
 	events.turn_order_changed.connect(func(): _scene._hud.update_turn_order_display())
 	events.active_highlight_changed.connect(func(): _scene._field.update_active_highlight())
-	events.ability_banner.connect(func(ability_name: String): _scene._hud.show_ability_banner(ability_name))
+	events.ability_banner.connect(func(source: Resource): _scene._hud.show_ability_banner(source))
 	events.attack_missed.connect(func(target: Combatant): _scene._field.show_miss_popup(target))
 	events.attack_effects.connect(_play_attack_effects)
 	events.attack_sfx.connect(_play_attack_sfx)

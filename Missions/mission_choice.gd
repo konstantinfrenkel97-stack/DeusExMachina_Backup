@@ -16,7 +16,6 @@ class_name MissionChoice
 # Текст кнопки варианта ответа.
 @export var choice_text: String = "Вариант"
 @export_group("Localization")
-@export var choice_text_key: String = ""
 @export_group("")
 
 # ── Условие доступности ──

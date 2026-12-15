@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"flower_fairy.unstoppable_bloom"
 name = "Неудержимое цветение"
 description = "Все противники на 2 хода получают регенерацию 5% здоровья и периодический урон {atk:15}."
 damage_modifier = 0.0

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.horus_spear"
 item_name = "Копьё Гора"
 item_type = 0
 rarity = 3

@@ -175,9 +175,35 @@ func _apply_language() -> void:
 	Localization.set_language(language)
 
 
+## Запись настроек на диск — не на каждое изменение: ползунок громкости шлёт десятки
+## значений в секунду. Изменение применяется сразу, а файл пишется один раз — через
+## SAVE_DELAY_SEC после последнего изменения (и обязательно при выходе из игры).
+const SAVE_DELAY_SEC := 0.4
+var _save_pending := false
+var _save_timer: SceneTreeTimer = null
+
 func _changed() -> void:
-	_save()
+	_save_pending = true
+	if is_inside_tree():
+		_save_timer = get_tree().create_timer(SAVE_DELAY_SEC, true, false, true)
+		var timer := _save_timer
+		timer.timeout.connect(func():
+			if timer == _save_timer:  # таймер последнего изменения
+				flush_save())
+	else:
+		flush_save()
 	settings_changed.emit()
+
+## Записать отложенные изменения сейчас (выход из игры, тесты).
+func flush_save() -> void:
+	if not _save_pending:
+		return
+	_save_pending = false
+	_save()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE or what == NOTIFICATION_EXIT_TREE:
+		flush_save()
 
 
 func set_master_volume(v: float) -> void:

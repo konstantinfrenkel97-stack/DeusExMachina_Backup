@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"stone_giant_shaman"
 unit_name = "Каменный великан-шаман"
 max_hp = 122
 damage = 26

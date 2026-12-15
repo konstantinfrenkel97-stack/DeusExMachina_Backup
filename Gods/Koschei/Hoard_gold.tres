@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_hg")
+id = &"koschei.hoard_gold"
 icon_path = "uid://cw07js0wjxwp2"
 name = "Чахнуть над златом"
 description = "Кощей снимает с себя все дебаффы и восстанавливает 15 фантазии."

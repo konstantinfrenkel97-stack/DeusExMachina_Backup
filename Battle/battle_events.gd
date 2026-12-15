@@ -26,7 +26,8 @@ signal turn_order_changed
 ## Сменился активный юнит — обновить подсветку.
 signal active_highlight_changed
 ## Применена способность — показать её название.
-signal ability_banner(ability_name: String)
+## Способность или заклинание: название берётся на текущем языке при показе.
+signal ability_banner(source: Resource)
 ## Промах по цели.
 signal attack_missed(target: Combatant)
 ## Удар способности по цели: звук + вспышка.

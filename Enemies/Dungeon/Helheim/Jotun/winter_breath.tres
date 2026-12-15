@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_wb")
+id = &"jotun.winter_breath"
 name = "Дыхание Зимы"
 description = "Бьёт цель и ещё 2 противников позади неё. Каждый задетый теряет 1 инициативы и 10 точности на 4 хода."
 damage_modifier = 0.4

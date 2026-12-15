@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"gemini"
 unit_name = "Близнецы"
 max_hp = 131
 damage = 48

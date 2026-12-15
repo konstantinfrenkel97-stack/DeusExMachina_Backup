@@ -70,7 +70,7 @@ func location_helheim():
 				hero.active_effects.append({
 					"stat": "damage", "value": -20, "duration": 1,
 					"effect_id": "helheim_fog", "dispellable": false,
-					"source_ability": Tr.t("Хельхейм")
+					"source_id": &"location.helheim"
 				})
 		# Индиго: +25 уклонения в туманный раунд
 		for enemy in _state.enemies_team:
@@ -78,7 +78,7 @@ func location_helheim():
 				enemy.apply_stat_change("evasion", 25)
 				enemy.active_effects.append({
 					"stat": "evasion", "value": 25, "duration": 1,
-					"effect_id": "indigo_fog", "source_ability": Tr.t("Хельхейм")
+					"effect_id": "indigo_fog", "source_id": &"location.helheim"
 				})
 				_scene.events.add_log(Tr.t("  → [Индиго] %s: +25 уклонения в тумане (итого %d).") % [enemy.unit_name, enemy.evasion])
 
@@ -108,7 +108,7 @@ func location_tunnels():
 			if unit.armor > 50:
 				unit.active_effects.append({
 					"stat": "regeneration", "value": 7, "duration": 1,
-					"source_ability": Tr.t("Тоннели")
+					"source_id": &"location.tunnels"
 				})
 				_scene.events.add_log(Tr.t("🪨 [Тоннели] %s получает регенерацию 7%% (броня %d > 50).") % [unit.unit_name, unit.armor])
 
@@ -142,13 +142,13 @@ func location_stars():
 			continue
 		match i:
 			0: # +10 брони
-				_scene.effects.apply_buff_to_unit(unit, "armor", 10, -1, "stars_bonus", Tr.t("Звёзды"))
+				_scene.effects.apply_buff_to_unit(unit, "armor", 10, -1, "stars_bonus", &"location.stars")
 			1: # регенерация 10%
-				unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": -1, "effect_id": "stars_bonus", "source_ability": Tr.t("Звёзды")})
+				unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": -1, "effect_id": "stars_bonus", "source_id": &"location.stars"})
 			2: # +10% крит (удача)
-				_scene.effects.apply_buff_to_unit(unit, "crit", 10, -1, "stars_bonus", Tr.t("Звёзды"))
+				_scene.effects.apply_buff_to_unit(unit, "crit", 10, -1, "stars_bonus", &"location.stars")
 			3: # +10 урона
-				_scene.effects.apply_buff_to_unit(unit, "damage", 10, -1, "stars_bonus", Tr.t("Звёзды"))
+				_scene.effects.apply_buff_to_unit(unit, "damage", 10, -1, "stars_bonus", &"location.stars")
 	# ═══ Звёзды — Весы: союзники на соседних клетках получают звёздный бафф Весов ═══
 	for li in range(_state.enemies_team.size()):
 		var _lib_u = _state.enemies_team[li]
@@ -169,13 +169,13 @@ func apply_star_cell_buff(unit: Combatant, pos_index: int, duration: int):
 	var _sc_duration = _scene._abilities.compute_effect_duration(unit, unit, duration, false)
 	match pos_index:
 		0:
-			_scene.effects.apply_buff_to_unit(unit, "armor", 10, _sc_duration, "stars_bonus", Tr.t("Звёзды"))
+			_scene.effects.apply_buff_to_unit(unit, "armor", 10, _sc_duration, "stars_bonus", &"location.stars")
 		1:
-			unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": _sc_duration, "effect_id": "stars_bonus", "source_ability": Tr.t("Звёзды")})
+			unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": _sc_duration, "effect_id": "stars_bonus", "source_id": &"location.stars"})
 		2:
-			_scene.effects.apply_buff_to_unit(unit, "crit", 10, _sc_duration, "stars_bonus", Tr.t("Звёзды"))
+			_scene.effects.apply_buff_to_unit(unit, "crit", 10, _sc_duration, "stars_bonus", &"location.stars")
 		3:
-			_scene.effects.apply_buff_to_unit(unit, "damage", 10, _sc_duration, "stars_bonus", Tr.t("Звёзды"))
+			_scene.effects.apply_buff_to_unit(unit, "damage", 10, _sc_duration, "stars_bonus", &"location.stars")
 
 
 # ─── 6) ГОРЫ ─────────────────────────────────────────────────
@@ -391,7 +391,7 @@ func location_swamp():
 			break
 	if _sd_effect == null:
 		_sd_effect = {"stat": "location_debuff", "value": 0, "duration": -1, "effect_id": "swamp_debuff",
-			"stacks": 0, "init_loss": 0, "armor_loss": 0, "evasion_loss": 0, "source_ability": Tr.t("Топь")}
+			"stacks": 0, "init_loss": 0, "armor_loss": 0, "evasion_loss": 0, "source_id": &"location.marsh"}
 		first_hero.active_effects.append(_sd_effect)
 	_sd_effect["stacks"] = int(_sd_effect.get("stacks", 0)) + 1
 	_sd_effect["init_loss"] = int(_sd_effect.get("init_loss", 0)) + 1
@@ -411,7 +411,7 @@ func location_swamp():
 					_vd_caster = _vd_u
 					break
 			var _vd_stun_duration = _scene._abilities.compute_effect_duration(_vd_caster, first_hero, 1, true)
-			if first_hero.apply_stun(_vd_stun_duration, Tr.t("Болотное царство (Водяной)")):
+			if first_hero.apply_stun(_vd_stun_duration, &"location.marsh_vodyanoy"):
 				_scene._passives.notify_stun_applied(first_hero)
 				_scene.events.add_log(Tr.t("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!") % first_hero.unit_name)
 			else:

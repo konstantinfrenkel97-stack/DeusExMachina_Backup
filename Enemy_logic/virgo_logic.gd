@@ -4,13 +4,7 @@ class_name VirgoLogic
 ## Дева: использует любую доступную способность из текущей позиции.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				usable.append(ab)
+	var usable: Array = usable_abilities(monster)
 
 	if usable.is_empty():
 		return {}

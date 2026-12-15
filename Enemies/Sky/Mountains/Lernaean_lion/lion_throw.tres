@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"lernaean_lion.lion_throw"
 name = "Бросок"
 description = "Лев продвигается вперёд на 2."
 damage_modifier = 1.4

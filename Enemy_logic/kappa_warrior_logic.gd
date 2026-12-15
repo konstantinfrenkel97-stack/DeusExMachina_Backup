@@ -18,7 +18,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		var targets: Array = []
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, poison_ab) \
-					and not _has_effect_from(h, "periodic_damage", "kappa_ancient_poison"):
+					and not _has_effect_from(h, "periodic_damage", &"cappa_warrior.ancient_poison"):
 				targets.append(h)
 		if targets.size() > 0:
 			monster.set_meta("kappa_poison_used", true)
@@ -28,11 +28,11 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return random_decision(monster, heroes, poison_ab if monster.get_meta("kappa_poison_used", false) else null)
 
 
-static func _has_effect_from(unit: Combatant, stat: String, source_marker: String) -> bool:
+static func _has_effect_from(unit: Combatant, stat: String, source_id: StringName) -> bool:
 	for eff in unit.active_effects:
 		if Combatant._effect_get(eff, "stat", "") == stat:
-			var sa = Combatant._effect_get(eff, "source_ability", "")
-			if sa == source_marker:
+			var sa = Combatant._effect_get(eff, "source_id", "")
+			if sa == source_id:
 				return true
 	return false
 

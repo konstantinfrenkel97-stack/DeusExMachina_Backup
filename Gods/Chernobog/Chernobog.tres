@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_osbk1")
+id = &"chernobog"
 unit_name = "Чернобог"
 role_description = "Передовой воин с высоким здоровьем и уроном, но неспособный получать помощь от союзников"
 priority_positions = Array[int]([1, 2])

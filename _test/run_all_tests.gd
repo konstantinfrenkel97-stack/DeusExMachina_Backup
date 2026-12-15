@@ -22,9 +22,11 @@ const DEFAULT_TIMEOUT_SEC := 300.0
 const GODS_WITH_LOCATIONS := ["Chernobog/Chernobog", "Danu/Danu", "Hades/Hades", "Koschei/Koschei",
 	"Loki/Loki", "Morgan/Morgan", "Odin/Odin", "Osiris/Osiris", "Poseidon/Poseidon", "Samdi/Samdi",
 	"Set/Set", "Shiva/Shiva", "Susanoo/Susanoo", "Thor/thor", "Zeus/zeus"]
-## Сцены в _test/, которые не тесты (утилиты для скриншотов), сам раннер и эталон способностей
-## (ability_golden_test и ai_golden_test запускаются вручную с --record/--compare вокруг рефакторинга).
-const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ability_golden_test", "ai_golden_test", "ui_snapshot"]
+## Сцены в _test/, которые не тесты (утилиты для скриншотов) и сам раннер.
+const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ui_snapshot"]
+## Эталоны поведения (без аргументов сравнивают с хэшами в _test/data/golden/): идут в каждом
+## прогоне, им нужно больше времени (~6 мин каждый).
+const GOLDEN_TESTS := ["ability_golden_test", "ai_golden_test"]
 ## Тесты, которым нужны аргументы, или долгие.
 const LONG_TESTS := ["real_flow_test"]
 
@@ -57,7 +59,7 @@ func _cases(full: bool, only: String) -> Array:
 				cases.append({"name": "god_hub_test[%s]" % g.get_file(), "scene": "res://_test/" + f,
 					"args": ["--god=res://Gods/%s.tres" % g, "--auto"]})
 			continue
-		var timeout := DEFAULT_TIMEOUT_SEC * (6.0 if LONG_TESTS.has(name) else 1.0)
+		var timeout := DEFAULT_TIMEOUT_SEC * (6.0 if LONG_TESTS.has(name) or GOLDEN_TESTS.has(name) else 1.0)
 		cases.append({"name": name, "scene": "res://_test/" + f, "args": [], "timeout": timeout})
 	if only != "":
 		cases = cases.filter(func(c): return str(c["name"]).contains(only))

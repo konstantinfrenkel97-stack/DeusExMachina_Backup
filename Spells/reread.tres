@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp_reread")
+id = &"spell.reread"
 icon_path = "res://Icons/Spells/Reread.png"
 spell_name = "Перечитать"
 description = "Начинает битву заново в тех же условиях, в которых она начиналась."

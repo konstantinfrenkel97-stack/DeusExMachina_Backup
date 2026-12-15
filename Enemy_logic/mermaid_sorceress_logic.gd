@@ -4,14 +4,14 @@ class_name MermaidSorceressLogic
 ## Русалка волшебница: если живых союзников ≤ 1 — всегда «Гнев океана».
 ## Иначе — случайный доступный навык.
 
-const OCEAN_WRATH_PATH = "res://Enemies/Sea/Depths/Mermaid_Sorceress/ocean_wrath.tres"  # «Гнев океана»
+const OCEAN_WRATH_ID := &"mermaid_sorceress.ocean_wrath"  # «Гнев океана»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var living_allies := 0
 	for a in allies:
 		if a and a.current_hp > 0:
 			living_allies += 1
-	var wrath_ab := find_ability(monster, OCEAN_WRATH_PATH)
+	var wrath_ab := find_ability(monster, OCEAN_WRATH_ID)
 	if living_allies <= 1 and wrath_ab != null and is_usable_from_position(wrath_ab, monster.position_index):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, wrath_ab):

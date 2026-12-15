@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.sinners_cloak"
 metadata/_custom_type_script = ExtResource("item_script")
 item_name = "Плащ грешника"
 item_type = 1

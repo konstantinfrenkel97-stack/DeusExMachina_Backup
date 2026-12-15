@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"danu.duna_ab3"
 icon_path = "uid://0tp35ub5ky52"
 name = "Растительный яд"
 description = "3 хода каждое попадание союзника по противнику накладывает на противника периодический урон {atk:20} на 4 хода."

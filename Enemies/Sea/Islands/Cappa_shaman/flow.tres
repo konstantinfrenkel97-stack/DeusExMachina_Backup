@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"cappa_shaman.flow"
 name = "Прилив"
 description = "Все союзники шамана получают +8 атаки и +3 инициативы на 3 хода."
 damage_modifier = 0.0

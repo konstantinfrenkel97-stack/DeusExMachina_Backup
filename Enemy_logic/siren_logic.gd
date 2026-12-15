@@ -4,13 +4,13 @@ class_name SirenLogic
 ## Сирена: если на враге 3+ разных дебаффа → «На дно».
 ## Иначе 70% «Ласковый зов», 30% «Нежная песня».
 
-const GENTLE_CALL_PATH = "res://Enemies/Sea/Ships/Siren/gentle_call.tres"  # «Ласковый зов»
-const TENDER_SONG_PATH = "res://Enemies/Sea/Ships/Siren/tender_song.tres"  # «Нежная песня»
-const TO_THE_BOTTOM_PATH = "res://Enemies/Sea/Ships/Siren/to_the_bottom.tres"  # «На дно»
+const GENTLE_CALL_ID := &"siren.gentle_call"  # «Ласковый зов»
+const TENDER_SONG_ID := &"siren.tender_song"  # «Нежная песня»
+const TO_THE_BOTTOM_ID := &"siren.to_the_bottom"  # «На дно»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 1. Проверяем, есть ли враг с 3+ дебаффами → «На дно»
-	var bottom = find_ability(monster, TO_THE_BOTTOM_PATH)
+	var bottom = find_ability(monster, TO_THE_BOTTOM_ID)
 	if bottom and is_usable(monster, bottom):
 		var best_target = _get_target_with_most_debuffs(heroes, bottom)
 		if best_target and _count_debuffs(best_target) >= 3:
@@ -18,13 +18,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	
 	# 2. 70% «Ласковый зов», 30% «Нежная песня»
 	if randf() < 0.70:
-		var call = find_ability(monster, GENTLE_CALL_PATH)
+		var call = find_ability(monster, GENTLE_CALL_ID)
 		if call and is_usable(monster, call):
 			var target = random_target(heroes, call)
 			if target:
 				return {"ability": call, "target": target}
 	
-	var song = find_ability(monster, TENDER_SONG_PATH)
+	var song = find_ability(monster, TENDER_SONG_ID)
 	if song and is_usable(monster, song):
 		# All_Enemies — цель не важна, берём первого живого
 		var any_alive = first_alive(heroes)
@@ -32,7 +32,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			return {"ability": song, "target": any_alive}
 	
 	# Резерв — любая доступная
-	var call = find_ability(monster, GENTLE_CALL_PATH)
+	var call = find_ability(monster, GENTLE_CALL_ID)
 	if call and is_usable(monster, call):
 		var target = random_target(heroes, call)
 		if target:
@@ -45,7 +45,7 @@ static func _count_debuffs(unit: Combatant) -> int:
 	for eff in unit.active_effects:
 		var val = Combatant._effect_get(eff, "value", 0)
 		if val < 0:
-			var src = Combatant._effect_get(eff, "source_ability", "")
+			var src = Combatant._effect_get(eff, "source_id", "")
 			var eid = Combatant._effect_get(eff, "effect_id", "")
 			var key = src if src != "" else eid
 			if key != "":

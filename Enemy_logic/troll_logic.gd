@@ -5,16 +5,11 @@ class_name TrollLogic
 ## Иначе применяет другой доступный навык.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var heal_ability: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				usable.append(ab)
-				if ab.ability_marker == "trolli_ne_umirayut":
-					heal_ability = ab
+	for ab in usable:
+		if ab.ability_marker == "trolli_ne_umirayut":
+			heal_ability = ab
 
 	if usable.is_empty():
 		return {}
@@ -22,7 +17,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Проверяем активна ли регенерация от "Тролли не умирают"
 	var regen_active = false
 	for e in monster.active_effects:
-		if Combatant._effect_get(e, "source_ability", "") == "trolli_ne_umirayut":
+		if Combatant._effect_get(e, "source_id", "") == &"troll.trolli_ne_umirayut":
 			regen_active = true
 			break
 

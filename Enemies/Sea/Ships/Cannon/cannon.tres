@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"cannon"
 unit_name = "Пушка"
 max_hp = 111
 damage = 53

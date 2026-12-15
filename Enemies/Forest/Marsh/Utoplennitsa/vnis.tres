@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"utoplennitsa.vnis"
 name = "Вниз"
 description = "Когда цель уйдёт с позиции 1, эффект Топи продержится на ней ещё 1 ход."
 damage_modifier = 1.0

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_qqo2x")
+id = &"cyclopes.cyclops_gaze"
 name = "Взгляд циклопа"
 description = "Циклоп получает +20 точности, а цель теряет 20 точности — оба эффекта на 3 хода."
 damage_modifier = 0.2

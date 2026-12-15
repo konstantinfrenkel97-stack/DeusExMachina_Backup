@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.druidic_potion_of_strength"
 metadata/_custom_type_script = ExtResource("item_script")
 item_name = "Друидическое зелье силы"
 item_type = 2

@@ -2,13 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_ab"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="2_cr"]
-[ext_resource type="Script" uid="uid://bwmjifk303e38" path="res://Enemy_logic/pegasus_logic.gd" id="3_ai"]
+[ext_resource type="Script" path="res://Enemy_logic/weighted_ai.gd" id="wai"]
 [ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Pegasus/sky_arrow.tres" id="4_a1"]
 [ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Pegasus/arrow_rain.tres" id="5_a2"]
 [ext_resource type="Resource" path="res://Enemies/Sky/Clouds/Pegasus/judgment_from_sky.tres" id="6_a3"]
 
+[sub_resource type="Resource" id="ai_rule"]
+script = ExtResource("wai")
+special_ability_id = &"pegasus.judgment_from_sky"
+chance = 0.3
+
 [resource]
 script = ExtResource("2_cr")
+id = &"pegasus"
 unit_name = "Пегас"
 max_hp = 122
 damage = 26
@@ -24,5 +30,5 @@ battle_sprite_scale_percent = 140.0
 special_effect_type = "pegasus_ally_buff"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_a1"), ExtResource("5_a2"), ExtResource("6_a3")])
-ai_script = ExtResource("3_ai")
+ai_rule = SubResource("ai_rule")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

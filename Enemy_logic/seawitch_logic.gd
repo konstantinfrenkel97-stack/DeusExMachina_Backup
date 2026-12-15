@@ -6,14 +6,14 @@ class_name SeaWitchLogic
 ## - Иначе если ни на ком из врагов не висит «Глубоководное проклятие» → применить его.
 ## - Иначе «Мрачная сделка» по врагу с макс. Величием.
 
-const WHIRLPOOL_PATH = "res://Enemies/Sea/Depths/Sea_Witch/whirlpool.tres"  # «Водоворот»
-const ABYSSAL_CURSE_PATH = "res://Enemies/Sea/Depths/Sea_Witch/abyssal_curse.tres"  # «Глубоководное проклятие»
-const DARK_DEAL_PATH = "res://Enemies/Sea/Depths/Sea_Witch/dark_deal.tres"  # «Мрачная сделка»
+const WHIRLPOOL_ID := &"sea_witch.whirlpool"  # «Водоворот»
+const ABYSSAL_CURSE_ID := &"sea_witch.abyssal_curse"  # «Глубоководное проклятие»
+const DARK_DEAL_ID := &"sea_witch.dark_deal"  # «Мрачная сделка»
 
 static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
-	var whirlpool_ab := find_ability(monster, WHIRLPOOL_PATH)
-	var curse_ab := find_ability(monster, ABYSSAL_CURSE_PATH)
-	var deal_ab := find_ability(monster, DARK_DEAL_PATH)
+	var whirlpool_ab := find_ability(monster, WHIRLPOOL_ID)
+	var curse_ab := find_ability(monster, ABYSSAL_CURSE_ID)
+	var deal_ab := find_ability(monster, DARK_DEAL_ID)
 
 	# 1. Бурные потоки → Водоворот (All_Enemies; цель-маркер — первый враг).
 	if is_raging and whirlpool_ab != null and is_usable_from_position(whirlpool_ab, monster.position_index):
@@ -61,7 +61,7 @@ static func _any_hero_has_curse(heroes: Array) -> bool:
 			continue
 		for e in h.active_effects:
 			if Combatant._effect_get(e, "stat", "") == "periodic_damage" \
-					and Combatant._effect_get(e, "source_ability", "") == "Глубоководное проклятие":
+					and Combatant._effect_get(e, "source_id", "") == &"sea_witch.abyssal_curse":
 				return true
 	return false
 

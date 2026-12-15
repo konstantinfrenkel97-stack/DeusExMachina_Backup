@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_yfc4u")
+id = &"osiris.scorching_light"
 icon_path = "uid://cwqatj2c1sgcw"
 name = "Опаляющий свет"
 description = "Цель теряет 15 точности на 3 хода. При попадании цель получает периодический урон {atk:30} на 3 хода."
@@ -31,7 +32,6 @@ effect_values = Dictionary[String, int]({
 effect_durations = Dictionary[String, int]({
 "enemy_debuff_accuracy": 3
 })
-ability_marker = "osiris_scorching_light"
 hit_dot_attack_ratio = 0.3
 hit_dot_duration = 3
 hit_dot_only_on_landed = true

@@ -241,12 +241,17 @@ var defeated_nemeses: Array[String] = []
 ## unit_name получает дебафф несколько раз за игру.
 var permanent_enemy_accuracy_debuffs: Dictionary = {}
 
-## Добавляет постоянный дебафф точности всем врагам с этим unit_name (сложение с уже
-## накопленным). amount обычно отрицательный (напр. -3).
-func add_permanent_enemy_accuracy_debuff(unit_name: String, amount: int) -> void:
-	if unit_name == "" or amount == 0:
+## Добавляет постоянный дебафф точности всем врагам с этим id (CharacterResource.id), сложение
+## с уже накопленным. amount обычно отрицательный (напр. -3). Ключ — строка id (так и в JSON).
+func add_permanent_enemy_accuracy_debuff(unit_id: StringName, amount: int) -> void:
+	if unit_id == &"" or amount == 0:
 		return
-	permanent_enemy_accuracy_debuffs[unit_name] = int(permanent_enemy_accuracy_debuffs.get(unit_name, 0)) + amount
+	var key := String(unit_id)
+	permanent_enemy_accuracy_debuffs[key] = int(permanent_enemy_accuracy_debuffs.get(key, 0)) + amount
+
+## Накопленный постоянный дебафф точности врага (0 — нет).
+func permanent_enemy_accuracy_debuff(unit_id: StringName) -> int:
+	return int(permanent_enemy_accuracy_debuffs.get(String(unit_id), 0))
 
 ## Постоянный (на весь остаток игры) бонус удачи (crit_chance, доли от 1.0) конкретному
 ## богу по его resource_path — напр. {"res://Gods/Zeus/zeus.tres": 0.02}. Применяется при

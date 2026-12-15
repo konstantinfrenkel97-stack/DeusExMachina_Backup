@@ -140,10 +140,7 @@ func _make_intro_background(path: String) -> TextureRect:
 	return rect
 
 func _start_first_dialogue(intro_layer: CanvasLayer) -> void:
-	if DialogueManager.dialogue_finished.is_connected(_on_first_dialogue_finished):
-		DialogueManager.dialogue_finished.disconnect(_on_first_dialogue_finished)
-	DialogueManager.dialogue_finished.connect(_on_first_dialogue_finished, CONNECT_ONE_SHOT)
-	DialogueManager.show_dialogue_path(FIRST_DIALOGUE_PATH, BG_LIBRARY_INSIDE)
+	DialogueManager.show_dialogue_path(FIRST_DIALOGUE_PATH, BG_LIBRARY_INSIDE, _on_first_dialogue_finished)
 	if is_instance_valid(intro_layer):
 		intro_layer.queue_free()
 	_intro_playing = false
@@ -201,10 +198,7 @@ func _on_logo_interlude_finished(layer: CanvasLayer) -> void:
 
 func _play_second_dialogue() -> void:
 	if ResourceLoader.exists(SECOND_DIALOGUE_PATH):
-		if DialogueManager.dialogue_finished.is_connected(_on_second_dialogue_finished):
-			DialogueManager.dialogue_finished.disconnect(_on_second_dialogue_finished)
-		DialogueManager.dialogue_finished.connect(_on_second_dialogue_finished, CONNECT_ONE_SHOT)
-		DialogueManager.show_dialogue_path(SECOND_DIALOGUE_PATH, BG_WORLD)
+		DialogueManager.show_dialogue_path(SECOND_DIALOGUE_PATH, BG_WORLD, _on_second_dialogue_finished)
 		return
 	call_deferred("_play_third_dialogue")
 
@@ -213,10 +207,7 @@ func _on_second_dialogue_finished(_dialogue_id: String) -> void:
 
 func _play_third_dialogue() -> void:
 	if ResourceLoader.exists(THIRD_DIALOGUE_PATH):
-		if DialogueManager.dialogue_finished.is_connected(_on_third_dialogue_finished):
-			DialogueManager.dialogue_finished.disconnect(_on_third_dialogue_finished)
-		DialogueManager.dialogue_finished.connect(_on_third_dialogue_finished, CONNECT_ONE_SHOT)
-		DialogueManager.show_dialogue_path(THIRD_DIALOGUE_PATH, BG_CAMPAIGN)
+		DialogueManager.show_dialogue_path(THIRD_DIALOGUE_PATH, BG_CAMPAIGN, _on_third_dialogue_finished)
 		return
 	call_deferred("_open_campaign_screen")
 
@@ -225,10 +216,7 @@ func _on_third_dialogue_finished(_dialogue_id: String) -> void:
 
 func _play_find_garden_dialogue() -> void:
 	if ResourceLoader.exists(FIND_GARDEN_DIALOGUE_PATH):
-		if DialogueManager.dialogue_finished.is_connected(_on_find_garden_dialogue_finished):
-			DialogueManager.dialogue_finished.disconnect(_on_find_garden_dialogue_finished)
-		DialogueManager.dialogue_finished.connect(_on_find_garden_dialogue_finished, CONNECT_ONE_SHOT)
-		DialogueManager.show_dialogue_path(FIND_GARDEN_DIALOGUE_PATH, BG_CAMPAIGN)
+		DialogueManager.show_dialogue_path(FIND_GARDEN_DIALOGUE_PATH, BG_CAMPAIGN, _on_find_garden_dialogue_finished)
 		return
 	call_deferred("_open_campaign_screen")
 
@@ -258,6 +246,7 @@ func _close_settings() -> void:
 	_settings_panel = null
 
 func _on_exit_button_pressed() -> void:
+	GameSettings.flush_save()
 	get_tree().quit()
 
 func _show_load_dialog() -> void:

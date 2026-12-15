@@ -127,9 +127,7 @@ func _on_dialogue_choice_selected(_dialogue_id: String, choice_id: String) -> vo
 		# Не сразу — диалог с богом обычно продолжается после самого выбора "Открыть
 		# дверь" (реплики благодарности и т.п.). Показываем подсказки только когда
 		# ТЕКУЩИЙ диалог реально закроется, иначе они виснут под ним.
-		if DialogueManager.dialogue_finished.is_connected(_on_open_door_dialogue_finished):
-			DialogueManager.dialogue_finished.disconnect(_on_open_door_dialogue_finished)
-		DialogueManager.dialogue_finished.connect(_on_open_door_dialogue_finished, Object.CONNECT_ONE_SHOT)
+		DialogueManager.when_current_finished(_on_open_door_dialogue_finished)
 
 func _on_open_door_dialogue_finished(_dialogue_id: String) -> void:
 	_screen._active_tutorial_hints += 1
@@ -160,10 +158,7 @@ func _on_gates_clicked() -> void:
 	if CampaignState.opened_locations.is_empty():
 		if not CampaignState.before_doors_played:
 			CampaignState.before_doors_played = true
-			if DialogueManager.dialogue_finished.is_connected(_on_before_doors_finished):
-				DialogueManager.dialogue_finished.disconnect(_on_before_doors_finished)
-			DialogueManager.dialogue_finished.connect(_on_before_doors_finished, Object.CONNECT_ONE_SHOT)
-			DialogueManager.show_dialogue_path(CampaignScreen.BEFORE_DOORS_DIALOGUE_PATH)
+			DialogueManager.show_dialogue_path(CampaignScreen.BEFORE_DOORS_DIALOGUE_PATH, "", _on_before_doors_finished)
 			# Фон — карта мира World со всеми (пока закрытыми) дверями, как на экране дверей.
 			DialogueManager.set_background_node(DOORS_SCRIPT.build_world_view(_screen.get_viewport().get_visible_rect().size))
 		else:
@@ -195,14 +190,12 @@ func _check_forgetting_tutorial() -> void:
 		return
 	# Не перебиваем другой диалог (после миссии может идти свой) — дождёмся его конца.
 	if DialogueManager.is_active():
-		if not DialogueManager.dialogue_finished.is_connected(_on_dialogue_before_forgetting_finished):
-			DialogueManager.dialogue_finished.connect(_on_dialogue_before_forgetting_finished, Object.CONNECT_ONE_SHOT)
+		DialogueManager.when_current_finished(_on_dialogue_before_forgetting_finished)
 		return
 	if not ResourceLoader.exists(CampaignScreen.FORGETTING_WELL_DIALOGUE_PATH):
 		_on_forgetting_dialogue_finished("")
 		return
-	DialogueManager.dialogue_finished.connect(_on_forgetting_dialogue_finished, Object.CONNECT_ONE_SHOT)
-	DialogueManager.show_dialogue_path(CampaignScreen.FORGETTING_WELL_DIALOGUE_PATH)
+	DialogueManager.show_dialogue_path(CampaignScreen.FORGETTING_WELL_DIALOGUE_PATH, "", _on_forgetting_dialogue_finished)
 
 func _on_dialogue_before_forgetting_finished(_dialogue_id: String) -> void:
 	# Отложенно: закончившийся диалог мог тут же запустить следующий.
@@ -286,10 +279,7 @@ func _play_summon_dialogue_for_god(god_path: String) -> void:
 	if dialogue_path == "" or not ResourceLoader.exists(dialogue_path):
 		_flush_pending_before_first_battle_dialogue()
 		return
-	if DialogueManager.dialogue_finished.is_connected(_on_summon_dialogue_finished):
-		DialogueManager.dialogue_finished.disconnect(_on_summon_dialogue_finished)
-	DialogueManager.dialogue_finished.connect(_on_summon_dialogue_finished, Object.CONNECT_ONE_SHOT)
-	DialogueManager.show_dialogue_path(dialogue_path)
+	DialogueManager.show_dialogue_path(dialogue_path, "", _on_summon_dialogue_finished)
 
 func _on_summon_dialogue_finished(_dialogue_id: String) -> void:
 	_flush_pending_before_first_battle_dialogue()

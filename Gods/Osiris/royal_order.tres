@@ -26,6 +26,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_0ypsw")
+id = &"osiris.royal_order"
 icon_path = "uid://dx6xy1hgyv2bi"
 name = "Королевский приказ"
 description = "Союзник продвигается вперёд на 2 и получает +3 инициативы и +20 точности на 2 хода."

@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ch")
+id = &"hades.underworld_chains"
 icon_path = "uid://c0r58o8e5wblk"
 name = "Цепи преисподней"
 description = "Цель притягивается вперёд на 1 и теряет 4 инициативы на 3 хода."

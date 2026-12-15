@@ -17,6 +17,8 @@ extends Node
 ##   --record=user://ai_golden.json   записать эталон
 ##   --compare=user://ai_golden.json  сравнить с эталоном (печатает AI GOLDEN FAILS=N)
 ##   --seeds=N  (по умолчанию 3) — сколько боёв на каждого врага
+##   без --record/--compare — сравнить с хэшами эталона в репозитории (HASHES_PATH): так тест
+##       идёт в общем прогоне; --record-hashes — записать их (после намеренной правки ИИ).
 
 const BATTLE_SCENE := preload("res://Battle/battle_scene.tscn")
 const BotBattleScene := preload("res://Tools/balance_bot/bot_battle_scene.gd")
@@ -50,11 +52,15 @@ class RecordingAI extends BattleAI:
 
 var _gods: Array[String] = []
 
+const HASHES_PATH := "res://_test/data/golden/ai_golden_hashes.json"
+
 func _ready() -> void:
 	var args := {}
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--") and "=" in a:
 			args[a.substr(2, a.find("=") - 2)] = a.substr(a.find("=") + 1)
+	# Журнал боя — часть эталона: всегда на русском, какой бы язык ни был в настройках.
+	Localization.set_language("ru")
 	Engine.max_fps = 0
 	OS.low_processor_usage_mode_sleep_usec = 0
 	Engine.set_meta(RealTimeWait.INSTANT_META, true)
@@ -87,6 +93,26 @@ func _ready() -> void:
 		f.store_string(JSON.stringify(out, "\t", true))
 		f.close()
 		print("AI GOLDEN: записано в ", ProjectSettings.globalize_path(str(args["record"])))
+	if not args.has("record") and not args.has("compare"):
+		var hashes := {}
+		for k in out: hashes[k] = JSON.stringify(out[k]).sha256_text()
+		if "--record-hashes" in OS.get_cmdline_user_args():
+			DirAccess.make_dir_recursive_absolute(HASHES_PATH.get_base_dir())
+			var fh := FileAccess.open(HASHES_PATH, FileAccess.WRITE)
+			fh.store_string(JSON.stringify(hashes, "\t", true))
+			fh.close()
+			print("AI GOLDEN: хэши записаны в ", HASHES_PATH)
+		else:
+			var href = JSON.parse_string(FileAccess.get_file_as_string(HASHES_PATH))
+			var hf := 0
+			if not (href is Dictionary): hf += 1; print("FAIL: нет хэшей эталона ", HASHES_PATH)
+			else:
+				for k in href:
+					if hashes.get(k, "") != href[k]: hf += 1; print("FAIL: РАСХОЖДЕНИЕ ", k)
+				for k in hashes:
+					if not href.has(k): hf += 1; print("FAIL: НОВЫЙ БОЙ ", k)
+			print("AI GOLDEN FAILS=%d" % hf)
+			code = 1 if hf > 0 else 0
 	if args.has("compare"):
 		var ref = JSON.parse_string(FileAccess.get_file_as_string(str(args["compare"])))
 		var fails := 0

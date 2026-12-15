@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"triton.sea_cavalry"
 name = "Морская кавалерия"
 description = "Тритон получает +20 брони и +20 атаки на 3 хода."
 damage_modifier = 0.0

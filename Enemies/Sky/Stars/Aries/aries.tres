@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"aries"
 unit_name = "Овен"
 max_hp = 52
 damage = 15

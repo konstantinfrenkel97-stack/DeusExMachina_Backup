@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"yamatano_orochi.snake_bite"
 attack_effect_texture = ExtResource("2_fx")
 attack_sfx = ExtResource("3_sfx")
 name = "Укус змеи"

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_am")
+id = &"cannon.aim"
 name = "Цельсь"
 description = "Пушка получает +50 точности на 2 хода."
 damage_modifier = 0.0

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_hs")
+id = &"captain.hook_strike"
 name = "Удар крюком"
 description = "Цель притягивается вперёд на 1 и теряет 15 точности на 2 хода."
 damage_modifier = 1.0

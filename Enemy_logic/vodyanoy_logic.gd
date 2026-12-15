@@ -5,16 +5,11 @@ class_name VodyanoyLogic
 ## Иначе применяет другой доступный навык.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var mark_ability: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				usable.append(ab)
-				if ab.ability_marker == "bolotnoe_tsarstvo":
-					mark_ability = ab
+	for ab in usable:
+		if ab.ability_marker == "bolotnoe_tsarstvo":
+			mark_ability = ab
 
 	if usable.is_empty():
 		return {}

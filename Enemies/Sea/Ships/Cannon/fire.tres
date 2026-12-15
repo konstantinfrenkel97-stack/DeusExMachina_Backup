@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_fr")
+id = &"cannon.fire"
 name = "Пли"
 description = "Бьёт цель и ещё 2 противников позади неё; каждый задетый отлетает назад на 1."
 majesty_gain = 0

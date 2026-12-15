@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"druid.natures_wrath"
 name = "Гнев природы"
 description = "При попадании все дебаффы на цели длятся на 1 ход дольше (кроме оглушения)."
 damage_modifier = 1.0

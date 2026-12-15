@@ -5,15 +5,15 @@ class_name FilibusterLogic
 ## Если есть бафф на удачу → «Я знаю, что делаю».
 ## Иначе → другой доступный навык.
 
-const SEA_FERVOR_PATH = "res://Enemies/Sea/Ships/Filibuster/sea_fervor.tres"  # «Морской кураж»
-const I_KNOW_PATH = "res://Enemies/Sea/Ships/Filibuster/i_know_what_im_doing.tres"  # «Я знаю, что делаю»
+const SEA_FERVOR_ID := &"filibuster.sea_fervor"  # «Морской кураж»
+const I_KNOW_ID := &"filibuster.i_know_what_im_doing"  # «Я знаю, что делаю»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var has_luck_buff = _has_crit_buff(monster)
 	
 	# 1. Нет баффа на удачу → Морской кураж
 	if not has_luck_buff:
-		var fervor = find_ability(monster, SEA_FERVOR_PATH)
+		var fervor = find_ability(monster, SEA_FERVOR_ID)
 		if fervor and is_usable(monster, fervor):
 			var target = random_target(heroes, fervor)
 			if target:
@@ -21,13 +21,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	
 	# 2. Есть бафф на удачу → Я знаю, что делаю
 	if has_luck_buff:
-		var iknow = find_ability(monster, I_KNOW_PATH)
+		var iknow = find_ability(monster, I_KNOW_ID)
 		if iknow and is_usable(monster, iknow):
 			# Стойка — цель на себя (не используется для атаки)
 			return {"ability": iknow, "target": monster}
 	
 	# 3. Другой доступный навык
-	var usable = usable_abilities_except(monster, [SEA_FERVOR_PATH, I_KNOW_PATH])
+	var usable = usable_abilities_except(monster, [SEA_FERVOR_ID, I_KNOW_ID])
 	if not usable.is_empty():
 		for ab in usable:
 			var t = random_target(heroes, ab)

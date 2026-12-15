@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_yaow6")
+id = &"draugr_raider.crippling_strike"
 name = "Калечащий удар"
 description = "Цель теряет 3 инициативы на 2 хода."
 damage_modifier = 0.8

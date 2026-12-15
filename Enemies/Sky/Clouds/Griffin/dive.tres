@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"griffin.dive"
 name = "Пикировать"
 description = "Ставит метку на позицию цели. В начале следующего хода грифона противник на этой позиции получает урон {atk:200}."
 damage_modifier = 0.0

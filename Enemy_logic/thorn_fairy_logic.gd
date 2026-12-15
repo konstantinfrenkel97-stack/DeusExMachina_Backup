@@ -4,18 +4,14 @@ class_name ThornFairyLogic
 ## Фея шипов: если «Колючий куст» ещё не наложен — 70% применяет его на случайную ally-позицию.
 ## Иначе применяет другой доступный навык.
 
-const THORN_BUSH_PATH = "res://Enemies/Forest/Garden/Thorn_fairy/thorn_bush.tres"  # «Колючий куст»
+const THORN_BUSH_ID := &"thorn_fairy.thorn_bush"  # «Колючий куст»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var bush: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			if ab.resource_path == THORN_BUSH_PATH:
-				bush = ab
+	for ab in usable:
+		if ab.id == THORN_BUSH_ID:
+			bush = ab
 	if usable.is_empty():
 		return {}
 	# Проверяем, есть ли уже активная марка «Колючий куст» на союзниках
@@ -23,7 +19,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ally in allies:
 		if ally and ally.current_hp > 0:
 			for e in ally.active_effects:
-				if Combatant._effect_get(e, "source_ability", "") == "Колючий куст":
+				if Combatant._effect_get(e, "source_id", "") == &"thorn_fairy.thorn_bush":
 					bush_active = true
 					break
 		if bush_active:

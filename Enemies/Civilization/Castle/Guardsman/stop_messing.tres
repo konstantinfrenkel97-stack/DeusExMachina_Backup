@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"guardsman.stop_messing"
 name = "Не безобразничать!"
 description = "Цель теряет 15 атаки на 2 хода и отлетает назад на 1."
 damage_modifier = 1.0

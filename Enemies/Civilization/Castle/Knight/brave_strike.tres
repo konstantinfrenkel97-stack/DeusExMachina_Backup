@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"knight.brave_strike"
 name = "Отважный удар"
 description = "Если в этом раунде погиб союзник рыцаря, удар всегда критический."
 damage_modifier = 1.0

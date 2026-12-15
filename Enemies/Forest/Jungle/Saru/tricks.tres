@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"saru.tricks"
 name = "Обезьяньи трюки"
 description = "При попадании снимает с цели все баффы и сбивает её стойку."
 damage_modifier = 0.7

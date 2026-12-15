@@ -27,6 +27,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_rg")
+id = &"osiris.rays_of_glory"
 icon_path = "uid://cy8myu15wln56"
 name = "Лучи славы"
 description = "Ставит метку славы на позицию союзника на 2 хода. Союзник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает 15 величия и +15 уклонения на 2 хода."

@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("7_cr")
+id = &"loki"
 unit_name = "Локи"
 role_description = "Убийца с высоким уклонением, сильным критом и ослаблениями"
 priority_positions = Array[int]([2, 3])

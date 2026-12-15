@@ -8,6 +8,10 @@ class_name SettingsPanel
 
 signal close_requested
 
+## Группа открытых окон настроек: экраны, которые перестраиваются при смене языка
+## целиком (кампания), ждут, пока окно закроют.
+const GROUP := &"settings_panel"
+
 const LANGUAGE_OPTIONS: Array = [["ru", "Русский"], ["en", "English"], ["es", "Español"]]
 
 var _master_slider: HSlider
@@ -18,11 +22,29 @@ var _window_size_option: OptionButton
 var _window_size_row: HBoxContainer
 
 
+var _tabs: TabContainer
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 500
+	add_to_group(GROUP)
+	_build()
+	# Смена языка: окно сразу перестраивается на новом языке, на той же вкладке.
+	Localization.language_changed.connect(_on_language_changed, CONNECT_DEFERRED)
 
+
+func _on_language_changed(_locale: String) -> void:
+	var tab := _tabs.current_tab if _tabs != null else 0
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	_build()
+	_tabs.current_tab = tab
+
+
+func _build() -> void:
 	var backdrop := ColorRect.new()
 	backdrop.color = Color(0, 0, 0, 0.72)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -58,6 +80,7 @@ func _ready() -> void:
 	var tabs := TabContainer.new()
 	tabs.custom_minimum_size = Vector2(0, 300)
 	vbox.add_child(tabs)
+	_tabs = tabs
 
 	var sound_tab := _add_tab(tabs, Tr.t("Звук"))
 	_master_slider = _add_slider_row(sound_tab, Tr.t("Общая громкость"), GameSettings.master_volume, GameSettings.set_master_volume)

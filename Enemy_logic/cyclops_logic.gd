@@ -1,7 +1,7 @@
 extends EnemyAI
 class_name CyclopsLogic
 
-const GAZE_ABILITY_PATH = "res://Enemies/Sky/Mountains/Cyclopes/cyclops_gaze.tres"  # «взгляд циклопа»
+const GAZE_ABILITY_ID := &"cyclopes.cyclops_gaze"  # «взгляд циклопа»
 const GAZE_SELF_EFFECT = "self_buff_accuracy"
 const GAZE_TARGET_EFFECT = "target_debuff_accuracy"
 
@@ -52,18 +52,17 @@ static func _pick_attack_ability(monster: Combatant, heroes: Array, abilities: A
 
 static func _find_gaze_ability(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
-		if ab and ab.resource_path == GAZE_ABILITY_PATH:
+		if ab and ab.id == GAZE_ABILITY_ID:
 			return ab
 	return null
 
 static func _get_other_usable_abilities(monster: Combatant) -> Array:
 	var abilities: Array = []
 	for ab in monster.active_abilities:
-		if ab == null or ab.resource_path == GAZE_ABILITY_PATH:
+		if ab == null or ab.id == GAZE_ABILITY_ID:
 			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				abilities.append(ab)
+		if is_usable(monster, ab):
+			abilities.append(ab)
 	return abilities
 
 static func _get_gaze_target(monster: Combatant, heroes: Array) -> Combatant:

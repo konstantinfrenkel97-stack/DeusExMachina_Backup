@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"jester.sure_hit"
 name = "Бить наверняка"
 description = "Шут получает +30 точности на 2 хода."
 damage_modifier = 0.0

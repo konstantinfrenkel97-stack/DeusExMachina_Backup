@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"phoenix.fiery_feather"
 name = "Огненное перо"
 description = "Цель получает периодический урон 12 на 2 хода."
 damage_modifier = 0.9

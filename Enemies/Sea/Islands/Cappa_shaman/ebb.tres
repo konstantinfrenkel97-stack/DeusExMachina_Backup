@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"cappa_shaman.ebb"
 name = "Отлив"
 description = "Все противники теряют 8 атаки и 8 уклонения на 3 хода."
 damage_modifier = 0.0

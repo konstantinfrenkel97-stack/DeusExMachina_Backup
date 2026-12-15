@@ -209,7 +209,7 @@ static func get_stance_effect_description(stance_effect_type: String) -> String:
 		_: return ""
 
 
-static func describe_active_effect(effect_id: String, stat: String, value: int, source: String) -> String:
+static func describe_active_effect(effect_id: String, stat: String, value: int) -> String:
 	var key := effect_id
 	if key == "":
 		key = stat

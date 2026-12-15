@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"unicorn.unicorn_blood"
 damage_modifier = 0.0
 name = "Кровь единорога"
 description = "Единорог теряет 10% максимального здоровья, а союзник полностью восстанавливает здоровье."

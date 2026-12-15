@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"coatl.acid_breath"
 name = "Кислотное дыхание"
 description = "Бьёт цель и ещё 2 противников позади неё. Каждый, по кому удар попал, получает периодический урон {atk:20} и теряет 10 брони на 2 хода."
 damage_modifier = 0.3

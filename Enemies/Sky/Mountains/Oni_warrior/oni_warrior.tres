@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("5_cr")
+id = &"oni_warrior"
 unit_name = "Синий Они"
 max_hp = 135
 damage = 40

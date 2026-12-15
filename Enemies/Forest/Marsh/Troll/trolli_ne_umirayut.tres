@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"troll.trolli_ne_umirayut"
 name = "Тролли не умирают"
 description = "Тролль получает регенерацию 15% здоровья на 5 ходов."
 damage_modifier = 0.0

@@ -4,8 +4,8 @@ class_name LibraLogic
 ## Весы: если есть хотя бы один живой союзник — использует Равновесие (стойка),
 ## иначе — Дисбаланс (атака по одиночной цели).
 
-const BALANCE_PATH = "res://Enemies/Sky/Stars/Libra/balance.tres"  # «Равновесие»
-const IMBALANCE_PATH = "res://Enemies/Sky/Stars/Libra/imbalance.tres"  # «Дисбаланс»
+const BALANCE_ID := &"libra.balance"  # «Равновесие»
+const IMBALANCE_ID := &"libra.imbalance"  # «Дисбаланс»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var alive_allies := 0
@@ -15,12 +15,12 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 
 	# Равновесие: стойка (target_type = Self) — приоритет, если есть союзники.
 	if alive_allies > 0:
-		var balance_ab := find_ability(monster, BALANCE_PATH)
+		var balance_ab := find_ability(monster, BALANCE_ID)
 		if balance_ab != null and is_usable_from_position(balance_ab, monster.position_index):
 			return {"ability": balance_ab, "target": monster}
 
 	# Иначе — Дисбаланс (атака по врагу).
-	var imbalance_ab := find_ability(monster, IMBALANCE_PATH)
+	var imbalance_ab := find_ability(monster, IMBALANCE_ID)
 	if imbalance_ab != null and is_usable_from_position(imbalance_ab, monster.position_index):
 		var t = first_valid_hero(heroes, imbalance_ab)
 		if t:

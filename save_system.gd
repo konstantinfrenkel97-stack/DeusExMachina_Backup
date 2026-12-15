@@ -20,7 +20,7 @@ const SAVE_EXTENSION := ".json"
 ## испорчен или пропал, загрузка берёт .bak.
 const TMP_SUFFIX := ".tmp"
 const BACKUP_SUFFIX := ".bak"
-const SAVE_VERSION := 7
+const SAVE_VERSION := 8
 
 
 # ════════════════════════════════════════════════════════════
@@ -350,7 +350,34 @@ func _migrate_save_data(data: Variant) -> Variant:
 				opened.append(id)
 		campaign7["opened_locations"] = opened
 		normalized["campaign"] = campaign7
+	if version < 8:
+		# Постоянный дебафф точности врагов хранился по русскому имени врага («Кобольд») —
+		# теперь по неизменяемому id ресурса (kobold), см. GameRegistry.
+		normalized["version"] = 8
+		var campaign8: Dictionary = normalized.get("campaign", {})
+		var by_id: Dictionary = {}
+		var old_debuffs: Variant = campaign8.get("permanent_enemy_accuracy_debuffs", {})
+		if old_debuffs is Dictionary:
+			for key in old_debuffs:
+				var unit_id := _character_id_from_legacy_name(str(key))
+				if unit_id == &"":
+					push_warning("SaveSystem: неизвестный враг в сохранении: " + str(key))
+					continue
+				by_id[String(unit_id)] = int(by_id.get(String(unit_id), 0)) + int(old_debuffs[key])
+		campaign8["permanent_enemy_accuracy_debuffs"] = by_id
+		normalized["campaign"] = campaign8
 	return normalized
+
+
+## Старое (до версии 8) имя бойца в сохранении → id ресурса. Уже id — возвращается как есть.
+static func _character_id_from_legacy_name(name: String) -> StringName:
+	if GameRegistry.kind_of(StringName(name)) == &"character":
+		return StringName(name)
+	for id in GameRegistry.ids_of_kind(&"character"):
+		var res := GameRegistry.get_resource(id) as CharacterResource
+		if res != null and res.unit_name == name:
+			return id
+	return &""
 
 
 ## Старые → новые префиксы путей (п.19 код-ревью). Старые пути собраны из частей

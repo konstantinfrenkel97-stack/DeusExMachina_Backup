@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"leshy.ni_shagu"
 name = "Ни шагу"
 description = "Цель не может перемещаться 1 ход."
 damage_modifier = 1.0

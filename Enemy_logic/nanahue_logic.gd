@@ -4,10 +4,10 @@ class_name NanahueLogic
 ## Нанауэ: если есть цель с периодическим уроном — с шансом 70% применяет «Поглотить».
 ## Иначе — случайная доступная способность.
 
-const DEVOUR_PATH = "res://Enemies/Sea/Depths/Nanahue/devour.tres"  # «Поглотить»
+const DEVOUR_ID := &"nanahue.devour"  # «Поглотить»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var devour_ab := find_ability(monster, DEVOUR_PATH)
+	var devour_ab := find_ability(monster, DEVOUR_ID)
 	if devour_ab != null and is_usable_from_position(devour_ab, monster.position_index):
 		# Ищем цель с периодическим уроном, по которой можно применить Поглотить.
 		if randf() < 0.70:

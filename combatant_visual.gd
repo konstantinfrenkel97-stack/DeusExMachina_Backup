@@ -547,7 +547,7 @@ func _build_effect_icon_entries() -> Array[Dictionary]:
 func _get_effect_icon_category(effect) -> String:
 	var stat := str(Combatant._effect_get(effect, "stat", ""))
 	var effect_id := str(Combatant._effect_get(effect, "effect_id", ""))
-	var source := str(Combatant._effect_get(effect, "source_ability", ""))
+	var source := str(Combatant._effect_get(effect, "source_id", ""))
 	var key := (stat + " " + effect_id + " " + source).to_lower()
 	if effect_id == "thor_hammer_of_lightning" or stat == "thor_hammer_of_lightning":
 		return "hammer_of_lightning"
@@ -579,19 +579,19 @@ func _get_effect_icon_category(effect) -> String:
 func _format_effect_tooltip_line(effect) -> String:
 	var stat := str(Combatant._effect_get(effect, "stat", "effect"))
 	var effect_id := str(Combatant._effect_get(effect, "effect_id", ""))
-	var source := str(Combatant._effect_get(effect, "source_ability", ""))
+	var source := str(Combatant._effect_get(effect, "source_id", ""))
 	var value := int(Combatant._effect_get(effect, "value", 0))
 	var duration := int(Combatant._effect_get(effect, "duration", 0))
-	var title := Tr.t(source)
-	# source_ability иногда хранит служебный id (thor_fight_me) — его не показываем.
-	if title == "" or _looks_like_internal_id(title):
+	# Источник — id (EffectSource): название берётся на текущем языке в момент показа.
+	var title := EffectSource.display(source)
+	if title == "":
 		title = _effect_title(effect_id, stat)
 	var description := ""
 	var stat_icon := _StatIcons.stat_icon_bbcode(_stat_icon_key(stat))
 	if stat_icon != "" and value != 0:
 		description = "%s %s" % [("+%d" % value) if value > 0 else str(value), stat_icon]
 	else:
-		description = DataTables.describe_active_effect(effect_id, stat, value, source)
+		description = DataTables.describe_active_effect(effect_id, stat, value)
 		if description == "":
 			description = _effect_value_text(stat, value)
 		description = _StatIcons.format_text(description)
@@ -603,9 +603,6 @@ func _format_effect_tooltip_line(effect) -> String:
 	if duration_text != "":
 		line += ", " + duration_text
 	return line
-
-func _looks_like_internal_id(text: String) -> bool:
-	return text.contains("_") and text == text.to_lower() and not text.contains(" ")
 
 ## Характеристика эффекта → ключ иконки (Scripts/stat_icon_formatter.gd). "" — иконки нет.
 func _stat_icon_key(stat: String) -> String:
@@ -801,7 +798,7 @@ func _apply_sprite_scale_keep_feet(new_scale: Vector2, update_collision: bool = 
 		bounds = Rect2(Vector2.ZERO, texture_size)
 	var opaque_bottom_from_center := bounds.position.y + bounds.size.y - texture_size.y * 0.5
 	var osiris_set_vertical_offset := 0.0
-	if data != null and (data.source_resource_path == GameIds.SET_GOD or data.sprite_path.ends_with("/Set.png")):
+	if data != null and (data.unit_id == GameIds.SET_GOD or data.sprite_path.ends_with("/Set.png")):
 		osiris_set_vertical_offset = -bounds.size.y * absf(sprite.scale.y) * 0.10
 	var resource_vertical_offset := 0.0
 	if data != null:

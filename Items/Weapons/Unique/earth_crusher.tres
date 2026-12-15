@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.earth_crusher"
 item_name = "Сокрушающий землю"
 item_type = 0
 rarity = 3

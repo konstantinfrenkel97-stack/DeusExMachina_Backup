@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.jesters_mask"
 metadata/_custom_type_script = ExtResource("item_script")
 item_name = "Маска шута"
 item_type = 1

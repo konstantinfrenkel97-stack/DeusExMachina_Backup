@@ -81,6 +81,21 @@ func _ready() -> void:
 	_setup_choices_overlay()
 	_setup_log_button()
 	_setup_menu_button()
+	Localization.language_changed.connect(_on_language_changed)
+
+## Смена языка посреди диалога: текущая реплика, имя говорящего и варианты ответа —
+## сразу на новом языке (без повторной музыки и записи в журнал).
+func _on_language_changed(_locale: String) -> void:
+	var line = _get_current_line()
+	if line == null:
+		return
+	var speaker_name: String = Tr.t(line.speaker_name.strip_edges())
+	speaker_label.text = speaker_name if speaker_name != "" else SPEAKER_PLACEHOLDER
+	body_label.text = Tr.t(line.text)
+	for button in choices_container.get_children():
+		var choice = button.get_meta("dialogue_choice", null) if button is Button else null
+		if choice != null:
+			button.text = Tr.t(choice.choice_text)
 
 func _setup_secondary_portrait() -> void:
 	_secondary_portrait_anchor = Control.new()
@@ -280,10 +295,10 @@ func _show_current_line() -> void:
 	var portrait_y_offset_percent := _get_effective_portrait_y_offset_percent(profile)
 	_apply_line_layout(is_mirrored)
 	var raw_speaker_name: String = line.speaker_name.strip_edges()
-	var speaker_name: String = Localization.t(str(line.get("speaker_name_key")), raw_speaker_name)
+	var speaker_name: String = Tr.t(raw_speaker_name)
 	speaker_label.text = speaker_name if speaker_name != "" else SPEAKER_PLACEHOLDER
 	speaker_label.visible = true
-	body_label.text = Localization.t(str(line.get("text_key")), line.text)
+	body_label.text = Tr.t(line.text)
 	if body_label.text.strip_edges() != "":
 		_history.append({"speaker": speaker_name, "text": body_label.text})
 	_apply_music_cue(line)
@@ -322,12 +337,13 @@ func _show_current_line() -> void:
 		if required_mission_path != "" and not CampaignState.is_mission_completed(required_mission_path):
 			continue
 		var button := Button.new()
-		button.text = Localization.t(str(choice.get("choice_text_key")), choice.choice_text)
+		button.text = Tr.t(choice.choice_text)
 		button.custom_minimum_size = Vector2(CHOICES_PANEL_WIDTH, CHOICE_BUTTON_HEIGHT)
 		button.add_theme_font_size_override("font_size", CHOICE_BUTTON_FONT_SIZE)
 		if CampaignState.is_dialogue_choice_read(dialogue_id, choice.choice_id):
 			button.modulate.a = 0.5
 		button.pressed.connect(_on_choice_pressed.bind(choice))
+		button.set_meta("dialogue_choice", choice)
 		choices_container.add_child(button)
 	if _choices_center != null:
 		_layout_choices_overlay()

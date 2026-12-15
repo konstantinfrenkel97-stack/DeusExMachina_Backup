@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"anubis_priest.staff_strike"
 name = "Удар жезлом"
 description = "Цель отлетает назад на 1."
 damage_modifier = 0.8

@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_ch")
+id = &"princess"
 unit_name = "Принцесса"
 sprite_path = "res://Enemies/Civilization/Castle/Princess/Princess.png"
 face_sprite = "res://Enemies/Civilization/Castle/Princess/Princess_face.png"

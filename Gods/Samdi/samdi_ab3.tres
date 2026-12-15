@@ -26,6 +26,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"samdi.samdi_ab3"
 icon_path = "uid://cd86i06hi052e"
 name = "Игра теней"
 description = "Самди отходит назад на 2 и получает +30 уклонения на 2 хода."

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.thor_mjolnir"
 item_name = "Мьёльнир"
 item_type = 0
 rarity = 3

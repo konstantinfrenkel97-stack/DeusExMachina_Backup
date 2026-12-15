@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_3tih1")
+id = &"osiris"
 unit_name = "Осирис"
 role_description = "Поддержка, сильно увеличивающая прирост величия"
 priority_positions = Array[int]([2, 3])

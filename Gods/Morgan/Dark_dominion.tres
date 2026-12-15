@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_dd")
+id = &"morgan.dark_dominion"
 icon_path = "uid://blfkbwtfaca8w"
 name = "Власть тьмы"
 description = "Каждый противник получает периодический урон на 5 ходов: 3% своего максимального здоровья за каждый дебафф на нём."

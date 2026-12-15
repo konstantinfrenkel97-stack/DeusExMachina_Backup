@@ -1,9 +1,9 @@
 extends EnemyAI
 class_name DraugrJuggernautLogic
 
-const UNSTOPPABLE_ADVANCE = "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/unstoppable_advance.tres"  # «неостановимое наступление»
-const SHREDDING_CUT = "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/shredding_cut.tres"  # «рассекающий удар»
-const FINAL_BLOW = "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Final_blow.tres"  # «добивающий удар»
+const UNSTOPPABLE_ADVANCE := &"draugr_juggernaut.unstoppable_advance"  # «неостановимое наступление»
+const SHREDDING_CUT := &"draugr_juggernaut.shredding_cut"  # «рассекающий удар»
+const FINAL_BLOW := &"draugr_juggernaut.final_blow"  # «добивающий удар»
 const ARMOR_DEBUFF_THRESHOLD = -30
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:

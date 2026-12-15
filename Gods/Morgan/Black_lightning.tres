@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_bl")
+id = &"morgan.black_lightning"
 icon_path = "uid://bfj0idsvj25i8"
 name = "Черная молния"
 description = "Если в этом раунде уже было применено заклинание, урон становится чистым."

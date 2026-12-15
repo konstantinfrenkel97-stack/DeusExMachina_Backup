@@ -6,24 +6,20 @@ class_name DruidLogic
 ## — иначе если нет союзников с «Укрыть среди трав» — 70% применяет его;
 ## — иначе «Гнев природы».
 
-const STIMULATE_GROWTH_PATH = "res://Enemies/Forest/Garden/Druid/stimulate_growth.tres"  # «Стимулировать рост»
-const HIDE_IN_GRASS_PATH = "res://Enemies/Forest/Garden/Druid/hide_in_grass.tres"  # «Укрыть среди трав»
-const NATURES_WRATH_PATH = "res://Enemies/Forest/Garden/Druid/natures_wrath.tres"  # «Гнев природы»
+const STIMULATE_GROWTH_ID := &"druid.stimulate_growth"  # «Стимулировать рост»
+const HIDE_IN_GRASS_ID := &"druid.hide_in_grass"  # «Укрыть среди трав»
+const NATURES_WRATH_ID := &"druid.natures_wrath"  # «Гнев природы»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var growth: AbilityResource = null
 	var hide: AbilityResource = null
 	var wrath: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			match ab.resource_path:
-				STIMULATE_GROWTH_PATH: growth = ab
-				HIDE_IN_GRASS_PATH: hide = ab
-				NATURES_WRATH_PATH: wrath = ab
+	for ab in usable:
+		match ab.id:
+			STIMULATE_GROWTH_ID: growth = ab
+			HIDE_IN_GRASS_ID: hide = ab
+			NATURES_WRATH_ID: wrath = ab
 	if usable.is_empty():
 		return {}
 
@@ -53,7 +49,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		for ally in allies:
 			if ally and ally.current_hp > 0:
 				for e in ally.active_effects:
-					if Combatant._effect_get(e, "source_ability", "") == "Укрыть среди трав":
+					if Combatant._effect_get(e, "source_id", "") == &"druid.hide_in_grass":
 						hide_active = true
 						break
 			if hide_active:

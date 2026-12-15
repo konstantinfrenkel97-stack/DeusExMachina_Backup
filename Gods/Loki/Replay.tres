@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_rp")
+id = &"loki.replay"
 icon_path = "uid://emqc6bbdi10j"
 name = "Переиграть"
 description = "Локи отходит назад на 1. При критическом ударе юнит позади цели получает периодический урон {atk:15} на 2 хода."

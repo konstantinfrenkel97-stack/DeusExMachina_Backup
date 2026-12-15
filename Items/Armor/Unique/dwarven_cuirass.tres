@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.dwarven_cuirass"
 item_name = "Дворфийская кираса"
 item_type = 1
 rarity = 3

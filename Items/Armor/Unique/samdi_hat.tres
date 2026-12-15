@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ir")
+id = &"item.samdi_hat"
 item_name = "Шляпа Самди"
 item_type = 1
 rarity = 3

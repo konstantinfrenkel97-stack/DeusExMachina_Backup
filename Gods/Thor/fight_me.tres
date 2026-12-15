@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_fight")
+id = &"thor.fight_me"
 icon_path = "uid://c26sexud8iwhx"
 name = "На меня!"
 description = "Тор получает метку провокации на 1 ход: одиночные атаки противников по его союзникам с шансом 50% уходят в него. Пока метка активна, каждое попадание по Тору лечит его на 7% максимального здоровья."
@@ -35,6 +36,5 @@ effect_durations = Dictionary[String, int]({
 "self_thor_fight_me_heal": 1
 })
 usable_from_positions = Array[bool]([true, true, true, false])
-ability_marker = "thor_fight_me"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_fight_me_1"), SubResource("voice_fight_me_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"

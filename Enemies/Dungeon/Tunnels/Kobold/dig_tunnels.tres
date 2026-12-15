@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_osg44")
+id = &"kobold.dig_tunnels"
 name = "Прокопать тоннель"
 description = "Все союзники кобольда получают +4 инициативы и +20 удачи на 1 ход."
 damage_modifier = 0.0

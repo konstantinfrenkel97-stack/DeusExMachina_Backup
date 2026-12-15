@@ -5,15 +5,11 @@ class_name NightmareLogic
 ## Иначе случайный навык.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var unforg_ab = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			if ab.ability_marker == "nightmare_unforgettable" or ab.stance_effect_type == "nightmare_unforgettable":
-				unforg_ab = ab
+	for ab in usable:
+		if ab.ability_marker == "nightmare_unforgettable" or ab.stance_effect_type == "nightmare_unforgettable":
+			unforg_ab = ab
 	if usable.is_empty():
 		return {}
 	# Есть ли уже активный щит от смерти?

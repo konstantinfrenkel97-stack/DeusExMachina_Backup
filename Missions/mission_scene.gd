@@ -56,6 +56,7 @@ func _ready() -> void:
 	CampaignState.god_state_changed.connect(_queue_hero_bars_refresh)
 	CampaignState.roster_changed.connect(_queue_hero_bars_refresh)
 	MissionState.hero_majesty_changed.connect(_queue_hero_bars_refresh)
+	Localization.language_changed.connect(_on_language_changed)
 	_build_mission_heroes_row()
 	# Бой (последний в миссии) только что решил её исход — сразу показываем экран
 	# победы/поражения вместо обычной сцены (см. battle_scene.gd::_return_to_mission_
@@ -156,7 +157,7 @@ func _build_mission_heroes_row() -> void:
 		portrait.size = MISSION_HERO_PORTRAIT_SIZE
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		portrait.tooltip_text = Localization.text_from(res, "unit_name_key", "unit_name", res.unit_name)
+		portrait.tooltip_text = Localization.text_from(res, "unit_name", res.unit_name)
 		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
 		portrait.texture = _load_face_texture(clean_path)
 		hero_box.add_child(portrait)
@@ -248,7 +249,24 @@ func _load_face_texture(path: String) -> Texture2D:
 	if res != null and res.sprite_path.strip_edges() != "" and ResourceLoader.exists(res.sprite_path):
 		return load(res.sprite_path) as Texture2D
 	return null
+## Что сейчас показано: исход выбора (для перерисовки при смене языка) или сама сцена.
+var _shown_outcome = null
+var _shown_outcome_choice = null
+var _mission_end_shown := false
+
+## Смена языка: текущая сцена или исход показываются заново на новом языке. Ничего не
+## применяется повторно — награды и эффекты исхода применяет только «Продолжить».
+func _on_language_changed(_locale: String) -> void:
+	if _mission_end_shown:
+		return  # экран итогов миссии строится один раз вместе с наградами — не перестраиваем
+	if _shown_outcome != null:
+		_present_outcome(_shown_outcome, _shown_outcome_choice)
+	else:
+		_load_scene(MissionState.current_scene)
+
 func _load_scene(scene) -> void:
+	_shown_outcome = null
+	_shown_outcome_choice = null
 	_build_mission_heroes_row()
 	for child in choices_container.get_children():
 		child.queue_free()
@@ -257,7 +275,7 @@ func _load_scene(scene) -> void:
 		body_label.text = ""
 		image_rect.visible = false
 		return
-	title_label.text = Localization.text_from(scene, "scene_title_key", "scene_title", str(_res_prop(scene, "scene_title", "")))
+	title_label.text = Localization.text_from(scene, "scene_title", str(_res_prop(scene, "scene_title", "")))
 	var scene_image = _res_prop(scene, "image", null)
 	if scene_image != null:
 		image_rect.texture = scene_image
@@ -265,7 +283,7 @@ func _load_scene(scene) -> void:
 	else:
 		image_rect.texture = null
 		image_rect.visible = false
-	body_label.text = Localization.text_from(scene, "body_text_key", "body_text", str(_res_prop(scene, "body_text", "")))
+	body_label.text = Localization.text_from(scene, "body_text", str(_res_prop(scene, "body_text", "")))
 	for choice in _array_prop(scene, "choices"):
 		if choice == null:
 			continue
@@ -280,11 +298,11 @@ func _load_scene(scene) -> void:
 		_apply_stat_check_icon_label(btn, choice)
 
 func _choice_display_text(choice) -> String:
-	var base_text: String = Localization.text_from(choice, "choice_text_key", "choice_text", str(_res_prop(choice, "choice_text", "")))
+	var base_text: String = Localization.text_from(choice, "choice_text", str(_res_prop(choice, "choice_text", "")))
 	var notes: Array[String] = []
 	var required_god = _res_prop(choice, "required_god", null)
 	if required_god != null:
-		var god_name: String = Localization.text_from(required_god, "unit_name_key", "unit_name", str(_res_prop(required_god, "unit_name", "")))
+		var god_name: String = Localization.text_from(required_god, "unit_name", str(_res_prop(required_god, "unit_name", "")))
 		if god_name.strip_edges() != "":
 			notes.append(Tr.t("нужен %s") % god_name)
 	var stat_check: StatCheck = _res_prop(choice, "stat_check", null) as StatCheck
@@ -416,7 +434,7 @@ func _present_outcome(outcome, choice) -> void:
 	var stat_check = _res_prop(choice, "stat_check", null)
 	if stat_check != null:
 		lines.append(Tr.t("[b]Проверка: %s[/b]") % stat_check.display_stat())
-	var result_text: String = Localization.text_from(outcome, "result_text_key", "result_text", str(_res_prop(outcome, "result_text", "")))
+	var result_text: String = Localization.text_from(outcome, "result_text", str(_res_prop(outcome, "result_text", "")))
 	if result_text != "":
 		lines.append(result_text)
 	# Награды и прочие не художественные последствия — не в тексте исхода, а отдельной
@@ -425,6 +443,8 @@ func _present_outcome(outcome, choice) -> void:
 	if lines.is_empty() and summary.is_empty():
 		_apply_outcome_effects(outcome)
 		return
+	_shown_outcome = outcome
+	_shown_outcome_choice = choice
 	for child in choices_container.get_children():
 		child.queue_free()
 	body_label.text = "\n".join(lines)
@@ -475,10 +495,10 @@ func _outcome_summary_entries(outcome) -> Array[Dictionary]:
 	var max_fantasy: int = int(_res_prop(outcome, "max_fantasy_bonus_delta", 0))
 	if max_fantasy != 0:
 		out.append({"icon": S.fantasy, "text": Tr.t("%s к максимуму фантазии") % MissionEffect.signed(max_fantasy)})
-	var perm_debuff_unit: String = str(_res_prop(outcome, "permanent_enemy_debuff_unit_name", ""))
+	var perm_debuff_unit := _res_prop(outcome, "permanent_enemy_debuff_unit", null) as CharacterResource
 	var perm_debuff_accuracy: int = int(_res_prop(outcome, "permanent_enemy_debuff_accuracy", 0))
-	if perm_debuff_unit != "" and perm_debuff_accuracy != 0:
-		out.append({"icon": S.accuracy, "text": Tr.t("%s — %s навсегда") % [MissionEffect.signed(perm_debuff_accuracy), perm_debuff_unit]})
+	if perm_debuff_unit != null and perm_debuff_accuracy != 0:
+		out.append({"icon": S.accuracy, "text": Tr.t("%s — %s навсегда") % [MissionEffect.signed(perm_debuff_accuracy), perm_debuff_unit.get_display_name()]})
 	var perm_crit_target = _res_prop(outcome, "permanent_god_crit_bonus_target", null)
 	var perm_crit_amount: float = float(_res_prop(outcome, "permanent_god_crit_bonus_amount", 0.0))
 	if perm_crit_target != null and perm_crit_amount != 0.0:
@@ -649,10 +669,10 @@ func _apply_outcome_mission_effects(outcome) -> void:
 	var max_fantasy_bonus_delta: int = int(_res_prop(outcome, "max_fantasy_bonus_delta", 0))
 	if max_fantasy_bonus_delta != 0:
 		CampaignState.library_max_fantasy_bonus = maxi(0, CampaignState.library_max_fantasy_bonus + max_fantasy_bonus_delta)
-	var perm_debuff_unit: String = str(_res_prop(outcome, "permanent_enemy_debuff_unit_name", ""))
+	var perm_debuff_unit := _res_prop(outcome, "permanent_enemy_debuff_unit", null) as CharacterResource
 	var perm_debuff_accuracy: int = int(_res_prop(outcome, "permanent_enemy_debuff_accuracy", 0))
-	if perm_debuff_unit != "" and perm_debuff_accuracy != 0:
-		CampaignState.add_permanent_enemy_accuracy_debuff(perm_debuff_unit, perm_debuff_accuracy)
+	if perm_debuff_unit != null and perm_debuff_accuracy != 0:
+		CampaignState.add_permanent_enemy_accuracy_debuff(perm_debuff_unit.id, perm_debuff_accuracy)
 	var perm_crit_target: Resource = _res_prop(outcome, "permanent_god_crit_bonus_target", null) as Resource
 	var perm_crit_amount: float = float(_res_prop(outcome, "permanent_god_crit_bonus_amount", 0.0))
 	if perm_crit_target != null and perm_crit_amount != 0.0:
@@ -920,6 +940,7 @@ func _advance_or_finish_mission() -> void:
 ## завершения). show_summary=false — тихий выход без итоговых экранов (сейчас
 ## только при добровольном выходе из миссии кнопкой «Назад»).
 func _finish_mission(victory: bool = true, show_summary: bool = true) -> void:
+	_mission_end_shown = true
 	_apply_mission_end_forgetting()
 	var return_path := MissionState.return_scene_path.strip_edges()
 	if return_path == "":

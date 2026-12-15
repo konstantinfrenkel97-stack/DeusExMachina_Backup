@@ -16,12 +16,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			"asura_curse": curse_ab = ab
 	# Активна ли Чёрная полоса? (meta флаг ставится в battle_scene при размещении марки)
 	var streak_active = monster.has_meta("asura_streak_active")
-	var usable: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
+	var usable: Array = usable_abilities(monster)
 	if usable.is_empty():
 		return {}
 	if not streak_active and streak_ab != null:

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_gc")
+id = &"siren.gentle_call"
 name = "Ласковый зов"
 description = "Цель притягивается вперёд на 2 и теряет 20 точности на 3 хода."
 damage_modifier = 0.8

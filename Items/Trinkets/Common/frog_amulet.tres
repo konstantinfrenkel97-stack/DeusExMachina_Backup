@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.frog_amulet"
 metadata/_custom_type_script = ExtResource("item_script")
 icon = ExtResource("item_icon")
 item_name = "Амулет лягушонка"

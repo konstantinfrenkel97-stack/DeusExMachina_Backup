@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_7unyo")
+id = &"thor.drink_some_ale"
 icon_path = "uid://dgivgrvur2jq"
 name = "Испить эля"
 description = "Тор восстанавливает 40% максимального здоровья и снимает с себя все дебаффы."

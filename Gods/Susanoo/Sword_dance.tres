@@ -28,6 +28,7 @@ metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]
 script = ExtResource("1_sd")
+id = &"susanoo.sword_dance"
 icon_path = "uid://ct8m3acdqrlx5"
 name = "Танец меча"
 description = "Сусаноо отходит назад на 3. За каждого противника, убитого этой способностью, он лечится на 12% максимального здоровья."

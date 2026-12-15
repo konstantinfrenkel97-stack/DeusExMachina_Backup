@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"monkey_king"
 unit_name = "Король обезьян"
 is_nemesis = true
 nemesis_order = 1

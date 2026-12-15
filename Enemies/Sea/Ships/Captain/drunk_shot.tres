@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ds")
+id = &"captain.drunk_shot"
 name = "Пьяный выстрел"
 description = "Капитан теряет 10 точности, но получает +15 удачи на 1 ход."
 damage_modifier = 1.5

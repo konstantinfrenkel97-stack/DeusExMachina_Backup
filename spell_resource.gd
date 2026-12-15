@@ -1,19 +1,20 @@
 extends Resource
 class_name SpellResource
+## Неизменяемый id (не зависит от языка и места файла). Выдаётся Tools/ids/assign_ids.py.
+## Логика игры ссылается на ресурс только по нему; текст — только для показа.
+@export var id: StringName = &""
 
 @export_file("*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.res", "*.tres") var icon_path: String = ""
 
 @export var spell_name: String = "Заклинание"
 ## Путь исходного .tres для копий (улучшенное заклинание — duplicate(), у копии resource_path
-## пустой). Опознание конкретного заклинания — по get_source_path(), см. GameIds.
+## пустой). Опознание конкретного заклинания — по id (копия его сохраняет), см. GameIds.
 var origin_path: String = ""
 
 func get_source_path() -> String:
 	return resource_path if resource_path != "" else origin_path
 @export_multiline var description: String = ""
 @export_group("Localization")
-@export var spell_name_key: String = ""
-@export var description_key: String = ""
 @export_group("")
 @export var fantasy_cost: int = 0
 @export var required_location_id: String = ""
@@ -37,7 +38,7 @@ func get_icon_texture() -> Texture2D:
 	return load(icon_path) as Texture2D
 
 func get_display_name() -> String:
-	return Localization.t(spell_name_key, spell_name)
+	return Tr.t(spell_name)
 
 func get_display_description() -> String:
-	return Localization.t(description_key, description)
+	return Tr.t(description)

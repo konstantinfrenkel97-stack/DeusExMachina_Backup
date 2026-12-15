@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"tormented_soul.hear_cry"
 name = "Услышь мой крик"
 description = "Все противники получают 1 уровень забвения."
 damage_modifier = 2.0

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"armored_titan.titan_shoulder_push"
 name = "Толчок плечом"
 description = "Титан продвигается вперёд на 2, цель отлетает назад на 2."
 damage_modifier = 0.7

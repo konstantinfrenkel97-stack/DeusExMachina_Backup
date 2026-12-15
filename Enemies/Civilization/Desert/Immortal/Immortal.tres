@@ -4,11 +4,22 @@
 [ext_resource type="Resource" path="res://Enemies/Civilization/Desert/Immortal/eastern_blade.tres" id="2_eb"]
 [ext_resource type="Resource" path="res://Enemies/Civilization/Desert/Immortal/sand_step.tres" id="3_ss"]
 [ext_resource type="Resource" path="res://Enemies/Civilization/Desert/Immortal/my_battle_not_over.tres" id="4_mb"]
-[ext_resource type="Script" uid="uid://dxrbsfygugi8n" path="res://Enemy_logic/immortal_logic.gd" id="5_ai"]
+[ext_resource type="Script" path="res://Enemy_logic/weighted_ai.gd" id="wai"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="6_cr"]
+
+[sub_resource type="Resource" id="ai_rule"]
+script = ExtResource("wai")
+special_ability_id = &"immortal.my_battle_not_over"
+chance = 0.7
+usable_check = 1
+condition = 2
+condition_effect_id = "immortal_shield_used"
+roll_before_lookup = true
+fallback = 2
 
 [resource]
 script = ExtResource("6_cr")
+id = &"immortal"
 unit_name = "Бессмертный"
 max_hp = 72
 damage = 20
@@ -22,5 +33,5 @@ sprite_path = "res://Enemies/Civilization/Desert/Immortal/Immortal.png"
 face_sprite = "res://Enemies/Civilization/Desert/Immortal/Immortal_Face.png"
 special_effect_type = "immortal_death_shield"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_eb"), ExtResource("3_ss"), ExtResource("4_mb")])
-ai_script = ExtResource("5_ai")
+ai_rule = SubResource("ai_rule")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

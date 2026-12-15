@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"minotaur"
 unit_name = "Минотавр"
 max_hp = 152
 damage = 45

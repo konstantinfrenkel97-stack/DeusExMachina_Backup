@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"baldr.arrow_in_my_body"
 name = "Стрела в моём теле"
 description = "Бальдр получает чистый урон {atk:100} и снимает с себя все дебаффы. Все противники получают 5 урона за каждый снятый дебафф."
 damage_modifier = 0.0

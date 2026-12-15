@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"anubis_priest.death_delay"
 name = "Отсрочка от смерти"
 description = "Если у союзника меньше 40% здоровья, он восстанавливает 40% максимального здоровья и получает +15 атаки и +15 точности на 3 хода."
 damage_modifier = 0.0

@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"dwarf_smith"
 unit_name = "Гном-кузнец"
 max_hp = 46
 damage = 10

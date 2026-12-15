@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"libra"
 unit_name = "Весы"
 max_hp = 165
 damage = 33

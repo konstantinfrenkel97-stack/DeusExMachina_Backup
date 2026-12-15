@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_sd")
+id = &"sailor_with_barrel.self_destruct"
 name = "Самоподрыв"
 description = "Матрос взрывается: все противники получают чистый урон, а сам он теряет всё здоровье."
 damage_modifier = 1.3

@@ -1,14 +1,14 @@
 extends Resource
 class_name AbilityResource
+## Неизменяемый id (не зависит от языка и места файла). Выдаётся Tools/ids/assign_ids.py.
+## Логика игры ссылается на ресурс только по нему; текст — только для показа.
+@export var id: StringName = &""
 @export_file("*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.res", "*.tres") var icon_path: String = ""
 
 @export var name: String = "Название"
 @export_multiline var description: String = "Описание"
 @export_multiline var extra_effect_description: String = ""
 @export_group("Localization")
-@export var name_key: String = ""
-@export var description_key: String = ""
-@export var extra_effect_description_key: String = ""
 @export_group("")
 @export_group("Upgrade")
 @export var upgraded_ability: AbilityResource
@@ -106,8 +106,6 @@ class_name AbilityResource
 
 # Оглушение цели при критическом ударе (0 = нет).
 @export var crit_stun_turns: int = 0
-# Источник оглушения (пусто = name способности).
-@export var crit_stun_source: String = ""
 
 func has_standard_hit_dot() -> bool:
 	return hit_dot_duration > 0 and (hit_dot_attack_ratio > 0.0 or hit_dot_target_max_hp_ratio > 0.0)
@@ -150,13 +148,13 @@ func get_icon_texture() -> Texture2D:
 	return load(icon_path) as Texture2D
 
 func get_display_name() -> String:
-	return Localization.t(name_key, name)
+	return Tr.t(name)
 
 func get_display_description() -> String:
-	return Localization.t(description_key, description)
+	return Tr.t(description)
 
 func get_display_extra_effect_description() -> String:
-	return Localization.t(extra_effect_description_key, extra_effect_description)
+	return Tr.t(extra_effect_description)
 
 ## После применения юнит сразу действует ещё раз в этом же ходу (кнопки способностей
 ## показываются снова, эффекты не тикают, очередь не двигается). Ульта Тора «Молот молний».

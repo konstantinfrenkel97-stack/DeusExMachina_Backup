@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"flower_fairy"
 unit_name = "Фея лепестков"
 max_hp = 36
 damage = 8

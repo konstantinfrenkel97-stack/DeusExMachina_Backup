@@ -89,7 +89,7 @@ func apply_siren_evasion_auras():
 				unit.apply_stat_change("evasion", aura_val)
 				unit.active_effects.append({
 					"stat": "evasion", "value": aura_val, "duration": -1,
-					"effect_id": "siren_ally_evasion", "source_ability": Tr.t("Сирена")
+					"effect_id": "siren_ally_evasion", "source_id": &"siren"
 				})
 				_scene.events.add_log(Tr.t("🧜‍♀️ [Сирена] %s: +%d уклонения (%d союзников).") % [unit.unit_name, aura_val, alive_count])
 
@@ -116,7 +116,7 @@ func apply_mentor_accuracy_auras():
 				for ally in team:
 					if ally and ally.current_hp > 0:
 						ally.apply_stat_change("accuracy", 15)
-						ally.active_effects.append({"stat": "accuracy", "value": 15, "duration": -1, "effect_id": "mentor_accuracy_aura", "source_ability": Tr.t("Наставник")})
+						ally.active_effects.append({"stat": "accuracy", "value": 15, "duration": -1, "effect_id": "mentor_accuracy_aura", "source_id": &"mentor"})
 
 ## Кентавр: «Подавляющий обстрел» — когда враг начинает ход, получает 0.6 урона от Кентавра
 func trigger_centaur_suppressive_fire(active_unit: Combatant):
@@ -238,9 +238,9 @@ func apply_oboroten_round3_power():
 			unit.apply_stat_change("evasion", 30)
 			unit.apply_stat_change("crit", 30)
 			unit.apply_stat_change("damage", 30)
-			unit.active_effects.append({"stat": "evasion", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_ability": Tr.t("Пассивка Оборотня")})
-			unit.active_effects.append({"stat": "crit", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_ability": Tr.t("Пассивка Оборотня")})
-			unit.active_effects.append({"stat": "damage", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_ability": Tr.t("Пассивка Оборотня")})
+			unit.active_effects.append({"stat": "evasion", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_id": &"passive.oboroten"})
+			unit.active_effects.append({"stat": "crit", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_id": &"passive.oboroten"})
+			unit.active_effects.append({"stat": "damage", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_id": &"passive.oboroten"})
 			_scene.events.add_log(Tr.t("🐺 [Оборотень] %s: с 3-го раунда +30 уклонения, +30 удачи, +30 урона.") % unit.unit_name)
 
 # ══════════════════════════════════════════════
@@ -271,7 +271,7 @@ func summon_boulder(summoner: Combatant, log_lines: Array):
 	boulder.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(boulder))
 	boulder.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(boulder))
 	# Постоянная метка провокации
-	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_ability": Tr.t("Валун")})
+	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_id": &"bolder"})
 	# Создать визуал
 	var pos_node_name = pos_prefix + "/Pos" + str(empty_pos + 1)
 	if _scene.has_node(pos_node_name):
@@ -293,7 +293,7 @@ func summon_beautiful_stone_boulder() -> void:
 	if res == null:
 		return
 	res = res.duplicate()
-	res.unit_name = Tr.t("Булыжник")
+	res.unit_name = "Булыжник"  # исходный текст; переводится при показе
 	var boulder = Combatant.new(res)
 	boulder.is_enemy = false
 	boulder.position_index = empty_pos
@@ -303,7 +303,7 @@ func summon_beautiful_stone_boulder() -> void:
 	boulder.phoenix_feather_shield_triggered.connect(_scene._unit_events.on_phoenix_shield_triggered.bind(boulder))
 	boulder.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(boulder))
 	boulder.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(boulder))
-	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_ability": Tr.t("Красивый камень")})
+	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_id": &"item.beautiful_stone"})
 	var pos_node_name = "HeroPositions/Pos" + str(empty_pos + 1)
 	if _scene.has_node(pos_node_name):
 		_scene.events.unit_spawned.emit(boulder, pos_node_name, true, empty_pos)
@@ -388,15 +388,15 @@ func trigger_indigo_hunt_stance(attacker: Combatant):
 		_scene.formation.compact_team(team)
 	_scene.notify_units_changed()
 
-## Индиго: снимает все стаки «Взять след» (эффекты с source_ability == "Взять след"),
+## Индиго: снимает все стаки «Взять след» (эффекты с источником indigo.take_trail),
 ## reversing stat changes.
 func remove_indigo_trail_buffs(unit: Combatant, log_lines: Array):
 	var removed_count = 0
 	var i = 0
 	while i < unit.active_effects.size():
 		var eff = unit.active_effects[i]
-		var src = Combatant._effect_get(eff, "source_ability", "")
-		if src == "Взять след":
+		var src = Combatant._effect_get(eff, "source_id", "")
+		if src == &"indigo.take_trail":
 			var stat = Combatant._effect_get(eff, "stat", "")
 			var val = Combatant._effect_get(eff, "value", 0)
 			if stat != "" and val != 0:
@@ -485,7 +485,7 @@ func redirect_majesty_to_set_true_king(unit: Combatant, amount: int, log_lines: 
 			unit.apply_stat_change("hp", heal_amount)
 			unit.apply_stat_change("armor", 10)
 			var _stk_duration = _scene._abilities.compute_effect_duration(set_unit, unit, 1, false)
-			unit.active_effects.append({"stat": "armor", "value": 10, "duration": _stk_duration, "effect_id": "set_true_king_armor", "source_ability": Tr.t("Настоящий король")})
+			unit.active_effects.append({"stat": "armor", "value": 10, "duration": _stk_duration, "effect_id": "set_true_king_armor", "source_id": &"set.true_king"})
 			log_lines.append(Tr.t("  → [Настоящий король] %s перехватывает %d величия. %s получает +%d HP и +10 брони.") % [set_unit.unit_name, amount, unit.unit_name, heal_amount])
 			return true
 	return false
@@ -511,9 +511,9 @@ func refresh_odin_foresight_aura(attacker: Combatant) -> void:
 					ally.apply_stat_change(_fst, -_fvl)
 					ally.active_effects.remove_at(i)
 		ally.apply_stat_change("evasion", 20)
-		ally.active_effects.append({"stat": "evasion", "value": 20, "duration": _fe_duration, "effect_id": "odin_foresight_ev", "source_ability": Tr.t("Предвидеть")})
+		ally.active_effects.append({"stat": "evasion", "value": 20, "duration": _fe_duration, "effect_id": "odin_foresight_ev", "source_id": &"odin.foresight"})
 		ally.apply_stat_change("crit", 15)
-		ally.active_effects.append({"stat": "crit", "value": 15, "duration": _fe_duration, "effect_id": "odin_foresight_cr", "source_ability": Tr.t("Предвидеть")})
+		ally.active_effects.append({"stat": "crit", "value": 15, "duration": _fe_duration, "effect_id": "odin_foresight_cr", "source_id": &"odin.foresight"})
 	_scene.events.add_log(Tr.t("  → [Предвидеть] Все союзники: +20 уклонения, +15 удачи на %d ход(ов).") % _fe_duration)
 
 func trigger_set_true_king(unit: Combatant):
@@ -526,7 +526,7 @@ func trigger_loki_ragnarok(attacker: Combatant):
 	var _rg_cur = attacker.crit_chance
 	attacker.crit_modifier += _rg_cur
 	var _rg_duration = _scene._abilities.compute_effect_duration(attacker, attacker, 1, false)
-	attacker.active_effects.append({"stat": "crit_modifier", "value": _rg_cur, "duration": _rg_duration, "effect_id": "loki_ragnarok_crit", "source_ability": Tr.t("Рагнарек")})
+	attacker.active_effects.append({"stat": "crit_modifier", "value": _rg_cur, "duration": _rg_duration, "effect_id": "loki_ragnarok_crit", "source_id": &"loki.ragnarok"})
 	_scene.events.add_log(Tr.t("🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%.") % [int(_rg_cur * 100), int(attacker.crit_chance * 100)])
 	var enemies = _scene.formation.get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
@@ -568,7 +568,7 @@ func trigger_immortal_my_battle_not_over(unit: Combatant):
 				i += 1
 		_scene.events.add_log(Tr.t("🛡️ [Бессмертный] %s: «Мой бой не окончен» — щит смерти восстановлен!") % unit.unit_name)
 	else:
-		unit.active_effects.append({"stat": "periodic_damage", "value": 20, "duration": 2, "source_ability": Tr.t("Мой бой не окончен")})
+		unit.active_effects.append({"stat": "periodic_damage", "value": 20, "duration": 2, "source_id": &"immortal.my_battle_not_over"})
 		_scene.events.add_log(Tr.t("🛡️ [Бессмертный] %s: щит ещё цел — получает 20 периодического урона на 2 хода.") % unit.unit_name)
 	_scene.notify_units_changed()
 
@@ -582,7 +582,7 @@ func trigger_ra_sun_glory(unit: Combatant):
 	for ally in team:
 		if ally and ally.current_hp > 0:
 			ally.apply_stat_change("evasion", 10)
-			ally.active_effects.append({"stat": "evasion", "value": 10, "duration": 2, "effect_id": "ra_sun_glory_evasion", "source_ability": Tr.t("Слава солнцу")})
+			ally.active_effects.append({"stat": "evasion", "value": 10, "duration": 2, "effect_id": "ra_sun_glory_evasion", "source_id": &"ra_priest.sun_glory"})
 	# Урон Пустыни по врагам удваивается, пока благословение активно
 	_state.ra_sun_glory_active = true
 	_scene.events.add_log(Tr.t("☀️ [Жрец Ра] %s: Слава солнцу! Союзники +10 уклонения, урон Пустыни по врагам удвоен.") % unit.unit_name)
@@ -591,7 +591,7 @@ func trigger_ra_sun_glory(unit: Combatant):
 ## Сфинкс: «Облик статуи» — +30 брони и восстановление 20% HP.
 func trigger_sphinx_statue_form(unit: Combatant):
 	unit.apply_stat_change("armor", 30)
-	unit.active_effects.append({"stat": "armor", "value": 30, "duration": 1, "effect_id": "sphinx_statue_armor", "source_ability": Tr.t("Облик статуи")})
+	unit.active_effects.append({"stat": "armor", "value": 30, "duration": 1, "effect_id": "sphinx_statue_armor", "source_id": &"sphinx.statue_form"})
 	var heal = int(unit.max_hp * 0.20)
 	if heal > 0:
 		var hp_before = unit.current_hp
@@ -604,7 +604,7 @@ func trigger_sphinx_statue_form(unit: Combatant):
 ## Золотой скарабей: «Зарыться в песок» — +40% уклонения, случайный враг получает 0.4 урона и -15 точности на 1 ход.
 func trigger_scarab_bury_in_sand(unit: Combatant):
 	unit.apply_stat_change("evasion", 40)
-	unit.active_effects.append({"stat": "evasion", "value": 40, "duration": 1, "effect_id": "scarab_bury_evasion", "source_ability": Tr.t("Зарыться в песок")})
+	unit.active_effects.append({"stat": "evasion", "value": 40, "duration": 1, "effect_id": "scarab_bury_evasion", "source_id": &"golden_scarab.bury_in_sand"})
 	var enemy_side = _state.enemies_team if _state.is_player_hero(unit) else _state.heroes_team
 	var live = _scene.formation.get_living_team_members(enemy_side)
 	if not live.is_empty():
@@ -622,7 +622,7 @@ func trigger_scarab_bury_in_sand(unit: Combatant):
 			_scene.events.add_log(Tr.t("🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s.") % [unit.unit_name, target.unit_name])
 		if target.current_hp > 0:
 			target.apply_stat_change("accuracy", -15)
-			target.active_effects.append({"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_ability": Tr.t("Зарыться в песок")})
+			target.active_effects.append({"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_id": &"golden_scarab.bury_in_sand"})
 			_scene.events.add_log(Tr.t("  → %s: -15 точности на 1 ход.") % target.unit_name)
 	else:
 		_scene.events.add_log(Tr.t("🪲 [Скарабей] %s зарывается в песок: +40%% уклонения.") % unit.unit_name)
@@ -762,7 +762,7 @@ func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Stri
 			continue
 		if randf() < 0.10 and not enemy.is_stunned:
 			var _hol_duration = _scene._abilities.compute_effect_duration(attacker, enemy, 1, true)
-			if enemy.apply_stun(_hol_duration, Tr.t("Молот молний")):
+			if enemy.apply_stun(_hol_duration, &"thor.hammer_of_lightning"):
 				notify_stun_applied(enemy)
 				log_lines.append(Tr.t("  → [Молот молний] %s оглушён.") % enemy.unit_name)
 			else:
@@ -820,7 +820,7 @@ func propagate_valkyrie_buff(source: Combatant, source_type: String, target_type
 	for v in team:
 		if v and v.current_hp > 0 and v != source and v.special_effect_type == target_type:
 			v.apply_stat_change(stat, value)
-			v.active_effects.append({"stat": stat, "value": value, "duration": duration, "effect_id": "valkyrie_shared_buff", "source_ability": Tr.t("Пассивка Валькирии")})
+			v.active_effects.append({"stat": stat, "value": value, "duration": duration, "effect_id": "valkyrie_shared_buff", "source_id": &"passive.valkyrie"})
 			log_lines.append(Tr.t("  → [Пассивка Валькирии] %s получает +%d %s на %d ход.") % [v.unit_name, value, stat, duration])
 
 ## Пегас: когда союзник получает бафф — +5 атаки навсегда.
@@ -856,7 +856,7 @@ func set_orochi_shields(value: int) -> void:
 		seen[e] = true
 		e.set_meta("orochi_shields", _state.orochi_death_shields)
 		_scene.effects.remove_effect_id(e, "orochi_death_shields")
-		e.active_effects.append({"stat": "trigger_marker", "value": _state.orochi_death_shields, "duration": -1, "effect_id": "orochi_death_shields", "source_ability": Tr.t("Щиты смерти"), "dispellable": false})
+		e.active_effects.append({"stat": "trigger_marker", "value": _state.orochi_death_shields, "duration": -1, "effect_id": "orochi_death_shields", "source_id": &"passive.orochi_death_shields", "dispellable": false})
 
 ## Обработчик Combatant.shared_death_shield_provider: смертельный урон союзнику Орочи тратит
 ## один общий щит — юнит восстанавливает полное HP и теряет накопленное величие.
@@ -898,8 +898,8 @@ func _sync_kraken_passive() -> void:
 		_scene.effects.remove_effect_id(unit, "kraken_aura_armor")
 		_scene.effects.remove_effect_id(unit, "kraken_aura_evasion")
 		if bonus > 0:
-			unit.active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "kraken_aura_armor", "source_ability": Tr.t("Пассивка Кракена"), "dispellable": false})
-			unit.active_effects.append({"stat": "evasion", "value": bonus, "duration": -1, "effect_id": "kraken_aura_evasion", "source_ability": Tr.t("Пассивка Кракена"), "dispellable": false})
+			unit.active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "kraken_aura_armor", "source_id": &"passive.kraken", "dispellable": false})
+			unit.active_effects.append({"stat": "evasion", "value": bonus, "duration": -1, "effect_id": "kraken_aura_evasion", "source_id": &"passive.kraken", "dispellable": false})
 
 ## Живые щупальца кракена в команде этого юнита.
 func living_tentacles(of_unit: Combatant) -> Array:
@@ -917,7 +917,7 @@ func trigger_poseidon_heal(unit: Combatant):
 		var val = Combatant._effect_get(effect, "value", 0)
 		if val <= 0:
 			continue
-		var key = Combatant._effect_get(effect, "source_ability", "")
+		var key = Combatant._effect_get(effect, "source_id", "")
 		if key == "":
 			key = Combatant._effect_get(effect, "effect_id", "")
 		if key != "":
@@ -1019,8 +1019,8 @@ func propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 			var copied_effect: Dictionary = effect_data.duplicate(true)
 			copied_effect.erase("linked")
 			copied_effect["voodoo_copy"] = true
-			var source: String = str(copied_effect.get("source_ability", Tr.t("Дебафф")))
-			copied_effect["source_ability"] = source + Tr.t(" (кукла вуду)")
+			var source := StringName(str(copied_effect.get("source_id", &"effect.debuff")))
+			copied_effect["source_id"] = EffectSource.variant(source if source != &"" else &"effect.debuff", &"voodoo")
 			linked.active_effects.append(copied_effect)
 
 			var stat: String = str(Combatant._effect_get(copied_effect, "stat", ""))

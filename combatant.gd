@@ -23,7 +23,15 @@ signal voice_line_used(text: String, audio: AudioStream)
 signal stance_broken(stance_effect_type: String)
 
 
-var unit_name: String
+## id ресурса бойца (CharacterResource.id) — по нему логика узнаёт бойца. Не зависит от языка.
+var unit_id: StringName = &""
+## Исходное имя из ресурса (русский текст = ключ перевода). Не показывать напрямую.
+var _source_unit_name: String = ""
+## Имя для показа — переводится при КАЖДОМ чтении, поэтому смена языка сразу видна везде.
+## Для логики не использовать: сравнивать бойцов по unit_id.
+var unit_name: String:
+	get: return Tr.t(_source_unit_name)
+	set(value): _source_unit_name = value
 var source_resource_path: String = ""
 var sprite_path: String
 var face_sprite: String
@@ -75,6 +83,7 @@ var stun_resist_turns: int = 0
 var pending_crit: bool = false
 var active_stance: AbilityResource = null
 var ai_script: GDScript
+var ai_rule: WeightedAI
 ## Взведён при первом вызове battle_scene.gd::_on_unit_killed() для этого юнита —
 ## не даёт разово-смертным пассивкам (Банши, проклятие Принцессы и т.п.) сработать
 ## дважды, если и обычный код, и подстраховка через сигнал died одновременно
@@ -119,7 +128,8 @@ func _init(resource: CharacterResource):
 	source_resource_path = resource.resource_path
 	if source_resource_path == "":
 		source_resource_path = str(resource.get_meta(CampaignState.gods.SOURCE_PATH_META, ""))
-	unit_name = Tr.t(resource.unit_name)
+	unit_id = resource.id
+	_source_unit_name = resource.unit_name
 	sprite_path = resource.sprite_path
 	face_sprite = resource.face_sprite
 	battle_sprite_scale_percent = resource.battle_sprite_scale_percent
@@ -150,6 +160,7 @@ func _init(resource: CharacterResource):
 	god_level = resource.get_clamped_level()
 	_apply_level_bonuses(resource.get_total_level_bonus())
 	ai_script = resource.ai_script
+	ai_rule = resource.ai_rule
 	if special_effect_type == "koschei_life_charges":
 		life_charges = get_max_life_charges()
 	if not is_enemy and resource.forgetting_level > 0.0:
@@ -282,8 +293,8 @@ func get_forget_levels() -> float:
 			total += float(_effect_get(e, "value", 0))
 	return total
 
-func add_forget(levels: float, source: String) -> void:
-	active_effects.append({"stat": "forget", "value": levels, "duration": -1, "effect_id": "forget", "source_ability": source})
+func add_forget(levels: float, source: StringName) -> void:
+	active_effects.append({"stat": "forget", "value": levels, "duration": -1, "effect_id": "forget", "source_id": source})
 
 func get_crit() -> float:
 	var base_val = maxf(0.0, base_crit_chance + crit_modifier - get_forget_levels() * 0.10)
@@ -355,15 +366,15 @@ func on_hit_by_attack() -> String:
 	match special_effect_type:
 		"draugr_raider":
 			crit_modifier += 0.05
-			active_effects.append({"stat": "crit", "value": 5, "duration": -1, "effect_id": "draugr_raider_luck", "source_ability": Tr.t("Пассивка драугра")})
+			active_effects.append({"stat": "crit", "value": 5, "duration": -1, "effect_id": "draugr_raider_luck", "source_id": &"passive.draugr"})
 			return Tr.t("[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)") % [unit_name, int(crit_chance * 100)]
 		"draugr_juggernaut":
 			armor_modifier += 5
-			active_effects.append({"stat": "armor", "value": 5, "duration": -1, "effect_id": "draugr_juggernaut_armor", "source_ability": Tr.t("Пассивка драугра")})
+			active_effects.append({"stat": "armor", "value": 5, "duration": -1, "effect_id": "draugr_juggernaut_armor", "source_id": &"passive.draugr"})
 			return Tr.t("[Драугр-джаггернаут] %s: +5 брони (итого %d%%)") % [unit_name, armor]
 		"draugr_berserker":
 			damage_modifier_flat += 5
-			active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "draugr_berserker_damage", "source_ability": Tr.t("Пассивка драугра")})
+			active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "draugr_berserker_damage", "source_id": &"passive.draugr"})
 			return Tr.t("[Драугр-берсерк] %s: +5 атаки (итого %d)") % [unit_name, damage]
 	return ""
 
@@ -597,8 +608,8 @@ func _sync_thor_berserk_display() -> void:
 	var bonus := get_thor_berserk_bonus()
 	if bonus <= 0:
 		return
-	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_ability": Tr.t("Пассивка Тора"), "dispellable": false, "display_only": true})
-	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_ability": Tr.t("Пассивка Тора"), "dispellable": false, "display_only": true})
+	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_id": &"passive.thor", "dispellable": false, "display_only": true})
+	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_id": &"passive.thor", "dispellable": false, "display_only": true})
 
 static func _effect_get(effect, key: String, default = null):
 	if effect is Dictionary:
@@ -611,22 +622,19 @@ func break_stance():
 	var broken_effect_type := active_stance.stance_effect_type if active_stance != null else ""
 	# «Неубиваемый» Кощея: броня и метка провокации действуют только пока активна стойка.
 	if broken_effect_type == "koschei_immortal":
-		# Эффекты из данных способности хранят исходное (русское) имя, а эффекты из кода —
-		# переведённое: снимаем оба варианта, иначе в EN/ES броня оставалась навсегда.
-		_strip_effects_by_source("Неубиваемый")  #tr-skip — исходное имя из данных
-		_strip_effects_by_source(Tr.t("Неубиваемый"))
+		_strip_effects_by_source(&"koschei.immortal")
 	# «Грациозная осанка» единорога: броня и уклонение действуют только пока активна стойка.
 	elif broken_effect_type == "unicorn_grace":
-		_strip_effects_by_source(Tr.t("Грациозная осанка"))
+		_strip_effects_by_source(&"unicorn.graceful_posture")
 	active_stance = null
 	if broken_effect_type != "":
 		stance_broken.emit(broken_effect_type)
 
-## Снимает все активные эффекты с указанным source_ability (с реверсом стат-модификаторов).
-func _strip_effects_by_source(source: String) -> void:
+## Снимает все активные эффекты с указанным источником (id, см. EffectSource), с реверсом статов.
+func _strip_effects_by_source(source: StringName) -> void:
 	for i in range(active_effects.size() - 1, -1, -1):
 		var e = active_effects[i]
-		if _effect_get(e, "source_ability", "") != source:
+		if _effect_get(e, "source_id", "") != source:
 			continue
 		var st = _effect_get(e, "stat", "")
 		var v = _effect_get(e, "value", 0)
@@ -639,15 +647,15 @@ func _strip_effects_by_source(source: String) -> void:
 ## ходы, пропущенные из-за самого оглушения, не считаются). Возвращает false, если
 ## юнит сопротивился — тогда эффект не накладывается. ignore_resist — для «оглушений»,
 ## которые на деле защита союзника (Сет «В саркофаг»): без броска и без нарастания.
-func apply_stun(duration: int, source_ability: String = "", effect_id: String = "", ignore_resist: bool = false) -> bool:
+func apply_stun(duration: int, source_id: StringName = &"", effect_id: String = "", ignore_resist: bool = false) -> bool:
 	if not ignore_resist and resists_stun():
 		return false
 	is_stunned = true
 	var stun_effect := {"stat": "stun", "value": 1, "duration": duration}
 	if effect_id != "":
 		stun_effect["effect_id"] = effect_id
-	if source_ability != "":
-		stun_effect["source_ability"] = source_ability
+	if source_id != &"":
+		stun_effect["source_id"] = source_id
 	active_effects.append(stun_effect)
 	check_stance_interruption("stun")
 	if not ignore_resist:

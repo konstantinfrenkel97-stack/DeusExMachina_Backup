@@ -21,6 +21,7 @@ metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]
 script = ExtResource("1_kfk0r")
+id = &"thor.hammer_strike"
 icon_path = "uid://c2c1creoalmh2"
 name = "Удар молота"
 description = "Если броня цели больше 50, Тор сразу бьёт её ещё раз с тем же уроном."

@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_q53vt")
+id = &"golem.smash"
 name = "Сокрушение"
 description = ""
 damage_modifier = 2.0

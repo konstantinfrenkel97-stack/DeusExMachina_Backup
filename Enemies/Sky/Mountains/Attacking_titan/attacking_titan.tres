@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"attacking_titan"
 unit_name = "Атакующий титан"
 max_hp = 172
 damage = 50

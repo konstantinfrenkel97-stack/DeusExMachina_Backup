@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.gusli_sadko"
 metadata/_custom_type_script = ExtResource("item_script")
 item_name = "Гусли Садко"
 item_type = 0

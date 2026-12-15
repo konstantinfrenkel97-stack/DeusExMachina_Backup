@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_tt")
+id = &"indigo.take_trail"
 name = "Взять след"
 description = "Индиго получает +10 атаки и +10 точности. Бонусы складываются и держатся, пока Индиго не применит «Охоту» или «Разорвать»."
 damage_modifier = 0.0

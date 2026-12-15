@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("item_script")
+id = &"item.volcano_heart"
 metadata/_custom_type_script = ExtResource("item_script")
 item_name = "Сердце вулкана"
 item_type = 2

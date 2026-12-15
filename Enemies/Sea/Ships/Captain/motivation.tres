@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_mt")
+id = &"captain.motivation"
 name = "Мотивация"
 description = "Снимает с союзников штрафы точности. Все союзники капитана получают +15 точности на 1 ход."
 damage_modifier = 0.0

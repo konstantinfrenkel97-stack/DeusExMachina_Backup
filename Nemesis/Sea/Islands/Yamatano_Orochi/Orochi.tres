@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"yamatano_orochi.orochi"
 unit_name = "Яматано Орочи"
 is_nemesis = true
 nemesis_order = 1

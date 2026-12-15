@@ -3,7 +3,7 @@ class_name RakshasaLogic
 
 ## ИИ Ракшас: на позициях 1-2 (index 0-1) — 70% «Злобный удар» / 30% «Подсечка». Иначе «Дисгармония».
 
-const SWEEP_PATH = "res://Enemies/Forest/Jungle/Rakshasa/sweep.tres"  # «Подсечка»
+const SWEEP_ID := &"rakshasa.sweep"  # «Подсечка»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var vicious_ab = null
@@ -14,12 +14,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			continue
 		match ab.ability_marker:
 			"rakshasa_vicious_strike": vicious_ab = ab
-		if ab.resource_path == SWEEP_PATH:
+		if ab.id == SWEEP_ID:
 			sweep_ab = ab
 		elif ab.is_stance and ab.stance_effect_type == "rakshasa_disharmony":
 			dish_ab = ab
 	var usable_from = func(ab) -> bool:
-		return ab != null and ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]
+		return ab != null and is_usable(monster, ab)
 	if monster.position_index <= 1:
 		var roll = randf()
 		if roll < 0.70 and usable_from.call(vicious_ab):

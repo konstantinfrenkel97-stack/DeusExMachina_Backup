@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"tormentor.symphony"
 name = "Симфония боли"
 description = "Все союзники мучителя получают на 1 ход +3 атаки и +3 удачи за каждый дебафф и каждый периодический урон на противниках."
 damage_modifier = 0.0

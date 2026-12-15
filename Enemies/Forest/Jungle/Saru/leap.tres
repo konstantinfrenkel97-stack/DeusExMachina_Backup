@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"saru.leap"
 name = "Напрыгнуть"
 description = "Обезьяна продвигается вперёд на 2."
 damage_modifier = 1.0

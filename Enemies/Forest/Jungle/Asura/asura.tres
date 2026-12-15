@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"asura"
 unit_name = "Асура"
 max_hp = 106
 damage = 26

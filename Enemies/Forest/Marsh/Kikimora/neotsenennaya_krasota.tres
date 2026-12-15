@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"kikimora.neotsenennaya_krasota"
 name = "Неоценённая красота"
 description = "Стойка до следующего хода кикиморы. Пока стойка активна, каждый раз, когда она получает урон, все противники получают урон {atk:20}."
 damage_modifier = 0.0

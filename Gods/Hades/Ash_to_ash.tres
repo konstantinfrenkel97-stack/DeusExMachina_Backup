@@ -12,6 +12,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_aa")
+id = &"hades.ash_to_ash"
 icon_path = "uid://ku8bes2hv0jc"
 name = "Прах к праху"
 description = "Урон увеличивается на 10% за каждый дебафф на цели."

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_4qhgh")
+id = &"lena"
 dialogue_sprite_scale_percent = 90.0
 dialogue_sprite_y_offset_percent = 10.0
 metadata/_custom_type_script = "uid://briall6wwu3rx"

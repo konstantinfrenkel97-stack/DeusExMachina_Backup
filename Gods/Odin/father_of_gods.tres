@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"odin.father_of_gods"
 icon_path = "uid://bb0er227xc4dn"
 name = "Отец богов"
 description = "Все союзники получают +1 инициативы и +10 брони на 2 хода."

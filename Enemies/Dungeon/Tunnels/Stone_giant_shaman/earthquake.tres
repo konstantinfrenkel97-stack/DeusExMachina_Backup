@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_axiy1")
+id = &"stone_giant_shaman.earthquake"
 name = "Землетрясение"
 description = "Бьёт цель и противника позади неё; каждый задетый теряет 15 точности и 15 уклонения на 2 хода."
 damage_modifier = 0.8

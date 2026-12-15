@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"cerberus.three_on_one"
 name = "Трое на одного"
 description = "Цель теряет 15 величия."
 damage_modifier = 1.5

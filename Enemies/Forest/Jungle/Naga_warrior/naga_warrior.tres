@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"naga_warrior"
 unit_name = "Нага-воин"
 max_hp = 55
 damage = 19

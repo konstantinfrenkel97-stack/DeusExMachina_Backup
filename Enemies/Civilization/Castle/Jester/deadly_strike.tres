@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"jester.deadly_strike"
 name = "Смертельный удар"
 description = "Стойка до следующего хода шута. В начале этого хода случайный противник теряет 60% текущего здоровья."
 damage_modifier = 0.0

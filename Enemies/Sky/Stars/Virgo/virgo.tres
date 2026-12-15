@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"virgo"
 unit_name = "Дева"
 max_hp = 58
 damage = 12

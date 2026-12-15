@@ -7,11 +7,10 @@ func _f(m): fails += 1; print("FAIL: ", m)
 func _ready():
 	get_tree().current_scene = null
 	for p in GameIds.problems(): _f(p)
-	# «Ром»: имя для эффектов берётся из самого ресурса; улучшенная копия опознаётся.
-	var rum := load(GameIds.RUM_SPELL) as SpellResource
-	if GameIds.rum_spell_name() != rum.spell_name: _f("rum_spell_name() не совпадает с ресурсом")
+	# «Ром»: опознаётся по id, в том числе улучшенная копия (duplicate сохраняет id).
+	var rum := GameRegistry.get_resource(GameIds.RUM_SPELL) as SpellResource
+	if rum == null or rum.id != GameIds.RUM_SPELL: _f("«Ром» не найден по id")
 	var upgraded := rum.duplicate() as SpellResource
-	upgraded.origin_path = rum.get_source_path()
 	if not GameIds.is_spell(upgraded, GameIds.RUM_SPELL): _f("копия «Рома» не опознаётся")
 	# Индиго и Леший: способности в настоящем ресурсе бойца (как его грузит кампания).
 	for pair in [["res://Enemies/Dungeon/Helheim/Indigo/indigo.tres", [GameIds.INDIGO_HUNT, GameIds.INDIGO_TEAR]],

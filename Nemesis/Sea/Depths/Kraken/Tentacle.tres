@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"kraken.tentacle"
 unit_name = "Щупальце кракена"
 uses_majesty = true
 special_effect_type = "kraken_tentacle"

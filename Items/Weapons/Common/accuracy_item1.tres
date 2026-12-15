@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_oo3me")
+id = &"item.accuracy_item1"
 metadata/_custom_type_script = "uid://ccikt3aaq6mwf"
 icon = ExtResource("2_item_icon")
 item_name = "Копьё"

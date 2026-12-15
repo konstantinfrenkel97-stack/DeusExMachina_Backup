@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"nightmare.hell_assault"
 name = "Наступление ада"
 description = "Кошмар продвигается вперёд на 1 и бьёт цель и противника позади неё."
 damage_modifier = 0.7

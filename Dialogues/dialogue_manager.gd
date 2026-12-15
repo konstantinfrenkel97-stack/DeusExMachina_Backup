@@ -16,11 +16,20 @@ var _dim_layer: ColorRect = null
 # бой и т.п.) — как отдельный слой, ниже картинки диалога и самого проигрывателя.
 const DIALOGUE_DIM_COLOR := Color(0.0, 0.0, 0.0, 0.35)
 
-func show_dialogue(dialogue, bg_path: String = "") -> void:
+## Обработчики конца ТЕКУЩЕГО диалога. Вызываются только когда именно этот диалог
+## дочитан до конца; если его сменил другой диалог или его закрыли (выход в меню),
+## обработчики отбрасываются — так чужой диалог не запустит чужое продолжение.
+## (Общий сигнал dialogue_finished по-прежнему идёт для любого диалога.)
+var _finish_callbacks: Array[Callable] = []
+
+## on_finished(dialogue_id) — продолжение после ЭТОГО диалога.
+func show_dialogue(dialogue, bg_path: String = "", on_finished: Callable = Callable()) -> void:
 	if dialogue == null:
 		_clear_background()
 		return
 	_close_existing_player()
+	if on_finished.is_valid():
+		_finish_callbacks.append(on_finished)
 	var scene := get_tree().current_scene
 	if scene == null:
 		push_warning("DialogueManager: current_scene is null")
@@ -51,7 +60,7 @@ func show_dialogue(dialogue, bg_path: String = "") -> void:
 	_player.start_dialogue(dialogue)
 	emit_signal("dialogue_started", _dialogue_id(dialogue))
 
-func show_dialogue_path(path: String, bg_path: String = "") -> void:
+func show_dialogue_path(path: String, bg_path: String = "", on_finished: Callable = Callable()) -> void:
 	if path.strip_edges() == "" or not ResourceLoader.exists(path):
 		push_warning("DialogueManager: dialogue path not found: %s" % path)
 		return
@@ -59,7 +68,7 @@ func show_dialogue_path(path: String, bg_path: String = "") -> void:
 	if dialogue == null:
 		push_warning("DialogueManager: failed to load dialogue: %s" % path)
 		return
-	show_dialogue(dialogue, bg_path)
+	show_dialogue(dialogue, bg_path, on_finished)
 
 func _set_background(bg_path: String) -> void:
 	_clear_background()
@@ -107,10 +116,19 @@ func _clear_background() -> void:
 func is_active() -> bool:
 	return _player != null and is_instance_valid(_player)
 
+## Продолжение после того диалога, что идёт сейчас (или сразу, на следующем кадре, если
+## диалога нет). Если идущий диалог сменят другим — продолжение не вызовется.
+func when_current_finished(callback: Callable) -> void:
+	if is_active():
+		_finish_callbacks.append(callback)
+	else:
+		callback.call_deferred("")
+
 func close_dialogue() -> void:
 	_close_existing_player()
 
 func _close_existing_player() -> void:
+	_finish_callbacks.clear()
 	_clear_background()
 	if _player_layer != null and is_instance_valid(_player_layer):
 		_player_layer.queue_free()
@@ -126,7 +144,12 @@ func _on_dialogue_closed(dialogue_id: String) -> void:
 	_player = null
 	_player_layer = null
 	_dim_layer = null
+	var callbacks := _finish_callbacks.duplicate()
+	_finish_callbacks.clear()
 	emit_signal("dialogue_finished", dialogue_id)
+	for cb in callbacks:
+		if cb.is_valid():
+			cb.call(dialogue_id)
 
 func _on_dialogue_choice_selected(dialogue_id: String, choice_id: String) -> void:
 	CampaignState.mark_dialogue_choice_read(dialogue_id, choice_id)

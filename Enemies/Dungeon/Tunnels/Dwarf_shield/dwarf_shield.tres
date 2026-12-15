@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"dwarf_shield"
 unit_name = "Гном-щитовик"
 max_hp = 63
 damage = 12

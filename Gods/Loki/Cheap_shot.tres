@@ -28,6 +28,7 @@ metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]
 script = ExtResource("1_cs")
+id = &"loki.cheap_shot"
 icon_path = "uid://dvb4fsadt24yp"
 name = "Подлый удар"
 description = "Цель теряет 2 инициативы и 20 уклонения на 2 хода."

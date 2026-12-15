@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"hellhound.no_fear"
 name = "Не бояться смерти"
 description = "Гончая получает +20 атаки и теряет 20 брони на 3 хода."
 damage_modifier = 0.0

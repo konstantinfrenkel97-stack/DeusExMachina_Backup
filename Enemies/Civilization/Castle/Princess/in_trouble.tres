@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"princess.in_trouble"
 name = "В беде"
 description = "Принцесса получает метку провокации и +20 уклонения на 1 ход и встаёт в стойку до своего следующего хода."
 damage_modifier = 0.0

@@ -11,14 +11,10 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			has_no_fear = true
 			break
 	var no_fear_ab = null
-	var usable: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			if ab.ability_marker == "hellhound_no_fear":
-				no_fear_ab = ab
+	var usable: Array = usable_abilities(monster)
+	for ab in usable:
+		if ab.ability_marker == "hellhound_no_fear":
+			no_fear_ab = ab
 	if usable.is_empty():
 		return {}
 	if no_fear_ab != null and not has_no_fear and randf() < 0.70:

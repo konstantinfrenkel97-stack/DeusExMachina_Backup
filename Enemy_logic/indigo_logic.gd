@@ -3,7 +3,7 @@ class_name IndigoLogic
 
 ## Индиго: в туман всегда Охота, без тумана — любая доступная способность.
 
-const HUNT = "res://Enemies/Dungeon/Helheim/Indigo/hunt.tres"  # «охота»
+const HUNT := &"indigo.hunt"  # «охота»
 
 static func get_decision(monster: Combatant, heroes: Array, is_fog: bool) -> Dictionary:
 	# В туманный раунд: всегда Охота
@@ -15,13 +15,7 @@ static func get_decision(monster: Combatant, heroes: Array, is_fog: bool) -> Dic
 				return {"ability": hunt, "target": target}
 	
 	# Без тумана: случайная доступная способность
-	var usable: Array = []
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				usable.append(ab)
+	var usable: Array = usable_abilities(monster)
 	
 	if usable.is_empty():
 		return {}

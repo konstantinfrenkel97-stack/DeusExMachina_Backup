@@ -5,24 +5,20 @@ class_name UnicornLogic
 ## — если есть союзник < 40%% HP — «Кровь единорога»;
 ## — иначе 70%% «Очищающий рог», 30%% «Грациозная осанка».
 
-const CLEANSING_HORN_PATH = "res://Enemies/Forest/Garden/Unicorn/cleansing_horn.tres"  # «Очищающий рог»
-const UNICORN_BLOOD_PATH = "res://Enemies/Forest/Garden/Unicorn/unicorn_blood.tres"  # «Кровь единорога»
-const GRACEFUL_POSTURE_PATH = "res://Enemies/Forest/Garden/Unicorn/graceful_posture.tres"  # «Грациозная осанка»
+const CLEANSING_HORN_ID := &"unicorn.cleansing_horn"  # «Очищающий рог»
+const UNICORN_BLOOD_ID := &"unicorn.unicorn_blood"  # «Кровь единорога»
+const GRACEFUL_POSTURE_ID := &"unicorn.graceful_posture"  # «Грациозная осанка»
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var horn: AbilityResource = null
 	var blood: AbilityResource = null
 	var grace: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index and ab.usable_from_positions[monster.position_index]:
-			usable.append(ab)
-			match ab.resource_path:
-				CLEANSING_HORN_PATH: horn = ab
-				UNICORN_BLOOD_PATH: blood = ab
-				GRACEFUL_POSTURE_PATH: grace = ab
+	for ab in usable:
+		match ab.id:
+			CLEANSING_HORN_ID: horn = ab
+			UNICORN_BLOOD_ID: blood = ab
+			GRACEFUL_POSTURE_ID: grace = ab
 	if usable.is_empty():
 		return {}
 

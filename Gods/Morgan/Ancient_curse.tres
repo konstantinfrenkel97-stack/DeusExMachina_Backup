@@ -5,12 +5,12 @@
 
 [resource]
 script = ExtResource("1_ac")
+id = &"morgan.ancient_curse"
 name = "Древнее проклятие"
 description = "Ставит метку проклятия на выбранную позицию противников на 3 хода. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:20} и -15 брони на 1 ход."
 damage_modifier = 0.0
 target_type = "Position"
 usable_from_positions = Array[bool]([false, false, true, true])
-ability_marker = "morgan_ancient_curse"
 mark_type_int = 2
 mark_duration = 3
 mark_effect_type = "target_debuff_armor"

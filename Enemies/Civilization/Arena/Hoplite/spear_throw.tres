@@ -7,11 +7,11 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"hoplite.spear_throw"
 name = "Бросок копья"
 description = ""
 damage_modifier = 1.2
 majesty_gain = 0
-ability_marker = "hoplite_spear_throw"
 target_type = "Enemy"
 usable_from_positions = Array[bool]([false, false, true, true])
 targetable_positions = Array[bool]([false, false, true, true])

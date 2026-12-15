@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"shiva.shiva_ab3"
 icon_path = "uid://d0btsg3x70cuh"
 name = "Аватара"
 description = "Шива продвигается вперёд на 2 и получает 2 разных случайных эффекта из шести: +10 атаки, +10 удачи, +10 уклонения, +10 точности, +10 брони на 3 хода или лечение 10% максимального здоровья."

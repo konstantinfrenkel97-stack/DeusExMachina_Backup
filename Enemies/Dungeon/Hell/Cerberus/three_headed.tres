@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"cerberus.three_headed"
 name = "Трехголовый"
 description = "В следующем раунде Цербер действует трижды, но не получает за эти действия величия."
 damage_modifier = 0.0

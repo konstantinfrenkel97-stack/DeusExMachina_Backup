@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"thorn_fairy.playful_trick"
 name = "Игривый трюк"
 description = "Фея продвигается вперёд на 1. Цель теряет 50 точности на 1 ход."
 damage_modifier = 0.8

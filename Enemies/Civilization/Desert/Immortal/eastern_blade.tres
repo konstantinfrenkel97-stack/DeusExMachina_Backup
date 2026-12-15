@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"immortal.eastern_blade"
 name = "Клинок востока"
 description = "Пока щит смерти бессмертного не потрачен, урон больше на 20%."
 damage_modifier = 1.0

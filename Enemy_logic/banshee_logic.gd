@@ -3,9 +3,9 @@ class_name BansheeLogic
 
 ## Банши: на позиции 1 — всегда «Не смотри!», на других — 70% «Крик боли», 30% «Обречённый стон».
 
-const DONT_LOOK = "res://Enemies/Dungeon/Helheim/Banshee/dont_look.tres"  # «не смотри!»
-const CRY_OF_PAIN = "res://Enemies/Dungeon/Helheim/Banshee/cry_of_pain.tres"  # «крик боли»
-const DOOMED_GROAN = "res://Enemies/Dungeon/Helheim/Banshee/doomed_groan.tres"  # «обречённый стон»
+const DONT_LOOK := &"banshee.dont_look"  # «не смотри!»
+const CRY_OF_PAIN := &"banshee.cry_of_pain"  # «крик боли»
+const DOOMED_GROAN := &"banshee.doomed_groan"  # «обречённый стон»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# На позиции 0 (передняя): всегда «Не смотри!»

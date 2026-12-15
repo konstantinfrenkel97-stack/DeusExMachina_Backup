@@ -7,11 +7,11 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"gladiator.blade_dance"
 name = "Танец клинков"
 description = "Бьёт цель и противника позади неё. При критическом ударе цель получает периодический урон 20% своего максимального здоровья на 2 хода."
 damage_modifier = 0.8
 majesty_gain = 0
-ability_marker = "gladiator_blade_dance"
 hit_dot_target_max_hp_ratio = 0.2
 hit_dot_duration = 2
 hit_dot_only_on_crit = true

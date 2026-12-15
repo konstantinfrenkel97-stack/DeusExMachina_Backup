@@ -194,7 +194,7 @@ func _get_mission_button_text(path: String) -> String:
 	var loaded: Resource = load(path)
 	if loaded is MissionResource:
 		var mission_res := loaded as MissionResource
-		var display_name: String = Localization.text_from(mission_res, "mission_name_key", "mission_name", mission_res.mission_name)
+		var display_name: String = Localization.text_from(mission_res, "mission_name", mission_res.mission_name)
 		if display_name.strip_edges() != "":
 			return display_name
 	return path.get_file().get_basename()
@@ -225,7 +225,7 @@ func _load_and_open_mission(path: String) -> void:
 		title_label.text = Tr.t("Миссия уже пройдена")
 		mission = null
 		return
-	title_label.text = Localization.text_from(mission, "mission_name_key", "mission_name", mission.mission_name)
+	title_label.text = Localization.text_from(mission, "mission_name", mission.mission_name)
 	_required_god_path = mission.get_required_god_path()
 	MusicManager.play_mission_non_battle(mission.get_location_id())
 	_build_buttons()

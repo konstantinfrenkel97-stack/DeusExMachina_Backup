@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"leshy.uzhas"
 name = "Ужас"
 description = "Все противники теряют 10 точности, 10 уклонения и 10 удачи на 3 хода."
 damage_modifier = 0.0

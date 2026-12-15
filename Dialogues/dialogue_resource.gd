@@ -4,7 +4,6 @@ class_name DialogueResource
 @export var dialogue_id: String = ""
 @export var dialogue_name: String = "Диалог"
 @export_group("Localization")
-@export var dialogue_name_key: String = ""
 @export_group("")
 @export var start_line_id: String = ""
 @export var lines: Array[DialogueLine] = []

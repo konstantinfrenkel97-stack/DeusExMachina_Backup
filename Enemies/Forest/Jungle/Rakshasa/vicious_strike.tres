@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"rakshasa.vicious_strike"
 name = "Злобный удар"
 description = "Если удача цели ниже 10%, урон становится чистым."
 damage_modifier = 1.0

@@ -8,22 +8,17 @@ class_name LeshyLogic
 ## Иначе атакует цель с максимумом дебаффов.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var usable: Array = []
+	var usable: Array = usable_abilities(monster)
 	var ni_shagu: AbilityResource = null
 	var ty_lesu: AbilityResource = null
 	var uzhas: AbilityResource = null
-	for ab in monster.active_abilities:
-		if ab == null:
-			continue
-		if ab.usable_from_positions.size() > monster.position_index:
-			if ab.usable_from_positions[monster.position_index]:
-				usable.append(ab)
-				match ab.ability_marker:
-					"ty_prinadlezhish_lesu": ty_lesu = ab
-					"uzhas": uzhas = ab
-					_: pass
-				if GameIds.is_ability(ab, GameIds.LESHY_NI_SHAGU):
-					ni_shagu = ab
+	for ab in usable:
+		match ab.ability_marker:
+			"ty_prinadlezhish_lesu": ty_lesu = ab
+			"uzhas": uzhas = ab
+			_: pass
+		if GameIds.is_ability(ab, GameIds.LESHY_NI_SHAGU):
+			ni_shagu = ab
 
 	if usable.is_empty():
 		return {}

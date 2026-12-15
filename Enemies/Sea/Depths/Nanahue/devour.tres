@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"nanahue.devour"
 name = "Поглотить"
 description = "Если на цели есть периодический урон, удар снимает его, а Нанауэ восстанавливает 30% максимального здоровья."
 damage_modifier = 1.3

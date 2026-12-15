@@ -7,7 +7,6 @@ class_name MissionOutcome
 # Текст-итог (показывается игроку после разрешения выбора).
 @export_multiline var result_text: String = ""
 @export_group("Localization")
-@export var result_text_key: String = ""
 @export_group("")
 # Перейти к другому диалогу (null = завершить сцену/вернуться к списку миссии).
 @export var next_scene: MissionSceneResource
@@ -85,9 +84,10 @@ class_name MissionOutcome
 # значению счётчика отдыха (на 1 бой), после чего счётчик обнуляется.
 @export var apply_rest_counter_initiative_penalty: bool = false
 
-# Постоянный (на весь остаток игры, все локации) дебафф точности всем врагам с этим
-# unit_name — напр. "Кобольд" получает -3 точности навсегда после этого исхода.
-@export var permanent_enemy_debuff_unit_name: String = ""
+# Постоянный (на весь остаток игры, все локации) дебафф точности всем врагам этого вида —
+# напр. Кобольд получает -3 точности навсегда после этого исхода. Враг указывается ресурсом
+# (по его id), а не именем: имя переводится, id — нет.
+@export var permanent_enemy_debuff_unit: CharacterResource
 @export var permanent_enemy_debuff_accuracy: int = 0
 
 # Постоянный (на весь остаток игры) бонус удачи конкретному богу — напр. Зевс

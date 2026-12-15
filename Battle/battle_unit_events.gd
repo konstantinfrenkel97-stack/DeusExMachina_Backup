@@ -81,7 +81,7 @@ func on_unit_stance_broken(stance_effect_type: String, unit: Combatant) -> void:
 		var team: Array = _state.enemies_team if unit.is_enemy else _state.heroes_team
 		for ally in team:
 			if ally:
-				ally._strip_effects_by_source(Tr.t("В гармонии с природой"))
+				ally._strip_effects_by_source(&"danu.duna_ab4")
 		_scene.notify_units_changed()
 
 ## Вызывается при смерти юнита. Обрабатывает пассивки, зависящие от убийства.
@@ -110,7 +110,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 		var _killer = victim.killed_by
 		var _armor_loss = maxi(1, int(_killer.armor * 0.15))
 		_killer.apply_stat_change("armor", -_armor_loss)
-		_killer.active_effects.append({"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_ability": Tr.t("Предсмертное проклятие")})
+		_killer.active_effects.append({"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_id": &"passive.princess_death_curse"})
 		# Метка провокации до конца боя
 		var _has_mark = false
 		for _pe in _killer.active_effects:
@@ -118,7 +118,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 				_has_mark = true
 				break
 		if not _has_mark:
-			_killer.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "princess_provocation", "source_ability": Tr.t("Предсмертное проклятие"), "dispellable": false})
+			_killer.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "princess_provocation", "source_id": &"passive.princess_death_curse", "dispellable": false})
 		var _pmsg = Tr.t("  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации.") % [_killer.unit_name, _armor_loss]
 		if log_lines.size() > 0:
 			log_lines.append(_pmsg)
@@ -147,7 +147,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 				hero.apply_stat_change("damage", 20)
 				hero.active_effects.append({
 					"stat": "damage", "value": 20, "duration": 1,
-					"effect_id": "banshee_death", "source_ability": Tr.t("Банши")
+					"effect_id": "banshee_death", "source_id": &"banshee"
 				})
 		var banshee_msg = Tr.t("  → [Банши] Предсмертный визг! Все герои получают +20 к урону на 1 ход.")
 		if log_lines.size() > 0:
@@ -219,7 +219,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 					var _bval2 = Combatant._effect_get(be, "value", 0)
 					ally.apply_stat_change(_bstat2, _bval2)
 					var _copy = be.duplicate()
-					_copy["source_ability"] = "crab_collector_death_copy"
+					_copy["source_id"] = &"passive.crab_copy"
 					ally.active_effects.append(_copy)
 				var _cmsg = Tr.t("  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов)).") % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
 				if log_lines.size() > 0:

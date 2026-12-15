@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"lernaean_lion"
 unit_name = "Лернейский лев"
 max_hp = 87
 damage = 24

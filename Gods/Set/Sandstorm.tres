@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_sw")
+id = &"set.sandstorm"
 icon_path = "uid://cl0rhbucapf"
 name = "Песчаная буря"
 description = "Бьёт цель и ещё 2 противников позади неё. Все задетые теряют 40 точности на 1 ход."

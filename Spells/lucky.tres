@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_sp_lucky")
+id = &"spell.lucky"
 icon_path = "res://Icons/Spells/LUUUUUUCKYYYYY.png"
 spell_name = "УДАААААЧАААА"
 description = "Выбранный союзник получает 10 удачи на 1 ход."

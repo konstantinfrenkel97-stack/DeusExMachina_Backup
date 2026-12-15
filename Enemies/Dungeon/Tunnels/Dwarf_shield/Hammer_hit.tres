@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_unetk")
+id = &"dwarf_shield.hammer_hit"
 name = "Удар молотом"
 description = ""
 majesty_gain = 0

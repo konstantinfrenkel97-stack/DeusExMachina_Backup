@@ -12,6 +12,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_im")
+id = &"koschei.immortal"
 icon_path = "uid://f3n573womnnd"
 name = "Неубиваемый"
 description = "Кощей продвигается вперёд на 2 и встаёт в стойку до своего следующего хода. Пока стойка активна, он получает +30 брони и метку провокации: одиночные атаки противников по его союзникам с шансом 50% уходят в него."

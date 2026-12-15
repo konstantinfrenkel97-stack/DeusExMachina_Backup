@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"samdi.samdi_ab5"
 icon_path = "uid://b8hc3lt7w1wlo"
 name = "Кукла вуду"
 description = "Связывает цель с ближайшим живым противником позади неё на 2 хода: 50% урона, полученного целью, и копии её новых дебаффов достаются связанному."

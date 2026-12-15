@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"poseidon.storm"
 icon_path = "uid://41l4j5nqixe2"
 name = "ШТОРМ"
 description = "Порядок противников меняется на обратный."

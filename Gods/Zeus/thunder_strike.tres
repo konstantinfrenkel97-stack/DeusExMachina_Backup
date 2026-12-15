@@ -21,6 +21,7 @@ metadata/_custom_type_script = ExtResource("4_vl")
 
 [resource]
 script = ExtResource("1_lqg64")
+id = &"zeus.thunder_strike"
 icon_path = "uid://bae3ssadxcsd2"
 name = "Удар молнии"
 description = "Не может промахнуться."

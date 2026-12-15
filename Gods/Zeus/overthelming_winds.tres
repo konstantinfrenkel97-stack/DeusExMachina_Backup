@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_qube5")
+id = &"zeus.overthelming_winds"
 icon_path = "uid://dnhbe5ysmmji4"
 name = "Сокрушающие ветра"
 description = "Отталкивает цель назад на 2."

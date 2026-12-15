@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_ab")
+id = &"shiva.shiva_ab2"
 icon_path = "uid://dv2iewiaoxhcy"
 name = "Доверься судьбе"
 description = "Урон уменьшается на случайные 0–30%. Шива восстанавливает здоровье: 30% максимального здоровья минус это уменьшение."

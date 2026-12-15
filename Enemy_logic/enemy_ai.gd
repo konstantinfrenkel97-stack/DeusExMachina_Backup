@@ -176,18 +176,18 @@ static func random_pick_decision(monster: Combatant, heroes: Array) -> Dictionar
 		return {"ability": ability, "target": target}
 	return {}
 
-## Способность монстра по пути её файла (.tres). Раньше скрипты искали способности по
-## отображаемому имени — переименование или перевод способности ломали ИИ; путь не меняется.
-static func find_ability(monster: Combatant, path: String) -> AbilityResource:
+## Способность монстра по её неизменяемому id (AbilityResource.id, см. GameRegistry):
+## не зависит ни от имени и языка, ни от места файла.
+static func find_ability(monster: Combatant, ability_id: StringName) -> AbilityResource:
 	for ab in monster.active_abilities:
-		if ab != null and ab.resource_path == path:
+		if ab != null and ab.id == ability_id:
 			return ab
 	return null
 
-## Доступные способности (строго, как is_usable), кроме перечисленных путей.
-static func usable_abilities_except(monster: Combatant, excluded_paths: Array) -> Array:
+## Доступные способности (строго, как is_usable), кроме перечисленных id.
+static func usable_abilities_except(monster: Combatant, excluded_ids: Array) -> Array:
 	var abilities: Array = []
 	for ab in monster.active_abilities:
-		if ab and is_usable(monster, ab) and not ab.resource_path in excluded_paths:
+		if ab and is_usable(monster, ab) and not ab.id in excluded_ids:
 			abilities.append(ab)
 	return abilities

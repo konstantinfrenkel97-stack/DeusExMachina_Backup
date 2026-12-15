@@ -83,8 +83,8 @@ func _run():
 	await RealTimeWait.wait(self, 1.0)
 	print("BLOOD dwarf hp=%d log=%s" % [dw.current_hp, log.slice(lb)])
 	if dw.current_hp != dw.max_hp: _f("Кровь единорога не вылечила союзника полностью")
-	thor.active_effects.append({"stat": "accuracy", "value": -5, "duration": 3, "source_ability": "probe"})
-	thor.active_effects.append({"stat": "evasion", "value": -5, "duration": 3, "source_ability": "probe"})
+	thor.active_effects.append({"stat": "accuracy", "value": -5, "duration": 3, "source_id": "probe"})
+	thor.active_effects.append({"stat": "evasion", "value": -5, "duration": 3, "source_id": "probe"})
 	uni.accuracy_modifier += 500
 	lb = log.size()
 	scn._abilities.use_ability(uni, thor, ab_horn)

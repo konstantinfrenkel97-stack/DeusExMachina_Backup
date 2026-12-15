@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_nd")
+id = &"koschei.needle_tip"
 icon_path = "uid://cpmxpm28nlfl"
 name = "Кончик иглы"
 description = "Урон увеличивается на {atk:60} за каждый потерянный заряд жизни Кощея."

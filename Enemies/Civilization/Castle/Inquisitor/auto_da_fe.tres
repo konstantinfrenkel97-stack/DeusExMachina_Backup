@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"inquisitor.auto_da_fe"
 name = "Аутодафе"
 description = "Цель получает периодический урон {atk:40} на 3 хода. На её позиции 2 хода остаётся метка: каждый, кто на ней окажется, получает тот же периодический урон."
 damage_modifier = 0.0

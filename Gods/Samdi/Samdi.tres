@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_ip6br")
+id = &"samdi"
 unit_name = "Самди"
 role_description = "Поддержка, специализирующаяся на ослаблениях"
 priority_positions = Array[int]([3, 4])

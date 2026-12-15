@@ -7,6 +7,7 @@
 
 [resource]
 script = ExtResource("1_jm")
+id = &"jotun.jotun_might"
 name = "Мощь Йотуна"
 description = "Если на поле туман, йотун получает +20 точности на 1 ход."
 damage_modifier = 1.0

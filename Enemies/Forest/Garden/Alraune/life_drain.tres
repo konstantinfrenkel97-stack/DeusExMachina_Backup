@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"alraune.life_drain"
 name = "Высасывание жизни"
 description = "При попадании альрауне восстанавливает здоровье: {atk:30}."
 damage_modifier = 1.0

@@ -263,6 +263,37 @@ func show_player_interface(god: Combatant):
 	
 	_scene._set_status("")
 
+## Смена языка посреди боя: заново выставляет все тексты интерфейса (способности текущего
+## бога и их подсказки, «Ждать»/«Пропустить ход», очередь, марки, заклинания, карточка
+## бойца). Механика боя от языка не зависит (см. GameRegistry), поэтому достаточно
+## перерисовать. Уже напечатанные строки журнала боя остаются на прежнем языке.
+func refresh_texts_for_language() -> void:
+	var god: Combatant = _state.active_unit
+	if god != null and not god.is_enemy and _scene.ability_panel.visible:
+		for i in range(4):
+			if i < god.active_abilities.size() and god.active_abilities[i] != null and _scene.slots[i].visible:
+				var ability: AbilityResource = god.active_abilities[i]
+				set_ability_button_content(_scene.slots[i], ability)
+				_scene.slots[i].tooltip_text = _scene._info.get_ability_tooltip(ability, god)
+				_scene.slots[i].rich_tooltip_text = _scene.slots[i].tooltip_text
+		if god.ultimate_ability and _scene.slot_ult.visible:
+			set_ability_button_content(_scene.slot_ult, god.ultimate_ability)
+			_scene.slot_ult.tooltip_text = _scene._info.get_ability_tooltip(god.ultimate_ability, god)
+			_scene.slot_ult.rich_tooltip_text = _scene.slot_ult.tooltip_text
+	if _scene.tactical_button:
+		_set_action_button_icon(_scene.tactical_button, BattleScene.WAIT_ICON_PATH, Tr.t("Ждать"))
+	if _scene.skip_turn_button:
+		_set_action_button_icon(_scene.skip_turn_button, BattleScene.END_TURN_ICON_PATH, Tr.t("Пропустить ход"))
+	update_turn_order_display()
+	update_marks_display()
+	if _scene._spell_panel:
+		_scene._spells.update_spell_ui()
+	_scene._menus._apply_combat_log_collapsed_state()
+	if _scene._pinned_hover_unit != null and is_instance_valid(_scene._pinned_hover_unit):
+		_scene._info.show_unit_info_panel(_scene._pinned_hover_unit)
+	if _banner_source != null and _scene._ability_banner != null and _scene._ability_banner.visible:
+		_scene._ability_banner.text = str(_banner_source.call("get_display_name"))
+
 ## Пересчёт доступности кнопок способностей по текущей позиции/величию бога.
 ## Вызывается при любом изменении состояния боя (движение, заклинания, величие).
 func refresh_ability_buttons_availability(god: Combatant) -> void:
@@ -308,9 +339,14 @@ func setup_ability_banner():
 
 ## Показывает название способности крупным текстом вверху экрана.
 ## Текст держится дольше, затем плавно исчезает.
-func show_ability_banner(ability_name: String) -> void:
+## Способность/заклинание на баннере (чтобы при смене языка перерисовать название).
+var _banner_source: Resource = null
+
+func show_ability_banner(source: Resource) -> void:
+	var ability_name: String = source.call("get_display_name") if source != null and source.has_method("get_display_name") else ""
 	if _scene._ability_banner == null or ability_name == "":
 		return
+	_banner_source = source
 	_scene._ability_banner.text = ability_name
 	_scene._ability_banner.modulate.a = 1.0
 	_scene._ability_banner.show()

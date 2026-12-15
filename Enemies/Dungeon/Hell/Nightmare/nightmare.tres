@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("6_cr")
+id = &"nightmare"
 unit_name = "Кошмар"
 max_hp = 138
 damage = 41

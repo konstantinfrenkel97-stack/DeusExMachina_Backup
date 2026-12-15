@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_0rs53")
+id = &"golem.forward"
 name = "Вперёд"
 description = "Голем продвигается вперёд на 1. В конце этого хода его пассивный рост срабатывает дважды."
 damage_modifier = 0.0

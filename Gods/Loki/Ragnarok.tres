@@ -19,6 +19,7 @@ metadata/_custom_type_script = ExtResource("2_vl")
 
 [resource]
 script = ExtResource("1_rg")
+id = &"loki.ragnarok"
 icon_path = "uid://djv2ueh55mtsm"
 name = "Рагнарек"
 description = "Стойка до следующего хода Локи. В начале этого хода все противники получают урон {atk:50}, а удача Локи удваивается на 1 ход — уже на этот удар и на весь его ход."

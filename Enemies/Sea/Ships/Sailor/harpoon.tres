@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_hp")
+id = &"sailor.harpoon"
 name = "Гарпун"
 description = "Цель притягивается вперёд на 2 и получает периодический урон 30 на 2 хода. Матрос продвигается вперёд на 1."
 damage_modifier = 0.6

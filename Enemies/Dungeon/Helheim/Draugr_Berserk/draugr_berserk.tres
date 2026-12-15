@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"draugr_berserk"
 unit_name = "Драугр-берсерк"
 sprite_path = "res://Enemies/Dungeon/Helheim/Draugr_Berserk/Драугр Берсерк.png"
 face_sprite = "res://Enemies/Dungeon/Helheim/Draugr_Berserk/Драугр Берсерк_Face.png"

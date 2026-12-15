@@ -326,7 +326,7 @@ class BotHud extends BattleHud:
 	func refresh_ability_buttons_availability(_god: Combatant) -> void:
 		pass
 
-	func show_ability_banner(_ability_name: String) -> void:
+	func show_ability_banner(_source: Resource) -> void:
 		pass
 
 	func update_marks_display():

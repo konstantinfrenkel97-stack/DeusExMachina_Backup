@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"kraken"
 unit_name = "Кракен"
 max_hp = 150
 damage = 28

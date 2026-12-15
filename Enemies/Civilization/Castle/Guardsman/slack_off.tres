@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ab")
+id = &"guardsman.slack_off"
 name = "Отлынивать"
 description = "Стражник восстанавливает 15% максимального здоровья и получает +15 уклонения на 2 хода."
 damage_modifier = 0.0

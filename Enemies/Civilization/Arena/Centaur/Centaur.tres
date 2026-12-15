@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"centaur"
 unit_name = "Кентавр"
 max_hp = 116
 damage = 42

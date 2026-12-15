@@ -354,8 +354,8 @@ func _campaign_part() -> void:
 	await _move_mouse(Vector2(2, 2))
 	if cs._campaign_hover_label_panel.visible: _f("подсветка не погасла вне комнат")
 	# 3c. Клик по комнате открывает оверлей — подсветка гаснет без движения мыши.
-	if points.has("Сад творения"):
-		var p: Vector2 = points["Сад творения"]
+	if points.has(CampaignMap.SECTION_CREATION_GARDEN):
+		var p: Vector2 = points[CampaignMap.SECTION_CREATION_GARDEN]
 		await _move_mouse(p)
 		await _click(p)
 		await _frames(5)
@@ -380,8 +380,8 @@ func _campaign_part() -> void:
 		_f("на сетке не нашлось «Сад творения»")
 	await _move_mouse(Vector2(2, 2))
 	print("CAMPAIGN: средн. _process %.3f мс/кадр (мышь над пустым местом)" % await _avg_process_ms(120))
-	if points.has("Ворота"):
-		await _move_mouse(points["Ворота"])
+	if points.has(CampaignMap.SECTION_GATES):
+		await _move_mouse(points[CampaignMap.SECTION_GATES])
 		print("CAMPAIGN: средн. _process %.3f мс/кадр (мышь над «Ворота»)" % await _avg_process_ms(120))
 
 # ═══ Замер (работает и на прежней реализации) ═══
@@ -414,7 +414,7 @@ func _measure() -> void:
 	var vp: Vector2 = cs.get_viewport().get_visible_rect().size
 	for x in range(0, int(vp.x), 40):
 		var p := Vector2(x, vp.y * 0.4)
-		if cs._map._campaign_section_at_position(p) == "Ворота": pts.append(p); break
+		if cs._map._campaign_section_at_position(p) == CampaignMap.SECTION_GATES: pts.append(p); break
 	for p in pts:
 		await _move_mouse(p)
 		print("MEASURE campaign %s _process %.3f мс/кадр" % [p, await _avg_process_ms(300)])

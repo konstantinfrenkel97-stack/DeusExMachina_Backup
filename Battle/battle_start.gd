@@ -160,7 +160,7 @@ func _apply_battle_start_item_effects() -> void:
 			continue
 		if hero.has_item_effect("druidic_potion_of_strength"):
 			hero.apply_stat_change("damage", 20)
-			hero.active_effects.append({"stat": "damage", "value": 20, "duration": 1, "effect_id": "druidic_potion_of_strength", "source_ability": Tr.t("Друидическое зелье силы")})
+			hero.active_effects.append({"stat": "damage", "value": 20, "duration": 1, "effect_id": "druidic_potion_of_strength", "source_id": &"item.druidic_potion_of_strength"})
 
 func _apply_pending_mission_party_effects() -> void:
 	var fantasy_delta: int = int(CombatManager.battle.fantasy_delta)
@@ -329,7 +329,7 @@ func _apply_mission_buff(b, unit: Combatant) -> void:
 				val = int(unit.max_hp * val / 100.0)
 		10:
 			effect_stat = "majesty_regen"
-	unit.active_effects.append({"stat": effect_stat, "value": val, "duration": dur, "source_ability": Tr.t("Заклинание")})
+	unit.active_effects.append({"stat": effect_stat, "value": val, "duration": dur, "source_id": &"mission.spell"})
 
 func spawn_teams_from_resources():
 	# Загружаем героев
@@ -370,7 +370,7 @@ func spawn_teams_from_resources():
 			var enemy = Combatant.new(res)
 			enemy.is_enemy = true
 			enemy.position_index = i
-			var _perm_debuff: int = int(CampaignState.permanent_enemy_accuracy_debuffs.get(enemy.unit_name, 0))
+			var _perm_debuff: int = CampaignState.permanent_enemy_accuracy_debuff(enemy.unit_id)
 			if _perm_debuff != 0:
 				enemy.accuracy_modifier += _perm_debuff
 			_state.enemies_team[i] = enemy

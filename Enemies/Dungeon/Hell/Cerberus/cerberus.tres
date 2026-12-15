@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("2_cr")
+id = &"cerberus"
 unit_name = "Цербер"
 is_nemesis = true
 nemesis_order = 1
