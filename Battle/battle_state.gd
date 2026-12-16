@@ -24,6 +24,9 @@ var battle_ending: bool = false
 var wait_counter: int = 0
 var max_fantasy: int = 20
 var current_fantasy: int = 20
+## Ход игрока: бой ждёт выбора способности/цели. Сбрасывается концом боя (BattleOutcome) и
+## началом хода врага — поэтому это состояние боя, а не поле экрана.
+var waiting_for_player: bool = false
 var available_spells: Array[SpellResource] = []
 var spells_used_this_round: int = 0
 var max_spells_per_round: int = 1

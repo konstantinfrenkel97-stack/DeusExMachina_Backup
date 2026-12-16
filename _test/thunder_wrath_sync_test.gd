@@ -35,7 +35,7 @@ func _run():
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 8000:
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	for u in scn.state.heroes_team: if u: u.max_hp = 100000; u.current_hp = 100000
 	for u in scn.state.enemies_team: if u: u.max_hp = 100000; u.current_hp = 100000; u.evasion = 0
 	for u in scn.state.heroes_team: if u and u.unit_id == &"zeus": zeus = u

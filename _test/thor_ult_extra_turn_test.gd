@@ -31,7 +31,7 @@ func _run():
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 8000:
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	for u in scn.state.heroes_team: if u and u.unit_id == &"thor": thor = u
 	for u in scn.state.heroes_team + scn.state.enemies_team: if u: u.max_hp = 100000; u.current_hp = 100000
 	var log := []
@@ -41,7 +41,7 @@ func _run():
 	var t1 := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t1 < 60000:
 		await get_tree().process_frame
-		if scn.waiting_for_player and scn.state.active_unit != null:
+		if scn.state.waiting_for_player and scn.state.active_unit != null:
 			if scn.state.active_unit == thor: break
 			scn._turns.on_skip_turn_pressed()
 	if scn.state.active_unit != thor: _f("не дождались хода Тора"); return _end()
@@ -52,10 +52,10 @@ func _run():
 	for k in 10: await get_tree().process_frame
 	var got_extra: bool = turns.size() > n_turns and turns[-1][0] == "Тор"
 	var others := log.slice(log_before).filter(func(t): return t.begins_with("Ход врага") or t.begins_with("Ваш ход: Один"))
-	print("AFTER ULT: turns=%s waiting=%s active=%s slots_visible=%s log=%s" % [turns.slice(n_turns), scn.waiting_for_player, scn.state.active_unit.unit_name if scn.state.active_unit else null, scn.slots[0].visible, log.slice(log_before)])
+	print("AFTER ULT: turns=%s waiting=%s active=%s slots_visible=%s log=%s" % [turns.slice(n_turns), scn.state.waiting_for_player, scn.state.active_unit.unit_name if scn.state.active_unit else null, scn.slots[0].visible, log.slice(log_before)])
 	if not got_extra: _f("после ульты Тор не получил дополнительный ход")
 	if not others.is_empty(): _f("между ультой и доп. ходом ходил кто-то другой: %s" % [others])
-	if scn.state.active_unit != thor or not scn.waiting_for_player: _f("активен не Тор / не ждём игрока")
+	if scn.state.active_unit != thor or not scn.state.waiting_for_player: _f("активен не Тор / не ждём игрока")
 	if not scn.slots[0].visible: _f("кнопки способностей не показаны")
 	if not thor.ultimate_ability or thor.current_majesty >= thor.ultimate_ability.majesty_cost: _f("величие за ульту не списано")
 	# доп. ход: «Удар молота» по врагу настоящими кнопками
@@ -70,7 +70,7 @@ func _run():
 	var lightning := log.slice(log_before).filter(func(t): return t.contains("[Молот молний]"))
 	print("EXTRA ACTION log: ", log.slice(log_before, log_before + 8))
 	if lightning.is_empty(): _f("Молот молний не сработал на доп. ходу")
-	if scn.state.active_unit == thor and scn.waiting_for_player: _f("после доп. действия ход Тора не закончился")
+	if scn.state.active_unit == thor and scn.state.waiting_for_player: _f("после доп. действия ход Тора не закончился")
 	_end()
 func _end():
 	print("THOR ULT EXTRA TURN TEST FAILS=", fails)

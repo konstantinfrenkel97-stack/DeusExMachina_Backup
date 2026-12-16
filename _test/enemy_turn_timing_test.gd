@@ -30,7 +30,7 @@ func _run():
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
 	for u in scn.state.heroes_team: if u: u.max_hp = 100000; u.current_hp = 100000
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	scn.events.log_line.connect(func(t):
 		if t.begins_with("Ход врага"):
 			_close(); _t_enemy = Time.get_ticks_msec())

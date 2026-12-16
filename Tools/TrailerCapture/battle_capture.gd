@@ -28,7 +28,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	# Hold the battle in a clean, deterministic state before the staged player action.
 	battle.state.battle_running = false
-	battle.waiting_for_player = false
+	battle.state.waiting_for_player = false
 	await get_tree().create_timer(1.0, true, false, true).timeout
 
 	# Simulate the same two steps as a player click: choose Zeus' first ability, then a target.
@@ -36,7 +36,7 @@ func _ready() -> void:
 	var target: Combatant = battle.state.enemies_team[0]
 	battle.state.battle_running = true
 	battle.state.active_unit = zeus
-	battle.waiting_for_player = true
+	battle.state.waiting_for_player = true
 	battle._hud.show_player_interface(zeus)
 	battle._targeting.on_ability_clicked(0)
 	await get_tree().create_timer(0.55, true, false, true).timeout

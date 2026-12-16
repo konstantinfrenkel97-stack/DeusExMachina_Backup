@@ -3,13 +3,26 @@ class_name BattleStart
 
 ## Начало боя: расстановка команд, эффекты миссии/немезиса, стартовые пассивки и эффекты предметов.
 ##
-## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
-## (типизированная ссылка: парсер Godot проверяет каждое обращение).
+## Выделено из battle_scene.gd. Другие модули боя — только через зависимости, объявленные
+## ниже явно; границы логики и экрана проверяет _test/module_dependencies_test.
 
 var _scene: BattleScene
 ## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
 var _state: BattleState:
 	get: return _scene.state
+
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _events: BattleEvents:
+	get: return _scene.events
+var _formation: BattleFormation:
+	get: return _scene.formation
+var _marks: BattleMarks:
+	get: return _scene.marks
+var _passives: BattlePassives:
+	get: return _scene._passives
+var _unit_events: BattleUnitEvents:
+	get: return _scene._unit_events
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -75,12 +88,12 @@ func _apply_pending_nemesis_buffs() -> void:
 		var majesty_delta: int = int(entry.get("majesty_delta", 0))
 		if majesty_delta != 0:
 			hero.modify_majesty(majesty_delta)
-			_scene.events.add_log(Tr.t("✨ [Немезис] %s: %+d величия за грядущую встречу с немезидом.") % [hero.unit_name, majesty_delta])
+			_events.add_log(Tr.t("✨ [Немезис] %s: %+d величия за грядущую встречу с немезидом.") % [hero.unit_name, majesty_delta])
 		var buff_stat: int = int(entry.get("buff_stat", -1))
 		if buff_stat >= 0:
 			var buff_duration: int = int(entry.get("buff_duration", -1))
 			_apply_mission_buff({"stat": buff_stat, "value": int(entry.get("buff_value", 0)), "duration": buff_duration}, hero)
-			_scene.events.add_log(Tr.t("✨ [Немезис] %s получает бафф перед встречей с немезидом.") % hero.unit_name)
+			_events.add_log(Tr.t("✨ [Немезис] %s получает бафф перед встречей с немезидом.") % hero.unit_name)
 		consumed.append(entry)
 	for entry in consumed:
 		CampaignState.pending_nemesis_buffs.erase(entry)
@@ -121,7 +134,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 					if _nhp_dmg > 0:
 						var _nhp_before: int = nemesis_unit.current_hp
 						nemesis_unit.take_damage(_nhp_dmg)
-						_scene.events.add_log(Tr.t("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d") % [nemesis_unit.unit_name, _nhp_dmg, int(value), _nhp_before, nemesis_unit.current_hp])
+						_events.add_log(Tr.t("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d") % [nemesis_unit.unit_name, _nhp_dmg, int(value), _nhp_before, nemesis_unit.current_hp])
 			"others_hp_percent":
 				for other in _state.enemies_team:
 					if other != null and other != nemesis_unit and other.current_hp > 0:
@@ -129,7 +142,7 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 						if _ohp_dmg > 0:
 							var _ohp_before: int = other.current_hp
 							other.take_damage(_ohp_dmg)
-							_scene.events.add_log(Tr.t("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d") % [other.unit_name, _ohp_dmg, int(value), _ohp_before, other.current_hp])
+							_events.add_log(Tr.t("⚡ [Немезис] %s теряет %d HP (%d%%) ещё до начала боя. HP: %d → %d") % [other.unit_name, _ohp_dmg, int(value), _ohp_before, other.current_hp])
 			"voodoo_curse_random_except_nemesis":
 				var candidates: Array = []
 				for other in _state.enemies_team:
@@ -138,11 +151,11 @@ func _apply_pending_nemesis_enemy_effects() -> void:
 				if not candidates.is_empty() and nemesis_unit.current_hp > 0:
 					var chosen: Combatant = candidates.pick_random()
 					cursed_targets.append(chosen)
-					_scene.marks.apply_voodoo_mark(nemesis_unit, chosen, 1)
+					_marks.apply_voodoo_mark(nemesis_unit, chosen, 1)
 			"nemesis_stat":
 				if nemesis_unit.current_hp > 0:
 					_apply_mission_buff({"stat": int(entry.get("stat", 0)), "value": int(value), "duration": int(entry.get("duration", -1))}, nemesis_unit)
-					_scene.events.add_log(Tr.t("⚡ [Немезис] %s начинает бой с изменённой характеристикой (%+d).") % [nemesis_unit.unit_name, int(value)])
+					_events.add_log(Tr.t("⚡ [Немезис] %s начинает бой с изменённой характеристикой (%+d).") % [nemesis_unit.unit_name, int(value)])
 		consumed.append(entry)
 	for entry in consumed:
 		CampaignState.pending_nemesis_enemy_effects.erase(entry)
@@ -263,7 +276,7 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 			continue
 		var targets: Array = []
 		if int(m.target_position) <= 0:
-			targets = _scene.formation.get_living_team_members(team)
+			targets = _formation.get_living_team_members(team)
 		else:
 			var idx := int(m.target_position) - 1
 			if idx >= 0 and idx < team.size() and team[idx] != null and team[idx].current_hp > 0:
@@ -285,7 +298,7 @@ func _apply_modifier_list(mods: Array, team: Array) -> void:
 				unit.special_effect_type = ""
 			if bool(m.bless_early_transform) and unit.special_effect_type == "novice_transformation":
 				unit.special_effect_type = "novice_transformation_blessed"
-				_scene.events.add_log(Tr.t("✨ [Благословение] %s получает благословение от своего кумира.") % unit.unit_name)
+				_events.add_log(Tr.t("✨ [Благословение] %s получает благословение от своего кумира.") % unit.unit_name)
 
 ## Бафф миссии на юнита (по enum BuffEntry.Stat: 0=урон,1=удача,2=точность,3=уклонение,4=броня,5=крит,6=инициатива,7=стан,8=регенерация,9=периодический урон,10=величие за ход).
 ## b — либо ресурс BuffEntry, либо словарь {"stat","value","duration"} (напр. из pending_nemesis_buffs).
@@ -352,15 +365,15 @@ func spawn_teams_from_resources():
 			hero.is_enemy = false
 			hero.position_index = i
 			_state.heroes_team[i] = hero
-			hero.damage_taken.connect(_scene._unit_events.on_unit_damaged.bind(hero))
-			hero.healed.connect(_scene._unit_events.on_unit_healed.bind(hero))
-			hero.died.connect(_scene._unit_events.on_unit_died.bind(hero))
-			hero.phoenix_feather_shield_triggered.connect(_scene._unit_events.on_phoenix_shield_triggered.bind(hero))
-			hero.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(hero))
-			hero.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(hero))
-			hero.stance_broken.connect(_scene._unit_events.on_unit_stance_broken.bind(hero))
+			hero.damage_taken.connect(_unit_events.on_unit_damaged.bind(hero))
+			hero.healed.connect(_unit_events.on_unit_healed.bind(hero))
+			hero.died.connect(_unit_events.on_unit_died.bind(hero))
+			hero.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(hero))
+			hero.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(hero))
+			hero.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(hero))
+			hero.stance_broken.connect(_unit_events.on_unit_stance_broken.bind(hero))
 			
-			_scene.events.unit_spawned.emit(hero, "HeroPositions/Pos" + str(i + 1), true, i)
+			_events.unit_spawned.emit(hero, "HeroPositions/Pos" + str(i + 1), true, i)
 
 	# Загружаем врагов
 	for i in range(4):
@@ -374,19 +387,19 @@ func spawn_teams_from_resources():
 			if _perm_debuff != 0:
 				enemy.accuracy_modifier += _perm_debuff
 			_state.enemies_team[i] = enemy
-			enemy.damage_taken.connect(_scene._unit_events.on_unit_damaged.bind(enemy))
-			enemy.died.connect(_scene._unit_events.on_unit_died.bind(enemy))
-			enemy.phoenix_feather_shield_triggered.connect(_scene._unit_events.on_phoenix_shield_triggered.bind(enemy))
-			enemy.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(enemy))
-			enemy.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(enemy))
-			enemy.stance_broken.connect(_scene._unit_events.on_unit_stance_broken.bind(enemy))
+			enemy.damage_taken.connect(_unit_events.on_unit_damaged.bind(enemy))
+			enemy.died.connect(_unit_events.on_unit_died.bind(enemy))
+			enemy.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(enemy))
+			enemy.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(enemy))
+			enemy.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(enemy))
+			enemy.stance_broken.connect(_unit_events.on_unit_stance_broken.bind(enemy))
 			
-			_scene.events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)
+			_events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)
 	
-	_scene.formation.compact_team(_state.heroes_team)
-	_scene.formation.compact_team(_state.enemies_team)
+	_formation.compact_team(_state.heroes_team)
+	_formation.compact_team(_state.enemies_team)
 	_trigger_battle_start_passives()
-	_scene._passives.apply_kappa_auras()
+	_passives.apply_kappa_auras()
 	_scene.notify_units_changed()
 
 func _trigger_battle_start_passives():
@@ -394,7 +407,7 @@ func _trigger_battle_start_passives():
 		if hero and hero.special_effect_type == "osiris_majesty_aura":
 			# Золотой саркофаг: удваивает величие от пассивки Осириса (15 → 30).
 			var _osiris_aura_val = 30 if hero.has_item_effect("osiris_sarcophagus_double_aura") else 15
-			_scene.events.add_log(Tr.t("✨ [Осирис] Все союзники получают %d величия.") % _osiris_aura_val)
+			_events.add_log(Tr.t("✨ [Осирис] Все союзники получают %d величия.") % _osiris_aura_val)
 			for ally in _state.heroes_team:
 				if ally and ally.current_hp > 0:
 					ally.modify_majesty(_osiris_aura_val)
@@ -405,8 +418,8 @@ func _trigger_battle_start_passives():
 			for ally in _state.enemies_team:
 				if ally and ally.current_hp > 0 and ally != unit:
 					ally.initiative += 2
-			_scene.events.add_log(Tr.t("🏴‍☠️ [Капитан] %s: все союзники получают +2 инициативы.") % unit.unit_name)
+			_events.add_log(Tr.t("🏴‍☠️ [Капитан] %s: все союзники получают +2 инициативы.") % unit.unit_name)
 			break
 	
 	# Сирена: +10 уклонения за каждого живого союзника
-	_scene._passives.apply_siren_evasion_auras()
+	_passives.apply_siren_evasion_auras()

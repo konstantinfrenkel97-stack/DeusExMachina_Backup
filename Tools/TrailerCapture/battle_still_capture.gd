@@ -61,13 +61,13 @@ func _ready() -> void:
 	# Let the real round start (location rules such as the desert's 5 damage apply),
 	# then wait for the first player turn like a player would.
 	var frames := 0
-	while not battle.waiting_for_player and frames < 300:
+	while not battle.state.waiting_for_player and frames < 300:
 		await get_tree().process_frame
 		frames += 1
 	var wanted: Combatant = battle.state.heroes_team[shot.active_hero]
 	if battle.state.active_unit != wanted:
 		battle.state.active_unit = wanted
-		battle.waiting_for_player = true
+		battle.state.waiting_for_player = true
 		battle._hud.show_player_interface(wanted)
 		battle._hud.update_turn_order_display()
 	if shot.info_enemy >= 0:

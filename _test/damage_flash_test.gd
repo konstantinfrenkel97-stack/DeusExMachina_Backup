@@ -40,7 +40,7 @@ func _run():
 	print("ABILITY ", ab.name, " GameSettings.battle_speed=", GameSettings.battle_speed)
 	var before: int = enemy.current_hp
 	var img_before: Image = get_viewport().get_texture().get_image()
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	for attempt in 15:
 		scn._abilities.use_ability(hero, enemy, ab)
 		if enemy.current_hp < before: break

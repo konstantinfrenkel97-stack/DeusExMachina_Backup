@@ -3,13 +3,30 @@ class_name BattleHud
 
 ## Интерфейс боя: фон, нижняя панель, кнопки способностей, баннер, очередь ходов, иконки марок.
 ##
-## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
-## (типизированная ссылка: парсер Godot проверяет каждое обращение).
+## Выделено из battle_scene.gd. Другие модули боя — только через зависимости, объявленные
+## ниже явно; границы логики и экрана проверяет _test/module_dependencies_test.
 
 var _scene: BattleScene
 ## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
 var _state: BattleState:
 	get: return _scene.state
+
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _field: BattleField:
+	get: return _scene._field
+var _info: BattleUnitInfo:
+	get: return _scene._info
+var _marks: BattleMarks:
+	get: return _scene.marks
+var _menus: BattleMenus:
+	get: return _scene._menus
+var _spells: BattleSpells:
+	get: return _scene._spells
+var _targeting: BattleTargeting:
+	get: return _scene._targeting
+var _turns: BattleTurns:
+	get: return _scene._turns
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -163,10 +180,10 @@ func fit_background():
 func connect_ui_buttons():
 	_setup_ability_slot_buttons()
 	for i in range(_scene.slots.size()):
-		_scene.slots[i].pressed.connect(_scene._targeting.on_ability_clicked.bind(i))
-	_scene.slot_ult.pressed.connect(_scene._targeting.on_ultimate_clicked)
-	_scene.tactical_button.pressed.connect(_scene._turns.on_wait_button_pressed)
-	_scene.skip_turn_button.pressed.connect(_scene._turns.on_skip_turn_pressed)
+		_scene.slots[i].pressed.connect(_targeting.on_ability_clicked.bind(i))
+	_scene.slot_ult.pressed.connect(_targeting.on_ultimate_clicked)
+	_scene.tactical_button.pressed.connect(_turns.on_wait_button_pressed)
+	_scene.skip_turn_button.pressed.connect(_turns.on_skip_turn_pressed)
 
 func _setup_ability_slot_buttons() -> void:
 	_scene.ability_panel.columns = 5
@@ -280,10 +297,10 @@ func show_player_interface(god: Combatant):
 		if i < god.active_abilities.size() and god.active_abilities[i] != null:
 			var ability = god.active_abilities[i]
 			set_ability_button_content(_scene.slots[i], ability)
-			_scene.slots[i].tooltip_text = _scene._info.get_ability_tooltip(ability, god)
+			_scene.slots[i].tooltip_text = _info.get_ability_tooltip(ability, god)
 			_scene.slots[i].rich_tooltip_text = _scene.slots[i].tooltip_text
 			_scene.slots[i].show()
-			_scene.slots[i].disabled = not _scene._targeting.is_ability_usable(god, ability)
+			_scene.slots[i].disabled = not _targeting.is_ability_usable(god, ability)
 			if not _scene.slots[i].disabled:
 				has_usable_ability = true
 		else:
@@ -293,10 +310,10 @@ func show_player_interface(god: Combatant):
 			_scene.slots[i].hide()
 	if god.ultimate_ability and (god.active_abilities.is_empty() or god.ultimate_ability != god.active_abilities[0]):
 		set_ability_button_content(_scene.slot_ult, god.ultimate_ability)
-		_scene.slot_ult.tooltip_text = _scene._info.get_ability_tooltip(god.ultimate_ability, god)
+		_scene.slot_ult.tooltip_text = _info.get_ability_tooltip(god.ultimate_ability, god)
 		_scene.slot_ult.rich_tooltip_text = _scene.slot_ult.tooltip_text
 		_scene.slot_ult.show()
-		_scene.slot_ult.disabled = not _scene._targeting.is_ability_usable(god, god.ultimate_ability)
+		_scene.slot_ult.disabled = not _targeting.is_ability_usable(god, god.ultimate_ability)
 		if not _scene.slot_ult.disabled:
 			has_usable_ability = true
 	else:
@@ -314,7 +331,7 @@ func show_player_interface(god: Combatant):
 	# Панель заклинаний
 	if _scene._spell_panel:
 		_scene._spell_panel.show()
-		_scene._spells.update_spell_ui()
+		_spells.update_spell_ui()
 	
 	_scene._set_status("")
 
@@ -329,11 +346,11 @@ func refresh_texts_for_language() -> void:
 			if i < god.active_abilities.size() and god.active_abilities[i] != null and _scene.slots[i].visible:
 				var ability: AbilityResource = god.active_abilities[i]
 				set_ability_button_content(_scene.slots[i], ability)
-				_scene.slots[i].tooltip_text = _scene._info.get_ability_tooltip(ability, god)
+				_scene.slots[i].tooltip_text = _info.get_ability_tooltip(ability, god)
 				_scene.slots[i].rich_tooltip_text = _scene.slots[i].tooltip_text
 		if god.ultimate_ability and _scene.slot_ult.visible:
 			set_ability_button_content(_scene.slot_ult, god.ultimate_ability)
-			_scene.slot_ult.tooltip_text = _scene._info.get_ability_tooltip(god.ultimate_ability, god)
+			_scene.slot_ult.tooltip_text = _info.get_ability_tooltip(god.ultimate_ability, god)
 			_scene.slot_ult.rich_tooltip_text = _scene.slot_ult.tooltip_text
 	if _scene.tactical_button:
 		_set_action_button_icon(_scene.tactical_button, BattleScene.WAIT_ICON_PATH, Tr.t("Ждать"))
@@ -348,10 +365,10 @@ func refresh_texts_for_language() -> void:
 		if caption != null: caption.text = Tr.t("Фантазия")
 		var icon := _scene._spell_panel.find_child("FantasyIcon", true, false) as Control
 		if icon != null: icon.tooltip_text = Tr.t("Фантазия")
-		_scene._spells.update_spell_ui()
-	_scene._menus._apply_combat_log_collapsed_state()
+		_spells.update_spell_ui()
+	_menus._apply_combat_log_collapsed_state()
 	if _scene._pinned_hover_unit != null and is_instance_valid(_scene._pinned_hover_unit):
-		_scene._info.show_unit_info_panel(_scene._pinned_hover_unit)
+		_info.show_unit_info_panel(_scene._pinned_hover_unit)
 	if _banner_source != null and _scene._ability_banner != null and _scene._ability_banner.visible:
 		_scene._ability_banner.text = str(_banner_source.call("get_display_name"))
 
@@ -364,10 +381,10 @@ func refresh_ability_buttons_availability(god: Combatant) -> void:
 		if i < god.active_abilities.size() and god.active_abilities[i] != null:
 			var ability: AbilityResource = god.active_abilities[i]
 			if _scene.slots[i].is_visible_in_tree():
-				_scene.slots[i].disabled = not _scene._targeting.is_ability_usable(god, ability)
+				_scene.slots[i].disabled = not _targeting.is_ability_usable(god, ability)
 	if god.ultimate_ability and (god.active_abilities.is_empty() or god.ultimate_ability != god.active_abilities[0]):
 		if _scene.slot_ult.is_visible_in_tree():
-			_scene.slot_ult.disabled = not _scene._targeting.is_ability_usable(god, god.ultimate_ability)
+			_scene.slot_ult.disabled = not _targeting.is_ability_usable(god, god.ultimate_ability)
 
 func set_ability_button_content(button: Button, ability: AbilityResource) -> void:
 	if button.get_script() == null:
@@ -441,9 +458,9 @@ func update_marks_display():
 				mark_parent.remove_child(n)
 			n.queue_free()
 	_scene._mark_nodes.clear()
-	if _scene.marks == null:
+	if _marks == null:
 		return
-	for m in _scene.marks.position_marks:
+	for m in _marks.position_marks:
 		var team := str(m.get("team", ""))
 		var pos := int(m.get("position", -1))
 		if pos < 0 or pos > 3:
@@ -460,7 +477,7 @@ func update_marks_display():
 		var marked_team: Array = _state.heroes_team if team == "ally" else _state.enemies_team
 		if pos < marked_team.size():
 			marked_unit = marked_team[pos]
-		var marked_visual: Node2D = _scene._field.find_visual_for_unit(marked_unit, _scene.hero_visuals if team == "ally" else _scene.enemy_visuals)
+		var marked_visual: Node2D = _field.find_visual_for_unit(marked_unit, _scene.hero_visuals if team == "ally" else _scene.enemy_visuals)
 		var mark_x: float = marked_visual.global_position.x if marked_visual != null else anchor.global_position.x
 		var sprite := Sprite2D.new()
 		sprite.texture = icon_tex
@@ -573,17 +590,17 @@ func _make_turn_portrait(u: Combatant, is_active: bool) -> Control:
 	return col
 ## Наведение на портрет в полосе очереди — подсветить юнита на поле боя.
 func _on_turn_portrait_hovered(u: Combatant) -> void:
-	var vis = _scene._field.find_visual_for_unit(u, _scene.hero_visuals)
+	var vis = _field.find_visual_for_unit(u, _scene.hero_visuals)
 	if vis == null:
-		vis = _scene._field.find_visual_for_unit(u, _scene.enemy_visuals)
+		vis = _field.find_visual_for_unit(u, _scene.enemy_visuals)
 	if vis:
 		vis.set_hover(true)
 
 ## Уход курсора с портрета — снять подсветку с юнита на поле боя.
 func _on_turn_portrait_unhovered(u: Combatant) -> void:
-	var vis = _scene._field.find_visual_for_unit(u, _scene.hero_visuals)
+	var vis = _field.find_visual_for_unit(u, _scene.hero_visuals)
 	if vis == null:
-		vis = _scene._field.find_visual_for_unit(u, _scene.enemy_visuals)
+		vis = _field.find_visual_for_unit(u, _scene.enemy_visuals)
 	if vis:
 		vis.set_hover(false)
 

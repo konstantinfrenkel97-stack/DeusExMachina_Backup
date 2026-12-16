@@ -3,13 +3,24 @@ class_name BattleUnitInfo
 
 ## Информационная панель юнита при наведении, тултипы способностей, превью попадания по цели.
 ##
-## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
-## (типизированная ссылка: парсер Godot проверяет каждое обращение).
+## Выделено из battle_scene.gd. Другие модули боя — только через зависимости, объявленные
+## ниже явно; границы логики и экрана проверяет _test/module_dependencies_test.
 
 var _scene: BattleScene
 ## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
 var _state: BattleState:
 	get: return _scene.state
+
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _field: BattleField:
+	get: return _scene._field
+var _formation: BattleFormation:
+	get: return _scene.formation
+var _hud: BattleHud:
+	get: return _scene._hud
+var _targeting: BattleTargeting:
+	get: return _scene._targeting
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -173,7 +184,7 @@ func position_hover_info_panel() -> void:
 		left_block_width = maxf(left_block_width, _scene._ability_actions_row.size.x)
 	var panel_left := 16.0 + left_block_width + 20.0
 	# Ниже полосок здоровья и величия юнитов (величие — тонкая полоска сразу под здоровьем).
-	var panel_top := _scene._hud.get_bottom_controls_top() + 6.0
+	var panel_top := _hud.get_bottom_controls_top() + 6.0
 	var panel_right := viewport_size.x - 16.0
 	if _scene._spell_panel != null:
 		# 2 × 6 px — рамки обеих панелей выступают за свои границы (UiStyle.SKIN_PAD).
@@ -273,7 +284,7 @@ func _rebuild_hover_ability_buttons(unit: Combatant) -> void:
 		var ability := abilities[i]
 		var btn: Button = BattleScene.STAT_ICON_TOOLTIP_BUTTON_SCRIPT.new()
 		_apply_hover_ability_button_style(btn)
-		_scene._hud.set_ability_button_content(btn, ability)
+		_hud.set_ability_button_content(btn, ability)
 		if unit.is_enemy and i < BattleScene.ENEMY_ABILITY_ICON_PATHS.size():
 			var enemy_icon_path := str(BattleScene.ENEMY_ABILITY_ICON_PATHS[i])
 			if ResourceLoader.exists(enemy_icon_path):
@@ -388,7 +399,7 @@ func _update_ability_target_preview(hovered: Combatant) -> void:
 		return
 	if _scene.selected_ability.target_type == "Self" or _scene.selected_ability.target_type == "Position":
 		return
-	if not _scene._targeting.can_user_target_unit(_state.active_unit, hovered, _scene.selected_ability):
+	if not _targeting.can_user_target_unit(_state.active_unit, hovered, _scene.selected_ability):
 		return
 	var deals_damage: bool = _scene.selected_ability.damage_modifier > 0 and _scene.selected_ability.stance_effect_type != "filibuster_double_hit" and _scene.selected_ability.stance_effect_type != "bombardment_stance"
 	for target_value in _resolve_preview_targets(_scene.selected_ability, _state.active_unit, hovered):
@@ -398,9 +409,9 @@ func _update_ability_target_preview(hovered: Combatant) -> void:
 		var enemy_side: bool = target.is_enemy != _state.active_unit.is_enemy
 		if not deals_damage and not enemy_side:
 			continue
-		var vis = _scene._field.find_visual_for_unit(target, _scene.hero_visuals)
+		var vis = _field.find_visual_for_unit(target, _scene.hero_visuals)
 		if vis == null:
-			vis = _scene._field.find_visual_for_unit(target, _scene.enemy_visuals)
+			vis = _field.find_visual_for_unit(target, _scene.enemy_visuals)
 		if vis == null or not vis.has_method("show_target_preview"):
 			continue
 		var hit_chance: float = 1.0
@@ -423,7 +434,7 @@ func clear_ability_target_preview() -> void:
 ## случайных эффектов перенаправления (см. комментарий у _update_ability_target_preview).
 func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, defender: Combatant) -> Array:
 	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
-		return _scene._targeting.get_all_targets(ability, attacker)
+		return _formation.get_all_targets(ability, attacker)
 	var targets: Array = [defender]
 	if ability.extra_targets_count > 0:
 		var team = _state.enemies_team if defender.is_enemy else _state.heroes_team

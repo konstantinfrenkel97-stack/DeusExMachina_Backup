@@ -10,6 +10,23 @@ var _scene: BattleScene
 var _state: BattleState:
 	get: return _scene.state
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _effects: BattleEffects:
+	get: return _scene.effects
+var _events: BattleEvents:
+	get: return _scene.events
+var _locations: BattleLocations:
+	get: return _scene.locations
+var _marks: BattleMarks:
+	get: return _scene.marks
+var _outcome: BattleOutcome:
+	get: return _scene._outcome
+var _passives: BattlePassives:
+	get: return _scene._passives
+var _unit_events: BattleUnitEvents:
+	get: return _scene._unit_events
+
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
@@ -22,12 +39,12 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	# Леший «Ни шагу» / иммобилизация: цель с эффектом «rooted» не может двигаться
 	for _rs_eff in target.active_effects:
 		if _rs_eff.stat == "rooted":
-			_scene.events.add_log(Tr.t("🌿 %s опутан корнями и не может двигаться.") % target.unit_name)
+			_events.add_log(Tr.t("🌿 %s опутан корнями и не может двигаться.") % target.unit_name)
 			return
 	
 	# Кракен и его щупальца: невозможно сдвинуть.
 	if target.is_immovable():
-		_scene.events.add_log(Tr.t("🐙 %s невозможно сдвинуть.") % target.unit_name)
+		_events.add_log(Tr.t("🐙 %s невозможно сдвинуть.") % target.unit_name)
 		return
 
 	var new_idx = clampi(idx + distance, 0, members.size() - 1)
@@ -47,30 +64,30 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 				if _is_enemy_of_mover:
 					var calm_dmg = CombatCalculator.calculate_fixed_damage(enemy, target, 0.7)
 					if calm_dmg.is_hit and calm_dmg.final_damage > 0:
-						_scene._unit_events.deal_damage(target, calm_dmg.final_damage, calm_dmg.is_crit)
-						_scene.events.add_log(Tr.t("  → [Штиль] %s наносит %d урона за движение %s.") % [enemy.unit_name, calm_dmg.final_damage, target.unit_name])
+						_unit_events.deal_damage(target, calm_dmg.final_damage, calm_dmg.is_crit)
+						_events.add_log(Tr.t("  → [Штиль] %s наносит %d урона за движение %s.") % [enemy.unit_name, calm_dmg.final_damage, target.unit_name])
 						if target.current_hp <= 0:
-							_scene.events.add_log(Tr.t("  → %s повержен Штилем!") % target.unit_name)
-							_scene._unit_events.on_unit_killed(target)
+							_events.add_log(Tr.t("  → %s повержен Штилем!") % target.unit_name)
+							_unit_events.on_unit_killed(target)
 							compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
-							_scene._outcome.check_battle_end()
+							_outcome.check_battle_end()
 						break
-	_scene.marks.check_on_move(target)
+	_marks.check_on_move(target)
 	# Нага воин: пассивка — при перемещении +7 удачи на 2 хода
 	if target.special_effect_type == "naga_move_luck":
 		target.apply_stat_change("crit", 7)
 		target.active_effects.append(BattleEffect.make("crit", 7, 2, "naga_move_luck", &"passive.naga_warrior"))
-		_scene.events.add_log(Tr.t("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).") % target.unit_name)
+		_events.add_log(Tr.t("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).") % target.unit_name)
 	# Асура: сброс «Чёрной полосы» meta, если марка истекла (проверка активных марок streak)
 	var _asura_has_streak = false
-	for _as_m in _scene.marks.position_marks:
+	for _as_m in _marks.position_marks:
 		if _as_m.get("effect_type", "") == "asura_streak_debuff":
 			_asura_has_streak = true
 			break
 	if not _asura_has_streak and target.has_meta("asura_streak_active"):
 		target.remove_meta("asura_streak_active")
-	_scene._passives.apply_kappa_auras()
-	_scene.events.positions_changed.emit()
+	_passives.apply_kappa_auras()
+	_events.positions_changed.emit()
 	
 	# ═══ Хуки перемещения для юнитов Глубины ═══
 	_on_unit_moved(target)
@@ -78,11 +95,11 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	# ═══ Звёзды — Овен: при перемещении получает бафф каждой пройденной клетки (1 ход) ═══
 	if target.special_effect_type == "aries_path_buffs" and CombatManager.selected_location_id == "stars":
 		for _ar_pos in range(mini(idx, new_idx), maxi(idx, new_idx) + 1):
-			_scene.locations.apply_star_cell_buff(target, _ar_pos, 1)
-		_scene.events.add_log(Tr.t("🐏 [Овен] %s получает звёздные баффы пройденных клеток.") % target.unit_name)
+			_locations.apply_star_cell_buff(target, _ar_pos, 1)
+		_events.add_log(Tr.t("🐏 [Овен] %s получает звёздные баффы пройденных клеток.") % target.unit_name)
 
 	# ═══ Локация: Глубина — урон/лечение при смене позиции ═══
-	_scene.locations.location_depths_on_move(target)
+	_locations.location_depths_on_move(target)
 
 func get_living_team_members(team: Array) -> Array:
 	var members: Array = []
@@ -124,7 +141,7 @@ func _on_unit_moved(target: Combatant):
 	var _tr_team = _state.enemies_team if not target.is_enemy else _state.heroes_team
 	for _triton in _tr_team:
 		if _triton and _triton.current_hp > 0 and _triton.special_effect_type == "triton_enemy_move_armor":
-			_scene.effects.add_debuff(target, BattleEffect.make("armor", -10, 1, "triton_enemy_move_armor", &"passive.triton"))
+			_effects.add_debuff(target, BattleEffect.make("armor", -10, 1, "triton_enemy_move_armor", &"passive.triton"))
 			break
 	# Рассекающий волны: когда враг двигается — наносит ему 15% урона носителя
 	for _wc_u in _tr_team:
@@ -133,14 +150,14 @@ func _on_unit_moved(target: Combatant):
 			if _wc_dmg > 0 and target.current_hp > 0:
 				var _wc_hp_before = target.current_hp
 				target.take_damage(_wc_dmg)
-				_scene.events.add_log(Tr.t("🌊 [Рассекающий волны] %s получает %d урона за перемещение. HP: %d → %d") % [target.unit_name, _wc_dmg, _wc_hp_before, target.current_hp])
+				_events.add_log(Tr.t("🌊 [Рассекающий волны] %s получает %d урона за перемещение. HP: %d → %d") % [target.unit_name, _wc_dmg, _wc_hp_before, target.current_hp])
 				if target.current_hp <= 0:
-					_scene.events.add_log(Tr.t("  → %s повержен!") % target.unit_name)
+					_events.add_log(Tr.t("  → %s повержен!") % target.unit_name)
 					target.killed_by = _wc_u
-					_scene._unit_events.on_unit_killed(target)
+					_unit_events.on_unit_killed(target)
 					var _wc_team = _state.heroes_team if target.is_enemy == false else _state.enemies_team
 					compact_team(_wc_team)
-					_scene._passives.apply_kappa_auras()
+					_passives.apply_kappa_auras()
 			break
 
 ## Морская ведьма: «Водоворот» — разворот позиций противников (1↔4, 2↔3), считается 4 перемещениями для локации.
@@ -158,12 +175,42 @@ func swap_enemy_positions(caster: Combatant) -> Array[String]:
 	for u in reversed_members:
 		if u and u.current_hp > 0:
 			u.check_stance_interruption("move", u.position_index)
-			_scene.marks.check_on_move(u)
-	_scene._passives.apply_kappa_auras()
-	_scene.events.positions_changed.emit()
+			_marks.check_on_move(u)
+	_passives.apply_kappa_auras()
+	_events.positions_changed.emit()
 	for u in reversed_members:
 		if u and u.current_hp > 0:
 			_on_unit_moved(u)
-			_scene.locations.location_depths_on_move(u)
+			_locations.location_depths_on_move(u)
 	_scene.notify_units_changed()
 	return lines
+
+
+## Можно ли выбрать бойца целью способности (позиция; Чернобог «неснимаемый» для союзников).
+func can_target_unit(target: Combatant, ability: AbilityResource) -> bool:
+	# Чернобог: союзники не могут выбрать его целью (пассивка «uncurseable»).
+	# Белая маска снимает это ограничение.
+	if target.special_effect_type == "chernobog_uncurseable" and not target.is_enemy \
+			and not target.has_item_effect("chernobog_white_mask_allow_target"):
+		if ability.target_type == "Ally" or ability.target_type == "All_Allies" or ability.mark_target_team == "ally":
+			return false
+	return Combatant.can_be_targeted_at(target, ability)
+
+## Все допустимые живые цели способности; attacker == null — с точки зрения игрока.
+func get_all_targets(ability: AbilityResource, attacker: Combatant = null) -> Array:
+	var targets = []
+	var is_enemy_target = (ability.target_type == "Enemy" or ability.target_type == "All_Enemies")
+	var team: Array
+	if attacker != null:
+		# Команда определяется относительно атакующего
+		if is_enemy_target:
+			team = _state.heroes_team if attacker.is_enemy else _state.enemies_team
+		else:
+			team = _state.enemies_team if attacker.is_enemy else _state.heroes_team
+	else:
+		# Перспектива игрока (героя)
+		team = _state.enemies_team if is_enemy_target else _state.heroes_team
+	for u in team:
+		if u and u.current_hp > 0 and can_target_unit(u, ability):
+			targets.append(u)
+	return targets

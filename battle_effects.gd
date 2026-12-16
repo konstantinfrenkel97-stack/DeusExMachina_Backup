@@ -26,6 +26,21 @@ var _scene: BattleScene  # типизировано: парсер Godot пров
 var _state: BattleState:
 	get: return _scene.state
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _abilities: BattleAbilities:
+	get: return _scene._abilities
+var _events: BattleEvents:
+	get: return _scene.events
+var _formation: BattleFormation:
+	get: return _scene.formation
+var _outcome: BattleOutcome:
+	get: return _scene._outcome
+var _passives: BattlePassives:
+	get: return _scene._passives
+var _unit_events: BattleUnitEvents:
+	get: return _scene._unit_events
+
 
 func _init(scene: BattleScene) -> void:
 	_scene = scene
@@ -73,7 +88,7 @@ func check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 			if log_lines != null:
 				log_lines.append(_pg_line)
 			else:
-				_scene.events.add_log(_pg_line)
+				_events.add_log(_pg_line)
 			break
 
 
@@ -98,7 +113,7 @@ func debuff_blocked(target: Combatant) -> String:
 func add_debuff(target: Combatant, effect: BattleEffect) -> bool:
 	var blocked := debuff_blocked(target)
 	if blocked != "":
-		_scene.events.add_log("  " + blocked)
+		_events.add_log("  " + blocked)
 		return false
 	if effect.stat != "periodic_damage":
 		target.apply_stat_change(effect.stat, effect.value)
@@ -113,9 +128,9 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 	# Продление длительности пассивками (Один/Нага монах — баффы; Кикимора/Самди — дебаффы) —
 	# см. _compute_effect_duration, единая точка входа для всей этой логики.
 	if effect.contains("debuff"):
-		duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
+		duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 	elif effect.contains("buff"):
-		duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
+		duration = _abilities.compute_effect_duration(attacker, target, duration, false)
 
 	# Иммунитет к дебаффам (Сфинкс, Чёрная маска Чернобога, стойка Дану) — см. debuff_blocked().
 	if effect.contains("debuff") or effect in ["stun", "periodic_damage", "dispel_buffs", "medusa_curse_initiative"]:
@@ -130,7 +145,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if mover.is_large and not attacker.is_large:
 			return Tr.t("%s — слишком велик, чтобы его сдвинуть!") % mover.unit_name
 		var old_pos = mover.position_index
-		_scene.formation.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
+		_formation.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
 		return Tr.t("%s продвигается вперёд: линия %d → %d.") % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 	elif effect.ends_with("push_back"):
 		var mover = attacker if effect.begins_with("self_") else target
@@ -139,7 +154,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if mover.is_large and not attacker.is_large:
 			return Tr.t("%s — слишком велик, чтобы его сдвинуть!") % mover.unit_name
 		var old_pos = mover.position_index
-		_scene.formation.apply_shift_effect(mover, val, _state.is_player_hero(mover))
+		_formation.apply_shift_effect(mover, val, _state.is_player_hero(mover))
 		return Tr.t("%s отталкивается назад: линия %d → %d.") % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
 	elif effect.ends_with("pull_forward"):
@@ -149,11 +164,11 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		if mover.is_large and not attacker.is_large:
 			return Tr.t("%s — слишком велик, чтобы его сдвинуть!") % mover.unit_name
 		var old_pos = mover.position_index
-		_scene.formation.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
+		_formation.apply_shift_effect(mover, -val, _state.is_player_hero(mover))
 		return Tr.t("%s притягивается вперёд: линия %d → %d.") % [mover.unit_name, old_pos + 1, mover.position_index + 1]
 
 	elif effect == "periodic_damage":
-		var pd_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
+		var pd_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 		var pd_val = int(round(val * (1.0 + attacker.get_periodic_damage_bonus_percent() / 100.0)))
 		var dot_effect = BattleEffect.make("periodic_damage", pd_val, pd_duration).with_source(ability.id)
 		target.active_effects.append(dot_effect)
@@ -163,15 +178,15 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 
 	elif effect == "target_root":
 		# Леший «Ни шагу»: цель не может передвигаться N ходов
-		var root_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
+		var root_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 		target.active_effects.append(BattleEffect.make("rooted", val, root_duration).with_id("rooted").with_source(ability.id))
 		return Tr.t("%s опутан корнями и не может передвигаться %d ход(ов).") % [target.unit_name, root_duration]
 
 	elif effect == "stun":
-		var stun_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
+		var stun_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 		if not target.apply_stun(stun_duration, ability.id):
 			return target.stun_resisted_text()
-		_scene._passives.notify_stun_applied(target)
+		_passives.notify_stun_applied(target)
 		return Tr.t("%s оглушён на %d ход(ов).") % [target.unit_name, stun_duration]
 
 	elif effect == "crit_stun":
@@ -179,10 +194,10 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 			return ""
 		if target.special_effect_type == "sphinx_debuff_immune" or target.has_item_effect("chernobog_debuff_immune"):
 			return Tr.t("%s: иммунен к дебаффам.") % target.unit_name
-		var cs_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
+		var cs_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 		if not target.apply_stun(cs_duration, ability.id):
 			return target.stun_resisted_text()
-		_scene._passives.notify_stun_applied(target)
+		_passives.notify_stun_applied(target)
 		return Tr.t("%s оглушён критическим ударом на %d ход(ов).") % [target.unit_name, cs_duration]
 
 	elif effect == "self_damage_hp_percent":
@@ -214,23 +229,23 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		dispel_effects(target, "all")
 		return Tr.t("С %s сняты все эффекты.") % target.unit_name
 	elif effect == "regeneration":
-		var regen_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
+		var regen_duration = _abilities.compute_effect_duration(attacker, target, duration, false)
 		target.active_effects.append(BattleEffect.make("regeneration", val, regen_duration).with_source(ability.id))
 		return Tr.t("%s получает регенерацию (%d HP) на %d ход(ов).") % [target.unit_name, val, regen_duration]
 	elif effect == "self_fog_accuracy":
 		if _state.is_fog_round:
-			var fog_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
+			var fog_duration = _abilities.compute_effect_duration(attacker, target, duration, false)
 			target.apply_stat_change("accuracy", val)
 			target.active_effects.append(BattleEffect.make("accuracy", val, fog_duration).with_id("self_fog_accuracy").with_source(ability.id))
 			return Tr.t("%s: +%d точности (туманный раунд).") % [target.unit_name, val]
 		return Tr.t("%s: тумана нет, бонус точности не применяется.") % target.unit_name
 	elif effect == "self_provocation_mark":
-		var prov_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
+		var prov_duration = _abilities.compute_effect_duration(attacker, target, duration, false)
 		target.active_effects.append(BattleEffect.make("provocation_mark", 1, prov_duration).with_id("provocation_mark").with_source(ability.id))
 		return Tr.t("%s получает метку провокации на %d ход(ов).") % [target.unit_name, prov_duration]
 	elif effect == "self_thor_hammer_of_lightning":
 		remove_effect_id(target, "thor_hammer_of_lightning")
-		var hol_mark_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
+		var hol_mark_duration = _abilities.compute_effect_duration(attacker, target, duration, false)
 		# Мьёльнир: эффект ульты длится ещё на 1 ход дольше.
 		if attacker.has_item_effect("thor_mjolnir_extend_ult"):
 			hol_mark_duration += 1
@@ -239,7 +254,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 
 	elif effect == "self_thor_fight_me_heal":
 		remove_effect_id(target, "thor_fight_me_heal")
-		var fmh_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
+		var fmh_duration = _abilities.compute_effect_duration(attacker, target, duration, false)
 		target.active_effects.append(BattleEffect.make("trigger_marker", 0, fmh_duration).with_id("thor_fight_me_heal").with_source(ability.id))
 		return Tr.t("%s будет восстанавливать 7%% здоровья при атаках по нему.") % target.unit_name
 
@@ -250,10 +265,10 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 			return Tr.t("%s: иммунен к дебаффам.") % target.unit_name
 		if randi() % 100 >= val:
 			return Tr.t("%s: оглушение не сработало (шанс %d%%).") % [target.unit_name, val]
-		var sc_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
+		var sc_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 		if not target.apply_stun(sc_duration, ability.id):
 			return target.stun_resisted_text()
-		_scene._passives.notify_stun_applied(target)
+		_passives.notify_stun_applied(target)
 		return Tr.t("%s оглушён на %d ход(ов).") % [target.unit_name, sc_duration]
 
 	elif effect == "target_lose_majesty":
@@ -304,7 +319,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 				total_init_debuff += e.value
 		if total_init_debuff <= -5 and not target.is_stunned:
 			if target.apply_stun(1, &"medusa.cursed_gaze"):
-				_scene._passives.notify_stun_applied(target)
+				_passives.notify_stun_applied(target)
 				curse_note += Tr.t(" Суммарный дебафф инициативы достиг -5 → %s оглушён!") % target.unit_name
 			else:
 				curse_note += " " + target.stun_resisted_text()
@@ -454,7 +469,7 @@ func apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int)
 	for _t_u in team:
 		if _t_u != null and _t_u.current_hp > 0 and _t_u.special_effect_type == "tormentor_dot_regen":
 			_t_u.active_effects.append(BattleEffect.make("regeneration", dot_value, dot_duration, "tormentor_regen", &"passive.tormentor"))
-			_scene.events.add_log(Tr.t("⛓ [Мучитель] %s получает регенерацию %d%% на %d ход(ов) за наложение DoT союзником.") % [_t_u.unit_name, dot_value, dot_duration])
+			_events.add_log(Tr.t("⛓ [Мучитель] %s получает регенерацию %d%% на %d ход(ов) за наложение DoT союзником.") % [_t_u.unit_name, dot_value, dot_duration])
 	return
 
 ## Чернобог «Надежды нет» / Дьявол «Оставь надежду»: если у цели в команде противников
@@ -471,27 +486,27 @@ func block_buff_for_hopeless_stance(target: Combatant) -> bool:
 			if u.active_stance.stance_effect_type == "chernobog_no_hope":
 				var d = CombatCalculator.calculate_fixed_damage(u, target, 0.8)
 				if d.is_hit:
-					_scene._unit_events.deal_damage(target, d.final_damage, d.is_crit)
-					_scene.events.add_log(Tr.t("  → [Надежды нет] %s не может получить бафф! Получает %d урона.") % [target.unit_name, d.final_damage])
+					_unit_events.deal_damage(target, d.final_damage, d.is_crit)
+					_events.add_log(Tr.t("  → [Надежды нет] %s не может получить бафф! Получает %d урона.") % [target.unit_name, d.final_damage])
 					if target.current_hp <= 0:
-						_scene.events.add_log(Tr.t("  → %s повержен эффектом «Надежды нет»!") % target.unit_name)
-						_scene._unit_events.on_unit_killed(target)
-						_scene.formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
-						_scene._outcome.check_battle_end()
+						_events.add_log(Tr.t("  → %s повержен эффектом «Надежды нет»!") % target.unit_name)
+						_unit_events.on_unit_killed(target)
+						_formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
+						_outcome.check_battle_end()
 				else:
-					_scene.events.add_log(Tr.t("  → [Надежды нет] %s не может получить бафф (промах).") % target.unit_name)
+					_events.add_log(Tr.t("  → [Надежды нет] %s не может получить бафф (промах).") % target.unit_name)
 				return true
 			elif u.active_stance.stance_effect_type == "devil_abandon_hope":
 				var dd = CombatCalculator.calculate_fixed_damage(u, target, 0.15)
 				if dd.is_hit:
-					_scene._unit_events.deal_damage(target, dd.final_damage, dd.is_crit)
+					_unit_events.deal_damage(target, dd.final_damage, dd.is_crit)
 				target.modify_majesty(-10)
-				_scene.events.add_log(Tr.t("  → [Оставь надежду] %s не может получить бафф! Получает %d урона, -10 величия.") % [target.unit_name, dd.final_damage])
+				_events.add_log(Tr.t("  → [Оставь надежду] %s не может получить бафф! Получает %d урона, -10 величия.") % [target.unit_name, dd.final_damage])
 				if target.current_hp <= 0:
-					_scene.events.add_log(Tr.t("  → %s повержен эффектом «Оставь надежду»!") % target.unit_name)
-					_scene._unit_events.on_unit_killed(target)
-					_scene.formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
-					_scene._outcome.check_battle_end()
+					_events.add_log(Tr.t("  → %s повержен эффектом «Оставь надежду»!") % target.unit_name)
+					_unit_events.on_unit_killed(target)
+					_formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
+					_outcome.check_battle_end()
 				return true
 	return false
 

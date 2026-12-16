@@ -41,7 +41,7 @@ func _run():
 	var scn: BattleScene = get_tree().current_scene
 	for k in 10: await get_tree().process_frame
 	for u in scn.state.heroes_team: if u: u.max_hp = 100000; u.current_hp = 100000
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	scn.events.log_line.connect(func(t: String):
 		if t.begins_with("Ход врага"):
 			enemy_turns += 1)
@@ -73,7 +73,7 @@ func _run():
 			var resumed := false
 			while Time.get_ticks_msec() - tr < 8000:
 				await get_tree().process_frame
-				if enemy_turns > before or scn.waiting_for_player: resumed = true; break
+				if enemy_turns > before or scn.state.waiting_for_player: resumed = true; break
 			if not resumed: _f("после закрытия подсказки бой не пошёл дальше")
 	print("ходов врага: %d, кадров на паузе: %d, мин. Engine.time_scale: %.2f" % [enemy_turns, paused_frames, min_scale])
 	if enemy_turns < 4: _f("слишком мало ходов врага")
@@ -92,5 +92,5 @@ func _run():
 func _skip_when_allowed(scn: BattleScene) -> void:
 	while is_instance_valid(scn) and scn._is_battle_paused():
 		await get_tree().process_frame
-	if is_instance_valid(scn) and scn.waiting_for_player:
+	if is_instance_valid(scn) and scn.state.waiting_for_player:
 		scn._turns.on_skip_turn_pressed()

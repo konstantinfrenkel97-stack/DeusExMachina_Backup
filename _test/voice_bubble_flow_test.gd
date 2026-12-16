@@ -49,7 +49,7 @@ func _run():
 			pending.erase(p)
 			await _check(scn, p[0], p[1])
 		if checked.values().all(func(v): return v >= 2): break
-		if scn._is_battle_paused() or not scn.waiting_for_player or scn.state.active_unit == null: continue
+		if scn._is_battle_paused() or not scn.state.waiting_for_player or scn.state.active_unit == null: continue
 		var u = scn.state.active_unit
 		if not scn.state.is_player_hero(u): continue
 		var k: int = press.get(u.unit_name, 0); press[u.unit_name] = k + 1

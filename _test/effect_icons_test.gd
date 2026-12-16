@@ -43,7 +43,7 @@ func _run():
 		for ab in u.active_abilities: if ab != null and ab.is_stance: abs.append(ab)
 		for ab in abs:
 			var tgt = u if ab.target_type == "Self" or ab.target_type == "All_Allies" or ab.target_type == "Ally" else enemy
-			scn._voice_line_busy_until_msec = 1 << 40
+			scn._abilities.voice_line_busy_until_msec = 1 << 40
 			scn._abilities.use_ability(u, tgt, ab)
 			for k in 3: await get_tree().process_frame
 			if enemy.current_hp <= 0: enemy.current_hp = enemy.max_hp

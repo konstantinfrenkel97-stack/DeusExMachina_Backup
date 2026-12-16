@@ -154,7 +154,7 @@ func take_turn(scene) -> void:
 
 
 func _turn_open(scene, hero: Combatant) -> bool:
-	return scene.state.battle_running and scene.waiting_for_player and scene.state.active_unit == hero
+	return scene.state.battle_running and scene.state.waiting_for_player and scene.state.active_unit == hero
 
 
 func _context(scene, hero: Combatant) -> Dictionary:

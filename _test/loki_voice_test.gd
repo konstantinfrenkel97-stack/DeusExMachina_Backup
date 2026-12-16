@@ -78,8 +78,8 @@ func _run():
 			var target: Combatant = null
 			for e in scn.state.enemies_team: if e != null and e.current_hp > 0: target = e; break
 			if not REALISTIC:
-				scn._voice_line_busy_until_msec = 0
-				scn._voice_line_first_cast_seen.clear()
+				scn._abilities.voice_line_busy_until_msec = 0
+				scn._abilities.voice_line_first_cast_seen.clear()
 			scn.state.active_unit = loki
 			if ab.is_stance:
 				loki.enter_stance(ab) if loki.has_method("enter_stance") else null

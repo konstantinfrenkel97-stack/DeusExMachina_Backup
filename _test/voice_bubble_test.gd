@@ -42,7 +42,7 @@ func _run():
 		for ab in u.active_abilities: if ab != null and not ab.voice_lines.is_empty(): abilities.append(ab)
 		if u.ultimate_ability != null and not u.ultimate_ability.voice_lines.is_empty(): abilities.append(u.ultimate_ability)
 		for ab in abilities:
-			scn._voice_line_busy_until_msec = 0
+			scn._abilities.voice_line_busy_until_msec = 0
 			scn._abilities.maybe_play_ability_voice_line(u, ab)
 			for k in 4: await get_tree().process_frame
 			var b = vis._voice_bubble
@@ -71,7 +71,7 @@ func _run():
 			if ab.stance_effect_type != "thunder_wrath" and ab.stance_effect_type != "loki_ragnarok": continue
 			var vis = scn._field.find_visual_for_unit(u, scn.hero_visuals)
 			for e in scn.state.enemies_team: if e != null: e.current_hp = e.max_hp
-			scn._voice_line_busy_until_msec = 0
+			scn._abilities.voice_line_busy_until_msec = 0
 			if vis._voice_bubble: vis._voice_bubble.visible = false
 			u.enter_stance(ab)
 			if ab.stance_effect_type == "thunder_wrath": scn._passives.trigger_thunder_wrath(u)

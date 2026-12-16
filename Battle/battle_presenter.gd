@@ -6,6 +6,19 @@ class_name BattlePresenter
 
 var _scene: BattleScene
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _field: BattleField:
+	get: return _scene._field
+var _hud: BattleHud:
+	get: return _scene._hud
+var _info: BattleUnitInfo:
+	get: return _scene._info
+var _spells: BattleSpells:
+	get: return _scene._spells
+var _targeting: BattleTargeting:
+	get: return _scene._targeting
+
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
@@ -14,24 +27,25 @@ func _init(owner_scene: BattleScene) -> void:
 ## бот баланса подменяет модули своими подклассами уже после _init сцены.
 func connect_to(events: BattleEvents) -> void:
 	events.log_line.connect(_scene._log_combat)
-	events.visuals_changed.connect(func(): _scene._field.update_all_visuals())
-	events.positions_changed.connect(func(): _scene._field.sync_visual_positions())
+	events.visuals_changed.connect(func(): _field.update_all_visuals())
+	events.positions_changed.connect(func(): _field.sync_visual_positions())
 	events.unit_damaged.connect(_flash_damaged_unit)
 	events.marks_changed.connect(_queue_marks_refresh)
-	events.turn_order_changed.connect(func(): _scene._hud.update_turn_order_display())
-	events.active_highlight_changed.connect(func(): _scene._field.update_active_highlight())
-	events.ability_banner.connect(func(source: Resource): _scene._hud.show_ability_banner(source))
-	events.attack_missed.connect(func(target: Combatant): _scene._field.show_miss_popup(target))
+	events.turn_order_changed.connect(func(): _hud.update_turn_order_display())
+	events.active_highlight_changed.connect(func(): _field.update_active_highlight())
+	events.ability_banner.connect(func(source: Resource): _hud.show_ability_banner(source))
+	events.attack_missed.connect(func(target: Combatant): _field.show_miss_popup(target))
 	events.attack_effects.connect(_play_attack_effects)
 	events.attack_sfx.connect(_play_attack_sfx)
 	events.attack_flash.connect(_show_attack_flash)
-	events.unit_visual_removed.connect(func(unit: Combatant): _scene._field.remove_visual_for_unit(unit))
-	events.unit_visual_needed.connect(func(unit: Combatant): _scene._field.ensure_visual_for_unit(unit))
-	events.background_changed.connect(func(texture_path: String): _scene._hud.swap_background(texture_path))
+	events.unit_visual_removed.connect(func(unit: Combatant): _field.remove_visual_for_unit(unit))
+	events.unit_visual_needed.connect(func(unit: Combatant): _field.ensure_visual_for_unit(unit))
+	events.background_changed.connect(func(texture_path: String): _hud.swap_background(texture_path))
 	events.unit_spawned.connect(_on_unit_spawned)
 	events.status_text.connect(_scene._set_status)
-	events.player_turn_started.connect(func(unit: Combatant): _scene._hud.show_player_interface(unit))
-	events.unit_info_cleared.connect(func(): _scene._info.clear_pinned_unit_info())
+	events.fantasy_changed.connect(func(): _spells.update_spell_ui())
+	events.player_turn_started.connect(func(unit: Combatant): _hud.show_player_interface(unit))
+	events.unit_info_cleared.connect(func(): _info.clear_pinned_unit_info())
 	events.targeting_cleared.connect(_on_targeting_cleared)
 
 ## Иконки марок перерисовываются один раз в конце кадра, сколько бы изменений марок
@@ -48,24 +62,24 @@ func _queue_marks_refresh() -> void:
 func _flush_marks_refresh() -> void:
 	_marks_refresh_queued = false
 	if is_instance_valid(_scene) and _scene.is_inside_tree():
-		_scene._hud.update_marks_display()
+		_hud.update_marks_display()
 
 func _on_unit_spawned(unit: Combatant, position_node: String, is_hero_side: bool, index: int) -> void:
 	if not _scene.has_node(position_node):
 		push_error("Узел не найден: " + position_node)
 		return
-	_scene._field.create_visual(unit, position_node, _scene.hero_visuals if is_hero_side else _scene.enemy_visuals, index)
+	_field.create_visual(unit, position_node, _scene.hero_visuals if is_hero_side else _scene.enemy_visuals, index)
 
 func _flash_damaged_unit(unit: Combatant) -> void:
-	var vis = _scene._field.find_visual_for_unit(unit, _scene.hero_visuals)
+	var vis = _field.find_visual_for_unit(unit, _scene.hero_visuals)
 	if vis == null:
-		vis = _scene._field.find_visual_for_unit(unit, _scene.enemy_visuals)
+		vis = _field.find_visual_for_unit(unit, _scene.enemy_visuals)
 	if vis != null:
 		vis.flash_damage()
 
 func _on_targeting_cleared() -> void:
-	_scene._targeting.update_target_highlights()
-	_scene._info.clear_ability_target_preview()
+	_targeting.update_target_highlights()
+	_info.clear_ability_target_preview()
 	if _scene._spell_panel:
 		_scene._spell_panel.hide()
 
@@ -117,9 +131,9 @@ func _play_attack_sfx(ability: AbilityResource) -> void:
 func _show_attack_flash(ability: AbilityResource, target: Combatant) -> void:
 	if ability == null or ability.attack_effect_texture == null or target == null:
 		return
-	var visual = _scene._field.find_visual_for_unit(target, _scene.hero_visuals)
+	var visual = _field.find_visual_for_unit(target, _scene.hero_visuals)
 	if visual == null:
-		visual = _scene._field.find_visual_for_unit(target, _scene.enemy_visuals)
+		visual = _field.find_visual_for_unit(target, _scene.enemy_visuals)
 	if visual == null or not visual.has_method("show_attack_effect_flash"):
 		return
 	visual.show_attack_effect_flash(ability.attack_effect_texture, ability.attack_effect_scale)

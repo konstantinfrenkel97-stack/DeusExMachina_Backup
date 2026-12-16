@@ -34,7 +34,7 @@ func _run():
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
 	t0 = Time.get_ticks_msec()
-	while not (scn.waiting_for_player and scn.state.active_unit != null and scn._is_player_hero(scn.state.active_unit)) and Time.get_ticks_msec() - t0 < 30000:
+	while not (scn.state.waiting_for_player and scn.state.active_unit != null and scn._is_player_hero(scn.state.active_unit)) and Time.get_ticks_msec() - t0 < 30000:
 		await get_tree().process_frame
 	for k in 20: await get_tree().process_frame
 	print("ACTIVE ", scn.state.active_unit.unit_name)

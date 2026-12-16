@@ -3,13 +3,18 @@ class_name BattleOutcome
 
 ## Конец боя: проверка победы/поражения, синхронизация HP/величия с кампанией, забвение, возврат в миссию.
 ##
-## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
-## (типизированная ссылка: парсер Godot проверяет каждое обращение).
+## Выделено из battle_scene.gd. Другие модули боя — только через зависимости, объявленные
+## ниже явно; границы логики и экрана проверяет _test/module_dependencies_test.
 
 var _scene: BattleScene
 ## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
 var _state: BattleState:
 	get: return _scene.state
+
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _events: BattleEvents:
+	get: return _scene.events
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -30,27 +35,27 @@ func check_battle_end() -> bool:
 			
 	if not heroes_alive:
 		_state.battle_running = false
-		_scene.waiting_for_player = false
+		_state.waiting_for_player = false
 		_state.active_unit = null
-		_scene.events.active_highlight_changed.emit()
+		_events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
-			_scene.events.status_text.emit(Tr.t("Поражение! Миссия провалена. Возврат в главное меню..."))
+			_events.status_text.emit(Tr.t("Поражение! Миссия провалена. Возврат в главное меню..."))
 		else:
-			_scene.events.status_text.emit(Tr.t("Поражение! Все герои мертвы. Возврат в главное меню..."))
-		_scene.events.add_log(Tr.t("Поражение: все герои мертвы."))
+			_events.status_text.emit(Tr.t("Поражение! Все герои мертвы. Возврат в главное меню..."))
+		_events.add_log(Tr.t("Поражение: все герои мертвы."))
 		end_battle(false)
 		return true
 
 	if not enemies_alive:
 		_state.battle_running = false
-		_scene.waiting_for_player = false
+		_state.waiting_for_player = false
 		_state.active_unit = null
-		_scene.events.active_highlight_changed.emit()
+		_events.active_highlight_changed.emit()
 		if CombatManager.is_mission_battle:
-			_scene.events.status_text.emit(Tr.t("Победа! Все враги повержены. Переход к следующей сцене миссии..."))
+			_events.status_text.emit(Tr.t("Победа! Все враги повержены. Переход к следующей сцене миссии..."))
 		else:
-			_scene.events.status_text.emit(Tr.t("Победа! Все враги повержены. Возврат в главное меню..."))
-		_scene.events.add_log(Tr.t("Победа: все враги повержены."))
+			_events.status_text.emit(Tr.t("Победа! Все враги повержены. Возврат в главное меню..."))
+		_events.add_log(Tr.t("Победа: все враги повержены."))
 		end_battle(true)
 		return true
 		
@@ -204,7 +209,7 @@ func _apply_death_fading() -> void:
 			CombatManager.mission_dead_heroes.append(hero_path)
 		# Расходуемые артефакты сгорают сразу при смерти владельца в миссии.
 		for item_name in CampaignState.consume_single_mission_items(hero_path):
-			_scene.events.add_log(Tr.t("%s: «%s» сгорает вместе с гибелью владельца.") % [hero.unit_name, item_name])
+			_events.add_log(Tr.t("%s: «%s» сгорает вместе с гибелью владельца.") % [hero.unit_name, item_name])
 		if not is_dead:
 			CampaignState.gods.set_god_current_hp(hero_path, CampaignState.gods.get_god_max_hp(hero_path))
 		print("[Смерть] %s → забвение %.1f%s" % [

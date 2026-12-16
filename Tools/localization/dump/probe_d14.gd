@@ -32,7 +32,7 @@ func _run():
 		await get_tree().process_frame
 	for k in 10: await get_tree().process_frame
 	var scn = get_tree().current_scene
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	var by := {}
 	for u in scn.state.enemies_team + scn.state.heroes_team: if u: by[u.unit_name] = u
 	for u in by.values(): u.max_hp = 2000; u.current_hp = 1800; u.accuracy_modifier += 300

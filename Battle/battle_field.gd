@@ -4,13 +4,22 @@ class_name BattleField
 ## Поле боя на экране: спрайты юнитов, их места на позициях, подсветка, всплывающие
 ## «промах». Порядок юнитов и перемещения — логика, они в BattleFormation (код-ревью п.4).
 ##
-## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
-## (типизированная ссылка: парсер Godot проверяет каждое обращение).
+## Выделено из battle_scene.gd. Другие модули боя — только через зависимости, объявленные
+## ниже явно; границы логики и экрана проверяет _test/module_dependencies_test.
 
 var _scene: BattleScene
 ## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
 var _state: BattleState:
 	get: return _scene.state
+
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _hud: BattleHud:
+	get: return _scene._hud
+var _info: BattleUnitInfo:
+	get: return _scene._info
+var _targeting: BattleTargeting:
+	get: return _scene._targeting
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -19,9 +28,9 @@ func create_visual(combatant: Combatant, path: String, visuals_array: Array, ind
 	var vis = BattleScene.COMBATANT_VISUAL.instantiate()
 	_scene.get_node(path).add_child(vis)
 	vis.setup(combatant)
-	vis.unit_clicked.connect(_scene._targeting.on_unit_selected)
-	vis.unit_hovered.connect(_scene._info.on_unit_hovered)
-	vis.unit_unhovered.connect(_scene._info.on_unit_unhovered)
+	vis.unit_clicked.connect(_targeting.on_unit_selected)
+	vis.unit_hovered.connect(_info.on_unit_hovered)
+	vis.unit_unhovered.connect(_info.on_unit_unhovered)
 	visuals_array[index] = vis
 
 ## Пассивные ауры пересчитывает логика до события (BattleScene.notify_units_changed).
@@ -33,15 +42,15 @@ func update_all_visuals():
 		if v:
 			v.update_visuals()
 	sync_status_bar_positions()
-	_scene._hud.update_marks_display()
+	_hud.update_marks_display()
 	# Доступность способностей зависит от текущей позиции/величия — обновляем
 	# кнопки активного бога при любом изменении (движение заклинанием и т.п.).
-	if _scene.waiting_for_player and _state.active_unit != null:
-		_scene._hud.refresh_ability_buttons_availability(_state.active_unit)
+	if _state.waiting_for_player and _state.active_unit != null:
+		_hud.refresh_ability_buttons_availability(_state.active_unit)
 
 ## Подсветка HP-бара юнита, чей сейчас ход (снимает подсветку с остальных).
 func sync_status_bar_positions() -> void:
-	var bar_top: float = _scene._hud.get_bottom_status_top()
+	var bar_top: float = _hud.get_bottom_status_top()
 	for v in _scene.hero_visuals + _scene.enemy_visuals:
 		if v and v.has_method("set_status_bars_global_top"):
 			v.set_status_bars_global_top(bar_top)
@@ -51,7 +60,7 @@ func update_active_highlight():
 		if v:
 			v.set_active(v.data != null and v.data == _state.active_unit)
 	# Обновляем полосу очереди ходов (текущий ходящий подсвечивается).
-	_scene._hud.update_turn_order_display()
+	_hud.update_turn_order_display()
 
 func sync_visual_positions():
 	# Крупный юнит (is_large) присутствует и в team[i], и в team[i+1].

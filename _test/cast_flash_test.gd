@@ -27,7 +27,7 @@ func _run():
 	var scn = get_tree().current_scene
 	for k in 60: await get_tree().process_frame
 	scn.state.battle_running = false
-	scn._voice_line_busy_until_msec = 1 << 40
+	scn._abilities.voice_line_busy_until_msec = 1 << 40
 	scn.events.attack_effects.connect(_on_fx)
 	var by_name := {}
 	for u in scn.state.heroes_team: if u: by_name[u.unit_name] = u

@@ -4,6 +4,19 @@ class_name DungeonMarkerHandlers
 ## Обработчики маркеров способностей — Враги Подземелья (Enemies/Dungeon, Nemesis/Dungeon): Ад, Туннели, Хельхейм.
 ## Фазы и правила — в Battle/ability_marker_handlers.gd.
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _effects: BattleEffects:
+	get: return _scene.effects
+var _formation: BattleFormation:
+	get: return _scene.formation
+var _marks: BattleMarks:
+	get: return _scene.marks
+var _passives: BattlePassives:
+	get: return _scene._passives
+var _unit_events: BattleUnitEvents:
+	get: return _scene._unit_events
+
 func register(phases: Dictionary) -> void:
 	add(phases, &"damage_bonus", {
 		"succubus_whip": _dmg_succubus_whip,
@@ -63,13 +76,13 @@ func _soul_hear_cry(ctx: AbilityContext) -> void:
 func _tormentor_trident(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("armor", -10, 2, "tormentor_trident", &"tormentor.trident"))
+	_effects.add_debuff(ctx.target, BattleEffect.make("armor", -10, 2, "tormentor_trident", &"tormentor.trident"))
 	var _trt_dot = int(ctx.attacker.damage * 0.3)
 	if _trt_dot > 0:
-		_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _trt_dot, 2, "", &"tormentor.trident"))
-		_scene.effects.apply_tormentor_regen(ctx.attacker, _trt_dot, 2)
+		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _trt_dot, 2, "", &"tormentor.trident"))
+		_effects.apply_tormentor_regen(ctx.attacker, _trt_dot, 2)
 	if not ctx.target.is_large:
-		_scene.formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
+		_formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
 	ctx.log_lines.append(Tr.t("  → [Зазубренный трезубец] %s: -10 брони (2), DoT (%d) (2), вперёд 1.") % [ctx.target.unit_name, _trt_dot])
 
 # Мучитель: «Лязг цепей» — DoT 0.1 4 хода, обе цели вперёд 1
@@ -77,12 +90,12 @@ func _tormentor_chains(ctx: AbilityContext) -> void:
 	var _ch_dot = int(ctx.attacker.damage * 0.1)
 	if _ch_dot > 0:
 		if ctx.attack_landed and ctx.target.current_hp > 0:
-			_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ch_dot, 4, "", &"tormentor.chains"))
-			_scene.effects.apply_tormentor_regen(ctx.attacker, _ch_dot, 4)
+			_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ch_dot, 4, "", &"tormentor.chains"))
+			_effects.apply_tormentor_regen(ctx.attacker, _ch_dot, 4)
 		# Подтягивание — эффект атаки: только цель этой итерации и только при попадании
 		# (раньше двигались все цели способности на каждой итерации, в т.ч. при промахе).
 		if ctx.attack_landed and ctx.target.current_hp > 0 and not ctx.target.is_large:
-			_scene.formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
+			_formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
 	ctx.log_lines.append(Tr.t("  → [Лязг цепей] DoT (%d) на 4 хода, цели вперёд 1.") % _ch_dot)
 
 # Мучитель: «Симфония боли» — союзники +3 атаки и +3 удачи за каждый дебафф на врагах
@@ -114,8 +127,8 @@ func _tormentor_symphony(ctx: AbilityContext) -> void:
 func _succubus_kiss(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("evasion", -15, 4, "succubus_kiss", &"succubus.kiss"))
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("damage", -15, 4, "succubus_kiss", &"succubus.kiss"))
+	_effects.add_debuff(ctx.target, BattleEffect.make("evasion", -15, 4, "succubus_kiss", &"succubus.kiss"))
+	_effects.add_debuff(ctx.target, BattleEffect.make("damage", -15, 4, "succubus_kiss", &"succubus.kiss"))
 	ctx.log_lines.append(Tr.t("  → [Пылающий поцелуй] %s: -15 уклонения, -15 атаки на 4 хода.") % ctx.target.unit_name)
 
 # Суккуб: «Я выбираю тебя» — метка провокации на 3 хода
@@ -130,7 +143,7 @@ func _nightmare_hell_assault(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.targets[0]):
 		return
 	if not ctx.attacker.is_large:
-		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
+		_formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	ctx.log_lines.append(Tr.t("  → [Наступление ада] %s: вперёд 1.") % ctx.attacker.unit_name)
 
 # Кошмар: «Проникнуть в сны» — все враги теряют 10 величия
@@ -147,7 +160,7 @@ func _nightmare_dreams(ctx: AbilityContext) -> void:
 func _devil_guillotine(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	_scene.marks.add_position_mark({
+	_marks.add_position_mark({
 		"caster": ctx.attacker, "team": "enemy", "position": ctx.target.position_index,
 		"type": "once", "rounds_left": 1, "damage_percent": 0.0, "damage_type": "Pure",
 		"effect_type": "devil_guillotine", "effect_value": 0, "effect_duration": 0,
@@ -179,7 +192,7 @@ func _golem_forward(ctx: AbilityContext) -> void:
 # ═══ Туннели — Шаман: «Каменная стена» — призыв Валуна ═══
 func _shaman_stone_wall(ctx: AbilityContext) -> void:
 	ctx.attacker.set_meta("shaman_used_stone_wall", true)
-	_scene._passives.summon_boulder(ctx.attacker, ctx.log_lines)
+	_passives.summon_boulder(ctx.attacker, ctx.log_lines)
 
 # ═══ Цербер: «Трехголовый» — в СЛЕДУЮЩИЙ свой раунд совершает действия трижды ═══
 # Число ходов переключается в _start_new_round(); пока активно, величие за способности не начисляется.
@@ -187,7 +200,7 @@ func _cerberus_three_headed(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.attacker and ctx.attacker.current_hp > 0):
 		return
 	ctx.attacker.set_meta("cerberus_three_pending", true)
-	_scene.effects.remove_effect_id(ctx.attacker, "cerberus_three_headed")
+	_effects.remove_effect_id(ctx.attacker, "cerberus_three_headed")
 	ctx.attacker.active_effects.append(BattleEffect.make("trigger_marker", 3, -1).with_id("cerberus_three_headed").with_source(ctx.ability.id))
 	ctx.log_lines.append(Tr.t("  → [Трехголовый] %s в следующем раунде совершит три действия.") % ctx.attacker.unit_name)
 
@@ -202,7 +215,7 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 	ctx.log_lines.append(Tr.t("  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d") % [ctx.attacker.unit_name, _bal_self_dmg, _bal_hp_before, ctx.attacker.current_hp])
 	if ctx.attacker.current_hp > 0:
 		var _bal_debuff_count = _state.count_debuffs_on_unit(ctx.attacker)
-		_scene.effects.dispel_effects(ctx.attacker, "debuff")
+		_effects.dispel_effects(ctx.attacker, "debuff")
 		if _bal_debuff_count > 0:
 			var _bal_dmg_each = 5 * _bal_debuff_count
 			ctx.log_lines.append(Tr.t("  → [Стрела в моём теле] %s снимает с себя %d дебафф(ов) — противники получают по %d урона.") % [ctx.attacker.unit_name, _bal_debuff_count, _bal_dmg_each])
@@ -212,11 +225,11 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 					_bal_h.take_damage(_bal_dmg_each)
 					ctx.log_lines.append(Tr.t("    %s получает %d урона. HP: %d → %d") % [_bal_h.unit_name, _bal_dmg_each, _bal_h_hp_b, _bal_h.current_hp])
 					if _bal_h.current_hp <= 0:
-						_scene._unit_events.on_unit_killed(_bal_h, ctx.log_lines)
-			_scene.formation.compact_team(_state.heroes_team)
+						_unit_events.on_unit_killed(_bal_h, ctx.log_lines)
+			_formation.compact_team(_state.heroes_team)
 	else:
-		_scene._unit_events.on_unit_killed(ctx.attacker, ctx.log_lines)
-		_scene.formation.compact_team(_state.enemies_team)
+		_unit_events.on_unit_killed(ctx.attacker, ctx.log_lines)
+		_formation.compact_team(_state.enemies_team)
 
 	# ═══ Стойка: войти в стойку после применения способности ═══
 

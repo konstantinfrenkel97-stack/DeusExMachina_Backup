@@ -4,6 +4,15 @@ class_name SkyMarkerHandlers
 ## Обработчики маркеров способностей — Враги Неба (Enemies/Sky): Облака, Звёзды, Горы.
 ## Фазы и правила — в Battle/ability_marker_handlers.gd.
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _effects: BattleEffects:
+	get: return _scene.effects
+var _locations: BattleLocations:
+	get: return _scene.locations
+var _marks: BattleMarks:
+	get: return _scene.marks
+
 func register(phases: Dictionary) -> void:
 	add(phases, &"damage_scaling", {
 		"oni_crush_bones": _dmg_oni_crush_bones,
@@ -65,14 +74,14 @@ func _bird_armor_shred(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	var _shred = maxi(1, int(ctx.target.armor * 0.05))
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("armor", -_shred, 4, "bird_armor_shred", &"bird_knife_wings.sharp_wings"))
+	_effects.add_debuff(ctx.target, BattleEffect.make("armor", -_shred, 4, "bird_armor_shred", &"bird_knife_wings.sharp_wings"))
 	ctx.log_lines.append(Tr.t("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.") % [ctx.target.unit_name, _shred])
 
 # ═══ Птица: «Метать перья» — марка на позиции цели (0,7 урона, 2 хода) ═══
 func _bird_feather_mark(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
-	_scene.marks.add_position_mark({
+	_marks.add_position_mark({
 		"caster": ctx.attacker, "team": "ally", "position": ctx.target.position_index,
 		"type": "persistent", "rounds_left": 2,
 		"damage_percent": 70.0, "damage_type": "Physical",
@@ -101,7 +110,7 @@ func _pegasus_judgment(ctx: AbilityContext) -> void:
 func _griffin_dive(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
-	_scene.marks.add_position_mark({
+	_marks.add_position_mark({
 		"caster": ctx.attacker, "team": "ally", "position": ctx.target.position_index,
 		"type": "once", "rounds_left": 2,
 		"damage_percent": 200.0, "damage_type": "Physical",
@@ -142,8 +151,8 @@ func _scorpio_cruelty(ctx: AbilityContext) -> void:
 			continue
 		var _cr_buff_duration = _ab.compute_effect_duration(ctx.attacker, _cr_u, 1, false)
 		var _cr_debuff_duration = _ab.compute_effect_duration(ctx.attacker, _cr_u, 1, true)
-		_scene.effects.apply_buff_to_unit(_cr_u, "damage", 10, _cr_buff_duration, "scorpio_cruelty", &"scorpio.cruelty")
-		_scene.effects.add_debuff(_cr_u, BattleEffect.make("armor", -10, _cr_debuff_duration, "scorpio_cruelty", &"scorpio.cruelty"))
+		_effects.apply_buff_to_unit(_cr_u, "damage", 10, _cr_buff_duration, "scorpio_cruelty", &"scorpio.cruelty")
+		_effects.add_debuff(_cr_u, BattleEffect.make("armor", -10, _cr_debuff_duration, "scorpio_cruelty", &"scorpio.cruelty"))
 	ctx.log_lines.append(Tr.t("  → [Жестокость] Все юниты: +10 урона, -10 брони (1 ход)."))
 
 # Дева: «Звездопад» — все юниты +10 крита на 2 хода
@@ -154,7 +163,7 @@ func _virgo_starfall(ctx: AbilityContext) -> void:
 		if _sf_u == null or _sf_u.current_hp <= 0:
 			continue
 		var _sf_duration = _ab.compute_effect_duration(ctx.attacker, _sf_u, 2, false)
-		_scene.effects.apply_buff_to_unit(_sf_u, "crit", 10, _sf_duration, "virgo_starfall", &"virgo.starfall")
+		_effects.apply_buff_to_unit(_sf_u, "crit", 10, _sf_duration, "virgo_starfall", &"virgo.starfall")
 	ctx.log_lines.append(Tr.t("  → [Звездопад] Все юниты: +10 крита (2 хода)."))
 
 # Дева: «Невинное касание» — теряет все свои баффы, +10 урона за каждый снятый эффект
@@ -162,11 +171,11 @@ func _virgo_innocent_touch(ctx: AbilityContext) -> void:
 	if not (ctx._stars_run_once):
 		return
 	var _it_count = _state.count_buffs_on_unit(ctx.attacker)
-	_scene.effects.dispel_effects(ctx.attacker, "buff")
+	_effects.dispel_effects(ctx.attacker, "buff")
 	var _it_bonus = _it_count * 10
 	if _it_bonus > 0:
 		var _it_duration = _ab.compute_effect_duration(ctx.attacker, ctx.attacker, 1, false)
-		_scene.effects.apply_buff_to_unit(ctx.attacker, "damage", _it_bonus, _it_duration, "virgo_innocent_touch", &"virgo.innocent_touch")
+		_effects.apply_buff_to_unit(ctx.attacker, "damage", _it_bonus, _it_duration, "virgo_innocent_touch", &"virgo.innocent_touch")
 	ctx.log_lines.append(Tr.t("  → [Невинное касание] %s теряет %d бафф(ов), +%d урона.") % [ctx.attacker.unit_name, _it_count, _it_bonus])
 
 # Дева: «Как повелели звёзды» — союзники получают эффект своей клетки как бафф на 2 хода
@@ -178,7 +187,7 @@ func _virgo_stars_decree(ctx: AbilityContext) -> void:
 		var _asd_u = _asd_team[_asd_i]
 		if _asd_u == null or _asd_u.current_hp <= 0:
 			continue
-		_scene.locations.apply_star_cell_buff(_asd_u, _asd_i, 2)
+		_locations.apply_star_cell_buff(_asd_u, _asd_i, 2)
 	ctx.log_lines.append(Tr.t("  → [Как повелели звёзды] Союзники получают эффект своих клеток (2 хода)."))
 
 # Близнецы: «Разделиться» — лечит 50% макс. HP, -50% урона до конца боя

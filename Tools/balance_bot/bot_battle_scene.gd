@@ -89,14 +89,14 @@ func _bot_after_spawn() -> void:
 
 
 func _bot_request_turn(serial: int) -> void:
-	if bot_finished or not state.battle_running or serial != state.turn_serial or not waiting_for_player:
+	if bot_finished or not state.battle_running or serial != state.turn_serial or not state.waiting_for_player:
 		return
 	bot_turn_requests += 1
 	if bot_policy != null:
 		bot_policy.take_turn(self)
 	# Подстраховка: если политика не смогла завершить ход (ошибка в способности, цель стала
 	# недоступной и т.п.) — пропускаем ход, иначе бой бы встал.
-	if state.battle_running and serial == state.turn_serial and waiting_for_player:
+	if state.battle_running and serial == state.turn_serial and state.waiting_for_player:
 		waiting_for_target = false
 		_waiting_for_ultimate_target = false
 		_waiting_for_spell_target = false
@@ -111,7 +111,7 @@ func _bot_on_battle_end(outcome: String) -> void:
 	bot_finished = true
 	bot_outcome = outcome
 	state.battle_running = false
-	waiting_for_player = false
+	state.waiting_for_player = false
 
 
 func _bot_begin_action(attacker: Combatant, ability: AbilityResource) -> void:

@@ -4,6 +4,19 @@ class_name SeaMarkerHandlers
 ## Обработчики маркеров способностей — Враги Моря (Enemies/Sea, Nemesis/Sea): Корабли, Глубины, Острова.
 ## Фазы и правила — в Battle/ability_marker_handlers.gd.
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _effects: BattleEffects:
+	get: return _scene.effects
+var _formation: BattleFormation:
+	get: return _scene.formation
+var _marks: BattleMarks:
+	get: return _scene.marks
+var _passives: BattlePassives:
+	get: return _scene._passives
+var _unit_events: BattleUnitEvents:
+	get: return _scene._unit_events
+
 func register(phases: Dictionary) -> void:
 	add(phases, &"damage_bonus", {
 		"siren_to_the_bottom": _dmg_siren_to_the_bottom,
@@ -43,8 +56,8 @@ func _orochi_snake_king(ctx: AbilityContext) -> void:
 	if _sk_total > 0:
 		ctx.log_lines.append(Tr.t("  → [Змеиный король] У %s немедленно срабатывает периодический урон: %d. HP: %d → %d") % [ctx.target.unit_name, _sk_total, _sk_hp_b, ctx.target.current_hp])
 		if ctx.target.current_hp <= 0:
-			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
-			_scene.formation.compact_team(_state.heroes_team if not ctx.target.is_enemy else _state.enemies_team)
+			_unit_events.on_unit_killed(ctx.target, ctx.log_lines)
+			_formation.compact_team(_state.heroes_team if not ctx.target.is_enemy else _state.enemies_team)
 
 # ═══ Нанауэ: «Поглотить» — отменяет периодический урон цели и лечит Нанауэ на 30% ═══
 func _nanau_consume(ctx: AbilityContext) -> void:
@@ -68,7 +81,7 @@ func _nanau_consume(ctx: AbilityContext) -> void:
 func _seawitch_whirlpool(ctx: AbilityContext) -> void:
 	if not ((ctx.targets.is_empty() or ctx.target == ctx.targets[0])):
 		return
-	var _wp_log = _scene.formation.swap_enemy_positions(ctx.attacker)
+	var _wp_log = _formation.swap_enemy_positions(ctx.attacker)
 	for _wl in _wp_log:
 		ctx.log_lines.append(_wl)
 
@@ -78,7 +91,7 @@ func _seawitch_curse(ctx: AbilityContext) -> void:
 		return
 	var _curs_dmg = int(ctx.attacker.damage * 0.3)
 	if _curs_dmg > 0:
-		_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _curs_dmg, 5, "", &"sea_witch.abyssal_curse"))
+		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _curs_dmg, 5, "", &"sea_witch.abyssal_curse"))
 		ctx.log_lines.append(Tr.t("  → [Глубоководное проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _curs_dmg])
 	# Позиционная марка (persistent, 2 хода): повторно накладывает DoT на входящего.
 	var _curse_mark = {
@@ -89,7 +102,7 @@ func _seawitch_curse(ctx: AbilityContext) -> void:
 		"icon": ctx.ability.mark_icon,
 		"triggered_units_this_round": []
 	}
-	_scene.marks.add_position_mark(_curse_mark)
+	_marks.add_position_mark(_curse_mark)
 	ctx.log_lines.append(Tr.t("  → [Глубоководное проклятие] Марка на позиции %d на 2 хода.") % (ctx.target.position_index + 1))
 
 # ═══ Морская ведьма: «Мрачная сделка» — +3 инициативы 2 хода + блок ульты 1 ход ═══
@@ -130,7 +143,7 @@ func _triton_cavalry(ctx: AbilityContext) -> void:
 
 # Кракен: «Облако чернил» — без живых щупалец дополнительно +30 величия.
 func _kraken_ink_cloud(ctx: AbilityContext) -> void:
-	if not (not ctx._kraken_ink_bonus_given and ctx.attacker.special_effect_type == "kraken_stats_per_ally" and ctx.attacker.current_hp > 0 and _scene._passives.living_tentacles(ctx.attacker).is_empty()):
+	if not (not ctx._kraken_ink_bonus_given and ctx.attacker.special_effect_type == "kraken_stats_per_ally" and ctx.attacker.current_hp > 0 and _passives.living_tentacles(ctx.attacker).is_empty()):
 		return
 	ctx._kraken_ink_bonus_given = true
 	ctx.attacker.modify_majesty(30)
@@ -141,7 +154,7 @@ func _orochi_endless_growth(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.attacker and ctx.attacker.current_hp > 0):
 		return
 	var _eg_before: int = _state.orochi_death_shields
-	_scene._passives.set_orochi_shields(_state.orochi_death_shields + 1)
+	_passives.set_orochi_shields(_state.orochi_death_shields + 1)
 	ctx.log_lines.append(Tr.t("  → [Нескончаемый рост] Щитов смерти: %d → %d (максимум %d).") % [_eg_before, _state.orochi_death_shields, BattleScene.OROCHI_MAX_SHIELDS])
 
 # ═══ Кракен: «Ярость океана» — за каждое живое щупальце случайный противник получает 150% урона;
@@ -149,7 +162,7 @@ func _orochi_endless_growth(ctx: AbilityContext) -> void:
 func _kraken_ocean_fury(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.attacker and ctx.attacker.current_hp > 0):
 		return
-	var _of_tentacles: Array = _scene._passives.living_tentacles(ctx.attacker)
+	var _of_tentacles: Array = _passives.living_tentacles(ctx.attacker)
 	var _of_raw: int = int(ctx.attacker.damage * 1.5)
 	if _of_tentacles.is_empty():
 		var _of_self_hp_b: int = ctx.attacker.current_hp
@@ -170,8 +183,8 @@ func _kraken_ocean_fury(ctx: AbilityContext) -> void:
 			_of_victim.take_damage(_of_dmg)
 			ctx.log_lines.append(Tr.t("  → [Ярость океана] %s бьёт %s на %d урона (150%%). HP: %d → %d") % [_of_t.unit_name, _of_victim.unit_name, _of_dmg, _of_hp_b, _of_victim.current_hp])
 			if _of_victim.current_hp <= 0:
-				_scene._unit_events.on_unit_killed(_of_victim, ctx.log_lines)
-		_scene.formation.compact_team(_of_foes)
+				_unit_events.on_unit_killed(_of_victim, ctx.log_lines)
+		_formation.compact_team(_of_foes)
 
 # Сирена: «На дно» — +0.5 множитель урона за каждый дебафф на цели
 func _dmg_siren_to_the_bottom(ctx: AbilityContext) -> void:
@@ -200,4 +213,4 @@ func _dmg_kappa_spear_strike(ctx: AbilityContext) -> void:
 		ctx.target.take_damage(triggered_dot)
 		ctx.log_lines.append(Tr.t("  → [Удар копья] %s получает %d уже висящего периодического урона. HP: %d → %d") % [ctx.target.unit_name, triggered_dot, kappa_hp_before, ctx.target.current_hp])
 		if ctx.target.current_hp <= 0:
-			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
+			_unit_events.on_unit_killed(ctx.target, ctx.log_lines)

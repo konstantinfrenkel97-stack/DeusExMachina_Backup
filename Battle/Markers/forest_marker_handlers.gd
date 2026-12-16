@@ -4,6 +4,13 @@ class_name ForestMarkerHandlers
 ## Обработчики маркеров способностей — Враги Леса (Enemies/Forest): Джунгли, Сад, Топь.
 ## Фазы и правила — в Battle/ability_marker_handlers.gd.
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _effects: BattleEffects:
+	get: return _scene.effects
+var _formation: BattleFormation:
+	get: return _scene.formation
+
 func register(phases: Dictionary) -> void:
 	add(phases, &"damage_pure", {
 		"rakshasa_vicious_strike": _dmg_rakshasa_vicious_strike,
@@ -36,7 +43,7 @@ func register(phases: Dictionary) -> void:
 func _saru_tricks(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	_scene.effects.dispel_effects(ctx.target, "buff")
+	_effects.dispel_effects(ctx.target, "buff")
 	if ctx.target.active_stance != null:
 		ctx.target.break_stance()
 		ctx.log_lines.append(Tr.t("  → [Обезьяньи трюки] Стойка %s сбита.") % ctx.target.unit_name)
@@ -47,10 +54,10 @@ func _naga_cobra_throw(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
 	if not ctx.attacker.is_large:
-		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
+		_formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	var _nc_dot = int(ctx.attacker.damage * 0.3)
 	if ctx.attack_landed and _nc_dot > 0:
-		_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _nc_dot, 2, "", &"naga_warrior.cobra_throw"))
+		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _nc_dot, 2, "", &"naga_warrior.cobra_throw"))
 		ctx.log_lines.append(Tr.t("  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.") % [ctx.target.unit_name, _nc_dot])
 
 # Нага монах: «Кармическое наказание» — все противники -12 точности -5 уклонения
@@ -60,8 +67,8 @@ func _naga_karma_punish(ctx: AbilityContext) -> void:
 	var _kp_foes = _state.heroes_team if ctx.attacker.is_enemy else _state.enemies_team
 	for _kp_f in _kp_foes:
 		if _kp_f != null and _kp_f.current_hp > 0:
-			_scene.effects.add_debuff(_kp_f, BattleEffect.make("accuracy", -12, 1, "naga_karma", &"naga_monk.karma_punish"))
-			_scene.effects.add_debuff(_kp_f, BattleEffect.make("evasion", -5, 1, "naga_karma", &"naga_monk.karma_punish"))
+			_effects.add_debuff(_kp_f, BattleEffect.make("accuracy", -12, 1, "naga_karma", &"naga_monk.karma_punish"))
+			_effects.add_debuff(_kp_f, BattleEffect.make("evasion", -5, 1, "naga_karma", &"naga_monk.karma_punish"))
 	ctx.log_lines.append(Tr.t("  → [Кармическое наказание] Все враги: -12 точности, -5 уклонения."))
 
 # Коатль: «Кислотное дыхание» — DoT 0.2 -10 броня на 2 хода (все цели)
@@ -72,15 +79,15 @@ func _coatl_acid_breath(ctx: AbilityContext) -> void:
 	for _ab_t in ([ctx.target] if ctx.attack_landed else []):
 		if _ab_t != null and _ab_t.current_hp > 0:
 			if _ab_dot > 0:
-				_scene.effects.add_debuff(_ab_t, BattleEffect.make("periodic_damage", _ab_dot, 2, "", &"coatl.acid_breath"))
-			_scene.effects.add_debuff(_ab_t, BattleEffect.make("armor", -10, 2, "coatl_acid", &"coatl.acid_breath"))
+				_effects.add_debuff(_ab_t, BattleEffect.make("periodic_damage", _ab_dot, 2, "", &"coatl.acid_breath"))
+			_effects.add_debuff(_ab_t, BattleEffect.make("armor", -10, 2, "coatl_acid", &"coatl.acid_breath"))
 	if _ab_dot > 0:
 		ctx.log_lines.append(Tr.t("  → [Кислотное дыхание] Цели получают периодический урон (%d) и -10 брони на 2 хода.") % _ab_dot)
 
 # Коатль: «Ветра судьбы» — вперёд 1 + метка невинности 3 хода
 func _coatl_winds(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
-		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
+		_formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	ctx.attacker.active_effects.append(BattleEffect.make("trigger_marker", 0, 3, "cupid_innocence", &"coatl.winds"))
 	ctx.log_lines.append(Tr.t("  → [Ветра судьбы] %s: вперёд 1, метка невинности на 3 хода.") % ctx.attacker.unit_name)
 
@@ -101,7 +108,7 @@ func _asura_chaos_strike(ctx: AbilityContext) -> void:
 	if _ac_cur > 0:
 		var _ac_dot = int(ctx.attacker.damage * 0.4)
 		if _ac_dot > 0:
-			_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ac_dot, 5, "", &"asura.curse"))
+			_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ac_dot, 5, "", &"asura.curse"))
 			ctx.log_lines.append(Tr.t("  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _ac_dot])
 		ctx.attacker.set_meta("asura_curse_pending", _ac_cur - 1)
 	ctx.log_lines.append(Tr.t("  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.") % [ctx.target.unit_name, int(_acs_new_crit * 100)])
@@ -121,7 +128,7 @@ func _flower_unstoppable_bloom(ctx: AbilityContext) -> void:
 		if _fb_f and _fb_f.current_hp > 0:
 			_fb_f.active_effects.append(BattleEffect.make("regeneration", 5, 2, "flower_unstoppable_bloom", &"flower_fairy.unstoppable_bloom"))
 			if _fb_pdmg > 0:
-				_scene.effects.add_debuff(_fb_f, BattleEffect.make("periodic_damage", _fb_pdmg, 2, "", &"flower_fairy.unstoppable_bloom"))
+				_effects.add_debuff(_fb_f, BattleEffect.make("periodic_damage", _fb_pdmg, 2, "", &"flower_fairy.unstoppable_bloom"))
 	ctx.log_lines.append(Tr.t("  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода.") % _fb_pdmg)
 
 # Фея шипов: «Колючий куст» — марка на союзника (отражение 30% урона феи)
@@ -145,7 +152,7 @@ func _alraune_life_drain(ctx: AbilityContext) -> void:
 func _druid_stimulate_growth(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target and ctx.target.current_hp > 0):
 		return
-	_scene.effects.apply_buff_to_unit(ctx.target, "damage", 4, -1, "druid_stimulate_growth", &"druid.stimulate_growth")
+	_effects.apply_buff_to_unit(ctx.target, "damage", 4, -1, "druid_stimulate_growth", &"druid.stimulate_growth")
 	ctx.log_lines.append(Tr.t("  → [Стимулировать рост] %s: +4 урона до конца боя.") % ctx.target.unit_name)
 
 # Друид: «Гнев природы» — +1 к длительности всех дебаффов цели

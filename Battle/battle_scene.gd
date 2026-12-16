@@ -89,7 +89,6 @@ const BATTLE_TUTORIALS_ENABLED := false
 # клика, который идёт мимо обычной GUI-системы кликов Control).
 var _active_tutorial_hints: int = 0
 
-var waiting_for_player: bool = false
 
 # Панель информации при наведении на юнита
 var _hover_info_panel: PanelContainer
@@ -385,11 +384,6 @@ func _log_combat(message: String):
 	combat_log.clear()
 	combat_log.append_text("\n".join(_combat_log_lines) + "\n")
 
-# Состояние анти-повтора реплик — живёт только на время этого боя (сцена пересоздаётся
-# на каждый бой), см. _maybe_play_ability_voice_line().
-var _voice_line_first_cast_seen: Dictionary = {}
-var _voice_line_last_round: Dictionary = {}
-var _voice_line_busy_until_msec: int = 0
 
 const ATTACK_SFX_PLAYER_POOL_SIZE := 6
 var _attack_sfx_players: Array[AudioStreamPlayer] = []

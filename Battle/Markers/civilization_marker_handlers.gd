@@ -4,6 +4,19 @@ class_name CivilizationMarkerHandlers
 ## Обработчики маркеров способностей — Враги Цивилизации (Enemies/Civilization): Замок, Пустыня, Арена.
 ## Фазы и правила — в Battle/ability_marker_handlers.gd.
 
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _effects: BattleEffects:
+	get: return _scene.effects
+var _formation: BattleFormation:
+	get: return _scene.formation
+var _marks: BattleMarks:
+	get: return _scene.marks
+var _passives: BattlePassives:
+	get: return _scene._passives
+var _unit_events: BattleUnitEvents:
+	get: return _scene._unit_events
+
 func register(phases: Dictionary) -> void:
 	add(phases, &"damage_scaling", {
 		"knight_brave_strike": _dmg_knight_brave_strike,
@@ -32,7 +45,7 @@ func register(phases: Dictionary) -> void:
 func _immortal_sand_step(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
 		var _ss_old = ctx.attacker.position_index
-		_scene.formation.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
+		_formation.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
 		ctx.log_lines.append(Tr.t("  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d.") % [ctx.attacker.unit_name, _ss_old + 1, ctx.attacker.position_index + 1])
 	ctx.attacker.apply_stat_change("evasion", 20)
 	ctx.attacker.active_effects.append(BattleEffect.make("evasion", 20, 2, "immortal_sand_step", &"immortal.sand_step"))
@@ -44,11 +57,11 @@ func _anubis_scarab_wave(ctx: AbilityContext) -> void:
 		return
 	if not ctx.target.is_large:
 		var _sw_old = ctx.target.position_index
-		_scene.formation.apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
+		_formation.apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
 		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.") % [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1])
 	var _sw_pdmg = int(ctx.target.max_hp * 0.10)
 	if _sw_pdmg > 0:
-		_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _sw_pdmg, 2, "", &"anubis_priest.scarab_wave"))
+		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _sw_pdmg, 2, "", &"anubis_priest.scarab_wave"))
 		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.") % [ctx.target.unit_name, _sw_pdmg])
 
 # ═══ Жрец Анубиса: «Отсрочка от смерти» — если у цели <40% HP: +40% HP и +15 урон/точность на 3 хода ═══
@@ -71,9 +84,9 @@ func _anubis_death_delay(ctx: AbilityContext) -> void:
 func _mummy_ancient_curse(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("damage", -2, -1, "mummy_ancient_curse_mark", &"mummy.ancient_curse"))
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("armor", -2, -1, "mummy_ancient_curse_mark", &"mummy.ancient_curse"))
-	_scene.marks.add_position_mark({
+	_effects.add_debuff(ctx.target, BattleEffect.make("damage", -2, -1, "mummy_ancient_curse_mark", &"mummy.ancient_curse"))
+	_effects.add_debuff(ctx.target, BattleEffect.make("armor", -2, -1, "mummy_ancient_curse_mark", &"mummy.ancient_curse"))
+	_marks.add_position_mark({
 		"caster": ctx.attacker, "team": "ally", "position": ctx.target.position_index,
 		"type": "persistent", "rounds_left": 999,
 		"damage_percent": 0.0, "damage_type": "Pure",
@@ -87,7 +100,7 @@ func _mummy_ancient_curse(ctx: AbilityContext) -> void:
 func _mummy_death_aura(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	_scene.effects.add_debuff(ctx.target, BattleEffect.make("crit", -15, 2, "mummy_death_aura", &"mummy.death_aura"))
+	_effects.add_debuff(ctx.target, BattleEffect.make("crit", -15, 2, "mummy_death_aura", &"mummy.death_aura"))
 	ctx.log_lines.append(Tr.t("  → [Аура смерти] %s: -15%% удачи на 2 хода.") % ctx.target.unit_name)
 
 # ═══ Сфинкс: «Загадка» — марка загадки на цели ═══
@@ -116,7 +129,7 @@ func _minotaur_intimidating_roar(ctx: AbilityContext) -> void:
 			_mr_ally.active_effects.append(BattleEffect.make("damage", 10, 3, "minotaur_roar_buff", &"minotaur.intimidating_roar"))
 	for _mr_foe in _mr_foe_team:
 		if _mr_foe and _mr_foe.current_hp > 0:
-			_scene.effects.add_debuff(_mr_foe, BattleEffect.make("damage", -10, 3, "minotaur_roar_debuff", &"minotaur.intimidating_roar"))
+			_effects.add_debuff(_mr_foe, BattleEffect.make("damage", -10, 3, "minotaur_roar_debuff", &"minotaur.intimidating_roar"))
 	ctx.log_lines.append(Tr.t("  → [Устрашающий рёв] Союзники +10 урона, враги -10 урона на 3 хода."))
 
 # ═══ Наставник: «Наказание» — все союзники +15 точности на 1 ход ═══
@@ -133,11 +146,11 @@ func _knight_banish_evil(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	var _be_buffs = _state.count_buffs_on_unit(ctx.target)
-	_scene.effects.dispel_effects(ctx.target, "buff")
+	_effects.dispel_effects(ctx.target, "buff")
 	ctx.log_lines.append(Tr.t("  → [Изгнать зло] Снято %d бафф(ов) с %s.") % [_be_buffs, ctx.target.unit_name])
 	if _be_buffs > 2 and not ctx.target.is_stunned:
 		if ctx.target.apply_stun(1, &"knight.banish_evil"):
-			_scene._passives.notify_stun_applied(ctx.target)
+			_passives.notify_stun_applied(ctx.target)
 			ctx.log_lines.append(Tr.t("  → [Изгнать зло] Более 2 баффов снято — %s оглушён!") % ctx.target.unit_name)
 		else:
 			ctx.log_lines.append(Tr.t("  → [Изгнать зло] ") + ctx.target.stun_resisted_text())
@@ -148,7 +161,7 @@ func _wizard_cold_ring(ctx: AbilityContext) -> void:
 		return
 	if randf() < 0.50 and not ctx.target.is_stunned:
 		if ctx.target.apply_stun(1, &"wizard.cold_ring"):
-			_scene._passives.notify_stun_applied(ctx.target)
+			_passives.notify_stun_applied(ctx.target)
 			ctx.log_lines.append(Tr.t("  → [Кольцо холода] %s оглушён! (50%% шанс).") % ctx.target.unit_name)
 		else:
 			ctx.log_lines.append(Tr.t("  → [Кольцо холода] ") + ctx.target.stun_resisted_text())
@@ -159,10 +172,10 @@ func _inquisitor_auto_da_fe(ctx: AbilityContext) -> void:
 		return
 	var _af_dmg = int(ctx.attacker.damage * 0.4)
 	if _af_dmg > 0:
-		_scene.effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _af_dmg, 3, "", &"inquisitor.auto_da_fe"))
+		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _af_dmg, 3, "", &"inquisitor.auto_da_fe"))
 		ctx.log_lines.append(Tr.t("  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.") % [ctx.target.unit_name, _af_dmg])
 	# Позиционная марка (persistent, 2 раунда): повторно накладывает DoT
-	_scene.marks.add_position_mark({
+	_marks.add_position_mark({
 		"caster": ctx.attacker, "team": "ally", "position": ctx.target.position_index,
 		"type": "persistent", "rounds_left": 2,
 		"damage_percent": 0.0, "damage_type": "Pure",
@@ -177,7 +190,7 @@ func _inquisitor_confession(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	var _cf_debuffs = _state.count_debuffs_on_unit(ctx.target)
-	_scene.effects.dispel_effects(ctx.target, "debuff")
+	_effects.dispel_effects(ctx.target, "debuff")
 	if _cf_debuffs > 0:
 		var _cf_heal = int(ctx.target.max_hp * 0.05 * _cf_debuffs)
 		var _cf_hp_b = ctx.target.current_hp
@@ -203,9 +216,9 @@ func _inquisitor_holy_judgment(ctx: AbilityContext) -> void:
 		if ctx.target.current_hp <= 0:
 			ctx.log_lines.append(Tr.t("  → %s повержен!") % ctx.target.unit_name)
 			ctx.target.killed_by = ctx.attacker
-			_scene._unit_events.on_unit_killed(ctx.target, ctx.log_lines)
+			_unit_events.on_unit_killed(ctx.target, ctx.log_lines)
 			var _hj_team2 = _state.heroes_team if not ctx.target.is_enemy else _state.enemies_team
-			_scene.formation.compact_team(_hj_team2)
+			_formation.compact_team(_hj_team2)
 
 # ═══ Замок — Рыцарь: «Отважный удар» — крит, если союзник погиб в этом раунде ═══
 func _dmg_knight_brave_strike(ctx: AbilityContext) -> void:

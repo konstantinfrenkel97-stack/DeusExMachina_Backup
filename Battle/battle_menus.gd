@@ -3,13 +3,20 @@ class_name BattleMenus
 
 ## Меню боя: настройки, помощь, загрузка, сдача, обучающие подсказки, свёртка журнала.
 ##
-## Выделено из battle_scene.gd. Состояние боя/экрана и прочие методы — через `_scene.`
-## (типизированная ссылка: парсер Godot проверяет каждое обращение).
+## Выделено из battle_scene.gd. Другие модули боя — только через зависимости, объявленные
+## ниже явно; границы логики и экрана проверяет _test/module_dependencies_test.
 
 var _scene: BattleScene
 ## Состояние партии боя (команды, очередь, раунд, фантазия, счётчики) — Battle/battle_state.gd.
 var _state: BattleState:
 	get: return _scene.state
+
+# ── Зависимости модуля: объявлены здесь явно, вне этого списка модуль к сцене не обращается.
+# Берутся из сцены в момент обращения — бот баланса подменяет модули своими подклассами.
+var _field: BattleField:
+	get: return _scene._field
+var _outcome: BattleOutcome:
+	get: return _scene._outcome
 
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
@@ -242,16 +249,16 @@ func _surrender() -> void:
 
 func _do_surrender() -> void:
 	_state.battle_running = false
-	_scene.waiting_for_player = false
+	_state.waiting_for_player = false
 	_state.active_unit = null
-	_scene._field.update_active_highlight()
+	_field.update_active_highlight()
 	if CombatManager.is_mission_battle:
 		_apply_surrender_forgetting()
 		_scene._set_status(Tr.t("Поражение! Отряд сдался. Возврат в главное меню..."))
 		_scene._log_combat(Tr.t("Игрок сдался. Бой окончен."))
 	else:
 		_scene._log_combat(Tr.t("Игрок сдался. Бой окончен."))
-	_scene._outcome.end_battle(false)
+	_outcome.end_battle(false)
 
 ## Сдача — не просто побег: весь ЖИВОЙ отряд миссии получает забвение за то, что бросил
 ## бой (столько же, сколько получает погибший в бою герой — см. _apply_death_fading()).
