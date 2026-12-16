@@ -69,9 +69,9 @@ static func describe_buff(buff: BuffEntry) -> Dictionary:
 		BuffEntry.Stat.ARMOR: icon = STAT_ICONS.armor; text = signed(buff.value)
 		BuffEntry.Stat.INITIATIVE: icon = STAT_ICONS.initiative; text = signed(buff.value)
 		BuffEntry.Stat.STUN: text = Tr.t("оглушение")
-		BuffEntry.Stat.REGENERATION: icon = STAT_ICONS.health; text = Tr.t("регенерация %d%%") % buff.value
-		BuffEntry.Stat.PERIODIC_DAMAGE: text = Tr.t("периодический урон %d%s") % [buff.value, "% HP" if buff.percent_of_max_hp else ""]
-		BuffEntry.Stat.MAJESTY_PER_TURN: icon = STAT_ICONS.glory; text = Tr.t("%s за ход") % signed(buff.value)
+		BuffEntry.Stat.REGENERATION: icon = STAT_ICONS.health; text = Tr.f("регенерация %d%%", buff.value)
+		BuffEntry.Stat.PERIODIC_DAMAGE: text = Tr.f("периодический урон %d%s", [buff.value, "% HP" if buff.percent_of_max_hp else ""])
+		BuffEntry.Stat.MAJESTY_PER_TURN: icon = STAT_ICONS.glory; text = Tr.f("%s за ход", signed(buff.value))
 	if buff.duration > 0:
-		text += Tr.t(" (%d ход.)") % buff.duration
+		text += Tr.f(" (%d ход.)", buff.duration)
 	return {"icon": icon, "text": text}

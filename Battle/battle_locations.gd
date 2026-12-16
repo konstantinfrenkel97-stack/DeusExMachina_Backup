@@ -78,8 +78,8 @@ func location_helheim():
 		var _fog: String = CombatManager.selected_location.fog_background_path if CombatManager.selected_location != null else ""
 		if _fog != "":
 			_events.background_changed.emit(_fog)
-		var fog_chance_text := Tr.t(" (шанс %d%% — живёт Йотун!)") % int(fog_chance * 100) if fog_chance > 0.30 else ""
-		_events.add_log(Tr.t("🌫 [Хельхейм] ТУМАННЫЙ РАУНД!%s Герои получают -20 к урону на этот ход.") % fog_chance_text)
+		var fog_chance_text := Tr.f(" (шанс %d%% — живёт Йотун!)", int(fog_chance * 100)) if fog_chance > 0.30 else ""
+		_events.add_log(Tr.f("🌫 [Хельхейм] ТУМАННЫЙ РАУНД!%s Герои получают -20 к урону на этот ход.", fog_chance_text))
 		_events.status_text.emit(Tr.t("🌫 ТУМАННЫЙ РАУНД! Все герои получают -20 к урону."))
 		# Дебафф -20 урона на всех живых героев (не врагов)
 		for hero in _state.heroes_team:
@@ -91,7 +91,7 @@ func location_helheim():
 			if enemy and enemy.current_hp > 0 and enemy.special_effect_type == "indigo_fog_evasion":
 				enemy.apply_stat_change("evasion", 25)
 				enemy.active_effects.append(BattleEffect.make("evasion", 25, 1, "indigo_fog", &"location.helheim"))
-				_events.add_log(Tr.t("  → [Индиго] %s: +25 уклонения в тумане (итого %d).") % [enemy.unit_name, enemy.evasion])
+				_events.add_log(Tr.f("  → [Индиго] %s: +25 уклонения в тумане (итого %d).", [enemy.unit_name, enemy.evasion]))
 
 
 # ─── 2) ТАРТАР ───────────────────────────────────────────────
@@ -106,7 +106,7 @@ func location_hell():
 		if hero and hero.current_hp > 0:
 			hero.modify_majesty(-5)
 	_state.current_fantasy = maxi(_state.current_fantasy - 5, 0)
-	_events.add_log(Tr.t("🔥 [Ад] Все боги теряют 5 величия. Игрок теряет 5 фантазии. Фантазия: %d/%d") % [_state.current_fantasy, _state.max_fantasy])
+	_events.add_log(Tr.f("🔥 [Ад] Все боги теряют 5 величия. Игрок теряет 5 фантазии. Фантазия: %d/%d", [_state.current_fantasy, _state.max_fantasy]))
 
 
 # ─── 3) ТОННЕЛИ ──────────────────────────────────────────────
@@ -118,7 +118,7 @@ func location_tunnels():
 		if unit and unit.current_hp > 0:
 			if unit.armor > 50:
 				unit.active_effects.append(BattleEffect.make("regeneration", 7, 1, "", &"location.tunnels"))
-				_events.add_log(Tr.t("🪨 [Тоннели] %s получает регенерацию 7%% (броня %d > 50).") % [unit.unit_name, unit.armor])
+				_events.add_log(Tr.f("🪨 [Тоннели] %s получает регенерацию 7%% (броня %d > 50).", [unit.unit_name, unit.armor]))
 
 
 # ─── 4) ОБЛАКА ───────────────────────────────────────────────
@@ -167,7 +167,7 @@ func location_stars():
 				var _adj_u = _state.enemies_team[_adj]
 				if _adj_u != null and _adj_u.current_hp > 0 and _adj_u != _lib_u:
 					apply_star_cell_buff(_adj_u, li, -1)
-					_events.add_log(Tr.t("⚖️ [Весы] %s делится звёздным баффом клетки %d с %s.") % [_lib_u.unit_name, li + 1, _adj_u.unit_name])
+					_events.add_log(Tr.f("⚖️ [Весы] %s делится звёздным баффом клетки %d с %s.", [_lib_u.unit_name, li + 1, _adj_u.unit_name]))
 
 
 # Применяет звёздный бонус клетки (0=броня,1=реген,2=крит,3=урон) юниту как бафф на duration ходов.
@@ -211,7 +211,7 @@ func location_desert():
 	var sun_glory = _state.ra_sun_glory_active and ra_protects_enemies
 	var hero_dmg = 10 if sun_glory else 5
 	if sun_glory:
-		_events.add_log(Tr.t("☀ [Пустыня] Слава солнцу: герои получают удвоенный зной (%d).") % hero_dmg)
+		_events.add_log(Tr.f("☀ [Пустыня] Слава солнцу: герои получают удвоенный зной (%d).", hero_dmg))
 	if _state.is_location_immune(Locations.DESERT):
 		_events.add_log(Tr.t("☀ [Пустыня] Отряд защищён от зноя — запасы воды из оазиса."))
 	else:
@@ -222,7 +222,7 @@ func location_desert():
 				if actual_hero_dmg > 0:
 					hero.current_hp = maxi(hero.current_hp - actual_hero_dmg, 1)
 					hero.damage_taken.emit(actual_hero_dmg)
-				_events.add_log(Tr.t("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d") % [hero.unit_name, actual_hero_dmg, hp_before, hero.current_hp])
+				_events.add_log(Tr.f("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d", [hero.unit_name, actual_hero_dmg, hp_before, hero.current_hp]))
 	if not ra_protects_enemies:
 		for enemy in _state.enemies_team:
 			if enemy and enemy.current_hp > 0:
@@ -231,7 +231,7 @@ func location_desert():
 				if actual_enemy_dmg > 0:
 					enemy.current_hp = maxi(enemy.current_hp - actual_enemy_dmg, 1)
 					enemy.damage_taken.emit(actual_enemy_dmg)
-				_events.add_log(Tr.t("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d") % [enemy.unit_name, actual_enemy_dmg, hp_before, enemy.current_hp])
+				_events.add_log(Tr.f("☀ [Пустыня] %s получает %d чистого урона. HP: %d → %d", [enemy.unit_name, actual_enemy_dmg, hp_before, enemy.current_hp]))
 	else:
 		_events.add_log(Tr.t("☀ [Пустыня] Жрец Ра защищает всех союзников от зноя Пустыни."))
 
@@ -277,15 +277,15 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 		var inv_heal = raw_dmg * (2 if doubled else 1)
 		var hp_b = target.current_hp
 		target.apply_stat_change("hp", inv_heal)
-		lines.append(Tr.t("🌊 [Глубина] Спокойные воды (инверсия): %s восстанавливает %d HP. HP: %d → %d") % [target.unit_name, inv_heal, hp_b, target.current_hp])
+		lines.append(Tr.f("🌊 [Глубина] Спокойные воды (инверсия): %s восстанавливает %d HP. HP: %d → %d", [target.unit_name, inv_heal, hp_b, target.current_hp]))
 		return lines
 	if is_raging:
 		var dmg = raw_dmg * (2 if doubled else 1)
 		var hp_b = target.current_hp
 		target.take_damage(dmg)
-		lines.append(Tr.t("🌊 [Глубина] Бурные потоки: %s получает %d чистого урона при смене позиции%s. HP: %d → %d") % [target.unit_name, dmg, " (x2)" if doubled else "", hp_b, target.current_hp])
+		lines.append(Tr.f("🌊 [Глубина] Бурные потоки: %s получает %d чистого урона при смене позиции%s. HP: %d → %d", [target.unit_name, dmg, " (x2)" if doubled else "", hp_b, target.current_hp]))
 		if target.current_hp <= 0:
-			lines.append(Tr.t("  → %s повержен водами Глубины!") % target.unit_name)
+			lines.append(Tr.f("  → %s повержен водами Глубины!", target.unit_name))
 			_unit_events.on_unit_killed(target)
 			var team = _state.heroes_team if not target.is_enemy else _state.enemies_team
 			_formation.compact_team(team)
@@ -293,7 +293,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 		var h = heal * (2 if doubled else 1)
 		var hp_b = target.current_hp
 		target.apply_stat_change("hp", h)
-		lines.append(Tr.t("🌊 [Глубина] Спокойные воды: %s восстанавливает %d HP при смене позиции%s. HP: %d → %d") % [target.unit_name, h, " (x2)" if doubled else "", hp_b, target.current_hp])
+		lines.append(Tr.f("🌊 [Глубина] Спокойные воды: %s восстанавливает %d HP при смене позиции%s. HP: %d → %d", [target.unit_name, h, " (x2)" if doubled else "", hp_b, target.current_hp]))
 	return lines
 
 
@@ -308,7 +308,7 @@ func location_island():
 	for hero in _state.heroes_team:
 		if hero and hero.current_hp > 0 and hero.initiative > 0:
 			hero.initiative = maxi(hero.initiative - 1, 0)
-			_events.add_log(Tr.t("🏝 [Остров] %s: инициатива снижена до %d.") % [hero.unit_name, hero.initiative])
+			_events.add_log(Tr.f("🏝 [Остров] %s: инициатива снижена до %d.", [hero.unit_name, hero.initiative]))
 
 # ─── 12) КОРАБЛИ ─────────────────────────────────────────────
 # Уникальное заклинание «Ром» — добавляется в _load_spells().
@@ -347,7 +347,7 @@ func location_swamp():
 		else:
 			_state.swamp_grace_turns_left -= 1
 			if _state.swamp_grace_turns_left <= 0:
-				_events.add_log(Tr.t("🌿 [Топь] %s: время действия эффекта Топи истекло — дебафф снят.") % _state.swamp_grace_unit.unit_name)
+				_events.add_log(Tr.f("🌿 [Топь] %s: время действия эффекта Топи истекло — дебафф снят.", _state.swamp_grace_unit.unit_name))
 				_remove_swamp_debuff(_state.swamp_grace_unit)
 				_state.swamp_grace_unit = null
 
@@ -359,14 +359,14 @@ func location_swamp():
 				_effects.remove_effect_id(_departing, "utoplennitsa_swamp_extend")
 				_state.swamp_grace_unit = _departing
 				_state.swamp_grace_turns_left = _extend_val
-				_events.add_log(Tr.t("🌿 [Топь/Утопленница] %s покидает первую позицию — дебафф Топи держится ещё %d ход(ов).") % [_departing.unit_name, _extend_val])
+				_events.add_log(Tr.f("🌿 [Топь/Утопленница] %s покидает первую позицию — дебафф Топи держится ещё %d {ход|хода|ходов}.", [_departing.unit_name, _extend_val]))
 			else:
 				_remove_swamp_debuff(_departing)
 		if first_hero != null and first_hero == _state.swamp_grace_unit:
 			# Вернулся, пока действовала грация — стек не теряется, грация снимается.
 			_state.swamp_grace_unit = null
 			_state.swamp_grace_turns_left = 0
-			_events.add_log(Tr.t("🌿 [Топь] %s вернулся на первую позицию до истечения — накопленный стек сохранён.") % first_hero.unit_name)
+			_events.add_log(Tr.f("🌿 [Топь] %s вернулся на первую позицию до истечения — накопленный стек сохранён.", first_hero.unit_name))
 		_state.swamp_tracked_unit = first_hero
 		_state.swamp_consecutive_rounds = 0
 
@@ -403,9 +403,9 @@ func location_swamp():
 	_sd_effect.armor_loss += _armor_step
 	_sd_effect.evasion_loss += _evasion_step
 
-	_events.add_log(Tr.t("🌿 [Топь] %s на первой позиции: стек x%d (итого -%d инициатива, -%d брони, -%d уклонения).") % [
+	_events.add_log(Tr.f("🌿 [Топь] %s на первой позиции: стек x%d (итого -%d инициатива, -%d брони, -%d уклонения).", [
 		first_hero.unit_name, _sd_effect.stacks, _sd_effect.init_loss, _sd_effect.armor_loss, _sd_effect.evasion_loss
-	])
+	]))
 
 	# Водяной: если противник получает эффект локации 3 хода подряд — стан
 	if _state.swamp_consecutive_rounds >= 3:
@@ -418,7 +418,7 @@ func location_swamp():
 			var _vd_stun_duration = _abilities.compute_effect_duration(_vd_caster, first_hero, 1, true)
 			if first_hero.apply_stun(_vd_stun_duration, &"location.marsh_vodyanoy"):
 				_passives.notify_stun_applied(first_hero)
-				_events.add_log(Tr.t("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!") % first_hero.unit_name)
+				_events.add_log(Tr.f("🌿 [Водяной] %s: 3 хода подряд под эффектом Топи — оглушён!", first_hero.unit_name))
 			else:
 				_events.add_log(Tr.t("🌿 [Водяной] ") + first_hero.stun_resisted_text())
 		_state.swamp_consecutive_rounds = 0
@@ -446,7 +446,7 @@ func _remove_swamp_debuff(unit: Combatant) -> void:
 			unit.apply_stat_change("armor", _armor_loss)
 			unit.apply_stat_change("evasion", _evasion_loss)
 			unit.active_effects.remove_at(i)
-			_events.add_log(Tr.t("🌿 [Топь] %s покинул первую позицию — дебаффы сняты (+%d инициатива, +%d брони, +%d уклонения).") % [
+			_events.add_log(Tr.f("🌿 [Топь] %s покинул первую позицию — дебаффы сняты (+%d инициатива, +%d брони, +%d уклонения).", [
 				unit.unit_name, _init_loss, _armor_loss, _evasion_loss
-			])
+			]))
 			return

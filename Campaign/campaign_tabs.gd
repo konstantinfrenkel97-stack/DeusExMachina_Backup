@@ -109,7 +109,7 @@ func _make_god_card(path: String) -> Control:
 	# Уровень забвения (если есть).
 	if res != null and res.forgetting_level > 0.0:
 		var fade_lbl := Label.new()
-		fade_lbl.text = Tr.t("Забвение: %.1f / 5.0") % res.forgetting_level
+		fade_lbl.text = Tr.f("Забвение: %.1f / 5.0", res.forgetting_level)
 		fade_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fade_lbl.theme_type_variation = &"Label14"
 		fade_lbl.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
@@ -169,7 +169,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 			if owner_res != null and owner_res.unit_name != "":
 				owner_name = owner_res.unit_name
 			var restrict_lbl := Label.new()
-			restrict_lbl.text = Tr.t("Только для: %s") % owner_name
+			restrict_lbl.text = Tr.f("Только для: %s", owner_name)
 			restrict_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			restrict_lbl.theme_type_variation = &"Label12"
 			restrict_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_COLOR)

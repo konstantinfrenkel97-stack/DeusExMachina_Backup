@@ -16,6 +16,18 @@ var current_locale: String = DEFAULT_LOCALE
 func _ready() -> void:
 	# Язык выбирает GameSettings (сохранённая настройка, по умолчанию русский).
 	TranslationServer.set_locale(current_locale)
+	get_tree().node_added.connect(_on_node_added)
+
+
+## Элементы интерфейса, собранные в коде, получают уже переведённый текст (Tr.t / Tr.f /
+## text_from). Автоперевод Control (auto_translate_mode) переводил бы его второй раз: текст
+## перевода, совпавший с чьим-то русским ключом, подменялся бы, а при смене языка такие
+## элементы вели себя иначе, чем остальные. Поэтому у созданных в коде элементов автоперевод
+## выключен. Надписи, заданные в сценах .tscn (у узла есть owner), переводятся движком, как и
+## раньше.
+func _on_node_added(n: Node) -> void:
+	if n is Control and n.owner == null and n.scene_file_path == "":
+		n.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 
 func set_language(locale: String) -> void:
 	var normalized: String = _normalize_locale(locale)

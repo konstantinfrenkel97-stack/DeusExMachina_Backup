@@ -39,12 +39,12 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	# Леший «Ни шагу» / иммобилизация: цель с эффектом «rooted» не может двигаться
 	for _rs_eff in target.active_effects:
 		if _rs_eff.stat == "rooted":
-			_events.add_log(Tr.t("🌿 %s опутан корнями и не может двигаться.") % target.unit_name)
+			_events.add_log(Tr.f("🌿 %s опутан корнями и не может двигаться.", target.unit_name))
 			return
 	
 	# Кракен и его щупальца: невозможно сдвинуть.
 	if target.is_immovable():
-		_events.add_log(Tr.t("🐙 %s невозможно сдвинуть.") % target.unit_name)
+		_events.add_log(Tr.f("🐙 %s невозможно сдвинуть.", target.unit_name))
 		return
 
 	var new_idx := clampi(idx + distance, 0, members.size() - 1)
@@ -65,9 +65,9 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 					var calm_dmg = CombatCalculator.calculate_fixed_damage(enemy, target, 0.7)
 					if calm_dmg.is_hit and calm_dmg.final_damage > 0:
 						_unit_events.deal_damage(target, calm_dmg.final_damage, calm_dmg.is_crit)
-						_events.add_log(Tr.t("  → [Штиль] %s наносит %d урона за движение %s.") % [enemy.unit_name, calm_dmg.final_damage, target.unit_name])
+						_events.add_log(Tr.f("  → [Штиль] %s наносит %d урона за движение %s.", [enemy.unit_name, calm_dmg.final_damage, target.unit_name]))
 						if target.current_hp <= 0:
-							_events.add_log(Tr.t("  → %s повержен Штилем!") % target.unit_name)
+							_events.add_log(Tr.f("  → %s повержен Штилем!", target.unit_name))
 							_unit_events.on_unit_killed(target)
 							compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
 							_outcome.check_battle_end()
@@ -77,7 +77,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	if target.special_effect_type == "naga_move_luck":
 		target.apply_stat_change("crit", 7)
 		target.active_effects.append(BattleEffect.make("crit", 7, 2, "naga_move_luck", &"passive.naga_warrior"))
-		_events.add_log(Tr.t("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).") % target.unit_name)
+		_events.add_log(Tr.f("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).", target.unit_name))
 	# Асура: сброс «Чёрной полосы» meta, если марка истекла (проверка активных марок streak)
 	var _asura_has_streak := false
 	for _as_m in _marks.position_marks:
@@ -96,7 +96,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	if target.special_effect_type == "aries_path_buffs" and CombatManager.selected_location_id == Locations.STARS:
 		for _ar_pos in range(mini(idx, new_idx), maxi(idx, new_idx) + 1):
 			_locations.apply_star_cell_buff(target, _ar_pos, 1)
-		_events.add_log(Tr.t("🐏 [Овен] %s получает звёздные баффы пройденных клеток.") % target.unit_name)
+		_events.add_log(Tr.f("🐏 [Овен] %s получает звёздные баффы пройденных клеток.", target.unit_name))
 
 	# ═══ Локация: Глубина — урон/лечение при смене позиции ═══
 	_locations.location_depths_on_move(target)
@@ -150,9 +150,9 @@ func _on_unit_moved(target: Combatant):
 			if _wc_dmg > 0 and target.current_hp > 0:
 				var _wc_hp_before = target.current_hp
 				target.take_damage(_wc_dmg)
-				_events.add_log(Tr.t("🌊 [Рассекающий волны] %s получает %d урона за перемещение. HP: %d → %d") % [target.unit_name, _wc_dmg, _wc_hp_before, target.current_hp])
+				_events.add_log(Tr.f("🌊 [Рассекающий волны] %s получает %d урона за перемещение. HP: %d → %d", [target.unit_name, _wc_dmg, _wc_hp_before, target.current_hp]))
 				if target.current_hp <= 0:
-					_events.add_log(Tr.t("  → %s повержен!") % target.unit_name)
+					_events.add_log(Tr.f("  → %s повержен!", target.unit_name))
 					target.killed_by = _wc_u
 					_unit_events.on_unit_killed(target)
 					var _wc_team = _state.heroes_team if target.is_enemy == false else _state.enemies_team

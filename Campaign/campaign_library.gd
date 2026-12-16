@@ -73,14 +73,14 @@ func _show_library_read_window() -> void:
 	], 0)
 
 	var desc := Label.new()
-	desc.text = Tr.t("Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда.") % CampaignState.spells.LIBRARY_READ_FANTASY_BONUS
+	desc.text = Tr.f("Каждый прочитанный том увеличивает максимальный запас фантазии на %d — навсегда.", CampaignState.spells.LIBRARY_READ_FANTASY_BONUS)
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.theme_type_variation = &"Label15"
 	vb.add_child(desc)
 
 	var progress := Label.new()
-	progress.text = Tr.t("Уже прочитано: +%d к максимальной фантазии") % CampaignState.library_max_fantasy_bonus
+	progress.text = Tr.f("Уже прочитано: +%d к максимальной фантазии", CampaignState.library_max_fantasy_bonus)
 	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress.theme_type_variation = &"Label14"
 	progress.add_theme_color_override("font_color", Color(0.75, 0.82, 0.95))
@@ -91,7 +91,7 @@ func _show_library_read_window() -> void:
 	var can_afford := thoughts_amount >= cost
 
 	var cost_label := Label.new()
-	cost_label.text = Tr.t("Стоимость: %d мыслей (есть: %d)") % [cost, thoughts_amount]
+	cost_label.text = Tr.f("Стоимость: %d мыслей (есть: %d)", [cost, thoughts_amount])
 	cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cost_label.theme_type_variation = &"Label15"
 	if not can_afford:
@@ -99,7 +99,7 @@ func _show_library_read_window() -> void:
 	vb.add_child(cost_label)
 
 	var read_btn := Button.new()
-	read_btn.text = Tr.t("Читать (%d мыслей)") % cost
+	read_btn.text = Tr.f("Читать (%d мыслей)", cost)
 	read_btn.custom_minimum_size = Vector2(0, 50)
 	read_btn.theme_type_variation = &"Button18"
 	read_btn.disabled = not can_afford
@@ -115,7 +115,7 @@ func _do_read_library_books() -> void:
 	_screen._roster._refresh_currencies()
 	_show_library_result(
 		Tr.t("Ещё один том прочитан!"),
-		Tr.t("Максимальная фантазия увеличена на %d (итого: +%d).") % [CampaignState.spells.LIBRARY_READ_FANTASY_BONUS, CampaignState.library_max_fantasy_bonus]
+		Tr.f("Максимальная фантазия увеличена на %d (итого: +%d).", [CampaignState.spells.LIBRARY_READ_FANTASY_BONUS, CampaignState.library_max_fantasy_bonus])
 	)
 
 ## Возвращает пути ко всем заклинаниям (для карточек улучшения) — сканирует res://Spells
@@ -176,7 +176,7 @@ func _show_library_spell_upgrade_window() -> void:
 		card.custom_minimum_size = Vector2(150, 130)
 		card.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.theme_type_variation = &"Button15"
-		var level_text := Tr.t("\n(ур. %d/2)") % level if level > 0 else ""
+		var level_text := Tr.f("\n(ур. %d/2)", level) if level > 0 else ""
 		card.text = "%s%s" % [Tr.t(spell.spell_name), level_text]
 		var icon_tex := spell.get_icon_texture()
 		if icon_tex != null:
@@ -259,7 +259,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		compare_row.theme_type_variation = &"HBox24"
 		vb.add_child(compare_row)
 
-		var left_panel := _make_spell_stage_panel(Tr.t("Сейчас (ур. %d)") % current_level, spell, current_display)
+		var left_panel := _make_spell_stage_panel(Tr.f("Сейчас (ур. %d)", current_level), spell, current_display)
 		left_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		left_panel.size_flags_stretch_ratio = 1.0
 		left_panel.custom_minimum_size = Vector2(320, 220)
@@ -280,7 +280,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		var essence_path: String = str(cost["essence_path"])
 		var thoughts_amount := CampaignState.currencies.get_currency_amount(CampaignState.THOUGHTS_PATH)
 		var cost_label := Label.new()
-		var cost_text := Tr.t("%d мыслей") % thoughts_cost
+		var cost_text := Tr.f("%d мыслей", thoughts_cost)
 		if next_level == 2:
 			if essence_path != "":
 				var essence_res := load(essence_path) as ItemResource
@@ -297,7 +297,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 		arrow_col.add_child(cost_label)
 		compare_row.add_child(arrow_col)
 
-		var right_panel := _make_spell_stage_panel(Tr.t("Станет (ур. %d)") % next_level, spell, next_display)
+		var right_panel := _make_spell_stage_panel(Tr.f("Станет (ур. %d)", next_level), spell, next_display)
 		right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		right_panel.size_flags_stretch_ratio = 1.0
 		right_panel.custom_minimum_size = Vector2(320, 220)
@@ -355,7 +355,7 @@ func _make_spell_stage_panel(stage_title: String, spell: SpellResource, display:
 	inner.add_child(name_label)
 
 	var cost_label := Label.new()
-	cost_label.text = Tr.t("Стоимость: %d фантазии") % int(display["cost"])
+	cost_label.text = Tr.f("Стоимость: %d фантазии", int(display["cost"]))
 	cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cost_label.theme_type_variation = &"Label14"
 	inner.add_child(cost_label)
@@ -379,7 +379,7 @@ func _do_upgrade_spell(path: String) -> void:
 	var new_level := CampaignState.spells.get_spell_upgrade_level(path)
 	_show_library_result(
 		Tr.t("Сюжет осмыслен!"),
-		Tr.t("«%s» улучшено до уровня %d.") % [spell_name, new_level]
+		Tr.f("«%s» улучшено до уровня %d.", [spell_name, new_level])
 	)
 
 func _show_library_result(title_text: String, message: String) -> void:

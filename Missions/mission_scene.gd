@@ -281,10 +281,10 @@ func _choice_display_text(choice: MissionChoice) -> String:
 	if required_god != null:
 		var god_name: String = required_god.get_display_name()
 		if god_name.strip_edges() != "":
-			notes.append(Tr.t("нужен %s") % god_name)
+			notes.append(Tr.f("нужен %s", god_name))
 	var stat_check: StatCheck = choice.stat_check
 	if stat_check != null:
-		notes.append(Tr.t("проверка: %s %d%%") % [stat_check.display_stat(), _stat_check_success_percent(stat_check)])
+		notes.append(Tr.f("проверка: %s %d%%", [stat_check.display_stat(), _stat_check_success_percent(stat_check)]))
 	if notes.is_empty():
 		return base_text
 	return "%s (%s)" % [base_text, "; ".join(notes)]
@@ -331,7 +331,7 @@ func _apply_stat_check_icon_label(btn: Button, choice: MissionChoice) -> void:
 	if icon == "":
 		return
 	var plain := btn.text
-	var word := Tr.t("проверка: %s ") % stat_check.display_stat()
+	var word := Tr.f("проверка: %s ", stat_check.display_stat())
 	var at := plain.rfind(word)
 	if at < 0:
 		return
@@ -354,7 +354,7 @@ func _apply_stat_check_icon_label(btn: Button, choice: MissionChoice) -> void:
 	label.add_theme_color_override("default_color", text_color)
 	label.text = "[center]%s[/center]" % rich
 	btn.add_child(label)
-	btn.tooltip_text = Tr.t("Проверка: %s") % stat_check.display_stat()
+	btn.tooltip_text = Tr.f("Проверка: %s", stat_check.display_stat())
 	# Цвет текста при наведении — как у обычных кнопок выбора.
 	if not btn.disabled:
 		btn.mouse_entered.connect(func(): label.add_theme_color_override("default_color", hover_color))
@@ -410,7 +410,7 @@ func _present_outcome(outcome: MissionOutcome, choice: MissionChoice) -> void:
 	var lines: Array[String] = []
 	var stat_check: StatCheck = choice.stat_check if choice != null else null
 	if stat_check != null:
-		lines.append(Tr.t("[b]Проверка: %s[/b]") % stat_check.display_stat())
+		lines.append(Tr.f("[b]Проверка: %s[/b]", stat_check.display_stat()))
 	var result_text: String = Localization.text_from(outcome, "result_text", outcome.result_text) if outcome != null else ""
 	if result_text != "":
 		lines.append(result_text)
@@ -881,7 +881,7 @@ func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, 
 	_add_stat_bar(bars_col, Tr.t("Исцелено"), healed, max_healed, Color(0.3, 0.8, 0.35))
 	if forgetting_gained > 0.0:
 		var forgetting_label := Label.new()
-		forgetting_label.text = Tr.t("Забвение: +%s") % _format_forgetting_amount(forgetting_gained)
+		forgetting_label.text = Tr.f("Забвение: +%s", _format_forgetting_amount(forgetting_gained))
 		forgetting_label.theme_type_variation = &"Label14"
 		forgetting_label.add_theme_color_override("font_color", Color(0.85, 0.55, 0.55))
 		bars_col.add_child(forgetting_label)

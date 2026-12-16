@@ -50,9 +50,9 @@ func describe() -> Array[Dictionary]:
 	for b in nemesis_buffs:
 		if b != null and b.value != 0:
 			var d := MissionEffect.describe_buff(b)
-			out.append({"icon": d.icon, "text": Tr.t("%s — Немезис") % d.text})
+			out.append({"icon": d.icon, "text": Tr.f("%s — Немезис", d.text)})
 	if nemesis_hp_percent != 0:
-		out.append({"icon": MissionEffect.STAT_ICONS.health, "text": Tr.t("%s%% здоровья Немезиса") % MissionEffect.signed(nemesis_hp_percent)})
+		out.append({"icon": MissionEffect.STAT_ICONS.health, "text": Tr.f("%s%% здоровья Немезиса", MissionEffect.signed(nemesis_hp_percent))})
 	if others_hp_percent != 0:
-		out.append({"icon": MissionEffect.STAT_ICONS.health, "text": Tr.t("%s%% здоровья его свиты") % MissionEffect.signed(others_hp_percent)})
+		out.append({"icon": MissionEffect.STAT_ICONS.health, "text": Tr.f("%s%% здоровья его свиты", MissionEffect.signed(others_hp_percent))})
 	return out

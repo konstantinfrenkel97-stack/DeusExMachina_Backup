@@ -23,4 +23,4 @@ func validate() -> Array[String]:
 func describe() -> Array[Dictionary]:
 	if delta == 0:
 		return []
-	return [{"icon": "", "text": Tr.t("Следующая проверка %s на %d%%") % [Tr.t("сложнее") if delta > 0 else Tr.t("легче"), absi(delta)]}]
+	return [{"icon": "", "text": Tr.f("Следующая проверка %s на %d%%", [Tr.t("сложнее") if delta > 0 else Tr.t("легче"), absi(delta)])}]

@@ -46,8 +46,8 @@ func _saru_tricks(ctx: AbilityContext) -> void:
 	_effects.dispel_effects(ctx.target, "buff")
 	if ctx.target.active_stance != null:
 		ctx.target.break_stance()
-		ctx.log_lines.append(Tr.t("  → [Обезьяньи трюки] Стойка %s сбита.") % ctx.target.unit_name)
-	ctx.log_lines.append(Tr.t("  → [Обезьяньи трюки] С %s сняты все баффы.") % ctx.target.unit_name)
+		ctx.log_lines.append(Tr.f("  → [Обезьяньи трюки] Стойка %s сбита.", ctx.target.unit_name))
+	ctx.log_lines.append(Tr.f("  → [Обезьяньи трюки] С %s сняты все баффы.", ctx.target.unit_name))
 
 # Нага воин: «Бросок кобры» — вперёд 1 + DoT 0.3 на 2 хода
 func _naga_cobra_throw(ctx: AbilityContext) -> void:
@@ -58,7 +58,7 @@ func _naga_cobra_throw(ctx: AbilityContext) -> void:
 	var _nc_dot := int(ctx.attacker.damage * 0.3)
 	if ctx.attack_landed and _nc_dot > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _nc_dot, 2, "", &"naga_warrior.cobra_throw"))
-		ctx.log_lines.append(Tr.t("  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.") % [ctx.target.unit_name, _nc_dot])
+		ctx.log_lines.append(Tr.f("  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.", [ctx.target.unit_name, _nc_dot]))
 
 # Нага монах: «Кармическое наказание» — все противники -12 точности -5 уклонения
 func _naga_karma_punish(ctx: AbilityContext) -> void:
@@ -82,20 +82,20 @@ func _coatl_acid_breath(ctx: AbilityContext) -> void:
 				_effects.add_debuff(_ab_t, BattleEffect.make("periodic_damage", _ab_dot, 2, "", &"coatl.acid_breath"))
 			_effects.add_debuff(_ab_t, BattleEffect.make("armor", -10, 2, "coatl_acid", &"coatl.acid_breath"))
 	if _ab_dot > 0:
-		ctx.log_lines.append(Tr.t("  → [Кислотное дыхание] Цели получают периодический урон (%d) и -10 брони на 2 хода.") % _ab_dot)
+		ctx.log_lines.append(Tr.f("  → [Кислотное дыхание] Цели получают периодический урон (%d) и -10 брони на 2 хода.", _ab_dot))
 
 # Коатль: «Ветра судьбы» — вперёд 1 + метка невинности 3 хода
 func _coatl_winds(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
 		_formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	ctx.attacker.active_effects.append(BattleEffect.make("trigger_marker", 0, 3, "cupid_innocence", &"coatl.winds"))
-	ctx.log_lines.append(Tr.t("  → [Ветра судьбы] %s: вперёд 1, метка невинности на 3 хода.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Ветра судьбы] %s: вперёд 1, метка невинности на 3 хода.", ctx.attacker.unit_name))
 
 # Асура: «Проклятие отчаяния» — +1 к числу зарядов curse_pending
 func _asura_curse(ctx: AbilityContext) -> void:
 	ctx.attacker.mech.asura_curse_pending += 1
 	var _ac_cur := ctx.attacker.mech.asura_curse_pending
-	ctx.log_lines.append(Tr.t("  → [Проклятие отчаяния] %s: следующий «Удар хаоса» наложит DoT 0.4 на 5 ходов (зарядов: %d).") % [ctx.attacker.unit_name, _ac_cur])
+	ctx.log_lines.append(Tr.f("  → [Проклятие отчаяния] %s: следующий «Удар хаоса» наложит DoT 0.4 на 5 ходов (зарядов: %d).", [ctx.attacker.unit_name, _ac_cur]))
 
 # Асура: «Удар хаоса» — меняет базовую удачу цели на 0-10 на 1 ход; если есть curse → DoT 0.4 на 5 ходов
 func _asura_chaos_strike(ctx: AbilityContext) -> void:
@@ -109,16 +109,16 @@ func _asura_chaos_strike(ctx: AbilityContext) -> void:
 		var _ac_dot := int(ctx.attacker.damage * 0.4)
 		if _ac_dot > 0:
 			_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ac_dot, 5, "", &"asura.curse"))
-			ctx.log_lines.append(Tr.t("  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _ac_dot])
+			ctx.log_lines.append(Tr.f("  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.", [ctx.target.unit_name, _ac_dot]))
 		ctx.attacker.mech.asura_curse_pending = _ac_cur - 1
-	ctx.log_lines.append(Tr.t("  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.") % [ctx.target.unit_name, int(_acs_new_crit * 100)])
+	ctx.log_lines.append(Tr.f("  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.", [ctx.target.unit_name, int(_acs_new_crit * 100)]))
 
 # Асура: «Чёрная полоса» — флаг серии для ИИ
 func _asura_streak(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
 	ctx.attacker.mech.asura_streak_active = true
-	ctx.log_lines.append(Tr.t("  → [Чёрная полоса] Марка на %s.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Чёрная полоса] Марка на %s.", ctx.target.unit_name))
 
 # Цветочная фея: «Неудержимое цветение» — всем врагам регенерация 5% и периодический урон
 func _flower_unstoppable_bloom(ctx: AbilityContext) -> void:
@@ -129,14 +129,14 @@ func _flower_unstoppable_bloom(ctx: AbilityContext) -> void:
 			_fb_f.active_effects.append(BattleEffect.make("regeneration", 5, 2, "flower_unstoppable_bloom", &"flower_fairy.unstoppable_bloom"))
 			if _fb_pdmg > 0:
 				_effects.add_debuff(_fb_f, BattleEffect.make("periodic_damage", _fb_pdmg, 2, "", &"flower_fairy.unstoppable_bloom"))
-	ctx.log_lines.append(Tr.t("  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода.") % _fb_pdmg)
+	ctx.log_lines.append(Tr.f("  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода.", _fb_pdmg))
 
 # Фея шипов: «Колючий куст» — марка на союзника (отражение 30% урона феи)
 func _thorn_bush(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target and ctx.target.current_hp > 0):
 		return
 	ctx.target.active_effects.append(BattleEffect.make("thorn_bush_mark", 1, 3, "thorn_bush_mark", &"thorn_fairy.thorn_bush").with_owner(ctx.attacker))
-	ctx.log_lines.append(Tr.t("  → [Колючий куст] %s под защитой: атаковавший получит 30%% урона феи шипов (3 хода).") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Колючий куст] %s под защитой: атаковавший получит 30%% урона феи шипов (3 хода).", ctx.target.unit_name))
 
 # Альрауне: «Высасывание жизни» — лечение 30% от урона
 func _alraune_life_drain(ctx: AbilityContext) -> void:
@@ -146,14 +146,14 @@ func _alraune_life_drain(ctx: AbilityContext) -> void:
 	if _ld_heal > 0:
 		var _ld_hp_b = ctx.attacker.current_hp
 		ctx.attacker.apply_stat_change("hp", _ld_heal)
-		ctx.log_lines.append(Tr.t("  → [Высасывание жизни] %s восстанавливает %d HP (%d → %d).") % [ctx.attacker.unit_name, _ld_heal, _ld_hp_b, ctx.attacker.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Высасывание жизни] %s восстанавливает %d HP (%d → %d).", [ctx.attacker.unit_name, _ld_heal, _ld_hp_b, ctx.attacker.current_hp]))
 
 # Друид: «Стимулировать рост» — союзник +4 урона навсегда
 func _druid_stimulate_growth(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target and ctx.target.current_hp > 0):
 		return
 	_effects.apply_buff_to_unit(ctx.target, "damage", 4, -1, "druid_stimulate_growth", &"druid.stimulate_growth")
-	ctx.log_lines.append(Tr.t("  → [Стимулировать рост] %s: +4 урона до конца боя.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Стимулировать рост] %s: +4 урона до конца боя.", ctx.target.unit_name))
 
 # Друид: «Гнев природы» — +1 к длительности всех дебаффов цели
 func _druid_natures_wrath(ctx: AbilityContext) -> void:
@@ -166,7 +166,7 @@ func _druid_natures_wrath(ctx: AbilityContext) -> void:
 		if _nw_v < 0 and _nw_d > 0 and _nw_e.stat != "stun":
 			_nw_e.duration = _nw_d + 1
 			_nw_cnt += 1
-	ctx.log_lines.append(Tr.t("  → [Гнев природы] %s: длительность %d дебафф(ов) +1.") % [ctx.target.unit_name, _nw_cnt])
+	ctx.log_lines.append(Tr.f("  → [Гнев природы] %s: длительность %d {дебафф|дебаффа|дебаффов} +1.", [ctx.target.unit_name, _nw_cnt]))
 
 # Единорог: «Очищающий рог» — +15% урона за каждый дебафф (доп. чистый урон)
 func _unicorn_cleansing_horn(ctx: AbilityContext) -> void:
@@ -179,7 +179,7 @@ func _unicorn_cleansing_horn(ctx: AbilityContext) -> void:
 		if _ch_bonus > 0:
 			var _ch_hp_b = ctx.target.current_hp
 			ctx.target.take_damage(_ch_bonus)
-			ctx.log_lines.append(Tr.t("  → [Очищающий рог] +%d чистого урона за %d дебафф(ов). HP: %d → %d") % [_ch_bonus, _ch_debuffs, _ch_hp_b, ctx.target.current_hp])
+			ctx.log_lines.append(Tr.f("  → [Очищающий рог] +%d чистого урона за %d {дебафф|дебаффа|дебаффов}. HP: %d → %d", [_ch_bonus, _ch_debuffs, _ch_hp_b, ctx.target.current_hp]))
 
 # Единорог: «Кровь единорога» — потерять 10% HP, полностью вылечить союзника
 func _unicorn_blood(ctx: AbilityContext) -> void:
@@ -189,11 +189,11 @@ func _unicorn_blood(ctx: AbilityContext) -> void:
 	ctx.attacker.take_damage(_ub_cost)
 	var _ub_hp_b = ctx.target.current_hp
 	ctx.target.apply_stat_change("hp", ctx.target.max_hp)
-	ctx.log_lines.append(Tr.t("  → [Кровь единорога] %s теряет %d HP, %s восстанавливает полное HP (%d → %d).") % [ctx.attacker.unit_name, _ub_cost, ctx.target.unit_name, _ub_hp_b, ctx.target.current_hp])
+	ctx.log_lines.append(Tr.f("  → [Кровь единорога] %s теряет %d HP, %s восстанавливает полное HP (%d → %d).", [ctx.attacker.unit_name, _ub_cost, ctx.target.unit_name, _ub_hp_b, ctx.target.current_hp]))
 
 # Ракшас: «Злобный удар» — если у цели <10% удачи, урон становится чистым
 func _dmg_rakshasa_vicious_strike(ctx: AbilityContext) -> void:
 	if not (ctx.target.crit_chance < 0.10):
 		return
 	ctx.final_damage = ctx.raw_damage
-	ctx.log_lines.append(Tr.t("  → [Злобный удар] Урон чистый (удача цели %d%% < 10%%).") % int(ctx.target.crit_chance * 100))
+	ctx.log_lines.append(Tr.f("  → [Злобный удар] Урон чистый (удача цели %d%% < 10%%).", int(ctx.target.crit_chance * 100)))

@@ -8,61 +8,61 @@ class_name DataTables
 static func describe_effect(effect: String, val: int) -> String:
 	match effect:
 		"target_root": return Tr.t("Обездвиживает цель")
-		"target_push_forward": return Tr.t("Толкает цель вперёд на %d") % val
-		"target_pull_forward": return Tr.t("Притягивает цель вперёд на %d") % val
-		"target_heal_percent": return Tr.t("Лечит цель на %d%% HP") % val
-		"target_extend_location_effect": return Tr.t("Продлевает на цели текущий штраф или бонус от выбранной локации на %d ход.") % val
+		"target_push_forward": return Tr.f("Толкает цель вперёд на %d", val)
+		"target_pull_forward": return Tr.f("Притягивает цель вперёд на %d", val)
+		"target_heal_percent": return Tr.f("Лечит цель на %d%% HP", val)
+		"target_extend_location_effect": return Tr.f("Продлевает на цели текущий штраф или бонус от выбранной локации на %d ход.", val)
 		"self_thor_hammer_of_lightning": return Tr.t("Метка Громового молота: после атак по врагу задевает всех противников")
-		"self_thor_fight_me_heal": return Tr.t("Лечится на %d%% максимального здоровья при попадании по себе") % val
-		"self_push_forward": return Tr.t("Продвигается вперёд на %d") % val
-		"self_push_back": return Tr.t("Отходит назад на %d") % val
+		"self_thor_fight_me_heal": return Tr.f("Лечится на %d%% максимального здоровья при попадании по себе", val)
+		"self_push_forward": return Tr.f("Продвигается вперёд на %d", val)
+		"self_push_back": return Tr.f("Отходит назад на %d", val)
 		"self_provocation_mark": return Tr.t("Получает метку провокации")
-		"self_fog_accuracy": return Tr.t("+%d к точности в тумане") % val
-		"self_damage_hp_percent": return Tr.t("Наносит себе %d%% от максимального здоровья") % val
-		"self_damage_dealt_percent": return Tr.t("Наносит себе %d%% от нанесённого урона") % val
-		"push_forward": return Tr.t("Продвигает вперёд на %d") % val
-		"medusa_curse_initiative": return Tr.t("-%d к инициативе цели") % val
-		"enemy_push_back": return Tr.t("Отталкивает врага назад на %d") % val
-		"enemy_periodic_damage": return Tr.t("Периодический урон врагу: %d/ход") % val
+		"self_fog_accuracy": return Tr.f("+%d к точности в тумане", val)
+		"self_damage_hp_percent": return Tr.f("Наносит себе %d%% от максимального здоровья", val)
+		"self_damage_dealt_percent": return Tr.f("Наносит себе %d%% от нанесённого урона", val)
+		"push_forward": return Tr.f("Продвигает вперёд на %d", val)
+		"medusa_curse_initiative": return Tr.f("-%d к инициативе цели", val)
+		"enemy_push_back": return Tr.f("Отталкивает врага назад на %d", val)
+		"enemy_periodic_damage": return Tr.f("Периодический урон врагу: %d/ход", val)
 		"crit_stun": return Tr.t("При критическом ударе оглушает цель")
-		"ally_pull_forward": return Tr.t("Притягивает союзника вперёд на %d") % val
-		"target_periodic_damage": return Tr.t("Периодический урон цели: %d/ход") % val
-		"ally_buff_evasion": return Tr.t("+%d к уклонению союзнику") % val
-		"asura_streak_debuff": return Tr.t("-%d к удаче цели") % val
-		"raven_mark_accuracy": return Tr.t("После атаки отмеченной цели атакующий получает +%d к точности") % val
+		"ally_pull_forward": return Tr.f("Притягивает союзника вперёд на %d", val)
+		"target_periodic_damage": return Tr.f("Периодический урон цели: %d/ход", val)
+		"ally_buff_evasion": return Tr.f("+%d к уклонению союзнику", val)
+		"asura_streak_debuff": return Tr.f("-%d к удаче цели", val)
+		"raven_mark_accuracy": return Tr.f("После атаки отмеченной цели атакующий получает +%d к точности", val)
 		"voodoo_mark": return Tr.t("50% полученного урона переносится на юнита позади")
 		"chernobog_endless_horror": return Tr.t("Ужас не заканчивается после срабатывания")
 		"copy_location_effect": return Tr.t("Копирует эффект текущей локации")
-		"self_buff_damage": return Tr.t("+%d к атаке") % val
-		"self_buff_armor": return Tr.t("+%d к броне") % val
-		"self_buff_accuracy": return Tr.t("+%d к точности") % val
-		"self_buff_evasion": return Tr.t("+%d к уклонению") % val
-		"self_buff_crit": return Tr.t("+%d%% к удаче") % val
-		"target_debuff_accuracy": return Tr.t("-%d к точности цели") % val
-		"target_debuff_damage": return Tr.t("-%d к атаке цели") % val
-		"target_debuff_armor": return Tr.t("-%d к броне цели") % val
-		"target_lose_majesty": return Tr.t("Цель теряет %d величия") % val
-		"target_stun_chance": return Tr.t("С вероятностью %d%% оглушает цель") % val
-		"target_push_back": return Tr.t("Толкает цель назад на %d") % val
-		"target_debuff_evasion": return Tr.t("-%d к уклонению цели") % val
-		"self_heal_percent": return Tr.t("Лечение %d%% HP") % val
-		"heal_flat": return Tr.t("Лечение %d HP") % val
+		"self_buff_damage": return Tr.f("+%d к атаке", val)
+		"self_buff_armor": return Tr.f("+%d к броне", val)
+		"self_buff_accuracy": return Tr.f("+%d к точности", val)
+		"self_buff_evasion": return Tr.f("+%d к уклонению", val)
+		"self_buff_crit": return Tr.f("+%d%% к удаче", val)
+		"target_debuff_accuracy": return Tr.f("-%d к точности цели", val)
+		"target_debuff_damage": return Tr.f("-%d к атаке цели", val)
+		"target_debuff_armor": return Tr.f("-%d к броне цели", val)
+		"target_lose_majesty": return Tr.f("Цель теряет %d величия", val)
+		"target_stun_chance": return Tr.f("С вероятностью %d%% оглушает цель", val)
+		"target_push_back": return Tr.f("Толкает цель назад на %d", val)
+		"target_debuff_evasion": return Tr.f("-%d к уклонению цели", val)
+		"self_heal_percent": return Tr.f("Лечение %d%% HP", val)
+		"heal_flat": return Tr.f("Лечение %d HP", val)
 		"dispel_buffs": return Tr.t("Снятие баффов")
 		"dispel_debuffs": return Tr.t("Снятие дебаффов")
 		"self_dispel_debuffs": return Tr.t("Снятие дебаффов с себя")
 		"cleanse_all": return Tr.t("Очистка всех эффектов")
 		"all_allies_dispel_debuffs": return Tr.t("Снятие дебаффов со всех союзников")
-		"self_pull_forward": return Tr.t("Притягивание вперёд на %d") % val
-		"push_back": return Tr.t("Отталкивание назад на %d") % val
-		"pull_forward": return Tr.t("Притягивание вперёд на %d") % val
+		"self_pull_forward": return Tr.f("Притягивание вперёд на %d", val)
+		"push_back": return Tr.f("Отталкивание назад на %d", val)
+		"pull_forward": return Tr.f("Притягивание вперёд на %d", val)
 		"stun": return Tr.t("Оглушение")
-		"periodic_damage": return Tr.t("Периодический урон: %d/ход") % val
-		"regeneration": return Tr.t("Регенерация: %d%% HP/ход") % val
+		"periodic_damage": return Tr.f("Периодический урон: %d/ход", val)
+		"regeneration": return Tr.f("Регенерация: %d%% HP/ход", val)
 		"neverending_storm_mark": return Tr.t("Метка Вечной Бури")
 		"innocence_mark": return Tr.t("Метка невинности")
 		"dispel_accuracy_debuffs": return Tr.t("Снятие штрафов точности")
-		"All_Allies_buff_accuracy": return Tr.t("+%d к точности всем союзникам") % val
-		"random_stat_buff": return Tr.t("+%d к случайной характеристике") % val
+		"All_Allies_buff_accuracy": return Tr.f("+%d к точности всем союзникам", val)
+		"random_stat_buff": return Tr.f("+%d к случайной характеристике", val)
 		"steal_buffs": return Tr.t("Кража баффов")
 		"restart_battle": return Tr.t("Начинает бой заново в тех же условиях")
 		_:
@@ -70,10 +70,10 @@ static func describe_effect(effect: String, val: int) -> String:
 				return _describe_dispel_effect(effect)
 			if effect.contains("debuff"):
 				var stat := _clean_effect_stat(effect, "debuff")
-				return Tr.t("-%d к %s%s") % [absi(val), _effect_stat_name(stat), _effect_scope_text(effect)]
+				return Tr.f("-%d к %s%s", [absi(val), _effect_stat_name(stat), _effect_scope_text(effect)])
 			if effect.contains("buff"):
 				var stat := _clean_effect_stat(effect, "buff")
-				return Tr.t("+%d к %s%s") % [absi(val), _effect_stat_name(stat), _effect_scope_text(effect)]
+				return Tr.f("+%d к %s%s", [absi(val), _effect_stat_name(stat), _effect_scope_text(effect)])
 			return Tr.t("Особый эффект: ") + effect
 
 
@@ -215,7 +215,7 @@ static func describe_active_effect(effect_id: String, stat: String, value: int) 
 		key = stat
 	match key:
 		"cerberus_three_headed": return Tr.t("Три действия за раунд (со следующего раунда), величие за них не начисляется.")
-		"orochi_death_shields": return Tr.t("Общий пул щитов смерти: %d из 8.") % value
+		"orochi_death_shields": return Tr.f("Общий пул щитов смерти: %d из 8.", value)
 		"thor_hammer_of_lightning": return Tr.t("Громовой молот: после способности по противнику все враги получают чистый урон от атаки Тора и могут быть оглушены.")
 		"thor_fight_me_heal": return Tr.t("Тор лечится на 7% максимального здоровья каждый раз, когда по нему попадают атакой.")
 		"neverending_storm_mark": return Tr.t("Нескончаемый шторм: эффект активен до конца боя. В начале хода владельца метки молния бьёт случайного противника.")

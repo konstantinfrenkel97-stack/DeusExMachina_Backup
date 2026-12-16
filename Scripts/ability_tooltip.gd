@@ -36,8 +36,8 @@ static func gold(text: String) -> String:
 static func live_value(percent: float, attack: int) -> String:
 	var pct_text := ("%d" % int(percent)) if is_equal_approx(percent, roundf(percent)) else ("%.1f" % percent)
 	if attack < 0:
-		return Tr.t("%s%% от атаки") % pct_text
-	return Tr.t("%s (%s%% от атаки)") % [gold(str(int(attack * percent / 100.0))), pct_text]
+		return Tr.f("%s%% от атаки", pct_text)
+	return Tr.f("%s (%s%% от атаки)", [gold(str(int(attack * percent / 100.0))), pct_text])
 
 
 ## Подставляет {atk:N} в описании.
@@ -65,11 +65,11 @@ static func build(ability: AbilityResource, attack: int, user_is_enemy: bool) ->
 		lines.append(damage)
 		lines.append("")
 	if ability.majesty_cost > 0:
-		lines.append(Tr.t("Стоимость: %d величия") % ability.majesty_cost)
+		lines.append(Tr.f("Стоимость: %d величия", ability.majesty_cost))
 	if ability.majesty_gain > 0:
-		lines.append(Tr.t("Величие: +%d") % ability.majesty_gain)
+		lines.append(Tr.f("Величие: +%d", ability.majesty_gain))
 	if ability.target_type != "":
-		lines.append(Tr.t("Цель: %s") % DataTables.get_target_type_name(ability.target_type))
+		lines.append(Tr.f("Цель: %s", DataTables.get_target_type_name(ability.target_type)))
 
 	if not has_description:
 		var facts := describe_from_data(ability)
@@ -108,7 +108,7 @@ static func damage_sentence(ability: AbilityResource, attack: int) -> String:
 static func describe_from_data(ability: AbilityResource) -> Array[String]:
 	var out: Array[String] = []
 	if ability.extra_targets_count > 0:
-		out.append(Tr.t("Дополнительные цели: +%d") % ability.extra_targets_count)
+		out.append(Tr.f("Дополнительные цели: +%d", ability.extra_targets_count))
 	for effect in ability.effect_types:
 		var val: int = int(ability.effect_values.get(effect, 0))
 		var text := DataTables.describe_effect(effect, val)
@@ -116,7 +116,7 @@ static func describe_from_data(ability: AbilityResource) -> Array[String]:
 			out.append(text)
 		else:
 			var dur: int = int(ability.effect_durations.get(effect, 1))
-			out.append("%s (%s)" % [text, Tr.t("до конца боя") if dur == -1 else Tr.t("%d ход(ов)") % dur])
+			out.append("%s (%s)" % [text, Tr.t("до конца боя") if dur == -1 else Tr.f("%d {ход|хода|ходов}", dur)])
 	var extra: String = ability.get_display_extra_effect_description().strip_edges()
 	if not DataTables.is_placeholder_description(extra):
 		out.append(extra)
@@ -125,15 +125,15 @@ static func describe_from_data(ability: AbilityResource) -> Array[String]:
 		if ability.hit_dot_attack_ratio > 0.0:
 			parts.append(live_value(ability.hit_dot_attack_ratio * 100.0, -1))
 		if ability.hit_dot_target_max_hp_ratio > 0.0:
-			parts.append(Tr.t("%d%% макс. здоровья цели") % int(round(ability.hit_dot_target_max_hp_ratio * 100.0)))
+			parts.append(Tr.f("%d%% макс. здоровья цели", int(round(ability.hit_dot_target_max_hp_ratio * 100.0))))
 		var when := ""
 		if ability.hit_dot_only_on_crit:
 			when = Tr.t("При критическом ударе: ")
 		elif ability.hit_dot_only_on_landed:
 			when = Tr.t("При попадании: ")
-		out.append(when + Tr.t("периодический урон %s на %d ход(ов).") % [" + ".join(parts), ability.hit_dot_duration])
+		out.append(when + Tr.f("периодический урон %s на %d {ход|хода|ходов}.", [" + ".join(parts), ability.hit_dot_duration]))
 	if ability.has_standard_crit_stun():
-		out.append(Tr.t("При критическом ударе оглушает цель на %d ход(ов).") % ability.crit_stun_turns)
+		out.append(Tr.f("При критическом ударе оглушает цель на %d {ход|хода|ходов}.", ability.crit_stun_turns))
 	if ability.never_miss:
 		out.append(Tr.t("Не может промахнуться."))
 	if ability.breaks_enemy_stances:
@@ -145,18 +145,18 @@ static func describe_from_data(ability: AbilityResource) -> Array[String]:
 		var cond_text := DataTables.describe_effect(ability.condition_effect, ability.condition_effect_value)
 		var cdur: int = ability.condition_effect_duration
 		if not (ability.condition_effect in INSTANT_EFFECTS):
-			cond_text += " (%s)" % (Tr.t("до конца боя") if cdur == -1 else Tr.t("%d ход(ов)") % cdur)
+			cond_text += " (%s)" % (Tr.t("до конца боя") if cdur == -1 else Tr.f("%d {ход|хода|ходов}", cdur))
 		out.append("%s: %s." % [DataTables.get_condition_name(ability.condition).capitalize(), cond_text])
 	if ability.mark_type != "":
-		var mark := Tr.t("Ставит метку на позицию %d стороны %s") % [ability.mark_position + 1,
-			Tr.t("врагов") if ability.mark_target_team == "enemy" else Tr.t("союзников")]
+		var mark := Tr.f("Ставит метку на позицию %d стороны %s", [ability.mark_position + 1,
+			Tr.t("врагов") if ability.mark_target_team == "enemy" else Tr.t("союзников")])
 		if ability.mark_duration > 0:
-			mark += Tr.t(" на %d ход(ов)") % ability.mark_duration
+			mark += Tr.f(" на %d {ход|хода|ходов}", ability.mark_duration)
 		out.append(mark + ".")
 		if ability.mark_damage_percent > 0:
-			out.append(Tr.t("Метка наносит урон: %s.") % live_value(ability.mark_damage_percent, -1))
+			out.append(Tr.f("Метка наносит урон: %s.", live_value(ability.mark_damage_percent, -1)))
 		if ability.mark_effect_type != "":
-			out.append(Tr.t("Метка: %s.") % DataTables.describe_effect(ability.mark_effect_type, ability.mark_effect_value))
+			out.append(Tr.f("Метка: %s.", DataTables.describe_effect(ability.mark_effect_type, ability.mark_effect_value)))
 	var marker := DataTables.get_ability_marker_description(ability.ability_marker)
 	if marker != "":
 		out.append(marker)

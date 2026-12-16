@@ -83,13 +83,13 @@ func _check_code() -> void:
 	_walk("res://", ".gd", files)
 	# Тесты тоже: они проверяют игру через источники эффектов и должны сравнивать id.
 	_walk("res://_test", ".gd", files)
-	var src_value := RegEx.create_from_string('"source_id"\\s*:\\s*(Tr\\.t\\(|"[^"]*"|&"([^"]*)")')
-	var src_call := RegEx.create_from_string('(?:apply_stun\\([^,()]+(?:\\([^()]*\\))?|_strip_effects_by_source\\(|_has_effect_source\\([^,]+|add_forget\\([^,]+|apply_buff_to_unit\\((?:[^()]|\\([^()]*\\))*?)\\s*,?\\s*(Tr\\.t\\(|"[^"]*"\\)|&"([^"]*)")')
+	var src_value := RegEx.create_from_string('"source_id"\\s*:\\s*(Tr\\.[tf]\\(|"[^"]*"|&"([^"]*)")')
+	var src_call := RegEx.create_from_string('(?:apply_stun\\([^,()]+(?:\\([^()]*\\))?|_strip_effects_by_source\\(|_has_effect_source\\([^,]+|add_forget\\([^,]+|apply_buff_to_unit\\((?:[^()]|\\([^()]*\\))*?)\\s*,?\\s*(Tr\\.[tf]\\(|"[^"]*"\\)|&"([^"]*)")')
 	# Эффект боя (BattleEffect): пятый аргумент make(), with_source(), forget().
 	var arg := '(?:[^(),]|\\([^()]*\\))*'
-	var src_make := RegEx.create_from_string('BattleEffect\\.make\\(' + arg + ',' + arg + ',' + arg + ',' + arg + ',\\s*(Tr\\.t\\(|"[^"]*"|&"([^"]*)")')
-	var src_with := RegEx.create_from_string('(?:\\.with_source\\(|BattleEffect\\.forget\\(' + arg + ',)\\s*(Tr\\.t\\(|"[^"]*"|&"([^"]*)")')
-	var tr_compare := RegEx.create_from_string('(==|!=)\\s*Tr\\.t\\(|Tr\\.t\\([^)]*\\)\\s*(==|!=)')
+	var src_make := RegEx.create_from_string('BattleEffect\\.make\\(' + arg + ',' + arg + ',' + arg + ',' + arg + ',\\s*(Tr\\.[tf]\\(|"[^"]*"|&"([^"]*)")')
+	var src_with := RegEx.create_from_string('(?:\\.with_source\\(|BattleEffect\\.forget\\(' + arg + ',)\\s*(Tr\\.[tf]\\(|"[^"]*"|&"([^"]*)")')
+	var tr_compare := RegEx.create_from_string('(==|!=)\\s*Tr\\.[tf]\\(|Tr\\.[tf]\\([^)]*\\)\\s*(==|!=)')
 	# Сравнение источника эффекта со строкой: ae.get("source_id", ...) == "…" / ae["source_id"] != "…".
 	var src_compare := RegEx.create_from_string('(?:"source_id"(?:\\s*,[^)]*\\))?\\]?\\)?|\\.source_id)\\s*(?:==|!=)\\s*&?"([^"]*)"')
 	var name_compare := RegEx.create_from_string('\\.(unit_name|spell_name|item_name)\\s*(==|!=|in\\s)|\\b(ab|ability|spell)\\.name\\s*(==|!=)')
@@ -106,7 +106,7 @@ func _check_code() -> void:
 				for m in re.search_all(line):
 					checked += 1
 					var lit: String = m.get_string(1)
-					if lit.begins_with("Tr.t(") or lit.begins_with("\""):
+					if lit.begins_with("Tr.t(") or lit.begins_with("Tr.f(") or lit.begins_with("\""):
 						_f("%s: источник эффекта — текст, а не id: %s" % [where, line.strip_edges()])
 					elif m.get_string(2) != "" and not EffectSource.is_known(StringName(m.get_string(2))):
 						_f("%s: неизвестный id источника %s" % [where, m.get_string(2)])

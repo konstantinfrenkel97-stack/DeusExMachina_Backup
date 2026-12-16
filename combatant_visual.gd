@@ -417,7 +417,7 @@ func set_target_highlight(kind: String) -> void:
 ## CombatCalculator.preview_ability_damage()).
 func show_target_preview(hit_chance: float, predicted_damage: int) -> void:
 	_ensure_preview_label()
-	_preview_label.text = Tr.t("Шанс попадания: %d%%") % int(round(hit_chance * 100.0))
+	_preview_label.text = Tr.f("Шанс попадания: %d%%", int(round(hit_chance * 100.0)))
 	_preview_label.visible = true
 	var bar_width: float = hp_bar.size.x
 	# Текст с подписью шире, чем сам HP-бар (особенно у обычных юнитов, bar_width=130) —
@@ -671,7 +671,7 @@ func _stat_icon_key(stat: String) -> String:
 	return ""
 
 func _format_stance_tooltip_line(stance: AbilityResource, attack: int = -1) -> String:
-	var details := Tr.t("Стойка: %s") % Tr.t(stance.name)
+	var details := Tr.f("Стойка: %s", Tr.t(stance.name))
 	# Собственное описание способности — выверенный текст с числами; общая таблица
 	# стоек — только запасной вариант для способностей без описания.
 	var description := stance.get_display_description().strip_edges()
@@ -680,14 +680,14 @@ func _format_stance_tooltip_line(stance: AbilityResource, attack: int = -1) -> S
 	if description != "":
 		details += "\n%s" % AbilityTooltip.expand_tokens(description, attack)
 	if stance.stance_duration_type != "":
-		details += Tr.t("\nДлительность: %s") % _stance_duration_text(stance.stance_duration_type)
+		details += Tr.f("\nДлительность: %s", _stance_duration_text(stance.stance_duration_type))
 	return details
 
 func _effect_value_text(stat: String, value: int) -> String:
 	if stat == "periodic_damage":
-		return Tr.t("периодический урон %d") % value
+		return Tr.f("периодический урон %d", value)
 	if stat == "regeneration":
-		return Tr.t("регенерация %d%%") % value
+		return Tr.f("регенерация %d%%", value)
 	if stat == "stun":
 		return Tr.t("оглушение")
 	if stat == "rooted":
@@ -695,9 +695,9 @@ func _effect_value_text(stat: String, value: int) -> String:
 	if stat == "trigger_marker":
 		return Tr.t("уникальная метка")
 	if value > 0:
-		return Tr.t("+%d к %s") % [value, _effect_stat_title(stat)]
+		return Tr.f("+%d к %s", [value, _effect_stat_title(stat)])
 	if value < 0:
-		return Tr.t("%d к %s") % [value, _effect_stat_title(stat)]
+		return Tr.f("%d к %s", [value, _effect_stat_title(stat)])
 	return _effect_stat_title(stat)
 
 func _effect_duration_text(effect_id: String, duration: int) -> String:
@@ -708,7 +708,7 @@ func _effect_duration_text(effect_id: String, duration: int) -> String:
 		return Tr.t("до конца боя")
 	if shown_duration == 0:
 		return Tr.t("заканчивается")
-	return Tr.t("%d ход(ов)") % shown_duration
+	return Tr.f("%d {ход|хода|ходов}", shown_duration)
 
 func _effect_title(effect_id: String, stat: String) -> String:
 	match effect_id:

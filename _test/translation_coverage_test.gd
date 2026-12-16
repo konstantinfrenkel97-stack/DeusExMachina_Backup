@@ -1,7 +1,7 @@
 extends Node
 ## Полнота перевода: у каждой русской строки, которую видит игрок, есть перевод в en.po и es.po.
 ## Источники строк — настоящие файлы проекта:
-##  - литералы Tr.t("…") в коде;
+##  - литералы Tr.t("…") и Tr.f("…", …) в коде;
 ##  - текстовые поля всех ресурсов (.tres), включая вложенные (реплики диалогов, выборы и
 ##    исходы сцен миссий);
 ##  - таблицы текстов, переводимых при показе (EffectSource.LABELS, CampaignMap.SECTION_LABELS).
@@ -43,7 +43,7 @@ func _ready():
 func _collect_code(out: Dictionary) -> void:
 	var files: Array = []
 	_walk("res://", ".gd", files)
-	var re := RegEx.create_from_string('Tr\\.t\\("((?:[^"\\\\]|\\\\.)*)"\\)')
+	var re := RegEx.create_from_string('Tr\\.[tf]\\("((?:[^"\\\\]|\\\\.)*)"[,)]')
 	for f in files:
 		var src := FileAccess.get_file_as_string(f)
 		for m in re.search_all(src):

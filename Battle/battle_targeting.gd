@@ -145,7 +145,7 @@ func on_unit_selected(target: Combatant):
 			_scene._set_status("")
 			update_target_highlights()
 		else:
-			_scene._set_status(Tr.t("Нельзя выбрать эту цель для заклинания: %s") % _scene._selected_spell.get_display_name())
+			_scene._set_status(Tr.f("Нельзя выбрать эту цель для заклинания: %s", _scene._selected_spell.get_display_name()))
 		return
 	
 	if not _scene.waiting_for_target or _scene.selected_ability == null:
@@ -205,7 +205,7 @@ func on_ultimate_clicked():
 			_ub_blocked = true
 			break
 	if _ub_blocked:
-		_scene._log_combat(Tr.t("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!") % _state.active_unit.unit_name)
+		_scene._log_combat(Tr.f("⛔ [Мрачная сделка] %s: ультимативная способность заблокирована!", _state.active_unit.unit_name))
 		return
 	var ultimate := _state.active_unit.ultimate_ability
 	if not is_ability_usable(_state.active_unit, ultimate):
@@ -232,7 +232,7 @@ func finish_or_continue_turn(ability: AbilityResource) -> void:
 	var unit := _state.active_unit
 	if ability != null and ability.grants_extra_action and unit != null and unit.current_hp > 0 \
 			and _state.battle_running and _state.is_player_hero(unit) and not unit.is_stunned:
-		_events.add_log(Tr.t("⚡ %s получает дополнительный ход!") % unit.unit_name)
+		_events.add_log(Tr.f("⚡ %s получает дополнительный ход!", unit.unit_name))
 		_state.waiting_for_player = true
 		_events.player_turn_started.emit(unit)
 		return
@@ -325,7 +325,7 @@ func _restore_usurped_ultimate_after_use(unit: Combatant, used_ultimate: Ability
 		return
 	unit.ultimate_ability = unit.original_ultimate_ability
 	unit.has_usurped_ultimate = false
-	_scene._log_combat(Tr.t("%s возвращает ульту «%s».") % [unit.unit_name, Tr.t(unit.ultimate_ability.name)])
+	_scene._log_combat(Tr.f("%s возвращает ульту «%s».", [unit.unit_name, Tr.t(unit.ultimate_ability.name)]))
 
 func _find_valid_target(ability: AbilityResource) -> Combatant:
 	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":

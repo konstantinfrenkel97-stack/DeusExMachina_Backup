@@ -44,7 +44,7 @@ func resolve_resource() -> Resource:
 
 func display_name() -> String:
 	if kind == Kind.LOCATION_IMMUNITY:
-		return Tr.t("Иммунитет локации (%s)") % ", ".join(location_immunity_tags)
+		return Tr.f("Иммунитет локации (%s)", ", ").join(location_immunity_tags)
 	if resource != null:
 		for prop in ["name", "item_name", "unit_name", "display_name"]:
 			var value: String = str(_resource_prop(resource, prop, "")).strip_edges()

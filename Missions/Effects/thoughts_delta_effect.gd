@@ -26,4 +26,4 @@ func describe() -> Array[Dictionary]:
 	var thoughts := load(CampaignState.THOUGHTS_PATH) as Resource
 	if thoughts != null and thoughts.get("icon") is Texture2D:
 		icon = thoughts.get("icon")
-	return [{"icon": icon, "text": Tr.t("%s мыслей") % MissionEffect.signed(amount)}]
+	return [{"icon": icon, "text": Tr.f("%s мыслей", MissionEffect.signed(amount))}]

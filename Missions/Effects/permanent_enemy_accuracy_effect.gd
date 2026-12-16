@@ -27,4 +27,4 @@ func validate() -> Array[String]:
 func describe() -> Array[Dictionary]:
 	if enemy == null or amount == 0:
 		return []
-	return [{"icon": MissionEffect.STAT_ICONS.accuracy, "text": Tr.t("%s — %s навсегда") % [MissionEffect.signed(amount), enemy.get_display_name()]}]
+	return [{"icon": MissionEffect.STAT_ICONS.accuracy, "text": Tr.f("%s — %s навсегда", [MissionEffect.signed(amount), enemy.get_display_name()])}]

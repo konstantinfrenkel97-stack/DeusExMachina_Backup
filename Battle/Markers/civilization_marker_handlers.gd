@@ -46,10 +46,10 @@ func _immortal_sand_step(ctx: AbilityContext) -> void:
 	if not ctx.attacker.is_large:
 		var _ss_old = ctx.attacker.position_index
 		_formation.apply_shift_effect(ctx.attacker, -1, _state.is_player_hero(ctx.attacker))
-		ctx.log_lines.append(Tr.t("  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d.") % [ctx.attacker.unit_name, _ss_old + 1, ctx.attacker.position_index + 1])
+		ctx.log_lines.append(Tr.f("  → [Двигаться с песком] %s продвигается вперёд: линия %d → %d.", [ctx.attacker.unit_name, _ss_old + 1, ctx.attacker.position_index + 1]))
 	ctx.attacker.apply_stat_change("evasion", 20)
 	ctx.attacker.active_effects.append(BattleEffect.make("evasion", 20, 2, "immortal_sand_step", &"immortal.sand_step"))
-	ctx.log_lines.append(Tr.t("  → [Двигаться с песком] %s: +20 уклонения на 2 хода.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Двигаться с песком] %s: +20 уклонения на 2 хода.", ctx.attacker.unit_name))
 
 # ═══ Жрец Анубиса: «Волна скарабеев» — оттолкнуть на 2 + 10% периодического урона ═══
 func _anubis_scarab_wave(ctx: AbilityContext) -> void:
@@ -58,11 +58,11 @@ func _anubis_scarab_wave(ctx: AbilityContext) -> void:
 	if not ctx.target.is_large:
 		var _sw_old = ctx.target.position_index
 		_formation.apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
-		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.") % [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1])
+		ctx.log_lines.append(Tr.f("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.", [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1]))
 	var _sw_pdmg := int(ctx.target.max_hp * 0.10)
 	if _sw_pdmg > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _sw_pdmg, 2, "", &"anubis_priest.scarab_wave"))
-		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.") % [ctx.target.unit_name, _sw_pdmg])
+		ctx.log_lines.append(Tr.f("  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.", [ctx.target.unit_name, _sw_pdmg]))
 
 # ═══ Жрец Анубиса: «Отсрочка от смерти» — если у цели <40% HP: +40% HP и +15 урон/точность на 3 хода ═══
 func _anubis_death_delay(ctx: AbilityContext) -> void:
@@ -76,9 +76,9 @@ func _anubis_death_delay(ctx: AbilityContext) -> void:
 		ctx.target.active_effects.append(BattleEffect.make("damage", 15, 3, "anubis_death_delay_dmg", &"anubis_priest.death_delay"))
 		ctx.target.apply_stat_change("accuracy", 15)
 		ctx.target.active_effects.append(BattleEffect.make("accuracy", 15, 3, "anubis_death_delay_acc", &"anubis_priest.death_delay"))
-		ctx.log_lines.append(Tr.t("  → [Отсрочка от смерти] %s: восстановление %d HP (%d → %d), +15 урона и точности на 3 хода.") % [ctx.target.unit_name, _dd_heal, _dd_hp_before, ctx.target.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Отсрочка от смерти] %s: восстановление %d HP (%d → %d), +15 урона и точности на 3 хода.", [ctx.target.unit_name, _dd_heal, _dd_hp_before, ctx.target.current_hp]))
 	else:
-		ctx.log_lines.append(Tr.t("  → [Отсрочка от смерти] %s: HP выше 40%% — отсрочка не требуется.") % ctx.target.unit_name)
+		ctx.log_lines.append(Tr.f("  → [Отсрочка от смерти] %s: HP выше 40%% — отсрочка не требуется.", ctx.target.unit_name))
 
 # ═══ Мумия: «Древнее проклятие» — метка на позиции: -2 урон и -2 броня до конца боя ═══
 func _mummy_ancient_curse(ctx: AbilityContext) -> void:
@@ -94,21 +94,21 @@ func _mummy_ancient_curse(ctx: AbilityContext) -> void:
 		"icon": ctx.ability.mark_icon,
 		"triggered_units_this_round": [ctx.target]
 	})
-	ctx.log_lines.append(Tr.t("  → [Древнее проклятие] Метка на позиции %d: -2 урона и -2 брони до конца боя.") % (ctx.target.position_index + 1))
+	ctx.log_lines.append(Tr.f("  → [Древнее проклятие] Метка на позиции %d: -2 урона и -2 брони до конца боя.", (ctx.target.position_index + 1)))
 
 # ═══ Мумия: «Аура смерти» — -15% удачи цели на 2 хода ═══
 func _mummy_death_aura(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	_effects.add_debuff(ctx.target, BattleEffect.make("crit", -15, 2, "mummy_death_aura", &"mummy.death_aura"))
-	ctx.log_lines.append(Tr.t("  → [Аура смерти] %s: -15%% удачи на 2 хода.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Аура смерти] %s: -15%% удачи на 2 хода.", ctx.target.unit_name))
 
 # ═══ Сфинкс: «Загадка» — марка загадки на цели ═══
 func _sphinx_riddle(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	ctx.target.active_effects.append(BattleEffect.make("riddle_mark", 1, 2, "sphinx_riddle", &"sphinx.riddle"))
-	ctx.log_lines.append(Tr.t("  → [Загадка] %s под загадкой: ранит сфинкса или сдвинется — получит 90%% урона.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Загадка] %s под загадкой: ранит сфинкса или сдвинется — получит 90%% урона.", ctx.target.unit_name))
 
 # ═══ Золотой скарабей: «На удачу» — все союзники +30% удачи на 1 ход ═══
 func _scarab_good_luck(ctx: AbilityContext) -> void:
@@ -147,11 +147,11 @@ func _knight_banish_evil(ctx: AbilityContext) -> void:
 		return
 	var _be_buffs = _state.count_buffs_on_unit(ctx.target)
 	_effects.dispel_effects(ctx.target, "buff")
-	ctx.log_lines.append(Tr.t("  → [Изгнать зло] Снято %d бафф(ов) с %s.") % [_be_buffs, ctx.target.unit_name])
+	ctx.log_lines.append(Tr.f("  → [Изгнать зло] Снято %d {бафф|баффа|баффов} с %s.", [_be_buffs, ctx.target.unit_name]))
 	if _be_buffs > 2 and not ctx.target.is_stunned:
 		if ctx.target.apply_stun(1, &"knight.banish_evil"):
 			_passives.notify_stun_applied(ctx.target)
-			ctx.log_lines.append(Tr.t("  → [Изгнать зло] Более 2 баффов снято — %s оглушён!") % ctx.target.unit_name)
+			ctx.log_lines.append(Tr.f("  → [Изгнать зло] Более 2 баффов снято — %s оглушён!", ctx.target.unit_name))
 		else:
 			ctx.log_lines.append(Tr.t("  → [Изгнать зло] ") + ctx.target.stun_resisted_text())
 
@@ -162,7 +162,7 @@ func _wizard_cold_ring(ctx: AbilityContext) -> void:
 	if randf() < 0.50 and not ctx.target.is_stunned:
 		if ctx.target.apply_stun(1, &"wizard.cold_ring"):
 			_passives.notify_stun_applied(ctx.target)
-			ctx.log_lines.append(Tr.t("  → [Кольцо холода] %s оглушён! (50%% шанс).") % ctx.target.unit_name)
+			ctx.log_lines.append(Tr.f("  → [Кольцо холода] %s оглушён! (50%% шанс).", ctx.target.unit_name))
 		else:
 			ctx.log_lines.append(Tr.t("  → [Кольцо холода] ") + ctx.target.stun_resisted_text())
 
@@ -173,7 +173,7 @@ func _inquisitor_auto_da_fe(ctx: AbilityContext) -> void:
 	var _af_dmg := int(ctx.attacker.damage * 0.4)
 	if _af_dmg > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _af_dmg, 3, "", &"inquisitor.auto_da_fe"))
-		ctx.log_lines.append(Tr.t("  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.") % [ctx.target.unit_name, _af_dmg])
+		ctx.log_lines.append(Tr.f("  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.", [ctx.target.unit_name, _af_dmg]))
 	# Позиционная марка (persistent, 2 раунда): повторно накладывает DoT
 	_marks.add_position_mark({
 		"caster": ctx.attacker, "team": "ally", "position": ctx.target.position_index,
@@ -183,7 +183,7 @@ func _inquisitor_auto_da_fe(ctx: AbilityContext) -> void:
 		"icon": ctx.ability.mark_icon,
 		"triggered_units_this_round": []
 	})
-	ctx.log_lines.append(Tr.t("  → [Аутодафе] Марка на позиции %d на 2 раунда.") % (ctx.target.position_index + 1))
+	ctx.log_lines.append(Tr.f("  → [Аутодафе] Марка на позиции %d на 2 раунда.", (ctx.target.position_index + 1)))
 
 # ═══ Замок — Инквизитор: «Исповедь» — снять дебаффы, +5% HP за каждый ═══
 func _inquisitor_confession(ctx: AbilityContext) -> void:
@@ -195,9 +195,9 @@ func _inquisitor_confession(ctx: AbilityContext) -> void:
 		var _cf_heal := int(ctx.target.max_hp * 0.05 * _cf_debuffs)
 		var _cf_hp_b = ctx.target.current_hp
 		ctx.target.apply_stat_change("hp", _cf_heal)
-		ctx.log_lines.append(Tr.t("  → [Исповедь] Снято %d дебафф(ов), восстановлено %d HP (%d → %d).") % [_cf_debuffs, _cf_heal, _cf_hp_b, ctx.target.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Исповедь] Снято %d {дебафф|дебаффа|дебаффов}, восстановлено %d HP (%d → %d).", [_cf_debuffs, _cf_heal, _cf_hp_b, ctx.target.current_hp]))
 	else:
-		ctx.log_lines.append(Tr.t("  → [Исповедь] У %s нет дебаффов.") % ctx.target.unit_name)
+		ctx.log_lines.append(Tr.f("  → [Исповедь] У %s нет дебаффов.", ctx.target.unit_name))
 
 # ═══ Замок — Инквизитор: «Священная кара» — +0.5 урона за погибшего союзника ═══
 func _inquisitor_holy_judgment(ctx: AbilityContext) -> void:
@@ -212,9 +212,9 @@ func _inquisitor_holy_judgment(ctx: AbilityContext) -> void:
 		var _hj_bonus := int(ctx.attacker.damage * 0.5 * _dead_allies)
 		var _hj_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_hj_bonus)
-		ctx.log_lines.append(Tr.t("  → [Священная кара] +%d урона за %d погибших союзников. HP: %d → %d") % [_hj_bonus, _dead_allies, _hj_hp_b, ctx.target.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Священная кара] +%d урона за %d погибших союзников. HP: %d → %d", [_hj_bonus, _dead_allies, _hj_hp_b, ctx.target.current_hp]))
 		if ctx.target.current_hp <= 0:
-			ctx.log_lines.append(Tr.t("  → %s повержен!") % ctx.target.unit_name)
+			ctx.log_lines.append(Tr.f("  → %s повержен!", ctx.target.unit_name))
 			ctx.target.killed_by = ctx.attacker
 			_unit_events.on_unit_killed(ctx.target, ctx.log_lines)
 			var _hj_team2 = _state.heroes_team if not ctx.target.is_enemy else _state.enemies_team
@@ -240,7 +240,7 @@ func _dmg_immortal_eastern_blade(ctx: AbilityContext) -> void:
 	if not _imm_shield_used:
 		var _eb_bonus := int(ctx.final_damage * 0.20)
 		ctx.final_damage += _eb_bonus
-		ctx.log_lines.append(Tr.t("  → [Клинок востока] +20%% урона (щит активен): +%d.") % _eb_bonus)
+		ctx.log_lines.append(Tr.f("  → [Клинок востока] +20%% урона (щит активен): +%d.", _eb_bonus))
 
 # ═══ Мумия: «Пагубное касание» — +0.2 за каждый дебафф на цели ═══
 func _dmg_mummy_corrupting_touch(ctx: AbilityContext) -> void:
@@ -248,4 +248,4 @@ func _dmg_mummy_corrupting_touch(ctx: AbilityContext) -> void:
 	if _ct_debuffs > 0:
 		var _ct_bonus := int(ctx.attacker.damage * 0.2 * _ct_debuffs)
 		ctx.final_damage += _ct_bonus
-		ctx.log_lines.append(Tr.t("  → [Пагубное касание] +%d урона за %d дебафф(ов).") % [_ct_bonus, _ct_debuffs])
+		ctx.log_lines.append(Tr.f("  → [Пагубное касание] +%d урона за %d {дебафф|дебаффа|дебаффов}.", [_ct_bonus, _ct_debuffs]))

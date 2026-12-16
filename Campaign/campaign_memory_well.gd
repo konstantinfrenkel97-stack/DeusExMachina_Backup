@@ -295,7 +295,7 @@ func _make_detail() -> Control:
 	stats.add_child(name_lbl)
 	stats.add_child(_make_value_row(Tr.t("Здоровье"), "%d / %d" % [cur_hp, max_hp]))
 	stats.add_child(_make_flat_bar(float(cur_hp), float(maxi(1, max_hp)), HP_FILL_COLOR, Vector2(0, 12)))
-	stats.add_child(_make_value_row(Tr.t("Забвение"), Tr.t("%s из %d") % [_format_level(fg), FORGETTING_SEGMENTS]))
+	stats.add_child(_make_value_row(Tr.t("Забвение"), Tr.f("%s из %d", [_format_level(fg), FORGETTING_SEGMENTS])))
 	var segments := _make_forgetting_segments(fg, Vector2(0, 14), 6)
 	segments.name = "MemoryWellForgettingBar"
 	stats.add_child(segments)
@@ -304,7 +304,7 @@ func _make_detail() -> Control:
 	penalty.theme_type_variation = &"Label16"
 	var levels := floori(fg)
 	if levels > 0:
-		penalty.text = Tr.t("Штраф −%d%% ко всем характеристикам") % (levels * 10)
+		penalty.text = Tr.f("Штраф −%d%% ко всем характеристикам", (levels * 10))
 		penalty.add_theme_color_override("font_color", PENALTY_COLOR)
 	elif fg > 0.0:
 		penalty.text = Tr.t("Штрафа пока нет — он начнётся с 1-го уровня")
@@ -383,7 +383,7 @@ func _make_ritual_card(ritual: int) -> Control:
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(spacer)
 
-	var btn := _screen._scales._make_scales_button(Tr.t("%d мыслей") % CampaignScreen.MEMORY_WELL_COST, Vector2(0, 48))
+	var btn := _screen._scales._make_scales_button(Tr.f("%d мыслей", CampaignScreen.MEMORY_WELL_COST), Vector2(0, 48))
 	btn.name = "MemoryWellForgetPain" if forget else "MemoryWellRememberPast"
 	if ResourceLoader.exists(THOUGHTS_ICON):
 		btn.icon = load(THOUGHTS_ICON)

@@ -47,4 +47,4 @@ func describe() -> Array[Dictionary]:
 	if delta == 0:
 		return []
 	var when := "" if immediate else Tr.t(", в следующем бою")
-	return [{"icon": MissionEffect.STAT_ICONS.glory, "text": Tr.t("%s величия — %s%s") % [MissionEffect.signed(delta), target_text(), when]}]
+	return [{"icon": MissionEffect.STAT_ICONS.glory, "text": Tr.f("%s величия — %s%s", [MissionEffect.signed(delta), target_text(), when])}]

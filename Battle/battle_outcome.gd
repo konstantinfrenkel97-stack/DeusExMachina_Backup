@@ -207,7 +207,7 @@ func _apply_death_fading() -> void:
 			MissionState.run.dead_heroes.append(hero_path)
 		# Расходуемые артефакты сгорают сразу при смерти владельца в миссии.
 		for item_name in CampaignState.consume_single_mission_items(hero_path):
-			_events.add_log(Tr.t("%s: «%s» сгорает вместе с гибелью владельца.") % [hero.unit_name, item_name])
+			_events.add_log(Tr.f("%s: «%s» сгорает вместе с гибелью владельца.", [hero.unit_name, item_name]))
 		if not is_dead:
 			CampaignState.gods.set_god_current_hp(hero_path, CampaignState.gods.get_god_max_hp(hero_path))
 		print("[Смерть] %s → забвение %.1f%s" % [

@@ -81,7 +81,7 @@ func start_new_round():
 	if _state.turn_order.is_empty():
 		return
 	
-	_events.add_log(Tr.t("--- Раунд %d ---") % _state.current_round)
+	_events.add_log(Tr.f("--- Раунд %d ---", _state.current_round))
 	
 	# ═══ ЭФФЕКТЫ ЛОКАЦИЙ (начало раунда) ═══
 	_locations.location_helheim()
@@ -108,14 +108,14 @@ func _round_start_unit_passives() -> void:
 			if _state.current_round > 0 and not unit.moved_this_round:
 				unit.apply_stat_change("armor", 20)
 				unit.active_effects.append(BattleEffect.make("armor", 20, 1, "shaman_no_move_armor", &"passive.stone_giant_shaman"))
-				_events.add_log(Tr.t("🛡️ [Каменная кожа] %s: +20 брони за отсутствие перемещений.") % unit.unit_name)
+				_events.add_log(Tr.f("🛡️ [Каменная кожа] %s: +20 брони за отсутствие перемещений.", unit.unit_name))
 	
 	# ═══ Звёзды — Водолей: если не перемещался в прошлом раунде — +15 урона (навсегда) ═══
 	for unit_aq in _state.heroes_team + _state.enemies_team:
 		if unit_aq and unit_aq.current_hp > 0 and unit_aq.special_effect_type == "aquarius_no_move_attack":
 			if _state.current_round > 0 and not unit_aq.moved_this_round:
 				_effects.apply_buff_to_unit(unit_aq, "damage", 15, -1, "aquarius_no_move_attack", &"passive.aquarius")
-				_events.add_log(Tr.t("💧 [Водолей] %s: +15 урона за отсутствие перемещений (навсегда).") % unit_aq.unit_name)
+				_events.add_log(Tr.f("💧 [Водолей] %s: +15 урона за отсутствие перемещений (навсегда).", unit_aq.unit_name))
 
 	# ═══ Сад — Альрауне: каждый ход восстанавливает 30% здоровья; периодический урон отключает пассивку ═══
 	for unit_ar in _state.heroes_team + _state.enemies_team:
@@ -131,7 +131,7 @@ func _round_start_unit_passives() -> void:
 			if _ar_heal > 0:
 				var _ar_hp_b = unit_ar.current_hp
 				unit_ar.apply_stat_change("hp", _ar_heal)
-				_events.add_log(Tr.t("🌿 [Альрауне] %s восстанавливает %d HP (%d → %d).") % [unit_ar.unit_name, _ar_heal, _ar_hp_b, unit_ar.current_hp])
+				_events.add_log(Tr.f("🌿 [Альрауне] %s восстанавливает %d HP (%d → %d).", [unit_ar.unit_name, _ar_heal, _ar_hp_b, unit_ar.current_hp]))
 
 	# ═══ Сад — Друид: в начале раунда все союзники восстанавливают 5% здоровья ═══
 	for unit_dr in _state.heroes_team + _state.enemies_team:
@@ -142,7 +142,7 @@ func _round_start_unit_passives() -> void:
 					var _dr_heal := int(_dr_ally.max_hp * 0.05)
 					if _dr_heal > 0:
 						_dr_ally.apply_stat_change("hp", _dr_heal)
-			_events.add_log(Tr.t("🌻 [Друид] %s: все союзники восстанавливают 5%% HP.") % unit_dr.unit_name)
+			_events.add_log(Tr.f("🌻 [Друид] %s: все союзники восстанавливают 5%% HP.", unit_dr.unit_name))
 
 	# ═══ Сад — Сатир: «Чарующая песня» — в начале раунда эффект дебаффа растёт на 4 ═══
 	for unit_st in _state.heroes_team + _state.enemies_team:
@@ -157,8 +157,8 @@ func _round_start_unit_passives() -> void:
 					if CombatManager.selected_location_id == Locations.GARDEN and not _st_foe.is_enemy:
 						var _st_g_hp = _st_foe.current_hp
 						_st_foe.take_damage(15)
-						_events.add_log(Tr.t("  → [Сад] %s получает 15 чистого урона за дебафф песни. HP: %d → %d") % [_st_foe.unit_name, _st_g_hp, _st_foe.current_hp])
-				_events.add_log(Tr.t("🎵 [Чарующая песня] %s: враги теряют ещё 4 атаки (всего -%d).") % [unit_st.unit_name, _st_stacks])
+						_events.add_log(Tr.f("  → [Сад] %s получает 15 чистого урона за дебафф песни. HP: %d → %d", [_st_foe.unit_name, _st_g_hp, _st_foe.current_hp]))
+				_events.add_log(Tr.f("🎵 [Чарующая песня] %s: враги теряют ещё 4 атаки (всего -%d).", [unit_st.unit_name, _st_stacks]))
 
 ## Начало раунда: регенерация фантазии, величия и HP от предметов и сюжетных бонусов.
 func _round_start_regeneration() -> void:
@@ -174,7 +174,7 @@ func _round_start_regeneration() -> void:
 		var _fantasy_before: int = _state.current_fantasy
 		_state.current_fantasy = clampi(_state.current_fantasy + _item_fantasy_regen, 0, _state.max_fantasy)
 		if _state.current_fantasy != _fantasy_before:
-			_events.add_log(Tr.t("✨ [Артефакты] Восстановление фантазии: %+d (%d → %d).") % [_item_fantasy_regen, _fantasy_before, _state.current_fantasy])
+			_events.add_log(Tr.f("✨ [Артефакты] Восстановление фантазии: %+d (%d → %d).", [_item_fantasy_regen, _fantasy_before, _state.current_fantasy]))
 
 	# ═══ Предметы: пассивная регенерация величия и HP в начале раунда ═══
 	for hero_reg in _state.heroes_team:
@@ -193,14 +193,14 @@ func _round_start_regeneration() -> void:
 			var _majesty_before: int = hero_reg.current_majesty
 			hero_reg.modify_majesty(_item_majesty_regen)
 			if hero_reg.current_majesty != _majesty_before:
-				_events.add_log(Tr.t("✨ [Артефакт] %s: величие %+d (%d → %d).") % [hero_reg.unit_name, _item_majesty_regen, _majesty_before, hero_reg.current_majesty])
+				_events.add_log(Tr.f("✨ [Артефакт] %s: величие %+d (%d → %d).", [hero_reg.unit_name, _item_majesty_regen, _majesty_before, hero_reg.current_majesty]))
 		if _item_hp_regen_pct != 0.0:
 			var _hp_regen_amount := int(hero_reg.max_hp * _item_hp_regen_pct / 100.0)
 			if _hp_regen_amount > 0:
 				var _hp_before_reg = hero_reg.current_hp
 				hero_reg.apply_stat_change("hp", _hp_regen_amount)
 				if hero_reg.current_hp != _hp_before_reg:
-					_events.add_log(Tr.t("✨ [Артефакт] %s восстанавливает %d HP (%d → %d).") % [hero_reg.unit_name, _hp_regen_amount, _hp_before_reg, hero_reg.current_hp])
+					_events.add_log(Tr.f("✨ [Артефакт] %s восстанавливает %d HP (%d → %d).", [hero_reg.unit_name, _hp_regen_amount, _hp_before_reg, hero_reg.current_hp]))
 
 ## Артефакт «Красивый камень»: свободное место в отряде — призыв Булыжника.
 func _round_start_beautiful_stone() -> void:
@@ -229,7 +229,7 @@ func _round_start_cerberus() -> void:
 			unit_cb.mech.cerberus_base_actions = unit_cb.actions_per_round
 			unit_cb.actions_per_round = 3
 			unit_cb.mech.cerberus_three_active = true
-			_events.add_log(Tr.t("🐕 [Трехголовый] %s совершает три действия в этом раунде (величия за них не получает).") % unit_cb.unit_name)
+			_events.add_log(Tr.f("🐕 [Трехголовый] %s совершает три действия в этом раунде (величия за них не получает).", unit_cb.unit_name))
 
 ## Тик марок: сброс triggered_units, уменьшение rounds_left.
 func _round_start_tick_marks() -> void:
@@ -247,7 +247,7 @@ func _round_start_luck_and_auras() -> void:
 		if unit and unit.current_hp > 0 and unit.special_effect_type == "shiva_random_luck":
 			var _shiva_cap = 0.50 if unit.has_item_effect("shiva_damaru_luck_cap_50") else 0.30
 			unit.base_crit_chance = randf() * _shiva_cap
-			_events.add_log(Tr.t("🎲 [Шива] %s: удача установлена на %d%%") % [unit.unit_name, int(unit.base_crit_chance * 100)])
+			_events.add_log(Tr.f("🎲 [Шива] %s: удача установлена на %d%%", [unit.unit_name, int(unit.base_crit_chance * 100)]))
 	
 	# ═══ АД — Страдающая душа: на позиции 1 получает +4 инициативы и +20 уклонения ═══
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -257,7 +257,7 @@ func _round_start_luck_and_auras() -> void:
 				unit.apply_stat_change("evasion", 20)
 				unit.active_effects.append(BattleEffect.make("initiative", 4, 1, "soul_position", &"passive.tormented_soul"))
 				unit.active_effects.append(BattleEffect.make("evasion", 20, 1, "soul_position", &"passive.tormented_soul"))
-				_events.add_log(Tr.t("👻 [Страдающая душа] %s на позиции 1: +4 инициативы, +20 уклонения.") % unit.unit_name)
+				_events.add_log(Tr.f("👻 [Страдающая душа] %s на позиции 1: +4 инициативы, +20 уклонения.", unit.unit_name))
 	
 	# ═══ ДЖУНГЛИ — Ракшас: пока жив, все противники теряют 10 удачи (aura) ═══
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -292,7 +292,7 @@ func _round_start_luck_and_auras() -> void:
 			if _missing_fantasy > 0:
 				unit.apply_stat_change("crit", _missing_fantasy)
 				unit.active_effects.append(BattleEffect.make("crit", _missing_fantasy, -1, "jester_fantasy_luck", &"passive.jester"))
-				_events.add_log(Tr.t("🃏 [Шут] %s: +%d%% удачи за %d недостающей фантазии.") % [unit.unit_name, _missing_fantasy, _missing_fantasy])
+				_events.add_log(Tr.f("🃏 [Шут] %s: +%d%% удачи за %d недостающей фантазии.", [unit.unit_name, _missing_fantasy, _missing_fantasy]))
 
 ## Сброс счётчиков раунда: смерти (Рыцарь «Отважный удар»), заклинания.
 func _round_start_reset_counters() -> void:
@@ -421,7 +421,7 @@ func _next_turn():
 	_events.active_highlight_changed.emit()
 
 	if _state.active_unit.is_stunned:
-		_events.add_log(Tr.t("%s оглушён и пропускает ход.") % _state.active_unit.unit_name)
+		_events.add_log(Tr.f("%s оглушён и пропускает ход.", _state.active_unit.unit_name))
 		finish_unit_turn.call_deferred(_state.active_unit)
 		return
 
@@ -441,7 +441,7 @@ func _next_turn():
 			await _scene.battle_wait(BattleScene.HERO_TO_ENEMY_TURN_DELAY_SEC)
 			if not _state.battle_running:
 				return
-		_events.add_log(Tr.t("Ход врага: %s") % _state.active_unit.unit_name)
+		_events.add_log(Tr.f("Ход врага: %s", _state.active_unit.unit_name))
 		_run_enemy_turn(_state.active_unit)
 
 
@@ -455,9 +455,9 @@ func _trigger_jaw_mark() -> void:
 			var _jm_dmg = _state.active_unit.damage
 			var _jm_hp_b = _jm_target.current_hp
 			_jm_target.take_damage(_jm_dmg)
-			_events.add_log(Tr.t("🦈 [Метка челюсти] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _jm_dmg, _jm_target.unit_name, _jm_hp_b, _jm_target.current_hp])
+			_events.add_log(Tr.f("🦈 [Метка челюсти] %s наносит %d урона %s. HP: %d → %d", [_state.active_unit.unit_name, _jm_dmg, _jm_target.unit_name, _jm_hp_b, _jm_target.current_hp]))
 			if _jm_target.current_hp <= 0:
-				_events.add_log(Tr.t("  → %s повержен меткой челюсти!") % _jm_target.unit_name)
+				_events.add_log(Tr.f("  → %s повержен меткой челюсти!", _jm_target.unit_name))
 				_unit_events.on_unit_killed(_jm_target)
 				var _jm_team = _state.heroes_team if not _jm_target.is_enemy else _state.enemies_team
 				_formation.compact_team(_jm_team)
@@ -474,7 +474,7 @@ func _turn_start_unit_effects() -> void:
 		if _pf_dmg > 0:
 			var _pf_hp_b = _state.active_unit.current_hp
 			_state.active_unit.take_damage(_pf_dmg)
-			_events.add_log(Tr.t("🔥 [Перо феникса] %s теряет %d HP в начале хода (%d → %d).") % [_state.active_unit.unit_name, _pf_dmg, _pf_hp_b, _state.active_unit.current_hp])
+			_events.add_log(Tr.f("🔥 [Перо феникса] %s теряет %d HP в начале хода (%d → %d).", [_state.active_unit.unit_name, _pf_dmg, _pf_hp_b, _state.active_unit.current_hp]))
 
 ## Стойки, срабатывающие в начале хода владельца: stance_effect_type → обработчик.
 ## Раньше — цепочка elif на 30 веток в _next_turn. После срабатывания стойка снимается,
@@ -573,7 +573,7 @@ func _stance_ra_sun_glory() -> void:
 func _stance_nightmare_unforgettable() -> void:
 	# Кошмар: в начале след хода получает щит от смерти (эффект на 1 ход)
 	_state.active_unit.active_effects.append(BattleEffect.make("invulnerable", 0, 1, "nightmare_death_shield", &"nightmare.unforgettable"))
-	_events.add_log(Tr.t("😈 [Кошмар] %s: щит от смерти активирован на 1 ход.") % _state.active_unit.unit_name)
+	_events.add_log(Tr.f("😈 [Кошмар] %s: щит от смерти активирован на 1 ход.", _state.active_unit.unit_name))
 
 func _stance_lava_boar_heart() -> void:
 	# Восстановление 10% HP + увеличение отскока пассивки на 5%
@@ -581,19 +581,19 @@ func _stance_lava_boar_heart() -> void:
 	if _lb_heal > 0:
 		var _lb_hp_before = _state.active_unit.current_hp
 		_state.active_unit.apply_stat_change("hp", _lb_heal)
-		_events.add_log(Tr.t("🔥 [Горячее сердце] %s восстанавливает %d HP (%d → %d).") % [_state.active_unit.unit_name, _lb_heal, _lb_hp_before, _state.active_unit.current_hp])
+		_events.add_log(Tr.f("🔥 [Горячее сердце] %s восстанавливает %d HP (%d → %d).", [_state.active_unit.unit_name, _lb_heal, _lb_hp_before, _state.active_unit.current_hp]))
 	var _warm_stacks := 0
 	for e in _state.active_unit.active_effects:
 		if e.effect_id == "lava_boar_warm_heart_stack":
 			_warm_stacks += 1
 	_state.active_unit.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "lava_boar_warm_heart_stack"))
-	_events.add_log(Tr.t("🔥 [Горячее сердце] %s: отражение урона усилено (%d%%).") % [_state.active_unit.unit_name, 10 + _warm_stacks * 5 + 5])
+	_events.add_log(Tr.f("🔥 [Горячее сердце] %s: отражение урона усилено (%d%%).", [_state.active_unit.unit_name, 10 + _warm_stacks * 5 + 5]))
 
 func _stance_kirin_lightning_dodge() -> void:
 	# +1 инициатива навсегда
 	_state.active_unit.apply_stat_change("initiative", 1)
 	_state.active_unit.active_effects.append(BattleEffect.make("initiative", 1, -1, "kirin_lightning_init", &"kirin.lightning_fast"))
-	_events.add_log(Tr.t("⚡ [Быстрый как молния] %s: +1 инициативы (итого %d).") % [_state.active_unit.unit_name, _state.active_unit.initiative])
+	_events.add_log(Tr.f("⚡ [Быстрый как молния] %s: +1 инициативы (итого %d).", [_state.active_unit.unit_name, _state.active_unit.initiative]))
 
 func _stance_sea_power_stance() -> void:
 	var _sp_team = _state.enemies_team if _state.active_unit.is_enemy else _state.heroes_team
@@ -601,7 +601,7 @@ func _stance_sea_power_stance() -> void:
 		if _sp_ally and _sp_ally.current_hp > 0:
 			_sp_ally.apply_stat_change("damage", 20)
 			_sp_ally.active_effects.append(BattleEffect.make("damage", 20, 1, "sea_power_buff", &"mermaid_sorceress.sea_power"))
-	_events.add_log(Tr.t("🌊 [Сила моря] Все союзники %s: +20 урона на 1 ход.") % _state.active_unit.unit_name)
+	_events.add_log(Tr.f("🌊 [Сила моря] Все союзники %s: +20 урона на 1 ход.", _state.active_unit.unit_name))
 
 func _stance_warrior_of_day_stance() -> void:
 	_state.active_unit.apply_stat_change("max_hp", 10)
@@ -610,7 +610,7 @@ func _stance_warrior_of_day_stance() -> void:
 	_state.active_unit.active_effects.append(BattleEffect.make("armor", 10, 3, "warrior_of_day_armor", &"golden_valkerie.warrior_of_day"))
 	_state.active_unit.apply_stat_change("evasion", 10)
 	_state.active_unit.active_effects.append(BattleEffect.make("evasion", 10, 3, "warrior_of_day_evasion", &"golden_valkerie.warrior_of_day"))
-	_events.add_log(Tr.t("☀ [Воин дня] %s: +10 макс. HP, +10 брони и +10 уклонения на 3 хода.") % _state.active_unit.unit_name)
+	_events.add_log(Tr.f("☀ [Воин дня] %s: +10 макс. HP, +10 брони и +10 уклонения на 3 хода.", _state.active_unit.unit_name))
 
 func _stance_warrior_of_night_stance() -> void:
 	_state.active_unit.apply_stat_change("damage", 10)
@@ -619,7 +619,7 @@ func _stance_warrior_of_night_stance() -> void:
 	_state.active_unit.active_effects.append(BattleEffect.make("accuracy", 10, 3, "warrior_of_night_accuracy", &"silver_valkerie.warrior_of_night"))
 	_state.active_unit.apply_stat_change("crit", 10)
 	_state.active_unit.active_effects.append(BattleEffect.make("crit", 10, 3, "warrior_of_night_crit", &"silver_valkerie.warrior_of_night"))
-	_events.add_log(Tr.t("🌙 [Воин ночи] %s: +10 урона, +10 точности и +10 удачи на 3 хода.") % _state.active_unit.unit_name)
+	_events.add_log(Tr.f("🌙 [Воин ночи] %s: +10 урона, +10 точности и +10 удачи на 3 хода.", _state.active_unit.unit_name))
 
 func _stance_pegasus_arrow_rain() -> void:
 	var _ar_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
@@ -628,7 +628,7 @@ func _stance_pegasus_arrow_rain() -> void:
 			var _ar_dmg := int(_state.active_unit.damage * 0.8)
 			var _ar_hp_b = _ar_foe.current_hp
 			_ar_foe.take_damage(_ar_dmg)
-			_events.add_log(Tr.t("🏹 [Дождь стрел] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ar_dmg, _ar_foe.unit_name, _ar_hp_b, _ar_foe.current_hp])
+			_events.add_log(Tr.f("🏹 [Дождь стрел] %s наносит %d урона %s. HP: %d → %d", [_state.active_unit.unit_name, _ar_dmg, _ar_foe.unit_name, _ar_hp_b, _ar_foe.current_hp]))
 
 ## ═══ Замок — Шут: «Смертельный удар» — атака случайного врага на 60% HP ═══
 func _stance_jester_deadly_strike() -> void:
@@ -642,9 +642,9 @@ func _stance_jester_deadly_strike() -> void:
 		var _ds_dmg := int(_ds_target.current_hp * 0.6)
 		var _ds_hp_b = _ds_target.current_hp
 		_ds_target.take_damage(_ds_dmg)
-		_events.add_log(Tr.t("🃏 [Смертельный удар] %s наносит %d урона %s (60%% текущего HP). HP: %d → %d") % [_state.active_unit.unit_name, _ds_dmg, _ds_target.unit_name, _ds_hp_b, _ds_target.current_hp])
+		_events.add_log(Tr.f("🃏 [Смертельный удар] %s наносит %d урона %s (60%% текущего HP). HP: %d → %d", [_state.active_unit.unit_name, _ds_dmg, _ds_target.unit_name, _ds_hp_b, _ds_target.current_hp]))
 		if _ds_target.current_hp <= 0:
-			_events.add_log(Tr.t("  → %s повержен смертельным ударом!") % _ds_target.unit_name)
+			_events.add_log(Tr.f("  → %s повержен смертельным ударом!", _ds_target.unit_name))
 			_ds_target.killed_by = _state.active_unit
 			_unit_events.on_unit_killed(_ds_target)
 			var _ds_team = _state.heroes_team if not _ds_target.is_enemy else _state.enemies_team
@@ -657,9 +657,9 @@ func _stance_wizard_armageddon() -> void:
 			var _ag_dmg := int(_state.active_unit.damage * 0.8)
 			var _ag_hp_b = _ag_unit.current_hp
 			_ag_unit.take_damage(_ag_dmg)
-			_events.add_log(Tr.t("☄️ [Армагеддон] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ag_dmg, _ag_unit.unit_name, _ag_hp_b, _ag_unit.current_hp])
+			_events.add_log(Tr.f("☄️ [Армагеддон] %s наносит %d урона %s. HP: %d → %d", [_state.active_unit.unit_name, _ag_dmg, _ag_unit.unit_name, _ag_hp_b, _ag_unit.current_hp]))
 			if _ag_unit.current_hp <= 0:
-				_events.add_log(Tr.t("  → %s повержен Армагеддоном!") % _ag_unit.unit_name)
+				_events.add_log(Tr.f("  → %s повержен Армагеддоном!", _ag_unit.unit_name))
 				_ag_unit.killed_by = _state.active_unit
 				_unit_events.on_unit_killed(_ag_unit)
 				var _ag_team = _state.heroes_team if not _ag_unit.is_enemy else _state.enemies_team
@@ -669,7 +669,7 @@ func _stance_wizard_armageddon() -> void:
 func _stance_smith_forge() -> void:
 	_state.active_unit.mech.smith_forge_tokens += 1
 	var _forge_tokens: int = _state.active_unit.mech.smith_forge_tokens
-	_events.add_log(Tr.t("🔨 [Ковать железо] %s: получен жетон ковки (всего: %d).") % [_state.active_unit.unit_name, _forge_tokens])
+	_events.add_log(Tr.f("🔨 [Ковать железо] %s: получен жетон ковки (всего: %d).", [_state.active_unit.unit_name, _forge_tokens]))
 
 ## ═══ Туннели — Великан воин: «Обрушить потолок» — 0.7 урона всем врагам + -10 брони ═══
 func _stance_giant_ceiling() -> void:
@@ -679,10 +679,10 @@ func _stance_giant_ceiling() -> void:
 			var _gc_dmg := int(_state.active_unit.damage * 0.7)
 			var _gc_hp_b = _gc_foe.current_hp
 			_gc_foe.take_damage(_gc_dmg)
-			_events.add_log(Tr.t("⛰️ [Обрушить потолок] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _gc_dmg, _gc_foe.unit_name, _gc_hp_b, _gc_foe.current_hp])
+			_events.add_log(Tr.f("⛰️ [Обрушить потолок] %s наносит %d урона %s. HP: %d → %d", [_state.active_unit.unit_name, _gc_dmg, _gc_foe.unit_name, _gc_hp_b, _gc_foe.current_hp]))
 			_effects.add_debuff(_gc_foe, BattleEffect.make("armor", -10, -1, "giant_ceiling_armor", &"stone_giant_warrior.fall_the_ceiling"))
 			if _gc_foe.current_hp <= 0:
-				_events.add_log(Tr.t("  → %s повержен обрушенным потолком!") % _gc_foe.unit_name)
+				_events.add_log(Tr.f("  → %s повержен обрушенным потолком!", _gc_foe.unit_name))
 				_gc_foe.killed_by = _state.active_unit
 				_unit_events.on_unit_killed(_gc_foe)
 				var _gc_team = _state.heroes_team if not _gc_foe.is_enemy else _state.enemies_team
@@ -710,7 +710,7 @@ func _run_enemy_turn(monster: Combatant) -> void:
 			monster.modify_majesty(-_targeting.effective_majesty_cost(monster, _used_ability))
 		_abilities.use_ability(monster, decision.target, _used_ability)
 	else:
-		_events.add_log(Tr.t("%s не нашёл подходящего действия и пропускает ход.") % monster.unit_name)
+		_events.add_log(Tr.f("%s не нашёл подходящего действия и пропускает ход.", monster.unit_name))
 	var _serial_at_start: int = _state.turn_serial
 	# Бой уже покинут (смена сцены во время хода врага) — дерева нет, ждать нечего.
 	if not _scene.is_inside_tree():
@@ -757,7 +757,7 @@ func on_skip_turn_pressed():
 	if not _state.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	_hud.hide_ability_controls()
-	_events.add_log(Tr.t("%s пропускает ход.") % _state.active_unit.unit_name)
+	_events.add_log(Tr.f("%s пропускает ход.", _state.active_unit.unit_name))
 	finish_unit_turn(_state.active_unit)
 
 func _defer_active_unit_turn():
@@ -779,9 +779,9 @@ func _defer_active_unit_turn():
 			break
 	_state.turn_order.insert(insert_at, unit)
 	
-	_events.add_log(Tr.t("%s ждёт — ход перенесён в конец очереди (позиция %d из %d).") % [
+	_events.add_log(Tr.f("%s ждёт — ход перенесён в конец очереди (позиция %d из %d).", [
 		unit.unit_name, insert_at + 1, _state.turn_order.size()
-	])
+	]))
 
 ## after_action — бог только что применил способность: перед следующим ходом пауза
 ## (HERO_AFTER_ACTION_DELAY_SEC после того, как доиграют звук и вспышка удара), чтобы
@@ -799,7 +799,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		return
 	unit.tick_effects()
 	if unit.current_hp <= 0:
-		_events.add_log(Tr.t("☠ %s погибает от периодического урона в конце хода.") % unit.unit_name)
+		_events.add_log(Tr.f("☠ %s погибает от периодического урона в конце хода.", unit.unit_name))
 		_unit_events.on_unit_killed(unit)
 		_formation.compact_team(_state.heroes_team if not unit.is_enemy else _state.enemies_team)
 	# ═══ Трезубец Посейдона: в конце хода +7 к случайной характеристике на 1 ход ═══
@@ -808,7 +808,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		var _pt_stat = _pt_stats.pick_random()
 		unit.apply_stat_change(_pt_stat, 7)
 		unit.active_effects.append(BattleEffect.make(_pt_stat, 7, 1, "poseidon_trident_buff", &"item.poseidon_trident"))
-		_events.add_log(Tr.t("🔱 [Трезубец Посейдона] %s получает +7 к «%s» на 1 ход.") % [unit.unit_name, _pt_stat])
+		_events.add_log(Tr.f("🔱 [Трезубец Посейдона] %s получает +7 к «%s» на 1 ход.", [unit.unit_name, _pt_stat]))
 	# ═══ Туннели — Голем: в конце хода +5 урона, +3 брони (навсегда) ═══
 	if unit.current_hp > 0 and unit.special_effect_type == "golem_end_turn_growth":
 		var _g_mult = 2 if unit.mech.golem_double_passive else 1
@@ -816,9 +816,9 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		unit.apply_stat_change("armor", 3 * _g_mult)
 		if unit.mech.golem_double_passive:
 			unit.mech.golem_double_passive = false
-			_events.add_log(Tr.t("🪨 [Рост x2] %s: +%d урона, +%d брони («Вперёд» удвоил пассивку).") % [unit.unit_name, 5 * _g_mult, 3 * _g_mult])
+			_events.add_log(Tr.f("🪨 [Рост x2] %s: +%d урона, +%d брони («Вперёд» удвоил пассивку).", [unit.unit_name, 5 * _g_mult, 3 * _g_mult]))
 		else:
-			_events.add_log(Tr.t("🪨 [Рост] %s: +5 урона, +3 брони (навсегда).") % unit.unit_name)
+			_events.add_log(Tr.f("🪨 [Рост] %s: +5 урона, +3 брони (навсегда).", unit.unit_name))
 	# Дану: в конце своего хода получает +урон на 1 ход = половина всего HP, восстановленного кому-либо за её ход
 	if unit.current_hp > 0 and unit.special_effect_type == "duna_heal_damage" and _state.duna_turn_heal > 0:
 		var _dh_buff := int(_state.duna_turn_heal / 2)
@@ -826,7 +826,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 			var _dh_duration = _abilities.compute_effect_duration(unit, unit, 3, false)
 			unit.apply_stat_change("damage", _dh_buff)
 			unit.active_effects.append(BattleEffect.make("damage", _dh_buff, _dh_duration, "duna_heal_damage", &"passive.danu"))
-			_events.add_log(Tr.t("🌿 [Дану] %s восстановила %d HP за ход → +%d урона на %d хода.") % [unit.unit_name, _state.duna_turn_heal, _dh_buff, _dh_duration])
+			_events.add_log(Tr.f("🌿 [Дану] %s восстановила %d HP за ход → +%d урона на %d хода.", [unit.unit_name, _state.duna_turn_heal, _dh_buff, _dh_duration]))
 		_state.duna_turn_heal = 0
 	_scene.notify_units_changed()
 	# Ход завершён; has_acted_this_round ставится только после последнего хода раунда

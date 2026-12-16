@@ -150,7 +150,7 @@ func _show_save_dialog() -> void:
 			var row := HBoxContainer.new()
 			row.theme_type_variation = &"HBox10"
 			var info_btn := Button.new()
-			info_btn.text = Tr.t("«%s»\n%s | Богов: %d") % [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]]
+			info_btn.text = Tr.f("«%s»\n%s | Богов: %d", [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]])
 			info_btn.theme_type_variation = &"Button14"
 			info_btn.custom_minimum_size = Vector2(400, 44)
 			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -160,7 +160,7 @@ func _show_save_dialog() -> void:
 			var slot_name: String = slot_info["slot"]
 			info_btn.pressed.connect(func():
 				name_edit.text = slot_name
-				status_label.text = Tr.t("«%s» будет перезаписано при сохранении.") % slot_name
+				status_label.text = Tr.f("«%s» будет перезаписано при сохранении.", slot_name)
 				status_label.add_theme_color_override("font_color", Color(0.9, 0.7, 0.3))
 			)
 

@@ -234,7 +234,7 @@ func _ready():
 	_log_combat(Tr.t("Бой начался!"))
 	if CombatManager.selected_location_id != "":
 		var effect_name = DataTables.get_battle_effect_name(CombatManager.selected_location_id)
-		_log_combat(Tr.t("⚔ Локация: %s") % effect_name)
+		_log_combat(Tr.f("⚔ Локация: %s", effect_name))
 		_menus.show_location_visited_hint_if_needed(CombatManager.selected_location_id)
 		# Боевая музыка локации — только для боёв внутри миссии (см. MusicManager);
 		# возврат к non_battle треку миссии — в _exit_tree() ниже.

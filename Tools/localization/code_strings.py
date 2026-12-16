@@ -115,7 +115,7 @@ def classify(line, start, end, prefix):
     if after.startswith(':') and not after.startswith(':='):
         return 'dictkey'
     # уже обёрнуто
-    if re.search(r'(\btr|Tr\.t|TranslationServer\.translate|tr_n)\s*\(\s*$', before):
+    if re.search(r'(\btr|Tr\.[tf]|TranslationServer\.translate|tr_n)\s*\(\s*$', before):
         return 'done'
     return 'wrap'
 

@@ -29,7 +29,8 @@ def po_str(keyword, s):
 
 
 def main():
-    ru_by_id = {work.hid(e['ru']): e['ru'] for e in work.catalog()}
+    # Строка с контекстом (Tr.tc): id — от «контекст\x04текст», в .po — msgctxt.
+    ru_by_id = {work.hid(work.key(e)): e for e in work.catalog()}
     tr = work.all_tr()
     counts = {}
     for lang in ('en', 'es'):
@@ -40,11 +41,14 @@ def main():
         n = 0
         seen = set()
         for hid in sorted(tr):
-            ru = ru_by_id.get(hid)
+            e = ru_by_id.get(hid)
+            ru = e['ru'] if e else None
             val = tr[hid].get(lang, '')
-            if ru is None or not val or ru in seen or ru == '':
+            if ru is None or not val or work.key(e) in seen or ru == '':
                 continue
-            seen.add(ru)
+            seen.add(work.key(e))
+            if e.get('ctx'):
+                lines.append(po_str('msgctxt', e['ctx']))
             lines.append(po_str('msgid', ru))
             lines.append(po_str('msgstr', val))
             lines.append('\n')

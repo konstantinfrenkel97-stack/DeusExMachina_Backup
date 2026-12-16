@@ -164,7 +164,7 @@ func _build_scales_improve_tab() -> void:
 func _build_scales_rethink_tab() -> void:
 	var selected_label := Label.new()
 	selected_label.theme_type_variation = &"Label22"
-	selected_label.text = Tr.t("Мысли: %d") % CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH)
+	selected_label.text = Tr.f("Мысли: %d", CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH))
 	_screen._scales_body.add_child(selected_label)
 
 	_build_scales_essence_selector(_screen._scales_body)
@@ -174,7 +174,7 @@ func _build_scales_rethink_tab() -> void:
 		selected_amount = CampaignState.currencies.get_currency_amount(_screen._scales_selected_essence_path)
 	var amount_label := Label.new()
 	amount_label.theme_type_variation = &"Label22"
-	amount_label.text = Tr.t("Выбранной эссенции: %d") % selected_amount
+	amount_label.text = Tr.f("Выбранной эссенции: %d", selected_amount)
 	_screen._scales_body.add_child(amount_label)
 
 	var actions := HBoxContainer.new()

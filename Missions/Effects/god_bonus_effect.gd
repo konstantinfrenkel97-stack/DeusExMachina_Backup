@@ -80,18 +80,18 @@ func describe() -> Array[Dictionary]:
 			return out
 		var who := god.get_display_name()
 		if crit_bonus != 0.0:
-			out.append({"icon": S.luck, "text": Tr.t("%s крит. — %s навсегда") % [signed_number(crit_bonus), who]})
+			out.append({"icon": S.luck, "text": Tr.f("%s крит. — %s навсегда", [signed_number(crit_bonus), who])})
 		if max_hp_bonus != 0:
-			out.append({"icon": S.health, "text": Tr.t("%s к макс. здоровью — %s навсегда") % [MissionEffect.signed(max_hp_bonus), who]})
+			out.append({"icon": S.health, "text": Tr.f("%s к макс. здоровью — %s навсегда", [MissionEffect.signed(max_hp_bonus), who])})
 		if hp_percent_now != 0:
-			out.append({"icon": S.health, "text": "%s — %s" % [Tr.t("%s%% здоровья") % MissionEffect.signed(hp_percent_now), who]})
+			out.append({"icon": S.health, "text": "%s — %s" % [Tr.f("%s%% здоровья", MissionEffect.signed(hp_percent_now)), who]})
 		return out
 	if crit_bonus != 0.0:
-		out.append({"icon": S.luck, "text": Tr.t("%s крит. — бог с наибольшей бронёй, навсегда") % signed_number(crit_bonus)})
+		out.append({"icon": S.luck, "text": Tr.f("%s крит. — бог с наибольшей бронёй, навсегда", signed_number(crit_bonus))})
 	if max_hp_bonus != 0:
-		out.append({"icon": S.health, "text": Tr.t("%s к макс. здоровью — %s навсегда") % [MissionEffect.signed(max_hp_bonus), Tr.t("бог с наибольшей бронёй")]})
+		out.append({"icon": S.health, "text": Tr.f("%s к макс. здоровью — %s навсегда", [MissionEffect.signed(max_hp_bonus), Tr.t("бог с наибольшей бронёй")])})
 	if hp_percent_now != 0:
-		out.append({"icon": S.health, "text": Tr.t("%s%% здоровья — бог с наибольшей бронёй") % MissionEffect.signed(hp_percent_now)})
+		out.append({"icon": S.health, "text": Tr.f("%s%% здоровья — бог с наибольшей бронёй", MissionEffect.signed(hp_percent_now))})
 	return out
 
 

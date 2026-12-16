@@ -166,7 +166,7 @@ func _build_god_left_column() -> Control:
 	var fade_mult := res.get_forgetting_multiplier()
 	if fade_mult < 1.0:
 		var penalty := Label.new()
-		penalty.text = Tr.t("Штраф забвения: −%d%%") % int((1.0 - fade_mult) * 100)
+		penalty.text = Tr.f("Штраф забвения: −%d%%", int((1.0 - fade_mult) * 100))
 		penalty.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
 		penalty.theme_type_variation = &"Label14"
 		vb.add_child(penalty)
@@ -288,7 +288,7 @@ func _build_god_center_column() -> Control:
 			for pos in res.priority_positions:
 				positions.append(str(pos))
 			var priority_lbl := Label.new()
-			priority_lbl.text = Tr.t("Приоритетные позиции: %s") % " / ".join(positions)
+			priority_lbl.text = Tr.f("Приоритетные позиции: %s", " / ").join(positions)
 			priority_lbl.theme_type_variation = &"Label14"
 			priority_lbl.add_theme_color_override("font_color", CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR)
 			vb.add_child(priority_lbl)
@@ -392,7 +392,7 @@ func _show_equip_picker(slot_type: int) -> void:
 	margin.add_child(vb)
 
 	var title := Label.new()
-	title.text = Tr.t("Выбор: %s") % CampaignScreen._EQUIP_SLOT_NAMES[slot_type]
+	title.text = Tr.f("Выбор: %s", CampaignScreen._EQUIP_SLOT_NAMES[slot_type])
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
@@ -519,25 +519,25 @@ func _item_bonus_summary(item: ItemResource) -> String:
 	if item.bonus_max_hp != 0:
 		parts.append("HP %+d" % item.bonus_max_hp)
 	if item.bonus_damage != 0:
-		parts.append(Tr.t("Урон %+d") % item.bonus_damage)
+		parts.append(Tr.f("Урон %+d", item.bonus_damage))
 	if item.bonus_armor != 0:
-		parts.append(Tr.t("Броня %+d") % item.bonus_armor)
+		parts.append(Tr.f("Броня %+d", item.bonus_armor))
 	if item.bonus_initiative != 0:
-		parts.append(Tr.t("Иниц %+d") % item.bonus_initiative)
+		parts.append(Tr.f("Иниц %+d", item.bonus_initiative))
 	if item.bonus_accuracy != 0:
-		parts.append(Tr.t("Точ %+d") % item.bonus_accuracy)
+		parts.append(Tr.f("Точ %+d", item.bonus_accuracy))
 	if item.bonus_evasion != 0:
-		parts.append(Tr.t("Укл %+d") % item.bonus_evasion)
+		parts.append(Tr.f("Укл %+d", item.bonus_evasion))
 	if item.bonus_crit_chance != 0.0:
-		parts.append(Tr.t("Крит %+d%%") % int(item.bonus_crit_chance * 100))
+		parts.append(Tr.f("Крит %+d%%", int(item.bonus_crit_chance * 100)))
 	if item.bonus_majesty != 0:
-		parts.append(Tr.t("Величие %+d") % item.bonus_majesty)
+		parts.append(Tr.f("Величие %+d", item.bonus_majesty))
 	if item.fantasy_regen_per_turn != 0:
-		parts.append(Tr.t("Фантазия %+d/ход") % item.fantasy_regen_per_turn)
+		parts.append(Tr.f("Фантазия %+d/ход", item.fantasy_regen_per_turn))
 	if item.majesty_regen_per_turn != 0:
-		parts.append(Tr.t("Величие %+d/ход") % item.majesty_regen_per_turn)
+		parts.append(Tr.f("Величие %+d/ход", item.majesty_regen_per_turn))
 	if item.hp_regen_percent != 0.0:
-		parts.append(Tr.t("Реген %+.0f%%/ход") % item.hp_regen_percent)
+		parts.append(Tr.f("Реген %+.0f%%/ход", item.hp_regen_percent))
 	if parts.is_empty():
 		return ""
 	return " | ".join(parts)
@@ -566,11 +566,11 @@ func _item_bonus_icon_lines(item: ItemResource) -> Array[String]:
 	if item.bonus_majesty != 0:
 		lines.append(icon_stat.call("glory", "%+d" % item.bonus_majesty))
 	if item.fantasy_regen_per_turn != 0:
-		lines.append(icon_stat.call("fantasy", Tr.t("%+d/ход") % item.fantasy_regen_per_turn))
+		lines.append(icon_stat.call("fantasy", Tr.f("%+d/ход", item.fantasy_regen_per_turn)))
 	if item.majesty_regen_per_turn != 0:
-		lines.append(icon_stat.call("glory", Tr.t("%+d/ход") % item.majesty_regen_per_turn))
+		lines.append(icon_stat.call("glory", Tr.f("%+d/ход", item.majesty_regen_per_turn)))
 	if item.hp_regen_percent != 0.0:
-		lines.append(icon_stat.call("health", Tr.t("%+.0f%%/ход") % item.hp_regen_percent))
+		lines.append(icon_stat.call("health", Tr.f("%+.0f%%/ход", item.hp_regen_percent)))
 	return lines
 
 ## Строит полный BBCode-текст информационной панели предмета: имя, редкость,
@@ -583,7 +583,7 @@ func _item_info_bbcode(item: ItemResource) -> String:
 	if item.restricted_god_path != "":
 		var owner_res := CampaignState.gods.load_character_resource(item.restricted_god_path)
 		if owner_res != null:
-			lines.append(Tr.t("Только для: %s") % owner_res.unit_name)
+			lines.append(Tr.f("Только для: %s", owner_res.unit_name))
 	var bonus_lines := _item_bonus_icon_lines(item)
 	if not bonus_lines.is_empty():
 		lines.append("")

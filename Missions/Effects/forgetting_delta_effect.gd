@@ -29,4 +29,4 @@ func validate() -> Array[String]:
 func describe() -> Array[Dictionary]:
 	if amount == 0.0:
 		return []
-	return [{"icon": "", "text": Tr.t("Забвение отряда %s%s") % ["+" if amount > 0 else "", str(snappedf(amount, 0.01))]}]
+	return [{"icon": "", "text": Tr.f("Забвение отряда %s%s", ["+" if amount > 0 else "", str(snappedf(amount, 0.01))])}]

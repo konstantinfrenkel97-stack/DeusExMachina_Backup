@@ -215,7 +215,7 @@ func _fill_card_left(unit: Combatant) -> void:
 	# Длинное имя — шрифт меньше, пока не влезет в колонку.
 	UiStyle.fit_font(_card_name, CARD_NAME_SIZE, 11, CARD_LEFT_WIDTH)
 	var side := Tr.t("Противник") if unit.is_enemy else Tr.t("Союзник")
-	_card_side.text = Tr.t("%s · линия %d") % [side, unit.position_index + 1]
+	_card_side.text = Tr.f("%s · линия %d", [side, unit.position_index + 1])
 	UiStyle.style_bar(_card_hp_bar, UiStyle.HP_ENEMY if unit.is_enemy else UiStyle.HP_ALLY)
 	_card_hp_bar.value = float(unit.current_hp) / float(maxi(1, unit.max_hp))
 	_card_hp_label.text = "%d / %d" % [unit.current_hp, unit.max_hp]
@@ -347,9 +347,9 @@ func _card_status_lines(unit: Combatant) -> String:
 	if unit.is_stunned:
 		lines.append(Tr.t("⚡ Оглушён"))
 	if unit.stun_resist_turns > 0 and unit.stun_resist_chance > 0:
-		lines.append(Tr.t("🛡 Сопротивление оглушению: %d%% (%d ход.)") % [unit.stun_resist_chance, unit.stun_resist_turns])
+		lines.append(Tr.f("🛡 Сопротивление оглушению: %d%% (%d ход.)", [unit.stun_resist_chance, unit.stun_resist_turns]))
 	if unit.active_stance:
-		lines.append(Tr.t("★ Стойка: %s") % Tr.t(unit.active_stance.name))
+		lines.append(Tr.f("★ Стойка: %s", Tr.t(unit.active_stance.name)))
 	return "\n".join(lines)
 
 func clear_pinned_unit_info() -> void:
@@ -449,7 +449,7 @@ func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, def
 ## Формирует BBCode-текст с полной информацией о юните
 func _get_unit_hover_text(unit: Combatant) -> String:
 	var lines := []
-	lines.append(Tr.t("[b]%s[/b] (линия %d)") % [unit.unit_name, unit.position_index + 1])
+	lines.append(Tr.f("[b]%s[/b] (линия %d)", [unit.unit_name, unit.position_index + 1]))
 	lines.append("%s %d / %d" % [_scene._stat_icon_or_text("health", "HP"), unit.current_hp, unit.max_hp])
 	var dmg_diff = unit.damage - unit.base_damage
 	var arm_diff = unit.armor - unit.base_armor
@@ -472,9 +472,9 @@ func _get_unit_hover_text(unit: Combatant) -> String:
 	if unit.is_stunned:
 		lines.append(Tr.t("[color=red]⚡ Оглушён[/color]"))
 	if unit.stun_resist_turns > 0 and unit.stun_resist_chance > 0:
-		lines.append(Tr.t("[color=lightblue]🛡 Сопротивление оглушению: %d%% (%d ход.)[/color]") % [unit.stun_resist_chance, unit.stun_resist_turns])
+		lines.append(Tr.f("[color=lightblue]🛡 Сопротивление оглушению: %d%% (%d ход.)[/color]", [unit.stun_resist_chance, unit.stun_resist_turns]))
 	if unit.active_stance:
-		lines.append(Tr.t("★ Стойка: %s") % Tr.t(unit.active_stance.name))
+		lines.append(Tr.f("★ Стойка: %s", Tr.t(unit.active_stance.name)))
 	return "\n".join(lines)
 
 ## Формирует текст тултипа для способности (обычный текст, без BBCode)

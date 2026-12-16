@@ -205,7 +205,7 @@ func _build_creation_popup() -> void:
 		var ename := res.resource_path
 		var btn := Button.new()
 		btn.custom_minimum_size = essence_btn_size
-		btn.tooltip_text = Tr.t("%s — количество: %d") % [res.get_short_name(), CampaignState.currencies.get_currency_amount(ename)]
+		btn.tooltip_text = Tr.f("%s — количество: %d", [res.get_short_name(), CampaignState.currencies.get_currency_amount(ename)])
 		_screen._apply_essence_button_style(btn)
 		if res != null and res.icon != null:
 			btn.icon = res.icon

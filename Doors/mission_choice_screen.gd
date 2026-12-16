@@ -362,7 +362,7 @@ func _build_mission_strip() -> void:
 		btn.z_index = 62
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_default_cursor_shape = Control.CURSOR_ARROW  # подсветка курсора — CursorHighlight
-		btn.tooltip_text = Tr.t("Бой с немезидом") if i == STRIP_SLOT_CENTERS.size() - 1 else Tr.t("Миссия %d") % (i + 1)
+		btn.tooltip_text = Tr.t("Бой с немезидом") if i == STRIP_SLOT_CENTERS.size() - 1 else Tr.f("Миссия %d", (i + 1))
 		btn.pressed.connect(_on_mission_slot_pressed.bind(i, paths))
 		add_child(btn)
 

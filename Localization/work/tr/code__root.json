@@ -3,9 +3,9 @@
   "en": "Miss",
   "es": "Fallo"
  },
- "01d10bf714": {
-  "en": "%s is marked: the location effect will last %d turn(s) longer after leaving the position.",
-  "es": "%s queda marcado: el efecto de la ubicación durará %d turno(s) más tras abandonar la posición."
+ "01fba9797d": {
+  "en": "%s is entangled in roots and can't move for %d {turn|turns}.",
+  "es": "%s está enredado en raíces y no puede moverse durante %d {turno|turnos}."
  },
  "04b44bff7c": {
   "en": "Fallen",
@@ -23,13 +23,13 @@
   "en": "  → %s is defeated by \"Abandon Hope\"!",
   "es": "  → ¡%s cae derrotado por «No hay esperanza»!"
  },
- "06cfcca292": {
-  "en": "%s is stunned by a critical hit for %d turn(s).",
-  "es": "%s queda aturdido por un golpe crítico durante %d turno(s)."
- },
  "08cb309b1c": {
   "en": "🌫 [Helheim] FOG ROUND!%s Heroes get -20 damage this turn.",
   "es": "🌫 [Helheim] ¡RONDA DE NIEBLA!%s Los héroes reciben -20 de daño en este turno."
+ },
+ "09af0efad7": {
+  "en": "%s %s gains +%d evasion and Majesty from the Rays of Glory for %d {turn|turns}.",
+  "es": "%s %s obtiene +%d de evasión y majestad de los Rayos de gloria durante %d {turno|turnos}."
  },
  "09d111d141": {
   "en": "🪨 [Tunnels] %s gains 7%% regeneration (armor %d > 50).",
@@ -123,6 +123,10 @@
   "en": "Marsh",
   "es": "Ciénaga"
  },
+ "2224148f16": {
+  "en": "🌿 [Marsh/Drowned Maiden] %s leaves the first position — the Marsh debuff holds for %d more {turn|turns}.",
+  "es": "🌿 [Ciénaga/Ahogada] %s abandona la primera posición: la penalización de la Ciénaga se mantiene %d {turno|turnos} más."
+ },
  "228f14d648": {
   "en": "🌿 [Marsh] %s returned to the first position before it expired — the accumulated stack is kept.",
   "es": "🌿 [Ciénaga] %s volvió a la primera posición antes de que expirara: se conserva la acumulación."
@@ -151,10 +155,6 @@
   "en": "until the stance is broken",
   "es": "hasta que se rompa la postura"
  },
- "2f97443faf": {
-  "en": "%s takes damage over time (%d) for %d turn(s).",
-  "es": "%s recibe daño periódico (%d) durante %d turno(s)."
- },
  "2fb30a37a1": {
   "en": "🏝 [Island] The squad is focused and doesn't give in to the islands' languor this time.",
   "es": "🏝 [Isla] Esta vez el escuadrón está concentrado y no cede a la indolencia de las islas."
@@ -166,6 +166,10 @@
  "3369548065": {
   "en": "  → [Root Shield] %s: +%d Armor, thorns %d%%, while standing under the mark.",
   "es": "  → [Escudo de raíces] %s: +%d de armadura, espinas %d%%, mientras esté bajo la marca."
+ },
+ "3408105181": {
+  "en": "%s: -%d to %s for %d {turn|turns}.%s",
+  "es": "%s: -%d de %s durante %d {turno|turnos}.%s"
  },
  "346136cdb3": {
   "en": "Armor: %d\n",
@@ -211,13 +215,13 @@
   "en": "Damage: %d | Armor: %d",
   "es": "Daño: %d | Armadura: %d"
  },
- "4082aad35a": {
-  "en": "%s: -%d to %s for %d turn(s).%s",
-  "es": "%s: -%d de %s durante %d turno(s).%s"
- },
  "40b91133d3": {
   "en": "Oblivion (fatigue)",
   "es": "Olvido (fatiga)"
+ },
+ "4233aebaf6": {
+  "en": "%s steals %d {buff|buffs} from %s.",
+  "es": "%s roba %d {mejora|mejoras} a %s."
  },
  "430353c01f": {
   "en": "Underworld",
@@ -231,6 +235,10 @@
   "en": "%s places a mark on position %d (%s).",
   "es": "%s pone una marca en la posición %d (%s)."
  },
+ "453aa3f738": {
+  "en": "%d {turn|turns}",
+  "es": "%d {turno|turnos}"
+ },
  "455b40f5a3": {
   "en": "Special",
   "es": "Especial"
@@ -242,10 +250,6 @@
  "49ff84d3e3": {
   "en": "%s: can't be moved!",
   "es": "%s: ¡no se puede mover!"
- },
- "4ad079db76": {
-  "en": "⛓ [Tormentor] %s gains %d%% regeneration for %d turn(s) for an ally applying a DoT.",
-  "es": "⛓ [Torturador] %s obtiene un %d%% de regeneración durante %d turno(s) porque un aliado aplicó daño periódico."
  },
  "4b3fe0e67e": {
   "en": "%d to %s",
@@ -323,13 +327,13 @@
   "en": "Ships",
   "es": "Barcos"
  },
- "629839cae7": {
-  "en": "🌿 [Marsh/Drowned Maiden] %s leaves the first position — the Marsh debuff holds for %d more turn(s).",
-  "es": "🌿 [Ciénaga/Ahogada] %s abandona la primera posición: la penalización de la Ciénaga se mantiene %d turno(s) más."
- },
  "62b16abcf1": {
   "en": "🔥 [Hell] All gods lose 5 Majesty. The player loses 5 Fantasy. Fantasy: %d/%d",
   "es": "🔥 [Infierno] Todos los dioses pierden 5 de majestad. El jugador pierde 5 de fantasía. Fantasía: %d/%d"
+ },
+ "62fd10e9e9": {
+  "en": "%s is stunned for %d {turn|turns}.",
+  "es": "%s queda aturdido durante %d {turno|turnos}."
  },
  "65f4842a68": {
   "en": "stun",
@@ -342,10 +346,6 @@
  "66248ebb9f": {
   "en": "Spell",
   "es": "Hechizo"
- },
- "6694b48d65": {
-  "en": "%d turn(s)",
-  "es": "%d turno(s)"
  },
  "66bdadf403": {
   "en": "Harmony with Nature",
@@ -399,10 +399,6 @@
   "en": "Negative effects removed from %s.",
   "es": "Se eliminan los efectos negativos de %s."
  },
- "7d73ac3b06": {
-  "en": "%s gets a provocation mark for %d turn(s).",
-  "es": "%s recibe una marca de provocación durante %d turno(s)."
- },
  "830c58f774": {
   "en": "Draugr passive",
   "es": "Pasiva del draugr"
@@ -442,14 +438,6 @@
  "96034d09a5": {
   "en": "⚑ A one-time mark triggers on position %d!",
   "es": "⚑ ¡Se activa una marca de un solo uso en la posición %d!"
- },
- "9610ca8aba": {
-  "en": "%s: -%d initiative for %d turn(s).",
-  "es": "%s: -%d de iniciativa durante %d turno(s)."
- },
- "96c60370ff": {
-  "en": "%s gains regeneration (%d HP) for %d turn(s).",
-  "es": "%s obtiene regeneración (%d PS) durante %d turno(s)."
  },
  "97fc7ddc9e": {
   "en": "🌿 [Vodyanoy] %s: 3 turns in a row under the Marsh effect — stunned!",
@@ -507,6 +495,10 @@
   "en": "Tormentor passive",
   "es": "Pasiva del Torturador"
  },
+ "a8f63feca2": {
+  "en": "%s gets the Thunder Hammer mark for %d {turn|turns}.",
+  "es": "%s obtiene la marca del martillo del trueno durante %d {turno|turnos}."
+ },
  "abca940f5c": {
   "en": "armor",
   "es": "armadura"
@@ -531,6 +523,10 @@
   "en": "Standard hit effects",
   "es": "Efectos de golpe estándar"
  },
+ "b08c91842e": {
+  "en": "⛓ [Tormentor] %s gains %d%% regeneration for %d {turn|turns} for an ally applying a DoT.",
+  "es": "⛓ [Torturador] %s obtiene un %d%% de regeneración durante %d {turno|turnos} porque un aliado aplicó daño periódico."
+ },
  "b19977fd15": {
   "en": "%s %s: the swamp kingdom is active, but the Marsh location effect doesn't work here.",
   "es": "%s %s: el reino del pantano está activo, pero el efecto de ubicación de la Ciénaga no funciona aquí."
@@ -542,10 +538,6 @@
  "b40dfd906f": {
   "en": "Accuracy: %d\n",
   "es": "Precisión: %d\n"
- },
- "b432100d32": {
-  "en": "%s: +%d to %s for %d turn(s).",
-  "es": "%s: +%d de %s durante %d turno(s)."
  },
  "b48a80b361": {
   "en": "Provocation Mark",
@@ -567,9 +559,9 @@
   "en": "The mark on position %d has expired.",
   "es": "La marca de la posición %d ha expirado."
  },
- "baabf237ca": {
-  "en": "%s is entangled in roots and can't move for %d turn(s).",
-  "es": "%s está enredado en raíces y no puede moverse durante %d turno(s)."
+ "b97bc0d2a1": {
+  "en": "%s: +%d to %s for %d {turn|turns}.",
+  "es": "%s: +%d de %s durante %d {turno|turnos}."
  },
  "bab26c19c7": {
   "en": "Clouds",
@@ -582,6 +574,10 @@
  "bd41f7db9e": {
   "en": "🌿 [Marsh] %s: the Marsh effect has expired — debuff removed.",
   "es": "🌿 [Ciénaga] %s: el efecto de la Ciénaga ha terminado; penalización eliminada."
+ },
+ "bde1a78fa8": {
+  "en": "%s takes damage over time (%d) for %d {turn|turns}.",
+  "es": "%s recibe daño periódico (%d) durante %d {turno|turnos}."
  },
  "be717148a0": {
   "en": "Swamp Kingdom (Vodyanoy)",
@@ -603,33 +599,21 @@
   "en": "☀ [Desert] The Priest of Ra protects all allies from the Desert heat.",
   "es": "☀ [Desierto] El Sacerdote de Ra protege a todos sus aliados del calor del Desierto."
  },
- "c40aeb8d14": {
-  "en": "%s %s gains +%d evasion and Majesty from the Rays of Glory for %d turn(s).",
-  "es": "%s %s obtiene +%d de evasión y majestad de los Rayos de gloria durante %d turno(s)."
+ "c40957d7af": {
+  "en": "%s gains regeneration (%d HP) for %d {turn|turns}.",
+  "es": "%s obtiene regeneración (%d PS) durante %d {turno|turnos}."
  },
  "c46ecb51a3": {
   "en": "Empowerment",
   "es": "Refuerzo"
  },
- "c541d2852c": {
-  "en": "%s %s: a losing streak (-%d luck) for %d turn(s).",
-  "es": "%s %s: una racha de mala suerte (-%d de suerte) durante %d turno(s)."
- },
  "c7483aa2db": {
   "en": "Sphinx's Riddle",
   "es": "Acertijo de la Esfinge"
  },
- "cc08b7c0fd": {
-  "en": "%s is stunned for %d turn(s).",
-  "es": "%s queda aturdido durante %d turno(s)."
- },
  "cc32b393d7": {
   "en": "Stars",
   "es": "Estrellas"
- },
- "cc7368da75": {
-  "en": "%s gets the Thunder Hammer mark for %d turn(s).",
-  "es": "%s obtiene la marca del martillo del trueno durante %d turno(s)."
  },
  "cc75504f5c": {
   "en": "Root Thorns",
@@ -643,13 +627,13 @@
   "en": "%s %s takes damage over time (%d) from the Auto-da-fé mark for %d turns.",
   "es": "%s %s recibe daño periódico (%d) de la marca de Auto de fe durante %d turnos."
  },
+ "d06f6d158d": {
+  "en": "%s is marked: the location effect will last %d {turn|turns} longer after leaving the position.",
+  "es": "%s queda marcado: el efecto de la ubicación durará %d {turno|turnos} más tras abandonar la posición."
+ },
  "d0e27938fb": {
   "en": "🌫 FOG ROUND! All heroes get -20 damage.",
   "es": "🌫 ¡RONDA DE NIEBLA! Todos los héroes reciben -20 de daño."
- },
- "d1176c23bc": {
-  "en": "%s steals %d buff(s) from %s.",
-  "es": "%s roba %d mejora(s) a %s."
  },
  "d1838116c8": {
   "en": "Castle",
@@ -711,6 +695,10 @@
   "en": "Helheim",
   "es": "Helheim"
  },
+ "e87144a686": {
+  "en": "%s %s: a losing streak (-%d luck) for %d {turn|turns}.",
+  "es": "%s %s: una racha de mala suerte (-%d de suerte) durante %d {turno|turnos}."
+ },
  "e8e32fd23a": {
   "en": "%s %s: +%d armor, 40%% thorns.",
   "es": "%s %s: +%d de armadura, espinas 40%%."
@@ -738,6 +726,14 @@
  "ebe2a8867a": {
   "en": "Thor's Provocation",
   "es": "Provocación de Thor"
+ },
+ "ec439292cf": {
+  "en": "%s gets a provocation mark for %d {turn|turns}.",
+  "es": "%s recibe una marca de provocación durante %d {turno|turnos}."
+ },
+ "ecd9fb1784": {
+  "en": "%s: -%d initiative for %d {turn|turns}.",
+  "es": "%s: -%d de iniciativa durante %d {turno|turnos}."
  },
  "eef5daa44e": {
   "en": "%s resists the stun (chance %d%%).",
@@ -770,6 +766,10 @@
  "f57ff83bbf": {
   "en": "No fog appears this round.",
   "es": "En esta ronda no aparece la niebla."
+ },
+ "f7217ed084": {
+  "en": "%s is stunned by a critical hit for %d {turn|turns}.",
+  "es": "%s queda aturdido por un golpe crítico durante %d {turno|turnos}."
  },
  "f79b3dadc6": {
   "en": "🌊 [Depths] Calm waters (inversion): %s restores %d HP. HP: %d → %d",

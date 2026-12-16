@@ -53,14 +53,14 @@ func _hellhound_no_fear(ctx: AbilityContext) -> void:
 	ctx.attacker.apply_stat_change("damage", 20)
 	ctx.attacker.active_effects.append(BattleEffect.make("damage", 20, 3, "hellhound_no_fear", &"hellhound.no_fear"))
 	ctx.attacker.active_effects.append(BattleEffect.make("armor", -20, 3, "hellhound_no_fear", &"hellhound.no_fear"))
-	ctx.log_lines.append(Tr.t("  → [Не бояться смерти] %s: -20 брони, +20 урона на 3 хода.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Не бояться смерти] %s: -20 брони, +20 урона на 3 хода.", ctx.attacker.unit_name))
 
 # Страдающая душа: «Лишь один путь» — вперёд 1 + лечение 15%
 func _soul_one_path(ctx: AbilityContext) -> void:
 	var _sop_heal := int(ctx.attacker.max_hp * 0.15)
 	if _sop_heal > 0:
 		ctx.attacker.apply_stat_change("hp", _sop_heal)
-		ctx.log_lines.append(Tr.t("  → [Лишь один путь] %s восстанавливает %d HP (15%%).") % [ctx.attacker.unit_name, _sop_heal])
+		ctx.log_lines.append(Tr.f("  → [Лишь один путь] %s восстанавливает %d HP (15%%).", [ctx.attacker.unit_name, _sop_heal]))
 
 # Страдающая душа: «Услышь мой крик» — все враги +1 уровень забыванья
 func _soul_hear_cry(ctx: AbilityContext) -> void:
@@ -83,7 +83,7 @@ func _tormentor_trident(ctx: AbilityContext) -> void:
 		_effects.apply_tormentor_regen(ctx.attacker, _trt_dot, 2)
 	if not ctx.target.is_large:
 		_formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
-	ctx.log_lines.append(Tr.t("  → [Зазубренный трезубец] %s: -10 брони (2), DoT (%d) (2), вперёд 1.") % [ctx.target.unit_name, _trt_dot])
+	ctx.log_lines.append(Tr.f("  → [Зазубренный трезубец] %s: -10 брони (2), DoT (%d) (2), вперёд 1.", [ctx.target.unit_name, _trt_dot]))
 
 # Мучитель: «Лязг цепей» — DoT 0.1 4 хода, обе цели вперёд 1
 func _tormentor_chains(ctx: AbilityContext) -> void:
@@ -96,7 +96,7 @@ func _tormentor_chains(ctx: AbilityContext) -> void:
 		# (раньше двигались все цели способности на каждой итерации, в т.ч. при промахе).
 		if ctx.attack_landed and ctx.target.current_hp > 0 and not ctx.target.is_large:
 			_formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
-	ctx.log_lines.append(Tr.t("  → [Лязг цепей] DoT (%d) на 4 хода, цели вперёд 1.") % _ch_dot)
+	ctx.log_lines.append(Tr.f("  → [Лязг цепей] DoT (%d) на 4 хода, цели вперёд 1.", _ch_dot))
 
 # Мучитель: «Симфония боли» — союзники +3 атаки и +3 удачи за каждый дебафф на врагах
 func _tormentor_symphony(ctx: AbilityContext) -> void:
@@ -121,7 +121,7 @@ func _tormentor_symphony(ctx: AbilityContext) -> void:
 			if _sym_crt > 0:
 				_sym_ally.apply_stat_change("crit", _sym_crt)
 				_sym_ally.active_effects.append(BattleEffect.make("crit", _sym_crt, 1, "tormentor_symphony", &"tormentor.symphony"))
-	ctx.log_lines.append(Tr.t("  → [Симфония боли] %d дебаффов → союзники +%d урона, +%d удачи (1 ход).") % [_sym_debuffs, 3*_sym_debuffs, 3*_sym_debuffs])
+	ctx.log_lines.append(Tr.f("  → [Симфония боли] %d дебаффов → союзники +%d урона, +%d удачи (1 ход).", [_sym_debuffs, 3*_sym_debuffs, 3*_sym_debuffs]))
 
 # Суккуб: «Пылающий поцелуй» — -15 уклонения и -15 атаки на 4 хода
 func _succubus_kiss(ctx: AbilityContext) -> void:
@@ -129,14 +129,14 @@ func _succubus_kiss(ctx: AbilityContext) -> void:
 		return
 	_effects.add_debuff(ctx.target, BattleEffect.make("evasion", -15, 4, "succubus_kiss", &"succubus.kiss"))
 	_effects.add_debuff(ctx.target, BattleEffect.make("damage", -15, 4, "succubus_kiss", &"succubus.kiss"))
-	ctx.log_lines.append(Tr.t("  → [Пылающий поцелуй] %s: -15 уклонения, -15 атаки на 4 хода.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Пылающий поцелуй] %s: -15 уклонения, -15 атаки на 4 хода.", ctx.target.unit_name))
 
 # Суккуб: «Я выбираю тебя» — метка провокации на 3 хода
 func _succubus_choose_you(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	ctx.target.active_effects.append(BattleEffect.make("provocation_mark", 1, 3, "provocation_mark", &"succubus.choose_you"))
-	ctx.log_lines.append(Tr.t("  → [Я выбираю тебя] %s получает метку провокации на 3 хода.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Я выбираю тебя] %s получает метку провокации на 3 хода.", ctx.target.unit_name))
 
 # Кошмар: «Наступление ада» — вперёд 1 атакующего (доп. цель позади уже через extra_targets)
 func _nightmare_hell_assault(ctx: AbilityContext) -> void:
@@ -144,7 +144,7 @@ func _nightmare_hell_assault(ctx: AbilityContext) -> void:
 		return
 	if not ctx.attacker.is_large:
 		_formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
-	ctx.log_lines.append(Tr.t("  → [Наступление ада] %s: вперёд 1.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Наступление ада] %s: вперёд 1.", ctx.attacker.unit_name))
 
 # Кошмар: «Проникнуть в сны» — все враги теряют 10 величия
 func _nightmare_dreams(ctx: AbilityContext) -> void:
@@ -167,7 +167,7 @@ func _devil_guillotine(ctx: AbilityContext) -> void:
 		"icon": ctx.ability.mark_icon,
 		"triggered_units_this_round": [], "_forget": 0.5
 	})
-	ctx.log_lines.append(Tr.t("  → [Адская гильотина] Марка на %s — сработает в начале след. хода дьявола.") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Адская гильотина] Марка на %s — сработает в начале след. хода дьявола.", ctx.target.unit_name))
 
 # ═══ Туннели — Дварф-кузнец: «Улучшить снаряжение» — жетоны ковки удваивают эффект ═══
 func _dwarf_smith_upgrade(ctx: AbilityContext) -> void:
@@ -178,16 +178,16 @@ func _dwarf_smith_upgrade(ctx: AbilityContext) -> void:
 		ctx.target.apply_stat_change("damage", _ds_extra)
 		ctx.target.active_effects.append(BattleEffect.make("armor", _ds_extra, 2, "dwarf_smith_upgrade", &"dwarf_smith.upgrade"))
 		ctx.target.active_effects.append(BattleEffect.make("damage", _ds_extra, 2, "dwarf_smith_upgrade", &"dwarf_smith.upgrade"))
-		ctx.log_lines.append(Tr.t("  → [Улучшить снаряжение] +%d брони, +%d урона (жетоны: %d).") % [_ds_extra, _ds_extra, _ds_tokens])
+		ctx.log_lines.append(Tr.f("  → [Улучшить снаряжение] +%d брони, +%d урона (жетоны: %d).", [_ds_extra, _ds_extra, _ds_tokens]))
 	# Пассивка кузнеца: +5 брони при баффе союзника
 	ctx.attacker.apply_stat_change("armor", 5)
 	ctx.attacker.active_effects.append(BattleEffect.make("armor", 5, 2, "dwarf_smith_passive", &"passive.dwarf_smith"))
-	ctx.log_lines.append(Tr.t("  → [Кузнец] %s: +5 брони за бафф союзника.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Кузнец] %s: +5 брони за бафф союзника.", ctx.attacker.unit_name))
 
 # ═══ Туннели — Голем: «Вперёд» — пассивка роста сработает дважды ═══
 func _golem_forward(ctx: AbilityContext) -> void:
 	ctx.attacker.mech.golem_double_passive = true
-	ctx.log_lines.append(Tr.t("  → [Вперёд] %s: рост пассивки удвоен в этом ходу.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Вперёд] %s: рост пассивки удвоен в этом ходу.", ctx.attacker.unit_name))
 
 # ═══ Туннели — Шаман: «Каменная стена» — призыв Валуна ═══
 func _shaman_stone_wall(ctx: AbilityContext) -> void:
@@ -202,7 +202,7 @@ func _cerberus_three_headed(ctx: AbilityContext) -> void:
 	ctx.attacker.mech.cerberus_three_pending = true
 	_effects.remove_effect_id(ctx.attacker, "cerberus_three_headed")
 	ctx.attacker.active_effects.append(BattleEffect.make("trigger_marker", 3, -1).with_id("cerberus_three_headed").with_source(ctx.ability.id))
-	ctx.log_lines.append(Tr.t("  → [Трехголовый] %s в следующем раунде совершит три действия.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Трехголовый] %s в следующем раунде совершит три действия.", ctx.attacker.unit_name))
 
 # ═══ Бальдр: «Стрела в моём теле» — 100% чистого урона себе, снимает свои дебаффы,
 # за каждый снятый противники получают 5 урона ═══
@@ -212,18 +212,18 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 	var _bal_self_dmg := int(ctx.attacker.damage)
 	var _bal_hp_before = ctx.attacker.current_hp
 	ctx.attacker.take_damage(_bal_self_dmg)
-	ctx.log_lines.append(Tr.t("  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d") % [ctx.attacker.unit_name, _bal_self_dmg, _bal_hp_before, ctx.attacker.current_hp])
+	ctx.log_lines.append(Tr.f("  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d", [ctx.attacker.unit_name, _bal_self_dmg, _bal_hp_before, ctx.attacker.current_hp]))
 	if ctx.attacker.current_hp > 0:
 		var _bal_debuff_count = _state.count_debuffs_on_unit(ctx.attacker)
 		_effects.dispel_effects(ctx.attacker, "debuff")
 		if _bal_debuff_count > 0:
 			var _bal_dmg_each = 5 * _bal_debuff_count
-			ctx.log_lines.append(Tr.t("  → [Стрела в моём теле] %s снимает с себя %d дебафф(ов) — противники получают по %d урона.") % [ctx.attacker.unit_name, _bal_debuff_count, _bal_dmg_each])
+			ctx.log_lines.append(Tr.f("  → [Стрела в моём теле] %s снимает с себя %d {дебафф|дебаффа|дебаффов} — противники получают по %d урона.", [ctx.attacker.unit_name, _bal_debuff_count, _bal_dmg_each]))
 			for _bal_h in _state.heroes_team:
 				if _bal_h and _bal_h.current_hp > 0:
 					var _bal_h_hp_b = _bal_h.current_hp
 					_bal_h.take_damage(_bal_dmg_each)
-					ctx.log_lines.append(Tr.t("    %s получает %d урона. HP: %d → %d") % [_bal_h.unit_name, _bal_dmg_each, _bal_h_hp_b, _bal_h.current_hp])
+					ctx.log_lines.append(Tr.f("    %s получает %d урона. HP: %d → %d", [_bal_h.unit_name, _bal_dmg_each, _bal_h_hp_b, _bal_h.current_hp]))
 					if _bal_h.current_hp <= 0:
 						_unit_events.on_unit_killed(_bal_h, ctx.log_lines)
 			_formation.compact_team(_state.heroes_team)
@@ -240,7 +240,7 @@ func _dmg_succubus_whip(ctx: AbilityContext) -> void:
 	if _sw_debuffs > 0:
 		var _sw_bonus := int(ctx.raw_damage * 0.1 * _sw_debuffs)
 		ctx.final_damage += _sw_bonus
-		ctx.log_lines.append(Tr.t("  → [Ласка кнута] +%d урона за %d дебафф(ов).") % [_sw_bonus, _sw_debuffs])
+		ctx.log_lines.append(Tr.f("  → [Ласка кнута] +%d урона за %d {дебафф|дебаффа|дебаффов}.", [_sw_bonus, _sw_debuffs]))
 
 # Дьявол: «Наказание для недостойных» — +0.8 урона, если у цели не больше 10 величия
 func _dmg_devil_punishment(ctx: AbilityContext) -> void:
@@ -248,4 +248,4 @@ func _dmg_devil_punishment(ctx: AbilityContext) -> void:
 		return
 	var _dp_bonus := int(ctx.raw_damage * 0.8)
 	ctx.final_damage += _dp_bonus
-	ctx.log_lines.append(Tr.t("  → [Наказание для недостойных] +%d урона (у цели %d величия).") % [_dp_bonus, ctx.target.current_majesty])
+	ctx.log_lines.append(Tr.f("  → [Наказание для недостойных] +%d урона (у цели %d величия).", [_dp_bonus, ctx.target.current_majesty]))

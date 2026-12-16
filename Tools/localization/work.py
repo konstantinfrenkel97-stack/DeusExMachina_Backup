@@ -16,6 +16,11 @@ def hid(s):
     return hashlib.sha1(s.encode('utf-8')).hexdigest()[:10]
 
 
+def key(e):
+    """Ключ строки каталога: текст, а у строки с контекстом (Tr.tc) — «контекст\x04текст»."""
+    return (e['ctx'] + '\x04' + e['ru']) if e.get('ctx') else e['ru']
+
+
 def catalog():
     cat = json.load(open(os.path.join(WORK, 'catalog.json'), encoding='utf-8'))
     code = os.path.join(WORK, 'catalog_code.json')

@@ -51,6 +51,10 @@
   "en": "Clouds (an enemy who survives a hit gets +10 Evasion)",
   "es": "Nubes (un enemigo que sobrevive a un golpe obtiene +10 de evasión)"
  },
+ "07ac68cf4b": {
+  "en": "Stuns the target for %d {turn|turns} on a critical hit.",
+  "es": "Con un golpe crítico, aturde al objetivo durante %d {turno|turnos}."
+ },
  "08ebb71b3f": {
   "en": "Every hit gives +5% Luck permanently",
   "es": "Cada golpe acertado da +5 % de suerte de forma permanente"
@@ -162,10 +166,6 @@
  "1c01217ae6": {
   "en": "%s%% of attack",
   "es": "%s%% del ataque"
- },
- "1c0a41cabb": {
-  "en": "damage over time %s for %d turn(s).",
-  "es": "daño periódico de %s durante %d turno(s)."
  },
  "1d67cb6b32": {
   "en": "In the Marsh, the first-position penalty additionally increases the accumulated loss of Initiative, Armor and Evasion.",
@@ -483,10 +483,6 @@
   "en": "Helheim Fog: -20 Attack for 1 turn.",
   "es": "Niebla de Helheim: -20 de ataque durante 1 turno."
  },
- "4510e3c585": {
-  "en": "Stuns the target for %d turn(s) on a critical hit.",
-  "es": "Con un golpe crítico, aturde al objetivo durante %d turno(s)."
- },
  "45a1d4286c": {
   "en": "Removes debuffs from itself",
   "es": "Se quita las penalizaciones"
@@ -710,10 +706,6 @@
  "699b0a74fb": {
   "en": "At the start of the next turn, if the death shield has been spent, restores it; otherwise takes 20 damage over time for 2 turns.",
   "es": "Al inicio del siguiente turno, si el escudo de la muerte se ha gastado, lo restaura; si no, recibe un daño periódico de 20 durante 2 turnos."
- },
- "69b3fe6c29": {
-  "en": " for %d turn(s)",
-  "es": " durante %d turno(s)"
  },
  "69d70f2357": {
   "en": "On a critical hit, restores health to allies",
@@ -1118,6 +1110,10 @@
  "b37a4a47c0": {
   "en": "+%d%% Luck",
   "es": "+%d%% de suerte"
+ },
+ "b3a59c1d90": {
+  "en": " for %d {turn|turns}",
+  "es": " durante %d {turno|turnos}"
  },
  "b42c7e9b19": {
   "en": "+5% damage for each point of Initiative difference with the target",
@@ -1614,6 +1610,10 @@
  "f67518969d": {
   "en": "While the stance lasts, enemies don't receive buffs: instead of a buff, they take 15% damage and lose 10 Majesty.",
   "es": "Mientras dure la postura, los enemigos no reciben mejoras: en lugar de una mejora, reciben un 15 % de daño y pierden 10 de majestad."
+ },
+ "f6c12f63ab": {
+  "en": "damage over time %s for %d {turn|turns}.",
+  "es": "daño periódico de %s durante %d {turno|turnos}."
  },
  "f71c442881": {
   "en": "description",

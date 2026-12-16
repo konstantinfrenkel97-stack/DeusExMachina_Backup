@@ -1,0 +1,170 @@
+{
+ "05da1ec48f": {
+  "en": "own position",
+  "es": "su posición"
+ },
+ "20f143dba7": {
+  "en": "in squad",
+  "es": "en la escuadra"
+ },
+ "2b916f9a05": {
+  "en": "Deals damage to all enemies: %s%% of attack.",
+  "es": "Inflige daño a todos los enemigos: %s%% del ataque."
+ },
+ "2c3806a21e": {
+  "en": "−1 oblivion level",
+  "es": "−1 nivel de olvido"
+ },
+ "3135b82034": {
+  "en": "Deals %s pure damage to all enemies (%s%% of attack).",
+  "es": "Inflige %s de daño puro a todos los enemigos (%s%% del ataque)."
+ },
+ "3ae6099d3b": {
+  "en": "Deals %s damage to all enemies (%s%% of attack).",
+  "es": "Inflige %s de daño a todos los enemigos (%s%% del ataque)."
+ },
+ "4424235ec2": {
+  "en": "most endangered first",
+  "es": "primero los que corren peligro"
+ },
+ "45ba962b1f": {
+  "en": "Enemy",
+  "es": "Enemigo"
+ },
+ "46a214100e": {
+  "en": "Deals %s damage (%s%% of attack).",
+  "es": "Inflige %s de daño (%s%% del ataque)."
+ },
+ "4b885e6738": {
+  "en": "Squad",
+  "es": "Escuadra"
+ },
+ "559734ad5f": {
+  "en": "Crit",
+  "es": "Crítico"
+ },
+ "5f011a3ba3": {
+  "en": "⚡ Stunned",
+  "es": "⚡ Aturdido"
+ },
+ "7a72da15f3": {
+  "en": "turn",
+  "es": "turno"
+ },
+ "80bf4a6d27": {
+  "en": "Here — %s",
+  "es": "Aquí: %s"
+ },
+ "8582bfd244": {
+  "en": "The god remembers who they are — no penalty",
+  "es": "El dios recuerda quién es: sin penalización"
+ },
+ "886831143f": {
+  "en": "required",
+  "es": "necesario"
+ },
+ "8b8d07a040": {
+  "en": "%s of %d",
+  "es": "%s de %d"
+ },
+ "8be0e7cac5": {
+  "en": "No penalty yet — it starts at level 1",
+  "es": "Aún no hay penalización: empieza en el nivel 1"
+ },
+ "9f742ac9bb": {
+  "en": "Deals damage: %s%% of attack.",
+  "es": "Inflige daño: %s%% del ataque."
+ },
+ "a45add04cd": {
+  "en": "Passive",
+  "es": "Pasiva"
+ },
+ "a5b23c72f3": {
+  "en": "Deals %s pure damage (%s%% of attack).",
+  "es": "Inflige %s de daño puro (%s%% del ataque)."
+ },
+ "abb4061b1e": {
+  "en": "or any god",
+  "es": "o cualquier dios"
+ },
+ "aca2c61d0c": {
+  "en": "%s · line %d",
+  "es": "%s · línea %d"
+ },
+ "aced8d1a64": {
+  "en": "The well's waters wash the wounds away — the god forgets it ever hurt.",
+  "es": "Las aguas del pozo lavan las heridas: el dios olvida que alguna vez le dolió."
+ },
+ "be38b17ab7": {
+  "en": "🛡 Stun resistance: %d%% (%d turns)",
+  "es": "🛡 Resistencia al aturdimiento: %d%% (%d turnos)"
+ },
+ "cc373cbec5": {
+  "en": "drag into the squad or click a free slot",
+  "es": "arrástralo a la escuadra o haz clic en un hueco libre"
+ },
+ "d1d8de6890": {
+  "en": "−%d%% to all stats",
+  "es": "−%d%% a todas las estadísticas"
+ },
+ "d22ae5206e": {
+  "en": "Gods",
+  "es": "Dioses"
+ },
+ "d4dd57acfe": {
+  "en": "required",
+  "es": "obligatorio"
+ },
+ "d9f2315565": {
+  "en": "From the depths rises a name the god had begun to forget.",
+  "es": "De las profundidades surge un nombre que el dios había empezado a olvidar."
+ },
+ "dc5d8e6032": {
+  "en": "Free",
+  "es": "Libre"
+ },
+ "e182368f54": {
+  "en": "Set out",
+  "es": "En marcha"
+ },
+ "e2ba194f06": {
+  "en": "not their position",
+  "es": "no es su posición"
+ },
+ "e47731b0ad": {
+  "en": "First put in the squad: %s",
+  "es": "Primero pon en la escuadra: %s"
+ },
+ "ef2503b95b": {
+  "en": "Put at least one god in the squad",
+  "es": "Pon al menos un dios en la escuadra"
+ },
+ "f4026eb33e": {
+  "en": "Deals pure damage to all enemies: %s%% of attack.",
+  "es": "Inflige daño puro a todos los enemigos: %s%% del ataque."
+ },
+ "f4348517c0": {
+  "en": "oblivion",
+  "es": "olvido"
+ },
+ "f517f722aa": {
+  "en": "Full recovery",
+  "es": "Recuperación total"
+ },
+ "f6a7fbb304": {
+  "en": "Deals pure damage: %s%% of attack.",
+  "es": "Inflige daño puro: %s%% del ataque."
+ },
+ "f6cd93c38c": {
+  "en": "required",
+  "es": "obligatoria"
+ },
+ "f9742715c0": {
+  "en": "Best placed at",
+  "es": "Mejor posición"
+ },
+ "fe65b980ac": {
+  "en": "%s %s in this mission",
+  "es": "%s %s en esta misión"
+ }
+}

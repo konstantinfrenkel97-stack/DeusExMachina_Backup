@@ -47,7 +47,7 @@ func _oni_head_blow(ctx: AbilityContext) -> void:
 		return
 	if randf() < 0.15:
 		if ctx.target.apply_stun(1, &"oni_warrior.oni_head_blow"):
-			ctx.log_lines.append(Tr.t("  → [По голове] %s оглушён! (15%% шанс).") % ctx.target.unit_name)
+			ctx.log_lines.append(Tr.f("  → [По голове] %s оглушён! (15%% шанс).", ctx.target.unit_name))
 		else:
 			ctx.log_lines.append(Tr.t("  → [По голове] ") + ctx.target.stun_resisted_text())
 
@@ -59,13 +59,13 @@ func _lion_bite(ctx: AbilityContext) -> void:
 	if _lb_heal > 0:
 		var _hp_before_lb = ctx.attacker.current_hp
 		ctx.attacker.apply_stat_change("hp", _lb_heal)
-		ctx.log_lines.append(Tr.t("  → [Львиный укус] %s исцеляется на %d HP (половина урона). HP: %d → %d") % [
-			ctx.attacker.unit_name, _lb_heal, _hp_before_lb, ctx.attacker.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Львиный укус] %s исцеляется на %d HP (половина урона). HP: %d → %d", [
+			ctx.attacker.unit_name, _lb_heal, _hp_before_lb, ctx.attacker.current_hp]))
 
 # ═══ Титан: «Могучий удар» — +5 урона до конца боя ═══
 func _titan_mighty_hit(ctx: AbilityContext) -> void:
 	ctx.attacker.apply_stat_change("damage", 5)
-	ctx.log_lines.append(Tr.t("  → [Могучий удар] %s: +5 урона до конца боя (итого: %d).") % [ctx.attacker.unit_name, ctx.attacker.damage])
+	ctx.log_lines.append(Tr.f("  → [Могучий удар] %s: +5 урона до конца боя (итого: %d).", [ctx.attacker.unit_name, ctx.attacker.damage]))
 
 # (Блоки ниже до «Пост-уроновых self-эффектов» раньше по ошибке были вложены в ветку
 # «Морской кавалерии» Тритона и никогда не срабатывали.)
@@ -75,7 +75,7 @@ func _bird_armor_shred(ctx: AbilityContext) -> void:
 		return
 	var _shred := maxi(1, int(ctx.target.armor * 0.05))
 	_effects.add_debuff(ctx.target, BattleEffect.make("armor", -_shred, 4, "bird_armor_shred", &"bird_knife_wings.sharp_wings"))
-	ctx.log_lines.append(Tr.t("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.") % [ctx.target.unit_name, _shred])
+	ctx.log_lines.append(Tr.f("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.", [ctx.target.unit_name, _shred]))
 
 # ═══ Птица: «Метать перья» — марка на позиции цели (0,7 урона, 2 хода) ═══
 func _bird_feather_mark(ctx: AbilityContext) -> void:
@@ -89,14 +89,14 @@ func _bird_feather_mark(ctx: AbilityContext) -> void:
 		"icon": ctx.ability.mark_icon,
 		"triggered_units_this_round": []
 	})
-	ctx.log_lines.append(Tr.t("  → [Метать перья] Марка на позиции %d (0,7 урона) на 2 хода.") % (ctx.target.position_index + 1))
+	ctx.log_lines.append(Tr.f("  → [Метать перья] Марка на позиции %d (0,7 урона) на 2 хода.", (ctx.target.position_index + 1)))
 
 # ═══ Купидон: «Я такой милый» — метка невинности (50% перенаправление) ═══
 func _cupid_innocence(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	ctx.target.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "cupid_innocence", &"cupid.im_so_cute"))
-	ctx.log_lines.append(Tr.t("  → [Я такой милый] %s получает метку невинности (50%% перенаправление).") % ctx.target.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Я такой милый] %s получает метку невинности (50%% перенаправление).", ctx.target.unit_name))
 
 # ═══ Пегас: «Кара с небес» — +10 точности и +10 удачи навсегда ═══
 func _pegasus_judgment(ctx: AbilityContext) -> void:
@@ -104,7 +104,7 @@ func _pegasus_judgment(ctx: AbilityContext) -> void:
 	ctx.attacker.apply_stat_change("crit", 10)
 	ctx.attacker.active_effects.append(BattleEffect.make("accuracy", 10, -1, "pegasus_judgment_acc", &"pegasus.judgment_from_sky"))
 	ctx.attacker.active_effects.append(BattleEffect.make("crit", 10, -1, "pegasus_judgment_crit", &"pegasus.judgment_from_sky"))
-	ctx.log_lines.append(Tr.t("  → [Кара с небес] %s: +10 точности и +10 удачи навсегда.") % ctx.attacker.unit_name)
+	ctx.log_lines.append(Tr.f("  → [Кара с небес] %s: +10 точности и +10 удачи навсегда.", ctx.attacker.unit_name))
 
 # ═══ Грифон: «Пикировать» — марка на позиции цели (200% урона) ═══
 func _griffin_dive(ctx: AbilityContext) -> void:
@@ -118,7 +118,7 @@ func _griffin_dive(ctx: AbilityContext) -> void:
 		"icon": ctx.ability.mark_icon,
 		"triggered_units_this_round": []
 	})
-	ctx.log_lines.append(Tr.t("  → [Пикировать] Марка на позиции %d (200%% урона).") % (ctx.target.position_index + 1))
+	ctx.log_lines.append(Tr.f("  → [Пикировать] Марка на позиции %d (200%% урона).", (ctx.target.position_index + 1)))
 
 # ═══ Грифон: «Небесное копье» — бонус урон за уклонение ═══
 func _griffin_sky_spear(ctx: AbilityContext) -> void:
@@ -129,7 +129,7 @@ func _griffin_sky_spear(ctx: AbilityContext) -> void:
 	if _ss_bonus > 0:
 		var _ss_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_ss_bonus)
-		ctx.log_lines.append(Tr.t("  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d") % [_ss_bonus, _ss_evasion, _ss_hp_b, ctx.target.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Небесное копье] +%d урона (%d%% от уклонения). HP: %d → %d", [_ss_bonus, _ss_evasion, _ss_hp_b, ctx.target.current_hp]))
 
 # Весы: «Дисбаланс» — доп. чистый урон за каждый 1% недостающего HP Весов
 func _libra_imbalance(ctx: AbilityContext) -> void:
@@ -140,7 +140,7 @@ func _libra_imbalance(ctx: AbilityContext) -> void:
 	if _lib_bonus > 0:
 		var _lib_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_lib_bonus)
-		ctx.log_lines.append(Tr.t("  → [Дисбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d") % [_lib_bonus, int(_lib_miss * 100), _lib_hp_b, ctx.target.current_hp])
+		ctx.log_lines.append(Tr.f("  → [Дисбаланс] +%d чистого урона (%d%% недостающего HP). HP: %d → %d", [_lib_bonus, int(_lib_miss * 100), _lib_hp_b, ctx.target.current_hp]))
 
 # Скорпион: «Жестокость» — ВСЕМ юнитам +10 атаки и -10 брони на 1 ход
 func _scorpio_cruelty(ctx: AbilityContext) -> void:
@@ -176,7 +176,7 @@ func _virgo_innocent_touch(ctx: AbilityContext) -> void:
 	if _it_bonus > 0:
 		var _it_duration = _ab.compute_effect_duration(ctx.attacker, ctx.attacker, 1, false)
 		_effects.apply_buff_to_unit(ctx.attacker, "damage", _it_bonus, _it_duration, "virgo_innocent_touch", &"virgo.innocent_touch")
-	ctx.log_lines.append(Tr.t("  → [Невинное касание] %s теряет %d бафф(ов), +%d урона.") % [ctx.attacker.unit_name, _it_count, _it_bonus])
+	ctx.log_lines.append(Tr.f("  → [Невинное касание] %s теряет %d {бафф|баффа|баффов}, +%d урона.", [ctx.attacker.unit_name, _it_count, _it_bonus]))
 
 # Дева: «Как повелели звёзды» — союзники получают эффект своей клетки как бафф на 2 хода
 func _virgo_stars_decree(ctx: AbilityContext) -> void:
@@ -200,7 +200,7 @@ func _gemini_split(ctx: AbilityContext) -> void:
 	var _sp_dmg_down := maxi(1, int(ctx.attacker.base_damage * 0.5))
 	ctx.attacker.damage_modifier_flat -= _sp_dmg_down
 	ctx.attacker.active_effects.append(BattleEffect.make("damage", -_sp_dmg_down, -1, "gemini_split", &"gemini.split"))
-	ctx.log_lines.append(Tr.t("  → [Разделиться] %s восстанавливает %d HP (%d → %d), -%d урона до конца боя.") % [ctx.attacker.unit_name, _sp_heal, _sp_hp_b, ctx.attacker.current_hp, _sp_dmg_down])
+	ctx.log_lines.append(Tr.f("  → [Разделиться] %s восстанавливает %d HP (%d → %d), -%d урона до конца боя.", [ctx.attacker.unit_name, _sp_heal, _sp_hp_b, ctx.attacker.current_hp, _sp_dmg_down]))
 
 # ═══ Они: «Крошить кости» — +20% крита, если активна ярость Они ═══
 func _dmg_oni_crush_bones(ctx: AbilityContext) -> void:
@@ -221,4 +221,4 @@ func _dmg_titan_heavy_hit(ctx: AbilityContext) -> void:
 	var _th_bonus := int(ctx.attacker.damage * float(ctx.attacker.armor) / 100.0)
 	if _th_bonus > 0:
 		ctx.final_damage += _th_bonus
-		ctx.log_lines.append(Tr.t("  → [Тяжёлый удар] +%d урона за %d%% брони.") % [_th_bonus, ctx.attacker.armor])
+		ctx.log_lines.append(Tr.f("  → [Тяжёлый удар] +%d урона за %d%% брони.", [_th_bonus, ctx.attacker.armor]))

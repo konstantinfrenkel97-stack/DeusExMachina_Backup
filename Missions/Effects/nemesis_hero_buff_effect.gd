@@ -58,9 +58,9 @@ func describe() -> Array[Dictionary]:
 		return out
 	var who := Tr.t("весь отряд") if all_heroes else (god.get_display_name() if god != null else Tr.t("бог"))
 	if majesty != 0:
-		out.append({"icon": MissionEffect.STAT_ICONS.glory, "text": Tr.t("%s величия — %s в бою с Немезисом") % [MissionEffect.signed(majesty), who]})
+		out.append({"icon": MissionEffect.STAT_ICONS.glory, "text": Tr.f("%s величия — %s в бою с Немезисом", [MissionEffect.signed(majesty), who])})
 	for b in buffs:
 		if b != null:
 			var d := MissionEffect.describe_buff(b)
-			out.append({"icon": d.icon, "text": Tr.t("%s — %s в бою с Немезисом") % [d.text, who]})
+			out.append({"icon": d.icon, "text": Tr.f("%s — %s в бою с Немезисом", [d.text, who])})
 	return out

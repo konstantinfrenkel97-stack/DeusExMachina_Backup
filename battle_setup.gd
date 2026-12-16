@@ -617,11 +617,11 @@ func _build_character_info_text(res: CharacterResource) -> String:
 	var lines: Array[String] = []
 	lines.append("[b]%s[/b]" % res.get_display_name())
 	lines.append("HP: %d" % res.max_hp)
-	lines.append(Tr.t("Урон: %d | Броня: %d") % [res.damage, res.armor])
-	lines.append(Tr.t("Иниц.: %d | Точн.: %d%%") % [res.initiative, res.accuracy])
-	lines.append(Tr.t("Уклон.: %d%% | Удача: %d%%") % [res.evasion, int(round(res.crit_chance * 100.0))])
+	lines.append(Tr.f("Урон: %d | Броня: %d", [res.damage, res.armor]))
+	lines.append(Tr.f("Иниц.: %d | Точн.: %d%%", [res.initiative, res.accuracy]))
+	lines.append(Tr.f("Уклон.: %d%% | Удача: %d%%", [res.evasion, int(round(res.crit_chance * 100.0))]))
 	if res.special_effect_type.strip_edges() != "":
-		lines.append(Tr.t("Пассивка: %s") % res.special_effect_type)
+		lines.append(Tr.f("Пассивка: %s", res.special_effect_type))
 	var ability_names: Array[String] = []
 	for ability in res.active_abilities:
 		if ability != null:

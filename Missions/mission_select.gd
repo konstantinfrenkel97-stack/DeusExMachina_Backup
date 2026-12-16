@@ -143,7 +143,7 @@ func _build_buttons() -> void:
 	if mission == null:
 		return
 	if mission.scenes.is_empty() or mission.scenes[0] == null:
-		title_label.text = Tr.t("%s\nВ миссии нет первой сцены") % title_label.text
+		title_label.text = Tr.f("%s\nВ миссии нет первой сцены", title_label.text)
 		return
 	call_deferred("_open_mission_prep", mission.scenes[0])
 
@@ -224,7 +224,7 @@ func _load_and_open_mission(path: String) -> void:
 		if loaded is MissionResource:
 			mission = loaded as MissionResource
 	if mission == null:
-		title_label.text = Tr.t("Миссия не найдена:\n%s") % mission_path
+		title_label.text = Tr.f("Миссия не найдена:\n%s", mission_path)
 		_build_buttons()
 		return
 	if CampaignState.is_mission_completed(mission_path):
@@ -789,7 +789,7 @@ func _refresh_inspector() -> void:
 	fg_cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fg_row.add_child(fg_cap)
 	var fg_val := Label.new()
-	fg_val.text = Tr.t("%s из %d") % [_format_level(res.forgetting_level), FORGETTING_SEGMENTS]
+	fg_val.text = Tr.f("%s из %d", [_format_level(res.forgetting_level), FORGETTING_SEGMENTS])
 	fg_val.theme_type_variation = &"Label15"
 	fg_row.add_child(fg_val)
 	var fg_bar := _make_forgetting_bar(Vector2.ZERO, Vector2(0, 10), 4)
@@ -798,7 +798,7 @@ func _refresh_inspector() -> void:
 	var levels := floori(res.forgetting_level)
 	if levels > 0:
 		var penalty := Label.new()
-		penalty.text = Tr.t("Штраф −%d%% ко всем характеристикам") % (levels * 10)
+		penalty.text = Tr.f("Штраф −%d%% ко всем характеристикам", (levels * 10))
 		penalty.theme_type_variation = &"Label15"
 		penalty.add_theme_color_override("font_color", REASON_COLOR)
 		vb.add_child(penalty)
@@ -1078,7 +1078,7 @@ func _update_prep_ui() -> void:
 	if _required_label != null:
 		if need_required:
 			var verb := Tr.t("обязательна") if FEMALE_GOD_PATHS.has(_required_god_path) else Tr.t("обязателен")
-			_required_label.text = Tr.t("%s %s в этой миссии") % [_get_god_name(_required_god_path), verb]
+			_required_label.text = Tr.f("%s %s в этой миссии", [_get_god_name(_required_god_path), verb])
 		else:
 			_required_label.text = ""
 	if _required_portrait != null:
@@ -1101,7 +1101,7 @@ func _start_block_reason() -> String:
 	if not has_hero:
 		return Tr.t("Поставьте в отряд хотя бы одного бога")
 	if _required_god_path != "" and not _selected_heroes.has(_required_god_path):
-		return Tr.t("Сначала поставьте в отряд: %s") % _get_god_name(_required_god_path)
+		return Tr.f("Сначала поставьте в отряд: %s", _get_god_name(_required_god_path))
 	return ""
 
 ## Пустую позицию, куда лучше всего встаёт обязательный бог, помечаем его тенью —
@@ -1148,7 +1148,7 @@ func _update_slot_button(index: int) -> void:
 	if index == _required_hint_slot():
 		face.texture = _load_face_texture(_required_god_path)
 		face.modulate = Color(0.55, 0.55, 0.6, 0.35)
-		hint.text = Tr.t("Сюда — %s") % _get_god_name(_required_god_path)
+		hint.text = Tr.f("Сюда — %s", _get_god_name(_required_god_path))
 		sub.text = Tr.t("или любой бог")
 	else:
 		face.texture = null

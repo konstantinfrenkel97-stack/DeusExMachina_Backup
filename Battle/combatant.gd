@@ -360,15 +360,15 @@ func on_hit_by_attack() -> String:
 		"draugr_raider":
 			crit_modifier += 0.05
 			active_effects.append(BattleEffect.make("crit", 5, -1, "draugr_raider_luck", &"passive.draugr"))
-			return Tr.t("[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)") % [unit_name, int(crit_chance * 100)]
+			return Tr.f("[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)", [unit_name, int(crit_chance * 100)])
 		"draugr_juggernaut":
 			armor_modifier += 5
 			active_effects.append(BattleEffect.make("armor", 5, -1, "draugr_juggernaut_armor", &"passive.draugr"))
-			return Tr.t("[Драугр-джаггернаут] %s: +5 брони (итого %d%%)") % [unit_name, armor]
+			return Tr.f("[Драугр-джаггернаут] %s: +5 брони (итого %d%%)", [unit_name, armor])
 		"draugr_berserker":
 			damage_modifier_flat += 5
 			active_effects.append(BattleEffect.make("damage", 5, -1, "draugr_berserker_damage", &"passive.draugr"))
-			return Tr.t("[Драугр-берсерк] %s: +5 атаки (итого %d)") % [unit_name, damage]
+			return Tr.f("[Драугр-берсерк] %s: +5 атаки (итого %d)", [unit_name, damage])
 	return ""
 
 func get_behind_position() -> int:
@@ -443,13 +443,13 @@ func wait_action(): has_waited_this_round = true
 
 func get_status_report() -> String:
 	return (
-		Tr.t("Персонаж: %s\n") % unit_name +
-		Tr.t("Здоровье: %d/%d\n") % [current_hp, max_hp] +
-		Tr.t("Урон: %d\n") % damage +
-		Tr.t("Броня: %d\n") % armor +
-		Tr.t("Точность: %d\n") % accuracy +
-		Tr.t("Уклонение: %d\n") % evasion +
-		Tr.t("Крит: %d%%") % [crit_chance * 100]
+		Tr.f("Персонаж: %s\n", unit_name) +
+		Tr.f("Здоровье: %d/%d\n", [current_hp, max_hp]) +
+		Tr.f("Урон: %d\n", damage) +
+		Tr.f("Броня: %d\n", armor) +
+		Tr.f("Точность: %d\n", accuracy) +
+		Tr.f("Уклонение: %d\n", evasion) +
+		Tr.f("Крит: %d%%", [crit_chance * 100])
 	)
 ## Запоминает эффекты, активные на начало хода юнита. Вызывается боевой сценой
 ## перед тем, как юнит получит возможность действовать (накладывать эффекты на себя).
@@ -622,7 +622,7 @@ func on_stun_applied() -> void:
 func stun_resisted_text() -> String:
 	if _last_debuff_block_text != "":
 		return _last_debuff_block_text
-	return Tr.t("%s сопротивляется оглушению (шанс %d%%).") % [unit_name, stun_resist_chance]
+	return Tr.f("%s сопротивляется оглушению (шанс %d%%).", [unit_name, stun_resist_chance])
 
 
 ## Иммунитет к дебаффам от противника (Сфинкс, Чёрная маска Чернобога, стойка Дану
@@ -632,13 +632,13 @@ func stun_resisted_text() -> String:
 ## apply_stun) — раньше пассивки, марки и особые механики её обходили.
 func block_incoming_debuff() -> String:
 	if special_effect_type == "sphinx_debuff_immune" or has_item_effect("chernobog_debuff_immune"):
-		return Tr.t("%s: иммунен к дебаффам.") % unit_name
+		return Tr.f("%s: иммунен к дебаффам.", unit_name)
 	for e in active_effects:
 		if e.effect_id == "duna_harmony_immune":
 			var heal := int(max_hp * 0.10)
 			if heal > 0:
 				apply_stat_change("hp", heal)
-			return Tr.t("%s защищён природой — дебафф отменён, восстановлено %d HP (10%%).") % [unit_name, heal]
+			return Tr.f("%s защищён природой — дебафф отменён, восстановлено %d HP (10%%).", [unit_name, heal])
 	return ""
 
 ## Почему отменено последнее оглушение (иммунитет) — для stun_resisted_text().
