@@ -85,7 +85,7 @@ func _show_blocking_tutorial_sequence(steps: Array, final_button_text: String = 
 
 ## Создаёт кнопку-шестерёнку (верхний левый угол) с меню: «Настройки» и «Сдаться».
 func setup_settings_button():
-	var mb = MenuButton.new()
+	var mb := MenuButton.new()
 	mb.name = "SettingsButton"
 	mb.text = "⚙"
 	mb.position = Vector2(8, 2)

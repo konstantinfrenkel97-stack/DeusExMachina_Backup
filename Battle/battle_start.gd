@@ -270,7 +270,7 @@ func _find_hero_by_resource_path(path: String) -> Combatant:
 			return hero
 	return null
 
-func _apply_modifier_list(mods: Array, team: Array) -> void:
+func _apply_modifier_list(mods: Array[UnitModifier], team: Array[Combatant]) -> void:
 	for m in mods:
 		if m == null:
 			continue
@@ -348,7 +348,7 @@ func spawn_teams_from_resources():
 		var hero_path = CombatManager.battle.heroes[i]
 		if hero_path != "":
 			var res = CampaignState.gods.load_character_resource(hero_path)
-			var hero = Combatant.new(res)
+			var hero := Combatant.new(res)
 			# load_character_resource() дублирует ресурс (resource.duplicate()), а у
 			# дубликата Godot всегда очищает resource_path — из-за этого source_resource_path
 			# (выставляемый в Combatant._init() из resource.resource_path) у героев всегда
@@ -375,7 +375,7 @@ func spawn_teams_from_resources():
 		var enemy_path = CombatManager.battle.enemies[i]
 		if enemy_path != "":
 			var res = load(enemy_path) as CharacterResource
-			var enemy = Combatant.new(res)
+			var enemy := Combatant.new(res)
 			enemy.is_enemy = true
 			enemy.position_index = i
 			var _perm_debuff: int = CampaignState.permanent_enemy_accuracy_debuff(enemy.unit_id)

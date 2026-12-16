@@ -30,6 +30,17 @@ MusicManager="*res://music_manager.gd"
 CursorHighlight="*res://Scripts/cursor_highlight.gd"
 UIJuice="*res://Scripts/ui_juice.gd"
 
+[debug]
+
+gdscript/warnings/directory_rules={
+"res://Tools": 0,
+"res://_test": 0,
+"res://addons": 0,
+"res://build": 0
+}
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/unsafe_property_access=1
+
 [display]
 
 window/size/viewport_width=1280

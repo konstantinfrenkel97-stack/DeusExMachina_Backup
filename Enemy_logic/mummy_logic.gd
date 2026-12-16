@@ -7,7 +7,7 @@ class_name MummyLogic
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var curse_ab = find_by_marker(monster, "mummy_ancient_curse")
 	if curse_ab and usable_from(curse_ab, monster.position_index, false):
-		var any_cursed = false
+		var any_cursed := false
 		for h in heroes:
 			if h and h.current_hp > 0:
 				for eff in h.active_effects:

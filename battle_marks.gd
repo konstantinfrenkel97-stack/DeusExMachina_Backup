@@ -127,11 +127,11 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 	var caster: Combatant = mark["caster"]
 	if caster == null or caster.current_hp <= 0:
 		return
-	var log_prefix = Tr.t("  [Марка→%s]") % target.unit_name
+	var log_prefix := Tr.t("  [Марка→%s]") % target.unit_name
 
 	# Урон
 	if mark["damage_percent"] > 0:
-		var raw = int(caster.damage * mark["damage_percent"] / 100.0)
+		var raw := int(caster.damage * mark["damage_percent"] / 100.0)
 		var final_dmg = raw
 		if mark["damage_type"] == "Physical":
 			final_dmg = CombatCalculator.apply_armor(raw, target.armor)
@@ -226,9 +226,9 @@ func _mark_voodoo_mark(mark: Dictionary, target: Combatant, caster: Combatant, _
 
 ## Чернобог: «Ужас без конца» -10 броня/удача/уклонение, +15 атака/точность (обновление, без стэка)
 func _mark_chernobog_endless_horror(mark: Dictionary, target: Combatant, caster: Combatant, log_prefix: String) -> void:
-	var _eh_id = "chernobog_endless_horror"
+	var _eh_id := "chernobog_endless_horror"
 	var _eh_dur = _abilities.compute_effect_duration(caster, target, maxi(1, mark["rounds_left"]), true)
-	var _already = false
+	var _already := false
 	for e in target.active_effects:
 		if e.effect_id == _eh_id:
 			e.duration = _eh_dur
@@ -243,13 +243,13 @@ func _mark_chernobog_endless_horror(mark: Dictionary, target: Combatant, caster:
 ## Водяной: «Болотное царство» — копирует эффект локации (Топь) на отмеченную цель на 1 ход (обновляется, пока висит марка)
 func _mark_copy_location_effect(_mark: Dictionary, target: Combatant, caster: Combatant, log_prefix: String) -> void:
 	if CombatManager.selected_location_id == Locations.SWAMP:
-		var _bt_ut_count = 0
+		var _bt_ut_count := 0
 		for _bt_u in (_state.enemies_team if not target.is_enemy else _state.heroes_team):
 			if _bt_u and _bt_u.current_hp > 0 and _bt_u.special_effect_type == "utoplennitsa_location_amplify":
 				_bt_ut_count += 1
 		var _bt_mult = 1.0 + 0.05 * _bt_ut_count
-		var _bt_armor = int(round(5 * _bt_mult))
-		var _bt_evasion = int(round(5 * _bt_mult))
+		var _bt_armor := int(round(5 * _bt_mult))
+		var _bt_evasion := int(round(5 * _bt_mult))
 		target.initiative = maxi(target.initiative - 1, 0)
 		var _bt_duration = _abilities.compute_effect_duration(caster, target, 1, true)
 		_effects.add_debuff(target, BattleEffect.make("armor", -_bt_armor, _bt_duration, "bolotnoe_tsarstvo_mark", &"vodyanoy.bolotnoe_tsarstvo"))
@@ -260,13 +260,13 @@ func _mark_copy_location_effect(_mark: Dictionary, target: Combatant, caster: Co
 
 ## Мумия: «Древнее проклятие» — метка на позиции, -2 урон/-2 броня до конца боя тому, кто на ней стоит
 func _mark_mummy_ancient_curse_mark(mark: Dictionary, target: Combatant, _caster: Combatant, log_prefix: String) -> void:
-	var _mc_id = "mummy_ancient_curse_mark"
-	var _mc_already = false
+	var _mc_id := "mummy_ancient_curse_mark"
+	var _mc_already := false
 	for e in target.active_effects:
 		if e.effect_id == _mc_id:
 			_mc_already = true
 	if not _mc_already:
-		var _mc_val = int(mark["effect_value"])
+		var _mc_val := int(mark["effect_value"])
 		_effects.add_debuff(target, BattleEffect.make("damage", -_mc_val, -1).with_id(_mc_id).with_source(&"mummy.ancient_curse"))
 		_effects.add_debuff(target, BattleEffect.make("armor", -_mc_val, -1).with_id(_mc_id).with_source(&"mummy.ancient_curse"))
 	_events.add_log(Tr.t("%s %s: древнее проклятие (-%d урона, -%d брони) до конца боя.") % [log_prefix, target.unit_name, int(mark["effect_value"]), int(mark["effect_value"])])
@@ -277,7 +277,7 @@ func _mark_root_protection(_mark: Dictionary, _target: Combatant, _caster: Comba
 
 ## Остальные эффекты марки — как эффект способности (apply_effect_to_target).
 func _mark_generic_effect(mark: Dictionary, target: Combatant, caster: Combatant, log_prefix: String) -> void:
-	var fake_ab = AbilityResource.new()
+	var fake_ab := AbilityResource.new()
 	# effect_values/effect_durations — типизированные Dictionary[String, int],
 	# поэтому заполняем через типизированные локальные словари (иначе падает присвоение).
 	var _mk_vals: Dictionary[String, int] = {}
@@ -295,7 +295,7 @@ func tick() -> void:
 	if not position_marks.is_empty():
 		# Счётчики раундов на иконках меняются — перерисовать.
 		_events.marks_changed.emit()
-	var i = 0
+	var i := 0
 	while i < position_marks.size():
 		var mark = position_marks[i]
 		mark["triggered_units_this_round"] = []
@@ -310,7 +310,7 @@ func tick() -> void:
 
 
 func trigger_once_for_caster(caster: Combatant) -> void:
-	var i = 0
+	var i := 0
 	while i < position_marks.size():
 		var mark = position_marks[i]
 		if mark["type"] == "once" and mark["caster"] == caster:

@@ -59,7 +59,7 @@ func _anubis_scarab_wave(ctx: AbilityContext) -> void:
 		var _sw_old = ctx.target.position_index
 		_formation.apply_shift_effect(ctx.target, 2, _state.is_player_hero(ctx.target))
 		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.") % [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1])
-	var _sw_pdmg = int(ctx.target.max_hp * 0.10)
+	var _sw_pdmg := int(ctx.target.max_hp * 0.10)
 	if _sw_pdmg > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _sw_pdmg, 2, "", &"anubis_priest.scarab_wave"))
 		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.") % [ctx.target.unit_name, _sw_pdmg])
@@ -69,7 +69,7 @@ func _anubis_death_delay(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	if float(ctx.target.current_hp) / float(ctx.target.max_hp) < 0.40:
-		var _dd_heal = int(ctx.target.max_hp * 0.40)
+		var _dd_heal := int(ctx.target.max_hp * 0.40)
 		var _dd_hp_before = ctx.target.current_hp
 		ctx.target.apply_stat_change("hp", _dd_heal)
 		ctx.target.apply_stat_change("damage", 15)
@@ -170,7 +170,7 @@ func _wizard_cold_ring(ctx: AbilityContext) -> void:
 func _inquisitor_auto_da_fe(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _af_dmg = int(ctx.attacker.damage * 0.4)
+	var _af_dmg := int(ctx.attacker.damage * 0.4)
 	if _af_dmg > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _af_dmg, 3, "", &"inquisitor.auto_da_fe"))
 		ctx.log_lines.append(Tr.t("  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.") % [ctx.target.unit_name, _af_dmg])
@@ -192,7 +192,7 @@ func _inquisitor_confession(ctx: AbilityContext) -> void:
 	var _cf_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	_effects.dispel_effects(ctx.target, "debuff")
 	if _cf_debuffs > 0:
-		var _cf_heal = int(ctx.target.max_hp * 0.05 * _cf_debuffs)
+		var _cf_heal := int(ctx.target.max_hp * 0.05 * _cf_debuffs)
 		var _cf_hp_b = ctx.target.current_hp
 		ctx.target.apply_stat_change("hp", _cf_heal)
 		ctx.log_lines.append(Tr.t("  → [Исповедь] Снято %d дебафф(ов), восстановлено %d HP (%d → %d).") % [_cf_debuffs, _cf_heal, _cf_hp_b, ctx.target.current_hp])
@@ -203,13 +203,13 @@ func _inquisitor_confession(ctx: AbilityContext) -> void:
 func _inquisitor_holy_judgment(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _dead_allies = 0
+	var _dead_allies := 0
 	var _hj_team = _state.enemies_team if ctx.attacker.is_enemy else _state.heroes_team
 	for _hj_unit in _hj_team:
 		if _hj_unit and _hj_unit.current_hp <= 0:
 			_dead_allies += 1
 	if _dead_allies > 0:
-		var _hj_bonus = int(ctx.attacker.damage * 0.5 * _dead_allies)
+		var _hj_bonus := int(ctx.attacker.damage * 0.5 * _dead_allies)
 		var _hj_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_hj_bonus)
 		ctx.log_lines.append(Tr.t("  → [Священная кара] +%d урона за %d погибших союзников. HP: %d → %d") % [_hj_bonus, _dead_allies, _hj_hp_b, ctx.target.current_hp])
@@ -232,13 +232,13 @@ func _dmg_knight_brave_strike(ctx: AbilityContext) -> void:
 
 # ═══ Бессмертный: «Клинок востока» — +20% урона, если щит смерти ещё не использован ═══
 func _dmg_immortal_eastern_blade(ctx: AbilityContext) -> void:
-	var _imm_shield_used = false
+	var _imm_shield_used := false
 	for _eff in ctx.attacker.active_effects:
 		if _eff.effect_id == "immortal_shield_used":
 			_imm_shield_used = true
 			break
 	if not _imm_shield_used:
-		var _eb_bonus = int(ctx.final_damage * 0.20)
+		var _eb_bonus := int(ctx.final_damage * 0.20)
 		ctx.final_damage += _eb_bonus
 		ctx.log_lines.append(Tr.t("  → [Клинок востока] +20%% урона (щит активен): +%d.") % _eb_bonus)
 
@@ -246,6 +246,6 @@ func _dmg_immortal_eastern_blade(ctx: AbilityContext) -> void:
 func _dmg_mummy_corrupting_touch(ctx: AbilityContext) -> void:
 	var _ct_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if _ct_debuffs > 0:
-		var _ct_bonus = int(ctx.attacker.damage * 0.2 * _ct_debuffs)
+		var _ct_bonus := int(ctx.attacker.damage * 0.2 * _ct_debuffs)
 		ctx.final_damage += _ct_bonus
 		ctx.log_lines.append(Tr.t("  → [Пагубное касание] +%d урона за %d дебафф(ов).") % [_ct_bonus, _ct_debuffs])

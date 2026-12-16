@@ -55,7 +55,7 @@ func _naga_cobra_throw(ctx: AbilityContext) -> void:
 		return
 	if not ctx.attacker.is_large:
 		_formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
-	var _nc_dot = int(ctx.attacker.damage * 0.3)
+	var _nc_dot := int(ctx.attacker.damage * 0.3)
 	if ctx.attack_landed and _nc_dot > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _nc_dot, 2, "", &"naga_warrior.cobra_throw"))
 		ctx.log_lines.append(Tr.t("  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.") % [ctx.target.unit_name, _nc_dot])
@@ -73,7 +73,7 @@ func _naga_karma_punish(ctx: AbilityContext) -> void:
 
 # Коатль: «Кислотное дыхание» — DoT 0.2 -10 броня на 2 хода (все цели)
 func _coatl_acid_breath(ctx: AbilityContext) -> void:
-	var _ab_dot = int(ctx.attacker.damage * 0.2)
+	var _ab_dot := int(ctx.attacker.damage * 0.2)
 	# Только цель этой итерации и только при попадании (раньше на каждой итерации
 	# эффект накладывался на все цели способности, в т.ч. при промахе).
 	for _ab_t in ([ctx.target] if ctx.attack_landed else []):
@@ -106,7 +106,7 @@ func _asura_chaos_strike(ctx: AbilityContext) -> void:
 	ctx.target.mech.chaos_crit_turns = 1
 	var _ac_cur := ctx.attacker.mech.asura_curse_pending
 	if _ac_cur > 0:
-		var _ac_dot = int(ctx.attacker.damage * 0.4)
+		var _ac_dot := int(ctx.attacker.damage * 0.4)
 		if _ac_dot > 0:
 			_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ac_dot, 5, "", &"asura.curse"))
 			ctx.log_lines.append(Tr.t("  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _ac_dot])
@@ -123,7 +123,7 @@ func _asura_streak(ctx: AbilityContext) -> void:
 # Цветочная фея: «Неудержимое цветение» — всем врагам регенерация 5% и периодический урон
 func _flower_unstoppable_bloom(ctx: AbilityContext) -> void:
 	var _fb_foe_team = _state.heroes_team if ctx.attacker.is_enemy else _state.enemies_team
-	var _fb_pdmg = int(ctx.attacker.damage * 0.15)
+	var _fb_pdmg := int(ctx.attacker.damage * 0.15)
 	for _fb_f in _fb_foe_team:
 		if _fb_f and _fb_f.current_hp > 0:
 			_fb_f.active_effects.append(BattleEffect.make("regeneration", 5, 2, "flower_unstoppable_bloom", &"flower_fairy.unstoppable_bloom"))
@@ -142,7 +142,7 @@ func _thorn_bush(ctx: AbilityContext) -> void:
 func _alraune_life_drain(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target and ctx.target.current_hp >= 0):
 		return
-	var _ld_heal = int(ctx.attacker.damage * ctx.ability.damage_modifier * 0.3)
+	var _ld_heal := int(ctx.attacker.damage * ctx.ability.damage_modifier * 0.3)
 	if _ld_heal > 0:
 		var _ld_hp_b = ctx.attacker.current_hp
 		ctx.attacker.apply_stat_change("hp", _ld_heal)
@@ -159,7 +159,7 @@ func _druid_stimulate_growth(ctx: AbilityContext) -> void:
 func _druid_natures_wrath(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target and ctx.target.current_hp > 0):
 		return
-	var _nw_cnt = 0
+	var _nw_cnt := 0
 	for _nw_e in ctx.target.active_effects:
 		var _nw_v = _nw_e.value
 		var _nw_d = _nw_e.duration
@@ -175,7 +175,7 @@ func _unicorn_cleansing_horn(ctx: AbilityContext) -> void:
 		return
 	var _ch_debuffs = ctx.target._count_active_debuffs()
 	if _ch_debuffs > 0:
-		var _ch_bonus = int(ctx.attacker.damage * 0.15 * _ch_debuffs)
+		var _ch_bonus := int(ctx.attacker.damage * 0.15 * _ch_debuffs)
 		if _ch_bonus > 0:
 			var _ch_hp_b = ctx.target.current_hp
 			ctx.target.take_damage(_ch_bonus)
@@ -185,7 +185,7 @@ func _unicorn_cleansing_horn(ctx: AbilityContext) -> void:
 func _unicorn_blood(ctx: AbilityContext) -> void:
 	if not (ctx.target and ctx.target.current_hp > 0):
 		return
-	var _ub_cost = int(ctx.attacker.max_hp * 0.10)
+	var _ub_cost := int(ctx.attacker.max_hp * 0.10)
 	ctx.attacker.take_damage(_ub_cost)
 	var _ub_hp_b = ctx.target.current_hp
 	ctx.target.apply_stat_change("hp", ctx.target.max_hp)

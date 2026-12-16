@@ -133,17 +133,17 @@ func _death_castle_reactions(victim: Combatant, log_lines: Array) -> void:
 	# ═══ Замок — Принцесса: предсмертное проклятие убийцы ═══
 	if victim.special_effect_type == "princess_death_curse" and victim.killed_by != null and victim.killed_by.current_hp > 0:
 		var _killer = victim.killed_by
-		var _armor_loss = maxi(1, int(_killer.armor * 0.15))
+		var _armor_loss := maxi(1, int(_killer.armor * 0.15))
 		_effects.add_debuff(_killer, BattleEffect.make("armor", -_armor_loss, -1, "princess_death_curse", &"passive.princess_death_curse"))
 		# Метка провокации до конца боя
-		var _has_mark = false
+		var _has_mark := false
 		for _pe in _killer.active_effects:
 			if _pe.effect_id == "princess_provocation":
 				_has_mark = true
 				break
 		if not _has_mark:
 			_killer.active_effects.append(BattleEffect.make("provocation_mark", 1, -1, "princess_provocation", &"passive.princess_death_curse").not_dispellable())
-		var _pmsg = Tr.t("  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации.") % [_killer.unit_name, _armor_loss]
+		var _pmsg := Tr.t("  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации.") % [_killer.unit_name, _armor_loss]
 		if log_lines.size() > 0:
 			log_lines.append(_pmsg)
 		else:
@@ -174,7 +174,7 @@ func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void
 			if hero and hero.current_hp > 0:
 				hero.apply_stat_change("damage", 20)
 				hero.active_effects.append(BattleEffect.make("damage", 20, 1, "banshee_death", &"banshee"))
-		var banshee_msg = Tr.t("  → [Банши] Предсмертный визг! Все герои получают +20 к урону на 1 ход.")
+		var banshee_msg := Tr.t("  → [Банши] Предсмертный визг! Все герои получают +20 к урону на 1 ход.")
 		if log_lines.size() > 0:
 			log_lines.append(banshee_msg)
 		else:
@@ -184,7 +184,7 @@ func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void
 	for ally in opposing_team:
 		if ally and ally.current_hp > 0 and ally.special_effect_type == "set_kill_majesty":
 			ally.modify_majesty(20)
-			var msg = Tr.t("  → [Сет] %s получает 20 величия за убийство противника.") % ally.unit_name
+			var msg := Tr.t("  → [Сет] %s получает 20 величия за убийство противника.") % ally.unit_name
 			if log_lines.size() > 0:
 				log_lines.append(msg)
 			else:
@@ -192,11 +192,11 @@ func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void
 		# Аид: +6 очков фантазии за смерть противника
 		if ally and ally.current_hp > 0 and ally.special_effect_type == "hades_kill_fantasy":
 			# Шлем Аида: удваивает эффект пассивки, если противника убил сам Аид.
-			var _hades_gain = 6
+			var _hades_gain := 6
 			if victim.killed_by == ally and ally.has_item_effect("hades_helm_self_kill_double"):
 				_hades_gain = 12
 			_state.current_fantasy = mini(_state.max_fantasy, _state.current_fantasy + _hades_gain)
-			var msg2 = Tr.t("  → [Аид] %s восстанавливает %d фантазии за смерть врага (итого: %d).") % [ally.unit_name, _hades_gain, _state.current_fantasy]
+			var msg2 := Tr.t("  → [Аид] %s восстанавливает %d фантазии за смерть врага (итого: %d).") % [ally.unit_name, _hades_gain, _state.current_fantasy]
 			if log_lines.size() > 0:
 				log_lines.append(msg2)
 			else:
@@ -212,7 +212,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 		if ally and ally.current_hp > 0 and ally != victim and ally.special_effect_type == "lion_ally_death_heal":
 			var _hp_before_lion = ally.current_hp
 			ally.apply_stat_change("hp", ally.max_hp)
-			var _msg_lion = Tr.t("  → [Лев] Союзник пал! %s полностью восстанавливает HP (%d → %d).") % [ally.unit_name, _hp_before_lion, ally.current_hp]
+			var _msg_lion := Tr.t("  → [Лев] Союзник пал! %s полностью восстанавливает HP (%d → %d).") % [ally.unit_name, _hp_before_lion, ally.current_hp]
 			if log_lines.size() > 0:
 				log_lines.append(_msg_lion)
 			else:
@@ -222,11 +222,11 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 	if victim.special_effect_type == "scarab_death_heal_allies":
 		for ally in victim_team:
 			if ally and ally.current_hp > 0 and ally != victim:
-				var _heal = int(ally.max_hp * 0.15)
+				var _heal := int(ally.max_hp * 0.15)
 				if _heal > 0:
 					var _hp_b = ally.current_hp
 					ally.apply_stat_change("hp", _heal)
-					var _msg = Tr.t("  → [Скарабей] %s: последняя удача! %s исцеляется на %d HP (%d → %d).") % [victim.unit_name, ally.unit_name, _heal, _hp_b, ally.current_hp]
+					var _msg := Tr.t("  → [Скарабей] %s: последняя удача! %s исцеляется на %d HP (%d → %d).") % [victim.unit_name, ally.unit_name, _heal, _hp_b, ally.current_hp]
 					if log_lines.size() > 0:
 						log_lines.append(_msg)
 					else:
@@ -249,7 +249,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 					var _copy = be.copy()
 					_copy.with_source(&"passive.crab_copy")
 					ally.active_effects.append(_copy)
-				var _cmsg = Tr.t("  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов)).") % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
+				var _cmsg := Tr.t("  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов)).") % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
 				if log_lines.size() > 0:
 					log_lines.append(_cmsg)
 				else:
@@ -280,7 +280,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 						revived.position_index = slot
 						victim_team[slot] = revived
 						break
-			var _msg = Tr.t("  → [Жрец Анубиса] %s приносит себя в жертву: %s воскрешён с полным HP (%d)!") % [victim.unit_name, revived.unit_name, revived.current_hp]
+			var _msg := Tr.t("  → [Жрец Анубиса] %s приносит себя в жертву: %s воскрешён с полным HP (%d)!") % [victim.unit_name, revived.unit_name, revived.current_hp]
 			if log_lines.size() > 0:
 				log_lines.append(_msg)
 			else:

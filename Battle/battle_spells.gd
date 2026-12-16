@@ -177,7 +177,7 @@ func _setup_spell_panel():
 		# заклинания — иконками, а не словами (владелец, 15 декабря).
 		var btn: Button = SPELL_BUTTON_SCRIPT.new()
 		var spell: SpellResource = _state.available_spells[i]
-		var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
+		var cost := int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 		_apply_spell_button_base_style(btn)
 		_set_spell_button_content(btn, spell, cost, false)
 		btn.set("rich_tooltip_text", spell_tooltip(spell, cost))
@@ -191,7 +191,7 @@ func _setup_spell_panel():
 		rum_column.queue_free()
 
 	# Обёртка-панель с фоном
-	var panel_bg = PanelContainer.new()
+	var panel_bg := PanelContainer.new()
 	panel_bg.name = "SpellPanelBG"
 	UiStyle.apply_panel(panel_bg, true, 10.0)
 	panel_bg.add_child(spell_content)
@@ -262,7 +262,7 @@ func update_spell_ui():
 			break
 		var spell: SpellResource = _state.available_spells[i]
 		var btn: Button = _scene._spell_buttons[i]
-		var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
+		var cost := int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 		var not_enough: bool = _state.current_fantasy < cost
 		btn.disabled = _state.spells_used_this_round >= _state.max_spells_per_round or not_enough
 		_set_spell_button_content(btn, spell, cost, _state.spells_used_this_round >= _state.max_spells_per_round)
@@ -285,7 +285,7 @@ func on_spell_clicked(spell_index: int):
 		return
 	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 	# ═══ Замок — Рыцарь: все заклинания стоят +2 за каждого живого Рыцаря ═══
-	var _knight_extra = 0
+	var _knight_extra := 0
 	for _ke in _state.enemies_team:
 		if _ke and _ke.current_hp > 0 and _ke.special_effect_type == "knight_spell_cost_increase":
 			_knight_extra += 2
@@ -341,17 +341,17 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 			_restart_battle_from_spell.call_deferred()
 		elif effect == "periodic_damage":
 			var _spell_dot_duration = _abilities.compute_effect_duration(_state.active_unit, target, duration, true)
-			var _spell_dot_val = int(round(val * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
+			var _spell_dot_val := int(round(val * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
 			_effects.add_debuff(target, BattleEffect.make("periodic_damage", _spell_dot_val, _spell_dot_duration).with_source(spell.id))
 			_events.add_log(Tr.t("⚡ %s: %s получает %d периодического урона на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, _spell_dot_val, _spell_dot_duration])
 		elif effect == "periodic_damage_percent":
-			var _pct_dot_val = int(round(int(target.max_hp * val / 100.0) * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
+			var _pct_dot_val := int(round(int(target.max_hp * val / 100.0) * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
 			var _pct_dot_duration = _abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			if _pct_dot_val > 0:
 				_effects.add_debuff(target, BattleEffect.make("periodic_damage", _pct_dot_val, _pct_dot_duration).with_source(spell.id))
 				_events.add_log(Tr.t("⚡ %s: %s получает %d периодического урона (%d%% от макс. HP) на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, _pct_dot_val, val, _pct_dot_duration])
 		elif effect == "target_heal_percent":
-			var _heal_amount = int(target.max_hp * val / 100.0)
+			var _heal_amount := int(target.max_hp * val / 100.0)
 			if _heal_amount > 0:
 				var _heal_hp_before = target.current_hp
 				target.apply_stat_change("hp", _heal_amount)
@@ -387,7 +387,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 	
 	# Матрос: пассивка sailor_rum_heal — восстанавливает 10% HP при получении заклинания «Ром»
 	if GameIds.is_spell(spell, GameIds.RUM_SPELL) and target.special_effect_type == "sailor_rum_heal":
-		var heal_amount = int(target.max_hp * 0.10)
+		var heal_amount := int(target.max_hp * 0.10)
 		if heal_amount > 0:
 			var hp_before = target.current_hp
 			target.apply_stat_change("hp", heal_amount)
@@ -400,7 +400,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 			if hero and hero.current_hp > 0 and hero.special_effect_type == "morgan_spell_periodic":
 				# Жезл тьмы: удваивает урон от пассивки Морганы.
 				var _mp_pct = 0.20 if hero.has_item_effect("morgan_double_passive_dot") else 0.10
-				var mp_dmg = int(target.max_hp * _mp_pct)
+				var mp_dmg := int(target.max_hp * _mp_pct)
 				if mp_dmg > 0:
 					var _mp_duration = _abilities.compute_effect_duration(hero, target, 2, true)
 					_effects.add_debuff(target, BattleEffect.make("periodic_damage", mp_dmg, _mp_duration, "", &"passive.morgan"))
@@ -436,7 +436,7 @@ func _restart_battle_from_spell() -> void:
 func deduct_spell(spell: SpellResource):
 	_events.unit_info_cleared.emit()
 	_events.ability_banner.emit(spell)
-	var cost = int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
+	var cost := int(spell.fantasy_cost * CombatManager.get_spell_cost_multiplier())
 	_state.current_fantasy = maxi(_state.current_fantasy - cost, 0)
 	_state.spells_used_this_round += 1
 	if _state.pending_spell_refund:

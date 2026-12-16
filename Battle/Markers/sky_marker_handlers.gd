@@ -55,7 +55,7 @@ func _oni_head_blow(ctx: AbilityContext) -> void:
 func _lion_bite(ctx: AbilityContext) -> void:
 	if not (ctx.total_damage_dealt > 0):
 		return
-	var _lb_heal = int(ctx.total_damage_dealt / 2)
+	var _lb_heal := int(ctx.total_damage_dealt / 2)
 	if _lb_heal > 0:
 		var _hp_before_lb = ctx.attacker.current_hp
 		ctx.attacker.apply_stat_change("hp", _lb_heal)
@@ -73,7 +73,7 @@ func _titan_mighty_hit(ctx: AbilityContext) -> void:
 func _bird_armor_shred(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _shred = maxi(1, int(ctx.target.armor * 0.05))
+	var _shred := maxi(1, int(ctx.target.armor * 0.05))
 	_effects.add_debuff(ctx.target, BattleEffect.make("armor", -_shred, 4, "bird_armor_shred", &"bird_knife_wings.sharp_wings"))
 	ctx.log_lines.append(Tr.t("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.") % [ctx.target.unit_name, _shred])
 
@@ -125,7 +125,7 @@ func _griffin_sky_spear(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	var _ss_evasion = ctx.attacker.evasion
-	var _ss_bonus = int(ctx.attacker.damage * _ss_evasion / 100.0)
+	var _ss_bonus := int(ctx.attacker.damage * _ss_evasion / 100.0)
 	if _ss_bonus > 0:
 		var _ss_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_ss_bonus)
@@ -135,8 +135,8 @@ func _griffin_sky_spear(ctx: AbilityContext) -> void:
 func _libra_imbalance(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _lib_miss = float(ctx.attacker.max_hp - ctx.attacker.current_hp) / float(maxi(1, ctx.attacker.max_hp))
-	var _lib_bonus = int(ctx.attacker.damage * _lib_miss)
+	var _lib_miss := float(ctx.attacker.max_hp - ctx.attacker.current_hp) / float(maxi(1, ctx.attacker.max_hp))
+	var _lib_bonus := int(ctx.attacker.damage * _lib_miss)
 	if _lib_bonus > 0:
 		var _lib_hp_b = ctx.target.current_hp
 		ctx.target.take_damage(_lib_bonus)
@@ -194,10 +194,10 @@ func _virgo_stars_decree(ctx: AbilityContext) -> void:
 func _gemini_split(ctx: AbilityContext) -> void:
 	if not (ctx._stars_run_once):
 		return
-	var _sp_heal = int(ctx.attacker.max_hp * 0.5)
+	var _sp_heal := int(ctx.attacker.max_hp * 0.5)
 	var _sp_hp_b = ctx.attacker.current_hp
 	ctx.attacker.apply_stat_change("hp", _sp_heal)
-	var _sp_dmg_down = maxi(1, int(ctx.attacker.base_damage * 0.5))
+	var _sp_dmg_down := maxi(1, int(ctx.attacker.base_damage * 0.5))
 	ctx.attacker.damage_modifier_flat -= _sp_dmg_down
 	ctx.attacker.active_effects.append(BattleEffect.make("damage", -_sp_dmg_down, -1, "gemini_split", &"gemini.split"))
 	ctx.log_lines.append(Tr.t("  → [Разделиться] %s восстанавливает %d HP (%d → %d), -%d урона до конца боя.") % [ctx.attacker.unit_name, _sp_heal, _sp_hp_b, ctx.attacker.current_hp, _sp_dmg_down])
@@ -206,7 +206,7 @@ func _gemini_split(ctx: AbilityContext) -> void:
 func _dmg_oni_crush_bones(ctx: AbilityContext) -> void:
 	if not (not ctx.is_crit):
 		return
-	var _oni_rage_on = false
+	var _oni_rage_on := false
 	for _eff in ctx.attacker.active_effects:
 		if _eff.effect_id == "oni_rage_active":
 			_oni_rage_on = true
@@ -218,7 +218,7 @@ func _dmg_oni_crush_bones(ctx: AbilityContext) -> void:
 
 # ═══ Титан: «Тяжёлый удар» — +урон равен текущему проценту брони атакующего ═══
 func _dmg_titan_heavy_hit(ctx: AbilityContext) -> void:
-	var _th_bonus = int(ctx.attacker.damage * float(ctx.attacker.armor) / 100.0)
+	var _th_bonus := int(ctx.attacker.damage * float(ctx.attacker.armor) / 100.0)
 	if _th_bonus > 0:
 		ctx.final_damage += _th_bonus
 		ctx.log_lines.append(Tr.t("  → [Тяжёлый удар] +%d урона за %d%% брони.") % [_th_bonus, ctx.attacker.armor])

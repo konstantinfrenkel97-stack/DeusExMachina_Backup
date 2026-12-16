@@ -448,7 +448,7 @@ func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, def
 
 ## Формирует BBCode-текст с полной информацией о юните
 func _get_unit_hover_text(unit: Combatant) -> String:
-	var lines = []
+	var lines := []
 	lines.append(Tr.t("[b]%s[/b] (линия %d)") % [unit.unit_name, unit.position_index + 1])
 	lines.append("%s %d / %d" % [_scene._stat_icon_or_text("health", "HP"), unit.current_hp, unit.max_hp])
 	var dmg_diff = unit.damage - unit.base_damage

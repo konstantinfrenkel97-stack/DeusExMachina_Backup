@@ -71,14 +71,14 @@ func location_helheim():
 			break
 
 	# Бросок тумана
-	var fog_roll = randf()
+	var fog_roll := randf()
 	if fog_roll < fog_chance:
 		_state.is_fog_round = true
 		# Сменить фон на туманный
 		var _fog: String = CombatManager.selected_location.fog_background_path if CombatManager.selected_location != null else ""
 		if _fog != "":
 			_events.background_changed.emit(_fog)
-		var fog_chance_text = Tr.t(" (шанс %d%% — живёт Йотун!)") % int(fog_chance * 100) if fog_chance > 0.30 else ""
+		var fog_chance_text := Tr.t(" (шанс %d%% — живёт Йотун!)") % int(fog_chance * 100) if fog_chance > 0.30 else ""
 		_events.add_log(Tr.t("🌫 [Хельхейм] ТУМАННЫЙ РАУНД!%s Герои получают -20 к урону на этот ход.") % fog_chance_text)
 		_events.status_text.emit(Tr.t("🌫 ТУМАННЫЙ РАУНД! Все герои получают -20 к урону."))
 		# Дебафф -20 урона на всех живых героев (не врагов)
@@ -132,7 +132,7 @@ func location_stars():
 	# Удаляем старые баффы Звёзд
 	for unit in _state.enemies_team:
 		if unit == null: continue
-		var i = 0
+		var i := 0
 		while i < unit.active_effects.size():
 			var eid = unit.active_effects[i].effect_id
 			if eid == "stars_bonus":
@@ -218,7 +218,7 @@ func location_desert():
 		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				var hp_before = hero.current_hp
-				var actual_hero_dmg = int(min(hero_dmg, hero.current_hp - 1))
+				var actual_hero_dmg := int(min(hero_dmg, hero.current_hp - 1))
 				if actual_hero_dmg > 0:
 					hero.current_hp = maxi(hero.current_hp - actual_hero_dmg, 1)
 					hero.damage_taken.emit(actual_hero_dmg)
@@ -227,7 +227,7 @@ func location_desert():
 		for enemy in _state.enemies_team:
 			if enemy and enemy.current_hp > 0:
 				var hp_before = enemy.current_hp
-				var actual_enemy_dmg = int(min(5, enemy.current_hp - 1))
+				var actual_enemy_dmg := int(min(5, enemy.current_hp - 1))
 				if actual_enemy_dmg > 0:
 					enemy.current_hp = maxi(enemy.current_hp - actual_enemy_dmg, 1)
 					enemy.damage_taken.emit(actual_enemy_dmg)
@@ -258,7 +258,7 @@ func location_depths_on_move(target: Combatant):
 			return
 	else:
 		# Чётный: Спокойные воды — восстановление 10% HP
-		var _dep_heal = int(target.max_hp * 0.10)
+		var _dep_heal := int(target.max_hp * 0.10)
 		var _dep_eff2 = _apply_depths_effect_on_unit(target, 0, _dep_heal)
 		for line in _dep_eff2:
 			_events.add_log(line)
@@ -374,13 +374,13 @@ func location_swamp():
 		return
 
 	# Утопленница: за каждую живую Утопленницу в команде эффект локации усиливается на 5%
-	var _ut_count = 0
+	var _ut_count := 0
 	for _ut_u in _state.enemies_team:
 		if _ut_u and _ut_u.current_hp > 0 and _ut_u.special_effect_type == "utoplennitsa_location_amplify":
 			_ut_count += 1
 	var _swamp_mult = 1.0 + 0.05 * _ut_count
-	var _armor_step = int(round(5 * _swamp_mult))
-	var _evasion_step = int(round(5 * _swamp_mult))
+	var _armor_step := int(round(5 * _swamp_mult))
+	var _evasion_step := int(round(5 * _swamp_mult))
 
 	_state.swamp_consecutive_rounds += 1
 

@@ -24,7 +24,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		return {}
 
 	# Проверяем, есть ли уже +урон от Стимулировать рост на союзниках
-	var growth_active = false
+	var growth_active := false
 	for ally in allies:
 		if ally and ally.current_hp > 0:
 			for e in ally.active_effects:
@@ -45,7 +45,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 
 	# 2) Укрыть среди трав, если никто под ним
 	if hide:
-		var hide_active = false
+		var hide_active := false
 		for ally in allies:
 			if ally and ally.current_hp > 0:
 				for e in ally.active_effects:

@@ -13,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if usable.is_empty():
 		return {}
 	# Считаем суммарно дебаффов на героях
-	var total_debuffs = 0
+	var total_debuffs := 0
 	for h in heroes:
 		if h == null or h.current_hp <= 0:
 			continue

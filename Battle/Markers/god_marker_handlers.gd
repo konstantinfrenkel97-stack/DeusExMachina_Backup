@@ -95,7 +95,7 @@ func _thor_hammer_strike(ctx: AbilityContext) -> void:
 func _susanoo_sword_dance(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp <= 0):
 		return
-	var sd_heal = int(ctx.attacker.max_hp * 0.12)
+	var sd_heal := int(ctx.attacker.max_hp * 0.12)
 	if sd_heal > 0:
 		var hp_before_sd = ctx.attacker.current_hp
 		ctx.attacker.apply_stat_change("hp", sd_heal)
@@ -177,7 +177,7 @@ func _loki_trickster_dance(ctx: AbilityContext) -> void:
 		ctx.log_lines.append(Tr.t("  → [Танец бога обмана] %s: вперёд 1 (линия %d → %d).") % [ctx.attacker.unit_name, _td_old + 1, ctx.attacker.position_index + 1])
 	# Каждый враг -10 удачи; за каждого врага +10 удачи на 2 хода
 	var trick_enemies = _formation.get_living_team_members(_state.enemies_team if _state.is_player_hero(ctx.attacker) else _state.heroes_team)
-	var trick_count = 0
+	var trick_count := 0
 	var _ltd_debuff_duration = 2
 	for trick_target in trick_enemies:
 		_ltd_debuff_duration = _ab.compute_effect_duration(ctx.attacker, trick_target, 2, true)
@@ -228,7 +228,7 @@ func _hades_soul_catcher(ctx: AbilityContext) -> void:
 		return
 	if _state.current_fantasy >= 15:
 		_state.current_fantasy -= 15
-		var sc_heal = int(ctx.target.max_hp * 0.15)
+		var sc_heal := int(ctx.target.max_hp * 0.15)
 		if sc_heal > 0:
 			var hp_before_sc = ctx.target.current_hp
 			ctx.target.apply_stat_change("hp", sc_heal)
@@ -263,7 +263,7 @@ func _morgan_dark_dominion(ctx: AbilityContext) -> void:
 		return
 	var dd_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if dd_debuffs > 0:
-		var dd_dmg = int(ctx.target.max_hp * 0.03 * dd_debuffs)
+		var dd_dmg := int(ctx.target.max_hp * 0.03 * dd_debuffs)
 		var dd_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 5, true)
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", dd_dmg, dd_duration, "", &"morgan.dark_dominion"))
 		ctx.log_lines.append(Tr.t("  → [Власть тьмы] %s получает %d периодического урона на %d ходов (%d дебаффов).") % [
@@ -274,15 +274,15 @@ func _poseidon_trident_strike(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed):
 		return
 	var buff_count = _state.count_buffs_on_unit(ctx.attacker)
-	var bonus_dmg = int(ctx.attacker.damage * 0.05 * buff_count)
+	var bonus_dmg := int(ctx.attacker.damage * 0.05 * buff_count)
 	if bonus_dmg > 0 and ctx.target.current_hp > 0:
 		ctx.target.take_damage(bonus_dmg)
 		ctx.log_lines.append(Tr.t("  → [Удар трезубцем] +%d доп. урона за %d баффов. HP %s: %d.") % [bonus_dmg, buff_count, ctx.target.unit_name, ctx.target.current_hp])
 
 # ═══ Самди: «Выпей со смертью» — периодический урон себе и цели ═══
 func _samdi_drink_with_death(ctx: AbilityContext) -> void:
-	var dot_self = int(ctx.attacker.damage * 0.5)
-	var dot_tgt = int(ctx.attacker.damage * 0.5)
+	var dot_self := int(ctx.attacker.damage * 0.5)
+	var dot_tgt := int(ctx.attacker.damage * 0.5)
 	if dot_self > 0:
 		var _dwd_self_duration = _ab.compute_effect_duration(ctx.attacker, ctx.attacker, 2, true)
 		ctx.attacker.active_effects.append(BattleEffect.make("periodic_damage", dot_self, _dwd_self_duration, "", &"samdi.samdi_ab1"))
@@ -343,7 +343,7 @@ func _shiva_fist_flurry(ctx: AbilityContext) -> void:
 func _shiva_trust_fate(ctx: AbilityContext) -> void:
 	var _tf_pct := ctx.attacker.mech.shiva_trust_fate_pct
 	ctx.attacker.mech.shiva_trust_fate_pct = 0
-	var heal_amt = int(ctx.attacker.max_hp * (30 - _tf_pct) / 100.0)
+	var heal_amt := int(ctx.attacker.max_hp * (30 - _tf_pct) / 100.0)
 	if heal_amt > 0:
 		ctx.attacker.apply_stat_change("hp", heal_amt)
 		ctx.log_lines.append(Tr.t("  → [Доверься судьбе] %s восстанавливает %d HP (%d%%).") % [ctx.attacker.unit_name, heal_amt, 30 - _tf_pct])
@@ -368,7 +368,7 @@ func _shiva_avatar(ctx: AbilityContext) -> void:
 			ctx.attacker.apply_stat_change(c["stat"], c["value"])
 			ctx.attacker.active_effects.append(BattleEffect.make(c["stat"], c["value"], _av_duration, "shiva_avatar", &"shiva.shiva_ab3"))
 		else:
-			var _av_heal = int(ctx.attacker.max_hp * c["value"] / 100.0)
+			var _av_heal := int(ctx.attacker.max_hp * c["value"] / 100.0)
 			if _av_heal > 0:
 				ctx.attacker.apply_stat_change("hp", _av_heal)
 				ctx.log_lines.append(Tr.t("  → [Аватара] Восстановление %d%% HP (%d).") % [c["value"], _av_heal])
@@ -378,14 +378,14 @@ func _shiva_avatar(ctx: AbilityContext) -> void:
 
 # ═══ Чернобог: «Я и есть боль» — -7% HP себе, +1 цель, 0.2 DoT 3 хода ═══
 func _chernobog_i_am_pain(ctx: AbilityContext) -> void:
-	var self_dmg = int(ctx.attacker.max_hp * 0.07)
+	var self_dmg := int(ctx.attacker.max_hp * 0.07)
 	ctx.attacker.take_damage(self_dmg)
-	var dot = int(ctx.attacker.damage * 0.2)
+	var dot := int(ctx.attacker.damage * 0.2)
 	var _iap_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, true)
 	if ctx.attack_landed and dot > 0 and ctx.target.current_hp > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", dot, _iap_duration, "", &"chernobog.chernobog_ab3"))
 	# Доп. цель — ровно 1 (не вся команда).
-	var extra_candidates = []
+	var extra_candidates := []
 	for et_c in _formation.get_all_targets(ctx.ability, ctx.attacker):
 		if et_c != null and et_c != ctx.target and et_c.current_hp > 0:
 			extra_candidates.append(et_c)
@@ -451,7 +451,7 @@ func _duna_life_celebration(ctx: AbilityContext) -> void:
 func _duna_life_steal(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
-	var heal = int(ctx.total_damage_dealt * 0.5)
+	var heal := int(ctx.total_damage_dealt * 0.5)
 	var _ls_ally: Combatant = null
 	for _ls_u in (_state.enemies_team if ctx.attacker.is_enemy else _state.heroes_team):
 		if _ls_u != null and _ls_u.current_hp > 0 and (_ls_ally == null or _ls_u.current_hp < _ls_ally.current_hp):
@@ -470,7 +470,7 @@ func _odin_last_battle(ctx: AbilityContext) -> void:
 		return
 	for u in _state.heroes_team + _state.enemies_team:
 		if u != null and u.current_hp > 0:
-			var buff_count = 0
+			var buff_count := 0
 			for eff in u.active_effects:
 				var eff_stat = eff.stat
 				var eff_val = eff.value
@@ -498,7 +498,7 @@ func _odin_father_of_gods(ctx: AbilityContext) -> void:
 func _odin_king_of_asgard(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.targets[0]):
 		return
-	var _koa_ext = 0
+	var _koa_ext := 0
 	for _koa_e in ctx.attacker.active_effects:
 		# Исключаем бафф +5 урона, только что наложенный этим же применением способности —
 		# иначе он продлевает сам себя (1 ход → 2 хода) вместо продления УЖЕ существовавших баффов.
@@ -520,7 +520,7 @@ func _duna_plant_poison(ctx: AbilityContext) -> void:
 
 # ═══ Кощей: «Непослушание» — урон = base * (1 + своя броня%) ═══
 func _dmg_koschei_disobedience(ctx: AbilityContext) -> void:
-	var armor_bonus = int(ctx.attacker.damage * float(ctx.attacker.armor) / 100.0)
+	var armor_bonus := int(ctx.attacker.damage * float(ctx.attacker.armor) / 100.0)
 	if armor_bonus > 0:
 		ctx.final_damage += armor_bonus
 		ctx.log_lines.append(Tr.t("  → [Непослушание] +%d урона за %d%% собственной брони Кощея.") % [armor_bonus, ctx.attacker.armor])
@@ -529,7 +529,7 @@ func _dmg_koschei_disobedience(ctx: AbilityContext) -> void:
 func _dmg_koschei_needle_tip(ctx: AbilityContext) -> void:
 	var missing_charges = ctx.attacker.get_max_life_charges() - ctx.attacker.life_charges
 	if missing_charges > 0:
-		var needle_bonus = int(ctx.attacker.damage * 0.6 * missing_charges)
+		var needle_bonus := int(ctx.attacker.damage * 0.6 * missing_charges)
 		ctx.final_damage += needle_bonus
 		ctx.log_lines.append(Tr.t("  → [Кончик иглы] +%d урона за %d потерянных зарядов.") % [needle_bonus, missing_charges])
 
@@ -537,7 +537,7 @@ func _dmg_koschei_needle_tip(ctx: AbilityContext) -> void:
 func _dmg_hades_ash_to_ash(ctx: AbilityContext) -> void:
 	var debuff_cnt = _state.count_debuffs_on_unit(ctx.target)
 	if debuff_cnt > 0:
-		var ash_bonus = int(ctx.raw_damage * 0.10 * debuff_cnt)
+		var ash_bonus := int(ctx.raw_damage * 0.10 * debuff_cnt)
 		ctx.final_damage += ash_bonus
 		ctx.log_lines.append(Tr.t("  → [Прах к праху] +%d бонусного урона за %d дебафф(ов).") % [ash_bonus, debuff_cnt])
 
@@ -556,7 +556,7 @@ func _dmg_morgan_black_lightning(ctx: AbilityContext) -> void:
 
 # ═══ Шива: «Доверься судьбе» — урон режется на случайный 0-30% ═══
 func _dmg_shiva_trust_fate(ctx: AbilityContext) -> void:
-	var _sf_fate = randi_range(0, 30)
+	var _sf_fate := randi_range(0, 30)
 	ctx.final_damage = int(ctx.final_damage * (1.0 - _sf_fate / 100.0))
 	ctx.attacker.mech.shiva_trust_fate_pct = _sf_fate
 	ctx.log_lines.append(Tr.t("  → [Доверься судьбе] Урон уменьшен на %d%%.") % _sf_fate)

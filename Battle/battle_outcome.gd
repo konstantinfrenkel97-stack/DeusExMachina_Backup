@@ -20,8 +20,8 @@ func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
 func check_battle_end() -> bool:
-	var heroes_alive = false
-	var enemies_alive = false
+	var heroes_alive := false
+	var enemies_alive := false
 	
 	for h in _state.heroes_team:
 		if h and h.current_hp > 0:

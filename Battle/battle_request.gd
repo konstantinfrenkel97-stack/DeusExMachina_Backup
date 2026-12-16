@@ -18,9 +18,9 @@ var enemies: Array[String] = ["", "", "", ""]
 var formation_enemies: Array[String] = ["", "", "", ""]
 ## Локация из миссии; не пусто — battle_setup применит её и заблокирует кнопку.
 var location_id: String = ""
-## Модификаторы юнитов этого боя (Array[UnitModifier]), применяются после спавна.
-var enemy_modifiers: Array = []
-var hero_modifiers: Array = []
+## Модификаторы юнитов этого боя (из BattleConfig миссии), применяются после спавна.
+var enemy_modifiers: Array[UnitModifier] = []
+var hero_modifiers: Array[UnitModifier] = []
 
 ## ── Одноразовые эффекты сцен миссии, применяются в следующем бою после спавна отряда ──
 var fantasy_delta: int = 0

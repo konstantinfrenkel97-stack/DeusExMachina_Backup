@@ -12,7 +12,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Проверка условия для «Сила от земли»
 	if power and monster.position_index == 3:
-		var hp_ratio = float(monster.current_hp) / float(monster.max_hp)
+		var hp_ratio := float(monster.current_hp) / float(monster.max_hp)
 		if hp_ratio < 0.6 and usable_from(power, monster.position_index, true):
 			return {"ability": power, "target": monster}
 

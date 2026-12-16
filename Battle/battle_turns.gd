@@ -120,14 +120,14 @@ func _round_start_unit_passives() -> void:
 	# ═══ Сад — Альрауне: каждый ход восстанавливает 30% здоровья; периодический урон отключает пассивку ═══
 	for unit_ar in _state.heroes_team + _state.enemies_team:
 		if unit_ar and unit_ar.current_hp > 0 and unit_ar.special_effect_type == "alraune_regen":
-			var _ar_poisoned = false
+			var _ar_poisoned := false
 			for _ar_e in unit_ar.active_effects:
 				if _ar_e.stat == "periodic_damage":
 					_ar_poisoned = true
 					break
 			if _ar_poisoned:
 				continue
-			var _ar_heal = int(unit_ar.max_hp * 0.30)
+			var _ar_heal := int(unit_ar.max_hp * 0.30)
 			if _ar_heal > 0:
 				var _ar_hp_b = unit_ar.current_hp
 				unit_ar.apply_stat_change("hp", _ar_heal)
@@ -139,7 +139,7 @@ func _round_start_unit_passives() -> void:
 			var _dr_team = _state.enemies_team if unit_dr.is_enemy else _state.heroes_team
 			for _dr_ally in _dr_team:
 				if _dr_ally and _dr_ally.current_hp > 0:
-					var _dr_heal = int(_dr_ally.max_hp * 0.05)
+					var _dr_heal := int(_dr_ally.max_hp * 0.05)
 					if _dr_heal > 0:
 						_dr_ally.apply_stat_change("hp", _dr_heal)
 			_events.add_log(Tr.t("🌻 [Друид] %s: все союзники восстанавливают 5%% HP.") % unit_dr.unit_name)
@@ -195,7 +195,7 @@ func _round_start_regeneration() -> void:
 			if hero_reg.current_majesty != _majesty_before:
 				_events.add_log(Tr.t("✨ [Артефакт] %s: величие %+d (%d → %d).") % [hero_reg.unit_name, _item_majesty_regen, _majesty_before, hero_reg.current_majesty])
 		if _item_hp_regen_pct != 0.0:
-			var _hp_regen_amount = int(hero_reg.max_hp * _item_hp_regen_pct / 100.0)
+			var _hp_regen_amount := int(hero_reg.max_hp * _item_hp_regen_pct / 100.0)
 			if _hp_regen_amount > 0:
 				var _hp_before_reg = hero_reg.current_hp
 				hero_reg.apply_stat_change("hp", _hp_regen_amount)
@@ -288,7 +288,7 @@ func _round_start_luck_and_auras() -> void:
 					var _old_val = unit.active_effects[_ji].value
 					unit.crit_modifier -= float(_old_val) / 100.0
 					unit.active_effects.remove_at(_ji)
-			var _missing_fantasy = maxi(0, _state.max_fantasy - _state.current_fantasy)
+			var _missing_fantasy := maxi(0, _state.max_fantasy - _state.current_fantasy)
 			if _missing_fantasy > 0:
 				unit.apply_stat_change("crit", _missing_fantasy)
 				unit.active_effects.append(BattleEffect.make("crit", _missing_fantasy, -1, "jester_fantasy_luck", &"passive.jester"))
@@ -470,7 +470,7 @@ func _turn_start_unit_effects() -> void:
 
 	# ═══ Перо феникса: -5% максимального здоровья в начале хода носителя ═══
 	if _state.active_unit.has_item_effect("phoenix_feather") and _state.active_unit.current_hp > 0:
-		var _pf_dmg = int(_state.active_unit.max_hp * 0.05)
+		var _pf_dmg := int(_state.active_unit.max_hp * 0.05)
 		if _pf_dmg > 0:
 			var _pf_hp_b = _state.active_unit.current_hp
 			_state.active_unit.take_damage(_pf_dmg)
@@ -577,12 +577,12 @@ func _stance_nightmare_unforgettable() -> void:
 
 func _stance_lava_boar_heart() -> void:
 	# Восстановление 10% HP + увеличение отскока пассивки на 5%
-	var _lb_heal = int(_state.active_unit.max_hp * 0.10)
+	var _lb_heal := int(_state.active_unit.max_hp * 0.10)
 	if _lb_heal > 0:
 		var _lb_hp_before = _state.active_unit.current_hp
 		_state.active_unit.apply_stat_change("hp", _lb_heal)
 		_events.add_log(Tr.t("🔥 [Горячее сердце] %s восстанавливает %d HP (%d → %d).") % [_state.active_unit.unit_name, _lb_heal, _lb_hp_before, _state.active_unit.current_hp])
-	var _warm_stacks = 0
+	var _warm_stacks := 0
 	for e in _state.active_unit.active_effects:
 		if e.effect_id == "lava_boar_warm_heart_stack":
 			_warm_stacks += 1
@@ -625,7 +625,7 @@ func _stance_pegasus_arrow_rain() -> void:
 	var _ar_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
 	for _ar_foe in _ar_foe_team:
 		if _ar_foe and _ar_foe.current_hp > 0:
-			var _ar_dmg = int(_state.active_unit.damage * 0.8)
+			var _ar_dmg := int(_state.active_unit.damage * 0.8)
 			var _ar_hp_b = _ar_foe.current_hp
 			_ar_foe.take_damage(_ar_dmg)
 			_events.add_log(Tr.t("🏹 [Дождь стрел] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ar_dmg, _ar_foe.unit_name, _ar_hp_b, _ar_foe.current_hp])
@@ -639,7 +639,7 @@ func _stance_jester_deadly_strike() -> void:
 			_ds_targets.append(_ds_foe)
 	if not _ds_targets.is_empty():
 		var _ds_target = _ds_targets.pick_random()
-		var _ds_dmg = int(_ds_target.current_hp * 0.6)
+		var _ds_dmg := int(_ds_target.current_hp * 0.6)
 		var _ds_hp_b = _ds_target.current_hp
 		_ds_target.take_damage(_ds_dmg)
 		_events.add_log(Tr.t("🃏 [Смертельный удар] %s наносит %d урона %s (60%% текущего HP). HP: %d → %d") % [_state.active_unit.unit_name, _ds_dmg, _ds_target.unit_name, _ds_hp_b, _ds_target.current_hp])
@@ -654,7 +654,7 @@ func _stance_jester_deadly_strike() -> void:
 func _stance_wizard_armageddon() -> void:
 	for _ag_unit in _state.heroes_team + _state.enemies_team:
 		if _ag_unit and _ag_unit.current_hp > 0 and _ag_unit != _state.active_unit:
-			var _ag_dmg = int(_state.active_unit.damage * 0.8)
+			var _ag_dmg := int(_state.active_unit.damage * 0.8)
 			var _ag_hp_b = _ag_unit.current_hp
 			_ag_unit.take_damage(_ag_dmg)
 			_events.add_log(Tr.t("☄️ [Армагеддон] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ag_dmg, _ag_unit.unit_name, _ag_hp_b, _ag_unit.current_hp])
@@ -676,7 +676,7 @@ func _stance_giant_ceiling() -> void:
 	var _gc_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
 	for _gc_foe in _gc_foe_team:
 		if _gc_foe and _gc_foe.current_hp > 0:
-			var _gc_dmg = int(_state.active_unit.damage * 0.7)
+			var _gc_dmg := int(_state.active_unit.damage * 0.7)
 			var _gc_hp_b = _gc_foe.current_hp
 			_gc_foe.take_damage(_gc_dmg)
 			_events.add_log(Tr.t("⛰️ [Обрушить потолок] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _gc_dmg, _gc_foe.unit_name, _gc_hp_b, _gc_foe.current_hp])
@@ -821,7 +821,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 			_events.add_log(Tr.t("🪨 [Рост] %s: +5 урона, +3 брони (навсегда).") % unit.unit_name)
 	# Дану: в конце своего хода получает +урон на 1 ход = половина всего HP, восстановленного кому-либо за её ход
 	if unit.current_hp > 0 and unit.special_effect_type == "duna_heal_damage" and _state.duna_turn_heal > 0:
-		var _dh_buff = int(_state.duna_turn_heal / 2)
+		var _dh_buff := int(_state.duna_turn_heal / 2)
 		if _dh_buff > 0:
 			var _dh_duration = _abilities.compute_effect_duration(unit, unit, 3, false)
 			unit.apply_stat_change("damage", _dh_buff)

@@ -265,13 +265,13 @@ func position_bottom_ui_controls() -> void:
 func show_player_interface(god: Combatant):
 	_scene.waiting_for_target = false
 	_scene.selected_ability = null
-	var pos_label = Tr.t(" (линия %d)") % (god.position_index + 1)
+	var pos_label := Tr.t(" (линия %d)") % (god.position_index + 1)
 	_scene._log_combat(Tr.t("Ваш ход: %s%s") % [god.unit_name, pos_label])
 	if _scene._active_god_label:
 		_scene._active_god_label.text = god.unit_name
 	_show_ability_controls()
 	
-	var has_usable_ability = false
+	var has_usable_ability := false
 	for i in range(4):
 		if i < god.active_abilities.size() and god.active_abilities[i] != null:
 			var ability = god.active_abilities[i]

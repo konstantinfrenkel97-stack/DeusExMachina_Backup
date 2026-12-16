@@ -7,9 +7,9 @@ class_name CampaignGods
 ## доступ — CampaignState.gods. Сигналы god_state_changed/roster_changed остаются на
 ## CampaignState — на них подписаны экраны.
 
-var _c  # CampaignState (автозагрузка) — без типа, чтобы не зависеть от порядка разбора
+var _c: Campaign  # CampaignState (автозагрузка)
 
-func _init(campaign) -> void:
+func _init(campaign: Campaign) -> void:
 	_c = campaign
 
 const MIN_GOD_LEVEL := 1

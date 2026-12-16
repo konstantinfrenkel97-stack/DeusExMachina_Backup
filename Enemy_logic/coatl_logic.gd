@@ -23,7 +23,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, acid_ab):
 				return {"ability": acid_ab, "target": h}
-	var roll = randf()
+	var roll := randf()
 	if roll < 0.70 and usable_from.call(winds_ab):
 		return {"ability": winds_ab, "target": monster}
 	if usable_from.call(wings_ab):

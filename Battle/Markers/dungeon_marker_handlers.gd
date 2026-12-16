@@ -57,7 +57,7 @@ func _hellhound_no_fear(ctx: AbilityContext) -> void:
 
 # Страдающая душа: «Лишь один путь» — вперёд 1 + лечение 15%
 func _soul_one_path(ctx: AbilityContext) -> void:
-	var _sop_heal = int(ctx.attacker.max_hp * 0.15)
+	var _sop_heal := int(ctx.attacker.max_hp * 0.15)
 	if _sop_heal > 0:
 		ctx.attacker.apply_stat_change("hp", _sop_heal)
 		ctx.log_lines.append(Tr.t("  → [Лишь один путь] %s восстанавливает %d HP (15%%).") % [ctx.attacker.unit_name, _sop_heal])
@@ -77,7 +77,7 @@ func _tormentor_trident(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	_effects.add_debuff(ctx.target, BattleEffect.make("armor", -10, 2, "tormentor_trident", &"tormentor.trident"))
-	var _trt_dot = int(ctx.attacker.damage * 0.3)
+	var _trt_dot := int(ctx.attacker.damage * 0.3)
 	if _trt_dot > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _trt_dot, 2, "", &"tormentor.trident"))
 		_effects.apply_tormentor_regen(ctx.attacker, _trt_dot, 2)
@@ -87,7 +87,7 @@ func _tormentor_trident(ctx: AbilityContext) -> void:
 
 # Мучитель: «Лязг цепей» — DoT 0.1 4 хода, обе цели вперёд 1
 func _tormentor_chains(ctx: AbilityContext) -> void:
-	var _ch_dot = int(ctx.attacker.damage * 0.1)
+	var _ch_dot := int(ctx.attacker.damage * 0.1)
 	if _ch_dot > 0:
 		if ctx.attack_landed and ctx.target.current_hp > 0:
 			_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ch_dot, 4, "", &"tormentor.chains"))
@@ -103,7 +103,7 @@ func _tormentor_symphony(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.targets[0]):
 		return
 	var _sym_foes = _state.heroes_team if ctx.attacker.is_enemy else _state.enemies_team
-	var _sym_debuffs = 0
+	var _sym_debuffs := 0
 	for _sym_f in _sym_foes:
 		if _sym_f == null or _sym_f.current_hp <= 0:
 			continue
@@ -209,7 +209,7 @@ func _cerberus_three_headed(ctx: AbilityContext) -> void:
 func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.attacker and ctx.attacker.current_hp > 0):
 		return
-	var _bal_self_dmg = int(ctx.attacker.damage)
+	var _bal_self_dmg := int(ctx.attacker.damage)
 	var _bal_hp_before = ctx.attacker.current_hp
 	ctx.attacker.take_damage(_bal_self_dmg)
 	ctx.log_lines.append(Tr.t("  → [Стрела в моём теле] %s получает %d чистого урона. HP: %d → %d") % [ctx.attacker.unit_name, _bal_self_dmg, _bal_hp_before, ctx.attacker.current_hp])
@@ -238,7 +238,7 @@ func _baldr_arrow_in_my_body(ctx: AbilityContext) -> void:
 func _dmg_succubus_whip(ctx: AbilityContext) -> void:
 	var _sw_debuffs = _state.count_debuffs_on_unit(ctx.target)
 	if _sw_debuffs > 0:
-		var _sw_bonus = int(ctx.raw_damage * 0.1 * _sw_debuffs)
+		var _sw_bonus := int(ctx.raw_damage * 0.1 * _sw_debuffs)
 		ctx.final_damage += _sw_bonus
 		ctx.log_lines.append(Tr.t("  → [Ласка кнута] +%d урона за %d дебафф(ов).") % [_sw_bonus, _sw_debuffs])
 
@@ -246,6 +246,6 @@ func _dmg_succubus_whip(ctx: AbilityContext) -> void:
 func _dmg_devil_punishment(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_majesty <= DevilLogic.PUNISHMENT_BONUS_MAJESTY):
 		return
-	var _dp_bonus = int(ctx.raw_damage * 0.8)
+	var _dp_bonus := int(ctx.raw_damage * 0.8)
 	ctx.final_damage += _dp_bonus
 	ctx.log_lines.append(Tr.t("  → [Наказание для недостойных] +%d урона (у цели %d величия).") % [_dp_bonus, ctx.target.current_majesty])

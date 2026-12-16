@@ -244,7 +244,7 @@ func _on_ability_start(ctx: AbilityContext) -> void:
 				if _dh_lowest == null or _dh_u.current_hp < _dh_lowest.current_hp:
 					_dh_lowest = _dh_u
 		if _dh_lowest != null:
-			var _dh_heal = int(_dh_lowest.max_hp * DANU_HEART_HEAL_FRACTION)
+			var _dh_heal := int(_dh_lowest.max_hp * DANU_HEART_HEAL_FRACTION)
 			if _dh_heal > 0:
 				var _dh_hp_before = _dh_lowest.current_hp
 				_dh_lowest.apply_stat_change("hp", _dh_heal)
@@ -327,7 +327,7 @@ func _react_to_incoming_attack(ctx: AbilityContext) -> void:
 			log_lines.append(Tr.t("  → [Рождённый для битвы] %s: +10 урона за атаку по нему (2 хода).") % target.unit_name)
 		elif _tstance == "kirin_lightning_dodge":
 			# +3 уклонения за каждую единицу разницы в инициативе с атакующим
-			var _kdiff = absi(target.initiative - attacker.initiative)
+			var _kdiff := absi(target.initiative - attacker.initiative)
 			var _kev = 3 * _kdiff
 			if _kev > 0:
 				target.apply_stat_change("evasion", _kev)
@@ -335,7 +335,7 @@ func _react_to_incoming_attack(ctx: AbilityContext) -> void:
 				log_lines.append(Tr.t("  → [Быстрый как молния] %s: +%d уклонения за разницу инициатив (%d).") % [target.unit_name, _kev, _kdiff])
 		elif _tstance == "hoplite_shield_wall":
 			# Поднять щиты: 0.6 ответного урона атакующему
-			var _hs_dmg = int(target.damage * 0.6)
+			var _hs_dmg := int(target.damage * 0.6)
 			if _hs_dmg > 0 and attacker.current_hp > 0:
 				var _hs_hp_before = attacker.current_hp
 				attacker.take_damage(_hs_dmg)
@@ -357,7 +357,7 @@ func _react_to_incoming_attack(ctx: AbilityContext) -> void:
 			if _tb_e.stat == "thorn_bush_mark":
 				var _tb_owner = _tb_e.owner
 				if _tb_owner and _tb_owner.current_hp > 0 and attacker.current_hp > 0:
-					var _tb_dmg = int(_tb_owner.damage * 0.3)
+					var _tb_dmg := int(_tb_owner.damage * 0.3)
 					if _tb_dmg > 0:
 						var _tb_hp_b = attacker.current_hp
 						attacker.take_damage(_tb_dmg)
@@ -372,7 +372,7 @@ func _roll_ability_damage(ctx: AbilityContext) -> void:
 	var target: Combatant = ctx.target
 	var log_lines: Array[String] = ctx.log_lines
 	# ═══ Замок — Стражник: бонус против убийц союзников ═══
-	var _gkb_applied = false
+	var _gkb_applied := false
 	if attacker.special_effect_type == "guardsman_killer_bonus" and target.has_killed_enemy:
 		attacker.accuracy_modifier += 30
 		attacker.crit_modifier += 0.15
@@ -449,7 +449,7 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 	if attacker.special_effect_type == "leshy_damage_per_debuff":
 		var _lsh_debuffs = _state.count_debuffs_on_unit(target)
 		if _lsh_debuffs > 0:
-			var _lsh_bonus = int(ctx.raw_damage * 0.1 * _lsh_debuffs)
+			var _lsh_bonus := int(ctx.raw_damage * 0.1 * _lsh_debuffs)
 			if _lsh_bonus > 0:
 				ctx.final_damage += _lsh_bonus
 				log_lines.append(Tr.t("  → [Леший] +%d урона за %d дебафф(ов) на цели.") % [_lsh_bonus, _lsh_debuffs])
@@ -465,15 +465,15 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 	if attacker.special_effect_type == "hellhound_missing_hp_damage":
 		var _hh_missing_pct = float(target.max_hp - target.current_hp) / float(maxi(1, target.max_hp)) * 100.0
 		if _hh_missing_pct > 0:
-			var _hh_bonus = int(ctx.final_damage * _hh_missing_pct / 100.0)
+			var _hh_bonus := int(ctx.final_damage * _hh_missing_pct / 100.0)
 			if _hh_bonus > 0:
 				ctx.final_damage += _hh_bonus
 				log_lines.append(Tr.t("  → [Гончая] +%d урона за %d%% недостающего HP цели.") % [_hh_bonus, int(_hh_missing_pct)])
 	# Кошмар: пассивка — +1% урона за каждое величие, которого не хватает противнику до 100
 	if attacker.special_effect_type == "nightmare_majesty_damage":
-		var _nm_missing = maxi(0, 100 - target.current_majesty)
+		var _nm_missing := maxi(0, 100 - target.current_majesty)
 		if _nm_missing > 0:
-			var _nm_bonus = int(ctx.final_damage * _nm_missing / 100.0)
+			var _nm_bonus := int(ctx.final_damage * _nm_missing / 100.0)
 			if _nm_bonus > 0:
 				ctx.final_damage += _nm_bonus
 				log_lines.append(Tr.t("  → [Кошмар] +%d урона за %d недостающего величия.") % [_nm_bonus, _nm_missing])
@@ -492,9 +492,9 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 
 	# ═══ Кирин: пассивка — +5% урона за каждую единицу разницы инициатив с целью ═══
 	if attacker.special_effect_type == "kirin_initiative_damage":
-		var _kidiff = absi(attacker.initiative - target.initiative)
+		var _kidiff := absi(attacker.initiative - target.initiative)
 		if _kidiff > 0:
-			var _kibonus = int(ctx.raw_damage * 0.05 * _kidiff)
+			var _kibonus := int(ctx.raw_damage * 0.05 * _kidiff)
 			ctx.final_damage += _kibonus
 			log_lines.append(Tr.t("  → [Кирин] +%d урона за разницу инициатив (%d).") % [_kibonus, _kidiff])
 
@@ -503,7 +503,7 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 
 	# ═══ Пушка: урон по цепочке целей — 150% первой цели, 120% второй, 90% третьей и далее ═══
 	if attacker.special_effect_type == "cannon_position_damage":
-		var _cannon_mult = maxf(0.3, 1.5 - 0.3 * ctx.target_idx)
+		var _cannon_mult := maxf(0.3, 1.5 - 0.3 * ctx.target_idx)
 		ctx.final_damage = int(ctx.final_damage * _cannon_mult)
 		log_lines.append(Tr.t("  → [Пушка] Цель %d по цепочке: урон %d%% (%d).") % [ctx.target_idx + 1, int(_cannon_mult * 100), ctx.final_damage])
 
@@ -516,7 +516,7 @@ func _deal_hit_damage(ctx: AbilityContext) -> void:
 	var ability: AbilityResource = ctx.ability
 	var target: Combatant = ctx.target
 	var log_lines: Array[String] = ctx.log_lines
-	var _is_invuln = false
+	var _is_invuln := false
 	for _inv in target.active_effects:
 		if _inv.stat == "invulnerable":
 			_is_invuln = true
@@ -560,7 +560,7 @@ func _on_target_wounded(ctx: AbilityContext) -> void:
 			log_lines.append("  → " + hit_note)
 		# ═══ Кикимора: «Неоценённая красота» — при получении урона всем противникам 0.2 урона ═══
 		if target.active_stance != null and target.active_stance.stance_effect_type == "kikimora_beauty" and target.current_hp > 0:
-			var _kk_dmg = int(target.damage * 0.2)
+			var _kk_dmg := int(target.damage * 0.2)
 			if _kk_dmg > 0:
 				var _kk_foes = _state.heroes_team if target.is_enemy else _state.enemies_team
 				for _kk_foe in _kk_foes:
@@ -574,7 +574,7 @@ func _on_target_wounded(ctx: AbilityContext) -> void:
 			if _lb_ally == null or _lb_ally.current_hp <= 0 or _lb_ally == target:
 				continue
 			if _lb_ally.active_stance != null and _lb_ally.active_stance.stance_effect_type == "libra_balance":
-				var _lb_reflect = int(ctx.final_damage / 4.0)
+				var _lb_reflect := int(ctx.final_damage / 4.0)
 				if _lb_reflect > 0:
 					var _lb_foe_team = _state.heroes_team if _lb_ally.is_enemy else _state.enemies_team
 					for _lb_foe in _lb_foe_team:
@@ -605,7 +605,7 @@ func _on_target_wounded(ctx: AbilityContext) -> void:
 		# ═══ Лавовый кабан: пассивка — при попадании атакующий получает урон (% от урона кабана) ═══
 		if target.special_effect_type == "lava_boar_thorns" and attacker.current_hp > 0:
 			var _th_pct = _passives.lava_boar_thorns_percent(target)
-			var _th_dmg = int(target.damage * _th_pct / 100.0)
+			var _th_dmg := int(target.damage * _th_pct / 100.0)
 			if _th_dmg > 0:
 				var _th_hp_before = attacker.current_hp
 				attacker.take_damage(_th_dmg)
@@ -626,7 +626,7 @@ func _on_target_low_hp(ctx: AbilityContext) -> void:
 	# Матрос с бомбой: при HP <20% — толкает вперёд на 2 (однократно)
 	if target.special_effect_type == "sailor_bomber_low_hp" and target.current_hp > 0:
 		if float(target.current_hp) / float(target.max_hp) < 0.20:
-			var already_triggered = false
+			var already_triggered := false
 			for eff in target.active_effects:
 				if eff.effect_id == "sailor_bomber_low_hp_triggered":
 					already_triggered = true
@@ -640,7 +640,7 @@ func _on_target_low_hp(ctx: AbilityContext) -> void:
 	# ═══ Они: «Ярость Они» — при HP <50% активируется ярость (+5 инициативы, +15 урона) ═══
 	if target.special_effect_type == "oni_rage" and target.current_hp > 0:
 		if float(target.current_hp) / float(target.max_hp) < 0.50:
-			var _oni_rage_on = false
+			var _oni_rage_on := false
 			for _eff in target.active_effects:
 				if _eff.effect_id == "oni_rage_active":
 					_oni_rage_on = true
@@ -666,7 +666,7 @@ func _log_hit_result(ctx: AbilityContext) -> void:
 	var log_lines: Array[String] = ctx.log_lines
 	if ctx.final_damage > 0:
 		var crit_text = Tr.t(" (крит!)") if ctx.is_crit else ""
-		var armor_note = ""
+		var armor_note := ""
 		if ability.damage_type == "Physical" and ctx.final_damage < ctx.raw_damage:
 			armor_note = Tr.t(" (броня %d%%)") % target.armor
 		log_lines.append(Tr.t("  → %s получает %d урона%s%s. HP: %d → %d") % [
@@ -674,7 +674,7 @@ func _log_hit_result(ctx: AbilityContext) -> void:
 		])
 		# ═══ Сфинкс: «Загадка» — меченый атакующий, ранивший сфинкса ═══
 		if target.special_effect_type == "sphinx_debuff_immune":
-			var _riddle_on_attacker = false
+			var _riddle_on_attacker := false
 			for _eff in attacker.active_effects:
 				if _eff.effect_id == "sphinx_riddle":
 					_riddle_on_attacker = true
@@ -739,7 +739,7 @@ func _after_target_hit(ctx: AbilityContext) -> void:
 	for effect in ability.effect_types:
 		if effect == "self_damage_dealt_percent" and ctx.total_damage_dealt > 0:
 			var pct = ability.effect_values.get("self_damage_dealt_percent", 0)
-			var self_dmg = int(ctx.total_damage_dealt * pct / 100.0)
+			var self_dmg := int(ctx.total_damage_dealt * pct / 100.0)
 			if self_dmg > 0:
 				attacker.take_damage(self_dmg)
 				log_lines.append(Tr.t("  → %s получает %d ответного урона (%d%% от нанесённого).") % [attacker.unit_name, self_dmg, pct])
@@ -783,7 +783,7 @@ func _counter_damage_reactions(ctx: AbilityContext) -> void:
 	# ════ Реакции новых механик на полученный целью урон ════
 	# Шива «Карма»: 50% урона обратно атакующему + копирование своих дебаффов на него
 	if ctx.final_damage > 0 and target.active_stance != null and target.active_stance.stance_effect_type == "shiva_karma" and target.current_hp > 0:
-		var _km_amt = int(ctx.final_damage * 0.5)
+		var _km_amt := int(ctx.final_damage * 0.5)
 		if _km_amt > 0 and attacker.current_hp > 0:
 			var _km_hp_b = attacker.current_hp
 			attacker.take_damage(_km_amt)
@@ -834,7 +834,7 @@ func _counter_damage_reactions(ctx: AbilityContext) -> void:
 			if _vd_e.effect_id == "voodoo_marked":
 				var _vlink = _vd_e.linked
 				if _vlink != null and _vlink.current_hp > 0 and _vlink != attacker:
-					var _vd_dmg = int(ctx.final_damage * 0.5)
+					var _vd_dmg := int(ctx.final_damage * 0.5)
 					if _vd_dmg > 0:
 						var _vd_hp_b = _vlink.current_hp
 						_vlink.take_damage(_vd_dmg)
@@ -844,8 +844,8 @@ func _counter_damage_reactions(ctx: AbilityContext) -> void:
 	if ctx.final_damage > 0 and attacker.current_hp > 0:
 		for _rt_e in target.active_effects:
 			if _rt_e.effect_id == "root_thorns":
-				var _rt_pct = int(_rt_e.value)
-				var _rt_dmg = int(ctx.final_damage * _rt_pct / 100.0)
+				var _rt_pct := int(_rt_e.value)
+				var _rt_dmg := int(ctx.final_damage * _rt_pct / 100.0)
 				if _rt_dmg > 0:
 					var _rt_hp_b = attacker.current_hp
 					attacker.take_damage(_rt_dmg)
@@ -869,7 +869,7 @@ func _attacker_hit_reactions(ctx: AbilityContext) -> void:
 	var log_lines: Array[String] = ctx.log_lines
 	# Один «Стая воронов»: атаковавший меченую позицию получает +15 точности (1 ход)
 	if ctx.final_damage > 0 and attacker.current_hp > 0:
-		var _rv_marked = false
+		var _rv_marked := false
 		for _rv_e in target.active_effects:
 			if _rv_e.effect_id == "raven_marked":
 				_rv_marked = true
@@ -898,13 +898,13 @@ func _attacker_hit_reactions(ctx: AbilityContext) -> void:
 				log_lines.append(Tr.t("  → [Тролль] ") + attacker.stun_resisted_text())
 		# Дану «Растительный яд»: союзник с баффом яда накладывает DoT 20% от урона ДАНУ на 4 хода при атаке
 	if ctx.final_damage > 0 and target.current_hp > 0 and attacker.mech.plant_poison_source_damage > 0:
-		var _pp_has = false
+		var _pp_has := false
 		for _pp_e in attacker.active_effects:
 			if _pp_e.effect_id == "plant_poison_buff":
 				_pp_has = true
 				break
 		if _pp_has:
-			var _pp_dot = int(attacker.mech.plant_poison_source_damage * 0.2)
+			var _pp_dot := int(attacker.mech.plant_poison_source_damage * 0.2)
 			if _pp_dot > 0:
 				_effects.add_debuff(target, BattleEffect.make("periodic_damage", _pp_dot, 4, "", &"danu.duna_ab3"))
 				log_lines.append(Tr.t("  → [Растительный яд] %s получает периодический урон (%d) на 4 хода.") % [target.unit_name, _pp_dot])
@@ -962,7 +962,7 @@ func _strike_back_reactions(ctx: AbilityContext) -> void:
 				return
 	# ═══ Птица: при смерти от атаки наносит 0,8 урона убийце ═══
 	if ctx.final_damage > 0 and target.current_hp <= 0 and target.special_effect_type == "bird_death_damage" and attacker.current_hp > 0:
-		var _bd_dmg = int(target.damage * 0.8)
+		var _bd_dmg := int(target.damage * 0.8)
 		var _bd_hp_b = attacker.current_hp
 		attacker.take_damage(_bd_dmg)
 		log_lines.append(Tr.t("  → [Птица] %s наносит %d урона %s перед смертью. HP: %d → %d") % [target.unit_name, _bd_dmg, attacker.unit_name, _bd_hp_b, attacker.current_hp])
@@ -1006,7 +1006,7 @@ func _attacker_on_hit_passives(ctx: AbilityContext) -> void:
 
 	# Молния Зевса: критические атаки наносят периодический урон (30% урона, 3 хода)
 	if ctx.is_crit and ctx.final_damage > 0 and attacker.has_item_effect("zeus_lightning_crit_dot") and target.current_hp > 0:
-		var _zl_dot = int(attacker.damage * 0.3)
+		var _zl_dot := int(attacker.damage * 0.3)
 		if _zl_dot > 0:
 			var _zl_duration = compute_effect_duration(attacker, target, 3, true)
 			_effects.add_debuff(target, BattleEffect.make("periodic_damage", _zl_dot, _zl_duration, "", &"item.zeus_lightning"))
@@ -1029,7 +1029,7 @@ func _attacker_on_hit_passives(ctx: AbilityContext) -> void:
 	# Сокрушающий землю: критические удары наносят 50% урона соседним целям
 	if ctx.is_crit and ctx.final_damage > 0 and attacker.has_item_effect("earth_crusher_crit_splash") and target.current_hp > 0:
 		var _ec_team = _state.enemies_team if target.is_enemy else _state.heroes_team
-		var _ec_splash = int(ctx.final_damage * 0.5)
+		var _ec_splash := int(ctx.final_damage * 0.5)
 		if _ec_splash > 0:
 			for _ec_pos in [target.position_index - 1, target.position_index + 1]:
 				for _ec_u in _ec_team:
@@ -1051,7 +1051,7 @@ func _attacker_on_hit_passives(ctx: AbilityContext) -> void:
 		var _sw_team = _state.enemies_team if attacker.is_enemy else _state.heroes_team
 		for _sw_u in _sw_team:
 			if _sw_u and _sw_u.current_hp > 0 and _sw_u.has_item_effect("samsara_wheel_crit_heal"):
-				var _sw_heal = int(ctx.final_damage * 0.05)
+				var _sw_heal := int(ctx.final_damage * 0.05)
 				if _sw_heal > 0:
 					attacker.apply_stat_change("hp", _sw_heal)
 					log_lines.append(Tr.t("  → [Колесо сансары] %s восстанавливает %d HP от критического урона.") % [attacker.unit_name, _sw_heal])
@@ -1086,7 +1086,7 @@ func _crit_and_location_effects(ctx: AbilityContext) -> void:
 				log_lines.append(Tr.t("  → [Сару] %s получает +7%% уклонения за крит (1 ход).") % _sr_u.unit_name)
 	# Коатль: пассивка — при крите восстанавливает 5% HP
 	if ctx.is_crit and attacker.special_effect_type == "coatl_crit_heal":
-		var _ct_heal = int(attacker.max_hp * 0.05)
+		var _ct_heal := int(attacker.max_hp * 0.05)
 		if _ct_heal > 0:
 			attacker.apply_stat_change("hp", _ct_heal)
 			log_lines.append(Tr.t("  → [Коатль] %s восстанавливает %d HP за крит.") % [attacker.unit_name, _ct_heal])
@@ -1104,7 +1104,7 @@ func _crit_and_location_effects(ctx: AbilityContext) -> void:
 			for behind_unit in replay_team:
 				if behind_unit and behind_unit.current_hp > 0 and behind_unit.position_index == behind_pos:
 					# 15% от урона Локи — периодический урон на юнит позади жертвы крита
-					var pdmg = int(attacker.damage * 0.15)
+					var pdmg := int(attacker.damage * 0.15)
 					if pdmg > 0:
 						_effects.add_debuff(behind_unit, BattleEffect.make("periodic_damage", pdmg, 2, "", &"loki.replay"))
 						log_lines.append(Tr.t("  → [Переиграть/Крит] %s (за %s) получает периодический урон (%d) на 2 хода.") % [behind_unit.unit_name, target.unit_name, pdmg])
@@ -1342,7 +1342,7 @@ func compute_effect_duration(attacker: Combatant, target: Combatant, base_durati
 			var _samdi_hat_team = _state.enemies_team if target.is_enemy else _state.heroes_team
 			for _samdi_u in _samdi_hat_team:
 				if _samdi_u and _samdi_u.current_hp > 0 and _samdi_u.is_enemy != target.is_enemy and _samdi_u.has_item_effect("samdi_hat_debuff_punish"):
-					var _sh_dmg = int(_samdi_u.damage * 0.15)
+					var _sh_dmg := int(_samdi_u.damage * 0.15)
 					if _sh_dmg > 0:
 						var _sh_hp_before = target.current_hp
 						target.take_damage(_sh_dmg)
@@ -1350,7 +1350,7 @@ func compute_effect_duration(attacker: Combatant, target: Combatant, base_durati
 					break
 			# ═══ Цветок кикиморы: владелец восстанавливает 3% HP каждый раз, получая дебафф ═══
 			if target.current_hp > 0 and target.has_item_effect("kikimora_flower_heal_on_debuff"):
-				var _kf_heal = int(target.max_hp * 0.03)
+				var _kf_heal := int(target.max_hp * 0.03)
 				if _kf_heal > 0:
 					var _kf_hp_before = target.current_hp
 					target.apply_stat_change("hp", _kf_heal)

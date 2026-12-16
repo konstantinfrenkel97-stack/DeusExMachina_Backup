@@ -6,8 +6,8 @@ class_name ScarabLogic
 ## • иначе, если союзников (любых) 2+ — 70% «На удачу», иначе «Зарыться в песок».
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
-	var living_allies = 0
-	var non_scarab_allies = 0
+	var living_allies := 0
+	var non_scarab_allies := 0
 	for a in allies:
 		if a and a.current_hp > 0 and a != monster:
 			living_allies += 1

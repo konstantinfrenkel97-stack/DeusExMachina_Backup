@@ -84,7 +84,7 @@ func check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 		if pegasus and pegasus.current_hp > 0 and pegasus != buffed_unit and pegasus.special_effect_type == "pegasus_ally_buff":
 			pegasus.apply_stat_change("damage", 5)
 			pegasus.active_effects.append(BattleEffect.make("damage", 5, -1, "pegasus_ally_buff_stack", &"passive.pegasus"))
-			var _pg_line = Tr.t("  → [Пегас] %s: +5 атаки (союзник получил бафф).") % pegasus.unit_name
+			var _pg_line := Tr.t("  → [Пегас] %s: +5 атаки (союзник получил бафф).") % pegasus.unit_name
 			if log_lines != null:
 				log_lines.append(_pg_line)
 			else:
@@ -202,7 +202,7 @@ func _shift_unit(attacker: Combatant, target: Combatant, effect: String, steps, 
 
 func _fx_periodic_damage(attacker: Combatant, target: Combatant, _effect: String, ability: AbilityResource, val, duration, _is_crit: bool) -> String:
 	var pd_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
-	var pd_val = int(round(val * (1.0 + attacker.get_periodic_damage_bonus_percent() / 100.0)))
+	var pd_val := int(round(val * (1.0 + attacker.get_periodic_damage_bonus_percent() / 100.0)))
 	var dot_effect = BattleEffect.make("periodic_damage", pd_val, pd_duration).with_source(ability.id)
 	target.active_effects.append(dot_effect)
 	# Мучитель: пассивка — при наложении DoT союзником даёт регенерацию всем Мучителям в команде
@@ -234,17 +234,17 @@ func _fx_crit_stun(attacker: Combatant, target: Combatant, _effect: String, abil
 	return Tr.t("%s оглушён критическим ударом на %d ход(ов).") % [target.unit_name, cs_duration]
 
 func _fx_self_damage_hp_percent(_attacker: Combatant, target: Combatant, _effect: String, _ability: AbilityResource, val, _duration, _is_crit: bool) -> String:
-	var self_dmg = int(target.max_hp * val / 100.0)
+	var self_dmg := int(target.max_hp * val / 100.0)
 	target.take_damage(self_dmg)
 	return Tr.t("%s получает %d урона (%d%% от макс. HP).") % [target.unit_name, self_dmg, val]
 
 func _fx_self_heal_percent(_attacker: Combatant, target: Combatant, _effect: String, _ability: AbilityResource, val, _duration, _is_crit: bool) -> String:
-	var heal_amount = int(target.max_hp * (val / 100.0))
+	var heal_amount := int(target.max_hp * (val / 100.0))
 	target.apply_stat_change("hp", heal_amount)
 	return Tr.t("%s восстанавливает %d HP.") % [target.unit_name, heal_amount]
 
 func _fx_target_heal_percent(_attacker: Combatant, target: Combatant, _effect: String, _ability: AbilityResource, val, _duration, _is_crit: bool) -> String:
-	var heal_amount = int(target.max_hp * (val / 100.0))
+	var heal_amount := int(target.max_hp * (val / 100.0))
 	var _hp_before = target.current_hp
 	target.apply_stat_change("hp", heal_amount)
 	return Tr.t("%s восстанавливает %d HP (%d → %d).") % [target.unit_name, heal_amount, _hp_before, target.current_hp]
@@ -354,7 +354,7 @@ func _fx_target_extend_location_effect(_attacker: Combatant, target: Combatant, 
 func _fx_medusa_curse_initiative(_attacker: Combatant, target: Combatant, _effect: String, ability: AbilityResource, val, duration, _is_crit: bool) -> String:
 	target.apply_stat_change("initiative", -val)
 	target.active_effects.append(BattleEffect.make("initiative", -val, duration).with_id("medusa_curse_initiative").with_source(ability.id))
-	var curse_note = Tr.t("%s: -%d к инициативе на %d ход(ов).") % [target.unit_name, val, duration]
+	var curse_note := Tr.t("%s: -%d к инициативе на %d ход(ов).") % [target.unit_name, val, duration]
 	# Накопление: если суммарный дебафф инициативы <= -5 → стан
 	var total_init_debuff = 0
 	for e in target.active_effects:
@@ -377,7 +377,7 @@ func _fx_stat_change(_attacker: Combatant, target: Combatant, effect: String, ab
 		# Кукла вуду: перенести дебафф на связанного (юнита позади) меченой цели
 
 		# ═══ Локация: Сад — при дебаффе на союзника +15 чистого урона ═══
-		var garden_note = ""
+		var garden_note := ""
 		if CombatManager.selected_location_id == Locations.GARDEN and not target.is_enemy and target.current_hp > 0:
 			var hp_before_g = target.current_hp
 			target.take_damage(15)
@@ -422,12 +422,12 @@ func extract_stat_name(effect: String) -> String:
 
 
 func dispel_effects(target: Combatant, type: String):
-	var i = 0
+	var i := 0
 	while i < target.active_effects.size():
 		var effect = target.active_effects[i]
 		var stat_name = effect.stat
 		var effect_value = effect.value
-		var should_remove = false
+		var should_remove := false
 
 		var effect_id = effect.effect_id
 		if effect.dispellable == false:
@@ -463,7 +463,7 @@ func dispel_effects(target: Combatant, type: String):
 ## Снимает с юнита все дебаффы указанного стата (например, "accuracy").
 ## Используется эффектом dispel_accuracy_debuffs (способность «Мотивация» Капитана).
 func dispel_stat_debuffs(target: Combatant, stat_name: String):
-	var i = 0
+	var i := 0
 	while i < target.active_effects.size():
 		var effect = target.active_effects[i]
 		var e_stat = effect.stat
@@ -477,8 +477,8 @@ func dispel_stat_debuffs(target: Combatant, stat_name: String):
 
 ## Краб-коллектор: перенос всех баффов с source на dest (без изменения длительности).
 func steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
-	var i = 0
-	var stolen = 0
+	var i := 0
+	var stolen := 0
 	while i < source.active_effects.size():
 		var e = source.active_effects[i]
 		var e_stat = e.stat
@@ -565,7 +565,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 			if _nu_u != null and _nu_u.current_hp > 0 and _nu_u != target and _nu_u.active_stance != null and _nu_u.active_stance.stance_effect_type == "naga_universe":
 				target.apply_stat_change("crit", 7)
 				target.active_effects.append(BattleEffect.make("crit", 7, 1, "naga_universe", &"naga_monk.universe"))
-				var _nu_heal = int(target.max_hp * 0.07)
+				var _nu_heal := int(target.max_hp * 0.07)
 				if _nu_heal > 0:
 					target.apply_stat_change("hp", _nu_heal)
 				break
@@ -586,7 +586,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 		if block_buff_for_hopeless_stance(target):
 			return
 		# Дева: +100% к изначальному баффу за каждую живую Деву в команде цели (линейно)
-		var virgo_count = 0
+		var virgo_count := 0
 		for u in team:
 			if u and u.current_hp > 0 and u.special_effect_type == "virgo_buff_amplify":
 				virgo_count += 1

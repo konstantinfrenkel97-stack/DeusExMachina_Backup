@@ -41,7 +41,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return {}
 
 static func _count_debuffs(unit: Combatant) -> int:
-	var debuff_sources = {}
+	var debuff_sources := {}
 	for eff in unit.active_effects:
 		var val = eff.value
 		if val < 0:

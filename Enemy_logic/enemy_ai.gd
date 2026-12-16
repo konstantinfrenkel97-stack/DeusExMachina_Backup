@@ -113,7 +113,7 @@ static func has_effect(unit: Combatant, effect_id: String) -> bool:
 
 ## Число баффов на юните (положительное значение, кроме стана, периодического урона и регенерации).
 static func count_buffs(unit: Combatant) -> int:
-	var cnt = 0
+	var cnt := 0
 	for eff in unit.active_effects:
 		var stat_name = eff.stat
 		var effect_value = eff.value

@@ -15,7 +15,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	if usable.is_empty():
 		return {}
 	# Проверяем, есть ли уже активная марка «Колючий куст» на союзниках
-	var bush_active = false
+	var bush_active := false
 	for ally in allies:
 		if ally and ally.current_hp > 0:
 			for e in ally.active_effects:

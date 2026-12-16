@@ -6,7 +6,7 @@ class_name NagaWarriorLogic
 const JUNGLE_DANCE_ID := &"naga_warrior.jungle_dance"  # «Танец джунглей»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var has_acc_buff = false
+	var has_acc_buff := false
 	for eff in monster.active_effects:
 		if eff.stat == "accuracy" and eff.value > 0:
 			has_acc_buff = true

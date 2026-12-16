@@ -18,7 +18,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# (сама марка хранится в BattleMarks и недоступна отсюда напрямую, поэтому
 	# используем тот же приём, что и у Феи шипов: метка узнаётся по effect_id
 	# на цели, на которую был применён эффект марки).
-	var mark_active = false
+	var mark_active := false
 	for h in heroes:
 		if h == null or h.current_hp <= 0:
 			continue

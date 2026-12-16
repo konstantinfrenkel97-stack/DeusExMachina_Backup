@@ -199,7 +199,7 @@ func on_ultimate_clicked():
 	if not _state.waiting_for_player or not _state.is_player_hero(_state.active_unit):
 		return
 	# ═══ Мрачная сделка: блокировка ультимативной способности ═══
-	var _ub_blocked = false
+	var _ub_blocked := false
 	for _ub_e in _state.active_unit.active_effects:
 		if _ub_e.effect_id == "ultimate_blocked":
 			_ub_blocked = true
@@ -246,7 +246,7 @@ func _ultimate_requires_manual_target(ability: AbilityResource) -> bool:
 func can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool:
 	if target == null or target.current_hp <= 0:
 		return false
-	var can_target = false
+	var can_target := false
 	if spell.target_type == "Any":
 		# «Ром» и аналогичные — можно на любого живого юнита
 		can_target = true

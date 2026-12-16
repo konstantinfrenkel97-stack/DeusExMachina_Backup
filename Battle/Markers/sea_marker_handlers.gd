@@ -63,8 +63,8 @@ func _orochi_snake_king(ctx: AbilityContext) -> void:
 func _nanau_consume(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _had_dot = false
-	var _ci = 0
+	var _had_dot := false
+	var _ci := 0
 	while _ci < ctx.target.active_effects.size():
 		if ctx.target.active_effects[_ci].stat == "periodic_damage":
 			ctx.target.active_effects.remove_at(_ci)
@@ -72,7 +72,7 @@ func _nanau_consume(ctx: AbilityContext) -> void:
 		else:
 			_ci += 1
 	if _had_dot:
-		var _dev_heal = int(ctx.attacker.max_hp * 0.30)
+		var _dev_heal := int(ctx.attacker.max_hp * 0.30)
 		var _dev_hp_b = ctx.attacker.current_hp
 		ctx.attacker.apply_stat_change("hp", _dev_heal)
 		ctx.log_lines.append(Tr.t("  → [Поглотить] Периодический урон с %s снят. %s восстанавливает %d HP (%d → %d).") % [ctx.target.unit_name, ctx.attacker.unit_name, _dev_heal, _dev_hp_b, ctx.attacker.current_hp])
@@ -89,7 +89,7 @@ func _seawitch_whirlpool(ctx: AbilityContext) -> void:
 func _seawitch_curse(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	var _curs_dmg = int(ctx.attacker.damage * 0.3)
+	var _curs_dmg := int(ctx.attacker.damage * 0.3)
 	if _curs_dmg > 0:
 		_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _curs_dmg, 5, "", &"sea_witch.abyssal_curse"))
 		ctx.log_lines.append(Tr.t("  → [Глубоководное проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _curs_dmg])
@@ -190,14 +190,14 @@ func _kraken_ocean_fury(ctx: AbilityContext) -> void:
 func _dmg_siren_to_the_bottom(ctx: AbilityContext) -> void:
 	var debuff_count = _state.count_debuffs_on_unit(ctx.target)
 	if debuff_count > 0:
-		var bonus = int(ctx.attacker.damage * 0.5 * debuff_count)
+		var bonus := int(ctx.attacker.damage * 0.5 * debuff_count)
 		ctx.final_damage += bonus
 		ctx.log_lines.append(Tr.t("  → [На дно] +%d бонусного урона за %d дебафф(ов).") % [bonus, debuff_count])
 
 func _dmg_kirin_heaven_descent(ctx: AbilityContext) -> void:
 	var _hd_buffs = _state.count_buffs_on_unit(ctx.target)
 	if _hd_buffs > 0:
-		var _hd_bonus = int(ctx.raw_damage * 0.10 * _hd_buffs)
+		var _hd_bonus := int(ctx.raw_damage * 0.10 * _hd_buffs)
 		ctx.final_damage += _hd_bonus
 		ctx.log_lines.append(Tr.t("  → [Нисхождение с небес] +%d урона за %d бафф(ов) цели.") % [_hd_bonus, _hd_buffs])
 

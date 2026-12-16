@@ -15,7 +15,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		return {}
 
 	# Проверяем активна ли регенерация от "Тролли не умирают"
-	var regen_active = false
+	var regen_active := false
 	for e in monster.active_effects:
 		if e.source_id == &"troll.trolli_ne_umirayut":
 			regen_active = true

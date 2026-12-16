@@ -34,7 +34,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if pun_ab != null and pun_target != null:
 		return {"ability": pun_ab, "target": pun_target}
 	# Иначе 70% гильотина / 30% «Оставь надежду»
-	var roll = randf()
+	var roll := randf()
 	if roll < 0.70 and guil_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, guil_ab):

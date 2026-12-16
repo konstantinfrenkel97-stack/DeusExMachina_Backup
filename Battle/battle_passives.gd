@@ -41,7 +41,7 @@ func apply_kappa_auras():
 	# Сначала сбрасываем все ауры Каппы (они пересчитываются каждый раз)
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit == null: continue
-		var i = 0
+		var i := 0
 		while i < unit.active_effects.size():
 			var eid = unit.active_effects[i].effect_id
 			if eid == "kappa_warrior_aura" or eid == "kappa_shaman_aura":
@@ -61,7 +61,7 @@ func apply_kappa_auras():
 				"kappa_warrior":
 					var behind = _state.get_unit_at_position(team, unit.position_index + 1)
 					if behind:
-						var aura_val = 10
+						var aura_val := 10
 						behind.apply_stat_change("armor", aura_val)
 						behind.active_effects.append(BattleEffect.make("armor", aura_val, -1, "kappa_warrior_aura"))
 				"kappa_shaman":
@@ -75,7 +75,7 @@ func apply_siren_evasion_auras():
 	# Сначала снимаем старые ауры Сирены
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit == null: continue
-		var i = 0
+		var i := 0
 		while i < unit.active_effects.size():
 			var eid = unit.active_effects[i].effect_id
 			if eid == "siren_ally_evasion":
@@ -92,7 +92,7 @@ func apply_siren_evasion_auras():
 				continue
 			if unit.special_effect_type == "siren_ally_evasion":
 				# Считаем количество живых союзников (включая саму Сирену)
-				var alive_count = 0
+				var alive_count := 0
 				for ally in team:
 					if ally and ally.current_hp > 0:
 						alive_count += 1
@@ -106,7 +106,7 @@ func apply_mentor_accuracy_auras():
 	# Сначала снимаем старые ауры Наставника
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit == null: continue
-		var i = 0
+		var i := 0
 		while i < unit.active_effects.size():
 			var eid = unit.active_effects[i].effect_id
 			if eid == "mentor_accuracy_aura":
@@ -139,7 +139,7 @@ func trigger_centaur_suppressive_fire(active_unit: Combatant):
 		if _sf_type == "centaur_suppressive_fire" or _sf_type == "cerberus_watchdog":
 			var _sf_is_dog: bool = _sf_type == "cerberus_watchdog"
 			var _sf_name: String = Tr.t("Сторожевой пес") if _sf_is_dog else Tr.t("Подавляющий обстрел")
-			var _sf_dmg = int(foe.damage * (0.5 if _sf_is_dog else 0.6))
+			var _sf_dmg := int(foe.damage * (0.5 if _sf_is_dog else 0.6))
 			if _sf_dmg > 0:
 				var _sf_hp_before = active_unit.current_hp
 				active_unit.take_damage(_sf_dmg)
@@ -163,7 +163,7 @@ func trigger_oboroten_ambush(active_unit: Combatant):
 		if foe == null or foe.current_hp <= 0 or foe.active_stance == null:
 			continue
 		if foe.active_stance.stance_effect_type == "oboroten_ambush":
-			var _oa_dmg = int(foe.damage * 1.5)
+			var _oa_dmg := int(foe.damage * 1.5)
 			if _oa_dmg > 0:
 				var _oa_hp_before = active_unit.current_hp
 				active_unit.take_damage(_oa_dmg)
@@ -201,7 +201,7 @@ func apply_novice_transformation(target_type: String = "novice_transformation"):
 			var res = load(form_path) as CharacterResource
 			if res == null:
 				continue
-			var new_unit = Combatant.new(res)
+			var new_unit := Combatant.new(res)
 			new_unit.is_enemy = unit.is_enemy
 			new_unit.position_index = pos
 			# +20% HP / урон / точность
@@ -234,7 +234,7 @@ func apply_oboroten_round3_power():
 				continue
 			if unit.special_effect_type != "oboroten_round3_power":
 				continue
-			var _already = false
+			var _already := false
 			for e in unit.active_effects:
 				if e.effect_id == "oboroten_round3_power":
 					_already = true
@@ -267,7 +267,7 @@ func summon_boulder(summoner: Combatant, log_lines: Array):
 	if res == null:
 		log_lines.append(Tr.t("  → Ошибка загрузки ресурса Валуна!"))
 		return
-	var boulder = Combatant.new(res)
+	var boulder := Combatant.new(res)
 	boulder.is_enemy = summoner.is_enemy
 	boulder.position_index = empty_pos
 	team[empty_pos] = boulder
@@ -297,7 +297,7 @@ func summon_beautiful_stone_boulder() -> void:
 		return
 	res = res.duplicate()
 	res.unit_name = "Булыжник"  # исходный текст; переводится при показе
-	var boulder = Combatant.new(res)
+	var boulder := Combatant.new(res)
 	boulder.is_enemy = false
 	boulder.position_index = empty_pos
 	_state.heroes_team[empty_pos] = boulder
@@ -390,8 +390,8 @@ func trigger_indigo_hunt_stance(attacker: Combatant):
 ## Индиго: снимает все стаки «Взять след» (эффекты с источником indigo.take_trail),
 ## reversing stat changes.
 func remove_indigo_trail_buffs(unit: Combatant, log_lines: Array):
-	var removed_count = 0
-	var i = 0
+	var removed_count := 0
+	var i := 0
 	while i < unit.active_effects.size():
 		var eff = unit.active_effects[i]
 		var src = eff.source_id
@@ -553,13 +553,13 @@ func trigger_loki_ragnarok(attacker: Combatant):
 
 ## Бессмертный: «Мой бой не окончен» — восстановить щит смерти (если утрачен), иначе 20 периодического урона на 2 хода.
 func trigger_immortal_my_battle_not_over(unit: Combatant):
-	var shield_used = false
+	var shield_used := false
 	for eff in unit.active_effects:
 		if eff.effect_id == "immortal_shield_used":
 			shield_used = true
 			break
 	if shield_used:
-		var i = 0
+		var i := 0
 		while i < unit.active_effects.size():
 			if unit.active_effects[i].effect_id == "immortal_shield_used":
 				unit.active_effects.remove_at(i)
@@ -591,7 +591,7 @@ func trigger_ra_sun_glory(unit: Combatant):
 func trigger_sphinx_statue_form(unit: Combatant):
 	unit.apply_stat_change("armor", 30)
 	unit.active_effects.append(BattleEffect.make("armor", 30, 1, "sphinx_statue_armor", &"sphinx.statue_form"))
-	var heal = int(unit.max_hp * 0.20)
+	var heal := int(unit.max_hp * 0.20)
 	if heal > 0:
 		var hp_before = unit.current_hp
 		unit.apply_stat_change("hp", heal)
@@ -630,17 +630,17 @@ func trigger_scarab_bury_in_sand(unit: Combatant):
 ## 90% своего макс. HP как чистый урон, а сфинкс исцеляется на 10% своего макс. HP. Метка снимается.
 func resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Array = []):
 	# Снимаем метку «Загадки» с меченого
-	var i = 0
+	var i := 0
 	while i < marked.active_effects.size():
 		if marked.active_effects[i].effect_id == "sphinx_riddle":
 			marked.active_effects.remove_at(i)
 		else:
 			i += 1
 	# 90% от макс. HP меченого как чистый урон
-	var riddle_dmg = int(marked.max_hp * 0.9)
+	var riddle_dmg := int(marked.max_hp * 0.9)
 	var hp_before = marked.current_hp
 	marked.take_damage(riddle_dmg)
-	var _msg = Tr.t("  → [Сфинкс] Загадка не разгадана! %s получает %d урона (90%% макс. HP). HP: %d → %d") % [
+	var _msg := Tr.t("  → [Сфинкс] Загадка не разгадана! %s получает %d урона (90%% макс. HP). HP: %d → %d") % [
 		marked.unit_name, riddle_dmg, hp_before, marked.current_hp]
 	if log_lines.size() > 0:
 		log_lines.append(_msg)
@@ -648,18 +648,18 @@ func resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Arra
 		_events.add_log(_msg)
 	# Сфинкс исцеляется на 10% своего макс. HP
 	if sphinx != null and sphinx.current_hp > 0:
-		var heal = int(sphinx.max_hp * 0.10)
+		var heal := int(sphinx.max_hp * 0.10)
 		if heal > 0:
 			var s_hp_before = sphinx.current_hp
 			sphinx.apply_stat_change("hp", heal)
-			var _msg2 = Tr.t("  → [Сфинкс] %s питается разгадкой: +%d HP (%d → %d).") % [sphinx.unit_name, heal, s_hp_before, sphinx.current_hp]
+			var _msg2 := Tr.t("  → [Сфинкс] %s питается разгадкой: +%d HP (%d → %d).") % [sphinx.unit_name, heal, s_hp_before, sphinx.current_hp]
 			if log_lines.size() > 0:
 				log_lines.append(_msg2)
 			else:
 				_events.add_log(_msg2)
 	# Если меченый погиб — корректно обрабатываем смерть
 	if marked.current_hp <= 0:
-		var _msg3 = Tr.t("  → %s повержен Загадкой Сфинкса!") % marked.unit_name
+		var _msg3 := Tr.t("  → %s повержен Загадкой Сфинкса!") % marked.unit_name
 		if log_lines.size() > 0:
 			log_lines.append(_msg3)
 		else:
@@ -695,7 +695,7 @@ func trigger_oni_flaming_rain(unit: Combatant):
 ## Атакующий титан: «Рождённый для битвы» — следующим ходом 80% урона по позициям 1-2 врагов.
 func trigger_titan_born_to_battle(unit: Combatant):
 	var enemy_team = _state.enemies_team if _state.is_player_hero(unit) else _state.heroes_team
-	var targets = []
+	var targets := []
 	for t in enemy_team:
 		if t and t.current_hp > 0 and (t.position_index == 0 or t.position_index == 1):
 			targets.append(t)
@@ -767,7 +767,7 @@ func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Stri
 				log_lines.append(Tr.t("  → [Молот молний] ") + enemy.stun_resisted_text())
 
 func trigger_storm_marks(attacker: Combatant):
-	var mark_count = 0
+	var mark_count := 0
 	for eff in attacker.active_effects:
 		if eff.effect_id == "neverending_storm_mark":
 			mark_count += 1
@@ -908,7 +908,7 @@ func living_tentacles(of_unit: Combatant) -> Array:
 
 ## Посейдон: лечение 5% HP за каждый уникальный положительный бафф в начале хода
 func trigger_poseidon_heal(unit: Combatant):
-	var unique_buffs = {}
+	var unique_buffs := {}
 	for effect in unit.active_effects:
 		var val = effect.value
 		if val <= 0:
@@ -921,7 +921,7 @@ func trigger_poseidon_heal(unit: Combatant):
 	var buff_count = unique_buffs.size()
 	if buff_count == 0:
 		return
-	var heal_amount = int(unit.max_hp * 0.05 * buff_count)
+	var heal_amount := int(unit.max_hp * 0.05 * buff_count)
 	var hp_before = unit.current_hp
 	unit.apply_stat_change("hp", heal_amount)
 	_events.add_log(Tr.t("🔱 [Посейдон] %s лечится за %d уникальных баффов: +%d HP (%d → %d)") % [
@@ -933,7 +933,7 @@ func notify_stun_applied(stunned_unit: Combatant):
 	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
 			if unit and unit.current_hp > 0 and unit.special_effect_type == "medusa_stun_heal":
-				var heal_amount = int(unit.max_hp * 0.15)
+				var heal_amount := int(unit.max_hp * 0.15)
 				if heal_amount > 0:
 					var hp_before = unit.current_hp
 					unit.apply_stat_change("hp", heal_amount)
@@ -942,7 +942,7 @@ func notify_stun_applied(stunned_unit: Combatant):
 
 ## Лавовый кабан: текущий процент отскока урона (10% база + 5% за каждый стак горячего сердца).
 func lava_boar_thorns_percent(unit: Combatant) -> int:
-	var stacks = 0
+	var stacks := 0
 	for e in unit.active_effects:
 		if e.effect_id == "lava_boar_warm_heart_stack":
 			stacks += 1

@@ -12,7 +12,7 @@ static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array
 	# Чётный раунд: попытаться использовать «Стой, кто идёт!»
 	if halt_ab != null and current_round % 2 == 0 and usable_from(halt_ab, monster.position_index, true):
 		# Проверить, нет ли уже активной стойки у другого Стражника
-		var someone_has_halt = false
+		var someone_has_halt := false
 		for a in allies:
 			if a and a.current_hp > 0 and a.active_stance != null:
 				if a.active_stance.stance_effect_type == "guardsman_halt":

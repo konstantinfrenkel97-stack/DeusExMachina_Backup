@@ -5,7 +5,7 @@ class_name HellhoundLogic
 ## Иначе — другой доступный навык.
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var has_no_fear = false
+	var has_no_fear := false
 	for eff in monster.active_effects:
 		if eff.effect_id == "hellhound_no_fear":
 			has_no_fear = true

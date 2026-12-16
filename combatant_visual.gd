@@ -204,11 +204,11 @@ func setup(combatant_data: Combatant):
 		_rebuild_base_sprite_scale()
 		
 		var sprite_height: float = _get_scaled_opaque_height()
-		var bar_width = 130.0
+		var bar_width := 130.0
 		if data.is_large:
 			bar_width = 260.0
 		var bar_h = HP_BAR_HEIGHT
-		var label_h = 18.0
+		var label_h := 18.0
 		_status_bar_width = bar_width
 		_status_hp_height = bar_h
 		_status_majesty_height = MAJESTY_BAR_HEIGHT
@@ -911,7 +911,7 @@ var _floating_numbers_alive := 0
 func show_floating_number(amount: int, kind: String) -> void:
 	if amount == 0 and kind != "miss":
 		return
-	var lbl = Label.new()
+	var lbl := Label.new()
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.z_as_relative = false
 	lbl.z_index = 1000

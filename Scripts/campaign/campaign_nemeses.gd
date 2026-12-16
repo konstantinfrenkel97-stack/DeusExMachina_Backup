@@ -6,9 +6,9 @@ class_name CampaignNemeses
 ## CampaignState.nemeses. Сохраняемые данные (defeated_nemeses, pending_nemesis_buffs,
 ## pending_nemesis_enemy_effects) остаются полями CampaignState (SAVED_FIELDS).
 
-var _c  # CampaignState
+var _c: Campaign  # CampaignState (автозагрузка)
 
-func _init(campaign) -> void:
+func _init(campaign: Campaign) -> void:
 	_c = campaign
 
 func is_nemesis_defeated(path: String) -> bool:

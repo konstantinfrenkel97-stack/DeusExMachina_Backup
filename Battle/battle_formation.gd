@@ -47,7 +47,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 		_events.add_log(Tr.t("🐙 %s невозможно сдвинуть.") % target.unit_name)
 		return
 
-	var new_idx = clampi(idx + distance, 0, members.size() - 1)
+	var new_idx := clampi(idx + distance, 0, members.size() - 1)
 	if new_idx == idx:
 		return
 	
@@ -79,7 +79,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 		target.active_effects.append(BattleEffect.make("crit", 7, 2, "naga_move_luck", &"passive.naga_warrior"))
 		_events.add_log(Tr.t("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).") % target.unit_name)
 	# Асура: сброс «Чёрной полосы» meta, если марка истекла (проверка активных марок streak)
-	var _asura_has_streak = false
+	var _asura_has_streak := false
 	for _as_m in _marks.position_marks:
 		if _as_m.get("effect_type", "") == "asura_streak_debuff":
 			_asura_has_streak = true
@@ -112,7 +112,7 @@ func get_living_team_members(team: Array) -> Array:
 func _apply_member_order_to_team(team: Array, members: Array) -> void:
 	for i in range(4):
 		team[i] = null
-	var pos = 0
+	var pos := 0
 	for i in range(members.size()):
 		if pos >= 4:
 			push_warning("_apply_member_order_to_team: некорректное построение — не помещается в 4 позиции, юнит отброшен.")
@@ -146,7 +146,7 @@ func _on_unit_moved(target: Combatant):
 	# Рассекающий волны: когда враг двигается — наносит ему 15% урона носителя
 	for _wc_u in _tr_team:
 		if _wc_u and _wc_u.current_hp > 0 and _wc_u.has_item_effect("wave_cleaver_move_punish"):
-			var _wc_dmg = int(_wc_u.damage * 0.15)
+			var _wc_dmg := int(_wc_u.damage * 0.15)
 			if _wc_dmg > 0 and target.current_hp > 0:
 				var _wc_hp_before = target.current_hp
 				target.take_damage(_wc_dmg)
@@ -198,7 +198,7 @@ func can_target_unit(target: Combatant, ability: AbilityResource) -> bool:
 
 ## Все допустимые живые цели способности; attacker == null — с точки зрения игрока.
 func get_all_targets(ability: AbilityResource, attacker: Combatant = null) -> Array:
-	var targets = []
+	var targets := []
 	var is_enemy_target = (ability.target_type == "Enemy" or ability.target_type == "All_Enemies")
 	var team: Array
 	if attacker != null:

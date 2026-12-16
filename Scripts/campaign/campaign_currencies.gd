@@ -6,9 +6,9 @@ class_name CampaignCurrencies
 ## остаётся на CampaignState. Ресурсы валют (.tres) — только шаблоны: из них берётся
 ## стартовое количество, текущее хранится здесь (_currency_amounts).
 
-var _c  # CampaignState
+var _c: Campaign  # CampaignState (автозагрузка)
 
-func _init(campaign) -> void:
+func _init(campaign: Campaign) -> void:
 	_c = campaign
 
 const CURRENCY_RESOURCE_PATHS: Array[String] = [

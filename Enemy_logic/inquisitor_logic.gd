@@ -12,7 +12,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 
 	# Проверить, нет ли уже эффекта Аутодафе на врагах
 	if auto_ab != null and usable_from(auto_ab, monster.position_index, true):
-		var has_auto = false
+		var has_auto := false
 		for h in heroes:
 			if h and h.current_hp > 0 and _has_effect_source(h, &"inquisitor.auto_da_fe"):
 				has_auto = true
@@ -45,7 +45,7 @@ static func _has_effect_source(unit: Combatant, source: StringName) -> bool:
 
 
 static func _count_debuffs(unit: Combatant) -> int:
-	var cnt = 0
+	var cnt := 0
 	for e in unit.active_effects:
 		var v = e.value
 		var s = e.stat

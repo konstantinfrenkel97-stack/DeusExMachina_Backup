@@ -6,8 +6,8 @@ class_name BattleConfig
 # Построение врагов (4 позиции).
 @export var formation: FormationResource
 # Модификаторы на врагов (по позициям).
-@export var enemy_modifiers: Array[UnitModifier] = []   # Array[UnitModifier]
+@export var enemy_modifiers: Array[UnitModifier] = []
 # Модификаторы на героев.
-@export var hero_modifiers: Array[UnitModifier] = []    # Array[UnitModifier]
+@export var hero_modifiers: Array[UnitModifier] = []
 # Локация боя (id ресурса Locations/<id>.tres: helheim, hell, ...). Пусто = локация миссии.
 @export var location_id: String = ""

@@ -13,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if usable.is_empty():
 		return {}
 	# Есть ли уже противник с меткой провокации?
-	var has_prov = false
+	var has_prov := false
 	for h in heroes:
 		if h == null or h.current_hp <= 0:
 			continue

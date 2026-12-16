@@ -5,9 +5,9 @@ class_name CampaignSpellUpgrades
 ## CampaignState; доступ — CampaignState.spells. Сохраняемые данные
 ## (library_max_fantasy_bonus, spell_upgrade_levels) остаются полями CampaignState.
 
-var _c  # CampaignState
+var _c: Campaign  # CampaignState (автозагрузка)
 
-func _init(campaign) -> void:
+func _init(campaign: Campaign) -> void:
 	_c = campaign
 
 const LIBRARY_READ_COST := 1000

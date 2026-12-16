@@ -21,7 +21,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var usable_from = func(ab) -> bool:
 		return ab != null and usable_from(ab, monster.position_index, false)
 	if monster.position_index <= 1:
-		var roll = randf()
+		var roll := randf()
 		if roll < 0.70 and usable_from.call(vicious_ab):
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, vicious_ab):

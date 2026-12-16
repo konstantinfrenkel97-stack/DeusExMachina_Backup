@@ -9,8 +9,9 @@ class_name BattleState
 ## Модули боя обращаются к состоянию явно — `_state.<поле>` (ссылку отдаёт сцена:
 ## BattleScene.state), а не через поля сцены.
 
-var heroes_team = [null, null, null, null]
-var enemies_team = [null, null, null, null]
+## Команды по позициям 0–3; null — пустая клетка. Большой юнит занимает две клетки.
+var heroes_team: Array[Combatant] = [null, null, null, null]
+var enemies_team: Array[Combatant] = [null, null, null, null]
 ## Для паузы HERO_TO_ENEMY_TURN_DELAY_SEC — true, если последний закончивший ход
 ## юнит был героем (см. _next_turn()); сбрасывается в false, как только пауза
 ## перед следующим враждебным ходом использована.
@@ -96,7 +97,7 @@ func has_effect_id(unit: Combatant, effect_id: String) -> bool:
 
 ## Число РАЗНЫХ дебаффов на юните (по источнику: способность / effect_id / стат).
 func count_debuffs_on_unit(unit: Combatant) -> int:
-	var debuff_sources = {}
+	var debuff_sources := {}
 	for eff in unit.active_effects:
 		var val = eff.value
 		if val < 0:
@@ -111,7 +112,7 @@ func count_debuffs_on_unit(unit: Combatant) -> int:
 
 ## Число РАЗНЫХ баффов на юните (по источнику: способность / effect_id / стат).
 func count_buffs_on_unit(unit: Combatant) -> int:
-	var buff_sources = {}
+	var buff_sources := {}
 	for eff in unit.active_effects:
 		var val = eff.value
 		if val > 0:

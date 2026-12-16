@@ -266,7 +266,7 @@ func get_damage() -> int:
 	return maxi(0, int(round(float(flat_damage) * (1.0 + damage_modifier_percent / 100.0))))
 
 func _count_active_debuffs() -> int:
-	var n = 0
+	var n := 0
 	for e in active_effects:
 		var st = e.stat
 		var v = e.value
@@ -294,7 +294,7 @@ func add_forget(levels: float, source: StringName) -> void:
 	active_effects.append(BattleEffect.forget(levels, source))
 
 func get_crit() -> float:
-	var base_val = maxf(0.0, base_crit_chance + crit_modifier - get_forget_levels() * 0.10)
+	var base_val := maxf(0.0, base_crit_chance + crit_modifier - get_forget_levels() * 0.10)
 	if mech.chaos_crit_turns > 0:
 		return mech.chaos_crit_override
 	return base_val
@@ -505,7 +505,7 @@ func tick_effects():
 			effect.duration = effect_duration - 1
 		
 		elif stat_name == "periodic_damage":
-				var is_invuln = false
+				var is_invuln := false
 				for e in active_effects:
 					if e.stat == "invulnerable":
 						is_invuln = true

@@ -17,7 +17,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			karma_ab = ab
 		elif ab.target_type == "Ally":
 			guidance_ab = ab
-	var ally_count = 0
+	var ally_count := 0
 	for a in allies:
 		if a != null and a.current_hp > 0 and a != monster:
 			ally_count += 1

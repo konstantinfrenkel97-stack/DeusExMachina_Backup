@@ -21,7 +21,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 				if ab.id == PLAY_ID: play_ab = ab
 				elif ab.id == LEAP_ID: leap_ab = ab
 	# Живые союзники кроме себя
-	var ally_count = 0
+	var ally_count := 0
 	for a in allies:
 		if a != null and a.current_hp > 0 and a != monster:
 			ally_count += 1
