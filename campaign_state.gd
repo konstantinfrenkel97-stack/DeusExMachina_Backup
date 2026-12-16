@@ -69,7 +69,7 @@ const MILESTONE_ASK_A_GOD_HINT := "ask_a_god_hint_shown"
 const MILESTONES := [MILESTONE_BEFORE_FIRST_BATTLE, MILESTONE_FIRST_BATTLE, MILESTONE_BEFORE_DOORS,
 	MILESTONE_BATTLE_INTRO, MILESTONE_BATTLE_TARGETING, MILESTONE_ROOM_HINTS,
 	MILESTONE_GOD_CREATION_HINT, MILESTONE_ASK_A_GOD_HINT]
-var milestones: Dictionary = {}
+var milestones: Dictionary[String, bool] = {}
 
 func has_milestone(id: String) -> bool:
 	return milestones.has(id)
@@ -141,7 +141,7 @@ var opened_locations: Array[String] = []
 ## DialoguePlayer._get_dialogue_id()). Наличие ключа = прочитано. Используется, чтобы
 ## притушить уже прочитанный вариант в списке тем и погасить мигание кнопки диалога
 ## бога (god_roster_slot.gd), когда для него не осталось непрочитанных доступных тем.
-var read_dialogue_choices: Dictionary = {}
+var read_dialogue_choices: Dictionary[String, bool] = {}
 
 func is_dialogue_choice_read(dialogue_id: String, choice_id: String) -> bool:
 	return read_dialogue_choices.has(dialogue_id + ":" + choice_id)
@@ -239,7 +239,7 @@ var defeated_nemeses: Array[String] = []
 ## unit_name — напр. {"Кобольд": -3}. Применяется при спавне вражеского юнита в бою
 ## (см. battle_scene.gd::_spawn_teams_from_resources). Копится, если один и тот же
 ## unit_name получает дебафф несколько раз за игру.
-var permanent_enemy_accuracy_debuffs: Dictionary = {}
+var permanent_enemy_accuracy_debuffs: Dictionary[String, int] = {}
 
 ## Добавляет постоянный дебафф точности всем врагам с этим id (CharacterResource.id), сложение
 ## с уже накопленным. amount обычно отрицательный (напр. -3). Ключ — строка id (так и в JSON).
@@ -257,7 +257,7 @@ func permanent_enemy_accuracy_debuff(unit_id: StringName) -> int:
 ## богу по его resource_path — напр. {"res://Gods/Zeus/zeus.tres": 0.02}. Применяется при
 ## создании Combatant для этого бога (см. combatant.gd::_init), так же, как бонусы
 ## экипировки — не зависит от забвения. Копится при повторных наградах одному и тому же богу.
-var permanent_god_crit_bonus: Dictionary = {}
+var permanent_god_crit_bonus: Dictionary[String, float] = {}
 
 ## Добавляет постоянный бонус удачи конкретному богу (сложение с уже накопленным).
 ## amount — доля от 1.0 (напр. 0.02 = +2% удачи).
@@ -270,7 +270,7 @@ func add_permanent_god_crit_bonus(god_path: String, amount: float) -> void:
 ## Постоянный (на весь остаток игры) бонус максимального здоровья конкретному богу по его
 ## resource_path — напр. {"res://Gods/Osiris/Osiris.tres": 5}. Применяется при создании
 ## Combatant для этого бога (см. combatant.gd::_init). Копится при повторных наградах.
-var permanent_god_max_hp_bonus: Dictionary = {}
+var permanent_god_max_hp_bonus: Dictionary[String, int] = {}
 
 func add_permanent_god_max_hp_bonus(god_path: String, amount: int) -> void:
 	var clean_path: String = god_path.strip_edges()
@@ -306,7 +306,7 @@ func add_permanent_god_buffs(god_path: String, buffs: Array) -> void:
 ## Постоянные сюжетные флаги кампании (в отличие от mission_flags не сбрасываются в конце
 ## миссии): имя флага -> true. Выставляются через FlagEffect (scope = STORY), читаются
 ## через has_story_flag (напр. "Откровенность Локи" для будущих реплик/диалогов).
-var story_flags: Dictionary = {}
+var story_flags: Dictionary[String, bool] = {}
 
 func set_story_flag(flag_name: String) -> void:
 	var clean_name: String = flag_name.strip_edges()
@@ -360,7 +360,7 @@ var library_max_fantasy_bonus: int = 0
 
 ## "Осмыслять сюжет" — уровень улучшения заклинания (путь к SpellResource -> сколько
 ## раз улучшено). 2 уровня: 1-й — 700 мыслей, 2-й — 1500 мыслей + 1 эссенция (любая).
-var spell_upgrade_levels: Dictionary = {}
+var spell_upgrade_levels: Dictionary[String, int] = {}
 
 func _ready() -> void:
 	currencies.reset_currency_amounts()
@@ -378,7 +378,7 @@ func _ready() -> void:
 ## сюда. Особые поля — валюты, страницы, постоянные баффы богов (ресурсы BuffEntry),
 ## состояния богов — сохраняются отдельно (SaveSystem._collect_state()).
 const SAVED_FIELDS := ["available_gods", "treasury", "available_missions", "completed_missions",
-	"milestones", "opened_locations", "forgetting_tutorial_stage", "forgetting_tutorial_god_path",
+	"opened_locations", "forgetting_tutorial_stage", "forgetting_tutorial_god_path",
 	"visited_locations", "defeated_nemeses", "pending_nemesis_buffs", "pending_nemesis_enemy_effects",
 	"library_max_fantasy_bonus", "spell_upgrade_levels", "permanent_enemy_accuracy_debuffs",
 	"permanent_god_crit_bonus", "permanent_god_max_hp_bonus", "story_flags", "read_dialogue_choices"]
@@ -391,54 +391,115 @@ func _init() -> void:
 	nemeses = CampaignNemeses.new(self)
 	spells = CampaignSpellUpgrades.new(self)
 	for field in SAVED_FIELDS:
+		# Переименовали поле, а список не поправили — раньше поле молча пропадало из
+		# сохранений. Теперь — ошибка при запуске (и провал save_roundtrip_test).
+		if not (field in self):
+			push_error("CampaignState.SAVED_FIELDS: поля «%s» нет — сохранения его потеряют" % field)
+			continue
 		var v: Variant = get(field)
 		_saved_field_defaults[field] = v.duplicate(true) if (v is Array or v is Dictionary) else v
 
-## Копия сохраняемых полей для записи в JSON (milestones — отсортированный список id).
-func saved_fields_to_dict() -> Dictionary:
+## Состояние кампании для файла сохранения (раздел "campaign"). Пути к ресурсам здесь
+## обычные — SaveSystem заменяет их постоянными ссылками (SaveRefs) при записи.
+## Формат ключей прежний — старые сохранения читаются без миграции.
+func to_save_dict() -> Dictionary:
 	var out := {}
 	for field in SAVED_FIELDS:
 		var v: Variant = get(field)
-		if field == "milestones":
-			var ids: Array = (v as Dictionary).keys()
-			ids.sort()
-			out[field] = ids
-		else:
-			out[field] = v.duplicate(true) if (v is Array or v is Dictionary) else v
+		out[field] = v.duplicate(true) if (v is Array or v is Dictionary) else v
+	# Пройденные этапы — множество; в файле — отсортированный список id.
+	var ids: Array = milestones.keys()
+	ids.sort()
+	out["milestones"] = ids
+	out["currencies"] = currencies.collect_currency_amounts()
+	out["pages"] = get_pages()
+	out["permanent_god_buffs"] = _serialize_permanent_god_buffs(permanent_god_buffs)
 	return out
 
-## Восстанавливает сохраняемые поля из словаря сохранения; отсутствующие или неверного
-## типа — значение по умолчанию. Массивы путей (Array[String]) заполняются строками.
-func saved_fields_from_dict(src: Dictionary) -> void:
+## Обратное к to_save_dict(): отсутствующее или неверного типа — значение по умолчанию.
+func from_save_dict(src: Dictionary) -> void:
 	for field in SAVED_FIELDS:
-		_set_saved_field(field, src.get(field, null) if src.has(field) else null)
+		if field in self:
+			_set_saved_field(field, src.get(field, null))
+	milestones.clear()
+	var ids: Variant = src.get("milestones", [])
+	if ids is Array:
+		for id in ids:
+			milestones[str(id)] = true
+	currencies.apply_currency_amounts(src.get("currencies", {}))
+	set_pages(int(src.get("pages", 0)))
+	permanent_god_buffs = _deserialize_permanent_god_buffs(src.get("permanent_god_buffs", {}))
 
 func _reset_saved_fields() -> void:
 	for field in SAVED_FIELDS:
-		_set_saved_field(field, null)
+		if field in self:
+			_set_saved_field(field, null)
+	milestones.clear()
 
+## Одно поле из JSON: массивы и словари приводятся к объявленным типам (JSON отдаёт числа
+## как float — в Dictionary[String, int] они становятся int).
 func _set_saved_field(field: String, value: Variant) -> void:
 	var default: Variant = _saved_field_defaults[field]
 	var current: Variant = get(field)
-	if field == "milestones":
-		milestones.clear()
-		if value is Array:
-			for id in value:
-				milestones[str(id)] = true
-		return
 	if current is Array:
 		var items: Array = (value as Array).duplicate(true) if value is Array else (default as Array).duplicate(true)
 		if (current as Array).get_typed_builtin() == TYPE_STRING:
 			items = items.map(func(x): return str(x))
 		(current as Array).assign(items)
 	elif current is Dictionary:
-		set(field, (value as Dictionary).duplicate(true) if value is Dictionary else (default as Dictionary).duplicate(true))
+		var target: Dictionary = current
+		var source: Dictionary = value if value is Dictionary else default
+		target.clear()
+		var vt := target.get_typed_value_builtin()
+		for k in source:
+			var v: Variant = source[k]
+			match vt:
+				TYPE_INT: v = int(v)
+				TYPE_FLOAT: v = float(v)
+				TYPE_BOOL: v = bool(v)
+				TYPE_STRING: v = str(v)
+			target[str(k) if target.get_typed_key_builtin() == TYPE_STRING else k] = v
 	elif default is int:
 		set(field, int(value) if (value is int or value is float) else default)
 	elif default is String:
 		set(field, str(value) if value != null else default)
 	else:
 		set(field, value if value != null else default)
+
+## CampaignState.permanent_god_buffs — Dictionary[path, Array[BuffEntry]]. BuffEntry — Resource,
+## в файл идут простые словари его полей.
+static func _serialize_permanent_god_buffs(source: Dictionary) -> Dictionary:
+	var result := {}
+	for god_path in source.keys():
+		var buffs_out: Array = []
+		var buffs_in: Variant = source[god_path]
+		if buffs_in is Array:
+			for buff in buffs_in:
+				if buff is BuffEntry:
+					buffs_out.append({"stat": int(buff.stat), "value": int(buff.value),
+						"duration": int(buff.duration), "percent_of_max_hp": bool(buff.percent_of_max_hp)})
+		result[str(god_path)] = buffs_out
+	return result
+
+static func _deserialize_permanent_god_buffs(source: Variant) -> Dictionary:
+	var result := {}
+	if not (source is Dictionary):
+		return result
+	for god_path in (source as Dictionary).keys():
+		var buffs_out: Array = []
+		var buffs_in: Variant = source[god_path]
+		if buffs_in is Array:
+			for entry_value in buffs_in:
+				if entry_value is Dictionary:
+					var entry: Dictionary = entry_value
+					var buff := BuffEntry.new()
+					buff.stat = int(entry.get("stat", 0)) as BuffEntry.Stat
+					buff.value = int(entry.get("value", 0))
+					buff.duration = int(entry.get("duration", -1))
+					buff.percent_of_max_hp = bool(entry.get("percent_of_max_hp", false))
+					buffs_out.append(buff)
+		result[str(god_path)] = buffs_out
+	return result
 
 # ════════════════════════════════════════════════════════════
 #  API для управления ростером

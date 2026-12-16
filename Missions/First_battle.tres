@@ -50,6 +50,7 @@ metadata/_custom_type_script = "uid://dgj8xyl3mmptl"
 
 [resource]
 script = ExtResource("1_v1n3h")
+id = &"mission.first_battle"
 mission_name = "Первая битва"
 scenes = Array[ExtResource("1_frkos")]([SubResource("Resource_x12jg"), null])
 location = 16

@@ -46,6 +46,21 @@ var mission_heroes: Array[String] = ["", "", "", ""]
 var mission_heroes_set: bool = false
 
 ## Сброс состояния миссии (вызывается при старте новой миссии).
+## Часть раздела "mission" файла сохранения: отряд миссии и павшие герои.
+func to_save_dict() -> Dictionary:
+	return {
+		"is_mission_battle": is_mission_battle,
+		"mission_heroes": mission_heroes.duplicate(),
+		"mission_heroes_set": mission_heroes_set,
+		"mission_dead_heroes": mission_dead_heroes.duplicate(),
+	}
+
+func from_save_dict(src: Dictionary) -> void:
+	is_mission_battle = bool(src.get("is_mission_battle", false))
+	mission_heroes.assign((src.get("mission_heroes", ["", "", "", ""]) as Array).map(func(x): return str(x)))
+	mission_heroes_set = bool(src.get("mission_heroes_set", false))
+	mission_dead_heroes.assign((src.get("mission_dead_heroes", []) as Array).map(func(x): return str(x)))
+
 func reset_mission():
 	mission_heroes = ["", "", "", ""]
 	mission_heroes_set = false

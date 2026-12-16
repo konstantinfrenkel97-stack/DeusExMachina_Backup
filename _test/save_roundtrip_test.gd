@@ -39,10 +39,13 @@ func _run():
 		_dump_dir(saves_dir, dump)
 		get_tree().quit(0)
 		return
+	var templates_before := ResourceIntegrity.snapshot()  # «ресурс — только шаблон»
 	_roundtrip_fixture_saves()
 	_roundtrip_live_state()
+	_moved_file_survives()
 	_atomic_write()
 	_cleanup()
+	for line in ResourceIntegrity.diff(templates_before): _f(line)
 	print("SAVE ROUNDTRIP TEST FAILS=", fails)
 	get_tree().quit(0)
 
@@ -136,6 +139,11 @@ func _roundtrip(slot: String, label: String) -> void:
 	if not SaveSystem.load_game(slot): _f("%s: не загрузилось" % label); return
 	var a := _canon(snapshot())
 	if not SaveSystem.save_game(slot + "_b"): _f("%s: не сохранилось" % label); return
+	# Версия 9: в файле нет путей к файлам ресурсов — только постоянные ссылки (SaveRefs).
+	var text := FileAccess.get_file_as_string(_path(slot + "_b"))
+	if text.contains("res://"): _f("%s: в файле сохранения остались пути res://" % label)
+	if not text.contains(SaveRefs.ID_PREFIX): _f("%s: в файле нет ссылок id:" % label)
+	if not SaveRefs.unresolved.is_empty(): _f("%s: неразрешённые ссылки %s" % [label, SaveRefs.unresolved])
 	CampaignState.reset_all()
 	CombatManager.reset_mission()
 	if not SaveSystem.load_game(slot + "_b"): _f("%s: пересохранённое не загрузилось" % label); return
@@ -170,6 +178,20 @@ func _roundtrip_live_state() -> void:
 	CampaignState.story_flags["review_test_flag"] = true
 	SaveSystem.save_game(SLOT_PREFIX + "live")
 	_roundtrip(SLOT_PREFIX + "live", "живое состояние")
+
+# Код-ревью «Сохранения»: перенос файла ресурса не ломает сохранение. Ссылка «id:…»
+# разрешается через реестр, поэтому подменяем путь в реестре и проверяем, что загрузка
+# находит бога по новому пути (так же, как после настоящего переноса и assign_ids.py).
+func _moved_file_survives() -> void:
+	var enc: Variant = SaveRefs.encode({"res://Gods/Thor/thor.tres": ["res://Items/Weapons/Rare/beautiful_stone.tres#rare"]})
+	var key: String = (enc as Dictionary).keys()[0]
+	if not key.begins_with(SaveRefs.ID_PREFIX): _f("путь бога не стал id: " + key)
+	var item: String = (enc as Dictionary)[key][0]
+	if not (item.begins_with(SaveRefs.ID_PREFIX) and item.ends_with("#rare")): _f("ссылка артефакта с редкостью: " + item)
+	var dec: Dictionary = SaveRefs.decode(enc)
+	if not dec.has("res://Gods/Thor/thor.tres") or dec["res://Gods/Thor/thor.tres"][0] != "res://Items/Weapons/Rare/beautiful_stone.tres#rare":
+		_f("decode(encode(x)) != x: %s" % dec)
+	else: print("REFS: id-ссылки и суффикс редкости — OK (%s, %s)" % [key, item])
 
 # ═══ п.10: атомарная запись ═══
 

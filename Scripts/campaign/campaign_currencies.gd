@@ -3,8 +3,8 @@ class_name CampaignCurrencies
 
 ## Валюты и эссенции кампании (код-ревью п.6): количество, траты, сброс, сохранение.
 ## Выделено из CampaignState; доступ — CampaignState.currencies. Сигнал currency_changed
-## остаётся на CampaignState. Значение каждой валюты дублируется в её ресурс (.tres),
-## как и раньше (_sync_currency_resource).
+## остаётся на CampaignState. Ресурсы валют (.tres) — только шаблоны: из них берётся
+## стартовое количество, текущее хранится здесь (_currency_amounts).
 
 var _c  # CampaignState
 
@@ -22,6 +22,8 @@ const CURRENCY_RESOURCE_PATHS: Array[String] = [
 
 var _default_currency_amounts: Dictionary = {}
 
+## Сколько у игрока каждой валюты. Только здесь: поле amount в .tres эссенций и мыслей —
+## стартовое значение (шаблон), его никогда не перезаписываем.
 var _currency_amounts: Dictionary = {}
 
 func _capture_default_currency_amounts() -> void:
@@ -43,7 +45,6 @@ func add_currency_amount(path: String, amount: int) -> void:
 		return
 	_capture_default_currency_amounts()
 	_currency_amounts[path] = maxi(0, get_currency_amount(path) + amount)
-	_sync_currency_resource(path)
 	_c.currency_changed.emit()
 
 func spend_currency_amounts(costs: Dictionary) -> bool:
@@ -60,7 +61,6 @@ func spend_currency_amounts(costs: Dictionary) -> bool:
 		if cost <= 0:
 			continue
 		_currency_amounts[path] = get_currency_amount(path) - cost
-		_sync_currency_resource(path)
 	_c.currency_changed.emit()
 	return true
 
@@ -74,15 +74,7 @@ func apply_currency_amounts(amounts: Dictionary) -> void:
 	_capture_default_currency_amounts()
 	for path in CURRENCY_RESOURCE_PATHS:
 		_currency_amounts[path] = int(amounts.get(path, _default_currency_amounts.get(path, 0)))
-		_sync_currency_resource(path)
 
 func reset_currency_amounts() -> void:
 	_capture_default_currency_amounts()
 	_currency_amounts = _default_currency_amounts.duplicate(true)
-	for path in CURRENCY_RESOURCE_PATHS:
-		_sync_currency_resource(path)
-
-func _sync_currency_resource(path: String) -> void:
-	var resource := load(path)
-	if resource != null:
-		resource.set("amount", get_currency_amount(path))

@@ -45,7 +45,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run.call_deferred()
 
+var _templates_before := {}
+
 func _run() -> void:
+	_templates_before = ResourceIntegrity.snapshot()  # «ресурс — только шаблон»
 	var cases := _collect_cases()
 	print("GOLDEN cases=%d casts=%d" % [cases.size(), casts])
 	var golden := {}
@@ -104,6 +107,8 @@ func _run() -> void:
 	_end()
 
 func _end() -> void:
+	if not _templates_before.is_empty():
+		for line in ResourceIntegrity.diff(_templates_before): _f(line)
 	print("ABILITY GOLDEN FAILS=", fails)
 	get_tree().quit(0)
 

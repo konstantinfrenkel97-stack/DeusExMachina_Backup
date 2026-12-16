@@ -1,6 +1,10 @@
 extends Resource
 class_name MissionResource
 
+## Неизменяемый id (выдаёт Tools/ids/assign_ids.py, см. GameRegistry). Сохранения ссылаются
+## на миссию по нему, а не по пути к файлу: перенос файла не ломает сохранения.
+@export var id: StringName = &""
+
 enum Location {
 	HELHEIM,
 	HELL,

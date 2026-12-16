@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("mission_script")
+id = &"mission.welcome_to_clouds"
 mission_name = "Добро пожаловать в Облака"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_copper_rain")]
 location = 3

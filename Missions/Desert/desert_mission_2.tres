@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("mission_script")
+id = &"mission.desert_mission_2"
 mission_name = "Возвращение в Пустыню"
 scenes = [ExtResource("scene_patrol"), ExtResource("scene_caravan"), ExtResource("scene_ambush"), ExtResource("scene_beauty"), ExtResource("scene_combat"), ExtResource("scene_patrol")]
 location = 8

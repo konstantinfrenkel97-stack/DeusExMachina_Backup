@@ -283,12 +283,12 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				dmg_result = CombatCalculator.calculate_forced_hit_damage(attacker, target, ability)
 			elif ability.ability_marker == "chernobog_terrifying_end" and float(attacker.current_hp) / float(maxi(1, attacker.max_hp)) < 0.50:
 				# Чернобог «Ужасный конец»: чистый урон (damage_type Pure) + не промахивается при HP < 50%.
-				# damage_type временно переключается на Pure только для этого расчёта — при HP >= 50%
+				# damage_type Pure только для этого расчёта — при HP >= 50%
 				# способность обычная физическая (см. .tres, где damage_type больше не задан статически).
-				var _prev_damage_type := ability.damage_type
-				ability.damage_type = "Pure"
-				dmg_result = CombatCalculator.calculate_forced_hit_damage(attacker, target, ability)
-				ability.damage_type = _prev_damage_type
+				# Расчёт идёт по копии способности: исходный ресурс — только шаблон, его не меняем.
+				var pure_ability := ability.duplicate() as AbilityResource
+				pure_ability.damage_type = "Pure"
+				dmg_result = CombatCalculator.calculate_forced_hit_damage(attacker, target, pure_ability)
 				log_lines.append(Tr.t("  → [Ужасный конец] %s в отчаянии (HP<50%%) — атака не промахнётся и наносит чистый урон!") % attacker.unit_name)
 			else:
 				dmg_result = CombatCalculator.calculate_ability_damage(attacker, target, ability)

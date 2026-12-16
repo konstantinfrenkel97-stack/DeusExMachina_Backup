@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("mission_script")
+id = &"mission.welcome_to_arena"
 mission_name = "Добро пожаловать на Арену"
 scenes = Array[ExtResource("scene_script")]([ExtResource("scene_welcome"), ExtResource("scene_break"), ExtResource("scene_first_blood"), ExtResource("scene_break"), ExtResource("scene_arena_battle")])
 location = 6

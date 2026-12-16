@@ -28,7 +28,7 @@ var pending_campaign_dialogue_path: String = ""
 ## Величие героя в текущей миссии изменилось (path == "" — сброшено у всех).
 signal hero_majesty_changed(hero_path: String)
 
-var hero_majesty: Dictionary = {}
+var hero_majesty: Dictionary[String, int] = {}
 var granted_rewards: Array[Dictionary] = []
 ## Одноразовая скидка сложности для СЛЕДУЮЩЕЙ проверки характеристики в миссии.
 ## Устанавливается эффектом сцены (напр. "жульничество"), сбрасывается сразу при использовании.
@@ -193,6 +193,31 @@ func advance_after_battle() -> bool:
 		return current_scene != null
 	next_scene_after_battle = null
 	return advance_to_next_scene()
+
+## Часть раздела "mission" файла сохранения: текущая миссия, величие героев, выданные награды.
+## Пути обычные — SaveSystem заменяет их постоянными ссылками (SaveRefs).
+func to_save_dict() -> Dictionary:
+	return {
+		"current_mission_path": current_mission.resource_path if current_mission != null else "",
+		"hero_majesty": hero_majesty.duplicate(),
+		"granted_rewards": granted_rewards.duplicate(true),
+	}
+
+func from_save_dict(src: Dictionary) -> void:
+	hero_majesty.clear()
+	var majesty: Variant = src.get("hero_majesty", {})
+	if majesty is Dictionary:
+		for path in majesty:
+			hero_majesty[str(path)] = int(majesty[path])
+	granted_rewards.clear()
+	var rewards: Variant = src.get("granted_rewards", [])
+	if rewards is Array:
+		for entry in rewards:
+			if entry is Dictionary:
+				granted_rewards.append((entry as Dictionary).duplicate(true))
+	var mission_path := str(src.get("current_mission_path", ""))
+	current_mission = load(mission_path) if mission_path != "" and ResourceLoader.exists(mission_path) else null
+	current_scene = null
 
 func clear_mission_run() -> void:
 	current_mission = null

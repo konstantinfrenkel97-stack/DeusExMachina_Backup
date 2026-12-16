@@ -146,7 +146,8 @@ func _init(resource: CharacterResource):
 	large_uses_any_slot_for_abilities = resource.large_uses_any_slot_for_abilities
 	uses_majesty = resource.uses_majesty
 	is_enemy = resource.is_enemy
-	active_abilities = resource.active_abilities
+	# Свой список: боец может менять набор способностей, ресурс — только шаблон.
+	active_abilities = resource.active_abilities.duplicate()
 	ultimate_ability = resource.ultimate_ability
 	original_ultimate_ability = resource.ultimate_ability
 	special_effect_type = resource.special_effect_type

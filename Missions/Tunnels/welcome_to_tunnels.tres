@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("mission_script")
+id = &"mission.welcome_to_tunnels"
 mission_name = "Добро пожаловать в Тоннели"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_combat_drills")]
 location = 2

@@ -66,6 +66,7 @@ func _ready() -> void:
 	Engine.set_meta(RealTimeWait.INSTANT_META, true)
 	GameSettings.battle_speed = 100000.0
 	var seeds := int(args.get("seeds", "3"))
+	var templates_before := ResourceIntegrity.snapshot()  # «ресурс — только шаблон»
 	for p in _scan("res://Gods/"):
 		var r := CampaignState.gods.load_character_resource(p)
 		if r != null and not r.is_enemy:
@@ -107,6 +108,7 @@ func _ready() -> void:
 		else:
 			var href = JSON.parse_string(FileAccess.get_file_as_string(HASHES_PATH))
 			var hf := 0
+			for line in ResourceIntegrity.diff(templates_before): hf += 1; print("FAIL: ", line)
 			if not (href is Dictionary): hf += 1; print("FAIL: нет хэшей эталона ", HASHES_PATH)
 			else:
 				# Эталон записан с --seeds=3; в общем прогоне идёт --seeds=1 — сверяются бои,

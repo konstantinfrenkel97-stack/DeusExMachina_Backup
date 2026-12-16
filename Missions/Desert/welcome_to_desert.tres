@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("mission_script")
+id = &"mission.welcome_to_desert"
 mission_name = "Добро пожаловать в Пустыню"
 scenes = Array[ExtResource("1_g8rqp")]([ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("4_im06i"), ExtResource("5_i88lk"), ExtResource("scene_storm")])
 location = 8

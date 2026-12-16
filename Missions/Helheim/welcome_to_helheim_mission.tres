@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("mission_script")
+id = &"mission.welcome_to_helheim_mission"
 mission_name = "Добро пожаловать в Хельхейм"
 scenes = [ExtResource("scene_descent"), ExtResource("scene_respite"), ExtResource("scene_patrol"), ExtResource("scene_chest"), ExtResource("scene_drakkar")]
 location = 0

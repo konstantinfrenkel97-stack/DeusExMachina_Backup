@@ -294,6 +294,13 @@ func collect_god_states(paths: Array[String]) -> Dictionary:
 		result[path] = god_state(path).to_dict()
 	return result
 
+## Раздел "gods" файла сохранения: состояния богов из ростера.
+func to_save_dict() -> Dictionary:
+	return collect_god_states(_c.available_gods)
+
+func from_save_dict(src: Dictionary) -> void:
+	apply_god_states(src)
+
 ## Восстановить состояния богов из сохранения (формат collect_god_states).
 func apply_god_states(states: Dictionary) -> void:
 	clear_god_states()

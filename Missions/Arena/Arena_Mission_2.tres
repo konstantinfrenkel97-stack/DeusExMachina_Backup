@@ -9,6 +9,7 @@
 
 [resource]
 script = ExtResource("2_47nmb")
+id = &"mission.arena_mission_2"
 mission_name = "Знакомые лица"
 scenes = [ExtResource("scene_battle"), ExtResource("scene_fan"), ExtResource("scene_training"), ExtResource("scene_beauty"), ExtResource("scene_familiar_face"), ExtResource("scene_battle")]
 location = 6

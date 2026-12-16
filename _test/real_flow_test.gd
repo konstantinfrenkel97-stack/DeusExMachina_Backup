@@ -51,6 +51,7 @@ func _ready() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	var templates_before := ResourceIntegrity.snapshot()  # «ресурс — только шаблон»
 	var scenes := _list("res://Scenes")
 	scenes.sort()
 	# 1) Список прогонов — заранее и одинаково в каждом процессе: выбор берётся, если хотя
@@ -104,6 +105,7 @@ func _run() -> void:
 		print("видов без прогона: %d" % unreached.size())
 		for k in unreached: print("  вид без прогона: ", k)
 	print("видов исходов проверено: %d" % kinds_covered.size())
+	for line in ResourceIntegrity.diff(templates_before): fails += 1; print("FAIL: ", line)
 	print("REAL FLOW: ", stats, " outcomes_total=", all_outcomes.size(), " not_reached=", missing, " FAILS=", fails)
 	get_tree().quit(1 if fails > 0 else 0)
 

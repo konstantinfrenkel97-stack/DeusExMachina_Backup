@@ -1,7 +1,7 @@
 class_name GameRegistry
 extends RefCounted
 ## Ссылки на ресурсы игры по неизменяемому id (поле `id` в AbilityResource, SpellResource,
-## CharacterResource, ItemResource, EssenceResource).
+## CharacterResource, ItemResource, EssenceResource, MissionResource, ThoughtsResource).
 ##
 ## Правило проекта: логика, сохранения и сравнения работают только с id. Текст (name,
 ## unit_name, spell_name…) — только для показа игроку и переводится в момент показа.
@@ -22,6 +22,16 @@ static func kind_of(id: StringName) -> StringName:
 
 static func path_of(id: StringName) -> String:
 	return str(ResourceIds.PATHS.get(id, ""))
+
+
+static var _id_by_path: Dictionary = {}
+
+## id ресурса по пути к файлу; &"" — если по этому пути нет ресурса из реестра.
+static func id_of_path(path: String) -> StringName:
+	if _id_by_path.is_empty():
+		for id in ResourceIds.PATHS:
+			_id_by_path[ResourceIds.PATHS[id]] = id
+	return _id_by_path.get(path, &"")
 
 
 ## Исходный ресурс по id (общий для всех, не менять!). Пусто — если id неизвестен.
