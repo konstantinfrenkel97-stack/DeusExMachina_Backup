@@ -110,7 +110,15 @@ func _show_creation_window() -> void:
 
 	main_vb.add_child(_build_creation_essence_counts_row())
 
-	# Слева: два слота эссенций.
+	row.add_child(_build_creation_slots_column())
+
+	row.add_child(_build_creation_result_column())
+
+	_build_creation_popup()
+	_update_creation_view()
+
+## Левая колонка окна творения: два слота эссенций (клик — выбор эссенции).
+func _build_creation_slots_column() -> VBoxContainer:
 	var slots_col := VBoxContainer.new()
 	slots_col.theme_type_variation = &"VBox16"
 	slots_col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -140,9 +148,10 @@ func _show_creation_window() -> void:
 		_screen._creation_slot_icons.append(tex)
 		_screen._creation_slot_hints.append(qmark)
 		slots_col.add_child(slot)
-	row.add_child(slots_col)
+	return slots_col
 
-	# Справа: место спрайта бога + имя + кнопка «Создать».
+## Правая колонка окна творения: спрайт будущего бога, имя и кнопка «Создать».
+func _build_creation_result_column() -> VBoxContainer:
 	var right_col := VBoxContainer.new()
 	right_col.theme_type_variation = &"VBox10"
 	right_col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -163,10 +172,7 @@ func _show_creation_window() -> void:
 	_screen._creation_create_btn.disabled = true
 	_screen._creation_create_btn.pressed.connect(_on_create_pressed)
 	right_col.add_child(_screen._creation_create_btn)
-	row.add_child(right_col)
-
-	_build_creation_popup()
-	_update_creation_view()
+	return right_col
 
 ## Клик по тёмному фону — закрыть окно.
 func _on_creation_bg_input(event: InputEvent) -> void:

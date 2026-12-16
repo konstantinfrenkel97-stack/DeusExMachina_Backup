@@ -43,11 +43,65 @@ var _unit_events: BattleUnitEvents:
 func _init(owner_scene: BattleScene) -> void:
 	_scene = owner_scene
 
+## Начало раунда. Порядок фаз важен (пассивки до регенерации, тик марок до аур и т.д.) —
+## он тот же, что был в одной функции на 240 строк.
 func start_new_round():
 	if _outcome.check_battle_end():
 		return
 
+	_round_start_unit_passives()
 
+	_round_start_regeneration()
+
+	_round_start_beautiful_stone()
+
+	for unit in _state.heroes_team + _state.enemies_team:
+		if unit and unit.current_hp > 0:
+			unit.start_new_round()
+
+	_round_start_cerberus()
+
+	_round_start_tick_marks()
+	
+	_round_start_luck_and_auras()
+	
+	_round_start_reset_counters()
+	
+	_state.wait_counter = 0
+	_state.current_round += 1
+	# Новичок: благословлённый (метка Арены) превращается на 1 ход раньше обычного.
+	if _state.current_round == 2:
+		_passives.apply_novice_transformation("novice_transformation_blessed")
+	# Новичок: на 3-м раунде превращается в Гладиатора/Гоплита
+	if _state.current_round == 3:
+		_passives.apply_novice_transformation()
+		_passives.apply_oboroten_round3_power()
+	_build_turn_order()
+	
+	if _state.turn_order.is_empty():
+		return
+	
+	_events.add_log(Tr.t("--- Раунд %d ---") % _state.current_round)
+	
+	# ═══ ЭФФЕКТЫ ЛОКАЦИЙ (начало раунда) ═══
+	_locations.location_helheim()
+	_locations.location_hell()
+	_locations.location_tunnels()
+	_locations.location_desert()
+	_locations.location_stars()
+	_locations.location_depths_label()
+	_locations.location_island()
+	_locations.location_swamp()
+	_scene.notify_units_changed()
+	
+	if _outcome.check_battle_end():
+		return
+	
+	_next_turn.call_deferred()
+
+
+## Начало раунда: пассивки бойцов — Шаман, Водолей, Альрауне, Друид, Сатир.
+func _round_start_unit_passives() -> void:
 	# ═══ Туннели — Шаман: +20 брони, если не перемещался в прошлом раунде ═══
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit and unit.current_hp > 0 and unit.special_effect_type == "shaman_no_move_armor":
@@ -106,6 +160,8 @@ func start_new_round():
 						_events.add_log(Tr.t("  → [Сад] %s получает 15 чистого урона за дебафф песни. HP: %d → %d") % [_st_foe.unit_name, _st_g_hp, _st_foe.current_hp])
 				_events.add_log(Tr.t("🎵 [Чарующая песня] %s: враги теряют ещё 4 атаки (всего -%d).") % [unit_st.unit_name, _st_stacks])
 
+## Начало раунда: регенерация фантазии, величия и HP от предметов и сюжетных бонусов.
+func _round_start_regeneration() -> void:
 	# ═══ Предметы: пассивная регенерация фантазии в начале раунда ═══
 	var _item_fantasy_regen: int = 0
 	for hero_it in _state.heroes_team:
@@ -146,16 +202,16 @@ func start_new_round():
 				if hero_reg.current_hp != _hp_before_reg:
 					_events.add_log(Tr.t("✨ [Артефакт] %s восстанавливает %d HP (%d → %d).") % [hero_reg.unit_name, _hp_regen_amount, _hp_before_reg, hero_reg.current_hp])
 
+## Артефакт «Красивый камень»: свободное место в отряде — призыв Булыжника.
+func _round_start_beautiful_stone() -> void:
 	# ═══ Артефакт «Красивый камень»: свободное место в отряде героев — призыв Булыжника ═══
 	for hero_bs in _state.heroes_team:
 		if hero_bs and hero_bs.current_hp > 0 and hero_bs.has_item_effect("beautiful_stone_summon_boulder"):
 			_passives.summon_beautiful_stone_boulder()
 			break
 
-	for unit in _state.heroes_team + _state.enemies_team:
-		if unit and unit.current_hp > 0:
-			unit.start_new_round()
-
+## Цербер «Трехголовый»: переключение числа ходов между раундами.
+func _round_start_cerberus() -> void:
 	# ═══ Цербер: «Трехголовый» — переключение числа ходов между раундами ═══
 	# Ульта, применённая в прошлом раунде, даёт ТРИ хода в этом; после него число ходов возвращается.
 	var _cb_seen: Dictionary = {}
@@ -175,12 +231,16 @@ func start_new_round():
 			unit_cb.mech.cerberus_three_active = true
 			_events.add_log(Tr.t("🐕 [Трехголовый] %s совершает три действия в этом раунде (величия за них не получает).") % unit_cb.unit_name)
 
+## Тик марок: сброс triggered_units, уменьшение rounds_left.
+func _round_start_tick_marks() -> void:
 	# Тик марок: сбрасываем triggered_units, уменьшаем rounds_left
 	_marks.tick()
 	_passives.apply_kappa_auras()
 	_passives.apply_siren_evasion_auras()
 	_passives.apply_mentor_accuracy_auras()
-	
+
+## Начало раунда: удача Шивы, Страдающая душа, ауры Ракшаса, сброс «Удара хаоса» Асуры, Мистический шут.
+func _round_start_luck_and_auras() -> void:
 	# Шива: в начале раунда базовая удача принимает случайное значение от 0 до 30%
 	# (Дамару поднимает верхнюю границу до 50%)
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -233,45 +293,15 @@ func start_new_round():
 				unit.apply_stat_change("crit", _missing_fantasy)
 				unit.active_effects.append(BattleEffect.make("crit", _missing_fantasy, -1, "jester_fantasy_luck", &"passive.jester"))
 				_events.add_log(Tr.t("🃏 [Шут] %s: +%d%% удачи за %d недостающей фантазии.") % [unit.unit_name, _missing_fantasy, _missing_fantasy])
-	
+
+## Сброс счётчиков раунда: смерти (Рыцарь «Отважный удар»), заклинания.
+func _round_start_reset_counters() -> void:
 	# Сброс отслеживания смертей (Замок: Рыцарь «Отважный удар»)
 	_state.heroes_died_this_round = false
 	_state.enemies_died_this_round = false
 	# Сброс заклинаний
 	_state.spells_used_this_round = 0
 	_state.max_spells_per_round = 2 if CombatManager.can_cast_two_spells() else 1
-	
-	_state.wait_counter = 0
-	_state.current_round += 1
-	# Новичок: благословлённый (метка Арены) превращается на 1 ход раньше обычного.
-	if _state.current_round == 2:
-		_passives.apply_novice_transformation("novice_transformation_blessed")
-	# Новичок: на 3-м раунде превращается в Гладиатора/Гоплита
-	if _state.current_round == 3:
-		_passives.apply_novice_transformation()
-		_passives.apply_oboroten_round3_power()
-	_build_turn_order()
-	
-	if _state.turn_order.is_empty():
-		return
-	
-	_events.add_log(Tr.t("--- Раунд %d ---") % _state.current_round)
-	
-	# ═══ ЭФФЕКТЫ ЛОКАЦИЙ (начало раунда) ═══
-	_locations.location_helheim()
-	_locations.location_hell()
-	_locations.location_tunnels()
-	_locations.location_desert()
-	_locations.location_stars()
-	_locations.location_depths_label()
-	_locations.location_island()
-	_locations.location_swamp()
-	_scene.notify_units_changed()
-	
-	if _outcome.check_battle_end():
-		return
-	
-	_next_turn.call_deferred()
 
 ## Строит очередь ходов раунда. Юнит с несколькими ходами (actions_per_round > 1) стоит в
 ## очереди столько раз, сколько ходов ему осталось, — все копии подряд по одной инициативе.
@@ -327,25 +357,12 @@ func _next_turn():
 		_next_turn.call_deferred()
 		return
 	
-	# ═══ Угорь: метка челюсти — отложенная атака 100% в начале след. хода ═══
-	if _state.active_unit.jaw_mark_target != null:
-		var _jm_target = _state.active_unit.jaw_mark_target
-		_state.active_unit.jaw_mark_target = null
-		if _jm_target and _jm_target.current_hp > 0 and _state.active_unit.current_hp > 0:
-			var _jm_dmg = _state.active_unit.damage
-			var _jm_hp_b = _jm_target.current_hp
-			_jm_target.take_damage(_jm_dmg)
-			_events.add_log(Tr.t("🦈 [Метка челюсти] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _jm_dmg, _jm_target.unit_name, _jm_hp_b, _jm_target.current_hp])
-			if _jm_target.current_hp <= 0:
-				_events.add_log(Tr.t("  → %s повержен меткой челюсти!") % _jm_target.unit_name)
-				_unit_events.on_unit_killed(_jm_target)
-				var _jm_team = _state.heroes_team if not _jm_target.is_enemy else _state.enemies_team
-				_formation.compact_team(_jm_team)
+	_trigger_jaw_mark()
 	
 	# Триггер стойки может сам закончить бой (последний противник погиб) — тогда
 	# _check_battle_end() обнуляет active_unit, поэтому стойку снимаем через локальную ссылку.
 	var turn_unit: Combatant = _state.active_unit
-	# === Стойка с эффектом: проверяем stance_effect_type ===
+	# === Стойка с эффектом: срабатывание в начале хода владельца (см. _trigger_stance_at_turn_start) ===
 	if _state.active_unit.active_stance != null:
 		var set = _state.active_unit.active_stance.stance_effect_type
 		if set == "thunder_wrath":
@@ -355,183 +372,12 @@ func _next_turn():
 			turn_unit.break_stance()
 			if _turn_aborted():
 				return
-		elif set == "indigo_hunt_stance":
-			_passives.trigger_indigo_hunt_stance(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "filibuster_double_hit":
-			_passives.trigger_filibuster_double_hit(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "bombardment_stance":
-			_passives.trigger_bombardment_stance(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "set_true_king":
-			_passives.trigger_set_true_king(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "loki_ragnarok":
-			_passives.trigger_loki_ragnarok(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "koschei_immortal":
-			# Бафф (броня + провокация) ставится при касте и держится, пока активна стойка;
-			# снимается в combatant.break_stance().
-			turn_unit.break_stance()
-		elif set == "odin_foresight":
-			# Не прерываем стойку — баффы обновляются каждый ход, пока её не собьют движением/станом.
-			_passives.refresh_odin_foresight_aura(_state.active_unit)
-		elif set == "oni_flaming_rain":
-			_passives.trigger_oni_flaming_rain(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "titan_indestructible":
-			turn_unit.break_stance()
-		elif set == "titan_born_to_battle":
-			_passives.trigger_titan_born_to_battle(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "immortal_my_battle_not_over":
-			_passives.trigger_immortal_my_battle_not_over(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "sphinx_statue_form":
-			_passives.trigger_sphinx_statue_form(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "scarab_bury_in_sand":
-			_passives.trigger_scarab_bury_in_sand(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "ra_sun_glory":
-			_passives.trigger_ra_sun_glory(_state.active_unit)
-			turn_unit.break_stance()
-		elif set == "nightmare_unforgettable":
-			# Кошмар: в начале след хода получает щит от смерти (эффект на 1 ход)
-			_state.active_unit.active_effects.append(BattleEffect.make("invulnerable", 0, 1, "nightmare_death_shield", &"nightmare.unforgettable"))
-			_events.add_log(Tr.t("😈 [Кошмар] %s: щит от смерти активирован на 1 ход.") % _state.active_unit.unit_name)
-			turn_unit.break_stance()
-		elif set == "lava_boar_heart":
-			# Восстановление 10% HP + увеличение отскока пассивки на 5%
-			var _lb_heal = int(_state.active_unit.max_hp * 0.10)
-			if _lb_heal > 0:
-				var _lb_hp_before = _state.active_unit.current_hp
-				_state.active_unit.apply_stat_change("hp", _lb_heal)
-				_events.add_log(Tr.t("🔥 [Горячее сердце] %s восстанавливает %d HP (%d → %d).") % [_state.active_unit.unit_name, _lb_heal, _lb_hp_before, _state.active_unit.current_hp])
-			var _warm_stacks = 0
-			for e in _state.active_unit.active_effects:
-				if e.effect_id == "lava_boar_warm_heart_stack":
-					_warm_stacks += 1
-			_state.active_unit.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "lava_boar_warm_heart_stack"))
-			_events.add_log(Tr.t("🔥 [Горячее сердце] %s: отражение урона усилено (%d%%).") % [_state.active_unit.unit_name, 10 + _warm_stacks * 5 + 5])
-			turn_unit.break_stance()
-		elif set == "kirin_lightning_dodge":
-			# +1 инициатива навсегда
-			_state.active_unit.apply_stat_change("initiative", 1)
-			_state.active_unit.active_effects.append(BattleEffect.make("initiative", 1, -1, "kirin_lightning_init", &"kirin.lightning_fast"))
-			_events.add_log(Tr.t("⚡ [Быстрый как молния] %s: +1 инициативы (итого %d).") % [_state.active_unit.unit_name, _state.active_unit.initiative])
-			turn_unit.break_stance()
-		elif set == "novice_training":
-			turn_unit.break_stance()
-		elif set == "hoplite_shield_wall":
-			turn_unit.break_stance()
-		elif set == "centaur_suppressive_fire":
-			turn_unit.break_stance()
-		elif set == "sea_power_stance":
-			var _sp_team = _state.enemies_team if _state.active_unit.is_enemy else _state.heroes_team
-			for _sp_ally in _sp_team:
-				if _sp_ally and _sp_ally.current_hp > 0:
-					_sp_ally.apply_stat_change("damage", 20)
-					_sp_ally.active_effects.append(BattleEffect.make("damage", 20, 1, "sea_power_buff", &"mermaid_sorceress.sea_power"))
-			_events.add_log(Tr.t("🌊 [Сила моря] Все союзники %s: +20 урона на 1 ход.") % _state.active_unit.unit_name)
-			turn_unit.break_stance()
-		elif set == "warrior_of_day_stance":
-			_state.active_unit.apply_stat_change("max_hp", 10)
-			_state.active_unit.current_hp += 10
-			_state.active_unit.apply_stat_change("armor", 10)
-			_state.active_unit.active_effects.append(BattleEffect.make("armor", 10, 3, "warrior_of_day_armor", &"golden_valkerie.warrior_of_day"))
-			_state.active_unit.apply_stat_change("evasion", 10)
-			_state.active_unit.active_effects.append(BattleEffect.make("evasion", 10, 3, "warrior_of_day_evasion", &"golden_valkerie.warrior_of_day"))
-			_events.add_log(Tr.t("☀ [Воин дня] %s: +10 макс. HP, +10 брони и +10 уклонения на 3 хода.") % _state.active_unit.unit_name)
-			turn_unit.break_stance()
-		elif set == "warrior_of_night_stance":
-			_state.active_unit.apply_stat_change("damage", 10)
-			_state.active_unit.active_effects.append(BattleEffect.make("damage", 10, 3, "warrior_of_night_damage", &"silver_valkerie.warrior_of_night"))
-			_state.active_unit.apply_stat_change("accuracy", 10)
-			_state.active_unit.active_effects.append(BattleEffect.make("accuracy", 10, 3, "warrior_of_night_accuracy", &"silver_valkerie.warrior_of_night"))
-			_state.active_unit.apply_stat_change("crit", 10)
-			_state.active_unit.active_effects.append(BattleEffect.make("crit", 10, 3, "warrior_of_night_crit", &"silver_valkerie.warrior_of_night"))
-			_events.add_log(Tr.t("🌙 [Воин ночи] %s: +10 урона, +10 точности и +10 удачи на 3 хода.") % _state.active_unit.unit_name)
-			turn_unit.break_stance()
-		elif set == "pegasus_arrow_rain":
-			var _ar_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
-			for _ar_foe in _ar_foe_team:
-				if _ar_foe and _ar_foe.current_hp > 0:
-					var _ar_dmg = int(_state.active_unit.damage * 0.8)
-					var _ar_hp_b = _ar_foe.current_hp
-					_ar_foe.take_damage(_ar_dmg)
-					_events.add_log(Tr.t("🏹 [Дождь стрел] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ar_dmg, _ar_foe.unit_name, _ar_hp_b, _ar_foe.current_hp])
-			turn_unit.break_stance()
-		# ═══ Замок — Шут: «Смертельный удар» — атака случайного врага на 60% HP ═══
-		elif set == "jester_deadly_strike":
-			var _ds_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
-			var _ds_targets: Array = []
-			for _ds_foe in _ds_foe_team:
-				if _ds_foe and _ds_foe.current_hp > 0:
-					_ds_targets.append(_ds_foe)
-			if not _ds_targets.is_empty():
-				var _ds_target = _ds_targets.pick_random()
-				var _ds_dmg = int(_ds_target.current_hp * 0.6)
-				var _ds_hp_b = _ds_target.current_hp
-				_ds_target.take_damage(_ds_dmg)
-				_events.add_log(Tr.t("🃏 [Смертельный удар] %s наносит %d урона %s (60%% текущего HP). HP: %d → %d") % [_state.active_unit.unit_name, _ds_dmg, _ds_target.unit_name, _ds_hp_b, _ds_target.current_hp])
-				if _ds_target.current_hp <= 0:
-					_events.add_log(Tr.t("  → %s повержен смертельным ударом!") % _ds_target.unit_name)
-					_ds_target.killed_by = _state.active_unit
-					_unit_events.on_unit_killed(_ds_target)
-					var _ds_team = _state.heroes_team if not _ds_target.is_enemy else _state.enemies_team
-					_formation.compact_team(_ds_team)
-			turn_unit.break_stance()
-		# ═══ Замок — Волшебник: «Армагеддон» — 0.8 урона всем остальным юнитам ═══
-		elif set == "wizard_armageddon":
-			for _ag_unit in _state.heroes_team + _state.enemies_team:
-				if _ag_unit and _ag_unit.current_hp > 0 and _ag_unit != _state.active_unit:
-					var _ag_dmg = int(_state.active_unit.damage * 0.8)
-					var _ag_hp_b = _ag_unit.current_hp
-					_ag_unit.take_damage(_ag_dmg)
-					_events.add_log(Tr.t("☄️ [Армагеддон] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ag_dmg, _ag_unit.unit_name, _ag_hp_b, _ag_unit.current_hp])
-					if _ag_unit.current_hp <= 0:
-						_events.add_log(Tr.t("  → %s повержен Армагеддоном!") % _ag_unit.unit_name)
-						_ag_unit.killed_by = _state.active_unit
-						_unit_events.on_unit_killed(_ag_unit)
-						var _ag_team = _state.heroes_team if not _ag_unit.is_enemy else _state.enemies_team
-						_formation.compact_team(_ag_team)
-			turn_unit.break_stance()
-		# ═══ Замок — простые UntilNextTurn стойки: просто сброс ═══
-		elif set == "princess_in_trouble":
-			turn_unit.break_stance()
-		elif set == "knight_magic_supremacy":
-			turn_unit.break_stance()
-		elif set == "guardsman_halt":
-			turn_unit.break_stance()
-		# ═══ Туннели — Дварф-кузнец: «Ковать железо» — жетон ковки ═══
-		elif set == "smith_forge":
-			_state.active_unit.mech.smith_forge_tokens += 1
-			var _forge_tokens: int = _state.active_unit.mech.smith_forge_tokens
-			_events.add_log(Tr.t("🔨 [Ковать железо] %s: получен жетон ковки (всего: %d).") % [_state.active_unit.unit_name, _forge_tokens])
-			turn_unit.break_stance()
-		# ═══ Туннели — Великан воин: «Обрушить потолок» — 0.7 урона всем врагам + -10 брони ═══
-		elif set == "giant_ceiling":
-			var _gc_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
-			for _gc_foe in _gc_foe_team:
-				if _gc_foe and _gc_foe.current_hp > 0:
-					var _gc_dmg = int(_state.active_unit.damage * 0.7)
-					var _gc_hp_b = _gc_foe.current_hp
-					_gc_foe.take_damage(_gc_dmg)
-					_events.add_log(Tr.t("⛰️ [Обрушить потолок] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _gc_dmg, _gc_foe.unit_name, _gc_hp_b, _gc_foe.current_hp])
-					_effects.add_debuff(_gc_foe, BattleEffect.make("armor", -10, -1, "giant_ceiling_armor", &"stone_giant_warrior.fall_the_ceiling"))
-					if _gc_foe.current_hp <= 0:
-						_events.add_log(Tr.t("  → %s повержен обрушенным потолком!") % _gc_foe.unit_name)
-						_gc_foe.killed_by = _state.active_unit
-						_unit_events.on_unit_killed(_gc_foe)
-						var _gc_team = _state.heroes_team if not _gc_foe.is_enemy else _state.enemies_team
-						_formation.compact_team(_gc_team)
-			turn_unit.break_stance()
-		
-		# === Кентавр: «Подавляющий обстрел» — враг получивший ход, получает урон ===
+		else:
+			_trigger_stance_at_turn_start(set, turn_unit)
+
 	if _turn_aborted():
 		return
+	# === Кентавр: «Подавляющий обстрел» — враг, получивший ход, получает урон ===
 	_passives.trigger_centaur_suppressive_fire(_state.active_unit)
 	if _turn_aborted():
 		return
@@ -562,17 +408,7 @@ func _next_turn():
 	if _turn_aborted():
 		return
 	
-	# === Посейдон: лечение за каждый уникальный бафф в начале хода ===
-	if _state.active_unit.special_effect_type == "poseidon_buff_heal":
-		_passives.trigger_poseidon_heal(_state.active_unit)
-
-	# ═══ Перо феникса: -5% максимального здоровья в начале хода носителя ═══
-	if _state.active_unit.has_item_effect("phoenix_feather") and _state.active_unit.current_hp > 0:
-		var _pf_dmg = int(_state.active_unit.max_hp * 0.05)
-		if _pf_dmg > 0:
-			var _pf_hp_b = _state.active_unit.current_hp
-			_state.active_unit.take_damage(_pf_dmg)
-			_events.add_log(Tr.t("🔥 [Перо феникса] %s теряет %d HP в начале хода (%d → %d).") % [_state.active_unit.unit_name, _pf_dmg, _pf_hp_b, _state.active_unit.current_hp])
+	_turn_start_unit_effects()
 
 	# Марки могли убить владельца хода (например, персистентная марка на его позиции)
 	# ещё до того, как ему дали действовать — без этой проверки waiting_for_player
@@ -607,6 +443,250 @@ func _next_turn():
 				return
 		_events.add_log(Tr.t("Ход врага: %s") % _state.active_unit.unit_name)
 		_run_enemy_turn(_state.active_unit)
+
+
+## Угорь: метка челюсти — отложенная атака 100% урона в начале следующего хода владельца.
+func _trigger_jaw_mark() -> void:
+	# ═══ Угорь: метка челюсти — отложенная атака 100% в начале след. хода ═══
+	if _state.active_unit.jaw_mark_target != null:
+		var _jm_target = _state.active_unit.jaw_mark_target
+		_state.active_unit.jaw_mark_target = null
+		if _jm_target and _jm_target.current_hp > 0 and _state.active_unit.current_hp > 0:
+			var _jm_dmg = _state.active_unit.damage
+			var _jm_hp_b = _jm_target.current_hp
+			_jm_target.take_damage(_jm_dmg)
+			_events.add_log(Tr.t("🦈 [Метка челюсти] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _jm_dmg, _jm_target.unit_name, _jm_hp_b, _jm_target.current_hp])
+			if _jm_target.current_hp <= 0:
+				_events.add_log(Tr.t("  → %s повержен меткой челюсти!") % _jm_target.unit_name)
+				_unit_events.on_unit_killed(_jm_target)
+				var _jm_team = _state.heroes_team if not _jm_target.is_enemy else _state.enemies_team
+				_formation.compact_team(_jm_team)
+
+## Начало хода: лечение Посейдона за баффы, потеря HP от Пера феникса.
+func _turn_start_unit_effects() -> void:
+	# === Посейдон: лечение за каждый уникальный бафф в начале хода ===
+	if _state.active_unit.special_effect_type == "poseidon_buff_heal":
+		_passives.trigger_poseidon_heal(_state.active_unit)
+
+	# ═══ Перо феникса: -5% максимального здоровья в начале хода носителя ═══
+	if _state.active_unit.has_item_effect("phoenix_feather") and _state.active_unit.current_hp > 0:
+		var _pf_dmg = int(_state.active_unit.max_hp * 0.05)
+		if _pf_dmg > 0:
+			var _pf_hp_b = _state.active_unit.current_hp
+			_state.active_unit.take_damage(_pf_dmg)
+			_events.add_log(Tr.t("🔥 [Перо феникса] %s теряет %d HP в начале хода (%d → %d).") % [_state.active_unit.unit_name, _pf_dmg, _pf_hp_b, _state.active_unit.current_hp])
+
+## Стойки, срабатывающие в начале хода владельца: stance_effect_type → обработчик.
+## Раньше — цепочка elif на 30 веток в _next_turn. После срабатывания стойка снимается,
+## кроме KEEP_STANCE_AT_TURN_START; BREAK_ONLY_AT_TURN_START — стойка просто снимается
+## (её эффект действовал «до следующего хода»). Стойки вне этих списков в начале хода
+## ничего не делают. «Гнев Бога Грома» — отдельно в _next_turn: он ждёт все 5 ударов.
+func _stance_turn_start_handlers() -> Dictionary[String, Callable]:
+	if _stance_handlers_cache.is_empty():
+		_stance_handlers_cache = {
+			"indigo_hunt_stance": _stance_indigo_hunt_stance,
+			"filibuster_double_hit": _stance_filibuster_double_hit,
+			"bombardment_stance": _stance_bombardment_stance,
+			"set_true_king": _stance_set_true_king,
+			"loki_ragnarok": _stance_loki_ragnarok,
+			"odin_foresight": _stance_odin_foresight,
+			"oni_flaming_rain": _stance_oni_flaming_rain,
+			"titan_born_to_battle": _stance_titan_born_to_battle,
+			"immortal_my_battle_not_over": _stance_immortal_my_battle_not_over,
+			"sphinx_statue_form": _stance_sphinx_statue_form,
+			"scarab_bury_in_sand": _stance_scarab_bury_in_sand,
+			"ra_sun_glory": _stance_ra_sun_glory,
+			"nightmare_unforgettable": _stance_nightmare_unforgettable,
+			"lava_boar_heart": _stance_lava_boar_heart,
+			"kirin_lightning_dodge": _stance_kirin_lightning_dodge,
+			"sea_power_stance": _stance_sea_power_stance,
+			"warrior_of_day_stance": _stance_warrior_of_day_stance,
+			"warrior_of_night_stance": _stance_warrior_of_night_stance,
+			"pegasus_arrow_rain": _stance_pegasus_arrow_rain,
+			"jester_deadly_strike": _stance_jester_deadly_strike,
+			"wizard_armageddon": _stance_wizard_armageddon,
+			"smith_forge": _stance_smith_forge,
+			"giant_ceiling": _stance_giant_ceiling,
+		}
+	return _stance_handlers_cache
+
+var _stance_handlers_cache: Dictionary[String, Callable] = {}
+
+const KEEP_STANCE_AT_TURN_START: Array[String] = ["odin_foresight"]
+const BREAK_ONLY_AT_TURN_START: Array[String] = [
+	"koschei_immortal",
+	"titan_indestructible",
+	"novice_training",
+	"hoplite_shield_wall",
+	"centaur_suppressive_fire",
+	"princess_in_trouble",
+	"knight_magic_supremacy",
+	"guardsman_halt",
+]
+
+func _trigger_stance_at_turn_start(stance_type: String, turn_unit: Combatant) -> void:
+	var handler: Callable = _stance_turn_start_handlers().get(stance_type, Callable())
+	if handler.is_valid():
+		handler.call()
+	elif not BREAK_ONLY_AT_TURN_START.has(stance_type):
+		return
+	if not KEEP_STANCE_AT_TURN_START.has(stance_type):
+		turn_unit.break_stance()
+
+func _stance_indigo_hunt_stance() -> void:
+	_passives.trigger_indigo_hunt_stance(_state.active_unit)
+
+func _stance_filibuster_double_hit() -> void:
+	_passives.trigger_filibuster_double_hit(_state.active_unit)
+
+func _stance_bombardment_stance() -> void:
+	_passives.trigger_bombardment_stance(_state.active_unit)
+
+func _stance_set_true_king() -> void:
+	_passives.trigger_set_true_king(_state.active_unit)
+
+func _stance_loki_ragnarok() -> void:
+	_passives.trigger_loki_ragnarok(_state.active_unit)
+
+func _stance_odin_foresight() -> void:
+	# Не прерываем стойку — баффы обновляются каждый ход, пока её не собьют движением/станом.
+	_passives.refresh_odin_foresight_aura(_state.active_unit)
+
+func _stance_oni_flaming_rain() -> void:
+	_passives.trigger_oni_flaming_rain(_state.active_unit)
+
+func _stance_titan_born_to_battle() -> void:
+	_passives.trigger_titan_born_to_battle(_state.active_unit)
+
+func _stance_immortal_my_battle_not_over() -> void:
+	_passives.trigger_immortal_my_battle_not_over(_state.active_unit)
+
+func _stance_sphinx_statue_form() -> void:
+	_passives.trigger_sphinx_statue_form(_state.active_unit)
+
+func _stance_scarab_bury_in_sand() -> void:
+	_passives.trigger_scarab_bury_in_sand(_state.active_unit)
+
+func _stance_ra_sun_glory() -> void:
+	_passives.trigger_ra_sun_glory(_state.active_unit)
+
+func _stance_nightmare_unforgettable() -> void:
+	# Кошмар: в начале след хода получает щит от смерти (эффект на 1 ход)
+	_state.active_unit.active_effects.append(BattleEffect.make("invulnerable", 0, 1, "nightmare_death_shield", &"nightmare.unforgettable"))
+	_events.add_log(Tr.t("😈 [Кошмар] %s: щит от смерти активирован на 1 ход.") % _state.active_unit.unit_name)
+
+func _stance_lava_boar_heart() -> void:
+	# Восстановление 10% HP + увеличение отскока пассивки на 5%
+	var _lb_heal = int(_state.active_unit.max_hp * 0.10)
+	if _lb_heal > 0:
+		var _lb_hp_before = _state.active_unit.current_hp
+		_state.active_unit.apply_stat_change("hp", _lb_heal)
+		_events.add_log(Tr.t("🔥 [Горячее сердце] %s восстанавливает %d HP (%d → %d).") % [_state.active_unit.unit_name, _lb_heal, _lb_hp_before, _state.active_unit.current_hp])
+	var _warm_stacks = 0
+	for e in _state.active_unit.active_effects:
+		if e.effect_id == "lava_boar_warm_heart_stack":
+			_warm_stacks += 1
+	_state.active_unit.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "lava_boar_warm_heart_stack"))
+	_events.add_log(Tr.t("🔥 [Горячее сердце] %s: отражение урона усилено (%d%%).") % [_state.active_unit.unit_name, 10 + _warm_stacks * 5 + 5])
+
+func _stance_kirin_lightning_dodge() -> void:
+	# +1 инициатива навсегда
+	_state.active_unit.apply_stat_change("initiative", 1)
+	_state.active_unit.active_effects.append(BattleEffect.make("initiative", 1, -1, "kirin_lightning_init", &"kirin.lightning_fast"))
+	_events.add_log(Tr.t("⚡ [Быстрый как молния] %s: +1 инициативы (итого %d).") % [_state.active_unit.unit_name, _state.active_unit.initiative])
+
+func _stance_sea_power_stance() -> void:
+	var _sp_team = _state.enemies_team if _state.active_unit.is_enemy else _state.heroes_team
+	for _sp_ally in _sp_team:
+		if _sp_ally and _sp_ally.current_hp > 0:
+			_sp_ally.apply_stat_change("damage", 20)
+			_sp_ally.active_effects.append(BattleEffect.make("damage", 20, 1, "sea_power_buff", &"mermaid_sorceress.sea_power"))
+	_events.add_log(Tr.t("🌊 [Сила моря] Все союзники %s: +20 урона на 1 ход.") % _state.active_unit.unit_name)
+
+func _stance_warrior_of_day_stance() -> void:
+	_state.active_unit.apply_stat_change("max_hp", 10)
+	_state.active_unit.current_hp += 10
+	_state.active_unit.apply_stat_change("armor", 10)
+	_state.active_unit.active_effects.append(BattleEffect.make("armor", 10, 3, "warrior_of_day_armor", &"golden_valkerie.warrior_of_day"))
+	_state.active_unit.apply_stat_change("evasion", 10)
+	_state.active_unit.active_effects.append(BattleEffect.make("evasion", 10, 3, "warrior_of_day_evasion", &"golden_valkerie.warrior_of_day"))
+	_events.add_log(Tr.t("☀ [Воин дня] %s: +10 макс. HP, +10 брони и +10 уклонения на 3 хода.") % _state.active_unit.unit_name)
+
+func _stance_warrior_of_night_stance() -> void:
+	_state.active_unit.apply_stat_change("damage", 10)
+	_state.active_unit.active_effects.append(BattleEffect.make("damage", 10, 3, "warrior_of_night_damage", &"silver_valkerie.warrior_of_night"))
+	_state.active_unit.apply_stat_change("accuracy", 10)
+	_state.active_unit.active_effects.append(BattleEffect.make("accuracy", 10, 3, "warrior_of_night_accuracy", &"silver_valkerie.warrior_of_night"))
+	_state.active_unit.apply_stat_change("crit", 10)
+	_state.active_unit.active_effects.append(BattleEffect.make("crit", 10, 3, "warrior_of_night_crit", &"silver_valkerie.warrior_of_night"))
+	_events.add_log(Tr.t("🌙 [Воин ночи] %s: +10 урона, +10 точности и +10 удачи на 3 хода.") % _state.active_unit.unit_name)
+
+func _stance_pegasus_arrow_rain() -> void:
+	var _ar_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
+	for _ar_foe in _ar_foe_team:
+		if _ar_foe and _ar_foe.current_hp > 0:
+			var _ar_dmg = int(_state.active_unit.damage * 0.8)
+			var _ar_hp_b = _ar_foe.current_hp
+			_ar_foe.take_damage(_ar_dmg)
+			_events.add_log(Tr.t("🏹 [Дождь стрел] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ar_dmg, _ar_foe.unit_name, _ar_hp_b, _ar_foe.current_hp])
+
+## ═══ Замок — Шут: «Смертельный удар» — атака случайного врага на 60% HP ═══
+func _stance_jester_deadly_strike() -> void:
+	var _ds_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
+	var _ds_targets: Array = []
+	for _ds_foe in _ds_foe_team:
+		if _ds_foe and _ds_foe.current_hp > 0:
+			_ds_targets.append(_ds_foe)
+	if not _ds_targets.is_empty():
+		var _ds_target = _ds_targets.pick_random()
+		var _ds_dmg = int(_ds_target.current_hp * 0.6)
+		var _ds_hp_b = _ds_target.current_hp
+		_ds_target.take_damage(_ds_dmg)
+		_events.add_log(Tr.t("🃏 [Смертельный удар] %s наносит %d урона %s (60%% текущего HP). HP: %d → %d") % [_state.active_unit.unit_name, _ds_dmg, _ds_target.unit_name, _ds_hp_b, _ds_target.current_hp])
+		if _ds_target.current_hp <= 0:
+			_events.add_log(Tr.t("  → %s повержен смертельным ударом!") % _ds_target.unit_name)
+			_ds_target.killed_by = _state.active_unit
+			_unit_events.on_unit_killed(_ds_target)
+			var _ds_team = _state.heroes_team if not _ds_target.is_enemy else _state.enemies_team
+			_formation.compact_team(_ds_team)
+
+## ═══ Замок — Волшебник: «Армагеддон» — 0.8 урона всем остальным юнитам ═══
+func _stance_wizard_armageddon() -> void:
+	for _ag_unit in _state.heroes_team + _state.enemies_team:
+		if _ag_unit and _ag_unit.current_hp > 0 and _ag_unit != _state.active_unit:
+			var _ag_dmg = int(_state.active_unit.damage * 0.8)
+			var _ag_hp_b = _ag_unit.current_hp
+			_ag_unit.take_damage(_ag_dmg)
+			_events.add_log(Tr.t("☄️ [Армагеддон] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _ag_dmg, _ag_unit.unit_name, _ag_hp_b, _ag_unit.current_hp])
+			if _ag_unit.current_hp <= 0:
+				_events.add_log(Tr.t("  → %s повержен Армагеддоном!") % _ag_unit.unit_name)
+				_ag_unit.killed_by = _state.active_unit
+				_unit_events.on_unit_killed(_ag_unit)
+				var _ag_team = _state.heroes_team if not _ag_unit.is_enemy else _state.enemies_team
+				_formation.compact_team(_ag_team)
+
+## ═══ Туннели — Дварф-кузнец: «Ковать железо» — жетон ковки ═══
+func _stance_smith_forge() -> void:
+	_state.active_unit.mech.smith_forge_tokens += 1
+	var _forge_tokens: int = _state.active_unit.mech.smith_forge_tokens
+	_events.add_log(Tr.t("🔨 [Ковать железо] %s: получен жетон ковки (всего: %d).") % [_state.active_unit.unit_name, _forge_tokens])
+
+## ═══ Туннели — Великан воин: «Обрушить потолок» — 0.7 урона всем врагам + -10 брони ═══
+func _stance_giant_ceiling() -> void:
+	var _gc_foe_team = _state.heroes_team if _state.active_unit.is_enemy else _state.enemies_team
+	for _gc_foe in _gc_foe_team:
+		if _gc_foe and _gc_foe.current_hp > 0:
+			var _gc_dmg = int(_state.active_unit.damage * 0.7)
+			var _gc_hp_b = _gc_foe.current_hp
+			_gc_foe.take_damage(_gc_dmg)
+			_events.add_log(Tr.t("⛰️ [Обрушить потолок] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _gc_dmg, _gc_foe.unit_name, _gc_hp_b, _gc_foe.current_hp])
+			_effects.add_debuff(_gc_foe, BattleEffect.make("armor", -10, -1, "giant_ceiling_armor", &"stone_giant_warrior.fall_the_ceiling"))
+			if _gc_foe.current_hp <= 0:
+				_events.add_log(Tr.t("  → %s повержен обрушенным потолком!") % _gc_foe.unit_name)
+				_gc_foe.killed_by = _state.active_unit
+				_unit_events.on_unit_killed(_gc_foe)
+				var _gc_team = _state.heroes_team if not _gc_foe.is_enemy else _state.enemies_team
+				_formation.compact_team(_gc_team)
 
 ## Марки, стойки и пассивки начала хода могут сами закончить бой: _check_battle_end()
 ## тогда выключает battle_running и обнуляет active_unit — продолжать ход нельзя.

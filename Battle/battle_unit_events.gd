@@ -100,6 +100,23 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 	if victim.death_processed:
 		return
 	victim.death_processed = true
+	_death_castle_reactions(victim, log_lines)
+
+	_death_bookkeeping(victim)
+
+	_death_opposing_team_reactions(victim, log_lines)
+	
+	_death_ally_reactions(victim, log_lines)
+	# Арт погибшего убирается со сцены, чтобы он не перекрывал живых юнитов.
+	_events.unit_visual_removed.emit(victim)
+	# Убираем погибшего из очереди ходов и обновляем полосу.
+	_state.turn_order = _state.turn_order.filter(func(u): return u != victim)
+	_events.turn_order_changed.emit()
+
+
+## Смерть бойца, Замок: смерти раунда (Рыцарь «Отважный удар»), убийца (Стражник, Принцесса),
+## предсмертное проклятие Принцессы.
+func _death_castle_reactions(victim: Combatant, log_lines: Array) -> void:
 	# Замок: трекинг смертей в этом раунде (Рыцарь «Отважный удар»)
 	if victim.is_enemy:
 		_state.enemies_died_this_round = true
@@ -132,6 +149,8 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 		else:
 			_events.add_log(_pmsg)
 
+## Смерть бойца: снять отслеживание Топи, записать в «кладбище» команды (Жрец Анубиса).
+func _death_bookkeeping(victim: Combatant) -> void:
 	# Очистка локации Топь
 	if victim == _state.swamp_tracked_unit:
 		_state.swamp_tracked_unit = null
@@ -147,6 +166,8 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 		if not _state.hero_graveyard.has(victim):
 			_state.hero_graveyard.append(victim)
 
+## Смерть бойца — реакции противников: визг Банши, величие Сета, фантазия Аида.
+func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void:
 	# Банши: при смерти все герои получают +20 к урону на 1 ход
 	if victim.is_enemy and victim.special_effect_type == "banshee_death_debuff":
 		for hero in _state.heroes_team:
@@ -181,7 +202,10 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 			else:
 				_events.add_log(msg2)
 			_events.fantasy_changed.emit()
-	
+
+## Смерть бойца — реакции его союзников: Лернейский лев, Золотой скарабей, Краб-коллектор,
+## Жрец Анубиса.
+func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 	# ═══ Лернейский лев: при смерти союзника — полностью восстановить HP ═══
 	var victim_team = _state.enemies_team if victim.is_enemy else _state.heroes_team
 	for ally in victim_team:
@@ -263,11 +287,6 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 				_events.add_log(_msg)
 			_events.unit_visual_needed.emit(revived)
 			_scene.notify_units_changed()
-	# Арт погибшего убирается со сцены, чтобы он не перекрывал живых юнитов.
-	_events.unit_visual_removed.emit(victim)
-	# Убираем погибшего из очереди ходов и обновляем полосу.
-	_state.turn_order = _state.turn_order.filter(func(u): return u != victim)
-	_events.turn_order_changed.emit()
 
 ## Проверяет, есть ли живой юнит с указанной пассивкой в команде
 ## _has_special_on_team перенесена в battle_effects.gd (см. effects._has_special_on_team()).
