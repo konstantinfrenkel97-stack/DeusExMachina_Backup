@@ -1,10 +1,9 @@
 extends RefCounted
 class_name AbilityContext
 
-## Состояние одного применения способности для обработчиков маркеров
-## (Battle/ability_marker_handlers.gd). Заполняется в BattleAbilities._use_ability()
-## перед вызовом обработчика текущей цели; изменённые обработчиком значения
-## (total_damage_dealt, attack_landed, ...) после вызова переносятся обратно.
+## Состояние одного применения способности — единственное: BattleAbilities.use_ability()
+## и все его фазы (_resolve_target, _compute_hit_damage, …) и обработчики маркеров
+## (Battle/ability_marker_handlers.gd) читают и меняют одни и те же поля, без копий туда-обратно.
 
 var attacker: Combatant
 var defender: Combatant
@@ -44,20 +43,3 @@ func _init(p_attacker: Combatant, p_defender: Combatant, p_ability: AbilityResou
 	targets = p_targets
 	log_lines = p_log_lines
 	voodoo_effect_snapshot = p_voodoo_snapshot
-
-## Текущая цель и состояние цикла по целям — перед вызовом обработчика.
-func load_target(p_target: Combatant, p_target_idx: int, p_deals_damage: bool, p_attack_landed: bool, p_is_crit_landed: bool, p_total_damage_dealt: int, p_kraken_ink_bonus_given: bool) -> void:
-	target = p_target
-	target_idx = p_target_idx
-	deals_damage = p_deals_damage
-	attack_landed = p_attack_landed
-	is_crit_landed = p_is_crit_landed
-	total_damage_dealt = p_total_damage_dealt
-	_kraken_ink_bonus_given = p_kraken_ink_bonus_given
-
-## Расчёт урона текущего попадания — перед модификаторами урона (фазы damage_*).
-func load_hit(p_is_crit: bool, p_raw_damage: int, p_final_damage: int, p_dmg_result: Dictionary) -> void:
-	is_crit = p_is_crit
-	raw_damage = p_raw_damage
-	final_damage = p_final_damage
-	dmg_result = p_dmg_result
