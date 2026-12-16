@@ -43,15 +43,15 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 static func _count_debuffs(unit: Combatant) -> int:
 	var debuff_sources = {}
 	for eff in unit.active_effects:
-		var val = Combatant._effect_get(eff, "value", 0)
+		var val = eff.value
 		if val < 0:
-			var src = Combatant._effect_get(eff, "source_id", "")
-			var eid = Combatant._effect_get(eff, "effect_id", "")
+			var src = eff.source_id
+			var eid = eff.effect_id
 			var key = src if src != "" else eid
 			if key != "":
 				debuff_sources[key] = true
 			else:
-				debuff_sources[Combatant._effect_get(eff, "stat", "")] = true
+				debuff_sources[eff.stat] = true
 	return debuff_sources.size()
 
 static func _get_target_with_most_debuffs(heroes: Array, ability: AbilityResource) -> Combatant:

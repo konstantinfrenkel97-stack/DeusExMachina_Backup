@@ -241,7 +241,7 @@ func _needs_manual_target(ab: AbilityResource, is_ultimate: bool) -> bool:
 
 func _ultimate_blocked(hero: Combatant) -> bool:
 	for e in hero.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == "ultimate_blocked":
+		if e.effect_id == "ultimate_blocked":
 			return true
 	return false
 

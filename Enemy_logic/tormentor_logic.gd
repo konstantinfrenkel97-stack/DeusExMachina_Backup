@@ -18,8 +18,8 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if h == null or h.current_hp <= 0:
 			continue
 		for eff in h.active_effects:
-			var st = Combatant._effect_get(eff, "stat", "")
-			var v = Combatant._effect_get(eff, "value", 0)
+			var st = eff.stat
+			var v = eff.value
 			if st == "periodic_damage" or v < 0:
 				total_debuffs += 1
 	if symphony_ab != null and total_debuffs >= 4 and randf() < 0.70:

@@ -38,7 +38,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 ## Проверяет, есть ли на юните активная метка провокации.
 static func _has_provocation_mark(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
-		if Combatant._effect_get(effect, "stat", "") == "provocation_mark":
+		if effect.stat == "provocation_mark":
 			return true
 	return false
 

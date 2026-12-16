@@ -51,7 +51,7 @@ func _run():
 	for k in 30: await get_tree().process_frame
 	await RealTimeWait.wait(self, 2.5)
 	for u in scn.state.heroes_team:
-		if u: print("EFFECTS %s: %s" % [u.unit_name, u.active_effects.map(func(e): return [Combatant._effect_get(e,"stat",""), Combatant._effect_get(e,"value",0), Combatant._effect_get(e,"effect_id","")])])
+		if u: print("EFFECTS %s: %s" % [u.unit_name, u.active_effects.map(func(e): return [e.stat, e.value, e.effect_id])])
 	var tested_tooltip := false
 	var numeric_lines := 0
 	for pair in [[scn.state.heroes_team, scn.hero_visuals], [scn.state.enemies_team, scn.enemy_visuals]]:

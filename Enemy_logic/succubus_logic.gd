@@ -18,7 +18,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if h == null or h.current_hp <= 0:
 			continue
 		for eff in h.active_effects:
-			if Combatant._effect_get(eff, "stat", "") == "provocation_mark":
+			if eff.stat == "provocation_mark":
 				has_prov = true
 				break
 		if has_prov:

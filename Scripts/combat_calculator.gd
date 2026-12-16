@@ -58,7 +58,7 @@ static func calculate_ability_damage(attacker: Combatant, target: Combatant, abi
 	# Нанауэ: +50% урона по целям с периодическим уроном (пассивка «жажда крови»)
 	if attacker.special_effect_type == "nanau_bloodlust":
 		for e in target.active_effects:
-			if Combatant._effect_get(e, "stat", "") == "periodic_damage":
+			if e.stat == "periodic_damage":
 				total_damage = int(total_damage * 1.5)
 				break
 
@@ -113,7 +113,7 @@ static func preview_ability_damage(attacker: Combatant, target: Combatant, abili
 
 	if attacker.special_effect_type == "nanau_bloodlust":
 		for e in target.active_effects:
-			if Combatant._effect_get(e, "stat", "") == "periodic_damage":
+			if e.stat == "periodic_damage":
 				total_damage = int(total_damage * 1.5)
 				break
 

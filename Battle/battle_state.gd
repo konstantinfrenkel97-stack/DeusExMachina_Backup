@@ -89,7 +89,7 @@ func has_effect_id(unit: Combatant, effect_id: String) -> bool:
 	if unit == null:
 		return false
 	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == effect_id:
+		if eff.effect_id == effect_id:
 			return true
 	return false
 
@@ -97,28 +97,28 @@ func has_effect_id(unit: Combatant, effect_id: String) -> bool:
 func count_debuffs_on_unit(unit: Combatant) -> int:
 	var debuff_sources = {}
 	for eff in unit.active_effects:
-		var val = Combatant._effect_get(eff, "value", 0)
+		var val = eff.value
 		if val < 0:
-			var src = Combatant._effect_get(eff, "source_id", "")
-			var eid = Combatant._effect_get(eff, "effect_id", "")
+			var src = eff.source_id
+			var eid = eff.effect_id
 			var key = src if src != "" else eid
 			if key != "":
 				debuff_sources[key] = true
 			else:
-				debuff_sources[Combatant._effect_get(eff, "stat", "")] = true
+				debuff_sources[eff.stat] = true
 	return debuff_sources.size()
 
 ## Число РАЗНЫХ баффов на юните (по источнику: способность / effect_id / стат).
 func count_buffs_on_unit(unit: Combatant) -> int:
 	var buff_sources = {}
 	for eff in unit.active_effects:
-		var val = Combatant._effect_get(eff, "value", 0)
+		var val = eff.value
 		if val > 0:
-			var src = Combatant._effect_get(eff, "source_id", "")
-			var eid = Combatant._effect_get(eff, "effect_id", "")
+			var src = eff.source_id
+			var eid = eff.effect_id
 			var key = src if src != "" else eid
 			if key != "":
 				buff_sources[key] = true
 			else:
-				buff_sources[Combatant._effect_get(eff, "stat", "")] = true
+				buff_sources[eff.stat] = true
 	return buff_sources.size()

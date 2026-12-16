@@ -160,7 +160,7 @@ func _apply_battle_start_item_effects() -> void:
 			continue
 		if hero.has_item_effect("druidic_potion_of_strength"):
 			hero.apply_stat_change("damage", 20)
-			hero.active_effects.append({"stat": "damage", "value": 20, "duration": 1, "effect_id": "druidic_potion_of_strength", "source_id": &"item.druidic_potion_of_strength"})
+			hero.active_effects.append(BattleEffect.make("damage", 20, 1, "druidic_potion_of_strength", &"item.druidic_potion_of_strength"))
 
 func _apply_pending_mission_party_effects() -> void:
 	var fantasy_delta: int = int(CombatManager.battle.fantasy_delta)
@@ -329,7 +329,7 @@ func _apply_mission_buff(b, unit: Combatant) -> void:
 				val = int(unit.max_hp * val / 100.0)
 		10:
 			effect_stat = "majesty_regen"
-	unit.active_effects.append({"stat": effect_stat, "value": val, "duration": dur, "source_id": &"mission.spell"})
+	unit.active_effects.append(BattleEffect.make(effect_stat, val, dur, "", &"mission.spell"))
 
 func spawn_teams_from_resources():
 	# Загружаем героев

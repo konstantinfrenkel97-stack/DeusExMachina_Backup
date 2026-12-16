@@ -58,7 +58,7 @@ func _run():
 	var hp0: int = dw.current_hp
 	scn._abilities.use_ability(dw, dw, ab_shield)
 	await RealTimeWait.wait(self, 1.0)
-	print("DWARF hp %d -> %d armor_effects=%s" % [hp0, dw.current_hp, dw.active_effects.filter(func(e): return e.get("stat","") == "armor")])
+	print("DWARF hp %d -> %d armor_effects=%s" % [hp0, dw.current_hp, dw.active_effects.filter(func(e): return e.stat == "armor")])
 	if dw.current_hp < hp0: _f("гном ранил сам себя")
 	# 2) Красный Они «Пламенный дождь» (стойка, цель — сам)
 	var oni = by.get("Красный Они")
@@ -83,8 +83,8 @@ func _run():
 	await RealTimeWait.wait(self, 1.0)
 	print("BLOOD dwarf hp=%d log=%s" % [dw.current_hp, log.slice(lb)])
 	if dw.current_hp != dw.max_hp: _f("Кровь единорога не вылечила союзника полностью")
-	thor.active_effects.append({"stat": "accuracy", "value": -5, "duration": 3, "source_id": "probe"})
-	thor.active_effects.append({"stat": "evasion", "value": -5, "duration": 3, "source_id": "probe"})
+	thor.active_effects.append(BattleEffect.make("accuracy", -5, 3, "", "probe"))
+	thor.active_effects.append(BattleEffect.make("evasion", -5, 3, "", "probe"))
 	uni.accuracy_modifier += 500
 	lb = log.size()
 	scn._abilities.use_ability(uni, thor, ab_horn)

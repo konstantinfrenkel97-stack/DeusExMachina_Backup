@@ -7,7 +7,7 @@ class_name HellhoundLogic
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var has_no_fear = false
 	for eff in monster.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == "hellhound_no_fear":
+		if eff.effect_id == "hellhound_no_fear":
 			has_no_fear = true
 			break
 	var no_fear_ab = null

@@ -71,7 +71,7 @@ func _run():
 					scn._turns.on_skip_turn_pressed()
 		var dur := -99
 		for e in thor.active_effects:
-			if e.get("effect_id", "") == "thor_hammer_of_lightning": dur = e.get("duration", 0)
+			if e.effect_id == "thor_hammer_of_lightning": dur = e.duration
 		dur_seen.append(dur)
 		var enemy = null
 		for e in scn.state.enemies_team: if e and e.current_hp > 0: enemy = e; break

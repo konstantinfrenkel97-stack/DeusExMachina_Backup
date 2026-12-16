@@ -26,10 +26,10 @@ func apply_kappa_auras():
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
-			var eid = Combatant._effect_get(unit.active_effects[i], "effect_id", "")
+			var eid = unit.active_effects[i].effect_id
 			if eid == "kappa_warrior_aura" or eid == "kappa_shaman_aura":
-				var stat = Combatant._effect_get(unit.active_effects[i], "stat", "")
-				var val  = Combatant._effect_get(unit.active_effects[i], "value", 0)
+				var stat = unit.active_effects[i].stat
+				var val  = unit.active_effects[i].value
 				unit.apply_stat_change(stat, -val)
 				unit.active_effects.remove_at(i)
 			else:
@@ -46,18 +46,12 @@ func apply_kappa_auras():
 					if behind:
 						var aura_val = 10
 						behind.apply_stat_change("armor", aura_val)
-						behind.active_effects.append({
-							"stat": "armor", "value": aura_val,
-							"duration": -1, "effect_id": "kappa_warrior_aura"
-						})
+						behind.active_effects.append(BattleEffect.make("armor", aura_val, -1, "kappa_warrior_aura"))
 				"kappa_shaman":
 					var front = _state.get_unit_at_position(team, unit.position_index - 1)
 					if front:
 						front.apply_stat_change("armor", 10)
-						front.active_effects.append({
-							"stat": "armor", "value": 10,
-							"duration": -1, "effect_id": "kappa_shaman_aura"
-						})
+						front.active_effects.append(BattleEffect.make("armor", 10, -1, "kappa_shaman_aura"))
 
 ## Сирена: +10 уклонения за каждого живого союзника (пересчитывается)
 func apply_siren_evasion_auras():
@@ -66,9 +60,9 @@ func apply_siren_evasion_auras():
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
-			var eid = Combatant._effect_get(unit.active_effects[i], "effect_id", "")
+			var eid = unit.active_effects[i].effect_id
 			if eid == "siren_ally_evasion":
-				var val = Combatant._effect_get(unit.active_effects[i], "value", 0)
+				var val = unit.active_effects[i].value
 				unit.apply_stat_change("evasion", -val)
 				unit.active_effects.remove_at(i)
 			else:
@@ -87,10 +81,7 @@ func apply_siren_evasion_auras():
 						alive_count += 1
 				var aura_val = alive_count * 10
 				unit.apply_stat_change("evasion", aura_val)
-				unit.active_effects.append({
-					"stat": "evasion", "value": aura_val, "duration": -1,
-					"effect_id": "siren_ally_evasion", "source_id": &"siren"
-				})
+				unit.active_effects.append(BattleEffect.make("evasion", aura_val, -1, "siren_ally_evasion", &"siren"))
 				_scene.events.add_log(Tr.t("🧜‍♀️ [Сирена] %s: +%d уклонения (%d союзников).") % [unit.unit_name, aura_val, alive_count])
 
 ## Наставник: все союзники получают +15 точности, пока Наставник жив (пересчитывается)
@@ -100,9 +91,9 @@ func apply_mentor_accuracy_auras():
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
-			var eid = Combatant._effect_get(unit.active_effects[i], "effect_id", "")
+			var eid = unit.active_effects[i].effect_id
 			if eid == "mentor_accuracy_aura":
-				var val = Combatant._effect_get(unit.active_effects[i], "value", 0)
+				var val = unit.active_effects[i].value
 				unit.apply_stat_change("accuracy", -val)
 				unit.active_effects.remove_at(i)
 			else:
@@ -116,7 +107,7 @@ func apply_mentor_accuracy_auras():
 				for ally in team:
 					if ally and ally.current_hp > 0:
 						ally.apply_stat_change("accuracy", 15)
-						ally.active_effects.append({"stat": "accuracy", "value": 15, "duration": -1, "effect_id": "mentor_accuracy_aura", "source_id": &"mentor"})
+						ally.active_effects.append(BattleEffect.make("accuracy", 15, -1, "mentor_accuracy_aura", &"mentor"))
 
 ## Кентавр: «Подавляющий обстрел» — когда враг начинает ход, получает 0.6 урона от Кентавра
 func trigger_centaur_suppressive_fire(active_unit: Combatant):
@@ -230,7 +221,7 @@ func apply_oboroten_round3_power():
 				continue
 			var _already = false
 			for e in unit.active_effects:
-				if Combatant._effect_get(e, "effect_id", "") == "oboroten_round3_power":
+				if e.effect_id == "oboroten_round3_power":
 					_already = true
 					break
 			if _already:
@@ -238,9 +229,9 @@ func apply_oboroten_round3_power():
 			unit.apply_stat_change("evasion", 30)
 			unit.apply_stat_change("crit", 30)
 			unit.apply_stat_change("damage", 30)
-			unit.active_effects.append({"stat": "evasion", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_id": &"passive.oboroten"})
-			unit.active_effects.append({"stat": "crit", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_id": &"passive.oboroten"})
-			unit.active_effects.append({"stat": "damage", "value": 30, "duration": -1, "effect_id": "oboroten_round3_power", "source_id": &"passive.oboroten"})
+			unit.active_effects.append(BattleEffect.make("evasion", 30, -1, "oboroten_round3_power", &"passive.oboroten"))
+			unit.active_effects.append(BattleEffect.make("crit", 30, -1, "oboroten_round3_power", &"passive.oboroten"))
+			unit.active_effects.append(BattleEffect.make("damage", 30, -1, "oboroten_round3_power", &"passive.oboroten"))
 			_scene.events.add_log(Tr.t("🐺 [Оборотень] %s: с 3-го раунда +30 уклонения, +30 удачи, +30 урона.") % unit.unit_name)
 
 # ══════════════════════════════════════════════
@@ -271,7 +262,7 @@ func summon_boulder(summoner: Combatant, log_lines: Array):
 	boulder.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(boulder))
 	boulder.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(boulder))
 	# Постоянная метка провокации
-	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_id": &"bolder"})
+	boulder.active_effects.append(BattleEffect.make("provocation_mark", 1, -1, "provocation_mark", &"bolder"))
 	# Создать визуал
 	var pos_node_name = pos_prefix + "/Pos" + str(empty_pos + 1)
 	if _scene.has_node(pos_node_name):
@@ -303,7 +294,7 @@ func summon_beautiful_stone_boulder() -> void:
 	boulder.phoenix_feather_shield_triggered.connect(_scene._unit_events.on_phoenix_shield_triggered.bind(boulder))
 	boulder.koschei_life_shield_triggered.connect(_scene._unit_events.on_koschei_life_shield_triggered.bind(boulder))
 	boulder.immortal_death_shield_triggered.connect(_scene._unit_events.on_immortal_death_shield_triggered.bind(boulder))
-	boulder.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "provocation_mark", "source_id": &"item.beautiful_stone"})
+	boulder.active_effects.append(BattleEffect.make("provocation_mark", 1, -1, "provocation_mark", &"item.beautiful_stone"))
 	var pos_node_name = "HeroPositions/Pos" + str(empty_pos + 1)
 	if _scene.has_node(pos_node_name):
 		_scene.events.unit_spawned.emit(boulder, pos_node_name, true, empty_pos)
@@ -394,10 +385,10 @@ func remove_indigo_trail_buffs(unit: Combatant, log_lines: Array):
 	var i = 0
 	while i < unit.active_effects.size():
 		var eff = unit.active_effects[i]
-		var src = Combatant._effect_get(eff, "source_id", "")
+		var src = eff.source_id
 		if src == &"indigo.take_trail":
-			var stat = Combatant._effect_get(eff, "stat", "")
-			var val = Combatant._effect_get(eff, "value", 0)
+			var stat = eff.stat
+			var val = eff.value
 			if stat != "" and val != 0:
 				unit.apply_stat_change(stat, -val)
 			unit.active_effects.remove_at(i)
@@ -484,7 +475,7 @@ func redirect_majesty_to_set_true_king(unit: Combatant, amount: int, log_lines: 
 			unit.apply_stat_change("hp", heal_amount)
 			unit.apply_stat_change("armor", 10)
 			var _stk_duration = _scene._abilities.compute_effect_duration(set_unit, unit, 1, false)
-			unit.active_effects.append({"stat": "armor", "value": 10, "duration": _stk_duration, "effect_id": "set_true_king_armor", "source_id": &"set.true_king"})
+			unit.active_effects.append(BattleEffect.make("armor", 10, _stk_duration, "set_true_king_armor", &"set.true_king"))
 			log_lines.append(Tr.t("  → [Настоящий король] %s перехватывает %d величия. %s получает +%d HP и +10 брони.") % [set_unit.unit_name, amount, unit.unit_name, heal_amount])
 			return true
 	return false
@@ -504,15 +495,15 @@ func refresh_odin_foresight_aura(attacker: Combatant) -> void:
 		for _fid in ["odin_foresight_ev", "odin_foresight_cr"]:
 			for i in range(ally.active_effects.size() - 1, -1, -1):
 				var _fe = ally.active_effects[i]
-				if Combatant._effect_get(_fe, "effect_id", "") == _fid:
-					var _fst = Combatant._effect_get(_fe, "stat", "")
-					var _fvl = Combatant._effect_get(_fe, "value", 0)
+				if _fe.effect_id == _fid:
+					var _fst = _fe.stat
+					var _fvl = _fe.value
 					ally.apply_stat_change(_fst, -_fvl)
 					ally.active_effects.remove_at(i)
 		ally.apply_stat_change("evasion", 20)
-		ally.active_effects.append({"stat": "evasion", "value": 20, "duration": _fe_duration, "effect_id": "odin_foresight_ev", "source_id": &"odin.foresight"})
+		ally.active_effects.append(BattleEffect.make("evasion", 20, _fe_duration, "odin_foresight_ev", &"odin.foresight"))
 		ally.apply_stat_change("crit", 15)
-		ally.active_effects.append({"stat": "crit", "value": 15, "duration": _fe_duration, "effect_id": "odin_foresight_cr", "source_id": &"odin.foresight"})
+		ally.active_effects.append(BattleEffect.make("crit", 15, _fe_duration, "odin_foresight_cr", &"odin.foresight"))
 	_scene.events.add_log(Tr.t("  → [Предвидеть] Все союзники: +20 уклонения, +15 удачи на %d ход(ов).") % _fe_duration)
 
 func trigger_set_true_king(unit: Combatant):
@@ -525,7 +516,7 @@ func trigger_loki_ragnarok(attacker: Combatant):
 	var _rg_cur = attacker.crit_chance
 	attacker.crit_modifier += _rg_cur
 	var _rg_duration = _scene._abilities.compute_effect_duration(attacker, attacker, 1, false)
-	attacker.active_effects.append({"stat": "crit_modifier", "value": _rg_cur, "duration": _rg_duration, "effect_id": "loki_ragnarok_crit", "source_id": &"loki.ragnarok"})
+	attacker.active_effects.append(BattleEffect.make("crit_modifier", _rg_cur, _rg_duration, "loki_ragnarok_crit", &"loki.ragnarok"))
 	_scene.events.add_log(Tr.t("🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%.") % [int(_rg_cur * 100), int(attacker.crit_chance * 100)])
 	var enemies = _scene.formation.get_living_team_members(_state.enemies_team if _state.is_player_hero(attacker) else _state.heroes_team)
 	if enemies.is_empty():
@@ -555,19 +546,19 @@ func trigger_loki_ragnarok(attacker: Combatant):
 func trigger_immortal_my_battle_not_over(unit: Combatant):
 	var shield_used = false
 	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == "immortal_shield_used":
+		if eff.effect_id == "immortal_shield_used":
 			shield_used = true
 			break
 	if shield_used:
 		var i = 0
 		while i < unit.active_effects.size():
-			if Combatant._effect_get(unit.active_effects[i], "effect_id", "") == "immortal_shield_used":
+			if unit.active_effects[i].effect_id == "immortal_shield_used":
 				unit.active_effects.remove_at(i)
 			else:
 				i += 1
 		_scene.events.add_log(Tr.t("🛡️ [Бессмертный] %s: «Мой бой не окончен» — щит смерти восстановлен!") % unit.unit_name)
 	else:
-		unit.active_effects.append({"stat": "periodic_damage", "value": 20, "duration": 2, "source_id": &"immortal.my_battle_not_over"})
+		unit.active_effects.append(BattleEffect.make("periodic_damage", 20, 2, "", &"immortal.my_battle_not_over"))
 		_scene.events.add_log(Tr.t("🛡️ [Бессмертный] %s: щит ещё цел — получает 20 периодического урона на 2 хода.") % unit.unit_name)
 	_scene.notify_units_changed()
 
@@ -581,7 +572,7 @@ func trigger_ra_sun_glory(unit: Combatant):
 	for ally in team:
 		if ally and ally.current_hp > 0:
 			ally.apply_stat_change("evasion", 10)
-			ally.active_effects.append({"stat": "evasion", "value": 10, "duration": 2, "effect_id": "ra_sun_glory_evasion", "source_id": &"ra_priest.sun_glory"})
+			ally.active_effects.append(BattleEffect.make("evasion", 10, 2, "ra_sun_glory_evasion", &"ra_priest.sun_glory"))
 	# Урон Пустыни по врагам удваивается, пока благословение активно
 	_state.ra_sun_glory_active = true
 	_scene.events.add_log(Tr.t("☀️ [Жрец Ра] %s: Слава солнцу! Союзники +10 уклонения, урон Пустыни по врагам удвоен.") % unit.unit_name)
@@ -590,7 +581,7 @@ func trigger_ra_sun_glory(unit: Combatant):
 ## Сфинкс: «Облик статуи» — +30 брони и восстановление 20% HP.
 func trigger_sphinx_statue_form(unit: Combatant):
 	unit.apply_stat_change("armor", 30)
-	unit.active_effects.append({"stat": "armor", "value": 30, "duration": 1, "effect_id": "sphinx_statue_armor", "source_id": &"sphinx.statue_form"})
+	unit.active_effects.append(BattleEffect.make("armor", 30, 1, "sphinx_statue_armor", &"sphinx.statue_form"))
 	var heal = int(unit.max_hp * 0.20)
 	if heal > 0:
 		var hp_before = unit.current_hp
@@ -603,7 +594,7 @@ func trigger_sphinx_statue_form(unit: Combatant):
 ## Золотой скарабей: «Зарыться в песок» — +40% уклонения, случайный враг получает 0.4 урона и -15 точности на 1 ход.
 func trigger_scarab_bury_in_sand(unit: Combatant):
 	unit.apply_stat_change("evasion", 40)
-	unit.active_effects.append({"stat": "evasion", "value": 40, "duration": 1, "effect_id": "scarab_bury_evasion", "source_id": &"golden_scarab.bury_in_sand"})
+	unit.active_effects.append(BattleEffect.make("evasion", 40, 1, "scarab_bury_evasion", &"golden_scarab.bury_in_sand"))
 	var enemy_side = _state.enemies_team if _state.is_player_hero(unit) else _state.heroes_team
 	var live = _scene.formation.get_living_team_members(enemy_side)
 	if not live.is_empty():
@@ -620,7 +611,7 @@ func trigger_scarab_bury_in_sand(unit: Combatant):
 		else:
 			_scene.events.add_log(Tr.t("🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s.") % [unit.unit_name, target.unit_name])
 		if target.current_hp > 0:
-			_scene.effects.add_debuff(target, {"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_id": &"golden_scarab.bury_in_sand"})
+			_scene.effects.add_debuff(target, BattleEffect.make("accuracy", -15, 1, "scarab_sand_blind", &"golden_scarab.bury_in_sand"))
 			_scene.events.add_log(Tr.t("  → %s: -15 точности на 1 ход.") % target.unit_name)
 	else:
 		_scene.events.add_log(Tr.t("🪲 [Скарабей] %s зарывается в песок: +40%% уклонения.") % unit.unit_name)
@@ -632,7 +623,7 @@ func resolve_sphinx_riddle(marked: Combatant, sphinx: Combatant, log_lines: Arra
 	# Снимаем метку «Загадки» с меченого
 	var i = 0
 	while i < marked.active_effects.size():
-		if Combatant._effect_get(marked.active_effects[i], "effect_id", "") == "sphinx_riddle":
+		if marked.active_effects[i].effect_id == "sphinx_riddle":
 			marked.active_effects.remove_at(i)
 		else:
 			i += 1
@@ -769,7 +760,7 @@ func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[Stri
 func trigger_storm_marks(attacker: Combatant):
 	var mark_count = 0
 	for eff in attacker.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == "neverending_storm_mark":
+		if eff.effect_id == "neverending_storm_mark":
 			mark_count += 1
 	if mark_count == 0:
 		return
@@ -818,7 +809,7 @@ func propagate_valkyrie_buff(source: Combatant, source_type: String, target_type
 	for v in team:
 		if v and v.current_hp > 0 and v != source and v.special_effect_type == target_type:
 			v.apply_stat_change(stat, value)
-			v.active_effects.append({"stat": stat, "value": value, "duration": duration, "effect_id": "valkyrie_shared_buff", "source_id": &"passive.valkyrie"})
+			v.active_effects.append(BattleEffect.make(stat, value, duration, "valkyrie_shared_buff", &"passive.valkyrie"))
 			log_lines.append(Tr.t("  → [Пассивка Валькирии] %s получает +%d %s на %d ход.") % [v.unit_name, value, stat, duration])
 
 ## Пегас: когда союзник получает бафф — +5 атаки навсегда.
@@ -854,7 +845,7 @@ func set_orochi_shields(value: int) -> void:
 		seen[e] = true
 		e.set_meta("orochi_shields", _state.orochi_death_shields)
 		_scene.effects.remove_effect_id(e, "orochi_death_shields")
-		e.active_effects.append({"stat": "trigger_marker", "value": _state.orochi_death_shields, "duration": -1, "effect_id": "orochi_death_shields", "source_id": &"passive.orochi_death_shields", "dispellable": false})
+		e.active_effects.append(BattleEffect.make("trigger_marker", _state.orochi_death_shields, -1, "orochi_death_shields", &"passive.orochi_death_shields").not_dispellable())
 
 ## Обработчик Combatant.shared_death_shield_provider: смертельный урон союзнику Орочи тратит
 ## один общий щит — юнит восстанавливает полное HP и теряет накопленное величие.
@@ -896,8 +887,8 @@ func _sync_kraken_passive() -> void:
 		_scene.effects.remove_effect_id(unit, "kraken_aura_armor")
 		_scene.effects.remove_effect_id(unit, "kraken_aura_evasion")
 		if bonus > 0:
-			unit.active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "kraken_aura_armor", "source_id": &"passive.kraken", "dispellable": false})
-			unit.active_effects.append({"stat": "evasion", "value": bonus, "duration": -1, "effect_id": "kraken_aura_evasion", "source_id": &"passive.kraken", "dispellable": false})
+			unit.active_effects.append(BattleEffect.make("armor", bonus, -1, "kraken_aura_armor", &"passive.kraken").not_dispellable())
+			unit.active_effects.append(BattleEffect.make("evasion", bonus, -1, "kraken_aura_evasion", &"passive.kraken").not_dispellable())
 
 ## Живые щупальца кракена в команде этого юнита.
 func living_tentacles(of_unit: Combatant) -> Array:
@@ -912,12 +903,12 @@ func living_tentacles(of_unit: Combatant) -> Array:
 func trigger_poseidon_heal(unit: Combatant):
 	var unique_buffs = {}
 	for effect in unit.active_effects:
-		var val = Combatant._effect_get(effect, "value", 0)
+		var val = effect.value
 		if val <= 0:
 			continue
-		var key = Combatant._effect_get(effect, "source_id", "")
+		var key = effect.source_id
 		if key == "":
-			key = Combatant._effect_get(effect, "effect_id", "")
+			key = effect.effect_id
 		if key != "":
 			unique_buffs[key] = true
 	var buff_count = unique_buffs.size()
@@ -946,7 +937,7 @@ func notify_stun_applied(stunned_unit: Combatant):
 func lava_boar_thorns_percent(unit: Combatant) -> int:
 	var stacks = 0
 	for e in unit.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == "lava_boar_warm_heart_stack":
+		if e.effect_id == "lava_boar_warm_heart_stack":
 			stacks += 1
 	return 10 + stacks * 5
 
@@ -965,11 +956,11 @@ func snapshot_active_effects() -> Array:
 			snapshot.append({"unit": unit, "effects": unit.active_effects.duplicate(false)})
 	return snapshot
 
-func _is_voodoo_debuff(effect_data: Dictionary) -> bool:
-	if bool(effect_data.get("voodoo_copy", false)):
+func _is_voodoo_debuff(effect_data: BattleEffect) -> bool:
+	if bool(effect_data.voodoo_copy):
 		return false
-	var stat: String = str(Combatant._effect_get(effect_data, "stat", ""))
-	var value: float = float(Combatant._effect_get(effect_data, "value", 0))
+	var stat: String = str(effect_data.stat)
+	var value: float = float(effect_data.value)
 	if value < 0.0:
 		return true
 	return stat in [
@@ -981,7 +972,7 @@ func _is_voodoo_debuff(effect_data: Dictionary) -> bool:
 		"thorn_bush_mark",
 	]
 
-func _effect_existed_before(effect_data: Dictionary, previous_effects: Array) -> bool:
+func _effect_existed_before(effect_data: BattleEffect, previous_effects: Array) -> bool:
 	for previous_effect in previous_effects:
 		if is_same(previous_effect, effect_data):
 			return true
@@ -996,33 +987,28 @@ func propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 			continue
 		var linked: Combatant = null
 		for mark_effect in target.active_effects:
-			if Combatant._effect_get(mark_effect, "effect_id", "") == "voodoo_marked":
-				linked = mark_effect.get("linked", null)
+			if mark_effect.effect_id == "voodoo_marked":
+				linked = mark_effect.linked
 				break
 		if linked == null or linked == target or linked.current_hp <= 0:
 			continue
 
 		var previous_effects: Array = entry.get("effects", [])
 		var copied_count: int = 0
-		for effect in target.active_effects:
-			if not (effect is Dictionary):
-				continue
-			var effect_data: Dictionary = effect
+		for effect_data in target.active_effects:
 			if _effect_existed_before(effect_data, previous_effects) or not _is_voodoo_debuff(effect_data):
 				continue
 
-			if str(Combatant._effect_get(effect_data, "stat", "")) == "stun" and linked.resists_stun():
+			if str(effect_data.stat) == "stun" and linked.resists_stun():
 				log_arr.append(Tr.t("  → [Кукла вуду] ") + linked.stun_resisted_text())
 				continue
-			var copied_effect: Dictionary = effect_data.duplicate(true)
-			copied_effect.erase("linked")
-			copied_effect["voodoo_copy"] = true
-			var source := StringName(str(copied_effect.get("source_id", &"effect.debuff")))
-			copied_effect["source_id"] = EffectSource.variant(source if source != &"" else &"effect.debuff", &"voodoo")
+			var copied_effect := effect_data.copy().without_linked().as_voodoo_copy()
+			var source := copied_effect.source_id
+			copied_effect.with_source(EffectSource.variant(source if source != &"" else &"effect.debuff", &"voodoo"))
 			linked.active_effects.append(copied_effect)
 
-			var stat: String = str(Combatant._effect_get(copied_effect, "stat", ""))
-			var value: int = int(Combatant._effect_get(copied_effect, "value", 0))
+			var stat: String = str(copied_effect.stat)
+			var value: int = int(copied_effect.value)
 			if value < 0 and stat in ["damage", "damage_percent", "armor", "accuracy", "evasion", "initiative", "crit", "max_hp"]:
 				linked.apply_stat_change(stat, value)
 			elif stat == "stun":

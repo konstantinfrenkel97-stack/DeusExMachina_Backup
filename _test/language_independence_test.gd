@@ -85,9 +85,13 @@ func _check_code() -> void:
 	_walk("res://_test", ".gd", files)
 	var src_value := RegEx.create_from_string('"source_id"\\s*:\\s*(Tr\\.t\\(|"[^"]*"|&"([^"]*)")')
 	var src_call := RegEx.create_from_string('(?:apply_stun\\([^,()]+(?:\\([^()]*\\))?|_strip_effects_by_source\\(|_has_effect_source\\([^,]+|add_forget\\([^,]+|apply_buff_to_unit\\((?:[^()]|\\([^()]*\\))*?)\\s*,?\\s*(Tr\\.t\\(|"[^"]*"\\)|&"([^"]*)")')
+	# Эффект боя (BattleEffect): пятый аргумент make(), with_source(), forget().
+	var arg := '(?:[^(),]|\\([^()]*\\))*'
+	var src_make := RegEx.create_from_string('BattleEffect\\.make\\(' + arg + ',' + arg + ',' + arg + ',' + arg + ',\\s*(Tr\\.t\\(|"[^"]*"|&"([^"]*)")')
+	var src_with := RegEx.create_from_string('(?:\\.with_source\\(|BattleEffect\\.forget\\(' + arg + ',)\\s*(Tr\\.t\\(|"[^"]*"|&"([^"]*)")')
 	var tr_compare := RegEx.create_from_string('(==|!=)\\s*Tr\\.t\\(|Tr\\.t\\([^)]*\\)\\s*(==|!=)')
 	# Сравнение источника эффекта со строкой: ae.get("source_id", ...) == "…" / ae["source_id"] != "…".
-	var src_compare := RegEx.create_from_string('"source_id"(?:\\s*,[^)]*\\))?\\]?\\)?\\s*(?:==|!=)\\s*&?"([^"]*)"')
+	var src_compare := RegEx.create_from_string('(?:"source_id"(?:\\s*,[^)]*\\))?\\]?\\)?|\\.source_id)\\s*(?:==|!=)\\s*&?"([^"]*)"')
 	var name_compare := RegEx.create_from_string('\\.(unit_name|spell_name|item_name)\\s*(==|!=|in\\s)|\\b(ab|ability|spell)\\.name\\s*(==|!=)')
 	var checked := 0
 	for f in files:
@@ -98,7 +102,7 @@ func _check_code() -> void:
 			var line: String = lines[i]
 			if line.strip_edges().begins_with("#"): continue
 			var where := "%s:%d" % [f.trim_prefix("res://"), i + 1]
-			for re: RegEx in [src_value, src_call]:
+			for re: RegEx in [src_value, src_call, src_make, src_with]:
 				for m in re.search_all(line):
 					checked += 1
 					var lit: String = m.get_string(1)

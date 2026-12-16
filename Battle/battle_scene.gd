@@ -428,7 +428,7 @@ const OROCHI_MAX_SHIELDS := 8
 ## Проверяет, есть ли на юните эффект неуязвимости.
 func _is_unit_invulnerable(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "stat", "") == "invulnerable":
+		if eff.stat == "invulnerable":
 			return true
 	return false
 

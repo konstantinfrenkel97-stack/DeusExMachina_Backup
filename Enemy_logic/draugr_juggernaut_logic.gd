@@ -41,10 +41,8 @@ static func _find_high_armor_debuff_target(heroes: Array) -> Combatant:
 		if h and h.current_hp > 0:
 			var total_armor_debuff: float = 0.0
 			for effect in h.active_effects:
-				var stat = effect_key(effect, "stat")
-				var value = effect_key(effect, "value")
-				if stat == "armor" and (value is int or value is float) and value < 0:
-					total_armor_debuff += value
+				if effect.stat == "armor" and effect.value < 0:
+					total_armor_debuff += effect.value
 			if total_armor_debuff <= ARMOR_DEBUFF_THRESHOLD:
 				return h
 	return null

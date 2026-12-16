@@ -15,7 +15,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Есть ли уже активный щит от смерти?
 	var has_shield = (monster.special_effect_type == "immortal_death_shield")
 	for eff in monster.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == "nightmare_death_shield":
+		if eff.effect_id == "nightmare_death_shield":
 			has_shield = true
 			break
 	if unforg_ab != null and not has_shield and randf() < 0.70:

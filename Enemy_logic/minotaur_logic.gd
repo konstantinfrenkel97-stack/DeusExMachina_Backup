@@ -53,7 +53,7 @@ static func _any_ally_has_roar(allies: Array) -> bool:
 		if a == null or a.current_hp <= 0:
 			continue
 		for e in a.active_effects:
-			var eid = Combatant._effect_get(e, "effect_id", "")
+			var eid = e.effect_id
 			if eid == "minotaur_roar_buff":
 				return true
 	return false

@@ -54,7 +54,7 @@ static func _team_has_buff_effect(team: Array, monster: Combatant, effect_id: St
 		if u == null or u.current_hp <= 0:
 			continue
 		for eff in u.active_effects:
-			if Combatant._effect_get(eff, "effect_id", "") == effect_id:
+			if eff.effect_id == effect_id:
 				return true
 	return false
 
@@ -64,7 +64,7 @@ static func _team_has_debuff_effect(team: Array, effect_id: String) -> bool:
 		if u == null or u.current_hp <= 0:
 			continue
 		for eff in u.active_effects:
-			if Combatant._effect_get(eff, "effect_id", "") == effect_id:
+			if eff.effect_id == effect_id:
 				return true
 	return false
 

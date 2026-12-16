@@ -17,7 +17,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Проверяем, активен ли бафф от "Звериные повадки"
 	var buff_active = false
 	for e in monster.active_effects:
-		var src = Combatant._effect_get(e, "source_id", "")
+		var src = e.source_id
 		if src == &"oboroten.zverinye_povadki":
 			buff_active = true
 			break

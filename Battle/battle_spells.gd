@@ -270,7 +270,7 @@ func on_spell_clicked(spell_index: int):
 			_knight_extra += 2
 			# Стойка «Сила превыше магии»: ещё +2 дополнительно
 			for _keff in _ke.active_effects:
-				if Combatant._effect_get(_keff, "effect_id", "") == "knight_magic_supremacy_cost":
+				if _keff.effect_id == "knight_magic_supremacy_cost":
 					_knight_extra += 2
 					break
 	if _knight_extra > 0:
@@ -321,13 +321,13 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 		elif effect == "periodic_damage":
 			var _spell_dot_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			var _spell_dot_val = int(round(val * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
-			_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": _spell_dot_val, "duration": _spell_dot_duration, "source_id": spell.id})
+			_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", _spell_dot_val, _spell_dot_duration).with_source(spell.id))
 			_scene.events.add_log(Tr.t("⚡ %s: %s получает %d периодического урона на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, _spell_dot_val, _spell_dot_duration])
 		elif effect == "periodic_damage_percent":
 			var _pct_dot_val = int(round(int(target.max_hp * val / 100.0) * (1.0 + _state.active_unit.get_periodic_damage_bonus_percent() / 100.0)))
 			var _pct_dot_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 			if _pct_dot_val > 0:
-				_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": _pct_dot_val, "duration": _pct_dot_duration, "source_id": spell.id})
+				_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", _pct_dot_val, _pct_dot_duration).with_source(spell.id))
 				_scene.events.add_log(Tr.t("⚡ %s: %s получает %d периодического урона (%d%% от макс. HP) на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, _pct_dot_val, val, _pct_dot_duration])
 		elif effect == "target_heal_percent":
 			var _heal_amount = int(target.max_hp * val / 100.0)
@@ -348,7 +348,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 			var stat = _scene.effects.extract_stat_name(effect)
 			if effect.contains("debuff"):
 				var spell_debuff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, true)
-				_scene.effects.add_debuff(target, {"stat": stat, "value": -val, "duration": spell_debuff_duration, "source_id": spell.id})
+				_scene.effects.add_debuff(target, BattleEffect.make(stat, -val, spell_debuff_duration).with_source(spell.id))
 				# Локация: Сад — при дебаффе на союзника
 				if CombatManager.selected_location_id == "garden" and not target.is_enemy and target.current_hp > 0:
 					var hp_before_g = target.current_hp
@@ -360,7 +360,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 					return
 				var spell_buff_duration = _scene._abilities.compute_effect_duration(_state.active_unit, target, duration, false)
 				target.apply_stat_change(stat, val)
-				target.active_effects.append({"stat": stat, "value": val, "duration": spell_buff_duration, "source_id": spell.id})
+				target.active_effects.append(BattleEffect.make(stat, val, spell_buff_duration).with_source(spell.id))
 				_scene.events.add_log(Tr.t("⚡ %s: %s: +%d к %s на %d ход(ов).") % [Tr.t(spell.spell_name), target.unit_name, val, DataTables._effect_stat_name(stat), spell_buff_duration])
 				_scene.effects.check_pegasus_ally_buff(target)
 	
@@ -382,7 +382,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				var mp_dmg = int(target.max_hp * _mp_pct)
 				if mp_dmg > 0:
 					var _mp_duration = _scene._abilities.compute_effect_duration(hero, target, 2, true)
-					_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": mp_dmg, "duration": _mp_duration, "source_id": &"passive.morgan"})
+					_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", mp_dmg, _mp_duration, "", &"passive.morgan"))
 					_scene.events.add_log(Tr.t("🌙 [Моргана] %s получает %d периодического урона на %d хода от пассивки.") % [target.unit_name, mp_dmg, _mp_duration])
 				break
 	

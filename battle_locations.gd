@@ -67,19 +67,12 @@ func location_helheim():
 		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				hero.apply_stat_change("damage", -20)
-				hero.active_effects.append({
-					"stat": "damage", "value": -20, "duration": 1,
-					"effect_id": "helheim_fog", "dispellable": false,
-					"source_id": &"location.helheim"
-				})
+				hero.active_effects.append(BattleEffect.make("damage", -20, 1, "helheim_fog", &"location.helheim").not_dispellable())
 		# Индиго: +25 уклонения в туманный раунд
 		for enemy in _state.enemies_team:
 			if enemy and enemy.current_hp > 0 and enemy.special_effect_type == "indigo_fog_evasion":
 				enemy.apply_stat_change("evasion", 25)
-				enemy.active_effects.append({
-					"stat": "evasion", "value": 25, "duration": 1,
-					"effect_id": "indigo_fog", "source_id": &"location.helheim"
-				})
+				enemy.active_effects.append(BattleEffect.make("evasion", 25, 1, "indigo_fog", &"location.helheim"))
 				_scene.events.add_log(Tr.t("  → [Индиго] %s: +25 уклонения в тумане (итого %d).") % [enemy.unit_name, enemy.evasion])
 
 
@@ -106,10 +99,7 @@ func location_tunnels():
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit and unit.current_hp > 0:
 			if unit.armor > 50:
-				unit.active_effects.append({
-					"stat": "regeneration", "value": 7, "duration": 1,
-					"source_id": &"location.tunnels"
-				})
+				unit.active_effects.append(BattleEffect.make("regeneration", 7, 1, "", &"location.tunnels"))
 				_scene.events.add_log(Tr.t("🪨 [Тоннели] %s получает регенерацию 7%% (броня %d > 50).") % [unit.unit_name, unit.armor])
 
 
@@ -126,10 +116,10 @@ func location_stars():
 		if unit == null: continue
 		var i = 0
 		while i < unit.active_effects.size():
-			var eid = Combatant._effect_get(unit.active_effects[i], "effect_id", "")
+			var eid = unit.active_effects[i].effect_id
 			if eid == "stars_bonus":
-				var stat = Combatant._effect_get(unit.active_effects[i], "stat", "")
-				var val = Combatant._effect_get(unit.active_effects[i], "value", 0)
+				var stat = unit.active_effects[i].stat
+				var val = unit.active_effects[i].value
 				if stat != "regeneration":
 					unit.apply_stat_change(stat, -val)
 				unit.active_effects.remove_at(i)
@@ -144,7 +134,7 @@ func location_stars():
 			0: # +10 брони
 				_scene.effects.apply_buff_to_unit(unit, "armor", 10, -1, "stars_bonus", &"location.stars")
 			1: # регенерация 10%
-				unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": -1, "effect_id": "stars_bonus", "source_id": &"location.stars"})
+				unit.active_effects.append(BattleEffect.make("regeneration", 10, -1, "stars_bonus", &"location.stars"))
 			2: # +10% крит (удача)
 				_scene.effects.apply_buff_to_unit(unit, "crit", 10, -1, "stars_bonus", &"location.stars")
 			3: # +10 урона
@@ -171,7 +161,7 @@ func apply_star_cell_buff(unit: Combatant, pos_index: int, duration: int):
 		0:
 			_scene.effects.apply_buff_to_unit(unit, "armor", 10, _sc_duration, "stars_bonus", &"location.stars")
 		1:
-			unit.active_effects.append({"stat": "regeneration", "value": 10, "duration": _sc_duration, "effect_id": "stars_bonus", "source_id": &"location.stars"})
+			unit.active_effects.append(BattleEffect.make("regeneration", 10, _sc_duration, "stars_bonus", &"location.stars"))
 		2:
 			_scene.effects.apply_buff_to_unit(unit, "crit", 10, _sc_duration, "stars_bonus", &"location.stars")
 		3:
@@ -384,22 +374,21 @@ func location_swamp():
 
 	# Копим дебафф прямо на эффекте юнита (не в глобальных переменных — так стек переживает
 	# уход/возврат на позицию 1 независимо от того, кто ещё сменяется на этой позиции).
-	var _sd_effect = null
+	var _sd_effect: BattleEffect = null
 	for e in first_hero.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == "swamp_debuff":
+		if e.effect_id == "swamp_debuff":
 			_sd_effect = e
 			break
 	if _sd_effect == null:
-		_sd_effect = {"stat": "location_debuff", "value": 0, "duration": -1, "effect_id": "swamp_debuff",
-			"stacks": 0, "init_loss": 0, "armor_loss": 0, "evasion_loss": 0, "source_id": &"location.marsh"}
+		_sd_effect = BattleEffect.make("location_debuff", 0, -1, "swamp_debuff", &"location.marsh").with_swamp_stacks()
 		first_hero.active_effects.append(_sd_effect)
-	_sd_effect["stacks"] = int(_sd_effect.get("stacks", 0)) + 1
-	_sd_effect["init_loss"] = int(_sd_effect.get("init_loss", 0)) + 1
-	_sd_effect["armor_loss"] = int(_sd_effect.get("armor_loss", 0)) + _armor_step
-	_sd_effect["evasion_loss"] = int(_sd_effect.get("evasion_loss", 0)) + _evasion_step
+	_sd_effect.stacks += 1
+	_sd_effect.init_loss += 1
+	_sd_effect.armor_loss += _armor_step
+	_sd_effect.evasion_loss += _evasion_step
 
 	_scene.events.add_log(Tr.t("🌿 [Топь] %s на первой позиции: стек x%d (итого -%d инициатива, -%d брони, -%d уклонения).") % [
-		first_hero.unit_name, _sd_effect["stacks"], _sd_effect["init_loss"], _sd_effect["armor_loss"], _sd_effect["evasion_loss"]
+		first_hero.unit_name, _sd_effect.stacks, _sd_effect.init_loss, _sd_effect.armor_loss, _sd_effect.evasion_loss
 	])
 
 	# Водяной: если противник получает эффект локации 3 хода подряд — стан
@@ -423,8 +412,8 @@ func _get_effect_value(unit: Combatant, effect_id: String) -> int:
 	if unit == null:
 		return 0
 	for e in unit.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == effect_id:
-			return int(Combatant._effect_get(e, "value", 0))
+		if e.effect_id == effect_id:
+			return int(e.value)
 	return 0
 
 ## Снимает накопленный дебафф Топи с юнита (по данным, хранящимся прямо на эффекте).
@@ -433,10 +422,10 @@ func _remove_swamp_debuff(unit: Combatant) -> void:
 		return
 	for i in range(unit.active_effects.size() - 1, -1, -1):
 		var e = unit.active_effects[i]
-		if Combatant._effect_get(e, "effect_id", "") == "swamp_debuff":
-			var _init_loss = int(e.get("init_loss", 0))
-			var _armor_loss = int(e.get("armor_loss", 0))
-			var _evasion_loss = int(e.get("evasion_loss", 0))
+		if e.effect_id == "swamp_debuff":
+			var _init_loss: int = e.init_loss
+			var _armor_loss: int = e.armor_loss
+			var _evasion_loss: int = e.evasion_loss
 			unit.initiative += _init_loss
 			unit.apply_stat_change("armor", _armor_loss)
 			unit.apply_stat_change("evasion", _evasion_loss)

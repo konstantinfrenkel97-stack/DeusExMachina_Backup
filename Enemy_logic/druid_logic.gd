@@ -28,7 +28,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ally in allies:
 		if ally and ally.current_hp > 0:
 			for e in ally.active_effects:
-				if Combatant._effect_get(e, "effect_id", "") == "druid_stimulate_growth":
+				if e.effect_id == "druid_stimulate_growth":
 					growth_active = true
 					break
 		if growth_active:
@@ -49,7 +49,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		for ally in allies:
 			if ally and ally.current_hp > 0:
 				for e in ally.active_effects:
-					if Combatant._effect_get(e, "source_id", "") == &"druid.hide_in_grass":
+					if e.source_id == &"druid.hide_in_grass":
 						hide_active = true
 						break
 			if hide_active:

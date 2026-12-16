@@ -156,7 +156,7 @@ func _test_combat_calculator() -> void:
 	# nanau_bloodlust: +50% урона по целям с periodic_damage
 	var nanau := _new_combatant("Нанауэ", 999, 100, 0, 999, 0, 0.0, "nanau_bloodlust")
 	var dot_target := _new_combatant("Цель с DoT", 999, 0, 0, 0, 0, 0.0)
-	dot_target.active_effects.append({"stat": "periodic_damage", "value": 5, "duration": 2})
+	dot_target.active_effects.append(BattleEffect.make("periodic_damage", 5, 2))
 	var r3 := CombatCalculator.calculate_ability_damage(nanau, dot_target, ability)
 	_check("nanau_bloodlust: +50%% урона по цели с periodic_damage (100 -> 150)", r3.final_damage == 150, "получено %d" % r3.final_damage)
 
@@ -182,7 +182,7 @@ func _test_combatant_core() -> void:
 	# tick_effects: временный эффект должен реверснуться при duration==0
 	var c2 := _new_combatant("Тест-юнит-2", 100, 20, 10, 90, 10, 0.05)
 	c2.apply_stat_change("armor", -8)
-	c2.active_effects.append({"stat": "armor", "value": -8, "duration": 1})
+	c2.active_effects.append(BattleEffect.make("armor", -8, 1))
 	c2.snapshot_turn_start_effects()
 	c2.tick_effects()
 	_check("tick_effects: временный дебафф брони (-8, duration 1) реверсируется и снимается", c2.armor == 10 and c2.active_effects.is_empty(),
@@ -191,7 +191,7 @@ func _test_combatant_core() -> void:
 	# duration == -1 (перманентный) не должен реверсироваться tick_effects'ом
 	var c3 := _new_combatant("Тест-юнит-3", 100, 20, 10, 90, 10, 0.05)
 	c3.apply_stat_change("armor", -8)
-	c3.active_effects.append({"stat": "armor", "value": -8, "duration": -1, "effect_id": "mummy_ancient_curse_mark"})
+	c3.active_effects.append(BattleEffect.make("armor", -8, -1, "mummy_ancient_curse_mark"))
 	c3.snapshot_turn_start_effects()
 	c3.tick_effects()
 	_check("tick_effects: перманентный эффект (duration -1, напр. проклятие Мумии) НЕ снимается", c3.armor == 2 and c3.active_effects.size() == 1,
@@ -279,7 +279,7 @@ func _test_ai_logic() -> void:
 	plain_ab.usable_from_positions = [true, true, true, true]
 	mummy.active_abilities = [curse_ab, plain_ab]
 	var hero_cursed := _new_combatant("Герой (уже проклят)", 100, 20, 10, 80, 10, 0.05, "", false)
-	hero_cursed.active_effects.append({"stat": "damage", "value": -2, "duration": -1, "effect_id": "mummy_ancient_curse_mark"})
+	hero_cursed.active_effects.append(BattleEffect.make("damage", -2, -1, "mummy_ancient_curse_mark"))
 	var curse_picks := 0
 	var trials := 60
 	for i in range(trials):
@@ -296,16 +296,18 @@ func _test_ai_logic() -> void:
 	mark_ab.usable_from_positions = [true, true, true, true]
 	vod.active_abilities = [mark_ab]
 	var hero_marked := _new_combatant("Герой (помечен Водяным)", 100, 20, 10, 80, 10, 0.05, "", false)
-	hero_marked.active_effects.append({"stat": "armor", "value": -5, "duration": 1, "effect_id": "bolotnoe_tsarstvo_mark"})
+	hero_marked.active_effects.append(BattleEffect.make("armor", -5, 1, "bolotnoe_tsarstvo_mark"))
 	var mark_still_seen := false
 	for e in hero_marked.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == "bolotnoe_tsarstvo_mark":
+		if e.effect_id == "bolotnoe_tsarstvo_mark":
 			mark_still_seen = true
 	_check("VodyanoyLogic: effect_id 'bolotnoe_tsarstvo_mark' корректно виден на герое (сам механизм проверки)", mark_still_seen)
 
 	# Леший: подсчёт стаков дебаффа локации читает "swamp_debuff"/"stacks"
 	var hero_stacked := _new_combatant("Герой (3 стака Топи)", 100, 20, 10, 80, 10, 0.05, "", false)
-	hero_stacked.active_effects.append({"stat": "location_debuff", "value": 0, "duration": -1, "effect_id": "swamp_debuff", "stacks": 3})
+	var _swamp := BattleEffect.make("location_debuff", 0, -1, "swamp_debuff").with_swamp_stacks()
+	_swamp.stacks = 3
+	hero_stacked.active_effects.append(_swamp)
 	var stacks := LeshyLogic._count_location_debuffs(hero_stacked)
 	_check("LeshyLogic._count_location_debuffs: читает 3 стака из swamp_debuff/stacks", stacks == 3, "получено %d" % stacks)
 
@@ -361,7 +363,7 @@ func _test_kikimora_debuff_duration() -> void:
 	scene.state.heroes_team = [null, null, null, null]
 	var target1 := _new_combatant("Цель 1", 100, 20, 10, 80, 10, 0.05, "", false)
 	scene.effects.apply_effect_to_target(attacker_plain, target1, "target_debuff_armor", ability)
-	var dur1 = target1.active_effects.back().get("duration", -99) if not target1.active_effects.is_empty() else -99
+	var dur1 = target1.active_effects.back().duration if not target1.active_effects.is_empty() else -99
 	_check("Кикимора: без неё в команде длительность дебаффа = 2", dur1 == 2, "получено %s" % str(dur1))
 
 	# С Кикиморой в той же команде, что и атакующий — duration должна стать 3
@@ -370,7 +372,7 @@ func _test_kikimora_debuff_duration() -> void:
 	scene.state.enemies_team = [attacker2, kikimora, null, null]
 	var target2 := _new_combatant("Цель 2", 100, 20, 10, 80, 10, 0.05, "", false)
 	scene.effects.apply_effect_to_target(attacker2, target2, "target_debuff_armor", ability)
-	var dur2 = target2.active_effects.back().get("duration", -99) if not target2.active_effects.is_empty() else -99
+	var dur2 = target2.active_effects.back().duration if not target2.active_effects.is_empty() else -99
 	_check("Кикимора: с ней в команде атакующего длительность дебаффа = 3 (на 1 больше)", dur2 == 3, "получено %s" % str(dur2))
 
 
@@ -427,9 +429,9 @@ func _test_swamp_location() -> void:
 
 	var stack_entry = null
 	for e in hero.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == "swamp_debuff":
+		if e.effect_id == "swamp_debuff":
 			stack_entry = e
-	_check("Топь: после 3 раундов на герое висит swamp_debuff со стеком 3", stack_entry != null and int(stack_entry.get("stacks", 0)) == 3,
+	_check("Топь: после 3 раундов на герое висит swamp_debuff со стеком 3", stack_entry != null and stack_entry.stacks == 3,
 		"stack_entry=%s" % str(stack_entry))
 	_check("Топь: броня и уклонение снижены на 15 (5 x 3 раунда)", hero.armor == 15 and hero.evasion == 15,
 		"armor=%d evasion=%d" % [hero.armor, hero.evasion])

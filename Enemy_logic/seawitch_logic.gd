@@ -60,8 +60,8 @@ static func _any_hero_has_curse(heroes: Array) -> bool:
 		if h == null or h.current_hp <= 0:
 			continue
 		for e in h.active_effects:
-			if Combatant._effect_get(e, "stat", "") == "periodic_damage" \
-					and Combatant._effect_get(e, "source_id", "") == &"sea_witch.abyssal_curse":
+			if e.stat == "periodic_damage" \
+					and e.source_id == &"sea_witch.abyssal_curse":
 				return true
 	return false
 

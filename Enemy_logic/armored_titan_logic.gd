@@ -34,8 +34,8 @@ static func _find_indestructible(monster: Combatant) -> AbilityResource:
 
 static func _has_armor_buff(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		var stat = Combatant._effect_get(eff, "stat", "")
-		if stat == "armor" and Combatant._effect_get(eff, "value", 0) > 0:
+		var stat = eff.stat
+		if stat == "armor" and eff.value > 0:
 			return true
 	return false
 

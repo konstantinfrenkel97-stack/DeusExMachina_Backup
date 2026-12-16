@@ -20,12 +20,12 @@ func _run():
 	_check_paths()
 	await _rare("helheim", "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Draugr_Juggernaut.tres",
 		"res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Final_blow.tres",
-		[{"stat": "armor", "value": -35, "duration": 2, "source_id": &"draugr_juggernaut.shredding_cut"}])
+		[BattleEffect.make("armor", -35, 2, "", &"draugr_juggernaut.shredding_cut")])
 	await _rare("ships", "res://Enemies/Sea/Ships/Siren/siren.tres",
 		"res://Enemies/Sea/Ships/Siren/to_the_bottom.tres",
-		[{"stat": "accuracy", "value": -10, "duration": 2, "source_id": &"zeus.cast_down"},
-		 {"stat": "evasion", "value": -10, "duration": 2, "source_id": &"zeus.neverending_storm"},
-		 {"stat": "armor", "value": -10, "duration": 2, "source_id": &"zeus.overthelming_winds"}])
+		[BattleEffect.make("accuracy", -10, 2, "", &"zeus.cast_down"),
+		 BattleEffect.make("evasion", -10, 2, "", &"zeus.neverending_storm"),
+		 BattleEffect.make("armor", -10, 2, "", &"zeus.overthelming_winds")])
 	print("ENEMY AI PATHS TEST FAILS=%d" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
 
@@ -86,8 +86,8 @@ func _rare(location: String, enemy_path: String, want_ability: String, effects: 
 	var monster: Combatant = scn.state.enemies_team[0]
 	var target: Combatant = scn.state.heroes_team[1] if scn.state.heroes_team[1] else scn.state.heroes_team[0]
 	for e in effects:
-		target.apply_stat_change(e["stat"], e["value"])
-		target.active_effects.append(e.duplicate())
+		target.apply_stat_change(e.stat, e.value)
+		target.active_effects.append(e.copy())
 	var hits := 0
 	for i in 20:
 		var d: Dictionary = scn._ai.get_ai_decision(monster)

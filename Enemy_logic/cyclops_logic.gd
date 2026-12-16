@@ -99,21 +99,18 @@ static func _get_valid_targets(heroes: Array, ability: AbilityResource) -> Array
 static func _has_gaze_self_buff(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
 		# Проверяем строго по effect_id — любой бафф точности не считается
-		if effect_key(effect, "effect_id") == GAZE_SELF_EFFECT:
+		if effect.effect_id == GAZE_SELF_EFFECT:
 			return true
 	return false
 
 static func _has_gaze_debuff(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
-		if effect_key(effect, "effect_id") == GAZE_TARGET_EFFECT:
+		if effect.effect_id == GAZE_TARGET_EFFECT:
 			return true
-		if effect_key(effect, "stat") == "accuracy" and _effect_int(effect, "value") < 0:
+		if effect.stat == "accuracy" and effect.value < 0:
 			return true
 	return false
 
-
-static func _effect_int(effect, key: String) -> int:
-	return int(effect_key(effect, key))
 
 ## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
 static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:

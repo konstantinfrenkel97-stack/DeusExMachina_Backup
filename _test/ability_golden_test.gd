@@ -267,6 +267,8 @@ func _canon_sources(effects) -> Array:
 	var out: Array = []
 	var seen := {}
 	for e in effects:
+		if e is BattleEffect:
+			e = e.to_dict()
 		if e is Dictionary:
 			var c: Dictionary = e.duplicate()
 			for k in SOURCE_KEYS:
@@ -283,6 +285,7 @@ func _canon_sources(effects) -> Array:
 func _plain(v, depth: int):
 	if depth > 4: return "…"
 	if v is Combatant: return "<%s>" % v.unit_name
+	if v is BattleEffect: return _plain(v.to_dict(), depth)
 	if v is Resource: return "<res %s>" % (v.resource_path if v.resource_path != "" else v.get_class())
 	if v is Object: return "<obj %s>" % v.get_class()
 	if v is Array:

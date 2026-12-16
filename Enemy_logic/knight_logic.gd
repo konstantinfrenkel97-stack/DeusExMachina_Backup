@@ -19,8 +19,8 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _has_buffs(unit: Combatant) -> bool:
 	for e in unit.active_effects:
-		var v = Combatant._effect_get(e, "value", 0)
-		var s = Combatant._effect_get(e, "stat", "")
+		var v = e.value
+		var s = e.stat
 		if v > 0 and s != "stun" and s != "periodic_damage":
 			return true
 	return false

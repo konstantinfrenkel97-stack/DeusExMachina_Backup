@@ -8,7 +8,7 @@ const JUNGLE_DANCE_ID := &"naga_warrior.jungle_dance"  # «Танец джунг
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var has_acc_buff = false
 	for eff in monster.active_effects:
-		if Combatant._effect_get(eff, "stat", "") == "accuracy" and Combatant._effect_get(eff, "value", 0) > 0:
+		if eff.stat == "accuracy" and eff.value > 0:
 			has_acc_buff = true
 			break
 	var usable: Array = usable_abilities(monster)

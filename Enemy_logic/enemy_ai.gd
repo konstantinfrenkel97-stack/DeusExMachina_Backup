@@ -82,7 +82,7 @@ static func find_by_marker(monster: Combatant, marker: String) -> AbilityResourc
 ## Есть ли на юните эффект с таким effect_id.
 static func has_effect(unit: Combatant, effect_id: String) -> bool:
 	for e in unit.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == effect_id:
+		if e.effect_id == effect_id:
 			return true
 	return false
 
@@ -90,19 +90,14 @@ static func has_effect(unit: Combatant, effect_id: String) -> bool:
 static func count_buffs(unit: Combatant) -> int:
 	var cnt = 0
 	for eff in unit.active_effects:
-		var stat_name = Combatant._effect_get(eff, "stat", "")
-		var effect_value = Combatant._effect_get(eff, "value", 0)
+		var stat_name = eff.stat
+		var effect_value = eff.value
 		var is_buff = effect_value > 0 and stat_name != "stun" and stat_name != "periodic_damage" \
 				and stat_name != "regeneration"
 		if is_buff:
 			cnt += 1
 	return cnt
 
-## Поле эффекта (словарь или объект с get()).
-static func effect_key(effect, key: String):
-	if effect is Dictionary:
-		return effect.get(key)
-	return effect.get(key) if effect.has_method("get") else null
 
 ## Случайная доступная способность (is_usable_from_position), кроме exclude_ab, на первого
 ## подходящего живого бога (способности на себя — на себя).

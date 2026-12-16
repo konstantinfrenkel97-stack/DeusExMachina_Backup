@@ -47,10 +47,10 @@ static func _any_hero_has_beads_debuff(heroes: Array) -> bool:
 		if h == null or h.current_hp <= 0:
 			continue
 		for eff in h.active_effects:
-			var src = Combatant._effect_get(eff, "source_id", "")
+			var src = eff.source_id
 			if src == BEADS_ID:
 				return true
-			var eid = Combatant._effect_get(eff, "effect_id", "")
+			var eid = eff.effect_id
 			if eid != "" and eid == "oni_flaming_beads":
 				return true
 	return false

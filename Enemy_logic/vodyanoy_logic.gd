@@ -23,7 +23,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if h == null or h.current_hp <= 0:
 			continue
 		for e in h.active_effects:
-			if Combatant._effect_get(e, "effect_id", "") == "bolotnoe_tsarstvo_mark":
+			if e.effect_id == "bolotnoe_tsarstvo_mark":
 				mark_active = true
 				break
 		if mark_active:

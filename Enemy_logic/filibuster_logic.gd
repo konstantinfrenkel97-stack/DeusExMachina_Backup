@@ -47,8 +47,8 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _has_crit_buff(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		var stat = Combatant._effect_get(eff, "stat", "")
-		var val = Combatant._effect_get(eff, "value", 0)
+		var stat = eff.stat
+		var val = eff.value
 		if stat == "crit" and val > 0:
 			return true
 	return false

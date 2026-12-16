@@ -14,12 +14,11 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run.call_deferred()
 
-func _negative(e) -> bool:
-	if not (e is Dictionary): return false
-	var st := str(e.get("stat", ""))
+func _negative(e: BattleEffect) -> bool:
+	var st := e.stat
 	if st == "stun" or st == "periodic_damage": return true
 	if st in ["trigger_marker", "regeneration", "provocation_mark", "shield", "hp"]: return false
-	return int(e.get("value", 0)) < 0
+	return e.value < 0
 
 func _run():
 	Localization.set_language("ru")
@@ -74,7 +73,7 @@ func _hit_all(scn: BattleScene, monster: Combatant, thor: Combatant, abilities: 
 		var before := thor.active_effects.duplicate()
 		var hp_before := thor.current_hp
 		scn._abilities.use_ability(monster, thor, ab)
-		var fresh := thor.active_effects.filter(func(e): return not before.has(e) and _negative(e) and e.get("source_id", &"") != &"danu.duna_ab4")
+		var fresh := thor.active_effects.filter(func(e): return not before.has(e) and _negative(e) and e.source_id != &"danu.duna_ab4")
 		if not fresh.is_empty(): landed.append("%s → %s" % [ab.id, fresh])
 		if heals != null and thor.current_hp > hp_before: heals[0] += 1
 		# убрать всё отрицательное и обновить Тору характеристики

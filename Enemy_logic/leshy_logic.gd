@@ -74,7 +74,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 static func _count_debuffs(c: Combatant) -> int:
 	var count: int = 0
 	for e in c.active_effects:
-		var eid = Combatant._effect_get(e, "effect_id", "")
+		var eid = e.effect_id
 		if eid.begins_with("target_debuff") or eid.begins_with("all_enemies_debuff"):
 			count += 1
 	return count
@@ -82,8 +82,8 @@ static func _count_debuffs(c: Combatant) -> int:
 ## Подсчёт стаков дебаффа локации (Топь: "swamp_debuff") на combatant
 static func _count_location_debuffs(c: Combatant) -> int:
 	for e in c.active_effects:
-		if Combatant._effect_get(e, "effect_id", "") == "swamp_debuff":
-			return int(Combatant._effect_get(e, "stacks", 0))
+		if e.effect_id == "swamp_debuff":
+			return e.stacks
 	return 0
 
 

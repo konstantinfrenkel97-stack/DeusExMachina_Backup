@@ -145,16 +145,10 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 	# 1. Self-эффекты (бафф на атакующего и т.п.)
 	for effect in ability.effect_types:
 		if effect == "neverending_storm_mark":
-			attacker.active_effects.append({
-				"stat": "neverending_storm_mark",
-				"value": 1,
-				"duration": -1,
-				"effect_id": "neverending_storm_mark",
-				"dispellable": false
-			})
+			attacker.active_effects.append(BattleEffect.make("neverending_storm_mark", 1, -1, "neverending_storm_mark").not_dispellable())
 			log_lines.append(Tr.t("  → %s получает Метку Вечной Бури (стаки: %d).") % [
 				attacker.unit_name,
-				attacker.active_effects.filter(func(e): return Combatant._effect_get(e, "effect_id", "") == "neverending_storm_mark").size()
+				attacker.active_effects.filter(func(e): return e.effect_id == "neverending_storm_mark").size()
 			])
 		elif effect.begins_with("self_"):
 			var note = _scene.effects.apply_effect_to_target(attacker, attacker, effect, ability)
@@ -225,11 +219,11 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				var _tstance = target.active_stance.stance_effect_type
 				if _tstance == "titan_indestructible":
 					target.apply_stat_change("armor", 5)
-					target.active_effects.append({"stat": "armor", "value": 5, "duration": 3, "effect_id": "titan_indestructible_armor", "source_id": &"armored_titan.titan_indestructible"})
+					target.active_effects.append(BattleEffect.make("armor", 5, 3, "titan_indestructible_armor", &"armored_titan.titan_indestructible"))
 					log_lines.append(Tr.t("  → [Несокрушимый] %s: +5 брони за атаку по нему (3 хода).") % target.unit_name)
 				elif _tstance == "titan_born_to_battle":
 					target.apply_stat_change("damage", 10)
-					target.active_effects.append({"stat": "damage", "value": 10, "duration": 2, "effect_id": "titan_born_to_battle_damage", "source_id": &"attacking_titan.titan_born_to_battle"})
+					target.active_effects.append(BattleEffect.make("damage", 10, 2, "titan_born_to_battle_damage", &"attacking_titan.titan_born_to_battle"))
 					log_lines.append(Tr.t("  → [Рождённый для битвы] %s: +10 урона за атаку по нему (2 хода).") % target.unit_name)
 				elif _tstance == "kirin_lightning_dodge":
 					# +3 уклонения за каждую единицу разницы в инициативе с атакующим
@@ -237,7 +231,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					var _kev = 3 * _kdiff
 					if _kev > 0:
 						target.apply_stat_change("evasion", _kev)
-						target.active_effects.append({"stat": "evasion", "value": _kev, "duration": 1, "effect_id": "kirin_lightning_dodge", "source_id": &"kirin.lightning_fast"})
+						target.active_effects.append(BattleEffect.make("evasion", _kev, 1, "kirin_lightning_dodge", &"kirin.lightning_fast"))
 						log_lines.append(Tr.t("  → [Быстрый как молния] %s: +%d уклонения за разницу инициатив (%d).") % [target.unit_name, _kev, _kdiff])
 				elif _tstance == "hoplite_shield_wall":
 					# Поднять щиты: 0.6 ответного урона атакующему
@@ -255,13 +249,13 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 	
 				# ═══ Сад — Единорог: пассивка — атаковавший получает -15 точности на 2 хода (даже при промахе) ═══
 				if target.special_effect_type == "unicorn_counter_accuracy" and attacker.current_hp > 0:
-					_scene.effects.add_debuff(attacker, {"stat": "accuracy", "value": -15, "duration": 2, "effect_id": "unicorn_counter_accuracy", "source_id": &"passive.unicorn"})
+					_scene.effects.add_debuff(attacker, BattleEffect.make("accuracy", -15, 2, "unicorn_counter_accuracy", &"passive.unicorn"))
 					log_lines.append(Tr.t("  → [Единорог] %s теряет 15 точности за атаку по %s (2 хода).") % [attacker.unit_name, target.unit_name])
 	
 				# ═══ Сад — Фея шипов: «Колючий куст» — атаковавший получает 30% урона владельца марки ═══
 				for _tb_e in target.active_effects:
-					if Combatant._effect_get(_tb_e, "stat", "") == "thorn_bush_mark":
-						var _tb_owner = _tb_e.get("owner", null)
+					if _tb_e.stat == "thorn_bush_mark":
+						var _tb_owner = _tb_e.owner
 						if _tb_owner and _tb_owner.current_hp > 0 and attacker.current_hp > 0:
 							var _tb_dmg = int(_tb_owner.damage * 0.3)
 							if _tb_dmg > 0:
@@ -434,7 +428,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			# ═══ Неуязвимость: если на цели эффект invulnerable, урон = 0 ═══
 				var _is_invuln = false
 				for _inv in target.active_effects:
-					if Combatant._effect_get(_inv, "stat", "") == "invulnerable":
+					if _inv.stat == "invulnerable":
 						_is_invuln = true
 						break
 				if _is_invuln:
@@ -480,13 +474,13 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								return
 					if attacker.current_hp > 0:
 						for _km_eff in target.active_effects:
-							var _km_st = Combatant._effect_get(_km_eff, "stat", "")
-							var _km_vl = Combatant._effect_get(_km_eff, "value", 0)
+							var _km_st = _km_eff.stat
+							var _km_vl = _km_eff.value
 							if _km_vl < 0 or _km_st == "periodic_damage" or _km_st == "stun":
 								if _km_st == "stun" and attacker.resists_stun():
 									log_lines.append(Tr.t("  → [Карма] ") + attacker.stun_resisted_text())
 									continue
-								attacker.active_effects.append(_km_eff.duplicate())
+								attacker.active_effects.append(_km_eff.copy())
 								if _km_st == "stun":
 									attacker.is_stunned = true
 									attacker.check_stance_interruption("stun")
@@ -511,8 +505,8 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				# Самди «Кукла вуду»: связанный (позади) юнит получает 50% урона и копии дебаффов меченой цели
 				if final_damage > 0:
 					for _vd_e in target.active_effects:
-						if Combatant._effect_get(_vd_e, "effect_id", "") == "voodoo_marked":
-							var _vlink = _vd_e.get("linked", null)
+						if _vd_e.effect_id == "voodoo_marked":
+							var _vlink = _vd_e.linked
 							if _vlink != null and _vlink.current_hp > 0 and _vlink != attacker:
 								var _vd_dmg = int(final_damage * 0.5)
 								if _vd_dmg > 0:
@@ -523,8 +517,8 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				# Дану «Защита из корней»: атакующий получает % урона шипами (пока активен эффект root_thorns)
 				if final_damage > 0 and attacker.current_hp > 0:
 					for _rt_e in target.active_effects:
-						if Combatant._effect_get(_rt_e, "effect_id", "") == "root_thorns":
-							var _rt_pct = int(Combatant._effect_get(_rt_e, "value", 40))
+						if _rt_e.effect_id == "root_thorns":
+							var _rt_pct = int(_rt_e.value)
 							var _rt_dmg = int(final_damage * _rt_pct / 100.0)
 							if _rt_dmg > 0:
 								var _rt_hp_b = attacker.current_hp
@@ -543,7 +537,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				if final_damage > 0 and attacker.current_hp > 0:
 					var _rv_marked = false
 					for _rv_e in target.active_effects:
-						if Combatant._effect_get(_rv_e, "effect_id", "") == "raven_marked":
+						if _rv_e.effect_id == "raven_marked":
 							_rv_marked = true
 							break
 					if not _rv_marked and _scene.marks != null:
@@ -557,7 +551,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					if _rv_marked:
 						var _rva_duration = compute_effect_duration(attacker, attacker, 1, false)
 						attacker.apply_stat_change("accuracy", 15)
-						attacker.active_effects.append({"stat": "accuracy", "value": 15, "duration": _rva_duration, "effect_id": "raven_accuracy", "source_id": &"odin.flock_of_ravens"})
+						attacker.active_effects.append(BattleEffect.make("accuracy", 15, _rva_duration, "raven_accuracy", &"odin.flock_of_ravens"))
 						log_lines.append(Tr.t("  → [Стая воронов] %s получает +15 точности за атаку меченой позиции (%d ход(ов)).") % [attacker.unit_name, _rva_duration])
 					# Тролль: применил атаку, но не нанёс урона (промах/неуязвимость) — самооглушение на 1 ход
 					if final_damage <= 0 and attacker.current_hp > 0 \
@@ -572,13 +566,13 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				if final_damage > 0 and target.current_hp > 0 and attacker.has_meta("plant_poison_attacker_dmg"):
 					var _pp_has = false
 					for _pp_e in attacker.active_effects:
-						if Combatant._effect_get(_pp_e, "effect_id", "") == "plant_poison_buff":
+						if _pp_e.effect_id == "plant_poison_buff":
 							_pp_has = true
 							break
 					if _pp_has:
 						var _pp_dot = int(attacker.get_meta("plant_poison_attacker_dmg") * 0.2)
 						if _pp_dot > 0:
-							_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": _pp_dot, "duration": 4, "source_id": &"danu.duna_ab3"})
+							_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", _pp_dot, 4, "", &"danu.duna_ab3"))
 							log_lines.append(Tr.t("  → [Растительный яд] %s получает периодический урон (%d) на 4 хода.") % [target.unit_name, _pp_dot])
 				# Шива «Цикл разрушения»: при действии противника — 0.7 урона, при крите — повтор удара
 				if final_damage > 0 and not attacker.has_meta("_dc_guard"):
@@ -686,7 +680,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 							log_lines.append("  → [Мумия] " + _mummy_blocked)
 						else:
 							attacker.max_hp = maxi(1, attacker.max_hp - 5)
-							attacker.active_effects.append({"stat": "max_hp", "value": -5, "duration": -1, "effect_id": "mummy_curse_max_hp", "source_id": &"passive.mummy"})
+							attacker.active_effects.append(BattleEffect.make("max_hp", -5, -1, "mummy_curse_max_hp", &"passive.mummy"))
 							if attacker.current_hp > attacker.max_hp:
 								attacker.current_hp = attacker.max_hp
 							log_lines.append(Tr.t("  → [Мумия] %s: -5 макс. HP (итого %d) до конца боя.") % [attacker.unit_name, attacker.max_hp])
@@ -711,13 +705,13 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					if float(target.current_hp) / float(target.max_hp) < 0.20:
 						var already_triggered = false
 						for eff in target.active_effects:
-							if Combatant._effect_get(eff, "effect_id", "") == "sailor_bomber_low_hp_triggered":
+							if eff.effect_id == "sailor_bomber_low_hp_triggered":
 								already_triggered = true
 								break
 						if not already_triggered:
 							var old_pos_bomber = target.position_index
 							_scene.formation.apply_shift_effect(target, -2, false)
-							target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": -1, "effect_id": "sailor_bomber_low_hp_triggered"})
+							target.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "sailor_bomber_low_hp_triggered"))
 							log_lines.append(Tr.t("  → [Матрос с бомбой] %s: HP <20%%, толкается вперёд (линия %d → %d)!") % [target.unit_name, old_pos_bomber + 1, target.position_index + 1])
 				
 				# ═══ Они: «Ярость Они» — при HP <50% активируется ярость (+5 инициативы, +15 урона) ═══
@@ -725,13 +719,13 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					if float(target.current_hp) / float(target.max_hp) < 0.50:
 						var _oni_rage_on = false
 						for _eff in target.active_effects:
-							if Combatant._effect_get(_eff, "effect_id", "") == "oni_rage_active":
+							if _eff.effect_id == "oni_rage_active":
 								_oni_rage_on = true
 								break
 						if not _oni_rage_on:
 							target.apply_stat_change("initiative", 5)
 							target.apply_stat_change("damage", 15)
-							target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": -1, "effect_id": "oni_rage_active"})
+							target.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "oni_rage_active"))
 							log_lines.append(Tr.t("  → [Ярость Они] %s: HP <50%%, ярость! +5 инициативы, +15 урона до конца боя.") % target.unit_name)
 				
 				# Пассивка атакующего — Флибустьер: +10% удачи при крите
@@ -760,7 +754,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					var _zl_dot = int(attacker.damage * 0.3)
 					if _zl_dot > 0:
 						var _zl_duration = compute_effect_duration(attacker, target, 3, true)
-						_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": _zl_dot, "duration": _zl_duration, "source_id": &"item.zeus_lightning"})
+						_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", _zl_dot, _zl_duration, "", &"item.zeus_lightning"))
 						log_lines.append(Tr.t("  → [Молния Зевса] %s получает %d периодического урона на %d хода.") % [target.unit_name, _zl_dot, _zl_duration])
 
 				# Крючок Мауи: критический удар даёт владельцу +3 инициативы на 2 хода
@@ -768,13 +762,13 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				if is_crit and final_damage > 0 and attacker.has_item_effect("maui_hook_crit_initiative"):
 					var _mh_existing = null
 					for _mh_e in attacker.active_effects:
-						if _mh_e.get("effect_id", "") == "maui_hook_initiative":
+						if _mh_e.effect_id == "maui_hook_initiative":
 							_mh_existing = _mh_e
 					if _mh_existing != null:
-						_mh_existing["duration"] = 2
+						_mh_existing.duration = 2
 					else:
 						attacker.apply_stat_change("initiative", 3)
-						attacker.active_effects.append({"stat": "initiative", "value": 3, "duration": 2, "effect_id": "maui_hook_initiative", "source_id": &"item.maui_hook"})
+						attacker.active_effects.append(BattleEffect.make("initiative", 3, 2, "maui_hook_initiative", &"item.maui_hook"))
 					log_lines.append(Tr.t("  → [Крючок Мауи] %s: +3 инициативы на 2 хода.") % attacker.unit_name)
 
 				# Сокрушающий землю: критические удары наносят 50% урона соседним целям
@@ -825,7 +819,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					for _sr_u in _sr_team:
 						if _sr_u != null and _sr_u.current_hp > 0 and _sr_u.special_effect_type == "saru_crit_evasion":
 							_sr_u.apply_stat_change("evasion", 7)
-							_sr_u.active_effects.append({"stat": "evasion", "value": 7, "duration": 1, "effect_id": "saru_crit_ev", "source_id": &"passive.saru"})
+							_sr_u.active_effects.append(BattleEffect.make("evasion", 7, 1, "saru_crit_ev", &"passive.saru"))
 							log_lines.append(Tr.t("  → [Сару] %s получает +7%% уклонения за крит (1 ход).") % _sr_u.unit_name)
 				# Коатль: пассивка — при крите восстанавливает 5% HP
 				if is_crit and attacker.special_effect_type == "coatl_crit_heal":
@@ -849,7 +843,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								# 15% от урона Локи — периодический урон на юнит позади жертвы крита
 								var pdmg = int(attacker.damage * 0.15)
 								if pdmg > 0:
-									_scene.effects.add_debuff(behind_unit, {"stat": "periodic_damage", "value": pdmg, "duration": 2, "source_id": &"loki.replay"})
+									_scene.effects.add_debuff(behind_unit, BattleEffect.make("periodic_damage", pdmg, 2, "", &"loki.replay"))
 									log_lines.append(Tr.t("  → [Переиграть/Крит] %s (за %s) получает периодический урон (%d) на 2 хода.") % [behind_unit.unit_name, target.unit_name, pdmg])
 								break
 					else:
@@ -860,10 +854,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 				if CombatManager.selected_location_id == "clouds" and target.is_enemy and final_damage > 0 and target.current_hp > 0:
 					var _clouds_val = 20 if target.special_effect_type == "cupid_double_location" else 10
 					target.apply_stat_change("evasion", _clouds_val)
-					target.active_effects.append({
-						"stat": "evasion", "value": _clouds_val, "duration": 1,
-						"effect_id": "clouds_evasion", "source_id": &"location.clouds"
-					})
+					target.active_effects.append(BattleEffect.make("evasion", _clouds_val, 1, "clouds_evasion", &"location.clouds"))
 					log_lines.append(Tr.t("  → [Облака] %s получает +%d уклонения на 1 ход (складывается).") % [target.unit_name, _clouds_val])
 					_scene.effects.check_pegasus_ally_buff(target, log_lines)
 				
@@ -879,7 +870,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					if target.special_effect_type == "sphinx_debuff_immune":
 						var _riddle_on_attacker = false
 						for _eff in attacker.active_effects:
-							if Combatant._effect_get(_eff, "effect_id", "") == "sphinx_riddle":
+							if _eff.effect_id == "sphinx_riddle":
 								_riddle_on_attacker = true
 								break
 						if _riddle_on_attacker:
@@ -1098,43 +1089,43 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 		# Новичок: «Я только учусь» — +30 уклонения, пока активна стойка
 		if ability.stance_effect_type == "novice_training":
 			attacker.apply_stat_change("evasion", 30)
-			attacker.active_effects.append({"stat": "evasion", "value": 30, "duration": 2, "effect_id": "novice_training", "source_id": &"novice.just_learning"})
+			attacker.active_effects.append(BattleEffect.make("evasion", 30, 2, "novice_training", &"novice.just_learning"))
 			log_lines.append(Tr.t("  → [Я только учусь] %s: +30 уклонения.") % attacker.unit_name)
 		# Гоплит: «Поднять щиты» — +20 брони, пока активна стойка
 		elif ability.stance_effect_type == "hoplite_shield_wall":
 			attacker.apply_stat_change("armor", 20)
-			attacker.active_effects.append({"stat": "armor", "value": 20, "duration": 2, "effect_id": "hoplite_shield_armor", "source_id": &"hoplite.raise_shields"})
+			attacker.active_effects.append(BattleEffect.make("armor", 20, 2, "hoplite_shield_armor", &"hoplite.raise_shields"))
 			log_lines.append(Tr.t("  → [Поднять щиты] %s: +20 брони.") % attacker.unit_name)
 		# Золотая валькирия: «Воин дня» — +10 уклонения + распространение на серебряных валькирий
 		elif ability.stance_effect_type == "warrior_of_day_stance":
 			attacker.apply_stat_change("evasion", 10)
-			attacker.active_effects.append({"stat": "evasion", "value": 10, "duration": 1, "effect_id": "warrior_of_day_stance", "source_id": &"golden_valkerie.warrior_of_day"})
+			attacker.active_effects.append(BattleEffect.make("evasion", 10, 1, "warrior_of_day_stance", &"golden_valkerie.warrior_of_day"))
 			log_lines.append(Tr.t("  → [Воин дня] %s: +10 уклонения.") % attacker.unit_name)
 			_scene._passives.propagate_valkyrie_buff(attacker, "golden_valkyrie", "silver_valkyrie", "evasion", 10, 1, log_lines)
 		# Серебрянная валькирия: «Воин ночи» — +10 уклонения + распространение на золотых валькирий
 		elif ability.stance_effect_type == "warrior_of_night_stance":
 			attacker.apply_stat_change("evasion", 10)
-			attacker.active_effects.append({"stat": "evasion", "value": 10, "duration": 1, "effect_id": "warrior_of_night_stance", "source_id": &"silver_valkerie.warrior_of_night"})
+			attacker.active_effects.append(BattleEffect.make("evasion", 10, 1, "warrior_of_night_stance", &"silver_valkerie.warrior_of_night"))
 			log_lines.append(Tr.t("  → [Воин ночи] %s: +10 уклонения.") % attacker.unit_name)
 			_scene._passives.propagate_valkyrie_buff(attacker, "silver_valkyrie", "golden_valkyrie", "evasion", 10, 1, log_lines)
 		# ═══ Замок — Принцесса: «В беде» — метка провокации, +20 уклонения ═══
 		elif ability.stance_effect_type == "princess_in_trouble":
-			attacker.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": 1, "effect_id": "provocation_mark", "source_id": &"princess.in_trouble"})
+			attacker.active_effects.append(BattleEffect.make("provocation_mark", 1, 1, "provocation_mark", &"princess.in_trouble"))
 			attacker.apply_stat_change("evasion", 20)
-			attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": 1, "effect_id": "princess_in_trouble", "source_id": &"princess.in_trouble"})
+			attacker.active_effects.append(BattleEffect.make("evasion", 20, 1, "princess_in_trouble", &"princess.in_trouble"))
 			log_lines.append(Tr.t("  → [В беде] %s: метка провокации, +20 уклонения.") % attacker.unit_name)
 		# ═══ Замок — Рыцарь: «Сила превыше магии» — +15 брони + +2 к стоимости заклинаний ═══
 		elif ability.stance_effect_type == "knight_magic_supremacy":
 			attacker.apply_stat_change("armor", 15)
-			attacker.active_effects.append({"stat": "armor", "value": 15, "duration": 1, "effect_id": "knight_magic_supremacy", "source_id": &"knight.magic_supremacy"})
-			attacker.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": 1, "effect_id": "knight_magic_supremacy_cost", "source_id": &"knight.magic_supremacy"})
+			attacker.active_effects.append(BattleEffect.make("armor", 15, 1, "knight_magic_supremacy", &"knight.magic_supremacy"))
+			attacker.active_effects.append(BattleEffect.make("trigger_marker", 0, 1, "knight_magic_supremacy_cost", &"knight.magic_supremacy"))
 			log_lines.append(Tr.t("  → [Сила превыше магии] %s: +15 брони, +2 к стоимости заклинаний.") % attacker.unit_name)
 		# ═══ Замок — Стражник: «Стой, кто идёт!» — все враги -20 уклонения ═══
 		elif ability.stance_effect_type == "guardsman_halt":
 			var _halt_foe_team = _state.heroes_team if attacker.is_enemy else _state.enemies_team
 			for _halt_foe in _halt_foe_team:
 				if _halt_foe and _halt_foe.current_hp > 0:
-					_scene.effects.add_debuff(_halt_foe, {"stat": "evasion", "value": -20, "duration": 1, "effect_id": "guardsman_halt", "source_id": &"guardsman.halt"})
+					_scene.effects.add_debuff(_halt_foe, BattleEffect.make("evasion", -20, 1, "guardsman_halt", &"guardsman.halt"))
 			log_lines.append(Tr.t("  → [Стой, кто идёт!] Все враги: -20 уклонения."))
 		
 		# Звёзды — Весы: «Равновесие» — стойка (реакция на урон союзника обрабатывается в блоке попадания)
@@ -1143,9 +1134,9 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 		# Сад — Единорог: «Грациозная осанка» — +20 брони и +20 уклонения
 		elif ability.stance_effect_type == "unicorn_grace":
 			attacker.apply_stat_change("armor", 20)
-			attacker.active_effects.append({"stat": "armor", "value": 20, "duration": -1, "effect_id": "unicorn_grace_armor", "source_id": &"unicorn.graceful_posture"})
+			attacker.active_effects.append(BattleEffect.make("armor", 20, -1, "unicorn_grace_armor", &"unicorn.graceful_posture"))
 			attacker.apply_stat_change("evasion", 20)
-			attacker.active_effects.append({"stat": "evasion", "value": 20, "duration": -1, "effect_id": "unicorn_grace_evasion", "source_id": &"unicorn.graceful_posture"})
+			attacker.active_effects.append(BattleEffect.make("evasion", 20, -1, "unicorn_grace_evasion", &"unicorn.graceful_posture"))
 			log_lines.append(Tr.t("  → [Грациозная осанка] %s: +20 брони, +20 уклонения.") % attacker.unit_name)
 		# Сад — Сатир: «Чарующая песня» — все враги -4 атаки (эффект растёт в начале следующего раунда)
 		elif ability.stance_effect_type == "satyr_charm":
@@ -1160,7 +1151,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			var _hteam = _state.heroes_team if not attacker.is_enemy else _state.enemies_team
 			for ally in _hteam:
 				if ally and ally.current_hp > 0:
-					ally.active_effects.append({"stat":"trigger_marker","value":0,"duration":-1,"effect_id":"duna_harmony_immune","source_id":&"danu.duna_ab4"})
+					ally.active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "duna_harmony_immune", &"danu.duna_ab4"))
 			log_lines.append(Tr.t("  → [В гармонии с природой] %s: назад 1. Союзники иммунны к негативным эффектам.") % attacker.unit_name)
 			_scene.marks.check_on_move(attacker)
 			_scene.notify_units_changed()
@@ -1254,7 +1245,7 @@ func _apply_standard_hit_dot(attacker: Combatant, target: Combatant, ability: Ab
 	var duration: int = ability.hit_dot_duration
 	if ability.hit_dot_extendable:
 		duration = compute_effect_duration(attacker, target, duration, true)
-	_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": dot, "duration": duration, "source_id": ability.id})
+	_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", dot, duration).with_source(ability.id))
 	if ability.hit_dot_tormentor_regen:
 		_scene.effects.apply_tormentor_regen(attacker, dot, duration)
 	log_lines.append(Tr.t("  → [%s] %s получает периодический урон (%d) на %d ход(ов).") % [Tr.t(ability.name), target.unit_name, dot, duration])

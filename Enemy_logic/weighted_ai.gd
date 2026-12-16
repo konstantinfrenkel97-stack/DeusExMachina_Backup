@@ -86,6 +86,6 @@ func _has_condition_effect(monster: Combatant) -> bool:
 		return true
 	var source := StringName(condition_effect_id)
 	for e in monster.active_effects:
-		if Combatant._effect_get(e, "source_id", &"") == source:
+		if e.source_id == source:
 			return true
 	return false

@@ -39,7 +39,7 @@ static func _find_best_debuffed_ally(monster: Combatant, allies: Array, confessi
 
 static func _has_effect_source(unit: Combatant, source: StringName) -> bool:
 	for e in unit.active_effects:
-		if Combatant._effect_get(e, "source_id", "") == source:
+		if e.source_id == source:
 			return true
 	return false
 
@@ -47,8 +47,8 @@ static func _has_effect_source(unit: Combatant, source: StringName) -> bool:
 static func _count_debuffs(unit: Combatant) -> int:
 	var cnt = 0
 	for e in unit.active_effects:
-		var v = Combatant._effect_get(e, "value", 0)
-		var s = Combatant._effect_get(e, "stat", "")
+		var v = e.value
+		var s = e.stat
 		if v < 0 or s == "stun" or s == "periodic_damage":
 			cnt += 1
 	return cnt

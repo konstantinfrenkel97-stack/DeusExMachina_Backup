@@ -113,11 +113,11 @@ var damage: int: get = get_damage
 var armor: int: get = get_armor
 var evasion: int: get = get_evasion
 var crit_chance: float: get = get_crit
-var active_effects = []
+var active_effects: Array[BattleEffect] = []
 # Снимок эффектов (по ссылке), активных на начало хода юнита.
 # Используется tick_effects() для правила «ход наложения не считается»:
 # эффекты, наложенные на себя в текущем ходе, пропускают свой первый тик.
-var _turn_start_effects: Array = []
+var _turn_start_effects: Array[BattleEffect] = []
 
 # Экипированные предметы (ItemResource), скопированные из CharacterResource при спавне.
 var equipped_weapon: ItemResource = null
@@ -272,8 +272,8 @@ func get_damage() -> int:
 func _count_active_debuffs() -> int:
 	var n = 0
 	for e in active_effects:
-		var st = _effect_get(e, "stat", "")
-		var v = _effect_get(e, "value", 0)
+		var st = e.stat
+		var v = e.value
 		if st == "periodic_damage":
 			n += 1
 		elif v < 0 and st != "stun":
@@ -290,12 +290,12 @@ func get_evasion() -> int: return max(0, base_evasion + evasion_modifier)
 func get_forget_levels() -> float:
 	var total: float = 0.0
 	for e in active_effects:
-		if _effect_get(e, "stat", "") == "forget":
-			total += float(_effect_get(e, "value", 0))
+		if e.stat == "forget":
+			total += e.forget_levels
 	return total
 
 func add_forget(levels: float, source: StringName) -> void:
-	active_effects.append({"stat": "forget", "value": levels, "duration": -1, "effect_id": "forget", "source_id": source})
+	active_effects.append(BattleEffect.forget(levels, source))
 
 func get_crit() -> float:
 	var base_val = maxf(0.0, base_crit_chance + crit_modifier - get_forget_levels() * 0.10)
@@ -367,15 +367,15 @@ func on_hit_by_attack() -> String:
 	match special_effect_type:
 		"draugr_raider":
 			crit_modifier += 0.05
-			active_effects.append({"stat": "crit", "value": 5, "duration": -1, "effect_id": "draugr_raider_luck", "source_id": &"passive.draugr"})
+			active_effects.append(BattleEffect.make("crit", 5, -1, "draugr_raider_luck", &"passive.draugr"))
 			return Tr.t("[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)") % [unit_name, int(crit_chance * 100)]
 		"draugr_juggernaut":
 			armor_modifier += 5
-			active_effects.append({"stat": "armor", "value": 5, "duration": -1, "effect_id": "draugr_juggernaut_armor", "source_id": &"passive.draugr"})
+			active_effects.append(BattleEffect.make("armor", 5, -1, "draugr_juggernaut_armor", &"passive.draugr"))
 			return Tr.t("[Драугр-джаггернаут] %s: +5 брони (итого %d%%)") % [unit_name, armor]
 		"draugr_berserker":
 			damage_modifier_flat += 5
-			active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "draugr_berserker_damage", "source_id": &"passive.draugr"})
+			active_effects.append(BattleEffect.make("damage", 5, -1, "draugr_berserker_damage", &"passive.draugr"))
 			return Tr.t("[Драугр-берсерк] %s: +5 атаки (итого %d)") % [unit_name, damage]
 	return ""
 
@@ -424,14 +424,14 @@ func take_damage(amount: int):
 		if special_effect_type == "immortal_death_shield":
 			var _immortal_shield_used := false
 			for _eff in active_effects:
-				if _effect_get(_eff, "effect_id", "") == "immortal_shield_used":
+				if _eff.effect_id == "immortal_shield_used":
 					_immortal_shield_used = true
 					break
 			if not _immortal_shield_used:
 				current_hp = max_hp
 				active_effects.clear()
 				is_stunned = false  # см. комментарий у зарядов Кощея выше
-				active_effects.append({"stat": "trigger_marker", "value": 0, "duration": -1, "effect_id": "immortal_shield_used"})
+				active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "immortal_shield_used"))
 				immortal_death_shield_triggered.emit()
 				return
 		# Общий пул щитов смерти команды (Яматано Орочи и его союзники).
@@ -450,28 +450,28 @@ func trigger_periodic_damage_now() -> int:
 	var i := 0
 	while i < active_effects.size() and current_hp > 0:
 		var effect = active_effects[i]
-		if _effect_get(effect, "stat", "") == "periodic_damage":
+		if effect.stat == "periodic_damage":
 			var is_invuln := false
 			for e in active_effects:
-				if _effect_get(e, "stat", "") == "invulnerable":
+				if e.stat == "invulnerable":
 					is_invuln = true
 					break
-			var dot_value := int(_effect_get(effect, "value", 0))
+			var dot_value := int(effect.value)
 			if not is_invuln and dot_value > 0:
 				take_damage(dot_value)
 				total += dot_value
 				# Щит смерти снял все эффекты (см. tick_effects()) — дальше тикать нечего.
 				if not _has_effect_ref(effect):
 					break
-			var dot_duration := int(_effect_get(effect, "duration", 0))
+			var dot_duration := int(effect.duration)
 			# Урон мог пересчитать ауры и сдвинуть массив (см. tick_effects()) — индекс берём заново.
 			var idx := _effect_index(effect)
 			if idx < 0:
 				continue
 			i = idx
 			if dot_duration != -1:
-				effect["duration"] = dot_duration - 1
-				if int(effect["duration"]) <= 0:
+				effect.duration = dot_duration - 1
+				if int(effect.duration) <= 0:
 					active_effects.remove_at(i)
 					continue
 		i += 1
@@ -506,18 +506,18 @@ func snapshot_turn_start_effects() -> void:
 
 ## Есть ли ещё именно этот эффект (по ссылке) среди активных — щиты смерти очищают
 ## active_effects прямо посреди тика периодического урона.
-func _has_effect_ref(effect) -> bool:
+func _has_effect_ref(effect: BattleEffect) -> bool:
 	return _effect_index(effect) >= 0
 
 ## Индекс именно этого эффекта (по ссылке) в active_effects, или -1.
-func _effect_index(effect) -> int:
+func _effect_index(effect: BattleEffect) -> int:
 	for i in range(active_effects.size()):
 		if is_same(active_effects[i], effect):
 			return i
 	return -1
 
 ## Был ли эффект активен на начало хода юнита (сравнение по ссылке через is_same).
-func _was_active_at_turn_start(effect) -> bool:
+func _was_active_at_turn_start(effect: BattleEffect) -> bool:
 	for e in _turn_start_effects:
 		if is_same(e, effect):
 			return true
@@ -532,12 +532,12 @@ func tick_effects():
 	var i = 0
 	while i < active_effects.size():
 		var effect = active_effects[i]
-		var stat_name = _effect_get(effect, "stat")
-		var effect_value = _effect_get(effect, "value", 0)
-		var effect_duration = _effect_get(effect, "duration", 0)
-		var effect_id = _effect_get(effect, "effect_id", "")
+		var stat_name = effect.stat
+		var effect_value = effect.value
+		var effect_duration = effect.duration
+		var effect_id = effect.effect_id
 		if effect_id == "neverending_storm_mark" or stat_name == "neverending_storm_mark":
-			effect["duration"] = -1
+			effect.duration = -1
 			i += 1
 			continue
 		
@@ -550,12 +550,12 @@ func tick_effects():
 		
 		if stat_name == "regeneration":
 			apply_stat_change("hp", int(max_hp * float(effect_value) / 100.0))
-			effect["duration"] = effect_duration - 1
+			effect.duration = effect_duration - 1
 		
 		elif stat_name == "periodic_damage":
 				var is_invuln = false
 				for e in active_effects:
-					if _effect_get(e, "stat", "") == "invulnerable":
+					if e.stat == "invulnerable":
 						is_invuln = true
 						break
 				if not is_invuln:
@@ -564,11 +564,11 @@ func tick_effects():
 					# эффекты разом — тикать больше нечего, иначе remove_at() ниже вылетит за массив.
 					if not _has_effect_ref(effect):
 						return
-				effect["duration"] = effect_duration - 1
+				effect.duration = effect_duration - 1
 		
 		elif effect_duration != -1:
-			effect["duration"] = effect_duration - 1
-			if effect["duration"] == 0:
+			effect.duration = effect_duration - 1
+			if effect.duration == 0:
 				if stat_name != "stun":
 					apply_stat_change(stat_name, -effect_value)
 				if stat_name == "stun":
@@ -579,7 +579,7 @@ func tick_effects():
 		var idx := _effect_index(effect)
 		if idx < 0:
 			continue  # эффект уже снят побочным действием; на месте i теперь следующий
-		if _effect_get(effect, "duration", 0) == 0:
+		if effect.duration == 0:
 			active_effects.remove_at(idx)
 			i = idx
 		else:
@@ -603,19 +603,15 @@ func refresh_passive_auras() -> void:
 
 func _sync_thor_berserk_display() -> void:
 	for i in range(active_effects.size() - 1, -1, -1):
-		var effect_id = _effect_get(active_effects[i], "effect_id", "")
+		var effect_id = active_effects[i].effect_id
 		if effect_id == "thor_berserk_aura_damage" or effect_id == "thor_berserk_aura_armor":
 			active_effects.remove_at(i)
 	var bonus := get_thor_berserk_bonus()
 	if bonus <= 0:
 		return
-	active_effects.append({"stat": "damage", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_damage", "source_id": &"passive.thor", "dispellable": false, "display_only": true})
-	active_effects.append({"stat": "armor", "value": bonus, "duration": -1, "effect_id": "thor_berserk_aura_armor", "source_id": &"passive.thor", "dispellable": false, "display_only": true})
+	active_effects.append(BattleEffect.make("damage", bonus, -1, "thor_berserk_aura_damage", &"passive.thor").not_dispellable().for_display())
+	active_effects.append(BattleEffect.make("armor", bonus, -1, "thor_berserk_aura_armor", &"passive.thor").not_dispellable().for_display())
 
-static func _effect_get(effect, key: String, default = null):
-	if effect is Dictionary:
-		return effect.get(key, default)
-	return default
 func enter_stance(stance: AbilityResource):
 	active_stance = stance
 
@@ -635,10 +631,10 @@ func break_stance():
 func _strip_effects_by_source(source: StringName) -> void:
 	for i in range(active_effects.size() - 1, -1, -1):
 		var e = active_effects[i]
-		if _effect_get(e, "source_id", "") != source:
+		if e.source_id != source:
 			continue
-		var st = _effect_get(e, "stat", "")
-		var v = _effect_get(e, "value", 0)
+		var st = e.stat
+		var v = e.value
 		if st != "provocation_mark" and st != "trigger_marker" and st != "periodic_damage":
 			apply_stat_change(st, -v)
 		active_effects.remove_at(i)
@@ -658,11 +654,7 @@ func apply_stun(duration: int, source_id: StringName = &"", effect_id: String = 
 	if not ignore_resist and resists_stun():
 		return false
 	is_stunned = true
-	var stun_effect := {"stat": "stun", "value": 1, "duration": duration}
-	if effect_id != "":
-		stun_effect["effect_id"] = effect_id
-	if source_id != &"":
-		stun_effect["source_id"] = source_id
+	var stun_effect := BattleEffect.make("stun", 1, duration, effect_id, source_id)
 	active_effects.append(stun_effect)
 	check_stance_interruption("stun")
 	if not ignore_resist:
@@ -695,7 +687,7 @@ func block_incoming_debuff() -> String:
 	if special_effect_type == "sphinx_debuff_immune" or has_item_effect("chernobog_debuff_immune"):
 		return Tr.t("%s: иммунен к дебаффам.") % unit_name
 	for e in active_effects:
-		if _effect_get(e, "effect_id", "") == "duna_harmony_immune":
+		if e.effect_id == "duna_harmony_immune":
 			var heal := int(max_hp * 0.10)
 			if heal > 0:
 				apply_stat_change("hp", heal)

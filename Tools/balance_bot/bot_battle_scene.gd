@@ -154,8 +154,8 @@ func _count_applied_effects(ab: Dictionary, attacker: Combatant) -> void:
 					break
 			if seen:
 				continue
-			var stat := str(Combatant._effect_get(e, "stat", ""))
-			var value = Combatant._effect_get(e, "value", 0)
+			var stat := str(e.stat)
+			var value = e.value
 			var negative: bool = (value is int or value is float) and float(value) < 0.0
 			if stat == "stun" or stat == "trigger_marker":
 				continue

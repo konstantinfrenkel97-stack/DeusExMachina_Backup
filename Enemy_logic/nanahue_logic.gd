@@ -20,7 +20,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _has_periodic(unit: Combatant) -> bool:
 	for e in unit.active_effects:
-		if Combatant._effect_get(e, "stat", "") == "periodic_damage":
+		if e.stat == "periodic_damage":
 			return true
 	return false
 

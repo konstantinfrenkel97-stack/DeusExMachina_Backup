@@ -598,10 +598,10 @@ func _build_effect_icon_entries() -> Array[Dictionary]:
 		entries.append({"path": icon_path, "tooltip": "\n".join(grouped[category])})
 	return entries
 
-func _get_effect_icon_category(effect) -> String:
-	var stat := str(Combatant._effect_get(effect, "stat", ""))
-	var effect_id := str(Combatant._effect_get(effect, "effect_id", ""))
-	var source := str(Combatant._effect_get(effect, "source_id", ""))
+func _get_effect_icon_category(effect: BattleEffect) -> String:
+	var stat := str(effect.stat)
+	var effect_id := str(effect.effect_id)
+	var source := str(effect.source_id)
 	var key := (stat + " " + effect_id + " " + source).to_lower()
 	if effect_id == "thor_hammer_of_lightning" or stat == "thor_hammer_of_lightning":
 		return "hammer_of_lightning"
@@ -621,7 +621,7 @@ func _get_effect_icon_category(effect) -> String:
 		return "voodoo_curse"
 	if stat == "trigger_marker":
 		return "buff"
-	var value := int(Combatant._effect_get(effect, "value", 0))
+	var value := int(effect.value)
 	if stat == "stun" or stat == "rooted" or value < 0:
 		return "debuff"
 	if value > 0:
@@ -630,12 +630,12 @@ func _get_effect_icon_category(effect) -> String:
 
 ## Строка подсказки эффекта (BBCode): название, ТОЧНОЕ значение — иконка характеристики и
 ## число (+15 [иконка атаки]), длительность. Для меток без числа — их описание.
-func _format_effect_tooltip_line(effect) -> String:
-	var stat := str(Combatant._effect_get(effect, "stat", "effect"))
-	var effect_id := str(Combatant._effect_get(effect, "effect_id", ""))
-	var source := str(Combatant._effect_get(effect, "source_id", ""))
-	var value := int(Combatant._effect_get(effect, "value", 0))
-	var duration := int(Combatant._effect_get(effect, "duration", 0))
+func _format_effect_tooltip_line(effect: BattleEffect) -> String:
+	var stat := str(effect.stat)
+	var effect_id := str(effect.effect_id)
+	var source := str(effect.source_id)
+	var value := int(effect.value)
+	var duration := int(effect.duration)
 	# Источник — id (EffectSource): название берётся на текущем языке в момент показа.
 	var title := EffectSource.display(source)
 	if title == "":

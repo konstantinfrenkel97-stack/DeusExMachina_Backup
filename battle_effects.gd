@@ -34,14 +34,14 @@ func _init(scene: BattleScene) -> void:
 ## Проверяет, есть ли у юнита активная метка провокации.
 func has_provocation(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "stat", "") == "provocation_mark":
+		if eff.stat == "provocation_mark":
 			return true
 	return false
 
 ## Проверяет, есть ли у юнита активная метка невинности.
 func has_innocence(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "effect_id", "") == "cupid_innocence":
+		if eff.effect_id == "cupid_innocence":
 			return true
 	return false
 
@@ -49,7 +49,7 @@ func remove_effect_id(unit: Combatant, effect_id: String) -> void:
 	if unit == null:
 		return
 	for i in range(unit.active_effects.size() - 1, -1, -1):
-		if Combatant._effect_get(unit.active_effects[i], "effect_id", "") == effect_id:
+		if unit.active_effects[i].effect_id == effect_id:
 			unit.active_effects.remove_at(i)
 
 func has_special_on_team(team: Array, effect_type: String) -> bool:
@@ -68,7 +68,7 @@ func check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 	for pegasus in team:
 		if pegasus and pegasus.current_hp > 0 and pegasus != buffed_unit and pegasus.special_effect_type == "pegasus_ally_buff":
 			pegasus.apply_stat_change("damage", 5)
-			pegasus.active_effects.append({"stat": "damage", "value": 5, "duration": -1, "effect_id": "pegasus_ally_buff_stack", "source_id": &"passive.pegasus"})
+			pegasus.active_effects.append(BattleEffect.make("damage", 5, -1, "pegasus_ally_buff_stack", &"passive.pegasus"))
 			var _pg_line = Tr.t("  → [Пегас] %s: +5 атаки (союзник получил бафф).") % pegasus.unit_name
 			if log_lines != null:
 				log_lines.append(_pg_line)
@@ -95,13 +95,13 @@ func debuff_blocked(target: Combatant) -> String:
 ## периодический урон ("periodic_damage", значение — урон за ход). Меняет характеристику
 ## и добавляет запись, если цель не защищена (debuff_blocked); иначе пишет в журнал, почему
 ## дебафф отменён. true — дебафф лёг.
-func add_debuff(target: Combatant, effect: Dictionary) -> bool:
+func add_debuff(target: Combatant, effect: BattleEffect) -> bool:
 	var blocked := debuff_blocked(target)
 	if blocked != "":
 		_scene.events.add_log("  " + blocked)
 		return false
-	if str(effect["stat"]) != "periodic_damage":
-		target.apply_stat_change(str(effect["stat"]), int(effect["value"]))
+	if effect.stat != "periodic_damage":
+		target.apply_stat_change(effect.stat, effect.value)
 	target.active_effects.append(effect)
 	return true
 
@@ -155,7 +155,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 	elif effect == "periodic_damage":
 		var pd_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
 		var pd_val = int(round(val * (1.0 + attacker.get_periodic_damage_bonus_percent() / 100.0)))
-		var dot_effect = {"stat": "periodic_damage", "value": pd_val, "duration": pd_duration, "source_id": ability.id}
+		var dot_effect = BattleEffect.make("periodic_damage", pd_val, pd_duration).with_source(ability.id)
 		target.active_effects.append(dot_effect)
 		# Мучитель: пассивка — при наложении DoT союзником даёт регенерацию всем Мучителям в команде
 		apply_tormentor_regen(attacker, pd_val, pd_duration)
@@ -164,7 +164,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 	elif effect == "target_root":
 		# Леший «Ни шагу»: цель не может передвигаться N ходов
 		var root_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, true)
-		target.active_effects.append({"stat": "rooted", "value": val, "duration": root_duration, "effect_id": "rooted", "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("rooted", val, root_duration).with_id("rooted").with_source(ability.id))
 		return Tr.t("%s опутан корнями и не может передвигаться %d ход(ов).") % [target.unit_name, root_duration]
 
 	elif effect == "stun":
@@ -215,18 +215,18 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		return Tr.t("С %s сняты все эффекты.") % target.unit_name
 	elif effect == "regeneration":
 		var regen_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
-		target.active_effects.append({"stat": "regeneration", "value": val, "duration": regen_duration, "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("regeneration", val, regen_duration).with_source(ability.id))
 		return Tr.t("%s получает регенерацию (%d HP) на %d ход(ов).") % [target.unit_name, val, regen_duration]
 	elif effect == "self_fog_accuracy":
 		if _state.is_fog_round:
 			var fog_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
 			target.apply_stat_change("accuracy", val)
-			target.active_effects.append({"stat": "accuracy", "value": val, "duration": fog_duration, "effect_id": "self_fog_accuracy", "source_id": ability.id})
+			target.active_effects.append(BattleEffect.make("accuracy", val, fog_duration).with_id("self_fog_accuracy").with_source(ability.id))
 			return Tr.t("%s: +%d точности (туманный раунд).") % [target.unit_name, val]
 		return Tr.t("%s: тумана нет, бонус точности не применяется.") % target.unit_name
 	elif effect == "self_provocation_mark":
 		var prov_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
-		target.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": prov_duration, "effect_id": "provocation_mark", "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("provocation_mark", 1, prov_duration).with_id("provocation_mark").with_source(ability.id))
 		return Tr.t("%s получает метку провокации на %d ход(ов).") % [target.unit_name, prov_duration]
 	elif effect == "self_thor_hammer_of_lightning":
 		remove_effect_id(target, "thor_hammer_of_lightning")
@@ -234,13 +234,13 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		# Мьёльнир: эффект ульты длится ещё на 1 ход дольше.
 		if attacker.has_item_effect("thor_mjolnir_extend_ult"):
 			hol_mark_duration += 1
-		target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": hol_mark_duration, "effect_id": "thor_hammer_of_lightning", "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("trigger_marker", 0, hol_mark_duration).with_id("thor_hammer_of_lightning").with_source(ability.id))
 		return Tr.t("%s получает метку громового молота на %d ход(ов).") % [target.unit_name, hol_mark_duration]
 
 	elif effect == "self_thor_fight_me_heal":
 		remove_effect_id(target, "thor_fight_me_heal")
 		var fmh_duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
-		target.active_effects.append({"stat": "trigger_marker", "value": 0, "duration": fmh_duration, "effect_id": "thor_fight_me_heal", "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("trigger_marker", 0, fmh_duration).with_id("thor_fight_me_heal").with_source(ability.id))
 		return Tr.t("%s будет восстанавливать 7%% здоровья при атаках по нему.") % target.unit_name
 
 
@@ -281,7 +281,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		var stats = ["damage", "armor", "initiative", "accuracy", "evasion", "crit"]
 		var chosen_stat = stats[randi() % stats.size()]
 		target.apply_stat_change(chosen_stat, val)
-		target.active_effects.append({"stat": chosen_stat, "value": val, "duration": duration, "effect_id": "random_stat_buff_%s" % chosen_stat, "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make(chosen_stat, val, duration).with_id("random_stat_buff_%s" % chosen_stat).with_source(ability.id))
 		if duration == -1:
 			return Tr.t("%s: +%d к %s (перманентно).") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat)]
 		return Tr.t("%s: +%d к %s на %d ход(ов).") % [target.unit_name, val, DataTables._effect_stat_name(chosen_stat), duration]
@@ -290,18 +290,18 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		# Утопленница «Вниз»: цель помечена — когда она покинет позицию 1, эффект Топи
 		# держится на ней ещё val ходов (стек сохраняется, если она вернётся до истечения).
 		remove_effect_id(target, "utoplennitsa_swamp_extend")
-		target.active_effects.append({"stat": "trigger_marker", "value": val, "duration": -1, "effect_id": "utoplennitsa_swamp_extend", "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("trigger_marker", val, -1).with_id("utoplennitsa_swamp_extend").with_source(ability.id))
 		return Tr.t("%s помечен(а): эффект локации будет держаться на %d ход(ов) дольше после ухода с позиции.") % [target.unit_name, val]
 
 	elif effect == "medusa_curse_initiative":
 		target.apply_stat_change("initiative", -val)
-		target.active_effects.append({"stat": "initiative", "value": -val, "duration": duration, "effect_id": "medusa_curse_initiative", "source_id": ability.id})
+		target.active_effects.append(BattleEffect.make("initiative", -val, duration).with_id("medusa_curse_initiative").with_source(ability.id))
 		var curse_note = Tr.t("%s: -%d к инициативе на %d ход(ов).") % [target.unit_name, val, duration]
 		# Накопление: если суммарный дебафф инициативы <= -5 → стан
 		var total_init_debuff = 0
 		for e in target.active_effects:
-			if Combatant._effect_get(e, "stat", "") == "initiative" and Combatant._effect_get(e, "value", 0) < 0:
-				total_init_debuff += Combatant._effect_get(e, "value", 0)
+			if e.stat == "initiative" and e.value < 0:
+				total_init_debuff += e.value
 		if total_init_debuff <= -5 and not target.is_stunned:
 			if target.apply_stun(1, &"medusa.cursed_gaze"):
 				_scene._passives.notify_stun_applied(target)
@@ -314,7 +314,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 		var stat = extract_stat_name(effect)
 		if effect.contains("debuff"):
 			target.apply_stat_change(stat, -val)
-			target.active_effects.append({"stat": stat, "value": -val, "duration": duration, "effect_id": effect, "source_id": ability.id})
+			target.active_effects.append(BattleEffect.make(stat, -val, duration).with_id(effect).with_source(ability.id))
 			# Кукла вуду: перенести дебафф на связанного (юнита позади) меченой цели
 
 			# ═══ Локация: Сад — при дебаффе на союзника +15 чистого урона ═══
@@ -330,7 +330,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 				for _ff_ally in _ft_foe_team:
 					if _ff_ally and _ff_ally.current_hp > 0:
 						_ff_ally.apply_stat_change("evasion", 3)
-						_ff_ally.active_effects.append({"stat": "evasion", "value": 3, "duration": 1, "effect_id": "flower_fairy_debuff_evasion", "source_id": &"passive.flower_fairy"})
+						_ff_ally.active_effects.append(BattleEffect.make("evasion", 3, 1, "flower_fairy_debuff_evasion", &"passive.flower_fairy"))
 			if has_special_on_team(_ft_foe_team, "thorn_fairy_debuff_damage") and target.current_hp > 0:
 				var _tf_hp_b = target.current_hp
 				target.take_damage(5)
@@ -341,7 +341,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 			if block_buff_for_hopeless_stance(target):
 				return ""
 			target.apply_stat_change(stat, val)
-			target.active_effects.append({"stat": stat, "value": val, "duration": duration, "effect_id": effect, "source_id": ability.id})
+			target.active_effects.append(BattleEffect.make(stat, val, duration).with_id(effect).with_source(ability.id))
 			check_pegasus_ally_buff(target)
 			return Tr.t("%s: +%d к %s на %d ход(ов).") % [target.unit_name, val, DataTables._effect_stat_name(stat), duration]
 
@@ -367,12 +367,12 @@ func dispel_effects(target: Combatant, type: String):
 	var i = 0
 	while i < target.active_effects.size():
 		var effect = target.active_effects[i]
-		var stat_name = Combatant._effect_get(effect, "stat")
-		var effect_value = Combatant._effect_get(effect, "value", 0)
+		var stat_name = effect.stat
+		var effect_value = effect.value
 		var should_remove = false
 
-		var effect_id = Combatant._effect_get(effect, "effect_id", "")
-		if Combatant._effect_get(effect, "dispellable", true) == false:
+		var effect_id = effect.effect_id
+		if effect.dispellable == false:
 			i += 1
 			continue
 		if effect_id == "neverending_storm_mark":
@@ -408,8 +408,8 @@ func dispel_stat_debuffs(target: Combatant, stat_name: String):
 	var i = 0
 	while i < target.active_effects.size():
 		var effect = target.active_effects[i]
-		var e_stat = Combatant._effect_get(effect, "stat", "")
-		var e_val = Combatant._effect_get(effect, "value", 0)
+		var e_stat = effect.stat
+		var e_val = effect.value
 		if e_stat == stat_name and e_val < 0:
 			target.apply_stat_change(e_stat, -e_val)
 			target.active_effects.remove_at(i)
@@ -423,9 +423,9 @@ func steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
 	var stolen = 0
 	while i < source.active_effects.size():
 		var e = source.active_effects[i]
-		var e_stat = Combatant._effect_get(e, "stat", "")
-		var e_val = Combatant._effect_get(e, "value", 0)
-		if Combatant._effect_get(e, "dispellable", true) == false:
+		var e_stat = e.stat
+		var e_val = e.value
+		if e.dispellable == false:
 			i += 1
 			continue
 		var is_buff = e_val > 0 and e_stat != "stun" and e_stat != "periodic_damage"
@@ -435,8 +435,8 @@ func steal_buffs_from_to(source: Combatant, dest: Combatant) -> String:
 			source.active_effects.remove_at(i)
 			# Переносим на получателя
 			dest.apply_stat_change(e_stat, e_val)
-			var _copy = e.duplicate()
-			_copy["source_id"] = &"passive.crab_steal"
+			var _copy = e.copy()
+			_copy.with_source(&"passive.crab_steal")
 			dest.active_effects.append(_copy)
 			stolen += 1
 		else:
@@ -453,7 +453,7 @@ func apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int)
 	var team = _state.enemies_team if caster.is_enemy else _state.heroes_team
 	for _t_u in team:
 		if _t_u != null and _t_u.current_hp > 0 and _t_u.special_effect_type == "tormentor_dot_regen":
-			_t_u.active_effects.append({"stat": "regeneration", "value": dot_value, "duration": dot_duration, "effect_id": "tormentor_regen", "source_id": &"passive.tormentor"})
+			_t_u.active_effects.append(BattleEffect.make("regeneration", dot_value, dot_duration, "tormentor_regen", &"passive.tormentor"))
 			_scene.events.add_log(Tr.t("⛓ [Мучитель] %s получает регенерацию %d%% на %d ход(ов) за наложение DoT союзником.") % [_t_u.unit_name, dot_value, dot_duration])
 	return
 
@@ -506,7 +506,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 		for _nu_u in team:
 			if _nu_u != null and _nu_u.current_hp > 0 and _nu_u != target and _nu_u.active_stance != null and _nu_u.active_stance.stance_effect_type == "naga_universe":
 				target.apply_stat_change("crit", 7)
-				target.active_effects.append({"stat": "crit", "value": 7, "duration": 1, "effect_id": "naga_universe", "source_id": &"naga_monk.universe"})
+				target.active_effects.append(BattleEffect.make("crit", 7, 1, "naga_universe", &"naga_monk.universe"))
 				var _nu_heal = int(target.max_hp * 0.07)
 				if _nu_heal > 0:
 					target.apply_stat_change("hp", _nu_heal)
@@ -515,7 +515,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 		for _ds_u in team:
 			if _ds_u != null and _ds_u.current_hp > 0 and _ds_u != target and _ds_u.special_effect_type == "dwarf_smith_ally_buff":
 				_ds_u.apply_stat_change("armor", 5)
-				_ds_u.active_effects.append({"stat": "armor", "value": 5, "duration": 2, "effect_id": "dwarf_smith_ally_buff", "source_id": &"passive.dwarf_smith_allies"})
+				_ds_u.active_effects.append(BattleEffect.make("armor", 5, 2, "dwarf_smith_ally_buff", &"passive.dwarf_smith_allies"))
 	# Иммунитет к дебаффам (Сфинкс, Чёрная маска Чернобога, стойка Дану)
 	if not is_buff and value < 0:
 		var blocked := debuff_blocked(target)
@@ -537,12 +537,12 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 			if not log_arr.is_empty():
 				log_arr.append(Tr.t("  → [Дева] Бафф %s усилен на +%d%% (x%d, итого %d).") % [target.unit_name, virgo_count * 100, 1 + virgo_count, value])
 	target.apply_stat_change(stat, value)
-	target.active_effects.append({"stat": stat, "value": value, "duration": duration, "effect_id": effect_id, "source_id": source})
+	target.active_effects.append(BattleEffect.make(stat, value, duration).with_id(effect_id).with_source(source))
 	if is_buff:
 		# Близнецы: копия баффа на каждого живого Близнеца в команде цели
 		for u in team:
 			if u and u.current_hp > 0 and u != target and u.special_effect_type == "gemini_buff_copy":
 				u.apply_stat_change(stat, value)
-				u.active_effects.append({"stat": stat, "value": value, "duration": duration, "effect_id": effect_id + "_gemini_copy", "source_id": EffectSource.variant(source, &"gemini_copy")})
+				u.active_effects.append(BattleEffect.make(stat, value, duration).with_id(effect_id + "_gemini_copy").with_source(EffectSource.variant(source, &"gemini_copy")))
 				if not log_arr.is_empty():
 					log_arr.append(Tr.t("  → [Близнецы] %s получает копию: +%d %s.") % [u.unit_name, value, stat])

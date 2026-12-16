@@ -21,7 +21,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 		return
 	# Леший «Ни шагу» / иммобилизация: цель с эффектом «rooted» не может двигаться
 	for _rs_eff in target.active_effects:
-		if Combatant._effect_get(_rs_eff, "stat", "") == "rooted":
+		if _rs_eff.stat == "rooted":
 			_scene.events.add_log(Tr.t("🌿 %s опутан корнями и не может двигаться.") % target.unit_name)
 			return
 	
@@ -59,7 +59,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	# Нага воин: пассивка — при перемещении +7 удачи на 2 хода
 	if target.special_effect_type == "naga_move_luck":
 		target.apply_stat_change("crit", 7)
-		target.active_effects.append({"stat": "crit", "value": 7, "duration": 2, "effect_id": "naga_move_luck", "source_id": &"passive.naga_warrior"})
+		target.active_effects.append(BattleEffect.make("crit", 7, 2, "naga_move_luck", &"passive.naga_warrior"))
 		_scene.events.add_log(Tr.t("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).") % target.unit_name)
 	# Асура: сброс «Чёрной полосы» meta, если марка истекла (проверка активных марок streak)
 	var _asura_has_streak = false
@@ -119,12 +119,12 @@ func _on_unit_moved(target: Combatant):
 	# Русал воин: +10 удачи (крит) на 1 ход при собственном перемещении
 	if target.special_effect_type == "merwarrior_move_luck":
 		target.apply_stat_change("crit", 10)
-		target.active_effects.append({"stat": "crit", "value": 10, "duration": 1, "effect_id": "merwarrior_move_luck", "source_id": &"passive.merman_warrior"})
+		target.active_effects.append(BattleEffect.make("crit", 10, 1, "merwarrior_move_luck", &"passive.merman_warrior"))
 	# Тритон: когда враг двигается — -10 брони на 1 ход
 	var _tr_team = _state.enemies_team if not target.is_enemy else _state.heroes_team
 	for _triton in _tr_team:
 		if _triton and _triton.current_hp > 0 and _triton.special_effect_type == "triton_enemy_move_armor":
-			_scene.effects.add_debuff(target, {"stat": "armor", "value": -10, "duration": 1, "effect_id": "triton_enemy_move_armor", "source_id": &"passive.triton"})
+			_scene.effects.add_debuff(target, BattleEffect.make("armor", -10, 1, "triton_enemy_move_armor", &"passive.triton"))
 			break
 	# Рассекающий волны: когда враг двигается — наносит ему 15% урона носителя
 	for _wc_u in _tr_team:

@@ -19,7 +19,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ally in allies:
 		if ally and ally.current_hp > 0:
 			for e in ally.active_effects:
-				if Combatant._effect_get(e, "source_id", "") == &"thorn_fairy.thorn_bush":
+				if e.source_id == &"thorn_fairy.thorn_bush":
 					bush_active = true
 					break
 		if bush_active:

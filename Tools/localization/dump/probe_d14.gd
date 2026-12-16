@@ -8,7 +8,7 @@ func _ab(u, n: String) -> AbilityResource:
 	if u.ultimate_ability and u.ultimate_ability.name == n: return u.ultimate_ability
 	return null
 func _eff(u, id: String) -> Array:
-	return u.active_effects.filter(func(e): return Combatant._effect_get(e, "effect_id", "") == id)
+	return u.active_effects.filter(func(e): return e.effect_id == id)
 func _ready():
 	get_tree().current_scene = null
 	_run.call_deferred()
@@ -42,10 +42,10 @@ func _run():
 		var lsh = by.get("Леший"); var th = by["Тор"]
 		var n0: int = lsh.active_effects.size(); var t0e: int = th.active_effects.size()
 		scn._abilities.use_ability(lsh, lsh, _ab(lsh, "Ужас"))
-		var others = scn.state.heroes_team.filter(func(h): return h != null).map(func(h): return "%s:%s" % [h.unit_name, h.active_effects.filter(func(e): return int(e.get("value",0)) == -10).size()])
+		var others = scn.state.heroes_team.filter(func(h): return h != null).map(func(h): return "%s:%s" % [h.unit_name, h.active_effects.filter(func(e): return int(e.value) == -10).size()])
 		print("LESHY heroes ", others)
 		await RealTimeWait.wait(self, 1.0)
-		print("LESHY self=", lsh.active_effects.slice(n0).map(func(e): return "%s %s" % [e.get("stat"), e.get("value")]), " thor=", th.active_effects.slice(t0e).map(func(e): return "%s %s" % [e.get("stat"), e.get("value")]))
+		print("LESHY self=", lsh.active_effects.slice(n0).map(func(e): return "%s %s" % [e.stat, e.value]), " thor=", th.active_effects.slice(t0e).map(func(e): return "%s %s" % [e.stat, e.value]))
 		var sl = by.get("Матрос"); sl.accuracy_modifier -= 1000
 		var s0: int = sl.active_effects.size()
 		scn._abilities.use_ability(sl, th, _ab(sl, "Подлая заточка"))
@@ -75,7 +75,7 @@ func _run():
 	# 3) Рассекающий удар 4 хода
 	scn._abilities.use_ability(jug, thor, _ab(jug, "Рассекающий удар"))
 	await RealTimeWait.wait(self, 1.0)
-	var arm = thor.active_effects.filter(func(e): return Combatant._effect_get(e, "stat", "") == "armor" and int(Combatant._effect_get(e, "value", 0)) == -10)
+	var arm = thor.active_effects.filter(func(e): return e.stat == "armor" and int(e.value) == -10)
 	print("SHRED effects=", arm)
 	if arm.is_empty() or int(arm[0]["duration"]) != 4: _f("рассекающий удар не 4 хода")
 	# 4) Дары водяного 3 хода
@@ -83,10 +83,10 @@ func _run():
 	scn._abilities.use_ability(vod, odin, _ab(vod, "Дары водяного"))
 	await RealTimeWait.wait(self, 1.0)
 	var new_eff = odin.active_effects.slice(before)
-	print("GIFTS ", new_eff.map(func(e): return "%s %s %s" % [e.get("stat"), e.get("value"), e.get("duration")]))
+	print("GIFTS ", new_eff.map(func(e): return "%s %s %s" % [e.stat, e.value, e.duration]))
 	if new_eff.size() < 6: _f("дары: эффектов меньше 6")
 	for e in new_eff:
-		if int(e.get("duration", 0)) != 3: _f("дары: длительность не 3: %s" % e)
+		if int(e.duration) != 3: _f("дары: длительность не 3: %s" % e)
 	# 5) Охота: без урона при входе в стойку
 	var hps := {}
 	for h in scn.state.heroes_team: if h: hps[h] = h.current_hp

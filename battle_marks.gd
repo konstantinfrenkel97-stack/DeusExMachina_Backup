@@ -101,7 +101,7 @@ func apply_voodoo_mark(caster: Combatant, target: Combatant, rounds: int) -> voi
 			_linked = _candidate
 			break
 	var _vd_duration = _scene._abilities.compute_effect_duration(caster, target, maxi(1, rounds), true)
-	target.active_effects.append({"stat": "voodoo_marked", "value": 0, "duration": _vd_duration, "effect_id": "voodoo_marked", "source_id": &"samdi.samdi_ab5", "linked": _linked})
+	target.active_effects.append(BattleEffect.make("voodoo_marked", 0, _vd_duration, "voodoo_marked", &"samdi.samdi_ab5").with_linked(_linked))
 	if _linked != null:
 		_scene.events.add_log(Tr.t("  [Кукла вуду] %s связан с %s: 50%% урона и дебаффы переходят связанному.") % [target.unit_name, _linked.unit_name])
 	else:
@@ -135,22 +135,22 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 
 	# Эффект
 	if mark["effect_type"] == "seawitch_curse_dot":
-		_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": mark["effect_value"], "duration": mark["effect_duration"], "source_id": &"sea_witch.abyssal_curse"})
+		_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", mark["effect_value"], mark["effect_duration"], "", &"sea_witch.abyssal_curse"))
 		_scene.events.add_log(Tr.t("%s %s получает периодический урон (%d) от марки проклятия на %d ходов.") % [log_prefix, target.unit_name, mark["effect_value"], mark["effect_duration"]])
 	elif mark["effect_type"] == "inquisitor_auto_da_fe_dot":
 		# Замок — Инквизитор «Аутодафе»: при входе в меченую клетку — периодический урон
-		_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": mark["effect_value"], "duration": mark["effect_duration"], "source_id": &"inquisitor.auto_da_fe"})
+		_scene.effects.add_debuff(target, BattleEffect.make("periodic_damage", mark["effect_value"], mark["effect_duration"], "", &"inquisitor.auto_da_fe"))
 		_scene.events.add_log(Tr.t("%s %s получает периодический урон (%d) от марки Аутодафе на %d ходов.") % [log_prefix, target.unit_name, mark["effect_value"], mark["effect_duration"]])
 	# Один: «Стая воронов» — после атаки меченого врага союзник-владелец получает +15 точности
 	elif mark["effect_type"] == "raven_mark_accuracy":
 		var _rm_duration = _scene._abilities.compute_effect_duration(caster, target, maxi(1, mark["rounds_left"]), true)
-		target.active_effects.append({"stat": "raven_marked", "value": 0, "duration": _rm_duration, "effect_id": "raven_marked", "source_id": &"odin.flock_of_ravens", "owner": caster})
+		target.active_effects.append(BattleEffect.make("raven_marked", 0, _rm_duration, "raven_marked", &"odin.flock_of_ravens").with_owner(caster))
 		_scene.events.add_log(Tr.t("%s %s помечен вороном: при его атаке союзник получит +15 точности.") % [log_prefix, target.unit_name])
 	# Самди: «Кукла вуду» — связать цель с юнитом позади (50% урона переходит на него)
 	elif mark["effect_type"] == "ally_buff_evasion":
 		var _rg_duration = _scene._abilities.compute_effect_duration(caster, target, mark["effect_duration"], false)
 		target.apply_stat_change("evasion", mark["effect_value"])
-		target.active_effects.append({"stat": "evasion", "value": mark["effect_value"], "duration": _rg_duration, "effect_id": "osiris_rays_of_glory", "source_id": &"osiris.rays_of_glory"})
+		target.active_effects.append(BattleEffect.make("evasion", mark["effect_value"], _rg_duration, "osiris_rays_of_glory", &"osiris.rays_of_glory"))
 		# Осирис уже получает величие через обычный majesty_gain (place_mark) — сама марка даёт то же количество союзнику под ней.
 		target.modify_majesty(int(mark.get("majesty_gain", 15)))
 		_scene.events.add_log(Tr.t("%s %s получает +%d уклонения и величие от Лучей славы на %d ход(ов).") % [log_prefix, target.unit_name, mark["effect_value"], _rg_duration])
@@ -168,7 +168,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			_scene.formation.compact_team(_dg_team)
 	# Асура: «Чёрная полоса» — persistent марка, -20 удачи пока активна
 	elif mark["effect_type"] == "asura_streak_debuff":
-		_scene.effects.add_debuff(target, {"stat": "crit", "value": -mark["effect_value"], "duration": maxi(1, mark["rounds_left"]), "effect_id": "asura_streak_debuff", "source_id": &"asura.streak"})
+		_scene.effects.add_debuff(target, BattleEffect.make("crit", -mark["effect_value"], maxi(1, mark["rounds_left"]), "asura_streak_debuff", &"asura.streak"))
 		_scene.events.add_log(Tr.t("%s %s: чёрная полоса (-%d удачи) на %d ход(ов).") % [log_prefix, target.unit_name, mark["effect_value"], maxi(1, mark["rounds_left"])])
 	elif mark["effect_type"] == "voodoo_mark":
 		apply_voodoo_mark(caster, target, mark["rounds_left"])
@@ -178,14 +178,14 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		var _eh_dur = _scene._abilities.compute_effect_duration(caster, target, maxi(1, mark["rounds_left"]), true)
 		var _already = false
 		for e in target.active_effects:
-			if Combatant._effect_get(e, "effect_id", "") == _eh_id:
-				e["duration"] = _eh_dur
+			if e.effect_id == _eh_id:
+				e.duration = _eh_dur
 				_already = true
 		if not _already:
 			var _eh_pack = [["armor", -10], ["crit", -10], ["evasion", -10], ["damage", 15], ["accuracy", 15]]
 			for p in _eh_pack:
 				target.apply_stat_change(p[0], p[1])
-				target.active_effects.append({"stat": p[0], "value": p[1], "duration": _eh_dur, "effect_id": _eh_id, "source_id": &"chernobog.chernobog_ab2"})
+				target.active_effects.append(BattleEffect.make(p[0], p[1], _eh_dur).with_id(_eh_id).with_source(&"chernobog.chernobog_ab2"))
 		_scene.events.add_log(Tr.t("%s %s: ужас без конца (-10 броня/удача/уклонение, +15 атака/точность) на %d ходов.") % [log_prefix, target.unit_name, _eh_dur])
 	# Водяной: «Болотное царство» — копирует эффект локации (Топь) на отмеченную цель на 1 ход (обновляется, пока висит марка)
 	elif mark["effect_type"] == "copy_location_effect":
@@ -199,8 +199,8 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 			var _bt_evasion = int(round(5 * _bt_mult))
 			target.initiative = maxi(target.initiative - 1, 0)
 			var _bt_duration = _scene._abilities.compute_effect_duration(caster, target, 1, true)
-			_scene.effects.add_debuff(target, {"stat": "armor", "value": -_bt_armor, "duration": _bt_duration, "effect_id": "bolotnoe_tsarstvo_mark", "source_id": &"vodyanoy.bolotnoe_tsarstvo"})
-			_scene.effects.add_debuff(target, {"stat": "evasion", "value": -_bt_evasion, "duration": _bt_duration, "effect_id": "bolotnoe_tsarstvo_mark", "source_id": &"vodyanoy.bolotnoe_tsarstvo"})
+			_scene.effects.add_debuff(target, BattleEffect.make("armor", -_bt_armor, _bt_duration, "bolotnoe_tsarstvo_mark", &"vodyanoy.bolotnoe_tsarstvo"))
+			_scene.effects.add_debuff(target, BattleEffect.make("evasion", -_bt_evasion, _bt_duration, "bolotnoe_tsarstvo_mark", &"vodyanoy.bolotnoe_tsarstvo"))
 			_scene.events.add_log(Tr.t("%s %s: болотное царство копирует эффект Топи (-1 инициатива, -%d брони, -%d уклонения).") % [log_prefix, target.unit_name, _bt_armor, _bt_evasion])
 		else:
 			_scene.events.add_log(Tr.t("%s %s: болотное царство активно, но эффект локации Топь не действует здесь.") % [log_prefix, target.unit_name])
@@ -209,12 +209,12 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		var _mc_id = "mummy_ancient_curse_mark"
 		var _mc_already = false
 		for e in target.active_effects:
-			if Combatant._effect_get(e, "effect_id", "") == _mc_id:
+			if e.effect_id == _mc_id:
 				_mc_already = true
 		if not _mc_already:
 			var _mc_val = int(mark["effect_value"])
-			_scene.effects.add_debuff(target, {"stat": "damage", "value": -_mc_val, "duration": -1, "effect_id": _mc_id, "source_id": &"mummy.ancient_curse"})
-			_scene.effects.add_debuff(target, {"stat": "armor", "value": -_mc_val, "duration": -1, "effect_id": _mc_id, "source_id": &"mummy.ancient_curse"})
+			_scene.effects.add_debuff(target, BattleEffect.make("damage", -_mc_val, -1).with_id(_mc_id).with_source(&"mummy.ancient_curse"))
+			_scene.effects.add_debuff(target, BattleEffect.make("armor", -_mc_val, -1).with_id(_mc_id).with_source(&"mummy.ancient_curse"))
 		_scene.events.add_log(Tr.t("%s %s: древнее проклятие (-%d урона, -%d брони) до конца боя.") % [log_prefix, target.unit_name, int(mark["effect_value"]), int(mark["effect_value"])])
 	# Дану: «Защита из корней» — действует на того, кто СТОИТ на позиции под меткой.
 	elif mark["effect_type"] == "root_protection":
@@ -318,21 +318,21 @@ func sync_root_protection() -> void:
 				continue
 			var has := false
 			for e in u.active_effects:
-				if Combatant._effect_get(e, "effect_id", "") == "root_protection":
+				if e.effect_id == "root_protection":
 					has = true
 					break
 			if u in covered and not has and u.current_hp > 0:
 				u.apply_stat_change("armor", ROOT_ARMOR)
-				u.active_effects.append({"stat": "armor", "value": ROOT_ARMOR, "duration": -1, "effect_id": "root_protection", "source_id": &"danu.duna_ab2", "dispellable": false})
-				u.active_effects.append({"stat": "trigger_marker", "value": ROOT_THORNS_PCT, "duration": -1, "effect_id": "root_thorns", "source_id": &"danu.duna_ab2", "dispellable": false})
+				u.active_effects.append(BattleEffect.make("armor", ROOT_ARMOR, -1, "root_protection", &"danu.duna_ab2").not_dispellable())
+				u.active_effects.append(BattleEffect.make("trigger_marker", ROOT_THORNS_PCT, -1, "root_thorns", &"danu.duna_ab2").not_dispellable())
 				_scene.events.add_log(Tr.t("  → [Защита из корней] %s: +%d брони, шипы %d%%, пока стоит под меткой.") % [u.unit_name, ROOT_ARMOR, ROOT_THORNS_PCT])
 				_scene.notify_units_changed()
 			elif has and not (u in covered):
 				for i in range(u.active_effects.size() - 1, -1, -1):
 					var e = u.active_effects[i]
-					var eid = Combatant._effect_get(e, "effect_id", "")
+					var eid = e.effect_id
 					if eid == "root_protection":
-						u.apply_stat_change("armor", -int(Combatant._effect_get(e, "value", 0)))
+						u.apply_stat_change("armor", -int(e.value))
 						u.active_effects.remove_at(i)
 					elif eid == "root_thorns":
 						u.active_effects.remove_at(i)

@@ -30,8 +30,8 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 static func _has_effect_from(unit: Combatant, stat: String, source_id: StringName) -> bool:
 	for eff in unit.active_effects:
-		if Combatant._effect_get(eff, "stat", "") == stat:
-			var sa = Combatant._effect_get(eff, "source_id", "")
+		if eff.stat == stat:
+			var sa = eff.source_id
 			if sa == source_id:
 				return true
 	return false

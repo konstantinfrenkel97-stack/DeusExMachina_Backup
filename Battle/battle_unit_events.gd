@@ -109,15 +109,15 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 	if victim.special_effect_type == "princess_death_curse" and victim.killed_by != null and victim.killed_by.current_hp > 0:
 		var _killer = victim.killed_by
 		var _armor_loss = maxi(1, int(_killer.armor * 0.15))
-		_scene.effects.add_debuff(_killer, {"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_id": &"passive.princess_death_curse"})
+		_scene.effects.add_debuff(_killer, BattleEffect.make("armor", -_armor_loss, -1, "princess_death_curse", &"passive.princess_death_curse"))
 		# Метка провокации до конца боя
 		var _has_mark = false
 		for _pe in _killer.active_effects:
-			if Combatant._effect_get(_pe, "effect_id", "") == "princess_provocation":
+			if _pe.effect_id == "princess_provocation":
 				_has_mark = true
 				break
 		if not _has_mark:
-			_killer.active_effects.append({"stat": "provocation_mark", "value": 1, "duration": -1, "effect_id": "princess_provocation", "source_id": &"passive.princess_death_curse", "dispellable": false})
+			_killer.active_effects.append(BattleEffect.make("provocation_mark", 1, -1, "princess_provocation", &"passive.princess_death_curse").not_dispellable())
 		var _pmsg = Tr.t("  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации.") % [_killer.unit_name, _armor_loss]
 		if log_lines.size() > 0:
 			log_lines.append(_pmsg)
@@ -144,10 +144,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				hero.apply_stat_change("damage", 20)
-				hero.active_effects.append({
-					"stat": "damage", "value": 20, "duration": 1,
-					"effect_id": "banshee_death", "source_id": &"banshee"
-				})
+				hero.active_effects.append(BattleEffect.make("damage", 20, 1, "banshee_death", &"banshee"))
 		var banshee_msg = Tr.t("  → [Банши] Предсмертный визг! Все герои получают +20 к урону на 1 ход.")
 		if log_lines.size() > 0:
 			log_lines.append(banshee_msg)
@@ -207,18 +204,18 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 	if victim.special_effect_type == "crab_collector_death_copy":
 		var _victim_buffs: Array = []
 		for e in victim.active_effects:
-			var _bstat = Combatant._effect_get(e, "stat", "")
-			var _bval = Combatant._effect_get(e, "value", 0)
+			var _bstat = e.stat
+			var _bval = e.value
 			if _bval > 0 and _bstat != "stun" and _bstat != "periodic_damage":
-				_victim_buffs.append(e.duplicate())
+				_victim_buffs.append(e.copy())
 		for ally in victim_team:
 			if ally and ally.current_hp > 0 and ally != victim:
 				for be in _victim_buffs:
-					var _bstat2 = Combatant._effect_get(be, "stat", "")
-					var _bval2 = Combatant._effect_get(be, "value", 0)
+					var _bstat2 = be.stat
+					var _bval2 = be.value
 					ally.apply_stat_change(_bstat2, _bval2)
-					var _copy = be.duplicate()
-					_copy["source_id"] = &"passive.crab_copy"
+					var _copy = be.copy()
+					_copy.with_source(&"passive.crab_copy")
 					ally.active_effects.append(_copy)
 				var _cmsg = Tr.t("  → [Краб-коллектор] %s передаёт свои баффы %s (%d эффект(ов)).") % [victim.unit_name, ally.unit_name, _victim_buffs.size()]
 				if log_lines.size() > 0:

@@ -421,8 +421,8 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	for h in scn.state.heroes_team:
 		if h == null: continue
 		for ae in h.active_effects:
-			if ae is Dictionary and ae.get("source_id", &"") == &"mission.spell":
-				var k := "%s%+d/%dх" % [ae.get("stat"), int(ae.get("value")), int(ae.get("duration"))]
+			if ae.source_id == &"mission.spell":
+				var k := "%s%+d/%dх" % [ae.stat, ae.value, ae.duration]
 				hb[k] = int(hb.get(k, 0)) + 1
 	print("BATTLE %s | enemies=%s | hero_mission_buffs=%s" % [tag, en, hb])
 	# очереди одноразовых баффов должны быть израсходованы стартом боя
@@ -434,7 +434,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	for e in scn.state.enemies_team:
 		if e == null: continue
 		for ae in e.active_effects:
-			if ae is Dictionary and ae.get("source_id", &"") == &"mission.spell": spell_on_enemies += 1
+			if ae.source_id == &"mission.spell": spell_on_enemies += 1
 	var alive_enemies := 0
 	for e in scn.state.enemies_team: if e != null and e.current_hp > 0: alive_enemies += 1
 	if int(exp.enemy) > 0 and spell_on_enemies < int(exp.enemy): _f("%s: на врагах %d баффов миссии, ожидалось не меньше %d" % [tag, spell_on_enemies, int(exp.enemy)])
@@ -442,7 +442,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 		if h == null: continue
 		var n_spell := 0
 		for ae in h.active_effects:
-			if ae is Dictionary and ae.get("source_id", &"") == &"mission.spell": n_spell += 1
+			if ae.source_id == &"mission.spell": n_spell += 1
 		stats.battle_buffs += n_spell
 		var want_n: int = int((exp.get("per_hero", {}) as Dictionary).get(h.source_resource_path, 0))
 		if n_spell != want_n: _f("%s: на бойце %s баффов миссии %d, в очередях было %d" % [tag, h.source_resource_path.get_file(), n_spell, want_n])

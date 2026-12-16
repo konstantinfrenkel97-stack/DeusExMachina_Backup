@@ -180,7 +180,7 @@ func on_ultimate_clicked():
 	# ═══ Мрачная сделка: блокировка ультимативной способности ═══
 	var _ub_blocked = false
 	for _ub_e in _state.active_unit.active_effects:
-		if Combatant._effect_get(_ub_e, "effect_id", "") == "ultimate_blocked":
+		if _ub_e.effect_id == "ultimate_blocked":
 			_ub_blocked = true
 			break
 	if _ub_blocked:

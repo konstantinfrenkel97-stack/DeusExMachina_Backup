@@ -53,15 +53,15 @@ static func _has_ally_accuracy_debuff(allies: Array) -> bool:
 		if ally == null or ally.current_hp <= 0:
 			continue
 		for eff in ally.active_effects:
-			var stat = Combatant._effect_get(eff, "stat", "")
-			var val = Combatant._effect_get(eff, "value", 0)
+			var stat = eff.stat
+			var val = eff.value
 			if stat == "accuracy" and val < 0:
 				return true
 	return false
 
 static func _has_rum_effect(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		var src = Combatant._effect_get(eff, "source_id", "")
+		var src = eff.source_id
 		if src == GameIds.RUM_SPELL:
 			return true
 	return false
