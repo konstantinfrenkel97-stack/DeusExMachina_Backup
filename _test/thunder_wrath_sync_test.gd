@@ -72,9 +72,16 @@ func _run():
 	if hits.size() != 5: _f("ударов %d, ожидалось 5" % hits.size())
 	if zeus_turn_ms < 0: _f("ход Зевса не начался")
 	elif not hits.is_empty() and zeus_turn_ms < hits[-1][0]: _f("ход Зевса начался ДО последнего удара (%d < %d)" % [zeus_turn_ms, hits[-1][0]])
-	for i in range(1, hits.size()):
-		var gap: int = hits[i][0] - hits[i - 1][0]
-		if gap < 400 or gap > 900: _f("интервал между ударами %d мс" % gap)
+	# Интервал — между видимыми ударами (вспышками). Нижняя граница 470 мс: пока пауза
+	# считалась таймером движка, первая пара после тяжёлого первого удара выходила ~410 мс
+	# (см. RealTimeWait), и тест то проходил при границе 400, то нет.
+	var moments: Array = flashes if flashes.size() == hits.size() else hits
+	var gaps: Array = []
+	for i in range(1, moments.size()):
+		var gap: int = moments[i][0] - moments[i - 1][0]
+		gaps.append(gap)
+		if gap < 470 or gap > 900: _f("интервал между ударами %d мс" % gap)
+	print("GAPS (", "вспышки" if moments == flashes else "лог", "): ", gaps)
 	for h in hp_drops:
 		var near := false
 		for fl in flashes: if fl[1] == h[1] and absi(fl[0] - h[0]) <= 50: near = true

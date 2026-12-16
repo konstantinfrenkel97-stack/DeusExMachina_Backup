@@ -93,8 +93,8 @@ func start_new_round():
 	# ═══ Сад — Сатир: «Чарующая песня» — в начале раунда эффект дебаффа растёт на 4 ═══
 	for unit_st in _state.heroes_team + _state.enemies_team:
 		if unit_st and unit_st.current_hp > 0 and unit_st.active_stance and unit_st.active_stance.stance_effect_type == "satyr_charm":
-			var _st_stacks = unit_st.get_meta("satyr_charm_stacks", 0) + 4
-			unit_st.set_meta("satyr_charm_stacks", _st_stacks)
+			unit_st.mech.satyr_charm_stacks += 4
+			var _st_stacks: int = unit_st.mech.satyr_charm_stacks
 			var _st_foe_team = _state.heroes_team if unit_st.is_enemy else _state.enemies_team
 			for _st_foe in _st_foe_team:
 				if _st_foe and _st_foe.current_hp > 0:
@@ -164,15 +164,15 @@ func start_new_round():
 		if unit_cb == null or unit_cb.current_hp <= 0 or _cb_seen.has(unit_cb):
 			continue
 		_cb_seen[unit_cb] = true
-		if unit_cb.has_meta("cerberus_three_active"):
-			unit_cb.actions_per_round = int(unit_cb.get_meta("cerberus_base_actions", 1))
-			unit_cb.remove_meta("cerberus_three_active")
+		if unit_cb.mech.cerberus_three_active:
+			unit_cb.actions_per_round = unit_cb.mech.cerberus_base_actions
+			unit_cb.mech.cerberus_three_active = false
 			_effects.remove_effect_id(unit_cb, "cerberus_three_headed")
-		if unit_cb.has_meta("cerberus_three_pending"):
-			unit_cb.remove_meta("cerberus_three_pending")
-			unit_cb.set_meta("cerberus_base_actions", unit_cb.actions_per_round)
+		if unit_cb.mech.cerberus_three_pending:
+			unit_cb.mech.cerberus_three_pending = false
+			unit_cb.mech.cerberus_base_actions = unit_cb.actions_per_round
 			unit_cb.actions_per_round = 3
-			unit_cb.set_meta("cerberus_three_active", true)
+			unit_cb.mech.cerberus_three_active = true
 			_events.add_log(Tr.t("🐕 [Трехголовый] %s совершает три действия в этом раунде (величия за них не получает).") % unit_cb.unit_name)
 
 	# Тик марок: сбрасываем triggered_units, уменьшаем rounds_left
@@ -216,13 +216,8 @@ func start_new_round():
 					_effects.add_debuff(_dh_f, BattleEffect.make("accuracy", -10, 1, "rakshasa_disharmony", &"rakshasa.disharmony"))
 	# ═══ Асура: сброс временного переопределения удачи (asura_chaos) по истечении ═══
 	for unit in _state.heroes_team + _state.enemies_team:
-		if unit != null and unit.has_meta("asura_chaos_crit_turns"):
-			var _ac_t = int(unit.get_meta("asura_chaos_crit_turns", 0)) - 1
-			if _ac_t <= 0:
-				unit.remove_meta("asura_chaos_crit_override")
-				unit.remove_meta("asura_chaos_crit_turns")
-			else:
-				unit.set_meta("asura_chaos_crit_turns", _ac_t)
+		if unit != null and unit.mech.chaos_crit_turns > 0:
+			unit.mech.chaos_crit_turns -= 1
 
 	# ═══ Замок — Мистический шут: +1% удачи за каждую недостающую единицу фантазии ═══
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -512,8 +507,8 @@ func _next_turn():
 			turn_unit.break_stance()
 		# ═══ Туннели — Дварф-кузнец: «Ковать железо» — жетон ковки ═══
 		elif set == "smith_forge":
-			var _forge_tokens = _state.active_unit.get_meta("smith_forge_tokens", 0) + 1
-			_state.active_unit.set_meta("smith_forge_tokens", _forge_tokens)
+			_state.active_unit.mech.smith_forge_tokens += 1
+			var _forge_tokens: int = _state.active_unit.mech.smith_forge_tokens
 			_events.add_log(Tr.t("🔨 [Ковать железо] %s: получен жетон ковки (всего: %d).") % [_state.active_unit.unit_name, _forge_tokens])
 			turn_unit.break_stance()
 		# ═══ Туннели — Великан воин: «Обрушить потолок» — 0.7 урона всем врагам + -10 брони ═══
@@ -653,7 +648,7 @@ func _run_enemy_turn(monster: Combatant) -> void:
 ## Сколько ещё (в секундах игрового времени) ждать после действия врага и его звука:
 ## ENEMY_TURN_DELAY_SEC минус уже прошедшее с начала действия время.
 func _remaining_enemy_turn_delay(action_started_msec: int) -> float:
-	if Engine.has_meta(RealTimeWait.DETERMINISTIC_META) or Engine.has_meta(RealTimeWait.INSTANT_META):
+	if RealTimeWait.is_automated():
 		return BattleScene.ENEMY_TURN_DELAY_SEC
 	var speed: float = maxf(0.01, GameSettings.battle_speed)
 	var elapsed_game: float = float(Time.get_ticks_msec() - action_started_msec) / 1000.0 * speed
@@ -736,11 +731,11 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		_events.add_log(Tr.t("🔱 [Трезубец Посейдона] %s получает +7 к «%s» на 1 ход.") % [unit.unit_name, _pt_stat])
 	# ═══ Туннели — Голем: в конце хода +5 урона, +3 брони (навсегда) ═══
 	if unit.current_hp > 0 and unit.special_effect_type == "golem_end_turn_growth":
-		var _g_mult = 2 if unit.has_meta("golem_double_passive") else 1
+		var _g_mult = 2 if unit.mech.golem_double_passive else 1
 		unit.apply_stat_change("damage", 5 * _g_mult)
 		unit.apply_stat_change("armor", 3 * _g_mult)
-		if unit.has_meta("golem_double_passive"):
-			unit.remove_meta("golem_double_passive")
+		if unit.mech.golem_double_passive:
+			unit.mech.golem_double_passive = false
 			_events.add_log(Tr.t("🪨 [Рост x2] %s: +%d урона, +%d брони («Вперёд» удвоил пассивку).") % [unit.unit_name, 5 * _g_mult, 3 * _g_mult])
 		else:
 			_events.add_log(Tr.t("🪨 [Рост] %s: +5 урона, +3 брони (навсегда).") % unit.unit_name)

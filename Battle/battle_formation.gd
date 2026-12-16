@@ -84,8 +84,8 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 		if _as_m.get("effect_type", "") == "asura_streak_debuff":
 			_asura_has_streak = true
 			break
-	if not _asura_has_streak and target.has_meta("asura_streak_active"):
-		target.remove_meta("asura_streak_active")
+	if not _asura_has_streak:
+		target.mech.asura_streak_active = false
 	_passives.apply_kappa_auras()
 	_events.positions_changed.emit()
 	

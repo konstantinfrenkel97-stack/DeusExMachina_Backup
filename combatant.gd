@@ -8,12 +8,8 @@ signal healed(amount: int)
 ## (рядом с damage_taken.connect) — единая подстраховка на случай, если
 ## какой-то конкретный путь урона забудет вручную вызвать _on_unit_killed().
 signal died
-## Перо феникса: сработал одноразовый щит от смерти (для боевого лога).
-signal phoenix_feather_shield_triggered
-## Кощей: сработал щит заряда жизни (для боевого лога) — см. take_damage().
-signal koschei_life_shield_triggered
-## Бессмертный: сработал одноразовый щит смерти (для боевого лога) — см. take_damage().
-signal immortal_death_shield_triggered
+## Щит «вместо смерти» спас бойца (для боевого лога); kind — DeathGuards.PHOENIX_FEATHER и т.п.
+signal death_prevented(kind: StringName)
 ## Озвученная фраза при применении способности (см. AbilityResource.voice_lines) —
 ## CombatantVisual слушает это, чтобы проиграть звук и показать облачко диалога.
 signal voice_line_used(text: String, audio: AudioStream)
@@ -83,6 +79,8 @@ var stun_resist_turns: int = 0
 var pending_crit: bool = false
 var active_stance: AbilityResource = null
 var ai: EnemyAI
+## Состояние особых механик бойца на этот бой (см. Battle/unit_mechanics.gd).
+var mech := UnitMechanics.new()
 ## Взведён при первом вызове battle_scene.gd::_on_unit_killed() для этого юнита —
 ## не даёт разово-смертным пассивкам (Банши, проклятие Принцессы и т.п.) сработать
 ## дважды, если и обычный код, и подстраховка через сигнал died одновременно
@@ -297,10 +295,8 @@ func add_forget(levels: float, source: StringName) -> void:
 
 func get_crit() -> float:
 	var base_val = maxf(0.0, base_crit_chance + crit_modifier - get_forget_levels() * 0.10)
-	if has_meta("asura_chaos_crit_override"):
-		var _ov_turns = int(get_meta("asura_chaos_crit_turns", 0))
-		if _ov_turns > 0:
-			return float(get_meta("asura_chaos_crit_override"))
+	if mech.chaos_crit_turns > 0:
+		return mech.chaos_crit_override
 	return base_val
 
 func apply_stat_change(stat: String, amount: int):
@@ -387,47 +383,9 @@ func take_damage(amount: int):
 	if amount > 0:
 		damage_taken.emit(amount)
 	if _was_alive and current_hp <= 0:
-		# Все "щит вместо смерти" эффекты проверяются прямо здесь, ДО died.emit() —
-		# died — это не просто уведомление, battle_scene.gd синхронно обрабатывает его
-		# как настоящую смерть (уносит визуал со сцены, чистит очередь ходов и т.п.).
-		# Если проверить эти щиты позже (например, в вызывающем коде после take_damage),
-		# died уже успеет выстрелить и юнит будет выглядеть мёртвым, даже если HP тут же
-		# восстановится — щит "спасёт" данные, но не спасёт то, что игрок увидит на экране.
-		#
-		# Перо феникса: один раз за бой погибель заменяется полным восстановлением HP.
-		if has_item_effect("phoenix_feather") and not phoenix_feather_shield_used:
-			phoenix_feather_shield_used = true
-			current_hp = max_hp
-			phoenix_feather_shield_triggered.emit()
+		# Щиты «вместо смерти» — до died.emit() (почему именно здесь — см. DeathGuards).
+		if DeathGuards.try_prevent(self):
 			return
-		# Кощей: заряды жизни — при смерти восстановить 50% HP вместо гибели, пока есть заряды.
-		if special_effect_type == "koschei_life_charges" and life_charges > 0:
-			life_charges -= 1
-			current_hp = int(max_hp * 0.5)
-			active_effects.clear()
-			# is_stunned сбрасывается только при истечении записи "stun" — а clear() эту запись
-			# стирает, и без явного сброса воскресший юнит пропускал бы все ходы до конца боя.
-			is_stunned = false
-			koschei_life_shield_triggered.emit()
-			if not death_shield_voice_lines.is_empty():
-				var _shield_voice_line: VoiceLineResource = death_shield_voice_lines[randi() % death_shield_voice_lines.size()]
-				if _shield_voice_line != null and _shield_voice_line.audio != null:
-					voice_line_used.emit(_shield_voice_line.text, _shield_voice_line.audio)
-			return
-		# Бессмертный: щит смерти — впервые при HP=0 восстановить полное HP (одноразово за бой).
-		if special_effect_type == "immortal_death_shield":
-			var _immortal_shield_used := false
-			for _eff in active_effects:
-				if _eff.effect_id == "immortal_shield_used":
-					_immortal_shield_used = true
-					break
-			if not _immortal_shield_used:
-				current_hp = max_hp
-				active_effects.clear()
-				is_stunned = false  # см. комментарий у зарядов Кощея выше
-				active_effects.append(BattleEffect.make("trigger_marker", 0, -1, "immortal_shield_used"))
-				immortal_death_shield_triggered.emit()
-				return
 		# Общий пул щитов смерти команды (Яматано Орочи и его союзники).
 		if shared_death_shield_provider.is_valid() and shared_death_shield_provider.call(self):
 			return

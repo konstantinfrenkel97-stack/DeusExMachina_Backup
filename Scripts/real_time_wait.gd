@@ -5,30 +5,36 @@ class_name RealTimeWait
 ## длина звука удара, промежутки между ударами серии «Гнева Бога Грома». Задержки самого
 ## боя, которые должны ускоряться и стоять на паузе, — BattleScene.battle_wait().
 ##
-## Раньше здесь был опрос часов по кадрам: пауза боя ставила Engine.time_scale = 0, а при
-## нуле таймер движка с ignore_time_scale срабатывал почти сразу. Пауза теперь не трогает
-## time_scale (см. battle_scene.gd, «Пауза боя»), так что работает обычный таймер движка.
+## Отсчёт — по настенным часам (Time.get_ticks_usec), с проверкой раз в кадр. Таймер движка
+## (create_timer) не годится: он уменьшается на delta следующего кадра, а в delta входит и та
+## часть текущего кадра, что прошла ДО создания таймера. После тяжёлого кадра (первый удар
+## серии: первая загрузка звука и вспышки) пауза выходила на ~90 мс короче — интервал между
+## первым и вторым ударом «Гнева Бога Грома» был ~410 мс вместо 500.
 
 ## Детерминированный режим для автоматических прогонов боёв: ждём фиксированное число кадров
-## вместо настенного времени. В обычной игре мета не выставляется.
-const DETERMINISTIC_META := &"deterministic_real_time_wait"
+## вместо настенного времени. В обычной игре выключен.
+static var deterministic: bool = false
 ## Режим бота баланса и golden-теста ИИ: паузы не ждём вовсе — серия ударов (Гнев Бога
-## Грома, Нескончаемый шторм) отрабатывает сразу. В обычной игре мета не выставляется.
-const INSTANT_META := &"instant_real_time_wait"
+## Грома, Нескончаемый шторм) отрабатывает сразу. В обычной игре выключен.
+static var instant: bool = false
+
+## Включён один из режимов автоматического прогона (instant или deterministic).
+static func is_automated() -> bool:
+	return instant or deterministic
 
 static func wait(node: Node, seconds: float) -> void:
-	if Engine.has_meta(INSTANT_META):
+	if instant:
 		return
 	if not _in_tree(node):
 		return
-	if Engine.has_meta(DETERMINISTIC_META):
+	if deterministic:
 		for i in maxi(1, ceili(seconds * 60.0)):
 			if not _in_tree(node):
 				return
 			await node.get_tree().process_frame
 		return
-	var timer := node.get_tree().create_timer(seconds, true, false, true)
-	while timer.time_left > 0.0:
+	var deadline := Time.get_ticks_usec() + int(seconds * 1000000.0)
+	while Time.get_ticks_usec() < deadline:
 		# Сцену сменили посреди ожидания (конец боя, выход в меню) — ждать больше нечего.
 		if not _in_tree(node):
 			return

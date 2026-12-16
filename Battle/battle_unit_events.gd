@@ -70,16 +70,15 @@ func on_unit_healed(amount: int, unit: Combatant) -> void:
 func on_unit_died(unit: Combatant) -> void:
 	on_unit_killed(unit)
 
-func on_phoenix_shield_triggered(unit: Combatant) -> void:
-	_events.add_log(Tr.t("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!") % unit.unit_name)
-	_scene.notify_units_changed()
-
-func on_koschei_life_shield_triggered(unit: Combatant) -> void:
-	_events.add_log(Tr.t("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d.") % [unit.unit_name, unit.life_charges, unit.current_hp])
-	_scene.notify_units_changed()
-
-func on_immortal_death_shield_triggered(unit: Combatant) -> void:
-	_events.add_log(Tr.t("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!") % [unit.unit_name, unit.current_hp])
+## Щит «вместо смерти» спас бойца (Combatant.death_prevented, см. DeathGuards).
+func on_death_prevented(kind: StringName, unit: Combatant) -> void:
+	match kind:
+		DeathGuards.PHOENIX_FEATHER:
+			_events.add_log(Tr.t("🔥 [Перо феникса] %s: гибель предотвращена, здоровье полностью восстановлено!") % unit.unit_name)
+		DeathGuards.KOSCHEI_LIFE_CHARGE:
+			_events.add_log(Tr.t("💀 [Кощей] %s теряет 1 заряд жизни (осталось: %d). HP восстановлено до %d.") % [unit.unit_name, unit.life_charges, unit.current_hp])
+		DeathGuards.IMMORTAL_SHIELD:
+			_events.add_log(Tr.t("🛡 [Щит смерти] %s: восстанавливает полное HP (%d) вместо гибели!") % [unit.unit_name, unit.current_hp])
 	_scene.notify_units_changed()
 
 ## Стойки, чей эффект наложен не только на самого юнита, а на всю его команду —

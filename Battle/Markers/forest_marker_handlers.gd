@@ -93,8 +93,8 @@ func _coatl_winds(ctx: AbilityContext) -> void:
 
 # Асура: «Проклятие отчаяния» — +1 к числу зарядов curse_pending
 func _asura_curse(ctx: AbilityContext) -> void:
-	var _ac_cur = int(ctx.attacker.get_meta("asura_curse_pending", 0)) + 1
-	ctx.attacker.set_meta("asura_curse_pending", _ac_cur)
+	ctx.attacker.mech.asura_curse_pending += 1
+	var _ac_cur := ctx.attacker.mech.asura_curse_pending
 	ctx.log_lines.append(Tr.t("  → [Проклятие отчаяния] %s: следующий «Удар хаоса» наложит DoT 0.4 на 5 ходов (зарядов: %d).") % [ctx.attacker.unit_name, _ac_cur])
 
 # Асура: «Удар хаоса» — меняет базовую удачу цели на 0-10 на 1 ход; если есть curse → DoT 0.4 на 5 ходов
@@ -102,22 +102,22 @@ func _asura_chaos_strike(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	var _acs_new_crit = randf() * 0.10
-	ctx.target.set_meta("asura_chaos_crit_override", _acs_new_crit)
-	ctx.target.set_meta("asura_chaos_crit_turns", 1)
-	var _ac_cur = int(ctx.attacker.get_meta("asura_curse_pending", 0))
+	ctx.target.mech.chaos_crit_override = _acs_new_crit
+	ctx.target.mech.chaos_crit_turns = 1
+	var _ac_cur := ctx.attacker.mech.asura_curse_pending
 	if _ac_cur > 0:
 		var _ac_dot = int(ctx.attacker.damage * 0.4)
 		if _ac_dot > 0:
 			_effects.add_debuff(ctx.target, BattleEffect.make("periodic_damage", _ac_dot, 5, "", &"asura.curse"))
 			ctx.log_lines.append(Tr.t("  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _ac_dot])
-		ctx.attacker.set_meta("asura_curse_pending", _ac_cur - 1)
+		ctx.attacker.mech.asura_curse_pending = _ac_cur - 1
 	ctx.log_lines.append(Tr.t("  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.") % [ctx.target.unit_name, int(_acs_new_crit * 100)])
 
-# Асура: «Чёрная полоса» — ставит meta для ИИ
+# Асура: «Чёрная полоса» — флаг серии для ИИ
 func _asura_streak(ctx: AbilityContext) -> void:
 	if not (ctx.target.current_hp > 0):
 		return
-	ctx.attacker.set_meta("asura_streak_active", true)
+	ctx.attacker.mech.asura_streak_active = true
 	ctx.log_lines.append(Tr.t("  → [Чёрная полоса] Марка на %s.") % ctx.target.unit_name)
 
 # Цветочная фея: «Неудержимое цветение» — всем врагам регенерация 5% и периодический урон

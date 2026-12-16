@@ -253,11 +253,16 @@ func _state(scn) -> String:
 				if p.name == "active_effects": v = _canon_sources(v)
 				elif p.name == "_turn_start_effects": v = v.filter(func(e): return not e.display_only)
 				d[p.name] = _plain(v, 0)
+			# Состояние особых механик (Combatant.mech) — тоже состояние боя; раньше лежало
+			# в метаданных и в эталон не попадало.
+			for p in u.mech.get_property_list():
+				if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+					d["mech." + p.name] = _plain(u.mech.get(p.name), 0)
 			parts.append(JSON.stringify(d, "", true))
 	return "|".join(parts)
 
 ## Служебные поля, которых нет в старом коде (id юнита, исходное имя): не влияют на механику.
-const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai", "_last_debuff_block_text"]
+const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai", "_last_debuff_block_text", "mech"]
 const SOURCE_KEYS := ["source_ability", "source_id"]
 
 ## Источник эффекта сравнивается по СТРУКТУРЕ, а не по значению: у каждого бойца источники

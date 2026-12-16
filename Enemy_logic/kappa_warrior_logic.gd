@@ -13,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Отравить случайного врага «Ядом древнего народа» — но только один раз за бой,
 	# в первый подходящий ход (спека: «...и больше не применяет»).
-	if poison_ab != null and not monster.get_meta("kappa_poison_used", false) \
+	if poison_ab != null and not monster.mech.kappa_poison_used \
 			and usable_from(poison_ab, monster.position_index, true):
 		var targets: Array = []
 		for h in heroes:
@@ -21,11 +21,11 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 					and not _has_effect_from(h, "periodic_damage", &"cappa_warrior.ancient_poison"):
 				targets.append(h)
 		if targets.size() > 0:
-			monster.set_meta("kappa_poison_used", true)
+			monster.mech.kappa_poison_used = true
 			return {"ability": poison_ab, "target": targets.pick_random()}
 
 	# Иначе — случайный доступный навык (яд сюда уже не попадёт после первого применения).
-	return random_decision(monster, heroes, poison_ab if monster.get_meta("kappa_poison_used", false) else null)
+	return random_decision(monster, heroes, poison_ab if monster.mech.kappa_poison_used else null)
 
 
 static func _has_effect_from(unit: Combatant, stat: String, source_id: StringName) -> bool:

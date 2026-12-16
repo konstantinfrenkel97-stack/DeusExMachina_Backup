@@ -9,7 +9,7 @@ const AIM_ID := &"cannon.aim"  # «Цельсь»
 const FIRE_ID := &"cannon.fire"  # «Пли»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	var step = int(monster.get_meta("cannon_step", 0))
+	var step = monster.mech.cannon_step
 	
 	var charge = find_ability(monster, CHARGE_ID)
 	var aim = find_ability(monster, AIM_ID)
@@ -19,22 +19,22 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		0:
 			# Заряжай
 			if charge:
-				monster.set_meta("cannon_step", 1)
+				monster.mech.cannon_step = 1
 				return {"ability": charge, "target": monster}
 		1:
 			# Цельсь
 			if aim:
-				monster.set_meta("cannon_step", 2)
+				monster.mech.cannon_step = 2
 				return {"ability": aim, "target": monster}
 		2:
 			# Пли
 			if fire:
-				monster.set_meta("cannon_step", 0)
+				monster.mech.cannon_step = 0
 				var target = _get_target_for_ability(monster, heroes, fire)
 				if target:
 					return {"ability": fire, "target": target}
 				# Нет цели — всё равно сбрасываем цикл
-				monster.set_meta("cannon_step", 0)
+				monster.mech.cannon_step = 0
 	
 	# Fallback: если способность не найдена, пробуем любую доступную
 	var usable = _get_usable_abilities(monster)

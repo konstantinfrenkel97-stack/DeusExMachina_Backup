@@ -698,7 +698,7 @@ func _on_target_resolved(ctx: AbilityContext) -> void:
 
 	# Примечание: щиты "Кощей: заряды жизни" и "Бессмертный: щит смерти" теперь
 	# проверяются прямо в Combatant.take_damage(), ДО died.emit() — см. звук/лог
-	# по сигналам koschei_life_shield_triggered/immortal_death_shield_triggered.
+	# по сигналу death_prevented.
 	if target.current_hp <= 0:
 		log_lines.append(Tr.t("  → %s повержен!") % target.unit_name)
 		target.killed_by = attacker
@@ -744,7 +744,7 @@ func _after_target_hit(ctx: AbilityContext) -> void:
 				attacker.take_damage(self_dmg)
 				log_lines.append(Tr.t("  → %s получает %d ответного урона (%d%% от нанесённого).") % [attacker.unit_name, self_dmg, pct])
 
-	if (not attacker.is_enemy or attacker.is_nemesis or attacker.uses_majesty) and ability.majesty_gain > 0 and not attacker.has_meta("cerberus_three_active"):
+	if (not attacker.is_enemy or attacker.is_nemesis or attacker.uses_majesty) and ability.majesty_gain > 0 and not attacker.mech.cerberus_three_active:
 		if not _passives.redirect_majesty_to_set_true_king(attacker, ability.majesty_gain, log_lines):
 			attacker.modify_majesty(ability.majesty_gain)
 			log_lines.append(Tr.t("  → %s получает %d величия.") % [attacker.unit_name, ability.majesty_gain])
@@ -897,19 +897,19 @@ func _attacker_hit_reactions(ctx: AbilityContext) -> void:
 			else:
 				log_lines.append(Tr.t("  → [Тролль] ") + attacker.stun_resisted_text())
 		# Дану «Растительный яд»: союзник с баффом яда накладывает DoT 20% от урона ДАНУ на 4 хода при атаке
-	if ctx.final_damage > 0 and target.current_hp > 0 and attacker.has_meta("plant_poison_attacker_dmg"):
+	if ctx.final_damage > 0 and target.current_hp > 0 and attacker.mech.plant_poison_source_damage > 0:
 		var _pp_has = false
 		for _pp_e in attacker.active_effects:
 			if _pp_e.effect_id == "plant_poison_buff":
 				_pp_has = true
 				break
 		if _pp_has:
-			var _pp_dot = int(attacker.get_meta("plant_poison_attacker_dmg") * 0.2)
+			var _pp_dot = int(attacker.mech.plant_poison_source_damage * 0.2)
 			if _pp_dot > 0:
 				_effects.add_debuff(target, BattleEffect.make("periodic_damage", _pp_dot, 4, "", &"danu.duna_ab3"))
 				log_lines.append(Tr.t("  → [Растительный яд] %s получает периодический урон (%d) на 4 хода.") % [target.unit_name, _pp_dot])
 	# Шива «Цикл разрушения»: при действии противника — 0.7 урона, при крите — повтор удара
-	if ctx.final_damage > 0 and not attacker.has_meta("_dc_guard"):
+	if ctx.final_damage > 0 and not attacker.mech.destruction_cycle_guard:
 		var _dc_shiva = null
 		var _dc_opp = _state.heroes_team if attacker.is_enemy else _state.enemies_team
 		for _dc_u in _dc_opp:
@@ -917,7 +917,7 @@ func _attacker_hit_reactions(ctx: AbilityContext) -> void:
 				_dc_shiva = _dc_u
 				break
 		if _dc_shiva != null:
-			attacker.set_meta("_dc_guard", true)
+			attacker.mech.destruction_cycle_guard = true
 			for _dc_n in range(2):
 				if attacker.current_hp <= 0 or _outcome.check_battle_end():
 					break
@@ -935,7 +935,7 @@ func _attacker_hit_reactions(ctx: AbilityContext) -> void:
 					break
 				if not _dc_r.is_crit:
 					break
-			attacker.remove_meta("_dc_guard")
+			attacker.mech.destruction_cycle_guard = false
 
 
 ## Ответный удар цели: Грифон (первая атака в раунде), Птица (при смерти). ctx.abort — бой окончен.
@@ -1188,7 +1188,7 @@ func _enter_ability_stance(ctx: AbilityContext) -> void:
 			log_lines.append(Tr.t("  → [Грациозная осанка] %s: +20 брони, +20 уклонения.") % attacker.unit_name)
 		# Сад — Сатир: «Чарующая песня» — все враги -4 атаки (эффект растёт в начале следующего раунда)
 		elif ability.stance_effect_type == "satyr_charm":
-			attacker.set_meta("satyr_charm_stacks", 0)
+			attacker.mech.satyr_charm_stacks = 0
 			log_lines.append(Tr.t("  → [Чарующая песня] %s: враги теряют по 4 атаки каждый раунд стойки.") % attacker.unit_name)
 		# Один: «Предвидеть» — все союзники +20 уклонения и +15 удачи на 1 ход (стойка, обновляется каждый ход)
 		elif ability.stance_effect_type == "odin_foresight":

@@ -171,7 +171,7 @@ func _devil_guillotine(ctx: AbilityContext) -> void:
 
 # ═══ Туннели — Дварф-кузнец: «Улучшить снаряжение» — жетоны ковки удваивают эффект ═══
 func _dwarf_smith_upgrade(ctx: AbilityContext) -> void:
-	var _ds_tokens = ctx.attacker.get_meta("smith_forge_tokens", 0)
+	var _ds_tokens := ctx.attacker.mech.smith_forge_tokens
 	if _ds_tokens > 0:
 		var _ds_extra = 5 * (int(pow(2, _ds_tokens)) - 1)
 		ctx.target.apply_stat_change("armor", _ds_extra)
@@ -186,12 +186,12 @@ func _dwarf_smith_upgrade(ctx: AbilityContext) -> void:
 
 # ═══ Туннели — Голем: «Вперёд» — пассивка роста сработает дважды ═══
 func _golem_forward(ctx: AbilityContext) -> void:
-	ctx.attacker.set_meta("golem_double_passive", true)
+	ctx.attacker.mech.golem_double_passive = true
 	ctx.log_lines.append(Tr.t("  → [Вперёд] %s: рост пассивки удвоен в этом ходу.") % ctx.attacker.unit_name)
 
 # ═══ Туннели — Шаман: «Каменная стена» — призыв Валуна ═══
 func _shaman_stone_wall(ctx: AbilityContext) -> void:
-	ctx.attacker.set_meta("shaman_used_stone_wall", true)
+	ctx.attacker.mech.shaman_used_stone_wall = true
 	_passives.summon_boulder(ctx.attacker, ctx.log_lines)
 
 # ═══ Цербер: «Трехголовый» — в СЛЕДУЮЩИЙ свой раунд совершает действия трижды ═══
@@ -199,7 +199,7 @@ func _shaman_stone_wall(ctx: AbilityContext) -> void:
 func _cerberus_three_headed(ctx: AbilityContext) -> void:
 	if not (ctx.target == ctx.attacker and ctx.attacker.current_hp > 0):
 		return
-	ctx.attacker.set_meta("cerberus_three_pending", true)
+	ctx.attacker.mech.cerberus_three_pending = true
 	_effects.remove_effect_id(ctx.attacker, "cerberus_three_headed")
 	ctx.attacker.active_effects.append(BattleEffect.make("trigger_marker", 3, -1).with_id("cerberus_three_headed").with_source(ctx.ability.id))
 	ctx.log_lines.append(Tr.t("  → [Трехголовый] %s в следующем раунде совершит три действия.") % ctx.attacker.unit_name)

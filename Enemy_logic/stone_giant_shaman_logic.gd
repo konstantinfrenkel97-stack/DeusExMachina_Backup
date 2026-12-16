@@ -11,7 +11,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var wall := find_ability(monster, STONE_WALL)
 
 	# Приоритет: «Каменная стена» если ещё не использована в этом бою
-	if wall and not monster.get_meta("shaman_used_stone_wall", false):
+	if wall and not monster.mech.shaman_used_stone_wall:
 		if usable_from(wall, monster.position_index, true):
 			return {"ability": wall, "target": monster}
 

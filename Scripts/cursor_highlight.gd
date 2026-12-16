@@ -7,11 +7,31 @@ extends Node
 const NORMAL := preload("res://Icons/Cursor/cursor.png")
 const HIGHLIGHT := preload("res://Icons/Cursor/cursor_highlight.png")
 
+## Элементы, которым автор задал системную «руку» (mouse_default_cursor_shape =
+## CURSOR_POINTING_HAND): кликабельны, хотя и не кнопки.
+const CLICKABLE_GROUP := &"cursor_clickable"
+
 var _highlighted := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().node_added.connect(_on_node_added)
+	for n in get_tree().root.find_children("*", "Control", true, false):
+		_take_over_hand_cursor(n)
+
+
+func _on_node_added(n: Node) -> void:
+	if n is Control:
+		_take_over_hand_cursor(n)
+
+
+## Элемент с системной «рукой» при появлении в дереве: рука заменяется игровой стрелкой
+## (подсветку при наведении даёт _process), сам элемент запоминается как кликабельный.
+func _take_over_hand_cursor(c: Control) -> void:
+	if c.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND:
+		c.mouse_default_cursor_shape = Control.CURSOR_ARROW
+		c.add_to_group(CLICKABLE_GROUP)
 
 
 func _process(_delta: float) -> void:
@@ -25,13 +45,13 @@ func _process(_delta: float) -> void:
 		Input.set_custom_mouse_cursor(HIGHLIGHT if want else NORMAL, Input.CURSOR_ARROW)
 
 
-## Кнопка (или элемент, которому раньше задавали курсор-«руку»), на которую можно нажать.
-## Заодно убирает у элемента системную «руку», чтобы вместо неё была игровая стрелка.
+## Кнопка или элемент с «рукой» (CLICKABLE_GROUP), на который можно нажать. Без побочных
+## эффектов: раньше проверка сама убирала «руку» и со второго кадра наведения возвращала
+## false — подсветка у таких элементов (строки Колодца памяти) мигала и гасла.
 func _is_clickable(c: Control) -> bool:
 	if c == null or not c.is_visible_in_tree():
 		return false
-	if c.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND:
-		c.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	if c.is_in_group(CLICKABLE_GROUP):
 		return true
 	if c is BaseButton:
 		return not (c as BaseButton).disabled

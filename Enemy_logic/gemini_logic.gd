@@ -9,9 +9,9 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 
 	# Разделиться — один раз за бой при HP < 50%.
 	if split_ab != null and usable_from(split_ab, monster.position_index, true):
-		var already_split = monster.has_meta("gemini_split_used") and monster.get_meta("gemini_split_used", false)
+		var already_split := monster.mech.gemini_split_used
 		if not already_split and monster.current_hp < int(monster.max_hp * 0.5):
-			monster.set_meta("gemini_split_used", true)
+			monster.mech.gemini_split_used = true
 			return {"ability": split_ab, "target": monster}
 
 	# Иначе — любая другая доступная атака.

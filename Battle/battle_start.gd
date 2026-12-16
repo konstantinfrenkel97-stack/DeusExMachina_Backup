@@ -42,13 +42,13 @@ func apply_pending_mission_modifiers() -> void:
 	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
 	# сюда не входит — он не привязан к старту боя и живёт в массиве до тех пор, пока его не
 	# заберёт battle_locations.gd::_location_helheim() в бою, где локация реально Хельхейм.
-	_state.desert_immune_this_battle = MissionState.run.location_immunities.has(String(Locations.DESERT))
-	_state.hell_immune_this_battle = MissionState.run.location_immunities.has(String(Locations.HELL))
-	_state.island_immune_this_battle = MissionState.run.location_immunities.has(String(Locations.ISLAND))
+	_state.immune_locations.clear()
 	var _kept_immunities: Array[String] = []
 	for _tag in MissionState.run.location_immunities:
 		if _tag == "helheim_fog":
 			_kept_immunities.append(_tag)
+		else:
+			_state.immune_locations[StringName(_tag)] = true
 	MissionState.run.location_immunities = _kept_immunities
 	CombatManager.battle.enemy_modifiers = []
 	CombatManager.battle.hero_modifiers = []
@@ -365,9 +365,7 @@ func spawn_teams_from_resources():
 			hero.damage_taken.connect(_unit_events.on_unit_damaged.bind(hero))
 			hero.healed.connect(_unit_events.on_unit_healed.bind(hero))
 			hero.died.connect(_unit_events.on_unit_died.bind(hero))
-			hero.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(hero))
-			hero.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(hero))
-			hero.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(hero))
+			hero.death_prevented.connect(_unit_events.on_death_prevented.bind(hero))
 			hero.stance_broken.connect(_unit_events.on_unit_stance_broken.bind(hero))
 			
 			_events.unit_spawned.emit(hero, "HeroPositions/Pos" + str(i + 1), true, i)
@@ -386,9 +384,7 @@ func spawn_teams_from_resources():
 			_state.enemies_team[i] = enemy
 			enemy.damage_taken.connect(_unit_events.on_unit_damaged.bind(enemy))
 			enemy.died.connect(_unit_events.on_unit_died.bind(enemy))
-			enemy.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(enemy))
-			enemy.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(enemy))
-			enemy.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(enemy))
+			enemy.death_prevented.connect(_unit_events.on_death_prevented.bind(enemy))
 			enemy.stance_broken.connect(_unit_events.on_unit_stance_broken.bind(enemy))
 			
 			_events.unit_spawned.emit(enemy, "EnemyPositions/Pos" + str(i + 1), false, i)

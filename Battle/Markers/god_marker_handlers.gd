@@ -339,10 +339,10 @@ func _shiva_fist_flurry(ctx: AbilityContext) -> void:
 			enemies.erase(t)
 	_scene.notify_units_changed()
 
-# ═══ Шива: «Доверься судьбе» — лечение = (30 - fate)% (fate сохранён в meta при резке урона) ═══
+# ═══ Шива: «Доверься судьбе» — лечение = (30 - fate)% (fate запомнен при резке урона) ═══
 func _shiva_trust_fate(ctx: AbilityContext) -> void:
-	var _tf_pct = int(ctx.attacker.get_meta("shiva_trust_fate_pct", 0))
-	ctx.attacker.remove_meta("shiva_trust_fate_pct")
+	var _tf_pct := ctx.attacker.mech.shiva_trust_fate_pct
+	ctx.attacker.mech.shiva_trust_fate_pct = 0
 	var heal_amt = int(ctx.attacker.max_hp * (30 - _tf_pct) / 100.0)
 	if heal_amt > 0:
 		ctx.attacker.apply_stat_change("hp", heal_amt)
@@ -514,7 +514,7 @@ func _odin_king_of_asgard(ctx: AbilityContext) -> void:
 func _duna_plant_poison(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	ctx.target.set_meta("plant_poison_attacker_dmg", ctx.attacker.damage)
+	ctx.target.mech.plant_poison_source_damage = ctx.attacker.damage
 	ctx.target.active_effects.append(BattleEffect.make("trigger_marker", 0, 3, "plant_poison_buff", &"danu.duna_ab3"))
 	ctx.log_lines.append(Tr.t("  → [Растительный яд] %s теперь накладывает периодический урон при атаке (3 хода).") % ctx.target.unit_name)
 
@@ -558,7 +558,7 @@ func _dmg_morgan_black_lightning(ctx: AbilityContext) -> void:
 func _dmg_shiva_trust_fate(ctx: AbilityContext) -> void:
 	var _sf_fate = randi_range(0, 30)
 	ctx.final_damage = int(ctx.final_damage * (1.0 - _sf_fate / 100.0))
-	ctx.attacker.set_meta("shiva_trust_fate_pct", _sf_fate)
+	ctx.attacker.mech.shiva_trust_fate_pct = _sf_fate
 	ctx.log_lines.append(Tr.t("  → [Доверься судьбе] Урон уменьшен на %d%%.") % _sf_fate)
 
 # ═══ Посейдон: «ШТОРМ» — реверс позиций противников, независимо от попадания/промаха ═══

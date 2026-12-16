@@ -275,10 +275,10 @@ func _adjust_tutorial_hint_count(delta: int) -> void:
 func _adjust_attack_effect_count(delta: int) -> void:
 	_active_attack_effects = maxi(0, _active_attack_effects + delta)
 
-## Ждёт, пока пауза боя закончится. Бот баланса и golden-тест ИИ (INSTANT_META) паузу не
+## Ждёт, пока пауза боя закончится. Бот баланса и golden-тест ИИ (RealTimeWait.instant) паузу не
 ## ждут — у них нет ни подсказок, ни звука.
 func wait_while_paused() -> void:
-	while _is_battle_paused() and is_inside_tree() and not Engine.has_meta(RealTimeWait.INSTANT_META):
+	while _is_battle_paused() and is_inside_tree() and not RealTimeWait.instant:
 		await get_tree().process_frame
 
 ## Задержка боя в секундах игрового времени (масштабируется скоростью боя). Время на паузе
@@ -286,7 +286,7 @@ func wait_while_paused() -> void:
 func battle_wait(seconds: float) -> void:
 	if not is_inside_tree():
 		return
-	if Engine.has_meta(RealTimeWait.INSTANT_META) or Engine.has_meta(RealTimeWait.DETERMINISTIC_META):
+	if RealTimeWait.is_automated():
 		await get_tree().create_timer(seconds).timeout
 		return
 	var left := seconds
@@ -429,7 +429,7 @@ const ATTACK_SFX_VOLUME_SCALE_WITH_VOICE := 0.7
 const THUNDER_WRATH_HIT_GAP_SEC := 0.5
 
 # ═══ Яматано Орочи: общий пул щитов смерти команды (счётчик — state.orochi_death_shields) ═══
-const OROCHI_MAX_SHIELDS := 8
+const OROCHI_MAX_SHIELDS := UnitMechanics.OROCHI_MAX_SHIELDS
 
 # ══════════════════════════════════════════════
 #  ЭФФЕКТЫ СПОСОБНОСТЕЙ НА ЦЕЛЯХ

@@ -10,6 +10,10 @@ class_name SpellResource
 ## Путь исходного .tres для копий (улучшенное заклинание — duplicate(), у копии resource_path
 ## пустой). Опознание конкретного заклинания — по id (копия его сохраняет), см. GameIds.
 var origin_path: String = ""
+## Боевая копия с улучшением Библиотеки (BattleSpells.get_upgraded_spell): уровень улучшения
+## и «враг повержен — можно ещё одно заклинание». В исходном ресурсе всегда 0 / false.
+var upgrade_level: int = 0
+var refund_on_kill: bool = false
 
 func get_source_path() -> String:
 	return resource_path if resource_path != "" else origin_path

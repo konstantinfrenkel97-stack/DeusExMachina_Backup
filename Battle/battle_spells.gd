@@ -107,8 +107,8 @@ func _apply_spell_upgrade_discount(spell: SpellResource) -> SpellResource:
 		upgraded.effect_durations = (data.get("effect_durations", {}) as Dictionary).duplicate()
 	if data.has("flat_damage"):
 		upgraded.flat_damage = int(data["flat_damage"])
-	upgraded.set_meta("upgrade_level", level)
-	upgraded.set_meta("refund_on_kill", bool(data.get("refund_on_kill", false)))
+	upgraded.upgrade_level = level
+	upgraded.refund_on_kill = bool(data.get("refund_on_kill", false))
 	return upgraded
 
 ## Создание панели заклинаний в правом нижнем углу
@@ -416,7 +416,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				_events.add_log(Tr.t("☠ %s погибает от заклинания %s!") % [target.unit_name, Tr.t(spell.spell_name)])
 				_unit_events.on_unit_killed(target)
 				_formation.compact_team(_state.heroes_team if not target.is_enemy else _state.enemies_team)
-				if bool(spell.get_meta("refund_on_kill", false)):
+				if spell.refund_on_kill:
 					_state.pending_spell_refund = true
 					_events.add_log(Tr.t("⚡ %s: враг повержен — можно применить ещё одно заклинание в этот ход!") % Tr.t(spell.spell_name))
 				_outcome.check_battle_end()

@@ -211,9 +211,7 @@ func apply_novice_transformation(target_type: String = "novice_transformation"):
 			new_unit.base_accuracy = int(new_unit.base_accuracy * 1.2)
 			new_unit.damage_taken.connect(_unit_events.on_unit_damaged.bind(new_unit))
 			new_unit.died.connect(_unit_events.on_unit_died.bind(new_unit))
-			new_unit.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(new_unit))
-			new_unit.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(new_unit))
-			new_unit.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(new_unit))
+			new_unit.death_prevented.connect(_unit_events.on_death_prevented.bind(new_unit))
 			new_unit.stance_broken.connect(_unit_events.on_unit_stance_broken.bind(new_unit))
 			# Удаляем визуал старого Новичка
 			_events.unit_visual_removed.emit(unit)
@@ -275,9 +273,7 @@ func summon_boulder(summoner: Combatant, log_lines: Array):
 	team[empty_pos] = boulder
 	boulder.damage_taken.connect(_unit_events.on_unit_damaged.bind(boulder))
 	boulder.died.connect(_unit_events.on_unit_died.bind(boulder))
-	boulder.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(boulder))
-	boulder.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(boulder))
-	boulder.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(boulder))
+	boulder.death_prevented.connect(_unit_events.on_death_prevented.bind(boulder))
 	# Постоянная метка провокации
 	boulder.active_effects.append(BattleEffect.make("provocation_mark", 1, -1, "provocation_mark", &"bolder"))
 	# Создать визуал
@@ -307,9 +303,7 @@ func summon_beautiful_stone_boulder() -> void:
 	_state.heroes_team[empty_pos] = boulder
 	boulder.damage_taken.connect(_unit_events.on_unit_damaged.bind(boulder))
 	boulder.died.connect(_unit_events.on_unit_died.bind(boulder))
-	boulder.phoenix_feather_shield_triggered.connect(_unit_events.on_phoenix_shield_triggered.bind(boulder))
-	boulder.koschei_life_shield_triggered.connect(_unit_events.on_koschei_life_shield_triggered.bind(boulder))
-	boulder.immortal_death_shield_triggered.connect(_unit_events.on_immortal_death_shield_triggered.bind(boulder))
+	boulder.death_prevented.connect(_unit_events.on_death_prevented.bind(boulder))
 	boulder.active_effects.append(BattleEffect.make("provocation_mark", 1, -1, "provocation_mark", &"item.beautiful_stone"))
 	var pos_node_name = "HeroPositions/Pos" + str(empty_pos + 1)
 	_events.unit_spawned.emit(boulder, pos_node_name, true, empty_pos)
@@ -856,7 +850,7 @@ func set_orochi_shields(value: int) -> void:
 		if e == null or seen.has(e) or e.special_effect_type != "orochi_shared_shields":
 			continue
 		seen[e] = true
-		e.set_meta("orochi_shields", _state.orochi_death_shields)
+		e.mech.orochi_shields = _state.orochi_death_shields
 		_effects.remove_effect_id(e, "orochi_death_shields")
 		e.active_effects.append(BattleEffect.make("trigger_marker", _state.orochi_death_shields, -1, "orochi_death_shields", &"passive.orochi_death_shields").not_dispellable())
 
@@ -891,12 +885,12 @@ func _sync_kraken_passive() -> void:
 					counted[a] = true
 					allies += 1
 		var bonus: int = 20 * allies
-		var applied: int = int(unit.get_meta("kraken_aura_bonus", 0))
+		var applied: int = unit.mech.kraken_aura_bonus
 		if bonus == applied:
 			continue
 		unit.armor_modifier += bonus - applied
 		unit.evasion_modifier += bonus - applied
-		unit.set_meta("kraken_aura_bonus", bonus)
+		unit.mech.kraken_aura_bonus = bonus
 		_effects.remove_effect_id(unit, "kraken_aura_armor")
 		_effects.remove_effect_id(unit, "kraken_aura_evasion")
 		if bonus > 0:

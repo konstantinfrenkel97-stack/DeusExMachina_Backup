@@ -17,6 +17,24 @@ func _find_buttons(n: Node, out: Array):
 	for c in n.get_children():
 		if c is BaseButton and c.is_visible_in_tree() and not c.disabled: out.append(c)
 		_find_buttons(c, out)
+## Строка бога в Колодце памяти — не кнопка, а элемент с «рукой». Раньше проверка курсора
+## сама снимала «руку» и подсветка гасла на следующем кадре: держим мышь 20 кадров.
+func _check_memory_well_row(cs):
+	cs._on_section_button(CampaignMap.SECTION_MEMORY_WELL)
+	for k in 5: await get_tree().process_frame
+	var ov = cs._memory_well_overlay
+	var list: Node = ov.find_child("MemoryWellGodList", true, false) if ov != null else null
+	if list == null or list.get_child_count() == 0: _f("Колодец памяти не открылся"); return
+	var row: Control = list.get_child(0)
+	if row.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND: _f("у строки Колодца системная рука")
+	await _move(row.get_global_rect().get_center())
+	var lit := 0
+	for k in 20:
+		await get_tree().process_frame
+		if CursorHighlight._highlighted: lit += 1
+	print("WELL ROW hovered=", get_viewport().gui_get_hovered_control(), " lit_frames=", lit, "/20")
+	if lit != 20: _f("подсветка над строкой Колодца держалась %d из 20 кадров" % lit)
+
 func _run():
 	CampaignState.reset_all()
 	CampaignState.battle_tutorial_intro_shown = true
@@ -24,6 +42,8 @@ func _run():
 	CampaignState.before_first_battle_played = true
 	CampaignState.first_battle_completed = true
 	for g in ["res://Gods/Loki/Loki.tres", "res://Gods/Thor/thor.tres"]: CampaignState.add_god(g)
+	CampaignState.open_location("helheim")  # Колодец памяти доступен после Хельхейма
+	CampaignState.forgetting_tutorial_stage = CampaignState.FORGETTING_TUTORIAL_DONE
 	get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")
 	for k in 60: await get_tree().process_frame
 	if DialogueManager.is_active(): DialogueManager.close_dialogue()
@@ -49,5 +69,6 @@ func _run():
 	await _move(Vector2(640, 300))
 	print("EMPTY hovered=", get_viewport().gui_get_hovered_control(), " highlighted=", CursorHighlight._highlighted)
 	if tested == 0: _f("не удалось навести мышь ни на одну кнопку")
+	await _check_memory_well_row(cs)
 	print("CURSOR HIGHLIGHT TEST FAILS=", fails)
 	get_tree().quit(0)

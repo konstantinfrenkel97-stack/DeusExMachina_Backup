@@ -99,7 +99,7 @@ func location_helheim():
 func location_hell():
 	if CombatManager.selected_location_id != Locations.HELL:
 		return
-	if _state.hell_immune_this_battle:
+	if _state.is_location_immune(Locations.HELL):
 		_events.add_log(Tr.t("🔥 [Ад] Отряд не слышит нашёптывания ада в этот раз."))
 		return
 	for hero in _state.heroes_team:
@@ -212,7 +212,7 @@ func location_desert():
 	var hero_dmg = 10 if sun_glory else 5
 	if sun_glory:
 		_events.add_log(Tr.t("☀ [Пустыня] Слава солнцу: герои получают удвоенный зной (%d).") % hero_dmg)
-	if _state.desert_immune_this_battle:
+	if _state.is_location_immune(Locations.DESERT):
 		_events.add_log(Tr.t("☀ [Пустыня] Отряд защищён от зноя — запасы воды из оазиса."))
 	else:
 		for hero in _state.heroes_team:
@@ -302,7 +302,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 func location_island():
 	if CombatManager.selected_location_id != Locations.ISLAND:
 		return
-	if _state.island_immune_this_battle:
+	if _state.is_location_immune(Locations.ISLAND):
 		_events.add_log(Tr.t("🏝 [Остров] Отряд собран и не поддаётся неге островов в этот раз."))
 		return
 	for hero in _state.heroes_team:

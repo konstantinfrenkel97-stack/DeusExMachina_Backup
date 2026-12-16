@@ -63,7 +63,7 @@ func _ready() -> void:
 	Localization.set_language("ru")
 	Engine.max_fps = 0
 	OS.low_processor_usage_mode_sleep_usec = 0
-	Engine.set_meta(RealTimeWait.INSTANT_META, true)
+	RealTimeWait.instant = true
 	GameSettings.battle_speed = 100000.0
 	var seeds := int(args.get("seeds", "3"))
 	var templates_before := ResourceIntegrity.snapshot()  # «ресурс — только шаблон»

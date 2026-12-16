@@ -5,7 +5,6 @@ class_name OrochiLogic
 ## способность (как у Кракена), но ульта «Нескончаемый рост» берётся в выбор только когда
 ## общий пул щитов смерти неполный: иначе она ничего бы не дала.
 
-const MAX_SHIELDS_META := "orochi_shields"
 const MAX_SHIELDS := 8
 
 
@@ -15,7 +14,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if ab != null:
 			pool.append(ab)
 	var ultimate: AbilityResource = monster.ultimate_ability
-	var shields: int = int(monster.get_meta(MAX_SHIELDS_META, MAX_SHIELDS))
+	var shields: int = monster.mech.orochi_shields
 	if ultimate != null and monster.current_majesty >= ultimate.majesty_cost and shields < MAX_SHIELDS:
 		pool.append(ultimate)
 	pool.shuffle()

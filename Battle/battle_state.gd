@@ -35,15 +35,13 @@ var pending_spell_refund: bool = false
 ## Если true (см. CombatManager.battle.rum_spell_whole_team) — заклинание «Ром»
 ## в этом бою применяется не только к выбранной цели, но и ко всей её команде.
 var rum_spell_whole_team_active: bool = false
-## Если true (тег "desert" в MissionState.run.location_immunities) — отряд героев не получает
-## урон локации "Пустыня" в этом бою целиком (см. battle_locations.gd::_location_desert()).
-var desert_immune_this_battle: bool = false
-## Если true (тег "hell" в MissionState.run.location_immunities) — отряд героев не получает
-## эффект локации "Ад" в этом бою целиком (см. battle_locations.gd::_location_hell()).
-var hell_immune_this_battle: bool = false
-## Если true (тег "island" в MissionState.run.location_immunities) — отряд героев не получает
-## эффект локации "Острова" в этом бою целиком (см. battle_locations.gd::_location_island()).
-var island_immune_this_battle: bool = false
+## Локации (id, см. Locations), от эффекта которых отряд героев защищён в этом бою целиком:
+## иммунитеты из MissionState.run.location_immunities, израсходованные при старте боя
+## (награды «запас воды из оазиса» и т.п.). Раньше — отдельный флаг на каждую локацию.
+var immune_locations: Dictionary[StringName, bool] = {}
+
+func is_location_immune(location_id: StringName) -> bool:
+	return immune_locations.has(location_id)
 ## Хельхейм: текущий раунд туманный
 var is_fog_round: bool = false
 ## Топь: юнит на первой позиции

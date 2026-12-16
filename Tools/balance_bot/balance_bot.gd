@@ -33,7 +33,7 @@ func _ready() -> void:
 	Engine.max_physics_steps_per_frame = 1
 	# Без окна (--headless) движок по умолчанию спит ~7 мс между кадрами — бою это не нужно.
 	OS.low_processor_usage_mode_sleep_usec = 0
-	Engine.set_meta(RealTimeWait.INSTANT_META, true)
+	RealTimeWait.instant = true
 	# Только в памяти этого процесса — GameSettings сохраняет файл лишь из панели настроек.
 	GameSettings.battle_speed = TIME_SCALE
 	var code := 0

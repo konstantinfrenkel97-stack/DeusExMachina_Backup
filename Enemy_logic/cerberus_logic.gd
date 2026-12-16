@@ -8,13 +8,11 @@ class_name CerberusLogic
 ## случайная доступная способность. Без эффекта — всегда случайная доступная способность
 ## (ульта «Трехголовый» входит в выбор, когда хватает величия и она ещё не активирована).
 
-const THREE_HEADED_ACTIVE_META := "cerberus_three_active"
-const THREE_HEADED_PENDING_META := "cerberus_three_pending"
 const SEQUENCE_MARKERS: Array[String] = ["cerberus_bite_of_guard", "cerberus_three_on_one", "cerberus_watchdog"]
 
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
-	if monster.has_meta(THREE_HEADED_ACTIVE_META):
+	if monster.mech.cerberus_three_active:
 		var step: int = clampi(monster.actions_taken_this_round, 0, SEQUENCE_MARKERS.size() - 1)
 		var planned: AbilityResource = find_by_marker(monster, SEQUENCE_MARKERS[step])
 		var planned_decision: Dictionary = _decision_for(monster, heroes, planned)
@@ -27,7 +25,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			pool.append(ab)
 	var ultimate: AbilityResource = monster.ultimate_ability
 	if ultimate != null and monster.current_majesty >= ultimate.majesty_cost \
-			and not monster.has_meta(THREE_HEADED_ACTIVE_META) and not monster.has_meta(THREE_HEADED_PENDING_META):
+			and not monster.mech.cerberus_three_active and not monster.mech.cerberus_three_pending:
 		pool.append(ultimate)
 	pool.shuffle()
 	for ab in pool:
