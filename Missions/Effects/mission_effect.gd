@@ -14,17 +14,14 @@ class_name MissionEffect
 ## Новый подход: MissionOutcome.effects — это Array[MissionEffect], список самостоятельных
 ## под-ресурсов. Каждый сам знает, как себя применить (apply()). Новый вид эффекта = новый
 ## файл-наследник, а не новое поле на MissionOutcome и не правка диспетчера в mission_scene.gd
-## (см. _apply_effects() — она просто вызывает effect.apply() по очереди).
+## (MissionOutcome.apply_effects() просто вызывает effect.apply() по очереди).
 ##
-## Это НЕ замена всем старым полям MissionOutcome разом — старые сцены (их ~170) на них и
-## останутся работать, поле за полем. effects — для новых сцен и для миграции по мере
-## необходимости. Если для нужного эффекта пока нет класса — значит, он всё ещё пишется старым
-## способом (отдельным полем в MissionOutcome), и это нормально: не всё обязано переезжать
-## разом. См. Missions/Effects/README.md — какие виды эффектов уже переехали сюда, а какие
-## сознательно оставлены как legacy-поля.
+## Все механические поля MissionOutcome перенесены сюда (последняя волна — код-ревью
+## «новые замечания»): в самом MissionOutcome остались только текст, переходы, награды и
+## постбоевые флаги своего боя. Список классов — Missions/Effects/README.md.
 
-## Выполняет эффект. Вызывается из mission_scene.gd (см. _apply_effects()) в момент
-## разрешения исхода выбора — ПОСЛЕ применения legacy-полей того же MissionOutcome.
+## Выполняет эффект. Вызывается из MissionOutcome.apply_effects() (через mission_scene.gd::
+## _apply_outcome_state) при нажатии «Продолжить», эффекты исхода — по порядку списка.
 func apply() -> void:
 	push_warning("MissionEffect.apply() не переопределён в %s" % resource_path)
 
@@ -33,6 +30,20 @@ func apply() -> void:
 ## не художественные последствия пишутся не в тексте, а отдельно внизу, с иконками).
 ## Каждая строка: {"icon": путь к иконке или "", "text": "+10 величия — весь отряд"}.
 ## Чистое описание: ничего не меняет, случайную цель не выбирает.
+## Ошибки в данных эффекта: [] — всё в порядке. Переопределяется в каждом виде эффекта;
+## _test/mission_data_test вызывает её для каждого эффекта каждого исхода.
+func validate() -> Array[String]:
+	return []
+
+
+## Общая проверка баффа из данных: не пустой и ненулевой.
+static func validate_buffs(list: Array, what: String) -> Array[String]:
+	var out: Array[String] = []
+	for b in list:
+		if b == null: out.append("%s: пустой бафф в списке" % what)
+		elif b.value == 0 and b.stat != BuffEntry.Stat.STUN: out.append("%s: бафф со значением 0" % what)  # у оглушения значения нет
+	return out
+
 func describe() -> Array[Dictionary]:
 	return []
 

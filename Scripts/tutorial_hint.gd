@@ -113,24 +113,11 @@ func _build(text: String, button_text: String) -> void:
 	disable_btn.pressed.connect(_on_disable_pressed)
 	vb.add_child(disable_btn)
 
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = CampaignTheme.PANEL_BG
-	style.border_color = CampaignTheme.ACCENT
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.corner_radius_top_left = 6
-	style.corner_radius_top_right = 6
-	style.corner_radius_bottom_left = 6
-	style.corner_radius_bottom_right = 6
-	style.content_margin_left = 28
-	style.content_margin_right = 28
+func _panel_style() -> StyleBox:
+	var style := UiStyle.panel(true, 28.0)
 	style.content_margin_top = 22
 	style.content_margin_bottom = 22
 	return style
-
 func _on_confirm_pressed() -> void:
 	dismissed.emit()
 	queue_free()

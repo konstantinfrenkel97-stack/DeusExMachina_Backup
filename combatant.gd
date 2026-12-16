@@ -648,6 +648,12 @@ func _strip_effects_by_source(source: StringName) -> void:
 ## юнит сопротивился — тогда эффект не накладывается. ignore_resist — для «оглушений»,
 ## которые на деле защита союзника (Сет «В саркофаг»): без броска и без нарастания.
 func apply_stun(duration: int, source_id: StringName = &"", effect_id: String = "", ignore_resist: bool = false) -> bool:
+	_last_debuff_block_text = ""
+	if not ignore_resist:
+		var blocked := block_incoming_debuff()
+		if blocked != "":
+			_last_debuff_block_text = blocked
+			return false
 	if not ignore_resist and resists_stun():
 		return false
 	is_stunned = true
@@ -674,7 +680,29 @@ func on_stun_applied() -> void:
 	stun_resist_turns = STUN_RESIST_TURNS
 
 func stun_resisted_text() -> String:
+	if _last_debuff_block_text != "":
+		return _last_debuff_block_text
 	return Tr.t("%s сопротивляется оглушению (шанс %d%%).") % [unit_name, stun_resist_chance]
+
+
+## Иммунитет к дебаффам от противника (Сфинкс, Чёрная маска Чернобога, стойка Дану
+## «В гармонии с природой»). "" — дебафф проходит; иначе он отменён, а строка — запись
+## в журнал. Под стойкой Дану каждый отменённый дебафф лечит на 10% макс. здоровья.
+## Через неё идут все пути наложения дебаффа (BattleEffects.debuff_blocked/add_debuff,
+## apply_stun) — раньше пассивки, марки и особые механики её обходили.
+func block_incoming_debuff() -> String:
+	if special_effect_type == "sphinx_debuff_immune" or has_item_effect("chernobog_debuff_immune"):
+		return Tr.t("%s: иммунен к дебаффам.") % unit_name
+	for e in active_effects:
+		if _effect_get(e, "effect_id", "") == "duna_harmony_immune":
+			var heal := int(max_hp * 0.10)
+			if heal > 0:
+				apply_stat_change("hp", heal)
+			return Tr.t("%s защищён природой — дебафф отменён, восстановлено %d HP (10%%).") % [unit_name, heal]
+	return ""
+
+## Почему отменено последнее оглушение (иммунитет) — для stun_resisted_text().
+var _last_debuff_block_text: String = ""
 
 func check_stance_interruption(reason: String, new_pos: int = -1):
 	if active_stance == null: return

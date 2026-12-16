@@ -66,6 +66,12 @@ func _apply_immediate(path: String) -> void:
 	CampaignState.gods.set_god_current_hp(path, CampaignState.gods.get_god_current_hp(path) + amount, max_hp)
 
 
+## Ошибки в данных (см. MissionEffect.validate).
+func validate() -> Array[String]:
+	var out: Array[String] = super()
+	if percent_delta == 0 and flat_delta == 0: out.append("нулевое изменение здоровья")
+	return out
+
 func describe() -> Array[Dictionary]:
 	if percent_delta == 0 and flat_delta == 0:
 		return []

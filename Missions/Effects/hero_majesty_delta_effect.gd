@@ -37,6 +37,12 @@ func apply() -> void:
 		})
 
 
+## Ошибки в данных (см. MissionEffect.validate).
+func validate() -> Array[String]:
+	var out: Array[String] = super()
+	if delta == 0: out.append("нулевое изменение величия")
+	return out
+
 func describe() -> Array[Dictionary]:
 	if delta == 0:
 		return []

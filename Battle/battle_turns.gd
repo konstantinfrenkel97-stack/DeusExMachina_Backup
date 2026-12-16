@@ -69,8 +69,7 @@ func start_new_round():
 			var _st_foe_team = _state.heroes_team if unit_st.is_enemy else _state.enemies_team
 			for _st_foe in _st_foe_team:
 				if _st_foe and _st_foe.current_hp > 0:
-					_st_foe.apply_stat_change("damage", -4)
-					_st_foe.active_effects.append({"stat": "damage", "value": -4, "duration": -1, "effect_id": "satyr_charm", "source_id": &"satyr.charming_song"})
+					_scene.effects.add_debuff(_st_foe, {"stat": "damage", "value": -4, "duration": -1, "effect_id": "satyr_charm", "source_id": &"satyr.charming_song"})
 					# Локация «Сад»: при дебаффе на героя — +15 чистого урона (как у обычных дебаффов).
 					if CombatManager.selected_location_id == "garden" and not _st_foe.is_enemy:
 						var _st_g_hp = _st_foe.current_hp
@@ -177,18 +176,15 @@ func start_new_round():
 			var _ra_foes = _state.heroes_team if unit.is_enemy else _state.enemies_team
 			for _ra_f in _ra_foes:
 				if _ra_f != null and _ra_f.current_hp > 0:
-					_ra_f.apply_stat_change("crit", -10)
-					_ra_f.active_effects.append({"stat": "crit", "value": -10, "duration": 1, "effect_id": "rakshasa_aura", "source_id": &"passive.rakshasa"})
+					_scene.effects.add_debuff(_ra_f, {"stat": "crit", "value": -10, "duration": 1, "effect_id": "rakshasa_aura", "source_id": &"passive.rakshasa"})
 	# ═══ ДЖУНГЛИ — Ракшас: «Дисгармония» стойка — противники -10 удачи -10 точности пока активна ═══
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit and unit.current_hp > 0 and unit.active_stance != null and unit.active_stance.stance_effect_type == "rakshasa_disharmony":
 			var _dh_foes = _state.heroes_team if unit.is_enemy else _state.enemies_team
 			for _dh_f in _dh_foes:
 				if _dh_f != null and _dh_f.current_hp > 0:
-					_dh_f.apply_stat_change("crit", -10)
-					_dh_f.apply_stat_change("accuracy", -10)
-					_dh_f.active_effects.append({"stat": "crit", "value": -10, "duration": 1, "effect_id": "rakshasa_disharmony", "source_id": &"rakshasa.disharmony"})
-					_dh_f.active_effects.append({"stat": "accuracy", "value": -10, "duration": 1, "effect_id": "rakshasa_disharmony", "source_id": &"rakshasa.disharmony"})
+					_scene.effects.add_debuff(_dh_f, {"stat": "crit", "value": -10, "duration": 1, "effect_id": "rakshasa_disharmony", "source_id": &"rakshasa.disharmony"})
+					_scene.effects.add_debuff(_dh_f, {"stat": "accuracy", "value": -10, "duration": 1, "effect_id": "rakshasa_disharmony", "source_id": &"rakshasa.disharmony"})
 	# ═══ Асура: сброс временного переопределения удачи (asura_chaos) по истечении ═══
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit != null and unit.has_meta("asura_chaos_crit_turns"):
@@ -500,8 +496,7 @@ func _next_turn():
 					var _gc_hp_b = _gc_foe.current_hp
 					_gc_foe.take_damage(_gc_dmg)
 					_scene.events.add_log(Tr.t("⛰️ [Обрушить потолок] %s наносит %d урона %s. HP: %d → %d") % [_state.active_unit.unit_name, _gc_dmg, _gc_foe.unit_name, _gc_hp_b, _gc_foe.current_hp])
-					_gc_foe.apply_stat_change("armor", -10)
-					_gc_foe.active_effects.append({"stat": "armor", "value": -10, "duration": -1, "effect_id": "giant_ceiling_armor", "source_id": &"stone_giant_warrior.fall_the_ceiling"})
+					_scene.effects.add_debuff(_gc_foe, {"stat": "armor", "value": -10, "duration": -1, "effect_id": "giant_ceiling_armor", "source_id": &"stone_giant_warrior.fall_the_ceiling"})
 					if _gc_foe.current_hp <= 0:
 						_scene.events.add_log(Tr.t("  → %s повержен обрушенным потолком!") % _gc_foe.unit_name)
 						_gc_foe.killed_by = _state.active_unit
@@ -583,7 +578,7 @@ func _next_turn():
 		# действие противника не читалось как мгновенное продолжение хода бога.
 		if _state.last_turn_was_hero:
 			_state.last_turn_was_hero = false
-			await _scene.get_tree().create_timer(BattleScene.HERO_TO_ENEMY_TURN_DELAY_SEC).timeout
+			await _scene.battle_wait(BattleScene.HERO_TO_ENEMY_TURN_DELAY_SEC)
 			if not _state.battle_running:
 				return
 		_scene.events.add_log(Tr.t("Ход врага: %s") % _state.active_unit.unit_name)
@@ -601,9 +596,8 @@ func _run_enemy_turn(monster: Combatant) -> void:
 		_next_turn.call_deferred()
 		return
 	# Пауза между ходами (ENEMY_TURN_DELAY_SEC) отсчитывается от начала действия врага
-	# в реальном времени и идёт ОДНОВРЕМЕННО со звуком/вспышкой удара (бой на это время
-	# заморожен, Engine.time_scale=0). Раньше пауза начиналась только после звука, и ход
-	# врага растягивался до «звук + пауза» (до ~3,5 с).
+	# в реальном времени и идёт ОДНОВРЕМЕННО со звуком/вспышкой удара (пауза боя). Раньше
+	# пауза начиналась только после звука, и ход врага растягивался до «звук + пауза» (до ~3,5 с).
 	var _action_started_msec: int = Time.get_ticks_msec()
 	var decision = _scene._ai.get_ai_decision(monster)
 	if decision.has("ability") and decision.ability and decision.has("target") and decision.target:
@@ -617,13 +611,12 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	# Бой уже покинут (смена сцены во время хода врага) — дерева нет, ждать нечего.
 	if not _scene.is_inside_tree():
 		return
-	# Ждём, пока доиграет звук/вспышка удара (кадры идут и при time_scale=0)…
-	while _scene._is_battle_paused() and _scene.is_inside_tree() and not Engine.has_meta(RealTimeWait.INSTANT_META):
-		await _scene.get_tree().process_frame
+	# Ждём, пока доиграет звук/вспышка удара…
+	await _scene.wait_while_paused()
 	if not _scene.is_inside_tree():
 		return
 	# …и только остаток паузы между ходами, который звук не покрыл.
-	await _scene.get_tree().create_timer(_remaining_enemy_turn_delay(_action_started_msec)).timeout
+	await _scene.battle_wait(_remaining_enemy_turn_delay(_action_started_msec))
 	if not _state.battle_running or _serial_at_start != _state.turn_serial:
 		return
 	finish_unit_turn(monster)
@@ -686,7 +679,10 @@ func _defer_active_unit_turn():
 		unit.unit_name, insert_at + 1, _state.turn_order.size()
 	])
 
-func finish_unit_turn(unit: Combatant):
+## after_action — бог только что применил способность: перед следующим ходом пауза
+## (HERO_AFTER_ACTION_DELAY_SEC после того, как доиграют звук и вспышка удара), чтобы
+## игрок успел увидеть цифры урона и лечения. Пропуск хода и «Ждать» паузы не дают.
+func finish_unit_turn(unit: Combatant, after_action: bool = false):
 	_scene.events.unit_info_cleared.emit()
 	if unit == null:
 		_scene.waiting_for_player = false
@@ -742,4 +738,9 @@ func finish_unit_turn(unit: Combatant):
 	_scene.events.targeting_cleared.emit()
 	if _scene._outcome.check_battle_end():
 		return
+	if after_action and _state.is_player_hero(unit):
+		await _scene.wait_while_paused()
+		await _scene.battle_wait(BattleScene.HERO_AFTER_ACTION_DELAY_SEC)
+		if not _state.battle_running or not _scene.is_inside_tree():
+			return
 	_next_turn.call_deferred()

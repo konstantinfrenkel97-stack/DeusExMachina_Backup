@@ -23810,3 +23810,128 @@ msgstr "Turno enemigo: %s"
 msgid "Молча слушать"
 msgstr "Escuchar en silencio"
 
+msgid "Наносит всем противникам чистый урон: %s%% от атаки."
+msgstr "Inflige daño puro a todos los enemigos: %s%% del ataque."
+
+msgid "Наносит чистый урон: %s%% от атаки."
+msgstr "Inflige daño puro: %s%% del ataque."
+
+msgid "Наносит всем противникам урон: %s%% от атаки."
+msgstr "Inflige daño a todos los enemigos: %s%% del ataque."
+
+msgid "Наносит урон: %s%% от атаки."
+msgstr "Inflige daño: %s%% del ataque."
+
+msgid "Наносит всем противникам %s чистого урона (%s%% от атаки)."
+msgstr "Inflige %s de daño puro a todos los enemigos (%s%% del ataque)."
+
+msgid "Наносит %s чистого урона (%s%% от атаки)."
+msgstr "Inflige %s de daño puro (%s%% del ataque)."
+
+msgid "Наносит всем противникам %s урона (%s%% от атаки)."
+msgstr "Inflige %s de daño a todos los enemigos (%s%% del ataque)."
+
+msgid "Наносит %s урона (%s%% от атаки)."
+msgstr "Inflige %s de daño (%s%% del ataque)."
+
+msgid "ход"
+msgstr "turno"
+
+msgid "Противник"
+msgstr "Enemigo"
+
+msgid "%s · линия %d"
+msgstr "%s · línea %d"
+
+msgid "Пассивно"
+msgstr "Pasiva"
+
+msgid "⚡ Оглушён"
+msgstr "⚡ Aturdido"
+
+msgid "🛡 Сопротивление оглушению: %d%% (%d ход.)"
+msgstr "🛡 Resistencia al aturdimiento: %d%% (%d turnos)"
+
+msgid "Боги"
+msgstr "Dioses"
+
+msgid "сначала в опасности"
+msgstr "primero los que corren peligro"
+
+msgid "забвение"
+msgstr "olvido"
+
+msgid "%s из %d"
+msgstr "%s de %d"
+
+msgid "Штраф −%d%% ко всем характеристикам"
+msgstr "−%d%% a todas las estadísticas"
+
+msgid "Штрафа пока нет — он начнётся с 1-го уровня"
+msgstr "Aún no hay penalización: empieza en el nivel 1"
+
+msgid "Бог помнит себя — штрафа нет"
+msgstr "El dios recuerda quién es: sin penalización"
+
+msgid "Воды колодца смывают раны — бог забывает, что ему было больно."
+msgstr "Las aguas del pozo lavan las heridas: el dios olvida que alguna vez le dolió."
+
+msgid "Из глубины поднимается имя, которое бог начал забывать."
+msgstr "De las profundidades surge un nombre que el dios había empezado a olvidar."
+
+msgid "Полное восстановление"
+msgstr "Recuperación total"
+
+msgid "−1 уровень забвения"
+msgstr "−1 nivel de olvido"
+
+msgid "Отряд"
+msgstr "Escuadra"
+
+msgid "перетащите в отряд или кликните по свободной позиции"
+msgstr "arrástralo a la escuadra o haz clic en un hueco libre"
+
+msgid "В путь"
+msgstr "En marcha"
+
+msgid "в отряде"
+msgstr "en la escuadra"
+
+msgid "Лучше всего встаёт"
+msgstr "Mejor posición"
+
+msgid "Крит"
+msgstr "Crítico"
+
+msgid "обязательна"
+msgstr "obligatoria"
+
+msgid "обязателен"
+msgstr "obligatorio"
+
+msgid "%s %s в этой миссии"
+msgstr "%s %s en esta misión"
+
+msgid "Поставьте в отряд хотя бы одного бога"
+msgstr "Pon al menos un dios en la escuadra"
+
+msgid "Сначала поставьте в отряд: %s"
+msgstr "Primero pon en la escuadra: %s"
+
+msgid "своя позиция"
+msgstr "su posición"
+
+msgid "не его позиция"
+msgstr "no es su posición"
+
+msgid "Сюда — %s"
+msgstr "Aquí: %s"
+
+msgid "или любой бог"
+msgstr "o cualquier dios"
+
+msgid "Свободно"
+msgstr "Libre"
+
+msgid "нужен"
+msgstr "necesario"

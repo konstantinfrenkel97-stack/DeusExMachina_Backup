@@ -12,7 +12,7 @@ script = ExtResource("wai")
 special_ability_id = &"jester.sure_hit"
 chance = 0.5
 condition = 1
-condition_effect_id = "jester_sure_hit"
+condition_effect_id = "jester.sure_hit"
 fallback = 1
 
 [resource]

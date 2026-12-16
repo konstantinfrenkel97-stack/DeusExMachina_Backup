@@ -4,9 +4,10 @@
 исхода выбора (баффы, изменение HP/величия и т.п.), взамен добавления очередного плоского
 поля в `MissionOutcome` на каждую комбинацию "кому / насколько долго".
 
-Применяются в `mission_scene.gd::_apply_effects()`, **после** остальных (не перенесённых)
-полей того же `MissionOutcome`. Диспетчер ничего не знает о конкретных видах эффектов — каждый сам
-реализует `apply()`. Добавление нового вида эффекта = новый файл-наследник `MissionEffect`,
+Применяются по порядку списка в `MissionOutcome.apply_effects()` (её вызывает
+`mission_scene.gd::_apply_outcome_state()` — и игра, и бот баланса). Диспетчер ничего не знает о
+конкретных видах эффектов — каждый сам реализует `apply()` и `describe()` (строки «последствий»
+под текстом исхода). Добавление нового вида эффекта = новый файл-наследник `MissionEffect`,
 без правок диспетчера.
 
 ## Что уже перенесено сюда
@@ -79,30 +80,53 @@ Array[String]`. Старые 4 булевых поля `MissionOutcome` (`grant_
 реально Хельхейм (по одному заряду за туманный раунд — несколько зарядов = несколько записей
 тега в массиве, как раньше `pending_helheim_skip_fog_rounds > 0`).
 
-## Что сознательно НЕ перенесено (остаётся как legacy-поле MissionOutcome)
+## Остальная механика исходов (перенесена второй волной, декабрь 2026)
 
-Переносить стоит только то, что реально повторяется в разных сценах с разными целями/сроком —
-остальное использовалось точечно 1–2 раза и не выигрывает от обобщения, либо имеет другую
-природу (другой момент вычисления, другой канал применения):
+В `MissionOutcome` механических полей больше нет. Всё ниже — классы в этой папке:
 
-- **Немезис-эффекты** (`nemesis_buff_*`, `nemesis_enemy_*`) — откладываются до боя с конкретным
-  немезидом локации, не до "следующего боя"; отдельная, более сложная система ожидания.
-- **Счётчик отдыха** (`rest_counter_*`), **узкие постоянные бонусы на всю игру**
-  (`permanent_enemy_debuff_*`, `permanent_god_crit_bonus_*`, `permanent_god_max_hp_bonus_*` —
-  крит/макс.HP остались отдельными узкими полями `CampaignState`, не через `permanent_god_buffs`,
-  т.к. это не `BuffEntry.Stat`, а отдельные механики), **постбоевые эффекты этого конкретного
-  боя** (`zero_hero_majesty_after_battle`, `restore_hero_hp_to_pre_battle_after_battle`),
-  **реплика "Рома" на всю команду** (`rum_spell_whole_team_next_battle`) — каждое встречается
-  точечно, не дублируется под разные цели, переносить в отдельный класс эффекта сейчас не даёт
-  выигрыша. Если какой-то из них обрастёт вариациями ("то же самое, но другому богу" / "то же
-  самое, но на N боёв") — тогда и стоит выносить в `MissionEffect`.
-- **Получение награды** (`rewards`) — уже отдельный массив `MissionOutcome.rewards` со своим
-  пайплайном; обёртка в `MissionEffect` пока не нужна.
+| Эффект | Настройки | Заменяет бывшие поля MissionOutcome |
+|---|---|---|
+| `FlagEffect` | `flag`, `scope` = MISSION / STORY | `set_mission_flag`, `set_story_flag` |
+| `ForgettingDeltaEffect` | `amount` | `hero_forgetting_delta` |
+| `FantasyEffect` | `kind` = NEXT_BATTLE / MAX_BONUS / REGEN_PER_TURN, `amount` | `fantasy_delta`, `max_fantasy_bonus_delta`, `mission_fantasy_regen_per_turn_bonus` |
+| `RumWholeTeamEffect` | — | `rum_spell_whole_team_next_battle` |
+| `ThoughtsDeltaEffect` | `amount` | `thoughts_delta` |
+| `CheckDifficultyEffect` | `delta` | `next_check_difficulty_delta` |
+| `PermanentEnemyAccuracyEffect` | `enemy` (ресурс, хранится по id), `amount` | `permanent_enemy_debuff_unit/_accuracy` |
+| `GodBonusEffect` | `target` = SPECIFIC (`god`) / HIGHEST_ARMOR; `crit_bonus`, `max_hp_bonus` (навсегда), `hp_percent_now` | `permanent_god_crit_bonus_*`, `permanent_god_max_hp_bonus_*`, `highest_armor_hero_permanent_crit_bonus`, `highest_armor_hero_hp_percent_delta` |
+| `NemesisHeroBuffEffect` | `location_id`, `all_heroes` / `god`, `majesty`, `buffs` | `nemesis_buff_god/_majesty/_stat/_extra_stats/_location_id/_all_heroes` |
+| `NemesisEnemyEffect` | `location_id`, `nemesis_hp_percent`, `others_hp_percent`, `voodoo_curse_random`, `nemesis_buffs` | `nemesis_enemy_hp_percent`, `nemesis_others_hp_percent`, `nemesis_voodoo_curse_random`, `nemesis_enemy_buffs` |
+| `RestCounterEffect` | `delta`, `reset`, `fail_threshold`, `fail_dialogue_path`, `initiative_penalty` | `rest_counter_*`, `apply_rest_counter_initiative_penalty` |
 
-Если нужного эффекта среди классов выше нет — используйте соответствующее поле
-`MissionOutcome` напрямую, как раньше. Это не ошибка и не "забыли перенести" — так и задумано.
+`GodBonusEffect.HIGHEST_ARMOR` выбирает бога так же, как раньше: живой бог отряда миссии с
+наибольшей БАЗОВОЙ бронёй ресурса, при равенстве — первый по порядку. Немезис-эффекты ждут боя
+с немезидом своей локации (не «следующего боя»), как и раньше.
+
+Провал миссии из эффекта (`RestCounterEffect` при достижении порога) — флаг
+`MissionState.outcome_forced_failure`, его читает `_apply_outcome_state()`.
+
+### Что осталось полями MissionOutcome и почему
+
+Это не механика, а структура исхода — что показать и куда идти дальше:
+
+- `result_text` — текст;
+- `next_scene`, `restart_current_scene`, `battle`, `end_mission_as_failure` — переход после исхода
+  (следующая сцена / та же сцена / бой / провал миссии);
+- `rewards` — награды, свой пайплайн с записью в итоги миссии (`Reward`);
+- `effects` — сам список эффектов;
+- `zero_hero_majesty_after_battle`, `restore_hero_hp_to_pre_battle_after_battle` — настройки боя
+  из поля `battle` (срабатывают после ПОБЕДЫ в нём), а не действие в момент исхода.
 
 ## Миграция сцен (выполнена)
+
+**Вторая волна** — `Tools/migrations/migrate_outcome_fields_to_effects.py`: 51 файл, 81 эффект.
+Новые эффекты вставлены в НАЧАЛО `effects` в том порядке, в каком старый код применял поля
+(поля шли раньше `effects`), так что порядок применения не изменился. Проверка: для каждого из 757
+исходов всех сцен — применение на настоящем сохранении владельца (два стартовых значения счётчика
+отдыха) старым кодом на старых данных и новым на мигрированных: состояние кампании, миссии и боя,
+строки итога — 0 расхождений из 1514 прогонов.
+
+**Первая волна:**
 
 Скрипт переписал 107 файлов `Scenes/**/*.tres` (230 использований legacy-полей → 207 эффектов).
 Правила: `hero_heal_percent` → `HeroHpDeltaEffect(immediate, heal_item_bonus)`; `hero_hp_*` →

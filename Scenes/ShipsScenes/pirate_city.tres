@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_majesty_delta_effect.gd" id="mig_fx_maj"]
+[ext_resource type="Script" path="res://Missions/Effects/thoughts_delta_effect.gd" id="fx2_thoughts_delta_effect"]
 
 [sub_resource type="Resource" id="check_luck"]
 script = ExtResource("stat_check_script")
@@ -86,6 +87,11 @@ script = ExtResource("stat_check_script")
 stat = 3
 metadata/_custom_type_script = ExtResource("stat_check_script")
 
+[sub_resource type="Resource" id="fx2_out_talk_success_1"]
+script = ExtResource("fx2_thoughts_delta_effect")
+amount = 300
+metadata/_custom_type_script = ExtResource("fx2_thoughts_delta_effect")
+
 [sub_resource type="Resource" id="out_talk_success"]
 script = ExtResource("outcome_script")
 result_text = "Самое интересное в любом месте — это люди. Вы решаете походить по улицам и заведениям, пообщаться с местными.
@@ -93,7 +99,7 @@ result_text = "Самое интересное в любом месте — эт
 И вы отлично проводите время. Лавочники с удовольствием делятся историями. Каждая побрякушка на прилавке сопровождается историями. Вы находите местную школу, здание совета. Вам попадаются приветливые жители, и вы многое узнаёте об этой маленькой общине. Ваши тела постепенно украшаются разными безделушками — подарками от тех, кто хотел показать своё доброе отношение. Под вечер вы забрели отдохнуть в небольшой парк. Смеркается, и на ваших глазах собираются люди, пожилые пираты и пиратки. Приносят музыкальные инструменты, и начинаются пляски. Причём пираты танцуют не абы как — настоящие сложные па. Вскоре вас замечают и тоже втягивают в танцы.
 
 Когда на следующий день вы покидаете это место, в сердце у вас живёт тоска и ностальгия."
-thoughts_delta = 300
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_talk_success_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="mig_out_talk_fail_1"]
@@ -102,6 +108,11 @@ percent_delta = -3
 immediate = true
 metadata/_custom_type_script = ExtResource("mig_fx_hp")
 
+[sub_resource type="Resource" id="fx2_out_talk_fail_1"]
+script = ExtResource("fx2_thoughts_delta_effect")
+amount = -200
+metadata/_custom_type_script = ExtResource("fx2_thoughts_delta_effect")
+
 [sub_resource type="Resource" id="out_talk_fail"]
 script = ExtResource("outcome_script")
 result_text = "Самое интересное в любом месте — это люди. Вы решаете походить по улицам и заведениям, пообщаться с местными.
@@ -109,8 +120,7 @@ result_text = "Самое интересное в любом месте — эт
 И вы отвратительно проводите время. Вам попадаются пьяные орущие матросы, шарлатаны и просто грубияны. Вам плюют на обувь, толкают. Еда в заведениях отвратительная, а на выходе вы замечаете, что вас успели обворовать, после чего начинается драка с толпой пьяной матросни.
 
 Возвращаясь на корабль, вы обещаете себе больше ни шагу не ступать на землю пиратских городов."
-thoughts_delta = -200
-effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_out_talk_fail_1")])
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_talk_fail_1"), SubResource("mig_out_talk_fail_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_talk"]

@@ -79,6 +79,33 @@ func check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 
 ## Разбирает один effect (из AbilityResource.effect_types) и применяет его к target.
 ## Возвращает строку для боевого лога (или "" если эффект не сработал/не найден).
+## Иммунитет к дебаффам ОТ ПРОТИВНИКА. "" — дебафф проходит; иначе дебафф отменён, а
+## строка — запись в журнал. Сфинкс и Чёрная маска Чернобога просто не получают дебафф;
+## под стойкой Дану «В гармонии с природой» каждый отменённый дебафф лечит цель на 10%
+## максимального здоровья. Единая точка для всех путей наложения дебаффа: эффекты
+## способностей (apply_effect_to_target), apply_buff_to_unit и add_debuff() — раньше
+## пассивки, марки, ауры и особые механики клали дебафф в active_effects напрямую, мимо
+## иммунитета, и стойка Дану их не останавливала.
+func debuff_blocked(target: Combatant) -> String:
+	return target.block_incoming_debuff()
+
+
+## Наложить дебафф от противника: effect — запись active_effects ({"stat", "value",
+## "duration", "effect_id", "source_id"}): характеристика со значением < 0 или
+## периодический урон ("periodic_damage", значение — урон за ход). Меняет характеристику
+## и добавляет запись, если цель не защищена (debuff_blocked); иначе пишет в журнал, почему
+## дебафф отменён. true — дебафф лёг.
+func add_debuff(target: Combatant, effect: Dictionary) -> bool:
+	var blocked := debuff_blocked(target)
+	if blocked != "":
+		_scene.events.add_log("  " + blocked)
+		return false
+	if str(effect["stat"]) != "periodic_damage":
+		target.apply_stat_change(str(effect["stat"]), int(effect["value"]))
+	target.active_effects.append(effect)
+	return true
+
+
 func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: String, ability: AbilityResource, is_crit: bool = false) -> String:
 	var val = ability.effect_values.get(effect, 0)
 	var duration = ability.effect_durations.get(effect, 1)
@@ -90,19 +117,11 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 	elif effect.contains("buff"):
 		duration = _scene._abilities.compute_effect_duration(attacker, target, duration, false)
 
-	# Сфинкс / Чёрная маска Чернобога: иммунитет ко всем дебаффам
-	if target.special_effect_type == "sphinx_debuff_immune" or target.has_item_effect("chernobog_debuff_immune"):
-		if effect.contains("debuff") or effect == "stun" or effect == "periodic_damage" or effect == "dispel_buffs":
-			return Tr.t("%s: иммунен к дебаффам.") % target.unit_name
-
-	# Дану: «В гармонии с природой» — союзники иммунны к дебаффам (эффект отменяется, лёгкое исцеление)
-	if effect.contains("debuff") or effect == "stun" or effect == "periodic_damage" or effect == "dispel_buffs":
-		for _dh_e in target.active_effects:
-			if Combatant._effect_get(_dh_e, "effect_id", "") == "duna_harmony_immune":
-				var _dh_heal = int(target.max_hp * 0.10)
-				if _dh_heal > 0:
-					target.apply_stat_change("hp", _dh_heal)
-				return Tr.t("%s защищён природой — дебафф отменён, восстановлено %d HP (10%%).") % [target.unit_name, _dh_heal]
+	# Иммунитет к дебаффам (Сфинкс, Чёрная маска Чернобога, стойка Дану) — см. debuff_blocked().
+	if effect.contains("debuff") or effect in ["stun", "periodic_damage", "dispel_buffs", "medusa_curse_initiative"]:
+		var blocked := debuff_blocked(target)
+		if blocked != "":
+			return blocked
 
 	if effect.ends_with("push_forward"):
 		var mover = attacker if effect.begins_with("self_") else target
@@ -497,16 +516,13 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 			if _ds_u != null and _ds_u.current_hp > 0 and _ds_u != target and _ds_u.special_effect_type == "dwarf_smith_ally_buff":
 				_ds_u.apply_stat_change("armor", 5)
 				_ds_u.active_effects.append({"stat": "armor", "value": 5, "duration": 2, "effect_id": "dwarf_smith_ally_buff", "source_id": &"passive.dwarf_smith_allies"})
-	# Дану: «В гармонии с природой» — союзники иммунны к дебаффам
+	# Иммунитет к дебаффам (Сфинкс, Чёрная маска Чернобога, стойка Дану)
 	if not is_buff and value < 0:
-		for eff in target.active_effects:
-			if eff.get("effect_id", "") == "duna_harmony_immune":
-				var _dh_heal = int(target.max_hp * 0.10)
-				if _dh_heal > 0:
-					target.apply_stat_change("hp", _dh_heal)
-				if log_arr != null:
-					log_arr.append(Tr.t("%s защищён природой — дебафф отменён, восстановлено %d HP (10%%).") % [target.unit_name, _dh_heal])
-				return
+		var blocked := debuff_blocked(target)
+		if blocked != "":
+			if log_arr != null:
+				log_arr.append(blocked)
+			return
 	# Чернобог: «Надежды нет» / Дьявол: «Оставь надежду» — противники не могут получать баффы
 	if is_buff:
 		if block_buff_for_hopeless_stance(target):

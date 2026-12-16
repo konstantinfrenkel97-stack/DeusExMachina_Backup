@@ -12,6 +12,10 @@
 [ext_resource type="Resource" path="res://Enemies/Sea/Ships/Filibuster/filibuster.tres" id="r_fil"]
 [ext_resource type="Resource" path="res://Enemies/Sea/Ships/Sailor/sailor.tres" id="r_sailor"]
 [ext_resource type="Resource" path="res://Enemies/Sea/Ships/Sailor_with_barrel/sailor_with_barrel.tres" id="r_barrel"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/thoughts_delta_effect.gd" id="fx2_thoughts_delta_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_enemy_effect.gd" id="fx2_nemesis_enemy_effect"]
 
 [sub_resource type="Resource" id="buff_1"]
 script = ExtResource("s_buff")
@@ -19,6 +23,13 @@ stat = 2
 value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
+
+[sub_resource type="Resource" id="fx2_outcome_2_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "ships"
+all_heroes = true
+buffs = Array[ExtResource("s_buff")]([SubResource("buff_1")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
 
 [sub_resource type="Resource" id="outcome_2"]
 script = ExtResource("s_outcome")
@@ -31,9 +42,7 @@ result_text = "Пираты довольно болтливы, особенно 
 Сам корабль \"Месть королевы Анны\" уже давно не видели в открытых водах. Вам есть над чем задуматься, ведь перед вами противник, с которым рано или поздно придется столкнуться.
 
 Вам известен ваш Немезис."
-nemesis_buff_all_heroes = true
-nemesis_buff_stat = SubResource("buff_1")
-nemesis_buff_location_id = "ships"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_2_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_3"]
@@ -62,6 +71,17 @@ formation = SubResource("formation_5")
 location_id = "ships"
 metadata/_custom_type_script = ExtResource("s_battle")
 
+[sub_resource type="Resource" id="fx2_outcome_7_1"]
+script = ExtResource("fx2_thoughts_delta_effect")
+amount = 600
+metadata/_custom_type_script = ExtResource("fx2_thoughts_delta_effect")
+
+[sub_resource type="Resource" id="fx2_outcome_7_2"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "ships"
+others_hp_percent = 5
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
+
 [sub_resource type="Resource" id="outcome_7"]
 script = ExtResource("s_outcome")
 result_text = "Черная Борода кажется опасным противником, и любая возможность его ослабить стоит того, чтобы попытаться.
@@ -77,11 +97,14 @@ result_text = "Черная Борода кажется опасным прот�
 В ответ на их палубу летят абордажные крючья.
 
 Вам известен ваш Немезис."
-thoughts_delta = 600
 battle = SubResource("battle_6")
-nemesis_others_hp_percent = 5
-nemesis_buff_location_id = "ships"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_7_1"), SubResource("fx2_outcome_7_2")])
 metadata/_custom_type_script = ExtResource("s_outcome")
+
+[sub_resource type="Resource" id="fx2_outcome_8_1"]
+script = ExtResource("fx2_thoughts_delta_effect")
+amount = -400
+metadata/_custom_type_script = ExtResource("fx2_thoughts_delta_effect")
 
 [sub_resource type="Resource" id="outcome_8"]
 script = ExtResource("s_outcome")
@@ -100,7 +123,7 @@ result_text = "Вы начинаете подбивать пиратов на н
 Вы не сомневаетесь, что в один момент придется с ним сразиться. И вы сделаете все, чтобы следующий раз закончился по-другому.
 
 Вам известен ваш Немезис."
-thoughts_delta = -400
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_8_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_9"]
@@ -117,6 +140,12 @@ stat = 5
 stat_label = "Удача"
 metadata/_custom_type_script = ExtResource("s_check")
 
+[sub_resource type="Resource" id="fx2_outcome_11_1"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "ships"
+voodoo_curse_random = true
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
+
 [sub_resource type="Resource" id="outcome_11"]
 script = ExtResource("s_outcome")
 result_text = "\"Хм, команда старого Титча, да?\"
@@ -130,9 +159,14 @@ result_text = "\"Хм, команда старого Титча, да?\"
 Он заливается смехом и идет мимо вас танцующей походкой. Вы первые наносите удар Черной Бороде. И вы уверены, этот удар далеко не последний.
 
 Вам известен ваш Немезис."
-nemesis_voodoo_curse_random = true
-nemesis_buff_location_id = "ships"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_11_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
+
+[sub_resource type="Resource" id="fx2_outcome_12_1"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "ships"
+voodoo_curse_random = true
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
 
 [sub_resource type="Resource" id="outcome_12"]
 script = ExtResource("s_outcome")
@@ -147,8 +181,7 @@ result_text = "\"Хм, команда старого Титча, да?\"
 Он заливается смехом и идет мимо вас танцующей походкой. Вы первые наносите удар Черной Бороде. И вы уверены, этот удар далеко не последний.
 
 Вам известен ваш Немезис."
-nemesis_voodoo_curse_random = true
-nemesis_buff_location_id = "ships"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_12_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_13"]

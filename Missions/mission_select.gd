@@ -2,22 +2,51 @@ extends Control
 
 @export var mission_path: String = ""
 
-const SLOT_SIZE := Vector2(200, 200)
-const CARD_SIZE := Vector2(200, 200)
-const GRID_COLUMNS := 5
-const GRID_ROWS := 3
-const GRID_CELL_COUNT := GRID_COLUMNS * GRID_ROWS
 const DEFAULT_RETURN_SCENE_PATH := "res://main_menu.tscn"
-const PANEL_PADDING := 8.0
-const HEADER_HEIGHT := 64.0
-const REQUIRED_HEIGHT := 28.0
-const BUTTON_SIZE := Vector2(132, 32)
-const SLOT_GAP := 8.0
+# Размеры — в единицах холста 1280×720 (как у остальных окон игры).
+const SLOT_SIZE := Vector2(172, 176)
+const SLOT_FACE_SIZE := 92.0
+const SLOT_GAP := 14.0
+const CARD_SIZE := Vector2(106, 112)
+const CARD_FACE_SIZE := 64.0
+const GRID_COLUMNS := 7
 const GRID_GAP := 8.0
-const SLOTS_TOP := 98.0
-const GRID_TOP_GAP := 34.0
-# Позиция (hero_index, 0-3) → иконка роли, показывается картинкой над
-# соответствующим квадратом слота (см. _build_prep_panel()/_layout_prep_panel()).
+const INSPECTOR_WIDTH := 372.0
+const INSPECTOR_FACE_SIZE := 92.0
+const ABILITY_ICON_SIZE := 54.0
+const START_BUTTON_SIZE := Vector2(0, 62)
+const HELP_BUTTON_DIAMETER := 46.0
+const FORGETTING_SEGMENTS := 5
+const FORGETTING_DANGER_LEVEL := 4.0
+const HP_COLOR := Color(0.81, 0.24, 0.2, 1.0)
+const BAR_BG_COLOR := Color(0.05, 0.05, 0.08, 0.92)
+const FORGETTING_COLOR := Color(0.67, 0.51, 0.9, 1.0)
+const FORGETTING_DANGER_COLOR := Color(0.9, 0.31, 0.27, 1.0)
+const MUTED_COLOR := UiStyle.MUTED
+const GOOD_FIT_COLOR := Color(0.47, 0.82, 0.58, 1.0)
+const REASON_COLOR := Color(0.92, 0.4, 0.34, 1.0)
+const BACKGROUND_DIM := Color(0.03, 0.04, 0.09, 0.78)
+# Богини — для «обязательна» вместо «обязателен».
+const FEMALE_GOD_PATHS := ["res://Gods/Danu/Danu.tres", "res://Gods/Morgan/Morgan.tres"]
+# id локации → фон боя этой локации (тот же набор, что в Battle/battle_hud.gd).
+const LOCATION_BACKGROUNDS := {
+	"helheim": "res://Background/Helheim.png",
+	"hell": "res://Background/Hell.png",
+	"tunnels": "res://Background/Tunnels.png",
+	"clouds": "res://Background/Clouds.png",
+	"stars": "res://Background/Stars.png",
+	"mountains": "res://Background/Peaks.png",
+	"arena": "res://Background/Arena.png",
+	"castle": "res://Background/Castle.png",
+	"desert": "res://Background/Desert.png",
+	"depths": "res://Background/Deep.png",
+	"island": "res://Background/Islands.png",
+	"ships": "res://Background/Ships.png",
+	"jungle": "res://Background/Jungle.png",
+	"garden": "res://Background/Garden.png",
+	"swamp": "res://Background/Marsh.png",
+}
+# Позиция (hero_index, 0-3) → значок позиции в углу слота и на карточках богов.
 # Pos1 (hero_index 0) — ближняя линия, Pos4 (hero_index 3) — дальняя.
 const SLOT_ROLE_ICON_PATHS := [
 	"res://Icons/Formation/shield.png",
@@ -25,8 +54,7 @@ const SLOT_ROLE_ICON_PATHS := [
 	"res://Icons/Formation/staff.png",
 	"res://Icons/Formation/bow.png",
 ]
-const SLOT_ROLE_ICON_SIZE := 66.0
-const SLOT_ROLE_ICON_GAP := 8.0
+const SLOT_ROLE_ICON_SIZE := 26.0
 
 @onready var title_label: Label = $Title
 @onready var grid: GridContainer = $Scroll/Grid
@@ -59,6 +87,11 @@ var _slot_role_icons: Array[TextureRect] = [null, null, null, null]
 var help: CampaignHelp = null
 var _help_button: Button = null
 var _required_portrait: TextureRect = null
+var _required_banner: PanelContainer = null
+var _inspector: PanelContainer = null
+var _inspector_path: String = ""
+var _hover_god_path: String = ""
+var _start_reason: Label = null
 
 func _ready() -> void:
 	help = CampaignHelp.new(self)
@@ -68,9 +101,10 @@ func _ready() -> void:
 	# визуально поверх/внутри панели (см. _layout_prep_panel), но не является её
 	# ребёнком, поэтому по умолчанию проигрывает панели порядок хит-теста.
 	back_button.z_index = 10
-	title_label.add_theme_font_size_override("font_size", 18)
-	title_label.offset_top = 8
-	title_label.offset_bottom = 42
+	UiStyle.apply_title(title_label, 38)
+	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_label.offset_top = 6
+	title_label.offset_bottom = 56
 	_reset_back_button_position()
 	$Scroll.offset_top = 48
 	$Scroll.offset_bottom = -20
@@ -234,75 +268,66 @@ func _open_mission_prep(scene) -> void:
 	_selected_heroes = ["", "", "", ""]
 	_selected_slot_index = -1
 	_selected_god_path = ""
+	_hover_god_path = ""
 	_clear_drag()
 	if _prep_panel != null:
 		_prep_panel.queue_free()
 	_build_prep_panel(scene)
 	_update_prep_ui()
 
-func _build_prep_panel(scene) -> void:
+## Экран подготовки отряда.
+##
+## Раскладка (в единицах холста 1280×720, как остальные окна игры — без деления на масштаб
+## окна, поэтому на 1080p текст не мельчает):
+##   слева  — «Отряд»: 4 позиции (слева тыл, справа передний край — как на поле боя), под
+##            ними строка обязательного бога, ниже «Боги» — все доступные боги сеткой;
+##   справа — карточка бога под курсором (роль, где лучше стоять, характеристики,
+##            забвение, способности) и большая кнопка «В путь» с причиной, если идти нельзя.
+## Фон — сама локация миссии, сильно притушенная.
+func _build_prep_panel(_scene) -> void:
 	_prep_panel = PanelContainer.new()
 	_prep_panel.name = "MissionPrep"
 	_prep_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_prep_panel.offset_left = 12
-	_prep_panel.offset_top = 36
-	_prep_panel.offset_right = -12
-	_prep_panel.offset_bottom = -8
 	_prep_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_apply_panel_style(_prep_panel)
+	_prep_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	add_child(_prep_panel)
-	# z_index не влияет на то, кому достаётся клик, — только порядок в дереве: без этого
-	# панель (MOUSE_FILTER_STOP) забирала нажатие «Назад», и кнопка ничего не делала.
+	# Заголовок и «Назад» — соседи панели; поднимаем их над ней, иначе непрозрачный фон
+	# локации закроет заголовок, а панель (MOUSE_FILTER_STOP) заберёт клики по «Назад».
+	move_child(title_label, -1)
 	move_child(back_button, -1)
 
 	_prep_root = Control.new()
 	_prep_root.name = "PrepRoot"
 	_prep_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_prep_root.offset_left = 0
-	_prep_root.offset_top = 0
-	_prep_root.offset_right = 0
-	_prep_root.offset_bottom = 0
 	_prep_panel.add_child(_prep_root)
+	_add_location_background(_prep_root)
 
-	_prep_text = Label.new()
-	_prep_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_prep_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_prep_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_prep_text.add_theme_font_size_override("font_size", _canvas_font_size(14))
-	# Текст сцены уже показывается на экране первого выбора (mission_scene.tscn),
-	# здесь, на экране выбора богов, он пока не дублируется.
-	_prep_root.add_child(_prep_text)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 40)
+	margin.add_theme_constant_override("margin_right", 28)
+	margin.add_theme_constant_override("margin_top", 64)
+	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prep_root.add_child(margin)
 
-	_required_label = Label.new()
-	_required_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_required_label.add_theme_font_size_override("font_size", _canvas_font_size(22))
-	_required_label.add_theme_color_override("font_color", CampaignTheme.ACCENT)
-	_required_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_prep_root.add_child(_required_label)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 24)
+	columns.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(columns)
 
-	_required_portrait = TextureRect.new()
-	_required_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_required_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_required_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_required_portrait.visible = false
-	_prep_root.add_child(_required_portrait)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 8)
+	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	columns.add_child(left)
 
-	# _prep_root пересоздаётся целиком при каждом открытии подготовки (см. _open_mission_prep) —
-	# кнопку помощи тоже создаём заново, а не пытаемся переиспользовать старую ссылку.
-	_help_button = HelpButtonFactory.create(_canvas_value(HelpButtonFactory.DIAMETER_SQUAD))
-	_help_button.pressed.connect(func(): help.show_topics())
-	_prep_root.add_child(_help_button)
-
-	_start_button = Button.new()
-	_start_button.text = Tr.t("Вперед")
-	_start_button.custom_minimum_size = _canvas_size(BUTTON_SIZE)
-	# Размер кнопки в _layout_prep_panel() берётся из back_button.size напрямую
-	# (нескейленные canvas-единицы), а не из _canvas_size(BUTTON_SIZE) — значит и
-	# шрифт должен браться из back_button, а не через _canvas_font_size(), иначе
-	# при window_scale > 1 текст оказывается мельче, чем позволяет размер кнопки.
-	_start_button.add_theme_font_size_override("font_size", back_button.get_theme_font_size("font_size"))
-	_start_button.pressed.connect(_start_selected_mission)
-	_prep_root.add_child(_start_button)
+	left.add_child(_make_section_header(Tr.t("Отряд"), ""))
+	var slots_row := HBoxContainer.new()
+	slots_row.name = "SquadSlots"
+	slots_row.add_theme_constant_override("separation", int(SLOT_GAP))
+	slots_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left.add_child(slots_row)
 
 	# Слева направо на экране = задняя позиция → передняя (та же логика, что и в
 	# battle_setup.gd), т.к. на самом поле боя Pos1 — правая (ближняя к врагам)
@@ -318,167 +343,539 @@ func _build_prep_panel(scene) -> void:
 	_priority_blink_overlays = [null, null, null, null]
 	for visual_index in range(4):
 		var hero_index := 3 - visual_index
-		var slot := _make_square_button(true)
+		var slot := _make_slot_button(hero_index)
 		slot.gui_input.connect(_on_slot_gui_input.bind(hero_index))
-		_prep_root.add_child(slot)
+		slot.mouse_entered.connect(_on_slot_hover.bind(hero_index))
+		slot.mouse_exited.connect(_on_hover_end)
+		slots_row.add_child(slot)
 		_slot_buttons[hero_index] = slot
-		var role_icon := TextureRect.new()
-		role_icon.texture = load(SLOT_ROLE_ICON_PATHS[hero_index])
-		role_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		role_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		role_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_prep_root.add_child(role_icon)
-		_slot_role_icons[hero_index] = role_icon
+
+	left.add_child(_make_required_banner())
+
+	left.add_child(_make_section_header(Tr.t("Боги"), Tr.t("перетащите в отряд или кликните по свободной позиции")))
+	var scroll := ScrollContainer.new()
+	scroll.name = "GodScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left.add_child(scroll)
+	var god_grid := GridContainer.new()
+	god_grid.name = "GodGrid"
+	god_grid.columns = GRID_COLUMNS
+	god_grid.add_theme_constant_override("h_separation", int(GRID_GAP))
+	god_grid.add_theme_constant_override("v_separation", int(GRID_GAP))
+	scroll.add_child(god_grid)
 
 	_god_buttons.clear()
 	_god_button_paths.clear()
 	var available := _get_available_god_paths()
-	for i in range(GRID_CELL_COUNT):
-		var path: String = available[i] if i < available.size() else ""
-		var god_button := _make_square_button(false)
+	for i in range(available.size()):
+		var god_button := _make_god_card(available[i])
 		god_button.gui_input.connect(_on_god_gui_input.bind(i))
-		_prep_root.add_child(god_button)
+		god_button.mouse_entered.connect(_on_god_hover.bind(available[i]))
+		god_button.mouse_exited.connect(_on_hover_end)
+		god_grid.add_child(god_button)
 		_god_buttons.append(god_button)
-		_god_button_paths.append(path)
+		_god_button_paths.append(available[i])
 
+	var right := VBoxContainer.new()
+	right.custom_minimum_size = Vector2(INSPECTOR_WIDTH, 0)
+	right.add_theme_constant_override("separation", 10)
+	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	columns.add_child(right)
+
+	_inspector = PanelContainer.new()
+	_inspector.name = "GodInspector"
+	_inspector.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_inspector.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_inspector.add_theme_stylebox_override("panel", UiStyle.panel(true, 18.0))
+	right.add_child(_inspector)
+
+	_start_button = Button.new()
+	_start_button.name = "StartButton"
+	_start_button.text = Tr.t("В путь")
+	_start_button.custom_minimum_size = START_BUTTON_SIZE
+	_start_button.focus_mode = Control.FOCUS_NONE
+	UiStyle.apply_button(_start_button)
+	UiStyle.apply_title(_start_button, 34)
+	_start_button.pressed.connect(_start_selected_mission)
+	right.add_child(_start_button)
+
+	_start_reason = Label.new()
+	_start_reason.name = "StartReason"
+	_start_reason.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_start_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_start_reason.theme_type_variation = &"Label16"
+	_start_reason.add_theme_color_override("font_color", REASON_COLOR)
+	_start_reason.custom_minimum_size = Vector2(0, 24)
+	right.add_child(_start_reason)
+
+	# _prep_root пересоздаётся целиком при каждом открытии подготовки (см. _open_mission_prep) —
+	# кнопку помощи тоже создаём заново, а не пытаемся переиспользовать старую ссылку.
+	_help_button = HelpButtonFactory.create(HELP_BUTTON_DIAMETER)
+	_help_button.pressed.connect(func(): help.show_topics())
+	_prep_root.add_child(_help_button)
 	call_deferred("_layout_prep_panel")
 
+## Раскладка — контейнерами; вручную ставится только кнопка помощи (правый верхний угол).
 func _layout_prep_panel() -> void:
-	if _prep_panel == null or _prep_root == null:
+	if _prep_panel == null or _prep_root == null or _help_button == null:
 		return
-	var panel_size: Vector2 = _prep_panel.size
-	if panel_size.x <= 0.0 or panel_size.y <= 0.0:
-		return
-	var panel_padding: float = _canvas_value(PANEL_PADDING)
-	var header_height: float = _canvas_value(HEADER_HEIGHT)
-	var required_height: float = _canvas_value(REQUIRED_HEIGHT)
-	# Совпадает по размеру с back_button (а не с константой BUTTON_SIZE), чтобы
-	# «Вперёд» и «Назад» визуально были одной и той же кнопкой по размеру.
-	var button_size: Vector2 = back_button.size
-	var slot_size: Vector2 = _canvas_size(SLOT_SIZE)
-	var card_size: Vector2 = _canvas_size(CARD_SIZE)
-	var slot_gap: float = _canvas_value(SLOT_GAP)
-	var grid_gap: float = _canvas_value(GRID_GAP)
-	var grid_top_gap: float = _canvas_value(GRID_TOP_GAP)
-	var content_width: float = panel_size.x - panel_padding * 2.0
-	var body_width: float = content_width - button_size.x - _canvas_value(12.0)
-	_prep_text.position = Vector2(panel_padding, panel_padding)
-	_prep_text.size = Vector2(max(_canvas_value(180.0), body_width), header_height)
-	_start_button.position = Vector2(panel_size.x - panel_padding - button_size.x, panel_padding)
-	_start_button.size = button_size
-	var required_row_y: float = panel_padding + header_height + _canvas_value(4.0)
-	# Ширина метки — по фактическому тексту ("Нужен: <имя>"), а не фиксированная
-	# константа: имена богов сильно отличаются по длине (ср. "Тор" и "Чернобог"),
-	# фиксированная ширина либо обрезала бы длинные, либо оставляла лишний зазор
-	# перед портретом у коротких.
-	var required_font := _required_label.get_theme_font("font")
-	var required_font_size := _required_label.get_theme_font_size("font_size")
-	var required_text_width: float = required_font.get_string_size(_required_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, required_font_size).x if required_font != null else 0.0
-	var required_label_width: float = min(max(required_text_width, 1.0), content_width)
-	var portrait_size: float = required_height + _canvas_value(10.0)
-	# «Назад» — обычно отдельная плавающая кнопка над рамкой панели подготовки;
-	# пока рамка открыта, переносим её внутрь, к левому краю, на ту же высоту,
-	# что и «Вперёд» справа (panel_padding от верхнего края панели).
-	back_button.position = _prep_panel.position + Vector2(panel_padding, panel_padding)
+	var d: float = _help_button.size.x
+	_help_button.position = Vector2(_prep_root.size.x - d - 14.0, 6.0)
 
-	var slot_row_width: float = slot_size.x * 4.0 + slot_gap * 3.0
-	var cards_row_width: float = card_size.x * float(GRID_COLUMNS) + grid_gap * float(GRID_COLUMNS - 1)
-	var role_icon_size: float = _canvas_value(SLOT_ROLE_ICON_SIZE)
-	var role_icon_gap: float = _canvas_value(SLOT_ROLE_ICON_GAP)
-	var square_block_height: float = role_icon_size + role_icon_gap + slot_size.y + grid_top_gap + card_size.y * float(GRID_ROWS) + grid_gap * float(GRID_ROWS - 1)
-	var text_bottom: float = panel_padding + header_height + portrait_size + _canvas_value(8.0)
-	# Окно меньше расчётного (например, 1280×720 без масштабирования): слоты и карточки
-	# богов уменьшаются, чтобы весь блок поместился в панель, а не уезжал за экран.
-	var fit: float = clampf((panel_size.y - text_bottom - panel_padding) / square_block_height, 0.3, 1.0)
-	if fit < 1.0:
-		slot_size *= fit; card_size *= fit; slot_gap *= fit; grid_gap *= fit; grid_top_gap *= fit
-		role_icon_size *= fit; role_icon_gap *= fit; square_block_height *= fit
-		slot_row_width *= fit; cards_row_width *= fit
-	var icons_y: float = max(text_bottom, panel_size.y - square_block_height - panel_padding)
-	var slots_y: float = icons_y + role_icon_size + role_icon_gap
-	var slot_start_x: float = float(floor((panel_size.x - slot_row_width) * 0.5))
-	# «Нужен: <бог>» с портретом — сразу над слотами отряда, над иконками ролей, по
-	# центру ряда слотов (правка владельца 8 декабря, М1), а не в углу под заголовком.
-	var required_total_width: float = required_label_width + _canvas_value(8.0) + portrait_size
-	var required_x: float = slot_start_x + (slot_row_width - required_total_width) * 0.5
-	var required_y: float = max(required_row_y, icons_y - portrait_size - _canvas_value(4.0))
-	_required_label.position = Vector2(required_x, required_y + (portrait_size - required_height) * 0.5)
-	_required_label.size = Vector2(required_label_width, required_height)
-	if _required_portrait != null:
-		_required_portrait.size = Vector2(portrait_size, portrait_size)
-		_required_portrait.position = Vector2(required_x + required_label_width + _canvas_value(8.0), required_y)
-	if _help_button != null:
-		var help_diameter: float = _help_button.size.x
-		_help_button.position = Vector2(
-			max(panel_padding, slot_start_x - help_diameter - _canvas_value(16.0)),
-			slots_y + (slot_size.y - help_diameter) * 0.5
-		)
-	for hero_index in range(_slot_buttons.size()):
-		var slot: Button = _slot_buttons[hero_index]
-		var visual_index := 3 - hero_index
-		slot.position = Vector2(slot_start_x + visual_index * (slot_size.x + slot_gap), slots_y)
-		slot.custom_minimum_size = slot_size
-		slot.size = slot_size
-		var role_icon: TextureRect = _slot_role_icons[hero_index]
-		if role_icon != null:
-			role_icon.size = Vector2(role_icon_size, role_icon_size)
-			role_icon.position = Vector2(
-				slot.position.x + (slot_size.x - role_icon_size) * 0.5,
-				icons_y
-			)
+func _add_location_background(parent: Control) -> void:
+	var loc_id: String = mission.get_location_id() if mission != null else ""
+	var tex_path: String = str(LOCATION_BACKGROUNDS.get(loc_id, ""))
+	if tex_path != "" and ResourceLoader.exists(tex_path):
+		var bg := TextureRect.new()
+		bg.name = "LocationBackground"
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bg.texture = load(tex_path)
+		parent.add_child(bg)
+	var dim := ColorRect.new()
+	dim.name = "BackgroundDim"
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.color = BACKGROUND_DIM
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(dim)
 
-	var cards_start_x: float = float(floor((panel_size.x - cards_row_width) * 0.5))
-	var cards_start_y: float = slots_y + slot_size.y + grid_top_gap
-	for i in range(_god_buttons.size()):
-		var card: Button = _god_buttons[i]
-		var col: int = i % GRID_COLUMNS
-		var row: int = int(i / GRID_COLUMNS)
-		card.position = Vector2(cards_start_x + col * (card_size.x + grid_gap), cards_start_y + row * (card_size.y + grid_gap))
-		card.custom_minimum_size = card_size
-		card.size = card_size
+func _make_section_header(caption: String, hint: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var title := Label.new()
+	title.text = caption
+	title.theme_type_variation = &"HeadingLabel"
+	row.add_child(title)
+	if hint != "":
+		var hint_lbl := Label.new()
+		hint_lbl.text = hint
+		hint_lbl.theme_type_variation = &"Label14"
+		hint_lbl.add_theme_color_override("font_color", MUTED_COLOR)
+		hint_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(hint_lbl)
+	return row
 
-func _make_square_button(is_slot: bool) -> Button:
+## Строка «<бог> обязателен в этой миссии» под позициями отряда (видна, только если
+## миссия требует конкретного бога).
+func _make_required_banner() -> Control:
+	_required_banner = PanelContainer.new()
+	_required_banner.name = "RequiredBanner"
+	_required_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_required_banner.add_theme_stylebox_override("panel", UiStyle.panel(false, 10.0))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 10)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_required_banner.add_child(hb)
+	_required_portrait = TextureRect.new()
+	_required_portrait.custom_minimum_size = Vector2(32, 32)
+	_required_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_required_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_required_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_child(_required_portrait)
+	_required_label = Label.new()
+	_required_label.theme_type_variation = &"Label18"
+	_required_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_required_label.add_theme_color_override("font_color", _ACCENT)
+	_required_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_child(_required_label)
+	return _required_banner
+
+## Позиция отряда: значок позиции в углу, портрет, имя, «своя позиция», здоровье и
+## шкала забвения. Пустая позиция, куда подходит обязательный бог, показывает его тень.
+func _make_slot_button(hero_index: int) -> Button:
 	var button := Button.new()
-	var button_size: Vector2 = _canvas_size(SLOT_SIZE if is_slot else CARD_SIZE)
-	button.custom_minimum_size = button_size
-	button.size = button_size
+	button.name = "Slot%d" % (hero_index + 1)
+	button.custom_minimum_size = SLOT_SIZE
 	button.focus_mode = Control.FOCUS_NONE
 	button.clip_contents = true
-	button.toggle_mode = is_slot
+	button.toggle_mode = true
 	button.text = ""
 	_apply_square_style(button)
 
-	var icon := TextureRect.new()
-	icon.name = "Icon"
-	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-	icon.offset_left = _canvas_value(10.0)
-	icon.offset_top = _canvas_value(10.0)
-	icon.offset_right = -_canvas_value(10.0)
-	icon.offset_bottom = -_canvas_value(34.0)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(icon)
+	var role_icon := TextureRect.new()
+	role_icon.name = "RoleIcon"
+	# expand_mode — до size: иначе размер упрётся в исходный размер картинки.
+	role_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	role_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	role_icon.texture = load(SLOT_ROLE_ICON_PATHS[hero_index])
+	role_icon.position = Vector2(8, 8)
+	role_icon.size = Vector2(SLOT_ROLE_ICON_SIZE, SLOT_ROLE_ICON_SIZE)
+	role_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(role_icon)
+	_slot_role_icons[hero_index] = role_icon
 
-	var label := Label.new()
-	label.name = "Name"
-	label.anchor_left = 0.0
-	label.anchor_top = 1.0
-	label.anchor_right = 1.0
-	label.anchor_bottom = 1.0
-	label.offset_left = _canvas_value(8.0)
-	label.offset_top = -_canvas_value(30.0)
-	label.offset_right = -_canvas_value(8.0)
-	label.offset_bottom = -_canvas_value(6.0)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	label.add_theme_font_size_override("font_size", _canvas_font_size(12))
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(label)
+	var face := TextureRect.new()
+	face.name = "Icon"
+	face.position = Vector2((SLOT_SIZE.x - SLOT_FACE_SIZE) * 0.5, 8)
+	face.size = Vector2(SLOT_FACE_SIZE, SLOT_FACE_SIZE)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(face)
 
+	var name_lbl := _make_label("Name", &"Label18", Vector2(10, 102), Vector2(SLOT_SIZE.x - 20, 24))
+	UiStyle.apply_name_font(name_lbl, 18)
+	name_lbl.set_meta("max_font", 18)
+	button.add_child(name_lbl)
+	var fit := _make_label("Fit", &"Label16", Vector2(10, 124), Vector2(SLOT_SIZE.x - 20, 22))
+	button.add_child(fit)
+	var hp := _make_flat_bar(HP_COLOR, Vector2(10, 151), Vector2(SLOT_SIZE.x - 20, 7))
+	hp.name = "HpBar"
+	button.add_child(hp)
+	var fg := _make_forgetting_bar(Vector2(10, 163), Vector2(SLOT_SIZE.x - 20, 6), 3)
+	button.add_child(fg)
+
+	# Пустая позиция: подсказка «Сюда — <обязательный бог>».
+	var hint := _make_label("Hint", &"Label16", Vector2(6, 118), Vector2(SLOT_SIZE.x - 12, 24))
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_color_override("font_color", Color(1.0, 0.9, 0.62))
+	button.add_child(hint)
+	var sub := _make_label("SubHint", &"Label14", Vector2(6, 142), Vector2(SLOT_SIZE.x - 12, 22))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_color_override("font_color", MUTED_COLOR)
+	button.add_child(sub)
 	return button
+
+## Карточка бога в сетке: портрет, значки любимых позиций, имя, здоровье, забвение;
+## пометки «в отряде» и «нужен» (обязательный и ещё не в отряде).
+func _make_god_card(path: String) -> Button:
+	var button := Button.new()
+	button.name = "God_" + path.get_file().get_basename()
+	button.custom_minimum_size = CARD_SIZE
+	button.focus_mode = Control.FOCUS_NONE
+	button.clip_contents = true
+	button.text = ""
+	_apply_square_style(button)
+
+	var face := TextureRect.new()
+	face.name = "Icon"
+	face.position = Vector2((CARD_SIZE.x - CARD_FACE_SIZE) * 0.5, 6)
+	face.size = Vector2(CARD_FACE_SIZE, CARD_FACE_SIZE)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(face)
+
+	var res := CampaignState.gods.load_character_resource(path)
+	if res != null and not res.priority_positions.is_empty():
+		var chips := HBoxContainer.new()
+		chips.name = "Positions"
+		chips.add_theme_constant_override("separation", 1)
+		chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var positions: Array[int] = res.priority_positions.duplicate()
+		positions.sort()
+		positions.reverse()
+		for pos in positions:
+			var idx := int(pos) - 1
+			if idx < 0 or idx >= SLOT_ROLE_ICON_PATHS.size():
+				continue
+			var chip := TextureRect.new()
+			chip.texture = load(SLOT_ROLE_ICON_PATHS[idx])
+			chip.custom_minimum_size = Vector2(15, 15)
+			chip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			chip.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			chips.add_child(chip)
+		var chip_bg := PanelContainer.new()
+		chip_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip_bg.add_theme_stylebox_override("panel", _make_box_style(Color(0.04, 0.05, 0.1, 0.85), Color(0, 0, 0, 0), 0, 3, 2))
+		chip_bg.add_child(chips)
+		chip_bg.position = Vector2(CARD_SIZE.x - 6 - 17 * positions.size() - 4, 4)
+		button.add_child(chip_bg)
+
+	var name_lbl := _make_label("Name", &"Label15", Vector2(4, 72), Vector2(CARD_SIZE.x - 8, 20))
+	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UiStyle.apply_name_font(name_lbl, 16)
+	name_lbl.set_meta("max_font", 16)
+	button.add_child(name_lbl)
+	var hp := _make_flat_bar(HP_COLOR, Vector2(9, 95), Vector2(CARD_SIZE.x - 18, 5))
+	hp.name = "HpBar"
+	button.add_child(hp)
+	button.add_child(_make_forgetting_bar(Vector2(9, 103), Vector2(CARD_SIZE.x - 18, 4), 2))
+
+	var tag := _make_label("Tag", &"Label16", Vector2(4, 4), Vector2(64, 22))
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.visible = false
+	button.add_child(tag)
+	var in_squad := _make_label("InSquad", &"Label14", Vector2(14, 28), Vector2(CARD_SIZE.x - 28, 22))
+	in_squad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	in_squad.text = Tr.t("в отряде")
+	in_squad.add_theme_color_override("font_color", _ACCENT)
+	var squad_bg := StyleBoxFlat.new()
+	squad_bg.bg_color = Color(0.04, 0.05, 0.1, 0.92)
+	in_squad.add_theme_stylebox_override("normal", squad_bg)
+	in_squad.visible = false
+	button.add_child(in_squad)
+	return button
+
+func _make_label(node_name: String, variation: StringName, pos: Vector2, label_size: Vector2) -> Label:
+	var lbl := Label.new()
+	lbl.name = node_name
+	lbl.theme_type_variation = variation
+	lbl.position = pos
+	lbl.size = label_size
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.clip_text = true
+	lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return lbl
+
+## Плоская полоска: тёмная подложка и сплошная заливка, без рамок и скруглений.
+func _make_flat_bar(fill_color: Color, pos: Vector2, bar_size: Vector2) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.min_value = 0.0
+	bar.max_value = 1.0
+	bar.step = 0.0
+	bar.position = pos
+	bar.size = bar_size
+	bar.custom_minimum_size = bar_size if pos != Vector2.ZERO else Vector2(0, bar_size.y)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = BAR_BG_COLOR
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	bar.add_theme_stylebox_override("background", bg)
+	bar.add_theme_stylebox_override("fill", fill)
+	return bar
+
+## Шкала забвения из 5 делений (как в Колодце памяти).
+func _make_forgetting_bar(pos: Vector2, bar_size: Vector2, gap: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = "Forgetting"
+	row.position = pos
+	row.size = bar_size
+	row.custom_minimum_size = Vector2(0, bar_size.y) if pos == Vector2.ZERO else bar_size
+	row.add_theme_constant_override("separation", gap)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in FORGETTING_SEGMENTS:
+		var seg := _make_flat_bar(FORGETTING_COLOR, Vector2.ZERO, Vector2(0, bar_size.y))
+		seg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(seg)
+	return row
+
+func _set_forgetting_bar(row: Node, level: float) -> void:
+	if row == null:
+		return
+	var color := FORGETTING_DANGER_COLOR if level >= FORGETTING_DANGER_LEVEL else FORGETTING_COLOR
+	for i in row.get_child_count():
+		var seg := row.get_child(i) as ProgressBar
+		seg.value = clampf(level - float(i), 0.0, 1.0)
+		(seg.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = color
+
+func _set_hp_bar(bar: ProgressBar, path: String) -> void:
+	var max_hp := maxi(1, CampaignState.gods.get_god_max_hp(path))
+	bar.value = float(CampaignState.gods.get_god_current_hp(path)) / float(max_hp)
+
+func _make_box_style(bg: Color, border: Color, border_width: int, radius: int, padding: int) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_color = border
+	style.set_border_width_all(border_width)
+	style.set_corner_radius_all(radius)
+	style.content_margin_left = padding
+	style.content_margin_right = padding
+	style.content_margin_top = padding * 0.75
+	style.content_margin_bottom = padding * 0.75
+	return style
+
+# --- карточка бога справа ---
+
+func _on_god_hover(path: String) -> void:
+	_hover_god_path = path
+	_refresh_inspector()
+
+func _on_slot_hover(hero_index: int) -> void:
+	var path: String = _selected_heroes[hero_index]
+	if path != "":
+		_hover_god_path = path
+		_refresh_inspector()
+
+func _on_hover_end() -> void:
+	_hover_god_path = ""
+	_refresh_inspector()
+
+## Кого показывать: бог под курсором → выбранный/перетаскиваемый → обязательный →
+## первый в отряде → первый в списке.
+func _inspected_god_path() -> String:
+	for candidate in [_hover_god_path, _drag_path, _selected_god_path]:
+		if str(candidate) != "":
+			return str(candidate)
+	if _required_god_path != "" and _god_button_paths.has(_required_god_path):
+		return _required_god_path
+	for path in _selected_heroes:
+		if path != "":
+			return path
+	return _god_button_paths[0] if not _god_button_paths.is_empty() else ""
+
+func _refresh_inspector() -> void:
+	if _inspector == null or not is_instance_valid(_inspector):
+		return
+	var path := _inspected_god_path()
+	if path == _inspector_path and _inspector.get_child_count() > 0:
+		return
+	_inspector_path = path
+	for child in _inspector.get_children():
+		_inspector.remove_child(child)
+		child.queue_free()
+	var res := CampaignState.gods.load_character_resource(path) if path != "" else null
+	if res == null:
+		return
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_inspector.add_child(vb)
+
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 14)
+	vb.add_child(top)
+	var face := TextureRect.new()
+	face.custom_minimum_size = Vector2(INSPECTOR_FACE_SIZE, INSPECTOR_FACE_SIZE)
+	face.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	face.texture = _load_face_texture(path)
+	top.add_child(face)
+	var head := VBoxContainer.new()
+	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_theme_constant_override("separation", 2)
+	top.add_child(head)
+	var name_lbl := Label.new()
+	name_lbl.name = "InspectorName"
+	name_lbl.text = _get_god_name(path)
+	UiStyle.apply_name_font(name_lbl, 28)
+	UiStyle.fit_font(name_lbl, 28, 14, INSPECTOR_WIDTH - INSPECTOR_FACE_SIZE - 64.0)
+	head.add_child(name_lbl)
+	var role := Label.new()
+	role.text = Localization.text_from(res, "role_description", res.role_description)
+	role.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	role.theme_type_variation = &"Label14"
+	role.add_theme_color_override("font_color", MUTED_COLOR)
+	head.add_child(role)
+
+	if not res.priority_positions.is_empty():
+		var pos_row := HBoxContainer.new()
+		pos_row.add_theme_constant_override("separation", 8)
+		vb.add_child(pos_row)
+		var cap := Label.new()
+		cap.text = Tr.t("Лучше всего встаёт")
+		cap.theme_type_variation = &"Label15"
+		cap.add_theme_color_override("font_color", MUTED_COLOR)
+		pos_row.add_child(cap)
+		var positions: Array[int] = res.priority_positions.duplicate()
+		positions.sort()
+		positions.reverse()
+		for pos in positions:
+			var idx := int(pos) - 1
+			if idx < 0 or idx >= SLOT_ROLE_ICON_PATHS.size():
+				continue
+			var ic := TextureRect.new()
+			ic.texture = load(SLOT_ROLE_ICON_PATHS[idx])
+			ic.custom_minimum_size = Vector2(26, 26)
+			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			pos_row.add_child(ic)
+	vb.add_child(UiStyle.make_divider())
+
+	var stats := GridContainer.new()
+	stats.columns = 2
+	stats.add_theme_constant_override("h_separation", 22)
+	stats.add_theme_constant_override("v_separation", 4)
+	vb.add_child(stats)
+	var hp_text := "%d / %d" % [CampaignState.gods.get_god_current_hp(path), CampaignState.gods.get_god_max_hp(path)]
+	for entry in [
+		["Health", Tr.t("Здоровье"), hp_text],
+		["Attack", Tr.t("Урон"), str(res.damage)],
+		["Armor", Tr.t("Броня"), str(res.armor)],
+		["Initiative", Tr.t("Инициатива"), str(res.initiative)],
+		["Evasion", Tr.t("Уклонение"), str(res.evasion)],
+		["Luck", Tr.t("Крит"), "%d%%" % int(round(res.crit_chance * 100.0))],
+	]:
+		stats.add_child(_make_stat_row(entry[0], entry[1], entry[2]))
+	vb.add_child(UiStyle.make_divider())
+
+	var fg_row := HBoxContainer.new()
+	vb.add_child(fg_row)
+	var fg_cap := Label.new()
+	fg_cap.text = Tr.t("Забвение")
+	fg_cap.theme_type_variation = &"Label15"
+	fg_cap.add_theme_color_override("font_color", MUTED_COLOR)
+	fg_cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fg_row.add_child(fg_cap)
+	var fg_val := Label.new()
+	fg_val.text = Tr.t("%s из %d") % [_format_level(res.forgetting_level), FORGETTING_SEGMENTS]
+	fg_val.theme_type_variation = &"Label15"
+	fg_row.add_child(fg_val)
+	var fg_bar := _make_forgetting_bar(Vector2.ZERO, Vector2(0, 10), 4)
+	vb.add_child(fg_bar)
+	_set_forgetting_bar(fg_bar, res.forgetting_level)
+	var levels := floori(res.forgetting_level)
+	if levels > 0:
+		var penalty := Label.new()
+		penalty.text = Tr.t("Штраф −%d%% ко всем характеристикам") % (levels * 10)
+		penalty.theme_type_variation = &"Label15"
+		penalty.add_theme_color_override("font_color", REASON_COLOR)
+		vb.add_child(penalty)
+
+	var abilities: Array[AbilityResource] = []
+	for ability in res.active_abilities:
+		if ability != null:
+			abilities.append(ability)
+	if res.ultimate_ability != null:
+		abilities.append(res.ultimate_ability)
+	if not abilities.is_empty():
+		var ab_cap := Label.new()
+		ab_cap.text = Tr.t("Способности")
+		ab_cap.theme_type_variation = &"Label15"
+		ab_cap.add_theme_color_override("font_color", MUTED_COLOR)
+		vb.add_child(ab_cap)
+		var ab_row := HBoxContainer.new()
+		ab_row.add_theme_constant_override("separation", 6)
+		vb.add_child(ab_row)
+		for ability in abilities:
+			var ic := TextureRect.new()
+			ic.custom_minimum_size = Vector2(ABILITY_ICON_SIZE, ABILITY_ICON_SIZE)
+			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			if ability.icon_path != "" and ResourceLoader.exists(ability.icon_path):
+				ic.texture = load(ability.icon_path)
+			ab_row.add_child(ic)
+
+func _make_stat_row(icon_name: String, caption: String, value: String) -> Control:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size = Vector2(150, 0)
+	row.add_theme_constant_override("separation", 6)
+	var ic := TextureRect.new()
+	ic.custom_minimum_size = Vector2(20, 20)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var icon_path := "res://Icons/Stats/%s.png" % icon_name
+	if ResourceLoader.exists(icon_path):
+		ic.texture = load(icon_path)
+	row.add_child(ic)
+	var cap := Label.new()
+	cap.text = caption
+	cap.theme_type_variation = &"Label14"
+	cap.add_theme_color_override("font_color", MUTED_COLOR)
+	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(cap)
+	var val := Label.new()
+	val.text = value
+	val.theme_type_variation = &"Label16"
+	row.add_child(val)
+	return row
+
+## 2.5 → «2,5», 2.0 → «2».
+func _format_level(level: float) -> String:
+	if is_equal_approx(level, roundf(level)):
+		return str(int(roundf(level)))
+	return ("%.1f" % level).replace(".", ",")
+
 ## Навy — та же палитра, что в остальном интерфейсе (кампания, подготовка к бою).
 ## Общий источник — Scripts/campaign_theme.gd (тот же campaign_screen.gd и battle_setup.gd).
 const _PANEL_BG := CampaignTheme.PANEL_BG
@@ -490,46 +887,12 @@ const _ACCENT := CampaignTheme.ACCENT
 const _ACCENT_DIM := CampaignTheme.ACCENT_DIM
 
 func _apply_panel_style(panel: PanelContainer) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = _PANEL_BG
-	style.border_color = _ACCENT
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.corner_radius_top_left = 4
-	style.corner_radius_top_right = 4
-	style.corner_radius_bottom_left = 4
-	style.corner_radius_bottom_right = 4
-	panel.add_theme_stylebox_override("panel", style)
-
+	UiStyle.apply_panel(panel, true)
 func _apply_square_style(button: Button) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = _BUTTON_BG
-	normal.border_color = _ACCENT_DIM
-	normal.border_width_left = 2
-	normal.border_width_top = 2
-	normal.border_width_right = 2
-	normal.border_width_bottom = 2
-	normal.corner_radius_top_left = 6
-	normal.corner_radius_top_right = 6
-	normal.corner_radius_bottom_left = 6
-	normal.corner_radius_bottom_right = 6
-	var hover := normal.duplicate()
-	hover.bg_color = _BUTTON_BG_HOVER
-	hover.border_color = _ACCENT
-	var pressed := normal.duplicate()
-	pressed.bg_color = _BUTTON_BG_PRESSED
-	pressed.border_color = _ACCENT
-	var disabled := normal.duplicate()
-	disabled.bg_color = _BUTTON_BG_DISABLED
-	disabled.border_color = _ACCENT_DIM
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", pressed)
-	button.add_theme_stylebox_override("focus", hover)
-	button.add_theme_stylebox_override("disabled", disabled)
-
+	UiStyle.apply_icon_button(button)
+	if button.toggle_mode:
+		# выбранная позиция отряда — подсвеченная рамка, а не «вдавленная»
+		button.add_theme_stylebox_override("pressed", UiStyle.button("hover", 4.0))
 func _on_slot_gui_input(event: InputEvent, slot_index: int) -> void:
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
 		return
@@ -580,15 +943,25 @@ func _begin_drag(god_path: String, source_slot: int) -> void:
 		_drag_preview.queue_free()
 	_drag_preview = TextureRect.new()
 	_drag_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_drag_preview.custom_minimum_size = Vector2(120, 120)
-	_drag_preview.size = Vector2(120, 120)
+	# Того же размера, что портрет, который тащат (позиция отряда или карточка в сетке).
+	var preview_side: float = SLOT_FACE_SIZE if source_slot >= 0 else CARD_FACE_SIZE
+	_drag_preview.custom_minimum_size = Vector2(preview_side, preview_side)
+	_drag_preview.size = Vector2(preview_side, preview_side)
 	_drag_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_drag_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_drag_preview.texture = _load_face_texture(god_path)
-	_drag_preview.modulate.a = 0.75
+	_drag_preview.modulate.a = 0.85
+	_drag_preview.z_index = 300
 	add_child(_drag_preview)
 	_drag_preview.global_position = get_global_mouse_position() - _drag_preview.size * 0.5
 	_start_priority_position_blink(god_path)
+
+## Портрет следует за курсором каждый кадр. По событиям движения мыши этого не сделать:
+## над карточками и позициями движение забирают сами кнопки, и до _unhandled_input оно
+## не доходит — портрет стоял на месте.
+func _process(_delta: float) -> void:
+	if _drag_preview != null and is_instance_valid(_drag_preview):
+		_drag_preview.global_position = get_global_mouse_position() - _drag_preview.size * 0.5
 
 func _drop_drag_at_mouse() -> void:
 	var slot_index := _slot_at_mouse()
@@ -694,6 +1067,8 @@ func _cancel_mission_selection() -> void:
 		_prep_panel.queue_free()
 		_prep_panel = null
 		_prep_root = null
+		_inspector = null
+		_inspector_path = ""
 		_reset_back_button_position()
 	if _show_mission_list:
 		title_label.text = Tr.t("Выбор миссии")
@@ -710,58 +1085,126 @@ func _start_selected_mission() -> void:
 	get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 
 func _can_start_mission() -> bool:
+	return _start_block_reason() == ""
+
+func _update_prep_ui() -> void:
+	for i in range(_slot_buttons.size()):
+		_update_slot_button(i)
+	for i in range(_god_buttons.size()):
+		_update_god_card(_god_buttons[i], _god_button_paths[i])
+	var need_required := _required_god_path != ""
+	if _required_banner != null:
+		_required_banner.visible = need_required
+	if _required_label != null:
+		if need_required:
+			var verb := Tr.t("обязательна") if FEMALE_GOD_PATHS.has(_required_god_path) else Tr.t("обязателен")
+			_required_label.text = Tr.t("%s %s в этой миссии") % [_get_god_name(_required_god_path), verb]
+		else:
+			_required_label.text = ""
+	if _required_portrait != null:
+		_required_portrait.texture = _load_face_texture(_required_god_path) if need_required else null
+		_required_portrait.visible = need_required
+	if _start_button != null:
+		var reason := _start_block_reason()
+		_start_button.disabled = reason != ""
+		if _start_reason != null:
+			_start_reason.text = reason
+	_refresh_inspector()
+
+## Почему нельзя начать миссию ("" — можно). Показывается под кнопкой «В путь».
+func _start_block_reason() -> String:
 	var has_hero := false
 	for path in _selected_heroes:
 		if str(path).strip_edges() != "":
 			has_hero = true
 			break
 	if not has_hero:
-		return false
+		return Tr.t("Поставьте в отряд хотя бы одного бога")
 	if _required_god_path != "" and not _selected_heroes.has(_required_god_path):
-		return false
-	return true
+		return Tr.t("Сначала поставьте в отряд: %s") % _get_god_name(_required_god_path)
+	return ""
 
-func _update_prep_ui() -> void:
-	for i in range(_slot_buttons.size()):
-		_update_slot_button(i)
-	for i in range(_god_buttons.size()):
-		var button: Button = _god_buttons[i]
-		var path: String = _god_button_paths[i]
-		if path == "":
-			button.disabled = true
-			_clear_character_button(button)
-		else:
-			button.disabled = _selected_heroes.has(path)
-			_set_character_button(button, path)
-	if _required_label != null:
-		if _required_god_path != "":
-			_required_label.text = Tr.t("Нужен: %s") % _get_god_name(_required_god_path)
-		else:
-			_required_label.text = ""
-	if _required_portrait != null:
-		if _required_god_path != "":
-			_required_portrait.texture = _load_face_texture(_required_god_path)
-			_required_portrait.visible = true
-		else:
-			_required_portrait.texture = null
-			_required_portrait.visible = false
-	if _start_button != null:
-		_start_button.disabled = not _can_start_mission()
+## Пустую позицию, куда лучше всего встаёт обязательный бог, помечаем его тенью —
+## только первую такую (иначе тень двоилась бы по всем подходящим позициям).
+func _required_hint_slot() -> int:
+	if _required_god_path == "" or _selected_heroes.has(_required_god_path):
+		return -1
+	var res := CampaignState.gods.load_character_resource(_required_god_path)
+	if res != null:
+		for pos in res.priority_positions:
+			var idx := int(pos) - 1
+			if idx >= 0 and idx < _selected_heroes.size() and _selected_heroes[idx] == "":
+				return idx
+	for idx in range(_selected_heroes.size()):
+		if _selected_heroes[idx] == "":
+			return idx
+	return -1
 
 func _update_slot_button(index: int) -> void:
 	var button: Button = _slot_buttons[index]
 	button.button_pressed = index == _selected_slot_index
 	var path: String = _selected_heroes[index]
-	if path == "":
-		_clear_character_button(button)
+	var face := button.get_node("Icon") as TextureRect
+	var hint := button.get_node("Hint") as Label
+	var sub := button.get_node("SubHint") as Label
+	var filled := path != ""
+	for node_name in ["Name", "Fit", "HpBar", "Forgetting"]:
+		(button.get_node(node_name) as CanvasItem).visible = filled
+	if filled:
+		hint.text = ""
+		sub.text = ""
+		face.modulate = Color.WHITE
+		_set_character_button(button, path)
+		var res := CampaignState.gods.load_character_resource(path)
+		var fit := button.get_node("Fit") as Label
+		var good := res != null and res.priority_positions.has(index + 1)
+		fit.text = Tr.t("своя позиция") if good else Tr.t("не его позиция")
+		fit.add_theme_color_override("font_color", GOOD_FIT_COLOR if good else MUTED_COLOR)
+		_set_hp_bar(button.get_node("HpBar") as ProgressBar, path)
+		_set_forgetting_bar(button.get_node("Forgetting"), res.forgetting_level if res != null else 0.0)
 		return
+	var name_lbl := button.get_node("Name") as Label
+	name_lbl.text = ""
+	if index == _required_hint_slot():
+		face.texture = _load_face_texture(_required_god_path)
+		face.modulate = Color(0.55, 0.55, 0.6, 0.35)
+		hint.text = Tr.t("Сюда — %s") % _get_god_name(_required_god_path)
+		sub.text = Tr.t("или любой бог")
+	else:
+		face.texture = null
+		hint.text = ""
+		sub.text = Tr.t("Свободно")
+
+func _update_god_card(button: Button, path: String) -> void:
+	var in_squad := _selected_heroes.has(path)
+	button.disabled = in_squad
 	_set_character_button(button, path)
+	var face := button.get_node("Icon") as TextureRect
+	face.modulate = Color(0.35, 0.35, 0.42, 1.0) if in_squad else Color.WHITE
+	(button.get_node("Name") as Label).add_theme_color_override("font_color", MUTED_COLOR if in_squad else Color(1.0, 0.9, 0.62))
+	(button.get_node("InSquad") as Label).visible = in_squad
+	_set_hp_bar(button.get_node("HpBar") as ProgressBar, path)
+	var res := CampaignState.gods.load_character_resource(path)
+	var fg := res.forgetting_level if res != null else 0.0
+	_set_forgetting_bar(button.get_node("Forgetting"), fg)
+	var tag := button.get_node("Tag") as Label
+	var tag_bg := StyleBoxFlat.new()
+	if path == _required_god_path and not in_squad:
+		tag.text = Tr.t("нужен")
+		tag_bg.bg_color = Color(0.83, 0.72, 0.45, 1.0)
+		tag.add_theme_color_override("font_color", Color(0.08, 0.07, 0.12))
+		tag.visible = true
+	else:
+		tag.visible = false
+	tag.add_theme_stylebox_override("normal", tag_bg)
 
 func _set_character_button(button: Button, path: String) -> void:
 	var icon := button.get_node("Icon") as TextureRect
 	var label := button.get_node("Name") as Label
 	icon.texture = _load_face_texture(path)
 	label.text = _get_god_name(path)
+	# Длинное имя — шрифт меньше, пока не влезет.
+	UiStyle.fit_font(label, int(label.get_meta("max_font", 18)), 10, label.size.x)
 
 func _clear_character_button(button: Button) -> void:
 	var icon := button.get_node("Icon") as TextureRect

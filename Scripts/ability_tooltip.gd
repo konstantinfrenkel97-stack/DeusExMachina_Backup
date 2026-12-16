@@ -3,9 +3,9 @@ extends RefCounted
 ## Единый текст описания способности — и для боя (BattleUnitInfo), и для карточки бога
 ## в кампании (CampaignGodDetail). Формат:
 ##   === Название ===
-##   Описание (авторский текст: что способность делает фактически, со всеми числами)
+##   Наносит 42 урона (100% от атаки). Описание (авторский текст: что способность делает
+##   фактически, со всеми числами)       ← урон — живое значение, золотым, первой фразой
 ##
-##   Урон: 42 (100% от атаки)          ← живое значение, золотым; «Чистый урон», если урон чистый
 ##   Стоимость / Величие / Цель
 ##
 ##   кружки позиций
@@ -55,13 +55,15 @@ static func build(ability: AbilityResource, attack: int, user_is_enemy: bool) ->
 	lines.append("=== %s ===" % ability.get_display_name())
 	var description: String = ability.get_display_description().strip_edges()
 	var has_description := not DataTables.is_placeholder_description(description)
+	# Урон — первой фразой описания (владелец, 15 декабря: урон должен быть в самом описании,
+	# а не отдельной строкой ниже).
+	var damage := damage_sentence(ability, attack)
 	if has_description:
-		lines.append(expand_tokens(description, attack))
+		lines.append(expand_tokens(description, attack) if damage == "" else damage + " " + expand_tokens(description, attack))
 		lines.append("")
-
-	if ability.damage_modifier > 0:
-		var label := Tr.t("Чистый урон: %s") if ability.damage_type == "Pure" else Tr.t("Урон: %s")
-		lines.append(label % live_value(ability.damage_modifier * 100.0, attack))
+	elif damage != "":
+		lines.append(damage)
+		lines.append("")
 	if ability.majesty_cost > 0:
 		lines.append(Tr.t("Стоимость: %d величия") % ability.majesty_cost)
 	if ability.majesty_gain > 0:
@@ -79,6 +81,27 @@ static func build(ability: AbilityResource, attack: int, user_is_enemy: bool) ->
 	lines.append("")
 	lines.append_array(StatIconFormatter.ability_position_lines(ability, user_is_enemy))
 	return "\n".join(lines)
+
+
+## «Наносит 36 урона (120% от атаки).» — урон способности по противнику; "" если урона нет.
+## attack < 0 — атака владельца неизвестна (карточка вне боя без бога): только проценты.
+static func damage_sentence(ability: AbilityResource, attack: int) -> String:
+	if ability.damage_modifier <= 0 or ability.target_type in ["Self", "Ally", "All_Allies"]:
+		return ""
+	var pct := ability.damage_modifier * 100.0
+	var pct_text := ("%d" % int(pct)) if is_equal_approx(pct, roundf(pct)) else ("%.1f" % pct)
+	var pure := ability.damage_type == "Pure"
+	var all := ability.target_type == "All_Enemies"
+	if attack < 0:
+		var t := ""
+		if pure: t = Tr.t("Наносит всем противникам чистый урон: %s%% от атаки.") if all else Tr.t("Наносит чистый урон: %s%% от атаки.")
+		else: t = Tr.t("Наносит всем противникам урон: %s%% от атаки.") if all else Tr.t("Наносит урон: %s%% от атаки.")
+		return t % pct_text
+	var amount := gold(str(int(attack * pct / 100.0)))
+	var f := ""
+	if pure: f = Tr.t("Наносит всем противникам %s чистого урона (%s%% от атаки).") if all else Tr.t("Наносит %s чистого урона (%s%% от атаки).")
+	else: f = Tr.t("Наносит всем противникам %s урона (%s%% от атаки).") if all else Tr.t("Наносит %s урона (%s%% от атаки).")
+	return f % [amount, pct_text]
 
 
 ## Запасной вариант для способностей без авторского описания: эффекты из данных.

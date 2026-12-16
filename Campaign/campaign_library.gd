@@ -23,9 +23,7 @@ func _build_library_overlay(panel_size: Vector2) -> VBoxContainer:
 	_screen._library_overlay.z_index = 1000
 	_screen.add_child(_screen._library_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
@@ -39,7 +37,8 @@ func _build_library_overlay(panel_size: Vector2) -> VBoxContainer:
 	_screen._library_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = panel_size
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(panel_size.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -65,7 +64,7 @@ func _show_library_read_window() -> void:
 	var title := Label.new()
 	title.text = Tr.t("Бесконечная библиотека")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -143,7 +142,7 @@ func _show_library_spell_upgrade_window() -> void:
 	var title := Label.new()
 	title.text = Tr.t("Бесконечная библиотека")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -198,9 +197,7 @@ func _build_spell_detail_overlay(panel_size: Vector2) -> VBoxContainer:
 	_screen._library_overlay.z_index = 1000
 	_screen.add_child(_screen._library_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
@@ -214,7 +211,8 @@ func _build_spell_detail_overlay(panel_size: Vector2) -> VBoxContainer:
 	_screen._library_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = panel_size
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(panel_size.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -239,7 +237,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 	var title := Label.new()
 	title.text = Tr.t(spell.spell_name)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label26"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	var current_level := CampaignState.spells.get_spell_upgrade_level(path)

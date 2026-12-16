@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://cbv7uofemtg3y" path="res://Missions/stat_check.gd" id="stat_check_script"]
 [ext_resource type="Script" uid="uid://565su18o8um0" path="res://Missions/buff_entry.gd" id="buff_script"]
 [ext_resource type="Resource" path="res://Gods/Hades/Hades.tres" id="hades"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="check_accuracy"]
 script = ExtResource("stat_check_script")
@@ -21,14 +23,19 @@ value = 10
 duration = 1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_avoid_gaze_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "hell"
+all_heroes = true
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_evasion_first_turn")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_avoid_gaze"]
 script = ExtResource("outcome_script")
 result_text = "Вы решаете проявить осторожность. Существо могло вас заметить, а для вас важнее собственная безопасность. Вы еще одолеете трехголового пса, но не хотите дать ему возможность изучать вас.
 
 Вам известен ваш Немезис."
-nemesis_buff_all_heroes = true
-nemesis_buff_stat = SubResource("buff_evasion_first_turn")
-nemesis_buff_location_id = "hell"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_avoid_gaze_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_avoid_gaze"]
@@ -44,14 +51,19 @@ value = 10
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_study_success_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "hell"
+all_heroes = true
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_accuracy_whole_battle")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_study_success"]
 script = ExtResource("outcome_script")
 result_text = "Этот противник выглядит опаснее, чем все, с кем вы связывались до этого. Вы внимательно изучаете его. Повадки, движения. Вы все еще не уверены, как он вас заметил, но немного подготовились к будущей встрече.
 
 Вам известен ваш Немезис."
-nemesis_buff_all_heroes = true
-nemesis_buff_stat = SubResource("buff_accuracy_whole_battle")
-nemesis_buff_location_id = "hell"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_study_success_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="out_study_failure"]
@@ -76,6 +88,13 @@ value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_what_did_they_do_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "hell"
+god = ExtResource("hades")
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_hades_damage")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_what_did_they_do"]
 script = ExtResource("outcome_script")
 result_text = "На обычно безэмоциональном лице Аида проявляются эмоции. Бурлящая смесь самых разных чувств.
@@ -85,9 +104,7 @@ result_text = "На обычно безэмоциональном лице Аи�
 \"Мы пойдем за ним. Я не знаю, что произошло, но для меня он член семьи. И я его забираю.\"
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("hades")
-nemesis_buff_stat = SubResource("buff_hades_damage")
-nemesis_buff_location_id = "hell"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_what_did_they_do_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_what_did_they_do"]

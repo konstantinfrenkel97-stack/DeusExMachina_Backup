@@ -130,7 +130,7 @@ func _make_item_card(path: String, count: int = 1) -> Control:
 	vb.theme_type_variation = &"VBox4"
 	panel.add_child(vb)
 
-	var res := load(path) as ItemResource
+	var res := ItemRef.load_item(path)
 	var display_name := Tr.t("Предмет")
 	if res != null and res.item_name != "":
 		display_name = res.item_name

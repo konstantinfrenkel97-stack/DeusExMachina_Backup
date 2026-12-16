@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://cbv7uofemtg3y" path="res://Missions/stat_check.gd" id="stat_check_script"]
 [ext_resource type="Script" uid="uid://fn4cj3u8rsvt" path="res://Missions/reward.gd" id="reward_script"]
 [ext_resource type="Resource" path="res://Essence/essence_strength.tres" id="essence_strength"]
+[ext_resource type="Script" path="res://Missions/Effects/forgetting_delta_effect.gd" id="fx2_forgetting_delta_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="reward_strength"]
 script = ExtResource("reward_script")
@@ -35,13 +37,18 @@ result_text = "Вы делаете шаг, потом ещё один шаг, п
 rewards = Array[ExtResource("reward_script")]([SubResource("reward_strength")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
+[sub_resource type="Resource" id="fx2_out_step_failure_1"]
+script = ExtResource("fx2_forgetting_delta_effect")
+amount = 0.5
+metadata/_custom_type_script = ExtResource("fx2_forgetting_delta_effect")
+
 [sub_resource type="Resource" id="out_step_failure"]
 script = ExtResource("outcome_script")
 result_text = "Вы делаете шаг, потом ещё один шаг, потом ещё один шаг. Ваш отряд медленно бредёт вперёд. Не зная, куда и зачем, просто совершает шаг. Один за другим. В чём смысл? Какая разница. Просто ещё один шаг. Постепенно к мерным шагам добавляется бормотание «ещё один шаг… ещё один шаг…». Словно погружённые в транс, бормочущие команды сами себе, чтобы не забыть, вы ползёте через бесконечную белизну, став одним с миром пустоты и отчаяния. Наконец вы выходите на пустое пространство. Продолжаете идти, двигаясь к следующей белой стене тумана.
 
 Вы выходите из одного белого моря и погружаетесь в другое. Даже не замечаете, что у вас была возможность вырваться. Слишком привыкли к бесконечной пустоте. В вашей жизни никогда не было ничего иного. Только белизна. Только шаг, потом ещё один шаг. Ваш марш никогда не закончится. По пути вам попадаются отряды мертвецов. Но они не нападают. Видимо, принимают вас за своих."
-hero_forgetting_delta = 0.5
 end_mission_as_failure = true
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_step_failure_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_step"]
@@ -52,11 +59,16 @@ success_outcome = SubResource("out_step_success")
 failure_outcome = SubResource("out_step_failure")
 metadata/_custom_type_script = ExtResource("choice_script")
 
+[sub_resource type="Resource" id="fx2_out_give_up_1"]
+script = ExtResource("fx2_forgetting_delta_effect")
+amount = 1.0
+metadata/_custom_type_script = ExtResource("fx2_forgetting_delta_effect")
+
 [sub_resource type="Resource" id="out_give_up"]
 script = ExtResource("outcome_script")
 result_text = "Вы ложитесь на землю. Ноги болят. Какое-то время это помогает удерживать остатки фокуса. Но потом вам становится всё равно. Боль становится незначительной. Вы пытаетесь зацепиться хоть за что-то. Но ничего нет. Ни вкуса, ни запаха, ни чувства. Взгляд направлен вверх, там только белая пустота. А вверх ли он направлен? Или пустота полностью окружает со всех сторон? Чтобы увидеть, нужно повернуть голову. Нет, это невозможно. Вы просто в белой пустоте. И кто «вы»? Кто вы? Были ли вы когда-либо? Вокруг ничего нет. Нет и вас самих. Есть только белая пустота."
-hero_forgetting_delta = 1.0
 end_mission_as_failure = true
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_give_up_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_give_up"]

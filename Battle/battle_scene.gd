@@ -5,6 +5,9 @@ const COMBATANT_VISUAL = preload("res://combatant_visual.tscn")
 const STAT_ICON_TOOLTIP_BUTTON_SCRIPT := preload("res://stat_icon_tooltip_button.gd")
 const ENEMY_TURN_DELAY_SEC = 1.2
 const HERO_TO_ENEMY_TURN_DELAY_SEC = 0.5
+## Пауза после действия бога перед следующим ходом (поверх звука/вспышки удара): чтобы
+## успеть прочитать цифры урона и лечения. Время боя — ускоряется скоростью боя.
+const HERO_AFTER_ACTION_DELAY_SEC = 0.8
 ## Базовый шанс, что при ОБЫЧНОМ (не первом, не ультимативном) применении способности
 ## прозвучит одна из AbilityResource.voice_lines — настраивается игроком, см.
 ## GameSettings.voice_line_base_chance()/voice_line_frequency и _maybe_play_ability_voice_line().
@@ -13,7 +16,8 @@ const MAX_LOG_LINES = 80
 const ABILITY_ICON_BUTTON_SIZE := Vector2(58.0, 58.0)
 const BOTTOM_STATUS_STRIP_HEIGHT := 28.0
 const ABILITY_BUTTON_GAP := 8.0
-const ACTION_BUTTON_SIZE := ABILITY_ICON_BUTTON_SIZE
+## «Ждать» и «Пропустить ход» — маленькие кнопки с иконкой и подписью.
+const ACTION_BUTTON_SIZE := Vector2(190.0, 38.0)
 const HOVER_ABILITY_BUTTON_SIZE := Vector2(44.0, 44.0)
 const ENEMY_ABILITY_ICON_PATHS := [
 	"res://Icons/Enemy_ability_1.png",
@@ -148,6 +152,7 @@ var _presenter: BattlePresenter
 
 # ═══ Состояние локационных эффектов ═══
 var _bg_sprite: Sprite2D = null                  # Узел бэкграунда (самый нижний слой)
+var _active_god_label: Label = null                 # Имя ходящего бога над его способностями
 var _bottom_backdrop: ColorRect = null              # Область под полем боя (в цвет интерфейса)
 
 
@@ -178,10 +183,9 @@ func notify_units_changed() -> void:
 
 func _ready():
 	randomize()
-	Engine.time_scale = GameSettings.battle_speed
-	# Смена скорости боя через «Настройки» прямо во время боя применяется сразу
-	# (с учётом паузы: во время вспышки/звука удара time_scale остаётся 0).
-	GameSettings.settings_changed.connect(_refresh_battle_pause_time_scale)
+	_apply_battle_speed()
+	# Смена скорости боя через «Настройки» прямо во время боя применяется сразу.
+	GameSettings.settings_changed.connect(_apply_battle_speed)
 	# Язык можно сменить в настройках прямо в бою — интерфейс перерисовывается на месте.
 	Localization.language_changed.connect(_on_language_changed)
 	_combat_log_collapsed = not GameSettings.combat_log_expanded_default
@@ -227,17 +231,17 @@ func _ready():
 	_turns.start_new_round()
 	_menus.show_battle_intro_tutorial_if_needed()
 
-## Пока хотя бы одна подсказка на экране ИЛИ доигрывает звук/вспышка способности —
-## игра буквально на паузе (иначе враги продолжали ходить/анимации крутились под
-## затемнённым экраном, пока игрок не может ничего сделать, или следующий удар
-## перекрывал ещё не доигравший предыдущий). Engine.time_scale=0 замораживает все
-## Tween/create_timer в проекте (в т.ч. паузу перед ходом врага — см.
-## ENEMY_TURN_DELAY_SEC — и саму AI-логику хода); кнопки подсказки не завязаны на
-## time_scale и продолжают работать, а сам твин вспышки способности явно помечен
-## set_ignore_time_scale(true) (см. CombatantVisual.show_attack_effect_flash),
-## иначе он тоже застрял бы на паузе, которую сам же и держит. Восстанавливаем не
-## 1.0, а GameSettings.battle_speed — то же значение, что стоит вне пауз (см.
-## _ready()/_exit_tree()).
+## Пауза боя: пока хотя бы одна подсказка на экране ИЛИ доигрывает звук/вспышка
+## способности, бой не идёт дальше — иначе враги ходили бы под затемнённым экраном, пока
+## игрок не может ничего сделать, или следующий удар перекрывал ещё не доигравший предыдущий.
+##
+## Код-ревью («новые замечания»): раньше пауза делалась Engine.time_scale = 0 — это
+## замораживало ВСЁ в игре, и каждую вещь, которая должна идти и на паузе (вспышка удара,
+## отсчёт длины звука, затемнение перехода сцены, удары «Гнева Бога Грома»), приходилось
+## отдельно выводить из-под заморозки. Теперь пауза — состояние самого боя: её ждут только
+## те места, где бой продвигается во времени, — battle_wait() (задержки между ходами) и
+## wait_while_paused() (конец хода врага), а ввод игрока проверяет _is_battle_paused().
+## Engine.time_scale в бою — только скорость боя из настроек и никогда не 0.
 var _active_attack_effects: int = 0
 
 func _is_battle_paused() -> bool:
@@ -246,24 +250,42 @@ func _is_battle_paused() -> bool:
 func _on_language_changed(_locale: String) -> void:
 	_hud.refresh_texts_for_language()
 
-func _refresh_battle_pause_time_scale() -> void:
-	Engine.time_scale = 0.0 if _is_battle_paused() else GameSettings.battle_speed
+func _apply_battle_speed() -> void:
+	Engine.time_scale = GameSettings.battle_speed
 
 func _adjust_tutorial_hint_count(delta: int) -> void:
 	_active_tutorial_hints = maxi(0, _active_tutorial_hints + delta)
-	_refresh_battle_pause_time_scale()
 
 func _adjust_attack_effect_count(delta: int) -> void:
 	_active_attack_effects = maxi(0, _active_attack_effects + delta)
-	_refresh_battle_pause_time_scale()
+
+## Ждёт, пока пауза боя закончится. Бот баланса и golden-тест ИИ (INSTANT_META) паузу не
+## ждут — у них нет ни подсказок, ни звука.
+func wait_while_paused() -> void:
+	while _is_battle_paused() and is_inside_tree() and not Engine.has_meta(RealTimeWait.INSTANT_META):
+		await get_tree().process_frame
+
+## Задержка боя в секундах игрового времени (масштабируется скоростью боя). Время на паузе
+## не считается — как и раньше, когда таймер замерзал вместе с time_scale = 0.
+func battle_wait(seconds: float) -> void:
+	if not is_inside_tree():
+		return
+	if Engine.has_meta(RealTimeWait.INSTANT_META) or Engine.has_meta(RealTimeWait.DETERMINISTIC_META):
+		await get_tree().create_timer(seconds).timeout
+		return
+	var left := seconds
+	while left > 0.0 and is_inside_tree():
+		await get_tree().process_frame
+		if not _is_battle_paused():
+			left -= get_process_delta_time()
 
 
 ## Возвращает глобальную скорость движка к норме при выходе из боя (см. GameSettings.battle_speed
 ## в _ready()) — иначе она "утекала" бы в меню и другие экраны после боя/сдачи.
 func _exit_tree() -> void:
 	Combatant.shared_death_shield_provider = Callable()
-	if GameSettings.settings_changed.is_connected(_refresh_battle_pause_time_scale):
-		GameSettings.settings_changed.disconnect(_refresh_battle_pause_time_scale)
+	if GameSettings.settings_changed.is_connected(_apply_battle_speed):
+		GameSettings.settings_changed.disconnect(_apply_battle_speed)
 	Engine.time_scale = 1.0
 	# Безусловно (не только для миссий) — если это был не миссионный бой, у
 	# MusicManager просто нечего возобновлять, вызов тогда ничего не делает.

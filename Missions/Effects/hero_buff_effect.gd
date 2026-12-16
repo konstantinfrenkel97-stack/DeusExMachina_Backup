@@ -59,6 +59,14 @@ func apply() -> void:
 				})
 
 
+## Ошибки в данных этого эффекта (пустые ссылки, неизвестные id, нулевые значения) — для
+## быстрой проверки всех исходов без прогона сцен (_test/mission_data_test).
+func validate() -> Array[String]:
+	var out: Array[String] = super()
+	if buffs.is_empty(): out.append("нет баффов")
+	out.append_array(MissionEffect.validate_buffs(buffs, "buffs"))
+	return out
+
 func describe() -> Array[Dictionary]:
 	var when := ""
 	match duration:

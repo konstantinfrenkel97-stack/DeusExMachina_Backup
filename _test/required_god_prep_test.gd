@@ -38,20 +38,23 @@ func _run():
 		var por: TextureRect = ms._required_portrait
 		var panel: Control = ms._prep_panel
 		var lr := lbl.get_global_rect(); var pr := por.get_global_rect(); var panr := panel.get_global_rect()
-		var lbl_ok := lbl.is_visible_in_tree() and lbl.text.begins_with("Нужен") and lr.size.x > 20 and panr.encloses(lr)
+		var lbl_ok := lbl.is_visible_in_tree() and lbl.text.contains("обязател") and lr.size.x > 20 and panr.encloses(lr)
 		var por_ok := por.is_visible_in_tree() and por.texture != null and pr.size.x > 10 and panr.encloses(pr)
 		print("%-40s text='%s' label=%s %s portrait=%s %s start_disabled=%s" % [mp.get_file(), lbl.text, lbl_ok, lr, por_ok, pr, ms._start_button.disabled])
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("user://required_prep_%s.png" % mp.get_file().get_basename())
 		if not lbl_ok: _f("%s: надпись «Нужен» не видна" % mp)
 		if not por_ok: _f("%s: портрет обязательного бога не виден" % mp)
-		# над слотами отряда: низ портрета — не ниже верха иконок ролей, по центру ряда слотов
-		var icon_top: float = ms._slot_role_icons[0].get_global_rect().position.y
-		var slots_l: float = INF; var slots_r: float = -INF
-		for sb in ms._slot_buttons: slots_l = minf(slots_l, sb.get_global_rect().position.x); slots_r = maxf(slots_r, sb.get_global_rect().end.x)
-		var mid: float = (lr.position.x + pr.end.x) * 0.5
-		if pr.end.y > icon_top + 1.0 or icon_top - maxf(pr.end.y, lr.end.y) > 30.0: _f("%s: «Нужен» не сразу над иконками слотов (низ %.0f, иконки %.0f)" % [mp, pr.end.y, icon_top])
-		if absf(mid - (slots_l + slots_r) * 0.5) > 4.0: _f("%s: «Нужен» не по центру над слотами" % mp)
-		if not ms._start_button.disabled: _f("%s: «Вперёд» доступна без обязательного бога" % mp)
+		# строка обязательного бога — сразу под позициями отряда, от их левого края
+		var slots_l: float = INF; var slots_b: float = -INF
+		for sb in ms._slot_buttons: slots_l = minf(slots_l, sb.get_global_rect().position.x); slots_b = maxf(slots_b, sb.get_global_rect().end.y)
+		var banner_r: Rect2 = ms._required_banner.get_global_rect()
+		if banner_r.position.y < slots_b - 1.0 or banner_r.position.y - slots_b > 30.0: _f("%s: строка обязательного бога не сразу под отрядом (верх %.0f, низ слотов %.0f)" % [mp, banner_r.position.y, slots_b])
+		if absf(banner_r.position.x - slots_l) > 4.0: _f("%s: строка обязательного бога не от левого края отряда" % mp)
+		# тень обязательного бога — в пустой позиции
+		var ghost := false
+		for sb in ms._slot_buttons: ghost = ghost or (sb.get_node("Hint") as Label).text.begins_with("Сюда")
+		if not ghost: _f("%s: нет подсказки «Сюда — …» в пустой позиции" % mp)
+		if not ms._start_button.disabled: _f("%s: «В путь» доступна без обязательного бога" % mp)
 	print("REQUIRED GOD PREP TEST FAILS=", fails)
 	get_tree().quit(0)

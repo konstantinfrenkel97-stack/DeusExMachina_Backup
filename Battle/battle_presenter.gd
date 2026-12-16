@@ -103,9 +103,7 @@ func _play_attack_sfx(ability: AbilityResource) -> void:
 	if truncated:
 		sound_length = minf(sound_length, ability.attack_sfx_max_length)
 	_scene._adjust_attack_effect_count(1)
-	# RealTimeWait, не create_timer(ignore_time_scale=true) — этот параметр движка
-	# ломается ровно при time_scale=0.0, а именно это значение держит пауза, которую
-	# сам же этот таймер и обслуживает. См. Scripts/real_time_wait.gd.
+	# Длина звука — в реальном времени (звук не ускоряется вместе со скоростью боя).
 	await RealTimeWait.wait(_scene, sound_length)
 	if not is_instance_valid(_scene):
 		return

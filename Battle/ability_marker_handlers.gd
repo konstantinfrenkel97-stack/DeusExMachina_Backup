@@ -279,8 +279,7 @@ func _set_tear_apart(ctx: AbilityContext) -> void:
 			ctx.log_lines.append(Tr.t("  → [Разорвать] Повтор #%d: промах по %s.") % [repeat_i + 1, ctx.target.unit_name])
 	if tear_hits > 0:
 		var _ta_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, true)
-		ctx.target.apply_stat_change("armor", -5 * tear_hits)
-		ctx.target.active_effects.append({"stat": "armor", "value": -5 * tear_hits, "duration": _ta_duration, "effect_id": "set_tear_apart_armor", "source_id": &"set.tear_apart"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "armor", "value": -5 * tear_hits, "duration": _ta_duration, "effect_id": "set_tear_apart_armor", "source_id": &"set.tear_apart"})
 		ctx.log_lines.append(Tr.t("  → [Разорвать] %s теряет %d брони на %d хода (%d попаданий из %d).") % [ctx.target.unit_name, 5 * tear_hits, _ta_duration, tear_hits, buff_count])
 
 # Сет: «В саркофаг» — оглушить союзника + неуязвимость до следующего хода Сета
@@ -327,8 +326,7 @@ func _loki_trickster_dance(ctx: AbilityContext) -> void:
 	var _ltd_debuff_duration = 2
 	for trick_target in trick_enemies:
 		_ltd_debuff_duration = _ab.compute_effect_duration(ctx.attacker, trick_target, 2, true)
-		trick_target.apply_stat_change("crit", -10)
-		trick_target.active_effects.append({"stat": "crit", "value": -10, "duration": _ltd_debuff_duration, "effect_id": "loki_trickster_debuff", "source_id": &"loki.trickster_dance"})
+		_scene.effects.add_debuff(trick_target, {"stat": "crit", "value": -10, "duration": _ltd_debuff_duration, "effect_id": "loki_trickster_debuff", "source_id": &"loki.trickster_dance"})
 		trick_count += 1
 	if trick_count > 0:
 		var _ltd_buff_duration = _ab.compute_effect_duration(ctx.attacker, ctx.attacker, 2, false)
@@ -412,7 +410,7 @@ func _morgan_dark_dominion(ctx: AbilityContext) -> void:
 	if dd_debuffs > 0:
 		var dd_dmg = int(ctx.target.max_hp * 0.03 * dd_debuffs)
 		var dd_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 5, true)
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": dd_dmg, "duration": dd_duration, "source_id": &"morgan.dark_dominion"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": dd_dmg, "duration": dd_duration, "source_id": &"morgan.dark_dominion"})
 		ctx.log_lines.append(Tr.t("  → [Власть тьмы] %s получает %d периодического урона на %d ходов (%d дебаффов).") % [
 			ctx.target.unit_name, dd_dmg, dd_duration, dd_debuffs])
 
@@ -462,7 +460,7 @@ func _anubis_scarab_wave(ctx: AbilityContext) -> void:
 		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s отталкивается назад: линия %d → %d.") % [ctx.target.unit_name, _sw_old + 1, ctx.target.position_index + 1])
 	var _sw_pdmg = int(ctx.target.max_hp * 0.10)
 	if _sw_pdmg > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _sw_pdmg, "duration": 2, "source_id": &"anubis_priest.scarab_wave"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _sw_pdmg, "duration": 2, "source_id": &"anubis_priest.scarab_wave"})
 		ctx.log_lines.append(Tr.t("  → [Волна скарабеев] %s получает %d периодического урона на 2 хода.") % [ctx.target.unit_name, _sw_pdmg])
 
 # ═══ Жрец Анубиса: «Отсрочка от смерти» — если у цели <40% HP: +40% HP и +15 урон/точность на 3 хода ═══
@@ -485,10 +483,8 @@ func _anubis_death_delay(ctx: AbilityContext) -> void:
 func _mummy_ancient_curse(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	ctx.target.apply_stat_change("damage", -2)
-	ctx.target.apply_stat_change("armor", -2)
-	ctx.target.active_effects.append({"stat": "damage", "value": -2, "duration": -1, "effect_id": "mummy_ancient_curse_mark", "source_id": &"mummy.ancient_curse"})
-	ctx.target.active_effects.append({"stat": "armor", "value": -2, "duration": -1, "effect_id": "mummy_ancient_curse_mark", "source_id": &"mummy.ancient_curse"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "damage", "value": -2, "duration": -1, "effect_id": "mummy_ancient_curse_mark", "source_id": &"mummy.ancient_curse"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "armor", "value": -2, "duration": -1, "effect_id": "mummy_ancient_curse_mark", "source_id": &"mummy.ancient_curse"})
 	_scene.marks.add_position_mark({
 		"caster": ctx.attacker, "team": "ally", "position": ctx.target.position_index,
 		"type": "persistent", "rounds_left": 999,
@@ -503,8 +499,7 @@ func _mummy_ancient_curse(ctx: AbilityContext) -> void:
 func _mummy_death_aura(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	ctx.target.apply_stat_change("crit", -15)
-	ctx.target.active_effects.append({"stat": "crit", "value": -15, "duration": 2, "effect_id": "mummy_death_aura", "source_id": &"mummy.death_aura"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "crit", "value": -15, "duration": 2, "effect_id": "mummy_death_aura", "source_id": &"mummy.death_aura"})
 	ctx.log_lines.append(Tr.t("  → [Аура смерти] %s: -15%% удачи на 2 хода.") % ctx.target.unit_name)
 
 # ═══ Сфинкс: «Загадка» — марка загадки на цели ═══
@@ -544,11 +539,10 @@ func _soul_hear_cry(ctx: AbilityContext) -> void:
 func _tormentor_trident(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	ctx.target.apply_stat_change("armor", -10)
-	ctx.target.active_effects.append({"stat": "armor", "value": -10, "duration": 2, "effect_id": "tormentor_trident", "source_id": &"tormentor.trident"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "armor", "value": -10, "duration": 2, "effect_id": "tormentor_trident", "source_id": &"tormentor.trident"})
 	var _trt_dot = int(ctx.attacker.damage * 0.3)
 	if _trt_dot > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _trt_dot, "duration": 2, "source_id": &"tormentor.trident"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _trt_dot, "duration": 2, "source_id": &"tormentor.trident"})
 		_scene.effects.apply_tormentor_regen(ctx.attacker, _trt_dot, 2)
 	if not ctx.target.is_large:
 		_scene.formation.apply_shift_effect(ctx.target, -1, not ctx.target.is_enemy)
@@ -559,7 +553,7 @@ func _tormentor_chains(ctx: AbilityContext) -> void:
 	var _ch_dot = int(ctx.attacker.damage * 0.1)
 	if _ch_dot > 0:
 		if ctx.attack_landed and ctx.target.current_hp > 0:
-			ctx.target.active_effects.append({"stat": "periodic_damage", "value": _ch_dot, "duration": 4, "source_id": &"tormentor.chains"})
+			_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _ch_dot, "duration": 4, "source_id": &"tormentor.chains"})
 			_scene.effects.apply_tormentor_regen(ctx.attacker, _ch_dot, 4)
 		# Подтягивание — эффект атаки: только цель этой итерации и только при попадании
 		# (раньше двигались все цели способности на каждой итерации, в т.ч. при промахе).
@@ -596,10 +590,8 @@ func _tormentor_symphony(ctx: AbilityContext) -> void:
 func _succubus_kiss(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	ctx.target.apply_stat_change("evasion", -15)
-	ctx.target.apply_stat_change("damage", -15)
-	ctx.target.active_effects.append({"stat": "evasion", "value": -15, "duration": 4, "effect_id": "succubus_kiss", "source_id": &"succubus.kiss"})
-	ctx.target.active_effects.append({"stat": "damage", "value": -15, "duration": 4, "effect_id": "succubus_kiss", "source_id": &"succubus.kiss"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "evasion", "value": -15, "duration": 4, "effect_id": "succubus_kiss", "source_id": &"succubus.kiss"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "damage", "value": -15, "duration": 4, "effect_id": "succubus_kiss", "source_id": &"succubus.kiss"})
 	ctx.log_lines.append(Tr.t("  → [Пылающий поцелуй] %s: -15 уклонения, -15 атаки на 4 хода.") % ctx.target.unit_name)
 
 # Суккуб: «Я выбираю тебя» — метка провокации на 3 хода
@@ -659,7 +651,7 @@ func _naga_cobra_throw(ctx: AbilityContext) -> void:
 		_scene.formation.apply_shift_effect(ctx.attacker, -1, not ctx.attacker.is_enemy)
 	var _nc_dot = int(ctx.attacker.damage * 0.3)
 	if ctx.attack_landed and _nc_dot > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _nc_dot, "duration": 2, "source_id": &"naga_warrior.cobra_throw"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _nc_dot, "duration": 2, "source_id": &"naga_warrior.cobra_throw"})
 		ctx.log_lines.append(Tr.t("  → [Бросок кобры] %s получает периодический урон (%d) на 2 хода.") % [ctx.target.unit_name, _nc_dot])
 
 # Нага монах: «Кармическое наказание» — все противники -12 точности -5 уклонения
@@ -669,10 +661,8 @@ func _naga_karma_punish(ctx: AbilityContext) -> void:
 	var _kp_foes = _state.heroes_team if ctx.attacker.is_enemy else _state.enemies_team
 	for _kp_f in _kp_foes:
 		if _kp_f != null and _kp_f.current_hp > 0:
-			_kp_f.apply_stat_change("accuracy", -12)
-			_kp_f.apply_stat_change("evasion", -5)
-			_kp_f.active_effects.append({"stat": "accuracy", "value": -12, "duration": 1, "effect_id": "naga_karma", "source_id": &"naga_monk.karma_punish"})
-			_kp_f.active_effects.append({"stat": "evasion", "value": -5, "duration": 1, "effect_id": "naga_karma", "source_id": &"naga_monk.karma_punish"})
+			_scene.effects.add_debuff(_kp_f, {"stat": "accuracy", "value": -12, "duration": 1, "effect_id": "naga_karma", "source_id": &"naga_monk.karma_punish"})
+			_scene.effects.add_debuff(_kp_f, {"stat": "evasion", "value": -5, "duration": 1, "effect_id": "naga_karma", "source_id": &"naga_monk.karma_punish"})
 	ctx.log_lines.append(Tr.t("  → [Кармическое наказание] Все враги: -12 точности, -5 уклонения."))
 
 # Коатль: «Кислотное дыхание» — DoT 0.2 -10 броня на 2 хода (все цели)
@@ -683,9 +673,8 @@ func _coatl_acid_breath(ctx: AbilityContext) -> void:
 	for _ab_t in ([ctx.target] if ctx.attack_landed else []):
 		if _ab_t != null and _ab_t.current_hp > 0:
 			if _ab_dot > 0:
-				_ab_t.active_effects.append({"stat": "periodic_damage", "value": _ab_dot, "duration": 2, "source_id": &"coatl.acid_breath"})
-			_ab_t.apply_stat_change("armor", -10)
-			_ab_t.active_effects.append({"stat": "armor", "value": -10, "duration": 2, "effect_id": "coatl_acid", "source_id": &"coatl.acid_breath"})
+				_scene.effects.add_debuff(_ab_t, {"stat": "periodic_damage", "value": _ab_dot, "duration": 2, "source_id": &"coatl.acid_breath"})
+			_scene.effects.add_debuff(_ab_t, {"stat": "armor", "value": -10, "duration": 2, "effect_id": "coatl_acid", "source_id": &"coatl.acid_breath"})
 	if _ab_dot > 0:
 		ctx.log_lines.append(Tr.t("  → [Кислотное дыхание] Цели получают периодический урон (%d) и -10 брони на 2 хода.") % _ab_dot)
 
@@ -713,7 +702,7 @@ func _asura_chaos_strike(ctx: AbilityContext) -> void:
 	if _ac_cur > 0:
 		var _ac_dot = int(ctx.attacker.damage * 0.4)
 		if _ac_dot > 0:
-			ctx.target.active_effects.append({"stat": "periodic_damage", "value": _ac_dot, "duration": 5, "source_id": &"asura.curse"})
+			_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _ac_dot, "duration": 5, "source_id": &"asura.curse"})
 			ctx.log_lines.append(Tr.t("  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _ac_dot])
 		ctx.attacker.set_meta("asura_curse_pending", _ac_cur - 1)
 	ctx.log_lines.append(Tr.t("  → [Удар хаоса] Удача %s установлена на %d%% на 1 ход.") % [ctx.target.unit_name, int(_acs_new_crit * 100)])
@@ -744,8 +733,7 @@ func _minotaur_intimidating_roar(ctx: AbilityContext) -> void:
 			_mr_ally.active_effects.append({"stat": "damage", "value": 10, "duration": 3, "effect_id": "minotaur_roar_buff", "source_id": &"minotaur.intimidating_roar"})
 	for _mr_foe in _mr_foe_team:
 		if _mr_foe and _mr_foe.current_hp > 0:
-			_mr_foe.apply_stat_change("damage", -10)
-			_mr_foe.active_effects.append({"stat": "damage", "value": -10, "duration": 3, "effect_id": "minotaur_roar_debuff", "source_id": &"minotaur.intimidating_roar"})
+			_scene.effects.add_debuff(_mr_foe, {"stat": "damage", "value": -10, "duration": 3, "effect_id": "minotaur_roar_debuff", "source_id": &"minotaur.intimidating_roar"})
 	ctx.log_lines.append(Tr.t("  → [Устрашающий рёв] Союзники +10 урона, враги -10 урона на 3 хода."))
 
 # ═══ Наставник: «Наказание» — все союзники +15 точности на 1 ход ═══
@@ -789,7 +777,7 @@ func _seawitch_curse(ctx: AbilityContext) -> void:
 		return
 	var _curs_dmg = int(ctx.attacker.damage * 0.3)
 	if _curs_dmg > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _curs_dmg, "duration": 5, "source_id": &"sea_witch.abyssal_curse"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _curs_dmg, "duration": 5, "source_id": &"sea_witch.abyssal_curse"})
 		ctx.log_lines.append(Tr.t("  → [Глубоководное проклятие] %s получает периодический урон (%d) на 5 ходов.") % [ctx.target.unit_name, _curs_dmg])
 	# Позиционная марка (persistent, 2 хода): повторно накладывает DoT на входящего.
 	var _curse_mark = {
@@ -840,7 +828,7 @@ func _samdi_drink_with_death(ctx: AbilityContext) -> void:
 		ctx.attacker.active_effects.append({"stat": "periodic_damage", "value": dot_self, "duration": _dwd_self_duration, "source_id": &"samdi.samdi_ab1"})
 	if ctx.attack_landed and dot_tgt > 0 and ctx.target.current_hp > 0:
 		var _dwd_tgt_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 2, true)
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": dot_tgt, "duration": _dwd_tgt_duration, "source_id": &"samdi.samdi_ab1"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": dot_tgt, "duration": _dwd_tgt_duration, "source_id": &"samdi.samdi_ab1"})
 	ctx.log_lines.append(Tr.t("  → [Выпей со смертью] %s и %s получают периодический урон (%d) на 2 хода.") % [ctx.attacker.unit_name, ctx.target.unit_name, dot_self])
 
 # ═══ Самди: «Веселье никогда не заканчивается» — все юниты +20 удачи +20 уклонения -30 точности -15 брони ═══
@@ -935,7 +923,7 @@ func _chernobog_i_am_pain(ctx: AbilityContext) -> void:
 	var dot = int(ctx.attacker.damage * 0.2)
 	var _iap_duration = _ab.compute_effect_duration(ctx.attacker, ctx.target, 3, true)
 	if ctx.attack_landed and dot > 0 and ctx.target.current_hp > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": dot, "duration": _iap_duration, "source_id": &"chernobog.chernobog_ab3"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": dot, "duration": _iap_duration, "source_id": &"chernobog.chernobog_ab3"})
 	# Доп. цель — ровно 1 (не вся команда).
 	var extra_candidates = []
 	for et_c in _scene._targeting.get_all_targets(ctx.ability, ctx.attacker):
@@ -943,7 +931,7 @@ func _chernobog_i_am_pain(ctx: AbilityContext) -> void:
 			extra_candidates.append(et_c)
 	if ctx.attack_landed and extra_candidates.size() > 0:
 		var et = extra_candidates[randi() % extra_candidates.size()]
-		et.active_effects.append({"stat": "periodic_damage", "value": dot, "duration": _iap_duration, "source_id": &"chernobog.chernobog_ab3"})
+		_scene.effects.add_debuff(et, {"stat": "periodic_damage", "value": dot, "duration": _iap_duration, "source_id": &"chernobog.chernobog_ab3"})
 		ctx.log_lines.append(Tr.t("  → [Я и есть боль] %s тоже получает периодический урон (%d) на %d хода.") % [et.unit_name, dot, _iap_duration])
 	ctx.log_lines.append(Tr.t("  → [Я и есть боль] %s теряет %d HP (7%%). %s получает DoT (%d) на %d хода.") % [ctx.attacker.unit_name, self_dmg, ctx.target.unit_name, dot, _iap_duration])
 
@@ -1114,7 +1102,7 @@ func _inquisitor_auto_da_fe(ctx: AbilityContext) -> void:
 		return
 	var _af_dmg = int(ctx.attacker.damage * 0.4)
 	if _af_dmg > 0:
-		ctx.target.active_effects.append({"stat": "periodic_damage", "value": _af_dmg, "duration": 3, "source_id": &"inquisitor.auto_da_fe"})
+		_scene.effects.add_debuff(ctx.target, {"stat": "periodic_damage", "value": _af_dmg, "duration": 3, "source_id": &"inquisitor.auto_da_fe"})
 		ctx.log_lines.append(Tr.t("  → [Аутодафе] %s получает периодический урон (%d) на 3 хода.") % [ctx.target.unit_name, _af_dmg])
 	# Позиционная марка (persistent, 2 раунда): повторно накладывает DoT
 	_scene.marks.add_position_mark({
@@ -1174,8 +1162,7 @@ func _bird_armor_shred(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
 	var _shred = maxi(1, int(ctx.target.armor * 0.05))
-	ctx.target.apply_stat_change("armor", -_shred)
-	ctx.target.active_effects.append({"stat": "armor", "value": -_shred, "duration": 4, "effect_id": "bird_armor_shred", "source_id": &"bird_knife_wings.sharp_wings"})
+	_scene.effects.add_debuff(ctx.target, {"stat": "armor", "value": -_shred, "duration": 4, "effect_id": "bird_armor_shred", "source_id": &"bird_knife_wings.sharp_wings"})
 	ctx.log_lines.append(Tr.t("  → [Острые крылья] %s: -%d брони (5%%) на 4 хода.") % [ctx.target.unit_name, _shred])
 
 # ═══ Птица: «Метать перья» — марка на позиции цели (0,7 урона, 2 хода) ═══
@@ -1294,8 +1281,7 @@ func _scorpio_cruelty(ctx: AbilityContext) -> void:
 		var _cr_buff_duration = _ab.compute_effect_duration(ctx.attacker, _cr_u, 1, false)
 		var _cr_debuff_duration = _ab.compute_effect_duration(ctx.attacker, _cr_u, 1, true)
 		_scene.effects.apply_buff_to_unit(_cr_u, "damage", 10, _cr_buff_duration, "scorpio_cruelty", &"scorpio.cruelty")
-		_cr_u.apply_stat_change("armor", -10)
-		_cr_u.active_effects.append({"stat": "armor", "value": -10, "duration": _cr_debuff_duration, "effect_id": "scorpio_cruelty", "source_id": &"scorpio.cruelty"})
+		_scene.effects.add_debuff(_cr_u, {"stat": "armor", "value": -10, "duration": _cr_debuff_duration, "effect_id": "scorpio_cruelty", "source_id": &"scorpio.cruelty"})
 	ctx.log_lines.append(Tr.t("  → [Жестокость] Все юниты: +10 урона, -10 брони (1 ход)."))
 
 # Дева: «Звездопад» — все юниты +10 крита на 2 хода
@@ -1353,7 +1339,7 @@ func _flower_unstoppable_bloom(ctx: AbilityContext) -> void:
 		if _fb_f and _fb_f.current_hp > 0:
 			_fb_f.active_effects.append({"stat": "regeneration", "value": 5, "duration": 2, "effect_id": "flower_unstoppable_bloom", "source_id": &"flower_fairy.unstoppable_bloom"})
 			if _fb_pdmg > 0:
-				_fb_f.active_effects.append({"stat": "periodic_damage", "value": _fb_pdmg, "duration": 2, "source_id": &"flower_fairy.unstoppable_bloom"})
+				_scene.effects.add_debuff(_fb_f, {"stat": "periodic_damage", "value": _fb_pdmg, "duration": 2, "source_id": &"flower_fairy.unstoppable_bloom"})
 	ctx.log_lines.append(Tr.t("  → [Неудержимое цветение] Все противники: регенерация 5%% + периодический урон (%d) на 2 хода.") % _fb_pdmg)
 
 # Фея шипов: «Колючий куст» — марка на союзника (отражение 30% урона феи)

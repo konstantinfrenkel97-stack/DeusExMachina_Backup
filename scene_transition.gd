@@ -24,10 +24,8 @@ func change_scene_with_fade(scene_path: String, duration: float = FADE_DURATION)
 	var my_id := _fade_id
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var fade_out := create_tween()
-	# ignore_time_scale — иначе фейд дёргается/зависает на месте, если в момент
-	# перехода ещё держится пауза от boя (звук/вспышка способности, см.
-	# battle_scene.gd::_active_attack_effects) — Engine.time_scale=0 тогда морозит
-	# и сам тред фейда, а не только то, что его вызвало.
+	# ignore_time_scale — затемнение всегда одной длины: из боя на скорости ×2–3
+	# (Engine.time_scale) оно иначе мелькало бы втрое быстрее.
 	fade_out.set_ignore_time_scale(true)
 	fade_out.tween_property(_fade_rect, "color:a", 1.0, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await fade_out.finished

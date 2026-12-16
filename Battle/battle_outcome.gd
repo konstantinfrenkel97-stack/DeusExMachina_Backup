@@ -69,18 +69,19 @@ func end_battle(victory: bool = false) -> void:
 	# Забвение: боги, погибшие в бою миссии, получают +2.5 усталости.
 	if CombatManager.is_mission_battle:
 		_apply_death_fading()
-	var t = _scene.create_tween()
-	t.tween_interval(2.5)
+	# 2,5 с после последнего удара — время боя: на паузе (доигрывает звук/вспышка
+	# последнего удара) не идёт, со скоростью боя ускоряется.
+	await _scene.battle_wait(2.5)
+	if not _scene.is_inside_tree():
+		return
 	if CombatManager.is_mission_battle:
 		if victory:
-			t.tween_callback(_return_to_mission_after_battle)
+			_return_to_mission_after_battle()
 		else:
-			t.tween_callback(_return_to_mission_after_defeat)
+			_return_to_mission_after_defeat()
 	else:
-		t.tween_callback(func():
-			CombatManager.is_mission_battle = false
-			_scene.get_tree().change_scene_to_file("res://main_menu.tscn")
-		)
+		CombatManager.is_mission_battle = false
+		_scene.get_tree().change_scene_to_file("res://main_menu.tscn")
 
 ## Все боги отряда этого боя по пути .tres: и живые (heroes_team), и павшие (_hero_graveyard).
 ## heroes_team НЕЛЬЗЯ сопоставлять с CombatManager.battle.heroes по индексу: погибшие из него

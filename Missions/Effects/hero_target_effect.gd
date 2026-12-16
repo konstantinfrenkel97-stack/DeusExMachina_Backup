@@ -73,7 +73,7 @@ func _resolve_target_paths() -> Array[String]:
 ## Возвращает путь живого бога из candidate_paths с наибольшим базовым значением
 ## stat_name ("damage"/"armor") на его CharacterResource. При равенстве — первый по
 ## порядку. "" если candidate_paths пуст. То же самое правило, что и в
-## MissionScene._hero_with_highest_armor() (выбор по базовому стату ресурса, без
+## GodBonusEffect.hero_with_highest_armor() (выбор по базовому стату ресурса, без
 ## учёта временных баффов боя — на момент выбора боя ещё нет).
 func _pick_best_by_stat(candidate_paths: Array[String], stat_name: String) -> String:
 	var best_path: String = ""
@@ -98,3 +98,12 @@ func target_text() -> String:
 		Target.STRONGEST_ATTACK: return Tr.t("бог с наибольшей атакой")
 		Target.STRONGEST_ARMOR: return Tr.t("бог с наибольшей бронёй")
 	return ""
+
+
+## Ошибки в данных этого эффекта (пустые ссылки, неизвестные id, нулевые значения) — для
+## быстрой проверки всех исходов без прогона сцен (_test/mission_data_test).
+func validate() -> Array[String]:
+	var out: Array[String] = []
+	if target == Target.SPECIFIC and specific_god == null:
+		out.append("SPECIFIC без бога")
+	return out

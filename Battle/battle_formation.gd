@@ -124,8 +124,7 @@ func _on_unit_moved(target: Combatant):
 	var _tr_team = _state.enemies_team if not target.is_enemy else _state.heroes_team
 	for _triton in _tr_team:
 		if _triton and _triton.current_hp > 0 and _triton.special_effect_type == "triton_enemy_move_armor":
-			target.apply_stat_change("armor", -10)
-			target.active_effects.append({"stat": "armor", "value": -10, "duration": 1, "effect_id": "triton_enemy_move_armor", "source_id": &"passive.triton"})
+			_scene.effects.add_debuff(target, {"stat": "armor", "value": -10, "duration": 1, "effect_id": "triton_enemy_move_armor", "source_id": &"passive.triton"})
 			break
 	# Рассекающий волны: когда враг двигается — наносит ему 15% урона носителя
 	for _wc_u in _tr_team:

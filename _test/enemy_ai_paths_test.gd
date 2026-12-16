@@ -23,9 +23,9 @@ func _run():
 		[{"stat": "armor", "value": -35, "duration": 2, "source_id": &"draugr_juggernaut.shredding_cut"}])
 	await _rare("ships", "res://Enemies/Sea/Ships/Siren/siren.tres",
 		"res://Enemies/Sea/Ships/Siren/to_the_bottom.tres",
-		[{"stat": "accuracy", "value": -10, "duration": 2, "source_id": "A"},
-		 {"stat": "evasion", "value": -10, "duration": 2, "source_id": "B"},
-		 {"stat": "armor", "value": -10, "duration": 2, "source_id": "C"}])
+		[{"stat": "accuracy", "value": -10, "duration": 2, "source_id": &"zeus.cast_down"},
+		 {"stat": "evasion", "value": -10, "duration": 2, "source_id": &"zeus.neverending_storm"},
+		 {"stat": "armor", "value": -10, "duration": 2, "source_id": &"zeus.overthelming_winds"}])
 	print("ENEMY AI PATHS TEST FAILS=%d" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
 
@@ -58,7 +58,10 @@ func _check_paths() -> void:
 					if a != null and a.id == id: owners += 1
 			if owners == 0: _f("%s %s: ни у одного врага со скриптом нет %s" % [f, m.get_string(1), path])
 	print("константы-id: %d" % n)
-	if n < 60: _f("слишком мало констант-id (%d)" % n)
+	# 61 константа до перевода 7 врагов на WeightedAI (их особые способности теперь —
+	# special_ability_id в .tres, проверяются ниже).
+	if n < 50: _f("слишком мало констант-id (%d)" % n)
+	_check_weighted_ai_rules()
 
 func _rare(location: String, enemy_path: String, want_ability: String, effects: Array) -> void:
 	CampaignState.reset_all()
@@ -102,3 +105,22 @@ func _scan(dir_path: String) -> Array[String]:
 		for f in DirAccess.get_files_at(d):
 			if f.ends_with(".tres"): out.append(d.path_join(f))
 	return out
+
+
+## WeightedAI (ai_rule в .tres врага): особая способность и эффект условия — существующие id,
+## и способность действительно есть у этого врага.
+func _check_weighted_ai_rules() -> void:
+	var n := 0
+	for id in GameRegistry.ids_of_kind(&"character"):
+		var ch := GameRegistry.get_resource(id) as CharacterResource
+		if ch == null or ch.ai_rule == null: continue
+		n += 1
+		var rule: WeightedAI = ch.ai_rule
+		if not GameRegistry.has(rule.special_ability_id):
+			_f("%s: ai_rule.special_ability_id %s — нет такого id" % [id, rule.special_ability_id]); continue
+		var owned := false
+		for a in ch.abilities:
+			if a != null and a.id == rule.special_ability_id: owned = true
+		if not owned: _f("%s: ai_rule ссылается на %s, которой у врага нет" % [id, rule.special_ability_id])
+	print("врагов с WeightedAI: %d" % n)
+	if n < 7: _f("врагов с WeightedAI меньше 7 (%d)" % n)

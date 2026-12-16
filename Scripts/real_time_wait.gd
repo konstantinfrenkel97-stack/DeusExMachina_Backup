@@ -1,25 +1,25 @@
 extends RefCounted
 class_name RealTimeWait
 
-## Ждёт seconds РЕАЛЬНОГО (wall-clock) времени, независимо от Engine.time_scale —
-## даже когда он ровно 0.0 (пока держится пауза боя, см. battle_scene.gd::
-## _adjust_attack_effect_count). Обходит баг движка: SceneTree.create_timer(...,
-## ignore_time_scale=true) при time_scale ровно 0.0 срабатывает почти мгновенно
-## вместо честного отсчёта реального времени (проверено эмпирически: запрошенные
-## 300ms при time_scale=0.0 завершались за ~8ms). Tween.set_ignore_time_scale()
-## этим багом не страдает и отрабатывает корректно — там его использовать можно
-## и нужно (см. CombatantVisual.show_attack_effect_flash, scene_transition.gd).
-## Детерминированный режим для автоматических прогонов боёв (сравнение логов до/после
-## рефакторинга): ждём фиксированное число кадров вместо настенного времени, иначе порядок
-## событий зависит от скорости машины. В обычной игре мета не выставляется.
+## Ждёт seconds РЕАЛЬНОГО времени, независимо от скорости боя (Engine.time_scale 1–3):
+## длина звука удара, промежутки между ударами серии «Гнева Бога Грома». Задержки самого
+## боя, которые должны ускоряться и стоять на паузе, — BattleScene.battle_wait().
+##
+## Раньше здесь был опрос часов по кадрам: пауза боя ставила Engine.time_scale = 0, а при
+## нуле таймер движка с ignore_time_scale срабатывал почти сразу. Пауза теперь не трогает
+## time_scale (см. battle_scene.gd, «Пауза боя»), так что работает обычный таймер движка.
+
+## Детерминированный режим для автоматических прогонов боёв: ждём фиксированное число кадров
+## вместо настенного времени. В обычной игре мета не выставляется.
 const DETERMINISTIC_META := &"deterministic_real_time_wait"
-## Режим бота баланса (Tools/balance_bot): паузы не ждём вовсе — серия ударов (Гнев Бога
-## Грома, Нескончаемый шторм) отрабатывает сразу, как и видит её игрок до своего хода.
-## В обычной игре мета не выставляется.
+## Режим бота баланса и golden-теста ИИ: паузы не ждём вовсе — серия ударов (Гнев Бога
+## Грома, Нескончаемый шторм) отрабатывает сразу. В обычной игре мета не выставляется.
 const INSTANT_META := &"instant_real_time_wait"
 
 static func wait(node: Node, seconds: float) -> void:
 	if Engine.has_meta(INSTANT_META):
+		return
+	if not _in_tree(node):
 		return
 	if Engine.has_meta(DETERMINISTIC_META):
 		for i in maxi(1, ceili(seconds * 60.0)):
@@ -27,10 +27,9 @@ static func wait(node: Node, seconds: float) -> void:
 				return
 			await node.get_tree().process_frame
 		return
-	var start := Time.get_ticks_msec()
-	var target_ms := int(seconds * 1000.0)
-	while Time.get_ticks_msec() - start < target_ms:
-		# Сцену сменили посреди паузы (конец боя, выход в меню) — ждать больше нечего.
+	var timer := node.get_tree().create_timer(seconds, true, false, true)
+	while timer.time_left > 0.0:
+		# Сцену сменили посреди ожидания (конец боя, выход в меню) — ждать больше нечего.
 		if not _in_tree(node):
 			return
 		await node.get_tree().process_frame

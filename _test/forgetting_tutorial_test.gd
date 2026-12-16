@@ -67,13 +67,11 @@ func _run():
 		print("клик по Колодцу → окно=%s" % well_open)
 		if not well_open: _f("Колодец не открылся")
 		else:
-			var remember: Button = null
+			var remember: Button = cs._memory_well_overlay.find_child("MemoryWellRememberPast", true, false)
 			var buttons: Array = cs._memory_well_overlay.find_children("*", "Button", true, false)
 			var enabled := []
 			for b in buttons:
-				if b.visible and not b.disabled: enabled.append(b.text if b.text != "" else b.name)
-				if b.text.contains("Вспомнить прошлое") and b.name != "": 
-					if remember == null or b.get_parent().name != "MemoryWellModeTabs": remember = b
+				if b.visible and not b.disabled: enabled.append(b.name)
 			await _frames(30)
 			var blinking: bool = remember != null and remember.modulate.a < 0.95
 			for k in 40:
@@ -85,10 +83,9 @@ func _run():
 			if remember == null: _f("нет кнопки «Вспомнить прошлое»")
 			elif not blinking: _f("«Вспомнить прошлое» не подсвечена")
 			for t in enabled:
-				if str(t).contains("Забыть"): _f("вкладка «%s» доступна во время обучения" % t)
+				if str(t).contains("ForgetPain"): _f("«Забыть боль» доступна во время обучения")
 			# нажимаем «Вспомнить прошлое» (кнопка действия, не вкладка) мышью
-			var act: Button = null
-			for b in buttons: if b.visible and not b.disabled and b.text.contains("мыслей"): act = b
+			var act: Button = remember if remember != null and not remember.disabled else null
 			if act == null: _f("нет кнопки действия «Вспомнить прошлое»")
 			else:
 				await _click(act.get_global_rect().get_center()); await _frames(10)

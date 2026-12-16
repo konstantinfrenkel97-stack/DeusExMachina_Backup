@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://Missions/Effects/hero_buff_effect.gd" id="mig_fx_buff"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_majesty_delta_effect.gd" id="mig_fx_maj"]
+[ext_resource type="Script" path="res://Missions/Effects/check_difficulty_effect.gd" id="fx2_check_difficulty_effect"]
 
 [sub_resource type="Resource" id="mig_out_rest_1"]
 script = ExtResource("mig_fx_hp")
@@ -58,10 +59,15 @@ choice_text = "Подготовиться к следующему бою"
 outcome = SubResource("out_prepare")
 metadata/_custom_type_script = ExtResource("choice_script")
 
+[sub_resource type="Resource" id="fx2_out_cheat_1"]
+script = ExtResource("fx2_check_difficulty_effect")
+delta = 10
+metadata/_custom_type_script = ExtResource("fx2_check_difficulty_effect")
+
 [sub_resource type="Resource" id="out_cheat"]
 script = ExtResource("outcome_script")
 result_text = "Вы проводите время, подкупая судей, следя за соперниками, незаметно портя чужое оружие. Что бы ни ждало вас в следующем бою, вы обеспечили себе преимущество."
-next_check_difficulty_delta = 10
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_cheat_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_cheat"]

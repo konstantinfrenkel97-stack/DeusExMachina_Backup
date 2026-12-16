@@ -24,9 +24,7 @@ func _show_artifact_type_window() -> void:
 	_screen._creation_overlay.z_index = 1000
 	_screen.add_child(_screen._creation_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(_screen._creation._on_creation_bg_input)
 	_screen._creation_overlay.add_child(bg)
@@ -37,7 +35,8 @@ func _show_artifact_type_window() -> void:
 	_screen._creation_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = CampaignScreen.ROOM_PANEL_SIZE
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(CampaignScreen.ROOM_PANEL_SIZE.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -52,7 +51,7 @@ func _show_artifact_type_window() -> void:
 	var title := Label.new()
 	title.text = Tr.t("Сад творения")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -111,9 +110,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	_screen._creation_overlay.z_index = 1000
 	_screen.add_child(_screen._creation_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(_screen._creation._on_creation_bg_input)
 	_screen._creation_overlay.add_child(bg)
@@ -124,7 +121,8 @@ func _show_artifact_item_window(item_type: int) -> void:
 	_screen._creation_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = CampaignScreen.ROOM_PANEL_SIZE
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(CampaignScreen.ROOM_PANEL_SIZE.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -142,7 +140,7 @@ func _show_artifact_item_window(item_type: int) -> void:
 	var title := Label.new()
 	title.text = Tr.t("Сад творения")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(vb, [
@@ -234,7 +232,7 @@ func _make_artifact_pick_card(display_name: String, item: ItemResource, specific
 		card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 
 	var is_random := specific_path == ""
-	var already_owned := specific_path != "" and CampaignState.treasury.has(specific_path)
+	var already_owned := specific_path != "" and CampaignState.has_item_template(specific_path)
 	# Конкретный предмет можно выбрать напрямую, только если он уже был создан раньше —
 	# иначе его можно получить только через «Случайный». Нехватка мыслей саму карточку
 	# больше не блокирует — сообщение об этом покажется только при попытке создать.
@@ -268,7 +266,7 @@ func _pick_artifact_path(item_type: int, specific_path: String) -> String:
 	var pool: Array = CampaignScreen.ARTIFACT_COMMON_ITEMS[item_type]
 	var not_created: Array = []
 	for p in pool:
-		if not CampaignState.treasury.has(p):
+		if not CampaignState.has_item_template(p):
 			not_created.append(p)
 	if not not_created.is_empty():
 		return str(not_created[randi() % not_created.size()])
@@ -296,9 +294,7 @@ func _show_artifact_result(path: String) -> void:
 	_screen._creation_overlay.z_index = 1000
 	_screen.add_child(_screen._creation_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(_screen._creation._on_creation_bg_input)
 	_screen._creation_overlay.add_child(bg)
@@ -309,7 +305,8 @@ func _show_artifact_result(path: String) -> void:
 	_screen._creation_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = CampaignScreen.ROOM_PANEL_SIZE
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(CampaignScreen.ROOM_PANEL_SIZE.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()

@@ -39,74 +39,69 @@ func bot_enter() -> void:
 
 
 ## Клик по варианту (как кнопка сцены): дальше — исход и его эффекты.
-func bot_choose(choice) -> void:
+func bot_choose(choice: MissionChoice) -> void:
 	bot_action = ""
 	bot_last_check = {}
 	_on_choice_pressed(choice)
 
 
-func bot_is_choice_available(choice) -> bool:
+func bot_is_choice_available(choice: MissionChoice) -> bool:
 	return _is_choice_available(choice)
 
 
-func _pick_outcome(choice):
-	var stat_check = _res_prop(choice, "stat_check", null)
+func _pick_outcome(choice: MissionChoice) -> MissionOutcome:
+	var stat_check: StatCheck = choice.stat_check
 	if stat_check == null:
 		return super(choice)
 	var chance: float = stat_check.success_chance_percent(MissionState.selected_heroes, MissionState.pending_check_difficulty_delta)
-	var picked = super(choice)
+	var picked := super(choice)
 	bot_last_check = {
 		"stat": stat_check.display_stat(),
 		"chance": chance,
-		"success": picked == _res_prop(choice, "success_outcome", null),
+		"success": picked == choice.success_outcome,
 	}
 	return picked
 
 
 ## В игре — текст исхода и кнопка «Продолжить»; здесь сразу применяем исход.
-func _present_outcome(outcome, _choice) -> void:
+func _present_outcome(outcome: MissionOutcome, _choice: MissionChoice) -> void:
 	_apply_outcome_effects(outcome)
 
 
-## Как в mission_scene.gd, только переходы — через bot_action.
-func _apply_outcome_effects(outcome) -> void:
+## Как в mission_scene.gd, только переходы — через bot_action. Награды и эффекты —
+## той же _apply_outcome_state(), что и в игре.
+func _apply_outcome_effects(outcome: MissionOutcome) -> void:
 	if outcome == null:
 		_advance_or_finish_mission()
 		return
-	for reward in _array_prop(outcome, "rewards"):
-		_grant_and_record_reward(reward)
-	_rest_counter_forced_failure = false
-	_apply_outcome_mission_effects(outcome)
-	if bool(_res_prop(outcome, "end_mission_as_failure", false)) or _rest_counter_forced_failure:
-		bot_end_reason = "rest_counter" if _rest_counter_forced_failure else "scripted_failure"
+	if _apply_outcome_state(outcome):
+		bot_end_reason = "rest_counter" if MissionState.outcome_forced_failure else "scripted_failure"
 		_finish_mission(false, true)
 		return
-	if bool(_res_prop(outcome, "restart_current_scene", false)):
+	if outcome.restart_current_scene:
 		bot_action = "choose"
 		return
-	var next_scene = _res_prop(outcome, "next_scene", null) as MissionSceneResource
-	var battle = _res_prop(outcome, "battle", null)
-	if battle != null:
-		MissionState.next_scene_after_battle = next_scene
-		_launch_battle(battle, outcome)
+	if outcome.battle != null:
+		MissionState.next_scene_after_battle = outcome.next_scene
+		_launch_battle(outcome.battle, outcome)
 		return
-	if next_scene != null:
-		MissionState.set_current_scene(next_scene)
+	if outcome.next_scene != null:
+		MissionState.set_current_scene(outcome.next_scene)
 		bot_action = "choose"
 		return
 	_advance_or_finish_mission()
 
 
-func _launch_battle(battle, outcome = null) -> void:
+func _launch_battle(battle: BattleConfig, outcome: MissionOutcome = null) -> void:
 	_prepare_direct_battle(battle)
 	_arm_post_battle_effects(outcome)
 	bot_action = "battle"
 
 
-func _handle_legacy(choice) -> void:
-	var next_scene = _res_prop(choice, "next_scene", null) as MissionSceneResource
-	var formation = _res_prop(choice, "formation", null)
-	if formation != null or bool(_res_prop(choice, "launch_battle", false)):
+func _handle_legacy(choice: MissionChoice) -> void:
+	var next_scene: MissionSceneResource = choice.next_scene
+	var formation: FormationResource = choice.formation
+	if formation != null or choice.launch_battle:
 		MissionState.next_scene_after_battle = next_scene
 		if formation != null:
 			CombatManager.battle.formation_enemies = formation.get_enemy_paths()

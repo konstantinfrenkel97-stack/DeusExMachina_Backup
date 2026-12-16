@@ -11,21 +11,8 @@ var _screen: CampaignScreen
 func _init(owner_scene: CampaignScreen) -> void:
 	_screen = owner_scene
 
-func _make_god_detail_panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = CampaignScreen.GOD_DETAIL_BG_COLOR
-	style.border_color = CampaignScreen.GOD_DETAIL_ACCENT_COLOR
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 6
-	style.corner_radius_top_right = 6
-	style.corner_radius_bottom_left = 6
-	style.corner_radius_bottom_right = 6
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 10
-	style.content_margin_bottom = 10
-	return style
-
+func _make_god_detail_panel_style() -> StyleBox:
+	return UiStyle.panel(false, 10.0)
 func _make_god_separator() -> HSeparator:
 	var sep := HSeparator.new()
 	var line := StyleBoxLine.new()
@@ -73,9 +60,7 @@ func _show_god_detail(god_path: String) -> void:
 	# бы под ними.
 	_screen._god_overlay.z_index = 1000
 
-	var dark_bg := ColorRect.new()
-	dark_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dark_bg.color = Color(0, 0, 0, 0.75)
+	var dark_bg := UiStyle.make_backdrop()
 	# Любой клик по тёмному фону (вне панели) закрывает страницу.
 	dark_bg.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
@@ -144,7 +129,7 @@ func _build_god_left_column() -> Control:
 
 	var title := Label.new()
 	title.text = res.unit_name
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(title)
 
@@ -163,13 +148,20 @@ func _build_god_left_column() -> Control:
 	stats_title.theme_type_variation = &"Label18"
 	vb.add_child(stats_title)
 
-	vb.add_child(_screen._make_stat_icon_row("health", "%d" % res.max_hp))
-	vb.add_child(_screen._make_stat_icon_row("attack", "%d" % res.damage))
-	vb.add_child(_screen._make_stat_icon_row("armor", "%d" % res.armor))
-	vb.add_child(_screen._make_stat_icon_row("initiative", "%d" % res.initiative))
-	vb.add_child(_screen._make_stat_icon_row("accuracy", "%d" % res.accuracy))
-	vb.add_child(_screen._make_stat_icon_row("evasion", "%d" % res.evasion))
-	vb.add_child(_screen._make_stat_icon_row("luck", "%d%%" % int(res.crit_chance * 100)))
+	# Характеристики — двумя колонками (как в карточке юнита в бою): окно не вылезает
+	# за экран при тексте 16 px и крупных иконках способностей.
+	var stats_grid := GridContainer.new()
+	stats_grid.columns = 2
+	stats_grid.add_theme_constant_override("h_separation", 28)
+	stats_grid.add_theme_constant_override("v_separation", 4)
+	vb.add_child(stats_grid)
+	stats_grid.add_child(_screen._make_stat_icon_row("health", "%d" % res.max_hp))
+	stats_grid.add_child(_screen._make_stat_icon_row("attack", "%d" % res.damage))
+	stats_grid.add_child(_screen._make_stat_icon_row("armor", "%d" % res.armor))
+	stats_grid.add_child(_screen._make_stat_icon_row("initiative", "%d" % res.initiative))
+	stats_grid.add_child(_screen._make_stat_icon_row("accuracy", "%d" % res.accuracy))
+	stats_grid.add_child(_screen._make_stat_icon_row("evasion", "%d" % res.evasion))
+	stats_grid.add_child(_screen._make_stat_icon_row("luck", "%d%%" % int(res.crit_chance * 100)))
 
 	var fade_mult := res.get_forgetting_multiplier()
 	if fade_mult < 1.0:
@@ -195,7 +187,7 @@ func _build_god_left_column() -> Control:
 
 	if abilities.size() > 0:
 		var abilities_grid := GridContainer.new()
-		abilities_grid.columns = max(1, int(ceil(float(abilities.size()) / 2.0)))
+		abilities_grid.columns = mini(3, max(1, abilities.size()))
 		abilities_grid.add_theme_constant_override("h_separation", 8)
 		abilities_grid.add_theme_constant_override("v_separation", 8)
 		abilities_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -210,7 +202,7 @@ func _make_ability_button(ability: AbilityResource) -> Button:
 	var icon := ability.get_icon_texture()
 	btn.icon = icon
 	btn.text = "" if icon != null else Tr.t(ability.name)
-	btn.add_theme_font_size_override("font_size", 15)
+	btn.add_theme_font_size_override("font_size", 16)
 	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER if icon != null else HORIZONTAL_ALIGNMENT_LEFT
 	btn.custom_minimum_size = CampaignScreen._ABILITY_ICON_BUTTON_SIZE if icon != null else Vector2(0, 36)
 	btn.size = CampaignScreen._ABILITY_ICON_BUTTON_SIZE if icon != null else btn.size
@@ -243,7 +235,7 @@ func _build_god_center_column() -> Control:
 		if tex != null:
 			var tex_rect := TextureRect.new()
 			tex_rect.texture = tex
-			tex_rect.custom_minimum_size = Vector2(340, 340)
+			tex_rect.custom_minimum_size = Vector2(290, 290)
 			tex_rect.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 			tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			tex_rect.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -373,9 +365,7 @@ func _show_equip_picker(slot_type: int) -> void:
 	_screen._equip_picker_overlay.z_index = 1200  # поверх страницы персонажа (z_index 1000)
 	_screen.add_child(_screen._equip_picker_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed:
@@ -404,7 +394,7 @@ func _show_equip_picker(slot_type: int) -> void:
 	var title := Label.new()
 	title.text = Tr.t("Выбор: %s") % CampaignScreen._EQUIP_SLOT_NAMES[slot_type]
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	var unequip_btn := Button.new()
@@ -442,7 +432,7 @@ func _show_equip_picker(slot_type: int) -> void:
 	_screen._equip_picker_info_label.bbcode_enabled = true
 	_screen._equip_picker_info_label.fit_content = false
 	_screen._equip_picker_info_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_screen._equip_picker_info_label.add_theme_font_size_override("normal_font_size", 14)
+	_screen._equip_picker_info_label.add_theme_font_size_override("normal_font_size", 16)
 	_screen._equip_picker_info_label.add_theme_font_size_override("bold_font_size", 16)
 	_screen._equip_picker_info_label.text = Tr.t("[i]Наведите на артефакт, чтобы увидеть описание[/i]")
 	_screen._equip_picker_info_panel.add_child(_screen._equip_picker_info_label)
@@ -457,7 +447,7 @@ func _show_equip_picker(slot_type: int) -> void:
 		owned_counts[item_path] = int(owned_counts.get(item_path, 0)) + 1
 
 	for item_path in owned_counts.keys():
-		var item := load(item_path) as ItemResource
+		var item := ItemRef.load_item(item_path)
 		if item == null:
 			continue
 		if item.item_type != needed_type:
@@ -606,7 +596,7 @@ func _item_info_bbcode(item: ItemResource) -> String:
 	return "\n".join(lines)
 
 func _equip_item(item_path: String) -> void:
-	var item := load(item_path) as ItemResource
+	var item := ItemRef.load_item(item_path)
 	if item == null:
 		return
 	if item.restricted_god_path != "" and item.restricted_god_path != _screen._current_god_path:

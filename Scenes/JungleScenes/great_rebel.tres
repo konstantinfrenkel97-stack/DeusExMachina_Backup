@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://fn4cj3u8rsvt" path="res://Missions/reward.gd" id="reward_script"]
 [ext_resource type="Resource" uid="uid://bglbr7sxbyn23" path="res://Essence/essence_death.tres" id="essence_death"]
 [ext_resource type="Resource" path="res://Gods/Shiva/Shiva.tres" id="shiva"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="check_accuracy"]
 script = ExtResource("stat_check_script")
@@ -54,6 +56,13 @@ value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_promise_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "jungle"
+all_heroes = true
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_accuracy_vs_monkey_king")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_promise"]
 script = ExtResource("outcome_script")
 result_text = "Как боги и хранители мирового порядка, вы не можете позволить, чтобы какая-то обезьяна бесчинствовала и попирала законы мироздания. Вы торжественно клянетесь темным людям, что восстановите гармонию и мировой порядок.
@@ -61,9 +70,7 @@ result_text = "Как боги и хранители мирового поряд
 «Да пребудет с вами удача, о могучие боги!»
 
 Вам известен ваш Немезис."
-nemesis_buff_all_heroes = true
-nemesis_buff_stat = SubResource("buff_accuracy_vs_monkey_king")
-nemesis_buff_location_id = "jungle"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_promise_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_promise"]
@@ -79,6 +86,13 @@ value = 10
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_send_home_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "jungle"
+god = ExtResource("shiva")
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_shiva_luck_vs_monkey_king")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_send_home"]
 script = ExtResource("outcome_script")
 result_text = "Шива выходит вперед. Тени оплетают его ноги.
@@ -91,9 +105,7 @@ result_text = "Шива выходит вперед. Тени оплетают �
 «Нельзя терять времени. Мы должны найти эту обезьяну и лишить бессмертия. Вычеркнул свое имя из книги… Нельзя терять время… Пока другие не узнали, что так можно сделать…»
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("shiva")
-nemesis_buff_stat = SubResource("buff_shiva_luck_vs_monkey_king")
-nemesis_buff_location_id = "jungle"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_send_home_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_send_home"]

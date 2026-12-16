@@ -34,14 +34,17 @@ var granted_rewards: Array[Dictionary] = []
 ## Устанавливается эффектом сцены (напр. "жульничество"), сбрасывается сразу при использовании.
 var pending_check_difficulty_delta: int = 0
 ## Флаги внутри текущего прохождения миссии (String -> true). Сцена может выставить
-## флаг через MissionOutcome.set_mission_flag, а более поздняя сцена — прочитать его
+## флаг через FlagEffect (Missions/Effects/flag_effect.gd), а более поздняя сцена — прочитать его
 ## через MissionChoice.flag_outcomes, чтобы выбрать другой итог. Сбрасываются при
 ## старте и при завершении миссии — флаги не переживают саму миссию.
 var mission_flags: Dictionary = {}
 ## Общий "счётчик отдыха" для сцен-циклов вроде "Отдохнуть ещё немного" (см.
-## MissionOutcome.rest_counter_delta и mission_scene.gd::_apply_outcome_mission_effects).
+## Missions/Effects/rest_counter_effect.gd).
 ## Мисси-скоуп: сбрасывается вместе с остальным прохождением.
 var rest_counter: int = 0
+## Взводится эффектом исхода (RestCounterEffect), если миссия должна немедленно
+## провалиться; mission_scene сбрасывает его перед применением исхода и проверяет после.
+var outcome_forced_failure: bool = false
 ## Статистика урона/лечения за миссию, по каждому богу отряда — для итогового экрана
 ## после завершения миссии (см. mission_scene.gd::_show_mission_stats_summary).
 ## hero_path -> {"dealt": int, "taken": int, "healed": int}. Копится во всех боях
@@ -155,7 +158,7 @@ func add_hero_damage_healed(hero_path: String, amount: int) -> void:
 
 ## Прирост забвения за миссию, по каждому богу (для итогового экрана статистики —
 ## см. mission_scene.gd::_add_hero_stats_row()). Копится из всех источников: 0.5 за
-## саму миссию (в её конце), hero_forgetting_delta сцен, смерть в бою
+## саму миссию (в её конце), ForgettingDeltaEffect исходов, смерть в бою
 ## (battle_scene.gd::_apply_death_fading), сдача (battle_scene.gd::_do_surrender).
 func add_hero_forgetting_gained(hero_path: String, amount: float) -> void:
 	if amount <= 0.0:

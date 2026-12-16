@@ -189,7 +189,7 @@ func _formation_names(formation) -> Array:
 
 
 ## Поля MissionOutcome, которые не являются эффектами (текст, переходы, служебные поля Resource).
-const _OUTCOME_SKIP_FIELDS := ["result_text", "result_text_key", "next_scene", "battle", "script", "resource_name",
+const _OUTCOME_SKIP_FIELDS := ["result_text", "next_scene", "battle", "script", "resource_name",
 	"resource_path", "resource_local_to_scene", "resource_scene_unique_id"]
 
 ## Исход варианта: бой, переход и все ненулевые эффекты (поля MissionOutcome).
@@ -221,11 +221,39 @@ func _outcome_dict(kind: String, o: MissionOutcome, queue: Array) -> Dictionary:
 			if v != "":
 				effects[prop_name] = v
 		elif v is Array:
-			if not v.is_empty():
+			if prop_name == "effects":
+				var list: Array = []
+				for e in v:
+					if e is MissionEffect:
+						list.append(_effect_dict(e))
+				if not list.is_empty():
+					effects[prop_name] = list
+			elif not v.is_empty():
 				effects[prop_name] = v.size()
 		elif v is Resource:
 			effects[prop_name] = v.resource_path if v.resource_path != "" else true
 	d["effects"] = effects
+	return d
+
+
+## Эффект исхода для карты миссий: класс и все его НЕнулевые настройки.
+func _effect_dict(e: MissionEffect) -> Dictionary:
+	var d := {"type": str(e.get_script().get_global_name())}
+	for prop in e.get_property_list():
+		if not (int(prop.get("usage", 0)) & PROPERTY_USAGE_SCRIPT_VARIABLE):
+			continue
+		var v = e.get(prop.name)
+		if v is bool or v is int or v is float or v is String:
+			if v:
+				d[prop.name] = v
+		elif v is Array:
+			if not v.is_empty():
+				var items: Array = []
+				for x in v:
+					items.append(MissionEffect.describe_buff(x).text if x is BuffEntry else str(x))
+				d[prop.name] = items
+		elif v is Resource:
+			d[prop.name] = v.resource_path if v.resource_path != "" else str(v)
 	return d
 
 

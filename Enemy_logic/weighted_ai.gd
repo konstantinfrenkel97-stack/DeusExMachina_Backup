@@ -31,6 +31,9 @@ enum Fallback {
 @export_range(0.0, 1.0, 0.01) var chance: float = 0.7
 @export var usable_check: UsableCheck = UsableCheck.LENIENT
 @export var condition: Condition = Condition.NONE
+## Эффект для условий SELF_*_EFFECT: effect_id эффекта (напр. "warrior_of_day_stance")
+## ИЛИ id способности-источника (source_id, напр. "jester.sure_hit") — для обычных баффов,
+## у которых своего effect_id нет.
 @export var condition_effect_id: String = ""
 @export_range(0.0, 1.0, 0.01) var condition_hp_fraction: float = 0.5
 ## Порядок «условие → бросок → поиск способности» (иначе «способность → условие → бросок»).
@@ -70,9 +73,19 @@ func _usable(monster: Combatant, ab: AbilityResource) -> bool:
 func _condition_ok(monster: Combatant) -> bool:
 	match condition:
 		Condition.SELF_LACKS_EFFECT:
-			return not EnemyAI.has_effect(monster, condition_effect_id)
+			return not _has_condition_effect(monster)
 		Condition.SELF_HAS_EFFECT:
-			return EnemyAI.has_effect(monster, condition_effect_id)
+			return _has_condition_effect(monster)
 		Condition.SELF_HP_BELOW:
 			return float(monster.current_hp) / float(monster.max_hp) < condition_hp_fraction
 	return true
+
+
+func _has_condition_effect(monster: Combatant) -> bool:
+	if EnemyAI.has_effect(monster, condition_effect_id):
+		return true
+	var source := StringName(condition_effect_id)
+	for e in monster.active_effects:
+		if Combatant._effect_get(e, "source_id", &"") == source:
+			return true
+	return false

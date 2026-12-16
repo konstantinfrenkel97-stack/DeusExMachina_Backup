@@ -32,7 +32,7 @@ func _run():
 		await get_tree().process_frame
 	var scn = get_tree().current_scene
 	scn._voice_line_busy_until_msec = 1 << 40
-	for u in scn.state.heroes_team: if u and u.unit_name == "Тор": thor = u
+	for u in scn.state.heroes_team: if u and u.unit_id == &"thor": thor = u
 	for u in scn.state.heroes_team + scn.state.enemies_team: if u: u.max_hp = 100000; u.current_hp = 100000
 	var log := []
 	scn.events.log_line.connect(func(t): log.append(t))

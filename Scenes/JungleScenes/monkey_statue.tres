@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://Missions/buff_entry.gd" id="buff_entry_script"]
 [ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Saru/Saru.tres" id="enemy_saru"]
 [ext_resource type="Resource" path="res://Essence/essence_nature.tres" id="essence_nature"]
+[ext_resource type="Script" path="res://Missions/Effects/thoughts_delta_effect.gd" id="fx2_thoughts_delta_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="formation_saru4"]
 script = ExtResource("formation_script")
@@ -151,13 +153,18 @@ resource = ExtResource("essence_nature")
 amount = 1
 metadata/_custom_type_script = ExtResource("reward_script")
 
+[sub_resource type="Resource" id="fx2_out_sacrifice_1"]
+script = ExtResource("fx2_thoughts_delta_effect")
+amount = -200
+metadata/_custom_type_script = ExtResource("fx2_thoughts_delta_effect")
+
 [sub_resource type="Resource" id="out_sacrifice"]
 script = ExtResource("outcome_script")
 result_text = "Может, это и странно, но вы решаете уважить случайно встреченную статую. Вы оставляете несколько ценных предметов у ее ног и готовитесь идти в обходной путь, когда из леса медленно выходят обезьяны. Переступая на длинных лапах и глядя на вас спокойно, они окружают вас, целое море золотистых спин.
 Какое-то время висит тишина, а потом они прыгают. Но не на вас, а на ветки. Вы наблюдаете удивительное зрелище. Животные образуют живой мост, сцепляясь лапами. Вскоре дерево на этой стороне оказывается соединено с деревом на том берегу, плотной линией из золотой шерсти и мышц. А другие обезьяны уже хватают вас за руки и поднимают. С удивительной силой они передают вас по живой цепочке, перенося над водой и аккуратно ставя на мягкую землю на другом берегу.
 Когда вы все оказываетесь на той стороне, обезьяний мост распадается, и звери разбредаются, исчезая в тени деревьев. Вам остается лишь дивиться чудесам природы да размышлять о том, как теперь возвращаться обратно."
 rewards = Array[ExtResource("reward_script")]([SubResource("reward_nature")])
-thoughts_delta = -200
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_sacrifice_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_sacrifice"]

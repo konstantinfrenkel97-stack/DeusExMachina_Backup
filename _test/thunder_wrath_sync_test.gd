@@ -38,7 +38,7 @@ func _run():
 	scn._voice_line_busy_until_msec = 1 << 40
 	for u in scn.state.heroes_team: if u: u.max_hp = 100000; u.current_hp = 100000
 	for u in scn.state.enemies_team: if u: u.max_hp = 100000; u.current_hp = 100000; u.evasion = 0
-	for u in scn.state.heroes_team: if u and u.unit_name == "Зевс": zeus = u
+	for u in scn.state.heroes_team: if u and u.unit_id == &"zeus": zeus = u
 	var wrath_idx := -1
 	for i in zeus.active_abilities.size():
 		var ab = zeus.active_abilities[i]

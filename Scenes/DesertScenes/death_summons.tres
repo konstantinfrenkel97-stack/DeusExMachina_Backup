@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://Essence/essence_chaos.tres" id="r_chaos"]
 [ext_resource type="Resource" path="res://Essence/essence_power.tres" id="r_power"]
 [ext_resource type="Resource" path="res://Gods/Osiris/Osiris.tres" id="r_osiris"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="reward_1"]
 script = ExtResource("s_reward")
@@ -70,6 +72,13 @@ value = 3
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
 
+[sub_resource type="Resource" id="fx2_outcome_8_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "desert"
+god = ExtResource("r_osiris")
+buffs = Array[ExtResource("s_buff")]([SubResource("buff_7")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="outcome_8"]
 script = ExtResource("s_outcome")
 result_text = "Осирис поднимает руку над пергаментом. Черный Анкх светлеет и становится золотым. Он возвращает бумагу жрице.
@@ -80,9 +89,7 @@ result_text = "Осирис поднимает руку над пергамен�
 \"Как вам будет угодно. Владыка смерти ждет вас, бог Осирис.\"
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("r_osiris")
-nemesis_buff_stat = SubResource("buff_7")
-nemesis_buff_location_id = "desert"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_8_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_9"]

@@ -19,11 +19,18 @@ const MISSION_BY_DIR := {
 	"TunnelsScenes": "res://Missions/Tunnels/tunnels_mission_2.tres", "Scenes": "res://Missions/Stars/stars_mission_2.tres",
 }
 var fails := 0
-var stats := {"cases": 0, "outcomes_covered": 0, "rewards": 0, "effects": 0, "battles": 0, "battle_buffs": 0, "thor_checks": 0, "skipped_disabled": 0}
+var stats := {"grouped_skipped": 0, "cases": 0, "outcomes_covered": 0, "rewards": 0, "effects": 0, "battles": 0, "battle_buffs": 0, "thor_checks": 0, "skipped_disabled": 0}
 var covered := {}
 var all_outcomes := {}
 var only: String = ""
 var max_attempts := 16
+## --shard=i/n: этот процесс проверяет каждую n-ю сцену, начиная с i (0 ≤ i < n), — чтобы
+## гонять проверку в несколько процессов параллельно (Tools/run_real_flow.sh).
+## Без --all исходы одного вида прогоняются один раз (см. _outcome_kind).
+var exhaustive := false
+var kinds_covered := {}
+var shard_index := 0
+var shard_count := 1
 
 func _f(msg: String) -> void:
 	fails += 1
@@ -35,6 +42,10 @@ func _ready() -> void:
 		if a.begins_with("--only="): only = a.trim_prefix("--only=")
 		if a.begins_with("--squad="): SQUAD = Array(a.trim_prefix("--squad=").split(","))
 		if a.begins_with("--attempts="): max_attempts = int(a.trim_prefix("--attempts="))
+		if a == "--all": exhaustive = true
+		if a.begins_with("--shard="):
+			var parts := a.trim_prefix("--shard=").split("/")
+			shard_index = int(parts[0]); shard_count = maxi(1, int(parts[1]))
 	# узел-драйвер должен пережить смену сцен: отвязываем его от current_scene
 	get_tree().current_scene = null
 	call_deferred("_run")
@@ -42,27 +53,57 @@ func _ready() -> void:
 func _run() -> void:
 	var scenes := _list("res://Scenes")
 	scenes.sort()
+	# 1) Список прогонов — заранее и одинаково в каждом процессе: выбор берётся, если хотя
+	#    бы один его исход — ещё не встречавшегося «вида» (_outcome_kind). Ошибка в коде вида
+	#    проявилась бы на любом его исходе; данные КАЖДОГО исхода (ссылки, id, значения)
+	#    проверяет быстрый mission_data_test, без прогона сцен. --all — все выборы.
+	# 2) Процессы (--shard=i/N) делят уже отобранные прогоны, а не сцены, — виды не
+	#    повторяются между процессами.
+	var picked: Array = []  # [path, scene, choice_index]
+	var kinds := {}
 	for path in scenes:
 		if only != "" and not (only.split(",") as Array).any(func(x): return path.find(x) >= 0): continue
 		var sc = load(path)
 		if not (sc is MissionSceneResource): continue
-		var choices: Array = sc.choices
-		for ci in choices.size():
-			var c = choices[ci]
+		for ci in sc.choices.size():
+			var c = sc.choices[ci]
 			if c == null: continue
 			var outs := _outcomes_of(c)
-			for o in outs: all_outcomes[o] = path
 			if outs.is_empty(): continue
-			var has_check: bool = c.get("stat_check") != null
-			var seen := {}
-			for attempt in (max_attempts if has_check else 1):
-				var res = await _run_case(path, sc, ci, attempt)
-				if res == null: break
-				seen[res] = true
-				if seen.size() >= outs.size(): break
+			var new_kind := exhaustive
+			for o in outs:
+				all_outcomes[o] = path
+				var k := _outcome_kind(c, o)
+				if not kinds.has(k):
+					kinds[k] = true
+					new_kind = true
+			if new_kind: picked.append([path, sc, ci])
+			else: stats.grouped_skipped += outs.size()
+	print("видов исходов: %d, прогонов: %d из выборов с исходами (процесс %d/%d)" % [kinds.size(), picked.size(), shard_index, shard_count])
+	for pi in picked.size():
+		if pi % shard_count != shard_index: continue
+		var path: String = picked[pi][0]
+		var sc = picked[pi][1]
+		var ci: int = picked[pi][2]
+		var c = sc.choices[ci]
+		var outs := _outcomes_of(c)
+		var has_check: bool = c.get("stat_check") != null
+		var seen := {}
+		for attempt in (max_attempts if has_check else 1):
+			var res = await _run_case(path, sc, ci, attempt)
+			if res == null: break
+			seen[res] = true
+			kinds_covered[_outcome_kind(c, res)] = true
+			if seen.size() >= outs.size(): break
 	var missing := 0
 	for o in all_outcomes.keys():
 		if not covered.has(o): missing += 1
+	# Виды, которые ни один процесс не дошёл (кнопка выбора недоступна в новой кампании и т.п.).
+	if shard_count == 1:
+		var unreached: Array = kinds.keys().filter(func(k): return not kinds_covered.has(k))
+		print("видов без прогона: %d" % unreached.size())
+		for k in unreached: print("  вид без прогона: ", k)
+	print("видов исходов проверено: %d" % kinds_covered.size())
 	print("REAL FLOW: ", stats, " outcomes_total=", all_outcomes.size(), " not_reached=", missing, " FAILS=", fails)
 	get_tree().quit(1 if fails > 0 else 0)
 
@@ -139,6 +180,17 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 	var outcome = null
 	if c.stat_check != null:
 		var chance: float = c.stat_check.success_chance_percent(MissionState.selected_heroes, MissionState.pending_check_difficulty_delta)
+		# Нужный исход — подбором зерна ГСЧ, а не повторами наугад: чётная попытка — успех,
+		# нечётная — провал. Бросок делает сама игра (mission_scene._pick_outcome) тем же
+		# randf() с этим зерном, так что путь выполнения настоящий; раньше при шансе 76%
+		# провал искался до 16 полными прогонами сцены.
+		var want_success := attempt % 2 == 0
+		for k in 500:
+			seed(s + k)
+			if (randf() * 100.0 < chance) == want_success:
+				s += k
+				break
+		seed(s)
 		outcome = c.success_outcome if randf() * 100.0 < chance else c.failure_outcome
 	else:
 		outcome = c.outcome
@@ -250,7 +302,9 @@ func _check_rewards(tag: String, o, pre: Dictionary) -> void:
 	if total_new != fixed + random_items: _f("%s: в сокровищницу добавлено %d, ожидалось %d" % [tag, total_new, fixed + random_items])
 	for p in cur_exp.keys():
 		var want: int = maxi(0, int(pre.cur.get(p, 0)) + int(cur_exp[p]))
-		if p == CampaignState.THOUGHTS_PATH: want += int(o.get("thoughts_delta")) if o.get("thoughts_delta") != null else 0
+		if p == CampaignState.THOUGHTS_PATH:
+			for e in o.effects:
+				if e is ThoughtsDeltaEffect: want += e.amount
 		if CampaignState.currencies.get_currency_amount(p) != want: _f("%s: валюта %s = %d, ожидалось %d" % [tag, p.get_file(), CampaignState.currencies.get_currency_amount(p), want])
 
 ## Сверка эффектов исхода с независимо посчитанным ожиданием. Возвращает ожидание для боя.
@@ -267,6 +321,7 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 		if e == null: continue
 		stats.effects += 1
 		if e is EnemyBuffEffect: enemy += e.buffs.size(); continue
+		if not (e is HeroTargetEffect): continue  # прочие эффекты не трогают HP/величие/очереди баффов
 		var targets: Array = []; var is_random := false
 		match e.target:
 			HeroTargetEffect.Target.TEAM: targets = alive.duplicate()
@@ -306,7 +361,9 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 			else:
 				for t in targets: tgt_maj_next[t] = int(tgt_maj_next.get(t, 0)) + e.delta
 	# немедленные HP / величие (кроме исходов с ещё не перенесёнными полями, меняющими HP)
-	var other_hp_fields := float(o.get("highest_armor_hero_hp_percent_delta")) != 0.0
+	var other_hp_fields := false
+	for e in o.effects:
+		if e is GodBonusEffect and e.hp_percent_now != 0: other_hp_fields = true
 	if not random_hp and not other_hp_fields:
 		for g in exp_hp.keys():
 			if CampaignState.gods.get_god_current_hp(g) != int(exp_hp[g]): _f("%s: HP %s = %d, ожидалось %d" % [tag, g.get_file(), CampaignState.gods.get_god_current_hp(g), int(exp_hp[g])])
@@ -317,7 +374,9 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 	for g in exp_maj.keys():
 		if MissionState.get_hero_majesty(g) != int(exp_maj[g]): _f("%s: величие %s = %d, ожидалось %d" % [tag, g.get_file(), MissionState.get_hero_majesty(g), int(exp_maj[g])])
 	# очереди
-	var rest_extra := 1 if int(o.get("rest_counter_delta")) > 0 else 0
+	var rest_extra := 0
+	for e in o.effects:
+		if e is RestCounterEffect and e.delta > 0: rest_extra = 1
 	var d_team: int = CombatManager.battle.hero_buffs.size() - int(pre.q_team)
 	if d_team != team_once and d_team != team_once + rest_extra: _f("%s: баффы отряду на бой %d, ожидалось %d" % [tag, d_team, team_once])
 	if CombatManager.mission_team_buffs.size() - int(pre.q_team_end) != team_end: _f("%s: баффы отряду до конца миссии %d, ожидалось %d" % [tag, CombatManager.mission_team_buffs.size() - int(pre.q_team_end), team_end])
@@ -360,7 +419,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	for h in scn.state.heroes_team:
 		if h == null: continue
 		for ae in h.active_effects:
-			if ae is Dictionary and ae.get("source_id", "") == "Заклинание":
+			if ae is Dictionary and ae.get("source_id", &"") == &"mission.spell":
 				var k := "%s%+d/%dх" % [ae.get("stat"), int(ae.get("value")), int(ae.get("duration"))]
 				hb[k] = int(hb.get(k, 0)) + 1
 	print("BATTLE %s | enemies=%s | hero_mission_buffs=%s" % [tag, en, hb])
@@ -373,7 +432,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	for e in scn.state.enemies_team:
 		if e == null: continue
 		for ae in e.active_effects:
-			if ae is Dictionary and ae.get("source_id", "") == "Заклинание": spell_on_enemies += 1
+			if ae is Dictionary and ae.get("source_id", &"") == &"mission.spell": spell_on_enemies += 1
 	var alive_enemies := 0
 	for e in scn.state.enemies_team: if e != null and e.current_hp > 0: alive_enemies += 1
 	if int(exp.enemy) > 0 and spell_on_enemies < int(exp.enemy): _f("%s: на врагах %d баффов миссии, ожидалось не меньше %d" % [tag, spell_on_enemies, int(exp.enemy)])
@@ -381,7 +440,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 		if h == null: continue
 		var n_spell := 0
 		for ae in h.active_effects:
-			if ae is Dictionary and ae.get("source_id", "") == "Заклинание": n_spell += 1
+			if ae is Dictionary and ae.get("source_id", &"") == &"mission.spell": n_spell += 1
 		stats.battle_buffs += n_spell
 		var want_n: int = int((exp.get("per_hero", {}) as Dictionary).get(h.source_resource_path, 0))
 		if n_spell != want_n: _f("%s: на бойце %s баффов миссии %d, в очередях было %d" % [tag, h.source_resource_path.get_file(), n_spell, want_n])
@@ -413,3 +472,35 @@ func _list(root: String) -> Array:
 	for f in DirAccess.get_files_at(root):
 		if f.ends_with(".tres"): out.append(root + "/" + f)
 	return out
+
+
+## «Вид» исхода для группировки: что за выбор (проверка характеристики, флаги, нужный бог),
+## какие виды эффектов (класс + режим) и наград, куда ведёт (сцена, та же сцена, бой —
+## с модификаторами или без, провал миссии), есть ли постбоевые флаги.
+func _outcome_kind(c, o) -> String:
+	var parts: Array[String] = []
+	parts.append("check" if c.stat_check != null else ("flags" if not (c.flag_outcomes as Dictionary).is_empty() else "plain"))
+	if c.required_god != null: parts.append("god")
+	var fx: Array[String] = []
+	for e in o.effects:
+		if e == null: continue
+		var k := str(e.get_script().get_global_name())
+		for mode in ["kind", "scope", "target"]:
+			if mode in e: k += ":" + str(e.get(mode))
+		fx.append(k)
+	fx.sort()
+	parts.append("fx=" + ",".join(fx))
+	var rw: Array[String] = []
+	for r in o.rewards:
+		if r != null: rw.append(str(r.kind) + ("r" if r.use_random_item_type or r.use_random_item_rarity else ""))
+	rw.sort()
+	parts.append("rw=" + ",".join(rw))
+	if o.end_mission_as_failure: parts.append("fail")
+	elif o.restart_current_scene: parts.append("restart")
+	elif o.battle != null:
+		parts.append("battle" + ("+hm" if not o.battle.hero_modifiers.is_empty() else "") + ("+em" if not o.battle.enemy_modifiers.is_empty() else ""))
+		if o.zero_hero_majesty_after_battle: parts.append("zero_maj")
+		if o.restore_hero_hp_to_pre_battle_after_battle: parts.append("restore_hp")
+	elif o.next_scene != null: parts.append("next")
+	else: parts.append("end")
+	return "|".join(parts)

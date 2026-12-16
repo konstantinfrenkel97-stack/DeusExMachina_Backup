@@ -45,8 +45,7 @@ func _on_language_changed(_locale: String) -> void:
 
 
 func _build() -> void:
-	var backdrop := ColorRect.new()
-	backdrop.color = Color(0, 0, 0, 0.72)
+	var backdrop := UiStyle.make_backdrop()
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(backdrop)
@@ -154,22 +153,7 @@ func _add_tab(tabs: TabContainer, title: String) -> VBoxContainer:
 
 
 func _apply_panel_style(panel: PanelContainer) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.09, 0.12, 0.98)
-	style.border_color = Color(0.4, 0.4, 0.5, 1.0)
-	style.border_width_left = 2
-	style.border_width_top = 2
-	style.border_width_right = 2
-	style.border_width_bottom = 2
-	style.corner_radius_top_left = 10
-	style.corner_radius_top_right = 10
-	style.corner_radius_bottom_left = 10
-	style.corner_radius_bottom_right = 10
-	style.content_margin_left = 4
-	style.content_margin_right = 4
-	panel.add_theme_stylebox_override("panel", style)
-
-
+	UiStyle.apply_panel(panel, true, 6.0)
 func _add_section_label(vbox: VBoxContainer, text: String) -> void:
 	var sep := HSeparator.new()
 	vbox.add_child(sep)

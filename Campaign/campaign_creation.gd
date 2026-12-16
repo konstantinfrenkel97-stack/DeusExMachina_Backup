@@ -64,9 +64,7 @@ func _show_creation_window() -> void:
 	_screen._creation_overlay.z_index = 1000
 	_screen.add_child(_screen._creation_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(_on_creation_bg_input)
 	_screen._creation_overlay.add_child(bg)
@@ -77,7 +75,8 @@ func _show_creation_window() -> void:
 	_screen._creation_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = CampaignScreen.ROOM_PANEL_SIZE
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(CampaignScreen.ROOM_PANEL_SIZE.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -92,7 +91,7 @@ func _show_creation_window() -> void:
 	var title := Label.new()
 	title.text = Tr.t("Сад творения")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label26"
+	title.theme_type_variation = &"TitleLabel"
 	main_vb.add_child(title)
 
 	_screen._tabs._add_room_tab_bar(main_vb, [
@@ -124,22 +123,7 @@ func _show_creation_window() -> void:
 		slot.custom_minimum_size = Vector2(100, 100)
 		slot.gui_input.connect(_on_creation_slot_input.bind(i))
 		# Видимая рамка-квадрат.
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = CampaignScreen.BUTTON_OPAQUE_BG_COLOR
-		sb.border_width_left = 2
-		sb.border_width_right = 2
-		sb.border_width_top = 2
-		sb.border_width_bottom = 2
-		sb.border_color = CampaignScreen.GOD_DETAIL_ACCENT_COLOR
-		sb.corner_radius_top_left = 6
-		sb.corner_radius_top_right = 6
-		sb.corner_radius_bottom_left = 6
-		sb.corner_radius_bottom_right = 6
-		sb.content_margin_left = 6
-		sb.content_margin_right = 6
-		sb.content_margin_top = 6
-		sb.content_margin_bottom = 6
-		slot.add_theme_stylebox_override("panel", sb)
+		slot.add_theme_stylebox_override("panel", UiStyle.button("normal", 6.0))
 		var tex := TextureRect.new()
 		tex.set_anchors_preset(Control.PRESET_FULL_RECT)
 		tex.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL

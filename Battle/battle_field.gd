@@ -65,19 +65,15 @@ func sync_visual_positions():
 			if not placed_heroes.has(u):
 				placed_heroes[u] = true
 				var vis = find_visual_for_unit(u, _scene.hero_visuals)
-				_move_visual_to_slot(vis, "HeroPositions/Pos" + str(i + 1))
-				# Герои идут справа налево: центр между этим и следующим слотом = -70px.
-				if u.is_large:
-					vis.position = Vector2(-70, 0)
+				# Герои идут справа налево: центр крупного юнита — между этим и следующим слотом (-70px).
+				_move_visual_to_slot(vis, "HeroPositions/Pos" + str(i + 1), Vector2(-70, 0) if u.is_large else Vector2.ZERO)
 		if _state.enemies_team[i]:
 			var u = _state.enemies_team[i]
 			if not placed_enemies.has(u):
 				placed_enemies[u] = true
 				var vis = find_visual_for_unit(u, _scene.enemy_visuals)
-				_move_visual_to_slot(vis, "EnemyPositions/Pos" + str(i + 1))
-				# Враги идут слева направо: центр между этим и следующим слотом = +70px.
-				if u.is_large:
-					vis.position = Vector2(70, 0)
+				# Враги идут слева направо: центр крупного юнита — между этим и следующим слотом (+70px).
+				_move_visual_to_slot(vis, "EnemyPositions/Pos" + str(i + 1), Vector2(70, 0) if u.is_large else Vector2.ZERO)
 
 func find_visual_for_unit(unit: Combatant, visuals: Array) -> Node2D:
 	for v in visuals:
@@ -125,16 +121,37 @@ func ensure_visual_for_unit(unit: Combatant):
 				create_visual(unit, path, visuals, i)
 			return
 
-func _move_visual_to_slot(visual: Node2D, path: String):
+## Переезд юнита на позицию: визуал (спрайт вместе с полосками здоровья/величия и
+## значками эффектов — это его дочерние узлы) плавно едет из того места, где он был,
+## а не телепортируется. Логика боя уже переставила юнита; анимация только догоняет её.
+## Все, кто поменял позицию в одном пересчёте, едут одновременно. Если юнит снова
+## сдвинут посреди переезда — новый переезд начинается с того места, где он сейчас.
+const MOVE_TIME := 0.6
+const MOVE_MIN_DISTANCE := 1.0
+
+func _move_visual_to_slot(visual: Node2D, path: String, offset: Vector2 = Vector2.ZERO):
 	if visual == null or not _scene.has_node(path):
 		return
 	var slot = _scene.get_node(path)
+	var was_placed: bool = visual.is_inside_tree()
+	var from_global: Vector2 = visual.global_position
 	if visual.get_parent() != slot:
 		if visual.get_parent():
 			visual.get_parent().remove_child(visual)
 		slot.add_child(visual)
-	visual.position = Vector2.ZERO
-
+	if visual.has_meta("_move_tween"):
+		var old: Tween = visual.get_meta("_move_tween")
+		if old != null and old.is_valid():
+			old.kill()
+		visual.remove_meta("_move_tween")
+	var from_local: Vector2 = slot.to_local(from_global)
+	if not was_placed or from_local.distance_to(offset) < MOVE_MIN_DISTANCE:
+		visual.position = offset
+		return
+	visual.position = from_local
+	var tween := visual.create_tween()
+	tween.tween_property(visual, "position", offset, MOVE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	visual.set_meta("_move_tween", tween)
 func show_miss_popup(unit: Combatant) -> void:
 	if unit == null:
 		return

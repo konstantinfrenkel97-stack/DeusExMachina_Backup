@@ -304,7 +304,7 @@ func add_permanent_god_buffs(god_path: String, buffs: Array) -> void:
 	permanent_god_buffs[clean_path] = list
 
 ## Постоянные сюжетные флаги кампании (в отличие от mission_flags не сбрасываются в конце
-## миссии): имя флага -> true. Выставляются через MissionOutcome.set_story_flag, читаются
+## миссии): имя флага -> true. Выставляются через FlagEffect (scope = STORY), читаются
 ## через has_story_flag (напр. "Откровенность Локи" для будущих реплик/диалогов).
 var story_flags: Dictionary = {}
 
@@ -466,6 +466,31 @@ func add_item(path: String) -> void:
 func remove_item(path: String) -> void:
 	treasury.erase(path)
 
+## Есть ли в сокровищнице хоть одна копия шаблона (обычная или улучшенная, см. ItemRef).
+func has_item_template(template_path: String) -> bool:
+	template_path = ItemRef.template_path(template_path)
+	for ref in treasury:
+		if ItemRef.template_path(ref) == template_path:
+			return true
+	return false
+
+## Превращает ОДНУ копию артефакта old_ref в new_ref (улучшение на Весах): в сокровищнице
+## и — если эта копия надета на бога — в его слоте. Надетая копия меняется первой: на Весах
+## у артефакта показан его владелец. Шаблон .tres не трогается. Возвращает путь бога, чей
+## слот изменился, или "" (улучшена свободная копия или old_ref нет в сокровищнице).
+func replace_item_copy(old_ref: String, new_ref: String) -> String:
+	old_ref = old_ref.strip_edges()
+	new_ref = new_ref.strip_edges()
+	var index := treasury.find(old_ref)
+	if old_ref == "" or new_ref == "" or index < 0:
+		return ""
+	treasury[index] = new_ref
+	var owner := gods.get_item_equipped_god_path(old_ref)
+	if owner != "":
+		var slots := gods.get_god_equipment_paths(owner)
+		gods.set_god_equipment_path(owner, slots.find(old_ref), new_ref)
+	return owner
+
 ## Сжигает расходуемые артефакты (ItemResource.single_mission_use), надетые на бога:
 ## снимает со слота и убирает одну копию из сокровищницы. Вызывается в конце миссии
 ## для всех богов отряда и при смерти бога в бою миссии. Возвращает названия сгоревших.
@@ -477,9 +502,9 @@ func consume_single_mission_items(god_path: String) -> Array[String]:
 	var equipment_paths := gods.get_god_equipment_paths(god_path)
 	for slot in range(equipment_paths.size()):
 		var item_path: String = equipment_paths[slot]
-		if item_path == "" or not ResourceLoader.exists(item_path):
+		if item_path == "" or not ItemRef.exists(item_path):
 			continue
-		var item := load(item_path) as ItemResource
+		var item := ItemRef.load_item(item_path)
 		if item == null or not item.single_mission_use:
 			continue
 		gods.set_god_equipment_path(god_path, slot, "")

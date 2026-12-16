@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://cbv7uofemtg3y" path="res://Missions/stat_check.gd" id="s_check"]
 [ext_resource type="Script" uid="uid://565su18o8um0" path="res://Missions/buff_entry.gd" id="s_buff"]
 [ext_resource type="Resource" path="res://Gods/Set/Set.tres" id="r_set"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_enemy_effect.gd" id="fx2_nemesis_enemy_effect"]
 
 [sub_resource type="Resource" id="check_luck"]
 script = ExtResource("s_check")
@@ -19,6 +22,13 @@ stat = 1
 value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
+
+[sub_resource type="Resource" id="fx2_outcome_listen_success_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "arena"
+all_heroes = true
+buffs = Array[ExtResource("s_buff")]([SubResource("buff_luck")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
 
 [sub_resource type="Resource" id="outcome_listen_success"]
 script = ExtResource("s_outcome")
@@ -34,9 +44,7 @@ result_text = "Болтовня болельщиков может оказать
 Они ушли. Было ли время потрачено зря? Вы узнали о способностях врага. Простые удары кулаками — в целом, для арены это ожидаемо. Но вот вторая часть вызывает беспокойство. Становится тем сильнее, чем дольше идет бой. У вас есть возможность подготовиться.
 
 Вам известен ваш Немезис."
-nemesis_buff_stat = SubResource("buff_luck")
-nemesis_buff_location_id = "arena"
-nemesis_buff_all_heroes = true
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_listen_success_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="outcome_listen_failure"]
@@ -71,6 +79,13 @@ value = 4
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
 
+[sub_resource type="Resource" id="fx2_outcome_train_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "arena"
+all_heroes = true
+buffs = Array[ExtResource("s_buff")]([SubResource("buff_attack")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="outcome_train"]
 script = ExtResource("s_outcome")
 result_text = "Геракл. Чемпион арены. Нет сомнений, что, продолжая сражаться, вы столкнетесь с ним. Непобедимый герой.
@@ -80,9 +95,7 @@ result_text = "Геракл. Чемпион арены. Нет сомнений,
 Вы отправляетесь, чтобы укрепить тело, нарастить магию. Непобедимый чемпион Геракл, жди нас!
 
 Вам известен ваш Немезис."
-nemesis_buff_stat = SubResource("buff_attack")
-nemesis_buff_location_id = "arena"
-nemesis_buff_all_heroes = true
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_train_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_train"]
@@ -103,6 +116,12 @@ stat = 4
 value = -10
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
+
+[sub_resource type="Resource" id="fx2_outcome_gift_success_1"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "arena"
+nemesis_buffs = Array[ExtResource("s_buff")]([SubResource("buff_hercules_armor")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
 
 [sub_resource type="Resource" id="outcome_gift_success"]
 script = ExtResource("s_outcome")
@@ -125,8 +144,7 @@ result_text = "\"Ой-ой-ой, о чем это вы тут беседуете
 \"Разве есть необходимость спрашивать?\"
 
 Вам известен ваш Немезис."
-nemesis_buff_location_id = "arena"
-nemesis_enemy_buffs = Array[ExtResource("s_buff")]([SubResource("buff_hercules_armor")])
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_gift_success_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="buff_hercules_attack"]
@@ -135,6 +153,12 @@ stat = 0
 value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
+
+[sub_resource type="Resource" id="fx2_outcome_gift_failure_1"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "arena"
+nemesis_buffs = Array[ExtResource("s_buff")]([SubResource("buff_hercules_attack")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
 
 [sub_resource type="Resource" id="outcome_gift_failure"]
 script = ExtResource("s_outcome")
@@ -158,8 +182,7 @@ result_text = "\"Ой-ой-ой, о чем это вы тут беседуете
 \"Разве есть необходимость спрашивать?\"
 
 Вам известен ваш Немезис."
-nemesis_buff_location_id = "arena"
-nemesis_enemy_buffs = Array[ExtResource("s_buff")]([SubResource("buff_hercules_attack")])
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_gift_failure_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_gift"]

@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://Gods/Zeus/zeus.tres" id="r_zeus"]
 [ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_enemy_effect.gd" id="fx2_nemesis_enemy_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
 
 [sub_resource type="Resource" id="check_1"]
 script = ExtResource("s_check")
@@ -70,6 +72,12 @@ percent_delta = -5
 immediate = true
 metadata/_custom_type_script = ExtResource("mig_fx_hp")
 
+[sub_resource type="Resource" id="fx2_outcome_6_1"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "mountains"
+nemesis_hp_percent = 2
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
+
 [sub_resource type="Resource" id="outcome_6"]
 script = ExtResource("s_outcome")
 result_text = "Гром становится все яростнее.
@@ -81,9 +89,7 @@ result_text = "Гром становится все яростнее.
 Но одно вам точно известно - у вас появился враг, и враг очень опасный.
 
 Вам известен ваш Немезис."
-nemesis_enemy_hp_percent = 2
-nemesis_buff_location_id = "mountains"
-effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_outcome_6_1")])
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_outcome_6_1"), SubResource("mig_outcome_6_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="mig_outcome_7_1"]
@@ -121,6 +127,13 @@ value = 3
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
 
+[sub_resource type="Resource" id="fx2_outcome_10_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "mountains"
+god = ExtResource("r_zeus")
+buffs = Array[ExtResource("s_buff")]([SubResource("buff_9")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="outcome_10"]
 script = ExtResource("s_outcome")
 result_text = "Зевс выходит вперед. Голубой огонь молний разгорается внутри чёрной синевы туч. Вы видите силуэт. Огромный человек, согнутый под весом гигантской сферы. Куда больше его самого, вы даже не видите, где она заканчивается. С такого расстояния вы не можете знать, но чувствуете - он смотрит на вас.
@@ -134,9 +147,7 @@ result_text = "Зевс выходит вперед. Голубой огонь �
 Вы продолжаете путь, Зевс смеется и шутит, но в его шутках сквозит напряжение, и не один раз он украдкой бросает взгляд туда, где вьются тучи.
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("r_zeus")
-nemesis_buff_stat = SubResource("buff_9")
-nemesis_buff_location_id = "mountains"
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_outcome_10_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_11"]

@@ -315,9 +315,9 @@ func _apply_equipment_to_resource(resource: CharacterResource, state: GodState) 
 
 func _load_item_or_null(path: String) -> ItemResource:
 	path = path.strip_edges()
-	if path == "" or not ResourceLoader.exists(path):
+	if path == "" or not ItemRef.exists(path):
 		return null
-	return load(path) as ItemResource
+	return ItemRef.load_item(path)
 
 func _find_base_god_ability(resource: CharacterResource, ability_path: String) -> AbilityResource:
 	for ability in resource.active_abilities:

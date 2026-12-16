@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://Gods/Danu/Danu.tres" id="ext_danu"]
 [ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_hp_delta_effect.gd" id="mig_fx_hp"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
 
 [sub_resource type="Resource" id="check_luck"]
 script = ExtResource("stat_check_script")
@@ -102,6 +103,13 @@ value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_v2_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "garden"
+all_heroes = true
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_accuracy5")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_v2"]
 script = ExtResource("outcome_script")
 result_text = "Королева Титания и король Оберон. Поссорились и сорвали пир.
@@ -115,9 +123,7 @@ result_text = "Королева Титания и король Оберон. П�
 Вы покидаете место в размышлениях. Разобщенные, но единые. Вздорные, но мудрые. Непредсказуемые, но могущественные. Какая противоречивая пара. Но в одном у вас нет сомнений. Вам не избежать встречи с королевской семьей. Нужно быть готовыми.
 
 Вам известен ваш Немезис."
-nemesis_buff_stat = SubResource("buff_accuracy5")
-nemesis_buff_location_id = "garden"
-nemesis_buff_all_heroes = true
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_v2_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_v2"]
@@ -125,6 +131,13 @@ script = ExtResource("choice_script")
 choice_text = "Узнать побольше о королевской чете"
 outcome = SubResource("out_v2")
 metadata/_custom_type_script = ExtResource("choice_script")
+
+[sub_resource type="Resource" id="fx2_out_v3_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "garden"
+god = ExtResource("ext_danu")
+majesty = 20
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
 
 [sub_resource type="Resource" id="out_v3"]
 script = ExtResource("outcome_script")
@@ -145,9 +158,7 @@ result_text = "Дану медленно и торжественно прохо�
 «Мы видим вас, мы знаем, что вы сделали, и не простим, не простим, не простим.»
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("ext_danu")
-nemesis_buff_majesty = 20
-nemesis_buff_location_id = "garden"
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_v3_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_v3"]

@@ -201,7 +201,7 @@ func _battle(c: Dictionary) -> Array:
 	# Шива: удача случайна в начале каждого раунда (battle_turns._start_new_round) — момент
 	# этого броска зависит от кадров загрузки; фиксируем одинаково для обоих прогонов.
 	for u in scn.state.heroes_team + scn.state.enemies_team:
-		if u != null and u.unit_name == "Шива":
+		if u != null and u.unit_id == &"shiva":
 			u.base_crit_chance = 0.15
 	var trace: Array = [_state(scn)]
 	for k in casts:
@@ -251,7 +251,7 @@ func _state(scn) -> String:
 	return "|".join(parts)
 
 ## Служебные поля, которых нет в старом коде (id юнита, исходное имя): не влияют на механику.
-const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai_script", "ai_rule"]
+const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai_script", "ai_rule", "_last_debuff_block_text"]
 const SOURCE_KEYS := ["source_ability", "source_id"]
 
 ## Источник эффекта сравнивается по СТРУКТУРЕ, а не по значению: у каждого бойца источники

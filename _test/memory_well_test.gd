@@ -1,7 +1,7 @@
 extends Node
 ## Реальный путь: экран кампании → раздел «Колодец памяти» (тот же обработчик, что клик по
-## комнате) → кнопки операций сверху → выбор бога кликом по карточке → подтверждение.
-## Проверяет порядок (сначала операция, потом бог), описание под кнопками и сами эффекты.
+## комнате) → выбор бога кликом по строке списка → кнопка ритуала («Забыть боль» /
+## «Вспомнить прошлое»). Проверяет порядок списка, штраф под шкалой забвения и сами эффекты.
 ## --tutorial: режим обучения забвению. Скриншоты: user://well_*.png
 var fails := 0
 var TUTORIAL := false
@@ -44,61 +44,62 @@ func _run():
 	for k in 5: await get_tree().process_frame
 	var ov = cs._memory_well_overlay
 	if ov == null: _f("колодец не открылся"); _end(); return
-	var tabs: HBoxContainer = _find(ov, "MemoryWellModeTabs")
-	var desc: Label = _find(ov, "MemoryWellModeDescription")
-	var tb := []
-	for b in tabs.get_children(): tb.append("%s%s%s" % [b.text, " [нажата]" if b.button_pressed else "", " [off]" if b.disabled else ""])
-	print("OPEN tabs=", tb, " desc='", desc.text.replace("\n", " | "), "' grid=", _find(ov, "MemoryWellConfirm") != null)
-	# вкладки должны стоять выше описания, описание — сразу под ними
-	if not (tabs.get_index() < desc.get_index() and desc.get_index() == tabs.get_index() + 1): _f("описание не сразу под кнопками")
+	var list: VBoxContainer = _find(ov, "MemoryWellGodList")
+	if list == null: _f("нет списка богов"); _end(); return
+	var order := []
+	for r in list.get_children(): order.append(r.get_meta("god_path").get_file())
+	print("OPEN list=", order, " selected=", cs._memory_well_selected_god_path.get_file())
+	# список — все боги, сверху тот, у кого забвение (Тор), бог выбран сразу
+	if list.get_child_count() != CampaignState.available_gods.size(): _f("в списке не все боги")
+	if order.is_empty() or order[0] != THOR.get_file(): _f("сверху не бог с забвением")
+	if cs._memory_well_selected_god_path == "": _f("бог не выбран по умолчанию")
+	var pain: Button = _find(ov, "MemoryWellForgetPain")
+	var past: Button = _find(ov, "MemoryWellRememberPast")
+	if pain == null or past == null: _f("нет кнопок ритуалов"); _end(); return
+	var penalty: Label = _find(ov, "MemoryWellPenalty")
+	print("OPEN penalty='", penalty.text if penalty else "-", "' pain_disabled=", pain.disabled, " past_disabled=", past.disabled)
 	_shot("1_open")
 	if TUTORIAL:
-		var conf = _find(ov, "MemoryWellConfirm")
-		if conf == null or conf.disabled: _f("в обучении кнопка подтверждения недоступна")
-		if not tabs.get_child(1).button_pressed: _f("в обучении не выбрана «Вспомнить прошлое»")
-		if not tabs.get_child(0).disabled: _f("в обучении «Забыть боль» доступна")
-		conf.pressed.emit(); for k in 5: await get_tree().process_frame
+		if cs._memory_well_selected_god_path != THOR: _f("в обучении выбран не тот бог")
+		if past.disabled: _f("в обучении «Вспомнить прошлое» недоступна")
+		if not pain.disabled: _f("в обучении «Забыть боль» доступна")
+		_click_card(ov, "Зевс"); await get_tree().process_frame
+		if cs._memory_well_selected_god_path != THOR: _f("в обучении бога можно сменить")
+		past = _find(ov, "MemoryWellRememberPast")
+		past.pressed.emit(); for k in 5: await get_tree().process_frame
 		var r = CampaignState.gods.load_character_resource(THOR)
 		print("TUTORIAL thor forgetting=", r.forgetting_level, " stage=", CampaignState.forgetting_tutorial_stage)
 		if r.forgetting_level > 0.01: _f("забвение не снято в обучении")
 		_shot("t_done"); _end(); return
-	if _find(ov, "MemoryWellConfirm") != null: _f("бог/подтверждение доступны до выбора операции")
-	if desc.text != "Выберите, что забыть": _f("без операции нет подсказки «Выберите, что забыть»")
-	# 1) Забыть боль → Зевс
-	tabs.get_child(0).pressed.emit(); await get_tree().process_frame; await get_tree().process_frame
-	tabs = _find(ov, "MemoryWellModeTabs"); desc = _find(ov, "MemoryWellModeDescription")
-	print("PAIN tab_pressed=", tabs.get_child(0).button_pressed, " desc='", desc.text.replace("\n", " | "), "'")
-	if not "здоровье" in desc.text: _f("нет описания «Забыть боль»")
-	var conf = _find(ov, "MemoryWellConfirm")
-	print("PAIN confirm before god: disabled=", conf.disabled, " tip=", conf.tooltip_text)
-	if not conf.disabled: _f("подтверждение доступно без бога")
-	_shot("2_pain")
+	# у Тора здоровье полное — «Забыть боль» недоступна и под кнопкой видно почему
+	if not pain.disabled: _f("«Забыть боль» доступна при полном здоровье")
+	if penalty == null or not "−10%" in penalty.text: _f("нет штрафа −10%% под шкалой (" + (penalty.text if penalty else "") + ")")
+	# 1) Забыть боль → Зевс (выбор кликом по строке списка)
 	_click_card(ov, "Зевс"); await get_tree().process_frame; await get_tree().process_frame
-	conf = _find(ov, "MemoryWellConfirm")
-	print("PAIN zeus selected confirm disabled=", conf.disabled)
+	if cs._memory_well_selected_god_path != ZEUS: _f("клик по Зевсу не выбрал его")
+	pain = _find(ov, "MemoryWellForgetPain")
+	print("PAIN zeus selected disabled=", pain.disabled, " tip=", pain.tooltip_text)
+	if pain.disabled: _f("«Забыть боль» недоступна раненому Зевсу")
 	_shot("3_pain_zeus")
-	conf.pressed.emit(); await get_tree().process_frame; await get_tree().process_frame
+	pain.pressed.emit(); await get_tree().process_frame; await get_tree().process_frame
 	print("PAIN result zeus hp=", CampaignState.gods.get_god_current_hp(ZEUS), "/", CampaignState.gods.get_god_max_hp(ZEUS), " thoughts=", CampaignState.currencies.get_currency_amount(TH))
 	if CampaignState.gods.get_god_current_hp(ZEUS) != CampaignState.gods.get_god_max_hp(ZEUS): _f("Зевс не исцелён")
 	if CampaignState.currencies.get_currency_amount(TH) != t0 - CampaignScreen.MEMORY_WELL_COST: _f("мысли списаны неверно")
+	if not _find(ov, "MemoryWellForgetPain").disabled: _f("после исцеления «Забыть боль» осталась доступна")
 	# 2) Вспомнить прошлое → Тор
-	tabs = _find(ov, "MemoryWellModeTabs")
-	tabs.get_child(1).pressed.emit(); await get_tree().process_frame; await get_tree().process_frame
-	desc = _find(ov, "MemoryWellModeDescription")
-	print("PAST desc='", desc.text.replace("\n", " | "), "'")
-	if not "забвение" in desc.text: _f("нет описания «Вспомнить прошлое»")
 	_click_card(ov, "Тор"); await get_tree().process_frame; await get_tree().process_frame
 	_shot("4_past_thor")
-	_find(ov, "MemoryWellConfirm").pressed.emit(); await get_tree().process_frame
+	_find(ov, "MemoryWellRememberPast").pressed.emit(); await get_tree().process_frame
 	var thor = CampaignState.gods.load_character_resource(THOR)
 	print("PAST result thor forgetting=", thor.forgetting_level, " thoughts=", CampaignState.currencies.get_currency_amount(TH))
 	if thor.forgetting_level > 0.01: _f("забвение Тора не снято")
+	if not _find(ov, "MemoryWellRememberPast").disabled: _f("без забвения «Вспомнить прошлое» доступна")
 	_find(ov, "MemoryWellBack").pressed.emit(); for k in 3: await get_tree().process_frame
 	if cs._memory_well_overlay != null: _f("«Назад» не закрыл колодец")
 	_end()
 func _click_card(ov, god_name: String):
-	var grid = ov.find_children("*", "GridContainer", true, false)[0]
-	for c in grid.get_children():
+	var list = _find(ov, "MemoryWellGodList")
+	for c in list.get_children():
 		for lb in c.find_children("*", "Label", true, false):
 			if lb.text.begins_with(god_name): _click(c); return
 	_f("нет карточки " + god_name)

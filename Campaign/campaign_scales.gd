@@ -24,9 +24,7 @@ func _show_scales_window() -> void:
 	_screen._scales_overlay.z_index = 1300
 	_screen.add_child(_screen._scales_overlay)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.0, 0.0, 0.0, 0.75)
+	var bg := UiStyle.make_backdrop()
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	bg.gui_input.connect(_on_scales_background_input)
 	_screen._scales_overlay.add_child(bg)
@@ -37,7 +35,8 @@ func _show_scales_window() -> void:
 	_screen._scales_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = CampaignScreen.ROOM_PANEL_SIZE
+	# Окно по содержимому: ширина общая для комнат, высота — сколько нужно.
+	panel.custom_minimum_size = Vector2(CampaignScreen.ROOM_PANEL_SIZE.x, 0.0)
 	center.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -54,7 +53,7 @@ func _show_scales_window() -> void:
 	var title := Label.new()
 	title.text = Tr.t("Весы переосмысления")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label26"
+	title.theme_type_variation = &"TitleLabel"
 	root.add_child(title)
 
 	var back_btn := _make_scales_button(Tr.t("Назад"), Vector2(120, 40))
@@ -66,6 +65,7 @@ func _show_scales_window() -> void:
 		{"text": Tr.t("Додумать"), "callback": _set_scales_mode.bind("improve")},
 		{"text": Tr.t("Передумать"), "callback": _set_scales_mode.bind("rethink")},
 	], 0 if _screen._scales_mode == "improve" else 1)
+	_decorate_scales_tabs(_screen._scales_tab_row)
 
 	_screen._scales_body = VBoxContainer.new()
 	_screen._scales_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -107,6 +107,7 @@ func _refresh_scales_window() -> void:
 			{"text": Tr.t("Додумать"), "callback": _set_scales_mode.bind("improve")},
 			{"text": Tr.t("Передумать"), "callback": _set_scales_mode.bind("rethink")},
 		], 0 if _screen._scales_mode == "improve" else 1)
+		_decorate_scales_tabs(_screen._scales_tab_row)
 		tab_parent.move_child(_screen._scales_tab_row, tab_index)
 	for child in _screen._scales_body.get_children():
 		child.queue_free()
@@ -154,6 +155,7 @@ func _build_scales_improve_tab() -> void:
 	upgrade_btn.disabled = _scales_upgrade_error() != ""
 	upgrade_btn.tooltip_text = _scales_upgrade_error()
 	upgrade_btn.pressed.connect(_upgrade_scales_selected_item)
+	_set_scales_button_medallion(upgrade_btn, ICON_IMPROVE)
 	right.add_child(upgrade_btn)
 
 	if _screen._scales_picker_visible:
@@ -180,14 +182,16 @@ func _build_scales_rethink_tab() -> void:
 	actions.theme_type_variation = &"HBox18"
 	_screen._scales_body.add_child(actions)
 
-	var buy_btn := _make_scales_button(Tr.t("Купить эссенцию\n600 мыслей"), Vector2(260.0, 84.0))
+	var buy_btn := _make_scales_button(Tr.t("Купить эссенцию\n600 мыслей"), Vector2(320.0, 84.0))
 	buy_btn.disabled = _screen._scales_selected_essence_path == "" or CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_BUY_ESSENCE_COST
 	buy_btn.pressed.connect(_buy_scales_essence)
+	_set_scales_button_medallion(buy_btn, ICON_BUY)
 	actions.add_child(buy_btn)
 
-	var sell_btn := _make_scales_button(Tr.t("Продать эссенцию\n400 мыслей"), Vector2(260.0, 84.0))
+	var sell_btn := _make_scales_button(Tr.t("Продать эссенцию\n400 мыслей"), Vector2(320.0, 84.0))
 	sell_btn.disabled = _screen._scales_selected_essence_path == "" or selected_amount < 1
 	sell_btn.pressed.connect(_sell_scales_essence)
+	_set_scales_button_medallion(sell_btn, ICON_SELL)
 	actions.add_child(sell_btn)
 
 func _make_scales_item_slot_button() -> Button:
@@ -195,7 +199,7 @@ func _make_scales_item_slot_button() -> Button:
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if _screen._scales_selected_item_path != "":
-		var item := load(_screen._scales_selected_item_path) as ItemResource
+		var item := ItemRef.load_item(_screen._scales_selected_item_path)
 		if item != null:
 			button.text = ""
 			button.icon = item.icon
@@ -209,7 +213,7 @@ func _toggle_scales_item_picker() -> void:
 func _build_scales_item_picker() -> void:
 	var title := Label.new()
 	title.text = Tr.t("Артефакты")
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"HeadingLabel"
 	_screen._scales_body.add_child(title)
 
 	var panel := PanelContainer.new()
@@ -240,12 +244,12 @@ func _unique_treasury_paths() -> Array[String]:
 	var result: Array[String] = []
 	for item_path in CampaignState.treasury:
 		var clean_path := item_path.strip_edges()
-		if clean_path != "" and ResourceLoader.exists(clean_path) and not result.has(clean_path):
+		if clean_path != "" and ItemRef.exists(clean_path) and not result.has(clean_path):
 			result.append(clean_path)
 	return result
 
 func _make_scales_artifact_button(item_path: String) -> Button:
-	var item := load(item_path) as ItemResource
+	var item := ItemRef.load_item(item_path)
 	var button := _make_scales_button("", CampaignScreen.SCALES_ARTIFACT_CARD_SIZE)
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -314,7 +318,7 @@ func _select_scales_essence(essence_path: String) -> void:
 func _scales_selected_item_summary() -> String:
 	if _screen._scales_selected_item_path == "":
 		return Tr.t("Предмет не выбран")
-	var item := load(_screen._scales_selected_item_path) as ItemResource
+	var item := ItemRef.load_item(_screen._scales_selected_item_path)
 	if item == null:
 		return Tr.t("Предмет не загрузился")
 	var text := "%s\n%s\n%s" % [item.item_name, item.get_type_name(), item.get_rarity_name()]
@@ -326,7 +330,7 @@ func _scales_selected_item_summary() -> String:
 func _scales_upgrade_cost_text() -> String:
 	if _screen._scales_selected_item_path == "":
 		return Tr.t("Выберите артефакт")
-	var item := load(_screen._scales_selected_item_path) as ItemResource
+	var item := ItemRef.load_item(_screen._scales_selected_item_path)
 	if item == null:
 		return Tr.t("Предмет не загрузился")
 	match item.rarity:
@@ -339,13 +343,13 @@ func _scales_upgrade_cost_text() -> String:
 func _scales_selected_item_needs_essence() -> bool:
 	if _screen._scales_selected_item_path == "":
 		return false
-	var item := load(_screen._scales_selected_item_path) as ItemResource
+	var item := ItemRef.load_item(_screen._scales_selected_item_path)
 	return item != null and item.rarity == ItemResource.Rarity.RARE
 
 func _scales_upgrade_error() -> String:
 	if _screen._scales_selected_item_path == "":
 		return Tr.t("Выберите артефакт")
-	var item := load(_screen._scales_selected_item_path) as ItemResource
+	var item := ItemRef.load_item(_screen._scales_selected_item_path)
 	if item == null:
 		return Tr.t("Предмет не загрузился")
 	if item.rarity == ItemResource.Rarity.COMMON:
@@ -365,18 +369,26 @@ func _scales_upgrade_error() -> String:
 func _upgrade_scales_selected_item() -> void:
 	if _scales_upgrade_error() != "":
 		return
-	var item := load(_screen._scales_selected_item_path) as ItemResource
-	if item == null:
+	var old_ref := _screen._scales_selected_item_path
+	var item := ItemRef.load_item(old_ref)
+	if item == null or not CampaignState.treasury.has(old_ref):
 		return
+	# Улучшается одна конкретная копия игрока: она становится ссылкой «шаблон#редкость»
+	# (см. ItemRef). Шаблон .tres не перезаписывается — ни на диске, ни в памяти.
+	var new_rarity := -1
 	if item.rarity == ItemResource.Rarity.COMMON:
 		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_COMMON_TO_RARE_COST}):
 			return
-		item.rarity = ItemResource.Rarity.RARE
+		new_rarity = ItemResource.Rarity.RARE
 	elif item.rarity == ItemResource.Rarity.RARE:
 		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST, _screen._scales_selected_essence_path: 1}):
 			return
-		item.rarity = ItemResource.Rarity.EPIC
-	ResourceSaver.save(item, _screen._scales_selected_item_path)
+		new_rarity = ItemResource.Rarity.EPIC
+	if new_rarity < 0:
+		return
+	var new_ref := ItemRef.make(old_ref, new_rarity)
+	CampaignState.replace_item_copy(old_ref, new_ref)
+	_screen._scales_selected_item_path = new_ref
 	_screen._roster._refresh_currencies()
 	_refresh_scales_window()
 
@@ -409,38 +421,52 @@ func _scales_item_tooltip(item: ItemResource) -> String:
 		lines.append(bonuses)
 	return "\n".join(lines)
 
-func _make_scales_panel_style(color: Color = CampaignScreen.GOD_DETAIL_BG_COLOR) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.border_color = CampaignScreen.GOD_DETAIL_ACCENT_COLOR
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 8
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_left = 8
-	style.corner_radius_bottom_right = 8
-	return style
+func _make_scales_panel_style(_color: Color = CampaignScreen.GOD_DETAIL_BG_COLOR) -> StyleBox:
+	return UiStyle.panel(false, 12.0)
+## Значки-медальоны Весов (картинка со свечением; сам круг — 2/3 её стороны).
+const ICON_IMPROVE := "res://UI/Rooms/scales_improve.png"
+const ICON_RETHINK := "res://UI/Rooms/scales_rethink.png"
+const ICON_BUY := "res://UI/Rooms/scales_buy.png"
+const ICON_SELL := "res://UI/Rooms/scales_sell.png"
+const TAB_ICON_SIZE := 46
+const BUTTON_ICON_SIZE := 52
+const TAB_SIZE := Vector2(210, 54)
+
+## Вкладки «Додумать» / «Передумать» — с медальоном слева; у неактивной он приглушён.
+func _decorate_scales_tabs(row: HBoxContainer) -> void:
+	if row == null:
+		return
+	var icons := [ICON_IMPROVE, ICON_RETHINK]
+	for i in mini(row.get_child_count(), icons.size()):
+		var tab := row.get_child(i) as Button
+		if tab == null:
+			continue
+		tab.custom_minimum_size = TAB_SIZE
+		_set_scales_button_medallion(tab, icons[i], TAB_ICON_SIZE)
+		if not tab.button_pressed:
+			tab.add_theme_color_override("icon_normal_color", Color(0.6, 0.6, 0.65, 0.55))
+			tab.add_theme_color_override("icon_hover_color", Color(0.85, 0.85, 0.9, 0.85))
+
+func _set_scales_button_medallion(button: Button, icon_path: String, icon_size: int = BUTTON_ICON_SIZE) -> void:
+	if button == null or not ResourceLoader.exists(icon_path):
+		return
+	button.icon = load(icon_path)
+	button.expand_icon = false
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_constant_override("icon_max_width", icon_size)
+	button.add_theme_constant_override("h_separation", 6)
+	# Недоступная кнопка — значок гаснет вместе с текстом.
+	button.add_theme_color_override("icon_disabled_color", Color(0.5, 0.5, 0.55, 0.4))
 
 func _make_scales_button(text: String, min_size: Vector2) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = min_size
 	button.theme_type_variation = &"Button22"
-	button.add_theme_stylebox_override("normal", _make_scales_button_style(false))
-	button.add_theme_stylebox_override("hover", _make_scales_button_style(true))
-	button.add_theme_stylebox_override("pressed", _make_scales_button_style(true))
-	button.add_theme_stylebox_override("disabled", _make_scales_button_style(false, true))
+	UiStyle.apply_button(button)
 	return button
 
-func _make_scales_button_style(highlighted: bool = false, disabled: bool = false) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = CampaignScreen.BUTTON_OPAQUE_BG_HOVER_COLOR if highlighted else CampaignScreen.BUTTON_OPAQUE_BG_COLOR
-	style.border_color = CampaignScreen.GOD_DETAIL_ACCENT_COLOR if highlighted else CampaignScreen.GOD_DETAIL_ACCENT_DIM_COLOR
+func _make_scales_button_style(highlighted: bool = false, disabled: bool = false) -> StyleBox:
 	if disabled:
-		style.bg_color = CampaignScreen.BUTTON_OPAQUE_BG_DISABLED_COLOR
-		style.border_color = Color(0.5, 0.45, 0.34, 0.4)
-	style.set_border_width_all(2)
-	style.corner_radius_top_left = 6
-	style.corner_radius_top_right = 6
-	style.corner_radius_bottom_left = 6
-	style.corner_radius_bottom_right = 6
-	return style
+		return UiStyle.button("disabled")
+	return UiStyle.button("hover" if highlighted else "normal")

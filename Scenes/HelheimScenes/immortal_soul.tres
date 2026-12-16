@@ -11,6 +11,9 @@
 [ext_resource type="Resource" path="res://Essence/essence_death.tres" id="r_death"]
 [ext_resource type="Resource" path="res://Essence/essence_chaos.tres" id="r_chaos"]
 [ext_resource type="Resource" path="res://Gods/Loki/Loki.tres" id="r_loki"]
+[ext_resource type="Script" path="res://Missions/Effects/flag_effect.gd" id="fx2_flag_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="reward_1"]
 script = ExtResource("s_reward")
@@ -72,6 +75,19 @@ value = 6
 duration = -1
 metadata/_custom_type_script = ExtResource("s_buff")
 
+[sub_resource type="Resource" id="fx2_outcome_8_1"]
+script = ExtResource("fx2_flag_effect")
+flag = "Откровенность Локи"
+scope = 1
+metadata/_custom_type_script = ExtResource("fx2_flag_effect")
+
+[sub_resource type="Resource" id="fx2_outcome_8_2"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "helheim"
+god = ExtResource("r_loki")
+buffs = Array[ExtResource("s_buff")]([SubResource("buff_7")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="outcome_8"]
 script = ExtResource("s_outcome")
 result_text = "Бальдр смотрит на Локи с удивленной улыбкой.
@@ -93,10 +109,7 @@ result_text = "Бальдр смотрит на Локи с удивленной
 “Мы еще встретимся с ним. Он не может уйти из Хельхейма. Не в одиночку.”
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("r_loki")
-nemesis_buff_stat = SubResource("buff_7")
-nemesis_buff_location_id = "helheim"
-set_story_flag = "Откровенность Локи"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_outcome_8_1"), SubResource("fx2_outcome_8_2")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_9"]

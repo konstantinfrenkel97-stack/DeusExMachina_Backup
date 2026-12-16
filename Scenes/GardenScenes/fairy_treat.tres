@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://Missions/battle_config.gd" id="battle_script"]
 [ext_resource type="Script" path="res://Missions/stat_check.gd" id="stat_check_script"]
 [ext_resource type="Script" path="res://Missions/buff_entry.gd" id="buff_script"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="fx2_mission_effect"]
 
 [sub_resource type="Resource" id="form_flower_fairies"]
 script = ExtResource("formation_script")
@@ -72,12 +74,17 @@ value = 3
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_v3_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "garden"
+god = ExtResource("ext_duna")
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_duna_regen3")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_v3"]
 script = ExtResource("outcome_script")
 result_text = "Дану хмурится, глядя на фей. «Это неправильно... Природа не должна поступать так с детьми.» Она не решается вмешаться прямо сейчас, но вы видите, как в ней разгорается гнев — гнев, который однажды выплеснется на того, кто в ответе за всё это."
-nemesis_buff_god = ExtResource("ext_duna")
-nemesis_buff_stat = SubResource("buff_duna_regen3")
-nemesis_buff_location_id = "garden"
+effects = Array[ExtResource("fx2_mission_effect")]([SubResource("fx2_out_v3_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_v3"]

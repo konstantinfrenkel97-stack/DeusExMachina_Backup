@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://Enemies/Civilization/Desert/Anubis_Priest/Anubis_Priest.tres" id="r_priest"]
 [ext_resource type="Script" path="res://Missions/Effects/mission_effect.gd" id="mig_fx_base"]
 [ext_resource type="Script" path="res://Missions/Effects/hero_majesty_delta_effect.gd" id="mig_fx_maj"]
+[ext_resource type="Script" path="res://Missions/Effects/god_bonus_effect.gd" id="fx2_god_bonus_effect"]
 
 [sub_resource type="Resource" id="check_1"]
 script = ExtResource("s_check")
@@ -147,6 +148,12 @@ delta = 10
 immediate = true
 metadata/_custom_type_script = ExtResource("mig_fx_maj")
 
+[sub_resource type="Resource" id="fx2_outcome_13_1"]
+script = ExtResource("fx2_god_bonus_effect")
+god = ExtResource("r_osiris")
+max_hp_bonus = 5
+metadata/_custom_type_script = ExtResource("fx2_god_bonus_effect")
+
 [sub_resource type="Resource" id="outcome_13"]
 script = ExtResource("s_outcome")
 result_text = "Под мрачными сводами храма сияет солнце. Оно не обжигает и не слепит. Сияющий Осирис взлетает под потолок.
@@ -157,10 +164,14 @@ result_text = "Под мрачными сводами храма сияет со
 Жрица хватается обеими руками за посох и... преклоняет колени. Вы с удивлением смотрите на это зрелище. Пусть Осирис и являет собой впечатляющую и ужасающую картину, но чтобы жрец одного бога был сломлен величием другого. Вам, как богам, известно, насколько это невероятно.
 На своем золотом диске Осирис опускается к пьедесталу и берет то, что на нем лежит. Плоть мгновенно всасывается в его руки и исчезает.
 \"Бегите к своему хозяину и передайте, что царству его лжи приходит конец!\""
-permanent_god_max_hp_bonus_target = ExtResource("r_osiris")
-permanent_god_max_hp_bonus_amount = 5
-effects = Array[ExtResource("mig_fx_base")]([SubResource("mig_outcome_13_1")])
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_outcome_13_1"), SubResource("mig_outcome_13_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
+
+[sub_resource type="Resource" id="fx2_outcome_14_1"]
+script = ExtResource("fx2_god_bonus_effect")
+god = ExtResource("r_osiris")
+max_hp_bonus = 5
+metadata/_custom_type_script = ExtResource("fx2_god_bonus_effect")
 
 [sub_resource type="Resource" id="outcome_14"]
 script = ExtResource("s_outcome")
@@ -174,8 +185,7 @@ result_text = "Под мрачными сводами храма сияет со
 Осирис лишь покачивает головой и опускается перед пьедесталом. Одну руку он кладет на кусок плоти, и тот словно всасывается в пальцы, исчезая.
 \"Даже самое яркое солнце не осветит путь тому, кто слеп.\" Он взмахивает рукой, в воздухе материализуется золотой хопеш. Жрица поднимает посох."
 battle = SubResource("battle_12")
-permanent_god_max_hp_bonus_target = ExtResource("r_osiris")
-permanent_god_max_hp_bonus_amount = 5
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_outcome_14_1")])
 metadata/_custom_type_script = ExtResource("s_outcome")
 
 [sub_resource type="Resource" id="choice_15"]

@@ -51,8 +51,10 @@ func _create_bottom_backdrop() -> void:
 		if _scene._bottom_backdrop.get_parent():
 			_scene._bottom_backdrop.get_parent().remove_child(_scene._bottom_backdrop)
 		_scene.add_child(_scene._bottom_backdrop)
-	# Навy — тот же цвет, что и панели остального интерфейса (кампания, Библиотека, Сад, Весы).
-	_scene._bottom_backdrop.color = Color(0.09, 0.11, 0.20, 1.0)
+	# Вместо сплошной синей плиты — продолжение земли локации (отражённый низ фона),
+	# плавно уходящее в темноту: HUD лежит на сцене, а не на отдельной панели.
+	_scene._bottom_backdrop.color = Color(0.03, 0.035, 0.07, 1.0)
+	_scene._bottom_backdrop.material = _make_ground_material()
 	_scene._bottom_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scene._bottom_backdrop.z_index = -90
 	position_bottom_backdrop()
@@ -64,6 +66,35 @@ func position_bottom_backdrop() -> void:
 	var frame_h: float = floor(vp_size.x * BattleScene.BACKGROUND_FRAME_RATIO)
 	_scene._bottom_backdrop.position = Vector2(0.0, frame_h)
 	_scene._bottom_backdrop.size = Vector2(vp_size.x, maxf(0.0, vp_size.y - frame_h))
+	var mat := _scene._bottom_backdrop.material as ShaderMaterial
+	if mat != null:
+		var tex: Texture2D = _scene._bg_sprite.texture if _scene._bg_sprite != null else null
+		mat.set_shader_parameter("bg_tex", tex)
+		mat.set_shader_parameter("has_tex", tex != null)
+		mat.set_shader_parameter("strip_ratio", clampf((vp_size.y - frame_h) / maxf(1.0, frame_h), 0.05, 1.0))
+
+const GROUND_SHADER_CODE := """shader_type canvas_item;
+uniform sampler2D bg_tex : filter_linear;
+uniform bool has_tex = false;
+uniform float strip_ratio = 0.4;
+uniform vec4 shade : source_color = vec4(0.03, 0.035, 0.07, 1.0);
+void fragment() {
+	float t = mix(0.45, 0.93, smoothstep(0.0, 0.32, UV.y));
+	vec3 c = shade.rgb;
+	if (has_tex) {
+		vec3 g = texture(bg_tex, vec2(UV.x, 1.0 - UV.y * strip_ratio)).rgb;
+		c = mix(g, shade.rgb, t);
+	}
+	COLOR = vec4(c, 1.0);
+}
+"""
+
+func _make_ground_material() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = GROUND_SHADER_CODE
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	return mat
 
 func apply_background():
 	if _scene._bg_sprite == null:
@@ -141,12 +172,27 @@ func _setup_ability_slot_buttons() -> void:
 	_scene.ability_panel.columns = 5
 	_scene.ability_panel.add_theme_constant_override("h_separation", int(BattleScene.ABILITY_BUTTON_GAP))
 	_scene.ability_panel.add_theme_constant_override("v_separation", int(BattleScene.ABILITY_BUTTON_GAP))
-	_scene.ability_panel.position = Vector2(16.0, get_bottom_controls_top())
+	_scene.ability_panel.position = Vector2(16.0, get_ability_row_top())
 	_scene.ability_panel.size = Vector2(BattleScene.ABILITY_ICON_BUTTON_SIZE.x * 5.0 + BattleScene.ABILITY_BUTTON_GAP * 4.0, BattleScene.ABILITY_ICON_BUTTON_SIZE.y)
 	for button in _scene.slots:
 		_apply_ability_button_base_style(button)
 	_apply_ability_button_base_style(_scene.slot_ult)
 	_setup_ability_actions_row()
+	_setup_active_god_label()
+
+## Имя ходящего бога — заголовком над его способностями (в полосе статуса над кнопками).
+func _setup_active_god_label() -> void:
+	if _scene._active_god_label == null:
+		_scene._active_god_label = UiStyle.make_title("", 24)
+		_scene._active_god_label.name = "ActiveGodName"
+		_scene._active_god_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_scene._active_god_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_scene._active_god_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		_scene._active_god_label.add_theme_constant_override("outline_size", 4)
+		_scene.get_node("BattleUI").add_child(_scene._active_god_label)
+	_scene._active_god_label.position = Vector2(18.0, get_bottom_controls_top() - 2.0)
+	_scene._active_god_label.size = Vector2(320.0, ACTIVE_GOD_ROW_HEIGHT)
+	_scene._active_god_label.hide()
 
 func _setup_ability_actions_row() -> void:
 	if _scene._ability_actions_row == null:
@@ -156,7 +202,7 @@ func _setup_ability_actions_row() -> void:
 		_scene.get_node("BattleUI").add_child(_scene._ability_actions_row)
 	_move_button_to_actions_row(_scene.tactical_button)
 	_move_button_to_actions_row(_scene.skip_turn_button)
-	_scene._ability_actions_row.position = Vector2(16.0, get_bottom_controls_top() + BattleScene.ABILITY_ICON_BUTTON_SIZE.y + BattleScene.ABILITY_BUTTON_GAP)
+	_scene._ability_actions_row.position = Vector2(16.0, get_ability_row_top() + BattleScene.ABILITY_ICON_BUTTON_SIZE.y + BattleScene.ABILITY_BUTTON_GAP)
 	_scene._ability_actions_row.size = Vector2(BattleScene.ACTION_BUTTON_SIZE.x * 2.0 + BattleScene.ABILITY_BUTTON_GAP, BattleScene.ACTION_BUTTON_SIZE.y)
 
 func _move_button_to_actions_row(button: Button) -> void:
@@ -166,20 +212,19 @@ func _move_button_to_actions_row(button: Button) -> void:
 		_scene._ability_actions_row.add_child(button)
 	button.custom_minimum_size = BattleScene.ACTION_BUTTON_SIZE
 	button.size = BattleScene.ACTION_BUTTON_SIZE
-	button.expand_icon = true
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.expand_icon = false
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_constant_override("icon_max_width", 26)
+	button.add_theme_constant_override("h_separation", 8)
+	button.add_theme_font_size_override("font_size", 16)
 	button.clip_text = true
-
+	UiStyle.apply_button(button, false, 8.0)
 func _set_action_button_icon(button: Button, icon_path: String, fallback_text: String) -> void:
-	button.tooltip_text = fallback_text
-	if ResourceLoader.exists(icon_path):
-		button.icon = load(icon_path) as Texture2D
-		button.text = ""
-	else:
-		button.icon = null
-		button.text = fallback_text
-
+	button.tooltip_text = ""
+	button.text = fallback_text
+	button.icon = load(icon_path) as Texture2D if ResourceLoader.exists(icon_path) else null
 func _apply_ability_button_base_style(button: Button) -> void:
 	button.custom_minimum_size = BattleScene.ABILITY_ICON_BUTTON_SIZE
 	button.size = BattleScene.ABILITY_ICON_BUTTON_SIZE
@@ -187,25 +232,33 @@ func _apply_ability_button_base_style(button: Button) -> void:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 	button.clip_text = true
-
+	UiStyle.apply_icon_button(button)
 func get_bottom_status_top() -> float:
 	return floor(_scene.get_viewport_rect().size.x * BattleScene.BACKGROUND_FRAME_RATIO)
 
 func get_bottom_controls_top() -> float:
 	return get_bottom_status_top() + BattleScene.BOTTOM_STATUS_STRIP_HEIGHT
 
+## Под полосками здоровья — имя ходящего бога, ниже его способности.
+const ACTIVE_GOD_ROW_HEIGHT := 28.0
+
+func get_ability_row_top() -> float:
+	return get_bottom_controls_top() + ACTIVE_GOD_ROW_HEIGHT
+
 func _show_ability_controls() -> void:
 	_scene.ability_panel.show()
 	if _scene._ability_actions_row:
 		_scene._ability_actions_row.show()
-
+	if _scene._active_god_label:
+		_scene._active_god_label.show()
 func hide_ability_controls() -> void:
 	_scene.ability_panel.hide()
 	if _scene._ability_actions_row:
 		_scene._ability_actions_row.hide()
-
+	if _scene._active_god_label:
+		_scene._active_god_label.hide()
 func position_bottom_ui_controls() -> void:
-	var controls_top: float = get_bottom_controls_top()
+	var controls_top: float = get_ability_row_top()
 	if _scene.ability_panel:
 		_scene.ability_panel.position = Vector2(16.0, controls_top)
 		_scene.ability_panel.size = Vector2(BattleScene.ABILITY_ICON_BUTTON_SIZE.x * 5.0 + BattleScene.ABILITY_BUTTON_GAP * 4.0, BattleScene.ABILITY_ICON_BUTTON_SIZE.y)
@@ -218,6 +271,8 @@ func show_player_interface(god: Combatant):
 	_scene.selected_ability = null
 	var pos_label = Tr.t(" (линия %d)") % (god.position_index + 1)
 	_scene._log_combat(Tr.t("Ваш ход: %s%s") % [god.unit_name, pos_label])
+	if _scene._active_god_label:
+		_scene._active_god_label.text = god.unit_name
 	_show_ability_controls()
 	
 	var has_usable_ability = false
@@ -284,9 +339,15 @@ func refresh_texts_for_language() -> void:
 		_set_action_button_icon(_scene.tactical_button, BattleScene.WAIT_ICON_PATH, Tr.t("Ждать"))
 	if _scene.skip_turn_button:
 		_set_action_button_icon(_scene.skip_turn_button, BattleScene.END_TURN_ICON_PATH, Tr.t("Пропустить ход"))
+	if god != null and not god.is_enemy and _scene._active_god_label != null:
+		_scene._active_god_label.text = god.unit_name
 	update_turn_order_display()
 	update_marks_display()
 	if _scene._spell_panel:
+		var caption := _scene._spell_panel.find_child("FantasyCaption", true, false) as Label
+		if caption != null: caption.text = Tr.t("Фантазия")
+		var icon := _scene._spell_panel.find_child("FantasyIcon", true, false) as Control
+		if icon != null: icon.tooltip_text = Tr.t("Фантазия")
 		_scene._spells.update_spell_ui()
 	_scene._menus._apply_combat_log_collapsed_state()
 	if _scene._pinned_hover_unit != null and is_instance_valid(_scene._pinned_hover_unit):
@@ -366,6 +427,7 @@ func setup_turn_order_display():
 	_scene._turn_order_row.size = Vector2(1280, 64)
 	_scene._turn_order_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_scene._turn_order_row.theme_type_variation = &"HBox8"
+	_scene._turn_order_row.add_theme_constant_override("separation", 12)
 	_scene._turn_order_row.mouse_filter = Control.MOUSE_FILTER_PASS
 	_scene._turn_order_row.z_index = 60
 	_scene.get_node("BattleUI").add_child(_scene._turn_order_row)
@@ -447,20 +509,9 @@ func update_turn_order_display():
 			_add_turn_portrait(u, false)
 
 ## Добавляет один портрет юнита в полосу очереди (лицо; запасной — спрайт/имя).
-## is_active — True для текущего ходящего (крупнее + маркер ▶).
+## is_active — True для текущего ходящего (крупнее, подсвеченная рамка и плашка «ход»).
 func _add_turn_portrait(u: Combatant, is_active: bool) -> void:
-	if is_active:
-		var arrow := Label.new()
-		arrow.text = "▶"
-		arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		arrow.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
-		arrow.add_theme_color_override("font_outline_color", Color.BLACK)
-		arrow.add_theme_constant_override("outline_size", 6)
-		arrow.theme_type_variation = &"Label24"
-		_scene._turn_order_row.add_child(arrow)
 	_scene._turn_order_row.add_child(_make_turn_portrait(u, is_active))
-
 ## Создаёт узел-портрет юнита. Наведение курсора подсвечивает юнита на поле боя.
 func _make_turn_portrait(u: Combatant, is_active: bool) -> Control:
 	var tex: Texture2D = null
@@ -469,6 +520,10 @@ func _make_turn_portrait(u: Combatant, is_active: bool) -> Control:
 	if tex == null and u.sprite_path != "":
 		tex = load(u.sprite_path) as Texture2D
 	var psize := 58 if is_active else 46
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	if tex == null:
 		# Нет ни лица, ни спрайта — запасной вариант: имя.
 		var lbl := Label.new()
@@ -482,20 +537,40 @@ func _make_turn_portrait(u: Combatant, is_active: bool) -> Control:
 		lbl.theme_type_variation = &"Label18"
 		lbl.mouse_entered.connect(_on_turn_portrait_hovered.bind(u))
 		lbl.mouse_exited.connect(_on_turn_portrait_unhovered.bind(u))
-		return lbl
-	var portrait := TextureRect.new()
-	portrait.texture = tex
-	portrait.custom_minimum_size = Vector2(psize, psize)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_SCALE
-	portrait.mouse_filter = Control.MOUSE_FILTER_STOP
-	portrait.tooltip_text = u.unit_name
-	# Активный — в полный цвет; остальные слегка затемнены (чётче видно, чей ход).
-	portrait.modulate = Color.WHITE if is_active else Color(0.75, 0.75, 0.75, 1.0)
-	portrait.mouse_entered.connect(_on_turn_portrait_hovered.bind(u))
-	portrait.mouse_exited.connect(_on_turn_portrait_unhovered.bind(u))
-	return portrait
-
+		col.add_child(lbl)
+	else:
+		# Портрет в рамке общего стиля: у ходящего — подсвеченная рамка.
+		var frame := PanelContainer.new()
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.add_theme_stylebox_override("panel", UiStyle.button("hover" if is_active else "normal", 2.0))
+		var portrait := TextureRect.new()
+		portrait.texture = tex
+		portrait.custom_minimum_size = Vector2(psize, psize)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
+		portrait.tooltip_text = u.unit_name
+		# Активный — в полный цвет; остальные слегка затемнены (чётче видно, чей ход).
+		portrait.modulate = Color.WHITE if is_active else Color(0.8, 0.8, 0.8, 1.0)
+		portrait.mouse_entered.connect(_on_turn_portrait_hovered.bind(u))
+		portrait.mouse_exited.connect(_on_turn_portrait_unhovered.bind(u))
+		frame.add_child(portrait)
+		col.add_child(frame)
+	# Здоровье — сразу под портретом: у своих зелёное, у врагов красное.
+	var hp := UiStyle.make_bar(UiStyle.HP_ENEMY if u.is_enemy else UiStyle.HP_ALLY, Vector2(psize, 5))
+	hp.value = float(u.current_hp) / float(maxi(1, u.max_hp))
+	col.add_child(hp)
+	if is_active:
+		var turn := Label.new()
+		turn.text = Tr.t("ход")
+		turn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		turn.theme_type_variation = &"Label16"
+		turn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		turn.add_theme_color_override("font_color", UiStyle.GOLD_HI)
+		turn.add_theme_color_override("font_outline_color", Color.BLACK)
+		turn.add_theme_constant_override("outline_size", 4)
+		col.add_child(turn)
+	return col
 ## Наведение на портрет в полосе очереди — подсветить юнита на поле боя.
 func _on_turn_portrait_hovered(u: Combatant) -> void:
 	var vis = _scene._field.find_visual_for_unit(u, _scene.hero_visuals)

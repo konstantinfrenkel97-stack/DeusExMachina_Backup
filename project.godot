@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Godmaker"
-run/main_scene="uid://bdxqnstomnqfw"
+run/main_scene="uid://ciog7oxrrukth"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -28,6 +28,7 @@ GameSettings="*res://game_settings.gd"
 SceneTransition="*res://scene_transition.gd"
 MusicManager="*res://music_manager.gd"
 CursorHighlight="*res://Scripts/cursor_highlight.gd"
+UIJuice="*res://Scripts/ui_juice.gd"
 
 [display]
 

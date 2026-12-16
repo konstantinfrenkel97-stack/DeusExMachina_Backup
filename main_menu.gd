@@ -47,6 +47,8 @@ func _ready() -> void:
 		btn.add_theme_stylebox_override("hover", _make_menu_btn_style(MENU_BTN_HOVER_COLOR))
 		btn.add_theme_stylebox_override("pressed", _make_menu_btn_style(MENU_BTN_PRESSED_COLOR))
 		btn.add_theme_stylebox_override("focus", _make_menu_btn_style(MENU_BG_COLOR))
+		# Главное меню остаётся чёрным и минималистичным — без рамок общей темы.
+		btn.add_theme_stylebox_override("disabled", _make_menu_btn_style(MENU_BG_COLOR))
 		btn.add_theme_color_override("font_color", Color(0.94, 0.91, 0.84, 1.0))
 		btn.add_theme_color_override("font_hover_color", Color(1.0, 0.95, 0.78, 1.0))
 		btn.add_theme_color_override("font_pressed_color", Color(1.0, 0.86, 0.55, 1.0))

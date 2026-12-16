@@ -23,6 +23,7 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run.call_deferred()
 func _run():
+	Localization.set_language("ru")  # проверки ниже сверяют русские строки
 	var squad: Array[String] = ["res://Gods/Odin/Odin.tres", "res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Morgan/Morgan.tres"]
 	var mission: MissionResource = load("res://Missions/Stars/welcome_to_stars.tres")
 	for sp in SCENES:
@@ -101,6 +102,6 @@ func _run():
 func _outcome_has_data(choice) -> bool:
 	for key in ["outcome", "success_outcome", "failure_outcome"]:
 		var o = choice.get(key)
-		if o != null and (not o.rewards.is_empty() or not o.effects.is_empty() or int(o.get("fantasy_delta")) != 0):
+		if o != null and (not o.rewards.is_empty() or not o.effects.is_empty()):
 			return true if key == "outcome" else false
 	return false

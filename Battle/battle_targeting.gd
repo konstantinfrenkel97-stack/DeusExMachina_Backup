@@ -69,7 +69,7 @@ func on_ability_clicked(ability_index: int):
 		_scene._abilities.use_ability(_state.active_unit, _state.active_unit, _scene.selected_ability)
 		_scene._hud.hide_ability_controls()
 		_scene._set_status("")
-		_scene._turns.finish_unit_turn(_state.active_unit)
+		_scene._turns.finish_unit_turn(_state.active_unit, true)
 		return
 	
 	if _scene.selected_ability.target_type == "Position":
@@ -87,7 +87,7 @@ func on_ability_clicked(ability_index: int):
 			_scene._abilities.use_ability(_state.active_unit, target, _scene.selected_ability)
 			_scene._hud.hide_ability_controls()
 			_scene._set_status("")
-			_scene._turns.finish_unit_turn(_state.active_unit)
+			_scene._turns.finish_unit_turn(_state.active_unit, true)
 		return
 	
 	_scene.waiting_for_target = true
@@ -148,7 +148,7 @@ func on_unit_selected(target: Combatant):
 		_scene._set_status("")
 		_scene.marks.place_mark(_state.active_unit, mark_ab, target.position_index)
 		_scene._hud.update_marks_display()
-		_scene._turns.finish_unit_turn(_state.active_unit)
+		_scene._turns.finish_unit_turn(_state.active_unit, true)
 		return
 	
 	if not can_user_target_unit(_state.active_unit, target, _scene.selected_ability):
@@ -215,7 +215,7 @@ func finish_or_continue_turn(ability: AbilityResource) -> void:
 		_scene.waiting_for_player = true
 		_scene.events.player_turn_started.emit(unit)
 		return
-	_scene._turns.finish_unit_turn(unit)
+	_scene._turns.finish_unit_turn(unit, true)
 
 func _ultimate_requires_manual_target(ability: AbilityResource) -> bool:
 	return ability.target_type == "Enemy" or ability.target_type == "Ally"

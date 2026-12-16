@@ -23808,3 +23808,128 @@ msgstr "Enemy turn: %s"
 msgid "Молча слушать"
 msgstr "Listen in silence"
 
+msgid "Наносит всем противникам чистый урон: %s%% от атаки."
+msgstr "Deals pure damage to all enemies: %s%% of attack."
+
+msgid "Наносит чистый урон: %s%% от атаки."
+msgstr "Deals pure damage: %s%% of attack."
+
+msgid "Наносит всем противникам урон: %s%% от атаки."
+msgstr "Deals damage to all enemies: %s%% of attack."
+
+msgid "Наносит урон: %s%% от атаки."
+msgstr "Deals damage: %s%% of attack."
+
+msgid "Наносит всем противникам %s чистого урона (%s%% от атаки)."
+msgstr "Deals %s pure damage to all enemies (%s%% of attack)."
+
+msgid "Наносит %s чистого урона (%s%% от атаки)."
+msgstr "Deals %s pure damage (%s%% of attack)."
+
+msgid "Наносит всем противникам %s урона (%s%% от атаки)."
+msgstr "Deals %s damage to all enemies (%s%% of attack)."
+
+msgid "Наносит %s урона (%s%% от атаки)."
+msgstr "Deals %s damage (%s%% of attack)."
+
+msgid "ход"
+msgstr "turn"
+
+msgid "Противник"
+msgstr "Enemy"
+
+msgid "%s · линия %d"
+msgstr "%s · line %d"
+
+msgid "Пассивно"
+msgstr "Passive"
+
+msgid "⚡ Оглушён"
+msgstr "⚡ Stunned"
+
+msgid "🛡 Сопротивление оглушению: %d%% (%d ход.)"
+msgstr "🛡 Stun resistance: %d%% (%d turns)"
+
+msgid "Боги"
+msgstr "Gods"
+
+msgid "сначала в опасности"
+msgstr "most endangered first"
+
+msgid "забвение"
+msgstr "oblivion"
+
+msgid "%s из %d"
+msgstr "%s of %d"
+
+msgid "Штраф −%d%% ко всем характеристикам"
+msgstr "−%d%% to all stats"
+
+msgid "Штрафа пока нет — он начнётся с 1-го уровня"
+msgstr "No penalty yet — it starts at level 1"
+
+msgid "Бог помнит себя — штрафа нет"
+msgstr "The god remembers who they are — no penalty"
+
+msgid "Воды колодца смывают раны — бог забывает, что ему было больно."
+msgstr "The well's waters wash the wounds away — the god forgets it ever hurt."
+
+msgid "Из глубины поднимается имя, которое бог начал забывать."
+msgstr "From the depths rises a name the god had begun to forget."
+
+msgid "Полное восстановление"
+msgstr "Full recovery"
+
+msgid "−1 уровень забвения"
+msgstr "−1 oblivion level"
+
+msgid "Отряд"
+msgstr "Squad"
+
+msgid "перетащите в отряд или кликните по свободной позиции"
+msgstr "drag into the squad or click a free slot"
+
+msgid "В путь"
+msgstr "Set out"
+
+msgid "в отряде"
+msgstr "in squad"
+
+msgid "Лучше всего встаёт"
+msgstr "Best placed at"
+
+msgid "Крит"
+msgstr "Crit"
+
+msgid "обязательна"
+msgstr "required"
+
+msgid "обязателен"
+msgstr "required"
+
+msgid "%s %s в этой миссии"
+msgstr "%s %s in this mission"
+
+msgid "Поставьте в отряд хотя бы одного бога"
+msgstr "Put at least one god in the squad"
+
+msgid "Сначала поставьте в отряд: %s"
+msgstr "First put in the squad: %s"
+
+msgid "своя позиция"
+msgstr "own position"
+
+msgid "не его позиция"
+msgstr "not their position"
+
+msgid "Сюда — %s"
+msgstr "Here — %s"
+
+msgid "или любой бог"
+msgstr "or any god"
+
+msgid "Свободно"
+msgstr "Free"
+
+msgid "нужен"
+msgstr "required"

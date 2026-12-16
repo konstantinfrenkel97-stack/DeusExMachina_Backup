@@ -90,6 +90,14 @@ enum Rarity {
 # бог участвовал, или сразу при его смерти в ней (см. CampaignState.consume_single_mission_items).
 @export var single_mission_use: bool = false
 
+## Путь исходного .tres для копий: улучшенный на Весах артефакт — duplicate() шаблона
+## (у копии resource_path пустой, шаблон на диске не меняется). См. ItemRef.
+var origin_path: String = ""
+
+## Путь шаблона .tres — и для самого шаблона, и для его улучшенной копии.
+func get_source_path() -> String:
+	return resource_path if resource_path != "" else origin_path
+
 
 ## Возвращает название типа по-русски.
 func get_type_name() -> String:

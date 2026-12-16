@@ -109,8 +109,7 @@ func on_unit_killed(victim: Combatant, log_lines: Array = []):
 	if victim.special_effect_type == "princess_death_curse" and victim.killed_by != null and victim.killed_by.current_hp > 0:
 		var _killer = victim.killed_by
 		var _armor_loss = maxi(1, int(_killer.armor * 0.15))
-		_killer.apply_stat_change("armor", -_armor_loss)
-		_killer.active_effects.append({"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_id": &"passive.princess_death_curse"})
+		_scene.effects.add_debuff(_killer, {"stat": "armor", "value": -_armor_loss, "duration": -1, "effect_id": "princess_death_curse", "source_id": &"passive.princess_death_curse"})
 		# Метка провокации до конца боя
 		var _has_mark = false
 		for _pe in _killer.active_effects:

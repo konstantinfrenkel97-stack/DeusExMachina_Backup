@@ -20,6 +20,10 @@ var fails := 0
 var record_rooms := ""
 var measure_only := false
 const ROOMS_GOLDEN := "res://_test/data/campaign_rooms_golden.json"
+## Эталон комнат записан, когда комнаты звались по-русски: по первой букве названия
+## (Ворота и Весы — обе «В», эталон их не различает). Комнаты теперь — ascii id; буква — та же.
+const ROOM_LETTER := {"library": "Б", "memory_well": "К", "altar": "А", "gates": "В",
+	"creation_garden": "С", "decoration_halls": "З", "scales": "В"}
 const GRID_STEP := 6
 const SQUAD := ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Loki/Loki.tres"]
 const MISSIONS := ["res://Missions/Desert/welcome_to_desert.tres", "res://Missions/Desert/desert_mission_3.tres"]
@@ -279,7 +283,7 @@ func _rooms_grid(cs) -> Dictionary:
 		var row := ""
 		for x in range(0, int(vp.x), GRID_STEP):
 			var sec: String = cs._map._campaign_section_at_position(Vector2(x + 0.5, y + 0.5))
-			row += "." if sec == "" else sec.left(1)
+			row += "." if sec == "" else str(ROOM_LETTER[sec])
 		cells.append(row)
 	return {"viewport": [int(vp.x), int(vp.y)], "step": GRID_STEP, "rows": cells}
 
@@ -350,7 +354,7 @@ func _campaign_part() -> void:
 		await _move_mouse(points[sec])
 		var shown: bool = cs._campaign_hover_label_panel.visible and cs._campaign_hover_fill.visible
 		print("CAMPAIGN: наведение на «%s» → подсветка=%s, подпись «%s»" % [sec, shown, cs._campaign_hover_label.text])
-		if not shown or cs._campaign_hover_label.text != sec: _f("наведение на «%s» не показало подсветку" % sec)
+		if not shown or cs._campaign_hover_label.text != CampaignMap.section_label(sec): _f("наведение на «%s» не показало подсветку" % sec)
 	await _move_mouse(Vector2(2, 2))
 	if cs._campaign_hover_label_panel.visible: _f("подсветка не погасла вне комнат")
 	# 3c. Клик по комнате открывает оверлей — подсветка гаснет без движения мыши.

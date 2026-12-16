@@ -79,7 +79,9 @@ func _ready() -> void:
 	var t0 := Time.get_ticks_msec()
 	for i in range(battles.size()):
 		var b: Dictionary = battles[i]
-		var res := await _play(b, 1000 + i)
+		# Зерно — от ключа боя, а не от его номера: тогда бой играется одинаково и в полном
+		# прогоне (--seeds=3), и в сокращённом (--seeds=1), и его хэш сверяется с эталоном.
+		var res := await _play(b, absi(hash(str(b["key"]))) % 1000000007)
 		out[b["key"]] = res
 		decisions += (res["ai"] as Array).size()
 		for s in res["scripts"]:
@@ -107,10 +109,12 @@ func _ready() -> void:
 			var hf := 0
 			if not (href is Dictionary): hf += 1; print("FAIL: нет хэшей эталона ", HASHES_PATH)
 			else:
-				for k in href:
-					if hashes.get(k, "") != href[k]: hf += 1; print("FAIL: РАСХОЖДЕНИЕ ", k)
+				# Эталон записан с --seeds=3; в общем прогоне идёт --seeds=1 — сверяются бои,
+				# которые этот прогон сыграл (все бои миссий + первый бой каждого врага).
 				for k in hashes:
 					if not href.has(k): hf += 1; print("FAIL: НОВЫЙ БОЙ ", k)
+					elif hashes[k] != href[k]: hf += 1; print("FAIL: РАСХОЖДЕНИЕ ", k)
+				print("AI GOLDEN: сверено боёв %d из %d в эталоне" % [hashes.size(), href.size()])
 			print("AI GOLDEN FAILS=%d" % hf)
 			code = 1 if hf > 0 else 0
 	if args.has("compare"):

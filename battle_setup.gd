@@ -139,29 +139,10 @@ func _make_setup_style(bg: Color, border: Color, border_width: int = 1) -> Style
 	return style
 
 func _apply_setup_button_style(button: Button) -> void:
-	var normal_style := _make_setup_style(SETUP_BUTTON_BG, SETUP_ACCENT, 2)
-	var hover_style := _make_setup_style(SETUP_BUTTON_BG_HOVER, SETUP_ACCENT, 2)
-	var pressed_style := _make_setup_style(SETUP_BUTTON_BG_PRESSED, SETUP_ACCENT, 3)
-	var disabled_style := _make_setup_style(SETUP_BUTTON_BG_DISABLED, SETUP_ACCENT_DISABLED, 2)
-	button.add_theme_stylebox_override("normal", normal_style)
-	button.add_theme_stylebox_override("hover", hover_style)
-	button.add_theme_stylebox_override("pressed", pressed_style)
-	button.add_theme_stylebox_override("focus", hover_style)
-	button.add_theme_stylebox_override("disabled", disabled_style)
-	button.add_theme_color_override("font_color", SETUP_ACCENT)
-	button.add_theme_color_override("font_hover_color", SETUP_ACCENT)
-	button.add_theme_color_override("font_pressed_color", SETUP_ACCENT)
-	button.add_theme_color_override("font_disabled_color", SETUP_ACCENT_DISABLED)
-
+	UiStyle.apply_button(button)
 func _apply_selected_slot_style(button: Button) -> void:
-	var normal_style := _make_setup_style(SETUP_BUTTON_BG, SETUP_ACCENT, 2)
-	var selected_style := _make_setup_style(SETUP_BUTTON_BG_HOVER, SETUP_ACCENT, 3)
-	var disabled_style := _make_setup_style(SETUP_BUTTON_BG_DISABLED, SETUP_ACCENT_DISABLED, 2)
-	button.add_theme_stylebox_override("normal", normal_style)
-	button.add_theme_stylebox_override("hover", selected_style)
-	button.add_theme_stylebox_override("pressed", selected_style)
-	button.add_theme_stylebox_override("focus", selected_style)
-	button.add_theme_stylebox_override("disabled", disabled_style)
+	UiStyle.apply_button(button)
+	button.add_theme_stylebox_override("pressed", UiStyle.button("hover"))
 func _apply_setup_label_style(label: Label, font_size: int) -> void:
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", SETUP_ACCENT)
@@ -170,7 +151,7 @@ func _apply_setup_label_style(label: Label, font_size: int) -> void:
 	label.add_theme_constant_override("shadow_offset_y", 1)
 
 func _apply_setup_panel_style(panel: PanelContainer) -> void:
-	panel.add_theme_stylebox_override("panel", _make_setup_style(SETUP_PANEL_BG, SETUP_ACCENT, 2))
+	UiStyle.apply_panel(panel, true)
 func _prepare_selection_state() -> void:
 	var formation_enemies: Array[String] = CombatManager.battle.formation_enemies.duplicate()
 	var has_formation := false
@@ -332,14 +313,16 @@ func _make_picker_panel(pos: Vector2, panel_size: Vector2) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.position = pos
 	panel.size = panel_size
-	_apply_setup_panel_style(panel)
+	# Карточки стоят в сетке по координатам от угла панели (_get_picker_cell_position):
+	# рамка без внутренних полей и без угловой филиграни, иначе крайние портреты
+	# сдвигаются на рамку и наезжают на неё.
+	UiStyle.apply_panel(panel, false, 0.0)
 	var grid := Control.new()
 	grid.name = "Grid"
 	grid.position = Vector2.ZERO
 	grid.size = panel_size
 	panel.add_child(grid)
 	return panel
-
 func _apply_mission_location_if_needed() -> void:
 	if CombatManager.battle.location_id == "":
 		return
@@ -444,6 +427,8 @@ func _make_character_card(path: String, is_enemy: bool) -> Button:
 		button.pressed.connect(_select_enemy.bind(path))
 	else:
 		button.pressed.connect(_select_hero.bind(path))
+	# Портрет можно перетащить на позицию — он следует за курсором (см. «Перетаскивание»).
+	button.button_down.connect(_begin_card_drag.bind(path, is_enemy, button))
 	var icon := TextureRect.new()
 	icon.position = Vector2((card_size.x - PICKER_ICON_SIZE.x) * 0.5, (card_size.y - PICKER_ICON_SIZE.y) * 0.5)
 	icon.size = PICKER_ICON_SIZE
@@ -559,6 +544,7 @@ func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
 		# вернётся уже со следующей миссии, так что ярлык не должен пугать игрока навсегда.
 		var status_word: String = Tr.t("Погиб") if CampaignState.gods.is_god_dead(dead_path) else Tr.t("Выбыл до конца миссии")
 		label.text = "%s: %s" % [status_word, _get_name_from_resource(dead_path, "???")]
+		_fit_slot_name(label)
 		button.disabled = true
 		return
 	var path := selected_array[index]
@@ -567,6 +553,22 @@ func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
 		return
 	label.text = _get_name_from_resource(path, "???")
 	icon.texture = _get_character_texture(path)
+	_fit_slot_name(label)
+
+## Имя на позиции — жирным, в одну строку; не влезает — шрифт меньше, пока не влезет.
+func _fit_slot_name(label: Label) -> void:
+	UiStyle.apply_name_font(label, SLOT_NAME_FONT_SIZE)
+	# Мерим по самой позиции: надпись может быть растянута шире рамки.
+	var slot_w: float = SLOT_SIZE.x
+	var parent := label.get_parent() as Control
+	if parent != null and parent.size.x > 0.0:
+		slot_w = parent.size.x
+	label.position = Vector2(4.0, 63.0)
+	label.size = Vector2(slot_w - 8.0, 32.0)
+	UiStyle.fit_font(label, SLOT_NAME_FONT_SIZE, 9, slot_w - 12.0)
+	label.size = Vector2(slot_w - 8.0, 32.0)
+
+const SLOT_NAME_FONT_SIZE := 16
 
 func _is_enemy_slot_blocked(index: int) -> bool:
 	if index <= 0:
@@ -636,20 +638,15 @@ func _build_character_info_panel() -> void:
 	_character_info_panel.size = Vector2(202, 202)
 	_character_info_panel.visible = false
 	_character_info_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var info_style := _make_setup_style(SETUP_PANEL_BG, SETUP_ACCENT, 1)
-	info_style.content_margin_left = 12
-	info_style.content_margin_right = 12
-	info_style.content_margin_top = 10
-	info_style.content_margin_bottom = 10
-	_character_info_panel.add_theme_stylebox_override("panel", info_style)
+	UiStyle.apply_panel(_character_info_panel, false, 12.0)
 	add_child(_character_info_panel)
 	_character_info_label = RichTextLabel.new()
 	_character_info_label.bbcode_enabled = true
 	_character_info_label.fit_content = true
 	_character_info_label.scroll_active = false
 	_character_info_label.size = Vector2(190, 190)
-	_character_info_label.add_theme_font_size_override("normal_font_size", 11)
-	_character_info_label.add_theme_font_size_override("bold_font_size", 12)
+	_character_info_label.add_theme_font_size_override("normal_font_size", 16)
+	_character_info_label.add_theme_font_size_override("bold_font_size", 16)
 	_character_info_panel.add_child(_character_info_label)
 
 func _show_character_info(path: String) -> void:
@@ -726,3 +723,69 @@ func _on_start_battle_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+# ══════════════════════════════════════════════
+#  Перетаскивание портрета на позицию
+# ══════════════════════════════════════════════
+## Нажали на портрет и повели мышь — портрет едет за курсором; отпустили над
+## позицией своей стороны — персонаж встаёт туда (та же проверка, что и при выборе
+## кликом: _can_place_character). Простой клик (без движения) работает по-старому:
+## «выбрать позицию, затем портрет».
+const DRAG_START_DISTANCE := 6.0
+var _drag_path := ""
+var _drag_is_enemy := false
+var _drag_press_pos := Vector2.ZERO
+var _drag_preview: TextureRect = null
+
+func _begin_card_drag(path: String, is_enemy: bool, button: Button) -> void:
+	if button.disabled or (is_enemy and _enemies_locked):
+		return
+	_drag_path = path
+	_drag_is_enemy = is_enemy
+	_drag_press_pos = get_global_mouse_position()
+
+func _process(_delta: float) -> void:
+	if _drag_path == "":
+		return
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_finish_card_drag()
+		return
+	var mouse := get_global_mouse_position()
+	if _drag_preview == null and mouse.distance_to(_drag_press_pos) >= DRAG_START_DISTANCE:
+		_drag_preview = TextureRect.new()
+		_drag_preview.texture = _get_character_texture(_drag_path)
+		# Того же размера, что портрет на карточке выбора.
+		_drag_preview.size = PICKER_ICON_SIZE
+		_drag_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_drag_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_drag_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_drag_preview.modulate.a = 0.85
+		_drag_preview.z_index = 300
+		add_child(_drag_preview)
+	if _drag_preview != null:
+		_drag_preview.global_position = mouse - _drag_preview.size * 0.5
+
+func _finish_card_drag() -> void:
+	var path := _drag_path
+	var is_enemy := _drag_is_enemy
+	var dragged := _drag_preview != null
+	_drag_path = ""
+	if _drag_preview != null:
+		_drag_preview.queue_free()
+		_drag_preview = null
+	if not dragged:
+		return
+	var mouse := get_global_mouse_position()
+	var slots := _enemy_slot_buttons if is_enemy else _hero_slot_buttons
+	for i in range(slots.size()):
+		var slot: Button = slots[i]
+		if slot == null or not slot.get_global_rect().has_point(mouse):
+			continue
+		if is_enemy and (_is_enemy_slot_blocked(i) or _current_location_index == -1):
+			return
+		if not is_enemy and _heroes_locked and _is_mission_dead_slot(i):
+			return
+		_current_slot_is_enemy = is_enemy
+		_current_slot_index = i
+		_select_character(path)
+		return

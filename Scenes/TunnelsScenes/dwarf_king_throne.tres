@@ -16,6 +16,8 @@
 [ext_resource type="Resource" path="res://Enemies/Dungeon/Tunnels/Dwarf_shield/dwarf_shield.tres" id="enemy_shield"]
 [ext_resource type="Resource" path="res://Essence/thoughts.tres" id="thoughts"]
 [ext_resource type="Resource" path="res://Gods/Thor/thor.tres" id="god_thor"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_enemy_effect.gd" id="fx2_nemesis_enemy_effect"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
 
 [sub_resource type="Resource" id="form_shield3"]
 script = ExtResource("formation_script")
@@ -40,6 +42,12 @@ stat = 5
 stat_label = "Удача"
 metadata/_custom_type_script = ExtResource("stat_check_script")
 
+[sub_resource type="Resource" id="fx2_out_v1_success_1"]
+script = ExtResource("fx2_nemesis_enemy_effect")
+location_id = "tunnels"
+nemesis_hp_percent = 1
+metadata/_custom_type_script = ExtResource("fx2_nemesis_enemy_effect")
+
 [sub_resource type="Resource" id="out_v1_success"]
 script = ExtResource("outcome_script")
 result_text = "Бунт против дворфийского короля — это может быть вам на руку. Вы идете через толпу, раззадоривая и распаляя. Жадный король! Хочет забрать все золото себе! Заработанное непосильным трудом! Не имеет права!
@@ -51,8 +59,7 @@ result_text = "Бунт против дворфийского короля — �
 Мирный город быстро погружается в хаос. Куда быстрее, чем можно было бы ожидать от простого повышения налога. Золото. Почему оно имеет такое значение? Почему король готов рискнуть общественными волнениями, чтобы собрать именно золото? Двалин что-то замышляет. Вам нужно понять что.
 
 Вам известен ваш Немезис."
-nemesis_enemy_hp_percent = 1
-nemesis_buff_location_id = "tunnels"
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_v1_success_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="battle_v1_fail"]
@@ -153,6 +160,13 @@ success_outcome = SubResource("out_v2_success")
 failure_outcome = SubResource("out_v2_fail")
 metadata/_custom_type_script = ExtResource("choice_script")
 
+[sub_resource type="Resource" id="fx2_out_v3_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "tunnels"
+god = ExtResource("god_thor")
+majesty = 20
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_v3"]
 script = ExtResource("outcome_script")
 result_text = "Тор идет через толпу. На его плече огромный молот. Дворфы шумят, но звук словно отскакивает от его величественной фигуры. Море тел смыкается за его спиной. Он встает перед золотым идолом и смотрит в его мертвые глаза. Дворфы кричат и трясут оружием в сторону блестящего металлического короля.
@@ -162,9 +176,7 @@ result_text = "Тор идет через толпу. На его плече о�
 На площади остается золотой король Двалин, расколотый пополам.
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("god_thor")
-nemesis_buff_majesty = 20
-nemesis_buff_location_id = "tunnels"
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_v3_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_v3"]

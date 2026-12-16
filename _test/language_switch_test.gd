@@ -19,12 +19,18 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run.call_deferred()
 
+var _orig_language := ""
+
 func _run():
+	_orig_language = GameSettings.language
 	Localization.set_language("ru")
 	await _battle_part()
 	await _campaign_part()
 	await _dialogue_part()
-	Localization.set_language("ru")
+	# Смена языка в тесте шла через настоящее окно настроек — оно записало язык в
+	# settings.cfg. Возвращаем тот, что был до теста, иначе следующие тесты идут не на русском.
+	GameSettings.set_language(_orig_language)
+	GameSettings.flush_save()
 	print("LANGUAGE SWITCH TEST FAILS=%d" % fails)
 	get_tree().quit(fails)
 
@@ -74,6 +80,8 @@ func _battle_part() -> void:
 	var scn = get_tree().current_scene
 	scn.state.battle_running = false
 	var uni: Combatant = scn.state.enemies_team[0]
+	# Единорог может успеть сам встать в стойку в первом ходе боя — снимаем её, чтобы мерить от чистых значений.
+	if uni.active_stance != null: uni.break_stance()
 	var armor0 := uni.armor; var evasion0 := uni.evasion
 	var grace: AbilityResource = EnemyAI.find_ability(uni, &"unicorn.graceful_posture")
 	scn._abilities.use_ability(uni, uni, grace)
@@ -97,7 +105,8 @@ func _battle_part() -> void:
 	for b in [scn.slots[0], scn.tactical_button, scn.skip_turn_button]:
 		hud_texts.append(b.tooltip_text.left(40))
 	print("  подсказки кнопок: ", hud_texts)
-	if scn.tactical_button.tooltip_text != "Wait": _f("«Ждать» не перевелось: %s" % scn.tactical_button.tooltip_text)
+	# Кнопки «Ждать»/«Пропустить ход» теперь с подписью (а не подсказкой) — проверяем подпись.
+	if scn.tactical_button.text != "Wait": _f("«Ждать» не перевелось: %s" % scn.tactical_button.text)
 	var cyr := _cyrillic_texts(scn)
 	for b in scn.slots: if b.visible and RegEx.create_from_string(CYR).search(b.tooltip_text): cyr.append("подсказка способности: " + b.tooltip_text.left(40))
 	# Журнал боя — история: строки, напечатанные до смены языка, остаются как были.

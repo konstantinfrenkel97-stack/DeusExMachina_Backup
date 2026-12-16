@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Marsh/Vodyanoy/vodyanoy.tres" id="enemy_vodyanoy"]
 [ext_resource type="Resource" path="res://Essence/essence_power.tres" id="essence_power"]
 [ext_resource type="Resource" path="res://Gods/Koschei/Koschei.tres" id="god_koschei"]
+[ext_resource type="Script" path="res://Missions/Effects/nemesis_hero_buff_effect.gd" id="fx2_nemesis_hero_buff_effect"]
 
 [sub_resource type="Resource" id="form_banner"]
 script = ExtResource("formation_script")
@@ -39,6 +40,13 @@ value = 5
 duration = -1
 metadata/_custom_type_script = ExtResource("buff_script")
 
+[sub_resource type="Resource" id="fx2_out_v1_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "swamp"
+all_heroes = true
+buffs = Array[ExtResource("buff_script")]([SubResource("buff_acc5_whole")])
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_v1"]
 script = ExtResource("outcome_script")
 result_text = "Вы подходите к работягам и спрашиваете, что происходит. Тот, что не работает, поворачивается к вам и отвечает шипящим голосом. Вы с трудом разбираете слова:
@@ -52,9 +60,7 @@ result_text = "Вы подходите к работягам и спрашива
 Похоже, дележка территории происходит быстро. Двое владык мира нечисти, с которыми боролся Кощей… Вряд ли вам удастся избежать встречи.
 
 Вам известен ваш Немезис."
-nemesis_buff_stat = SubResource("buff_acc5_whole")
-nemesis_buff_location_id = "swamp"
-nemesis_buff_all_heroes = true
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_v1_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_v1"]
@@ -116,6 +122,13 @@ success_outcome = SubResource("out_v2_success")
 failure_outcome = SubResource("out_v2_fail")
 metadata/_custom_type_script = ExtResource("choice_script")
 
+[sub_resource type="Resource" id="fx2_out_v3_1"]
+script = ExtResource("fx2_nemesis_hero_buff_effect")
+location_id = "swamp"
+god = ExtResource("god_koschei")
+majesty = 10
+metadata/_custom_type_script = ExtResource("fx2_nemesis_hero_buff_effect")
+
 [sub_resource type="Resource" id="out_v3"]
 script = ExtResource("outcome_script")
 result_text = "Кощей ударяет кулаком в грудь. Громогласный звон разлетается над тишью топи. Работяга роняет топор, но неловко ловит его в полете. Твари оборачиваются на золотого рыцаря.
@@ -134,18 +147,13 @@ result_text = "Кощей ударяет кулаком в грудь. Гром�
 «Яга, Яга… Дерзко, нагло. Но я даже уважаю ее за это. Воспользовалась минутной слабостью, чтобы подняться. Умно, умно. Даже жаль, что за такое мне придется ее уничтожить».
 
 Вам известен ваш Немезис."
-nemesis_buff_god = ExtResource("god_koschei")
-nemesis_buff_majesty = 10
-nemesis_buff_location_id = "swamp"
+effects = Array[ExtResource("mig_fx_base")]([SubResource("fx2_out_v3_1")])
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 \"Яга, Яга. Дерзко, нагло. Но я даже уважаю ее за это. Воспользовалась минутной слабостью, чтобы подняться. Умно, умно. Даже жаль, что за такое мне придется ее уничтожить.\"
 
 Вам известен ваш Немезис."
 battle = SubResource("battle_banner")
-nemesis_buff_god = ExtResource("god_koschei")
-nemesis_buff_majesty = 10
-nemesis_buff_location_id = "swamp"
 metadata/_custom_type_script = ExtResource("outcome_script")
 
 [sub_resource type="Resource" id="choice_v3"]

@@ -66,7 +66,7 @@ func _run():
 	for k in 30: await get_tree().process_frame
 	scn.state.battle_running = false
 	var loki: Combatant = null
-	for u in scn.state.heroes_team: if u != null and u.unit_name == "Локи": loki = u
+	for u in scn.state.heroes_team: if u != null and u.unit_id == &"loki": loki = u
 	for ab in loki.active_abilities + [loki.ultimate_ability]:
 		if ab == null: continue
 		for vl in ab.voice_lines: text_by_stream[vl.audio.resource_path] = vl.text

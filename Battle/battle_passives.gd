@@ -332,10 +332,9 @@ func trigger_thunder_wrath(attacker: Combatant):
 		if not dmg_result.is_hit:
 			_scene.events.add_log(Tr.t("  [Удар %d] → Промах по %s.") % [i + 1, target.unit_name])
 			if i < 4:
-				# ignore_time_scale=true — иначе этот таймер сам встаёт на паузу,
-				# которую держит звук/вспышка предыдущего удара (Engine.time_scale=0
-				# пока _active_attack_effects > 0), и следующий удар откладывается
-				# на секунды вместо задуманных THUNDER_WRATH_HIT_GAP_SEC.
+				# Реальное время, а не battle_wait(): серия ударов идёт ВО ВРЕМЯ паузы,
+				# которую держит звук/вспышка предыдущего удара, — иначе следующий удар
+				# откладывался бы на секунды вместо задуманных THUNDER_WRATH_HIT_GAP_SEC.
 				await RealTimeWait.wait(_scene, BattleScene.THUNDER_WRATH_HIT_GAP_SEC)
 			continue
 		_scene.events.attack_effects.emit(attacker.active_stance, target)
@@ -621,8 +620,7 @@ func trigger_scarab_bury_in_sand(unit: Combatant):
 		else:
 			_scene.events.add_log(Tr.t("🪲 [Скарабей] %s зарывается: +40%% уклонения. Песок промахнулся по %s.") % [unit.unit_name, target.unit_name])
 		if target.current_hp > 0:
-			target.apply_stat_change("accuracy", -15)
-			target.active_effects.append({"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_id": &"golden_scarab.bury_in_sand"})
+			_scene.effects.add_debuff(target, {"stat": "accuracy", "value": -15, "duration": 1, "effect_id": "scarab_sand_blind", "source_id": &"golden_scarab.bury_in_sand"})
 			_scene.events.add_log(Tr.t("  → %s: -15 точности на 1 ход.") % target.unit_name)
 	else:
 		_scene.events.add_log(Tr.t("🪲 [Скарабей] %s зарывается в песок: +40%% уклонения.") % unit.unit_name)

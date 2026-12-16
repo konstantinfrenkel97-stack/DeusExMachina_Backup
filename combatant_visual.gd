@@ -14,7 +14,9 @@ const BASE_BATTLE_SPRITE_SCALE_MULTIPLIER := 2.0
 const SPRITE_FEET_Y := 140.0
 const EFFECT_ICON_HEIGHT := 22.0
 const HP_BAR_Y := SPRITE_FEET_Y + EFFECT_ICON_HEIGHT + 4.0
-const HP_BAR_HEIGHT := 14.0
+const HP_BAR_HEIGHT := 20.0
+## Число здоровья в полоске чуть выше центра: шрифт с запасом снизу, иначе цифры липнут к нижнему краю.
+const HP_LABEL_LIFT := -2.0
 const MAJESTY_BAR_HEIGHT := 6.0
 const EFFECT_ICON_GAP := 4
 const EFFECT_ICON_BAR_GAP := 4.0
@@ -80,6 +82,8 @@ const ATTACK_FLASH_FADE_DURATION := 0.25
 ## Общий множитель размера вспышек способностей (по просьбе — все на 20% меньше).
 ## Уменьшается вокруг прежнего центра вспышки, чтобы она не съезжала к ногам цели.
 const ATTACK_FLASH_SIZE_MULT := 0.8
+## Множитель размера для всех вспышек способностей, кроме разрезов (slash).
+const NON_SLASH_FLASH_SCALE := 0.85
 const EFFECT_ICON_PATHS := {
 	"buff": "res://Icons/Buff_icon.png",
 	"debuff": "res://Icons/debuff_icon.png",
@@ -232,15 +236,16 @@ func setup(combatant_data: Combatant):
 		_ensure_target_highlight(bar_width * TARGET_HIGHLIGHT_WIDTH_MULT, hp_y)
 
 		# HP text inside the health bar.
-		hp_label.position = Vector2(-bar_width * 0.5, hp_y)
+		hp_label.position = Vector2(-bar_width * 0.5, hp_y + HP_LABEL_LIFT)
 		hp_label.size = Vector2(bar_width, bar_h)
 		hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hp_label.clip_text = true
-		hp_label.add_theme_font_size_override("font_size", 8)
+		hp_label.add_theme_font_size_override("font_size", 16)
 		hp_label.add_theme_color_override("font_color", Color.WHITE)
 		hp_label.add_theme_color_override("font_outline_color", Color.BLACK)
-		hp_label.add_theme_constant_override("outline_size", 1)
+		hp_label.add_theme_constant_override("outline_size", 3)
+		_apply_hp_bar_style()
 
 		if not data.is_enemy:
 			majesty_bar = ProgressBar.new()
@@ -250,28 +255,76 @@ func setup(combatant_data: Combatant):
 			majesty_bar.position = Vector2(-bar_width * 0.5, hp_y + bar_h)
 			majesty_bar.z_index = 10
 			majesty_bar.show_percentage = false
-			var majesty_fill = StyleBoxFlat.new()
-			majesty_fill.bg_color = Color(1.0, 1.0, 0.6, 1.0)
-			majesty_fill.corner_radius_top_left = 2
-			majesty_fill.corner_radius_top_right = 2
-			majesty_fill.corner_radius_bottom_left = 2
-			majesty_fill.corner_radius_bottom_right = 2
-			majesty_bar.add_theme_stylebox_override("fill", majesty_fill)
-			var majesty_bg = StyleBoxFlat.new()
-			majesty_bg.bg_color = Color(0.2, 0.2, 0.15, 0.6)
-			majesty_bg.corner_radius_top_left = 2
-			majesty_bg.corner_radius_top_right = 2
-			majesty_bg.corner_radius_bottom_left = 2
-			majesty_bg.corner_radius_bottom_right = 2
-			majesty_bar.add_theme_stylebox_override("background", majesty_bg)
+			UiStyle.style_bar(majesty_bar, UiStyle.MAJESTY)
 			majesty_bar.value = data.current_majesty
 			add_child(majesty_bar)
 
 	hp_bar.max_value = data.max_hp
 	hp_bar.value = data.current_hp
+	if _hp_ghost != null:
+		_hp_ghost.max_value = data.max_hp
+		_hp_ghost.value = data.current_hp
 	_update_hp_text()
 	_refresh_effect_icons()
 
+## Изменение здоровья анимировано: полоса плавно убывает (или растёт при лечении) за
+## HP_BAR_TIME, а светлый «призрачный» отрезок снятого урона держится чуть дольше и
+## догоняет — видно, СКОЛЬКО сняли. Число в полоске меняется сразу.
+const HP_BAR_TIME := 0.35
+const HP_GHOST_DELAY := 0.45
+const HP_GHOST_TIME := 0.45
+var _hp_bar_tween: Tween = null
+var _hp_ghost: ProgressBar = null
+var _hp_ghost_tween: Tween = null
+
+## Плоская полоска HP: у своих — зелёная, у врагов — красная; под ней — призрачный отрезок.
+func _apply_hp_bar_style() -> void:
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = UiStyle.HP_ENEMY if data.is_enemy else UiStyle.HP_ALLY
+	hp_bar.add_theme_stylebox_override("fill", fill)
+	hp_bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
+	if _hp_ghost == null:
+		_hp_ghost = ProgressBar.new()
+		_hp_ghost.name = "HPGhost"
+		_hp_ghost.show_percentage = false
+		_hp_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UiStyle.style_bar(_hp_ghost, UiStyle.HP_GHOST)
+		add_child(_hp_ghost)
+	_hp_ghost.z_index = hp_bar.z_index - 1
+	_sync_hp_ghost_rect()
+
+func _sync_hp_ghost_rect() -> void:
+	if _hp_ghost == null:
+		return
+	_hp_ghost.custom_minimum_size = hp_bar.size
+	_hp_ghost.size = hp_bar.size
+	_hp_ghost.position = hp_bar.position
+
+func _set_hp_bar_value(new_hp: float) -> void:
+	if _hp_bar_tween != null and _hp_bar_tween.is_valid():
+		_hp_bar_tween.kill()
+	var old_hp: float = hp_bar.value
+	if is_equal_approx(new_hp, old_hp) or not is_inside_tree():
+		hp_bar.value = new_hp
+		if _hp_ghost != null:
+			_hp_ghost.max_value = hp_bar.max_value
+			_hp_ghost.value = new_hp
+		return
+	# Основная полоса — плавно к новому значению (и при уроне, и при лечении).
+	_hp_bar_tween = create_tween()
+	_hp_bar_tween.tween_property(hp_bar, "value", new_hp, HP_BAR_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if _hp_ghost == null:
+		return
+	_hp_ghost.max_value = hp_bar.max_value
+	if _hp_ghost_tween != null and _hp_ghost_tween.is_valid():
+		_hp_ghost_tween.kill()
+	if new_hp < old_hp:
+		_hp_ghost.value = maxf(_hp_ghost.value, old_hp)
+		_hp_ghost_tween = create_tween()
+		_hp_ghost_tween.tween_interval(HP_GHOST_DELAY)
+		_hp_ghost_tween.tween_property(_hp_ghost, "value", new_hp, HP_GHOST_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	else:
+		_hp_ghost.value = new_hp
 func _input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		unit_clicked.emit(data)
@@ -292,8 +345,9 @@ func _position_status_bars(hp_y: float) -> void:
 	hp_bar.custom_minimum_size = Vector2(bar_width, bar_h)
 	hp_bar.size = Vector2(bar_width, bar_h)
 	hp_bar.position = Vector2(-bar_width * 0.5, hp_y)
-	hp_label.position = hp_bar.position
+	hp_label.position = hp_bar.position + Vector2(0.0, HP_LABEL_LIFT)
 	hp_label.size = Vector2(bar_width, bar_h)
+	_sync_hp_ghost_rect()
 	if majesty_bar:
 		majesty_bar.custom_minimum_size = Vector2(bar_width, _status_majesty_height)
 		majesty_bar.size = Vector2(bar_width, _status_majesty_height)
@@ -311,7 +365,7 @@ func update_visuals():
 	else:
 		sprite.modulate = Color(1, 1, 1, 1)
 
-	hp_bar.value = data.current_hp
+	_set_hp_bar_value(data.current_hp)
 	if majesty_bar:
 		majesty_bar.value = data.current_majesty
 	_update_hp_text()
@@ -707,8 +761,7 @@ func flash_damage():
 	if flash_tween and flash_tween.is_valid():
 		flash_tween.kill()
 	# Вспышка идёт в реальном времени: при ускорении боя (Engine.time_scale 2–3)
-	# она иначе сжималась до ~0.1 с и была незаметна, а во время паузы на картинке
-	# удара (time_scale=0) — замирала невидимой.
+	# она иначе сжималась до ~0.1 с и была незаметна.
 	flash_sprite.texture = sprite.texture
 	flash_sprite.scale = sprite.scale
 	flash_sprite.position = sprite.position
@@ -849,6 +902,11 @@ func _on_healed(amount: int) -> void:
 
 const MISS_POPUP_HOLD_SEC := 1.0
 const MISS_POPUP_FADE_SEC := 0.5
+## Цифра урона/лечения держится столько реальных секунд, затем всплывает и тает.
+const FLOATING_NUMBER_HOLD_SEC := 1.2
+## Верхняя граница цифр на экране: выше — очередь ходов и баннер способности.
+const FLOATING_NUMBER_MIN_SCREEN_Y := 130.0
+var _floating_numbers_alive := 0
 
 func show_floating_number(amount: int, kind: String) -> void:
 	if amount == 0 and kind != "miss":
@@ -882,21 +940,29 @@ func show_floating_number(amount: int, kind: String) -> void:
 	add_child(lbl)
 	var tex_h := 180.0
 	if sprite.texture:
-		tex_h = sprite.texture.get_size().y * sprite.scale.y
-	var start_y := SPRITE_FEET_Y - tex_h - 30.0
+		tex_h = sprite.texture.get_size().y * absf(sprite.scale.y)
+	# Цифра — на уровне груди юнита, а не над головой: над головой высоких спрайтов она
+	# уходила под строку очереди ходов и баннер способности у верхнего края экрана и
+	# тут же улетала за него (владелец, 15 декабря: «не успеваю увидеть цифру»).
+	var start_y := SPRITE_FEET_Y - tex_h * 0.6
+	# Не выше полосы очереди ходов и баннера (верх экрана).
+	var min_global_y := FLOATING_NUMBER_MIN_SCREEN_Y
+	var global_y := to_global(Vector2(0, start_y)).y
+	if global_y < min_global_y:
+		start_y += (min_global_y - global_y) / maxf(0.01, global_scale.y)
+	# Несколько цифр подряд на одном юните (удар + периодический урон, лечение) — лесенкой.
+	start_y += 40.0 * _floating_numbers_alive
+	_floating_numbers_alive += 1
+	lbl.tree_exited.connect(func(): _floating_numbers_alive = maxi(0, _floating_numbers_alive - 1))
 	lbl.position = Vector2(-70, start_y)
 	lbl.size = Vector2(140, 56)
 	var t := create_tween()
-	if kind == "miss":
-		# «Промах» держится не меньше MISS_POPUP_HOLD_SEC реального времени при любой
-		# скорости боя (Engine.time_scale), затем всплывает и тает.
-		t.set_ignore_time_scale(true)
-		t.tween_property(lbl, "position:y", start_y - 20.0, MISS_POPUP_HOLD_SEC).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		t.tween_property(lbl, "position:y", start_y - 60.0, MISS_POPUP_FADE_SEC)
-		t.parallel().tween_property(lbl, "modulate:a", 0.0, MISS_POPUP_FADE_SEC)
-	else:
-		t.tween_property(lbl, "position:y", start_y - 60.0, 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		t.parallel().tween_property(lbl, "modulate:a", 0.0, 0.7).set_delay(0.8)
+	# Реальное время при любой скорости боя: на ×3 цифра иначе жила полсекунды.
+	t.set_ignore_time_scale(true)
+	var hold := MISS_POPUP_HOLD_SEC if kind == "miss" else FLOATING_NUMBER_HOLD_SEC
+	t.tween_property(lbl, "position:y", start_y - 20.0, hold).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(lbl, "position:y", start_y - 50.0, MISS_POPUP_FADE_SEC)
+	t.parallel().tween_property(lbl, "modulate:a", 0.0, MISS_POPUP_FADE_SEC)
 	t.tween_callback(lbl.queue_free)
 
 func _on_voice_line_used(text: String, audio: AudioStream) -> void:
@@ -1010,7 +1076,7 @@ func _ensure_voice_bubble() -> void:
 	_voice_bubble_label.scroll_active = false
 	_voice_bubble_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_voice_bubble_label.custom_minimum_size = Vector2(VOICE_BUBBLE_WIDTH - 20.0, 0)
-	_voice_bubble_label.add_theme_font_size_override("normal_font_size", 15)
+	_voice_bubble_label.add_theme_font_size_override("normal_font_size", 16)
 	_voice_bubble_label.add_theme_color_override("default_color", bubble_color)
 	_voice_bubble_margin.add_child(_voice_bubble_label)
 	_voice_bubble.visible = false
@@ -1061,14 +1127,17 @@ func show_attack_effect_flash(texture: Texture2D, scale_mult: float = 1.0) -> vo
 	tex_h *= maxf(0.01, scale_mult)
 	var full_center_y: float = SPRITE_FEET_Y - tex_h * 0.5
 	tex_h *= ATTACK_FLASH_SIZE_MULT
+	# Все вспышки, кроме разрезов (red_slash / Blue_slash), на 15% мельче — центр тот же.
+	if not texture.resource_path.get_file().to_lower().contains("slash"):
+		tex_h *= NON_SLASH_FLASH_SCALE
 	var tex_w: float = tex_h * (float(texture.get_width()) / float(maxi(1, texture.get_height())))
 	flash.size = Vector2(tex_w, tex_h)
 	flash.position = Vector2(-tex_w * 0.5, full_center_y - tex_h * 0.5)
 	flash.modulate.a = 0.0
 	var tween := create_tween()
-	# Бой стоит на паузе (Engine.time_scale=0), пока эта же вспышка не доиграет —
-	# см. battle_scene.gd::_adjust_attack_effect_count(). Без ignore_time_scale твин
-	# застрял бы на середине своей же собственной паузы и никогда бы не закончился.
+	# Бой стоит на паузе ATTACK_FLASH_TOTAL_DURATION РЕАЛЬНЫХ секунд (battle_presenter.gd::
+	# _show_attack_flash) — сама вспышка тоже идёт в реальном времени, чтобы при скорости
+	# боя ×2–3 не погаснуть раньше, чем кончится пауза.
 	tween.set_ignore_time_scale(true)
 	tween.tween_property(flash, "modulate:a", 1.0, ATTACK_FLASH_FADE_DURATION)
 	tween.tween_property(flash, "modulate:a", 0.0, ATTACK_FLASH_FADE_DURATION)

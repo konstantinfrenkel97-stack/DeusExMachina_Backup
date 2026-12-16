@@ -83,29 +83,57 @@ func setup_settings_button():
 	mb.text = "⚙"
 	mb.position = Vector2(8, 2)
 	mb.size = Vector2(40, 30)
+	mb.custom_minimum_size = Vector2(40, 30)
 	mb.z_index = 200
 	mb.theme_type_variation = &"MenuButton22"
+	# Тёмная подложка в рамке общего стиля: на светлом небе локации шестерёнка терялась.
+	mb.flat = false  # у MenuButton по умолчанию flat — без этого подложка не рисуется
+	UiStyle.apply_button(mb, false, 4.0)
+	mb.add_theme_color_override("font_color", UiStyle.GOLD_HI)
 	var popup = mb.get_popup()
+	# Тёмный фон выпадающего меню в рамке общего стиля.
+	popup.add_theme_stylebox_override("panel", UiStyle.panel(false, 10.0))
+	popup.add_theme_color_override("font_color", UiStyle.GOLD)
+	popup.add_theme_color_override("font_hover_color", UiStyle.GOLD_HI)
+	popup.add_theme_font_size_override("font_size", 18)
 	popup.add_item(Tr.t("Настройки"), 0)
 	popup.add_item(Tr.t("Помощь"), 1)
 	popup.add_item(Tr.t("Загрузить"), 3)
 	popup.add_item(Tr.t("Сдаться"), 2)
 	popup.id_pressed.connect(_on_settings_menu_item)
+	_add_top_left_shade()
 	_scene.get_node("BattleUI").add_child(mb)
 
-## Круглая золотая кнопка "?" внизу слева (у самого левого героя, позиция 4) —
+## Тёмная мягкая подложка под системными кнопками наверху слева (⚙ — там «Сдаться» и
+## выход в главное меню, «Лог», «?»): на светлом небе локаций они сливались с фоном.
+func _add_top_left_shade() -> void:
+	var shade := Panel.new()
+	shade.name = "TopLeftShade"
+	shade.position = Vector2(-20.0, -20.0)
+	shade.size = Vector2(212.0, 60.0)
+	shade.z_index = 190
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.02, 0.025, 0.06, 0.72)
+	st.set_corner_radius_all(18)
+	st.shadow_color = Color(0.02, 0.025, 0.06, 0.55)
+	st.shadow_size = 14
+	shade.add_theme_stylebox_override("panel", st)
+	_scene.get_node("BattleUI").add_child(shade)
+
+## Круглая золотая кнопка "?" наверху слева, рядом с ⚙ и «Лог» —
 ## быстрый доступ к тем же подсказкам, что и пункт "Помощь" в меню настроек.
 func setup_help_button() -> void:
-	var btn := HelpButtonFactory.create(HelpButtonFactory.DIAMETER_BATTLE)
+	# Справка — наверху слева, рядом с настройками и журналом: все системные кнопки
+	# в одном месте, и сцена/затемнение снизу её не закрывают.
+	var btn := HelpButtonFactory.create(HELP_BUTTON_DIAMETER)
 	btn.name = "HelpButton"
-	var vp := _scene.get_viewport().get_visible_rect().size
-	# Отступ снизу маленький: выше заканчивается ряд "Тактика/Пропуск хода" (~y=669 при 720).
-	# Кнопка уменьшенная (DIAMETER_BATTLE), чтобы целиком помещаться под этим рядом.
-	btn.position = Vector2(16.0, vp.y - HelpButtonFactory.DIAMETER_BATTLE - 4.0)
+	btn.position = Vector2(140.0, 0.0)
 	btn.z_index = 200
 	btn.pressed.connect(_show_help_topics)
 	_scene.get_node("BattleUI").add_child(btn)
 
+const HELP_BUTTON_DIAMETER := 34.0
 ## Обработка пунктов меню настроек.
 func _on_settings_menu_item(id: int) -> void:
 	match id:

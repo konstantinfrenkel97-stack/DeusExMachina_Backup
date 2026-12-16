@@ -31,7 +31,8 @@ const GATES_WRONG_DIALOGUE_PATH := "res://Dialogues/Instructions/Gates_wrong.tre
 const WRONG_LOCATION_DIALOGUE_PATH := "res://Dialogues/Instructions/Wrong_location.tres"
 const FORGETTING_WELL_DIALOGUE_PATH := "res://Dialogues/Instructions/Forgetting_well.tres"
 const OPEN_DOOR_CHOICE_ID := "open_door"
-const _ABILITY_ICON_BUTTON_SIZE := Vector2(58.0, 58.0)
+## Иконки способностей на странице бога — крупные и читаемые (было 58), в один ряд.
+const _ABILITY_ICON_BUTTON_SIZE := Vector2(76.0, 76.0)
 ## Общая палитра — см. Scripts/campaign_theme.gd (единый источник для этого экрана,
 ## battle_setup.gd и mission_select.gd).
 const GOD_DETAIL_BG_COLOR := CampaignTheme.PANEL_BG
@@ -50,20 +51,7 @@ const BUTTON_OPAQUE_BG_DISABLED_COLOR := CampaignTheme.BUTTON_BG_DISABLED
 ## clip_contents — обязательная страховка на случай любых будущих сбоев масштабирования.
 func _apply_tight_icon_button_style(btn: Button) -> void:
 	btn.clip_contents = true
-	var style := StyleBoxFlat.new()
-	style.bg_color = BUTTON_OPAQUE_BG_COLOR
-	style.border_color = GOD_DETAIL_ACCENT_COLOR
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(6)
-	style.content_margin_left = 4
-	style.content_margin_right = 4
-	style.content_margin_top = 4
-	style.content_margin_bottom = 4
-	btn.add_theme_stylebox_override("normal", style)
-	btn.add_theme_stylebox_override("hover", style)
-	btn.add_theme_stylebox_override("pressed", style)
-	btn.add_theme_stylebox_override("focus", style)
-
+	UiStyle.apply_icon_button(btn)
 ## Кнопка выбора эссенции (Сад творения, Весы) — иконка занимает практически всю
 ## кнопку (минимальный фиксированный отступ, как у _apply_tight_icon_button_style).
 ## Размер кнопки жёстко фиксируется на custom_minimum_size (= видимая рамка), чтобы
@@ -75,35 +63,11 @@ func _apply_essence_button_style(btn: Button, highlighted: bool = false) -> void
 	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if btn.custom_minimum_size != Vector2.ZERO:
 		btn.size = btn.custom_minimum_size
-	var margin := 4.0
-	var style := StyleBoxFlat.new()
-	style.bg_color = BUTTON_OPAQUE_BG_HOVER_COLOR if highlighted else BUTTON_OPAQUE_BG_COLOR
-	style.border_color = GOD_DETAIL_ACCENT_COLOR
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(6)
-	style.content_margin_left = margin
-	style.content_margin_right = margin
-	style.content_margin_top = margin
-	style.content_margin_bottom = margin
-	btn.add_theme_stylebox_override("normal", style)
-	btn.add_theme_stylebox_override("hover", style)
-	btn.add_theme_stylebox_override("pressed", style)
-	btn.add_theme_stylebox_override("focus", style)
-
+	UiStyle.apply_icon_button(btn, highlighted)
 ## Стиль для всплывающих информационных панелей (наведение на предмет/юнита) — тоньше
 ## рамка и заметно больше отступ, чем у обычных панелей, чтобы текст не упирался в рамку.
-func _make_info_panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = GOD_DETAIL_BG_COLOR
-	style.border_color = GOD_DETAIL_ACCENT_COLOR
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.content_margin_left = 14
-	style.content_margin_right = 14
-	style.content_margin_top = 12
-	style.content_margin_bottom = 12
-	return style
-
+func _make_info_panel_style() -> StyleBox:
+	return UiStyle.panel(false, 14.0)
 const GOD_DETAIL_TOP_MARGIN := 92.0
 const GOD_DETAIL_ROSTER_GAP := 14.0
 const CAMPAIGN_BOTTOM_BAR_MIN_HEIGHT := 96.0
@@ -636,9 +600,7 @@ func _make_overlay() -> Control:
 	var overlay := Control.new()
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0, 0, 0, 0.6)
+	var bg := UiStyle.make_backdrop()
 	overlay.add_child(bg)
 	return overlay
 
@@ -661,7 +623,7 @@ func _make_centered_panel(title_text: String, panel_size: Vector2) -> VBoxContai
 	var title := Label.new()
 	title.text = title_text
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.theme_type_variation = &"Label24"
+	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
 
 	var sep := HSeparator.new()

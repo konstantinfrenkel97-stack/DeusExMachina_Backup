@@ -249,8 +249,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 	
 				# ═══ Сад — Единорог: пассивка — атаковавший получает -15 точности на 2 хода (даже при промахе) ═══
 				if target.special_effect_type == "unicorn_counter_accuracy" and attacker.current_hp > 0:
-					attacker.apply_stat_change("accuracy", -15)
-					attacker.active_effects.append({"stat": "accuracy", "value": -15, "duration": 2, "effect_id": "unicorn_counter_accuracy", "source_id": &"passive.unicorn"})
+					_scene.effects.add_debuff(attacker, {"stat": "accuracy", "value": -15, "duration": 2, "effect_id": "unicorn_counter_accuracy", "source_id": &"passive.unicorn"})
 					log_lines.append(Tr.t("  → [Единорог] %s теряет 15 точности за атаку по %s (2 хода).") % [attacker.unit_name, target.unit_name])
 	
 				# ═══ Сад — Фея шипов: «Колючий куст» — атаковавший получает 30% урона владельца марки ═══
@@ -573,7 +572,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					if _pp_has:
 						var _pp_dot = int(attacker.get_meta("plant_poison_attacker_dmg") * 0.2)
 						if _pp_dot > 0:
-							target.active_effects.append({"stat": "periodic_damage", "value": _pp_dot, "duration": 4, "source_id": &"danu.duna_ab3"})
+							_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": _pp_dot, "duration": 4, "source_id": &"danu.duna_ab3"})
 							log_lines.append(Tr.t("  → [Растительный яд] %s получает периодический урон (%d) на 4 хода.") % [target.unit_name, _pp_dot])
 				# Шива «Цикл разрушения»: при действии противника — 0.7 урона, при крите — повтор удара
 				if final_damage > 0 and not attacker.has_meta("_dc_guard"):
@@ -676,11 +675,15 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								log_lines.append(Tr.t("  → [Угорь] ") + attacker.stun_resisted_text())
 					# ═══ Мумия: при попадании по ней атакующий теряет -5 макс. HP до конца боя (рассеиваемо) ═══
 					if target.special_effect_type == "mummy_hit_max_hp_reduce" and attacker.current_hp > 0:
-						attacker.max_hp = maxi(1, attacker.max_hp - 5)
-						attacker.active_effects.append({"stat": "max_hp", "value": -5, "duration": -1, "effect_id": "mummy_curse_max_hp", "source_id": &"passive.mummy"})
-						if attacker.current_hp > attacker.max_hp:
-							attacker.current_hp = attacker.max_hp
-						log_lines.append(Tr.t("  → [Мумия] %s: -5 макс. HP (итого %d) до конца боя.") % [attacker.unit_name, attacker.max_hp])
+						var _mummy_blocked := _scene.effects.debuff_blocked(attacker)
+						if _mummy_blocked != "":
+							log_lines.append("  → [Мумия] " + _mummy_blocked)
+						else:
+							attacker.max_hp = maxi(1, attacker.max_hp - 5)
+							attacker.active_effects.append({"stat": "max_hp", "value": -5, "duration": -1, "effect_id": "mummy_curse_max_hp", "source_id": &"passive.mummy"})
+							if attacker.current_hp > attacker.max_hp:
+								attacker.current_hp = attacker.max_hp
+							log_lines.append(Tr.t("  → [Мумия] %s: -5 макс. HP (итого %d) до конца боя.") % [attacker.unit_name, attacker.max_hp])
 					# ═══ Лавовый кабан: пассивка — при попадании атакующий получает урон (% от урона кабана) ═══
 					if target.special_effect_type == "lava_boar_thorns" and attacker.current_hp > 0:
 						var _th_pct = _scene._passives.lava_boar_thorns_percent(target)
@@ -751,7 +754,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 					var _zl_dot = int(attacker.damage * 0.3)
 					if _zl_dot > 0:
 						var _zl_duration = compute_effect_duration(attacker, target, 3, true)
-						target.active_effects.append({"stat": "periodic_damage", "value": _zl_dot, "duration": _zl_duration, "source_id": &"item.zeus_lightning"})
+						_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": _zl_dot, "duration": _zl_duration, "source_id": &"item.zeus_lightning"})
 						log_lines.append(Tr.t("  → [Молния Зевса] %s получает %d периодического урона на %d хода.") % [target.unit_name, _zl_dot, _zl_duration])
 
 				# Крючок Мауи: критический удар даёт владельцу +3 инициативы на 2 хода
@@ -840,7 +843,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 								# 15% от урона Локи — периодический урон на юнит позади жертвы крита
 								var pdmg = int(attacker.damage * 0.15)
 								if pdmg > 0:
-									behind_unit.active_effects.append({"stat": "periodic_damage", "value": pdmg, "duration": 2, "source_id": &"loki.replay"})
+									_scene.effects.add_debuff(behind_unit, {"stat": "periodic_damage", "value": pdmg, "duration": 2, "source_id": &"loki.replay"})
 									log_lines.append(Tr.t("  → [Переиграть/Крит] %s (за %s) получает периодический урон (%d) на 2 хода.") % [behind_unit.unit_name, target.unit_name, pdmg])
 								break
 					else:
@@ -1125,8 +1128,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			var _halt_foe_team = _state.heroes_team if attacker.is_enemy else _state.enemies_team
 			for _halt_foe in _halt_foe_team:
 				if _halt_foe and _halt_foe.current_hp > 0:
-					_halt_foe.apply_stat_change("evasion", -20)
-					_halt_foe.active_effects.append({"stat": "evasion", "value": -20, "duration": 1, "effect_id": "guardsman_halt", "source_id": &"guardsman.halt"})
+					_scene.effects.add_debuff(_halt_foe, {"stat": "evasion", "value": -20, "duration": 1, "effect_id": "guardsman_halt", "source_id": &"guardsman.halt"})
 			log_lines.append(Tr.t("  → [Стой, кто идёт!] Все враги: -20 уклонения."))
 		
 		# Звёзды — Весы: «Равновесие» — стойка (реакция на урон союзника обрабатывается в блоке попадания)
@@ -1246,7 +1248,7 @@ func _apply_standard_hit_dot(attacker: Combatant, target: Combatant, ability: Ab
 	var duration: int = ability.hit_dot_duration
 	if ability.hit_dot_extendable:
 		duration = compute_effect_duration(attacker, target, duration, true)
-	target.active_effects.append({"stat": "periodic_damage", "value": dot, "duration": duration, "source_id": ability.id})
+	_scene.effects.add_debuff(target, {"stat": "periodic_damage", "value": dot, "duration": duration, "source_id": ability.id})
 	if ability.hit_dot_tormentor_regen:
 		_scene.effects.apply_tormentor_regen(attacker, dot, duration)
 	log_lines.append(Tr.t("  → [%s] %s получает периодический урон (%d) на %d ход(ов).") % [Tr.t(ability.name), target.unit_name, dot, duration])
