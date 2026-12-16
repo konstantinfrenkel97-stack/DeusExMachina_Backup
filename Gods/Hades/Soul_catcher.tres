@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Hades/04_get_over_here.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Hades/05_stay_in_line.mp3" id="4_v2"]
 [ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/heal.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_soul_catcher_1"]
 script = ExtResource("2_vl")
@@ -30,4 +31,5 @@ ability_marker = "hades_soul_catcher"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_soul_catcher_1"), SubResource("voice_soul_catcher_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
 attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")
 attack_effect_on_cast = true

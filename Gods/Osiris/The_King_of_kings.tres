@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Osiris/12_rejoice_my_subjects.mp3" id="4_v2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Osiris/13_by_the_glory_of_my_name.mp3" id="5_v3"]
 [ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/heal.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_king_of_kings_1"]
 script = ExtResource("2_vl")
@@ -45,4 +46,5 @@ effect_durations = Dictionary[String, int]({
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_king_of_kings_1"), SubResource("voice_king_of_kings_2"), SubResource("voice_king_of_kings_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
 attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")
 attack_effect_on_cast = true

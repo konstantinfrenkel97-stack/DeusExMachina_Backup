@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_11oka"]
 [ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/heal.wav" id="anim_sfx"]
 
 [resource]
 script = ExtResource("1_11oka")
@@ -20,4 +21,5 @@ usable_from_positions = Array[bool]([false, false, true, true])
 targetable_positions = Array[bool]([false, false, false, false])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
 attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")
 attack_effect_on_cast = true
