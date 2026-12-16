@@ -37,7 +37,7 @@ func apply() -> void:
 ## быстрой проверки всех исходов без прогона сцен (_test/mission_data_test).
 func validate() -> Array[String]:
 	var out: Array[String] = []
-	if not Locations.NAMES.has(location_id.strip_edges()): out.append("неизвестная локация «%s»" % location_id)
+	if not Locations.exists(StringName(location_id.strip_edges())): out.append("неизвестная локация «%s»" % location_id)
 	if nemesis_hp_percent == 0 and others_hp_percent == 0 and not voodoo_curse_random and nemesis_buffs.is_empty():
 		out.append("эффект ничего не делает")
 	out.append_array(MissionEffect.validate_buffs(nemesis_buffs, "nemesis_buffs"))

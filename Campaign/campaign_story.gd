@@ -109,16 +109,17 @@ func _on_god_dialogue_requested(god_path: String) -> void:
 
 ## Реплика "Открыть дверь" есть в диалоге каждого бога (choice_id = "open_door").
 ## Как только игрок её выбирает — соответствующая богу локация (см.
-## CampaignState.GOD_FOLDER_TO_LOCATION) считается открытой: на экране Ворот её
+## LocationResource.host_god_id) считается открытой: на экране Ворот её
 ## дверь сменит спрайт на открытый, а если для неё уже есть миссия
 ## "Welcome_to_<локация>" — она станет доступна для входа через эту дверь.
 func _on_dialogue_choice_selected(_dialogue_id: String, choice_id: String) -> void:
 	if choice_id != CampaignScreen.OPEN_DOOR_CHOICE_ID or _screen._active_god_dialogue_path == "":
 		return
 	var folder_name := _screen._active_god_dialogue_path.get_base_dir().get_file()
-	var location: String = str(CampaignState.GOD_FOLDER_TO_LOCATION.get(folder_name, ""))
-	if location == "":
+	var hosted := Locations.hosted_by_folder(folder_name)
+	if hosted == null:
 		return
+	var location := String(hosted.id)
 	var was_first_location_opened := CampaignState.opened_locations.is_empty()
 	CampaignState.open_location(location)
 	_screen._map._update_tutorial_room_highlight()

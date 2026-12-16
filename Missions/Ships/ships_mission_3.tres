@@ -8,11 +8,12 @@
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/ships_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/dolphin_hunt.tres" id="scene_6"]
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/pirate_raid.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Locations/ships.tres" id="loc_ships"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.ships_mission_3"
 mission_name = "Корабли: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
-location = 11
+location = ExtResource("loc_ships")
 required_god = 10

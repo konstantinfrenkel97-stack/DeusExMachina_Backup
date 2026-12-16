@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/MarshScenes/marsh_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/MarshScenes/say_im_beautiful.tres" id="scene_beautiful"]
+[ext_resource type="Resource" path="res://Locations/swamp.tres" id="loc_swamp"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_marsh"
 mission_name = "Добро пожаловать в Топь"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_beautiful")]
-location = 14
+location = ExtResource("loc_swamp")
 required_god = 4

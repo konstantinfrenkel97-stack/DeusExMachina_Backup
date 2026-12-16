@@ -8,26 +8,6 @@ extends Control
 @onready var location_background: TextureRect = $LocationBackground
 
 const BATTLE_SETUP_SCRIPT := preload("res://battle_setup.gd")
-# location_id (MissionResource.LOCATION_IDS) → полноэкранный растянутый фон сцены,
-# те же картинки, что уже использует Doors/mission_choice_screen.gd (LOCATION_BACKGROUNDS,
-# только тот словарь ключуется русским названием локации, а не location_id).
-const LOCATION_BACKGROUND_PATHS := {
-	"helheim": "res://Mission_choice_background/Helheim_mission_choice_background.png",
-	"hell": "res://Mission_choice_background/hell_mission_choice_background.png",
-	"tunnels": "res://Mission_choice_background/Tunnels_mission_choice_background.png",
-	"clouds": "res://Mission_choice_background/clouds_mission_choice_background.png",
-	"stars": "res://Mission_choice_background/Stars_mission_choice_background.png",
-	"mountains": "res://Mission_choice_background/Peaks_mission_choice_background.png",
-	"arena": "res://Mission_choice_background/Arena_mission_choice_background.png",
-	"castle": "res://Mission_choice_background/Castle_mission_choice_background.png",
-	"desert": "res://Mission_choice_background/Desert_mission_choice_background.png",
-	"depths": "res://Mission_choice_background/Deep_mission_choice_background.png",
-	"island": "res://Mission_choice_background/islands_mission_choice_background.png",
-	"ships": "res://Mission_choice_background/Ships_mission_choice_background.png",
-	"jungle": "res://Mission_choice_background/Jungle_mission_choice_background.png",
-	"garden": "res://Mission_choice_background/Garden_mission_choice_background.png",
-	"swamp": "res://Mission_choice_background/Marsh_mission_choice_background.png",
-}
 const MISSION_HERO_PORTRAIT_SIZE := Vector2(84, 84)
 const MISSION_HERO_HP_BAR_HEIGHT := 6.0
 const MISSION_HERO_MAJESTY_BAR_HEIGHT := 5.0
@@ -606,7 +586,7 @@ func _prepare_direct_battle(battle: BattleConfig) -> void:
 		location_id = CombatManager.battle.location_id
 	else:
 		CombatManager.battle.location_id = location_id
-	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(location_id)
+	CombatManager.select_location(location_id)
 	CombatManager.is_mission_battle = true
 
 ## Забвение за миссию: +MISSION_FORGETTING каждому богу отряда ОДИН раз — когда миссия
@@ -642,7 +622,7 @@ func _prepare_legacy_direct_battle(formation) -> void:
 		CombatManager.battle.enemies = ["", "", "", ""]
 		for i in range(min(4, enemies.size())):
 			CombatManager.battle.enemies[i] = enemies[i]
-	BATTLE_SETUP_SCRIPT.apply_location_to_combat_manager(CombatManager.battle.location_id)
+	CombatManager.select_location(CombatManager.battle.location_id)
 func _handle_legacy(choice: MissionChoice) -> void:
 	var effects := choice.effects
 	if effects.strip_edges() != "":
@@ -671,13 +651,11 @@ func _handle_legacy(choice: MissionChoice) -> void:
 	_advance_or_finish_mission()
 ## Полноэкранный растянутый фон текущей локации миссии — виден на протяжении всей
 ## сцены (текст, выборы), не только конкретной картинки внутри панели. Пусто/
-## неизвестная локация ("home"/"book"/"") — фон-картинки нет, остаётся тёмная
+## локация без фона выбора миссии («Книга») или без локации — фон-картинки нет, остаётся тёмная
 ## подложка Background (ColorRect) как и раньше.
 func _update_location_background() -> void:
-	var location_id := ""
-	if MissionState.current_mission != null:
-		location_id = MissionState.current_mission.get_location_id()
-	var bg_path: String = str(LOCATION_BACKGROUND_PATHS.get(location_id, ""))
+	var loc: LocationResource = MissionState.current_mission.location if MissionState.current_mission != null else null
+	var bg_path: String = loc.mission_choice_background_path if loc != null else ""
 	if bg_path != "" and ResourceLoader.exists(bg_path):
 		location_background.texture = load(bg_path)
 		location_background.visible = true

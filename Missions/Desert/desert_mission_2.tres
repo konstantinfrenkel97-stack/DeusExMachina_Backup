@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/DesertScenes/lost_caravan.tres" id="scene_caravan"]
 [ext_resource type="Resource" path="res://Scenes/DesertScenes/desert_beauty.tres" id="scene_beauty"]
 [ext_resource type="Resource" path="res://Scenes/DesertScenes/treasure_guards.tres" id="scene_combat"]
+[ext_resource type="Resource" path="res://Locations/desert.tres" id="loc_desert"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.desert_mission_2"
 mission_name = "Возвращение в Пустыню"
 scenes = [ExtResource("scene_patrol"), ExtResource("scene_caravan"), ExtResource("scene_ambush"), ExtResource("scene_beauty"), ExtResource("scene_combat"), ExtResource("scene_patrol")]
-location = 8
+location = ExtResource("loc_desert")
 required_god = 8

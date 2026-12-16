@@ -7,11 +7,12 @@
 [ext_resource type="Resource" path="res://Scenes/DesertScenes/desert_treasure_chest.tres" id="scene_chest"]
 [ext_resource type="Resource" uid="uid://dtda6rybu8yv0" path="res://Scenes/DesertScenes/sandstorm.tres" id="scene_storm"]
 [ext_resource type="Resource" uid="uid://dj177jotyub1l" path="res://Scenes/DesertScenes/welcome_desert.tres" id="scene_welcome"]
+[ext_resource type="Resource" path="res://Locations/desert.tres" id="loc_desert"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_desert"
 mission_name = "Добро пожаловать в Пустыню"
 scenes = Array[ExtResource("1_g8rqp")]([ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("4_im06i"), ExtResource("5_i88lk"), ExtResource("scene_storm")])
-location = 8
+location = ExtResource("loc_desert")
 required_god = 8

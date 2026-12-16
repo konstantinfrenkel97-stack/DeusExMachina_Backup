@@ -334,7 +334,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 
 			# ═══ Локация: Сад — при дебаффе на союзника +15 чистого урона ═══
 			var garden_note = ""
-			if CombatManager.selected_location_id == "garden" and not target.is_enemy and target.current_hp > 0:
+			if CombatManager.selected_location_id == Locations.GARDEN and not target.is_enemy and target.current_hp > 0:
 				var hp_before_g = target.current_hp
 				target.take_damage(15)
 				garden_note = Tr.t(" [Сад] +15 чистого урона при дебаффе. HP: %d → %d") % [hp_before_g, target.current_hp]

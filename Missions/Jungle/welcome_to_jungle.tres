@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/JungleScenes/jungle_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/JungleScenes/snake_dance.tres" id="scene_snake_dance"]
+[ext_resource type="Resource" path="res://Locations/jungle.tres" id="loc_jungle"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_jungle"
 mission_name = "Добро пожаловать в Джунгли"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_snake_dance")]
-location = 12
+location = ExtResource("loc_jungle")
 required_god = 12

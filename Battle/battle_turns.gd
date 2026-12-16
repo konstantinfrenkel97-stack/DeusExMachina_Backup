@@ -100,7 +100,7 @@ func start_new_round():
 				if _st_foe and _st_foe.current_hp > 0:
 					_effects.add_debuff(_st_foe, BattleEffect.make("damage", -4, -1, "satyr_charm", &"satyr.charming_song"))
 					# Локация «Сад»: при дебаффе на героя — +15 чистого урона (как у обычных дебаффов).
-					if CombatManager.selected_location_id == "garden" and not _st_foe.is_enemy:
+					if CombatManager.selected_location_id == Locations.GARDEN and not _st_foe.is_enemy:
 						var _st_g_hp = _st_foe.current_hp
 						_st_foe.take_damage(15)
 						_events.add_log(Tr.t("  → [Сад] %s получает 15 чистого урона за дебафф песни. HP: %d → %d") % [_st_foe.unit_name, _st_g_hp, _st_foe.current_hp])

@@ -62,7 +62,7 @@ func make_ai_context() -> EnemyAI.Context:
 	ctx.current_round = _state.current_round
 	ctx.is_fog_round = _state.is_fog_round
 	# Глубина: «Бурные потоки» — нечётный раунд (урон при перемещении).
-	ctx.is_raging = (_state.current_round % 2 == 1) and CombatManager.selected_location_id == "depths"
+	ctx.is_raging = (_state.current_round % 2 == 1) and CombatManager.selected_location_id == Locations.DEPTHS
 	return ctx
 
 

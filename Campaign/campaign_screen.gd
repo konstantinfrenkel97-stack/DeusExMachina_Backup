@@ -150,42 +150,7 @@ var help: CampaignHelp
 var _god_overlay: Control
 
 # ── Сад творения (создание богов из двух эссенций) ──
-## id эссенции → её ресурс. id постоянные; показываемое имя — CREATION_ESSENCE_NAMES.
-const CREATION_ESSENCES := {
-	"strength": "res://Essence/essence_strength.tres",
-	"nature": "res://Essence/essence_nature.tres",
-	"power": "res://Essence/essence_power.tres",
-	"chaos": "res://Essence/essence_chaos.tres",
-	"death": "res://Essence/essence_death.tres",
-}
-const CREATION_ESSENCE_NAMES := {
-	"strength": "Сила",
-	"nature": "Природа",
-	"power": "Власть",
-	"chaos": "Хаос",
-	"death": "Смерть",
-}
-
-static func essence_display_name(id: String) -> String:
-	return str(CREATION_ESSENCE_NAMES.get(id, id))
-# Рецепты: ключ — id двух эссенций по алфавиту через «|» → путь к богу.
-const CREATION_RECIPES := {
-	"death|nature": "res://Gods/Koschei/Koschei.tres",
-	"strength|strength": "res://Gods/Susanoo/Susanoo.tres",
-	"nature|strength": "res://Gods/Thor/thor.tres",
-	"power|strength": "res://Gods/Odin/Odin.tres",
-	"death|strength": "res://Gods/Chernobog/Chernobog.tres",
-	"chaos|strength": "res://Gods/Shiva/Shiva.tres",
-	"nature|nature": "res://Gods/Danu/Danu.tres",
-	"nature|power": "res://Gods/Zeus/zeus.tres",
-	"chaos|nature": "res://Gods/Poseidon/Poseidon.tres",
-	"power|power": "res://Gods/Osiris/Osiris.tres",
-	"chaos|power": "res://Gods/Set/Set.tres",
-	"death|power": "res://Gods/Hades/Hades.tres",
-	"chaos|chaos": "res://Gods/Loki/Loki.tres",
-	"chaos|death": "res://Gods/Morgan/Morgan.tres",
-	"death|death": "res://Gods/Samdi/Samdi.tres",
-}
+## Эссенции творения и рецепты — Essences (данные в самих ресурсах).
 var _creation_overlay: Control
 var _creation_slots: Array[String] = ["", ""]
 var _creation_slot_icons: Array[TextureRect] = []

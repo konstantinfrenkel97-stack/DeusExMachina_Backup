@@ -81,9 +81,9 @@ func _write_catalog(out_path: String) -> int:
 		d["abilities"] = abilities
 		gods.append(d)
 	var locations: Array = []
-	for loc in BattleSetupScript.LOCATIONS:
+	for loc in Locations.battle_list():
 		var enemies: Array = []
-		for path in _scan_characters(str(loc["enemy_dir"])):
+		for path in _scan_characters(loc.enemy_dir):
 			var res := load(path) as CharacterResource
 			if res == null:
 				continue
@@ -99,8 +99,8 @@ func _write_catalog(out_path: String) -> int:
 					abilities.append(_ability_dict(ab, false))
 			d["abilities"] = abilities
 			enemies.append(d)
-		locations.append({"id": loc["id"], "name": loc["name"], "category": loc["category"],
-			"rule": str(BattleScene.LOCATION_RULE_TEXT.get(str(loc["id"]), "")), "enemies": enemies})
+		locations.append({"id": String(loc.id), "name": loc.location_name, "category": loc.category,
+			"rule": loc.rule_text, "enemies": enemies})
 	var spells: Array = []
 	for path in _scan_files(SPELLS_DIR, ".tres"):
 		var sp := load(path) as SpellResource
@@ -122,10 +122,12 @@ func _write_catalog(out_path: String) -> int:
 ## проверки, исходы (бой, переход, провал, эффекты) — чтобы отчёт мог подписать выборы и бои.
 func _mission_catalog() -> Array:
 	var entries: Array = [{"path": FIRST_BATTLE_MISSION, "kind": "first", "loc_name": ""}]
-	for loc_name in CampaignState.LOCATION_TO_WELCOME_MISSION.keys():
-		entries.append({"path": CampaignState.LOCATION_TO_WELCOME_MISSION[loc_name], "kind": "welcome", "loc_name": loc_name})
-		if CampaignState.LOCATION_TO_MISSION_2.has(loc_name):
-			entries.append({"path": CampaignState.LOCATION_TO_MISSION_2[loc_name], "kind": "mission_2", "loc_name": loc_name})
+	for loc in Locations.battle_list():
+		var loc_name := String(loc.id)
+		if loc.mission_path(0) != "":
+			entries.append({"path": loc.mission_path(0), "kind": "welcome", "loc_name": loc_name})
+		if loc.mission_path(1) != "":
+			entries.append({"path": loc.mission_path(1), "kind": "mission_2", "loc_name": loc_name})
 	var out: Array = []
 	for e in entries:
 		var m := load(str(e["path"])) as MissionResource
@@ -369,7 +371,7 @@ func _run_battle(b: Dictionary, policy, max_rounds: int, want_log: bool) -> Dict
 	var base: Dictionary = b.duplicate()
 	base["id"] = int(b.get("id", -1))
 	CombatManager.clear_selection()
-	if not BattleSetupScript.apply_location_to_combat_manager(str(b.get("location", ""))):
+	if not CombatManager.select_location(str(b.get("location", ""))):
 		base["result"] = "error"
 		base["error"] = "unknown location"
 		return base

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"swamp"
+location_name = "Топь"
+category = "Лес"
+description = "Без описания"
+rule_text = "Бог на первой позиции копит дебафф (-1 инициатива, -5 брони и -5 уклонения за ход, суммируется, пока стоит). Утопленница «Вниз» может продлить дебафф на 1 ход после ухода с позиции — стек сохранится, если бог вернётся."
+effect_summary = "Топь (стак дебаффа на первой позиции)"
+door_order = 11
+battle_list_order = 14
+host_god_id = &"koschei"
+mission_ids = Array[StringName]([&"mission.welcome_to_marsh", &"mission.marsh_mission_2"])
+background_path = "res://Background/Marsh.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Marsh_mission_choice_background.png"
+door_path = "res://Doors/Marsh_door.png"
+door_open_path = "res://Doors/Marsh_door_open.png"
+enemy_dir = "res://Enemies/Forest/Marsh/"
+nemesis_dir = ""
+battle_music_path = "res://Sounds/Location_Backgrounds/Marsh_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Marsh_non_battle.mp3"

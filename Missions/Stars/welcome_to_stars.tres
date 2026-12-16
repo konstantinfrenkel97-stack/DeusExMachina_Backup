@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/StarsScenes/stars_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/StarsScenes/aquarius_flow.tres" id="scene_aquarius"]
+[ext_resource type="Resource" path="res://Locations/stars.tres" id="loc_stars"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_stars"
 mission_name = "Добро пожаловать к Звёздам"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_aquarius")]
-location = 4
+location = ExtResource("loc_stars")
 required_god = 7

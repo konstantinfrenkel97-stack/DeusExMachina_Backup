@@ -8,11 +8,12 @@
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/clouds_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/copper_rain.tres" id="scene_6"]
 [ext_resource type="Resource" path="res://Scenes/CloudsScenes/touch_the_sun.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Locations/clouds.tres" id="loc_clouds"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.clouds_mission_3"
 mission_name = "Облака: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
-location = 3
+location = ExtResource("loc_clouds")
 required_god = 1

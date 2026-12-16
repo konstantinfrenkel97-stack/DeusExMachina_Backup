@@ -1117,7 +1117,7 @@ func _crit_and_location_effects(ctx: AbilityContext) -> void:
 			log_lines.append(Tr.t("  → [Крит] %s: %s.") % [attacker.unit_name, DataTables.describe_effect(ability.condition_effect, ability.condition_effect_value)])
 
 	# ═══ Локация: Облака — после попадания по врагу (не богу) ═══
-	if CombatManager.selected_location_id == "clouds" and target.is_enemy and ctx.final_damage > 0 and target.current_hp > 0:
+	if CombatManager.selected_location_id == Locations.CLOUDS and target.is_enemy and ctx.final_damage > 0 and target.current_hp > 0:
 		var _clouds_val = 20 if target.special_effect_type == "cupid_double_location" else 10
 		target.apply_stat_change("evasion", _clouds_val)
 		target.active_effects.append(BattleEffect.make("evasion", _clouds_val, 1, "clouds_evasion", &"location.clouds"))

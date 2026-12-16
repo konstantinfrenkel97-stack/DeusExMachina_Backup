@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/GardenScenes/garden_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/GardenScenes/poppy_field.tres" id="scene_poppy"]
+[ext_resource type="Resource" path="res://Locations/garden.tres" id="loc_garden"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_garden"
 mission_name = "Добро пожаловать в Сад"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_poppy")]
-location = 13
+location = ExtResource("loc_garden")
 required_god = 2

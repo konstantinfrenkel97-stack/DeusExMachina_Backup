@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"castle"
+location_name = "Замок"
+category = "Цивилизация"
+description = "Без описания"
+rule_text = "Заклинания стоят x1.5 фантазии; всего до 2 заклинаний за раунд на всю команду."
+effect_summary = "Замок (заклинания x1.5, до 2 за раунд на команду)"
+door_order = 5
+battle_list_order = 7
+host_god_id = &"morgan"
+mission_ids = Array[StringName]([&"mission.welcome_to_castle", &"mission.castle_mission_2"])
+background_path = "res://Background/Castle.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Castle_mission_choice_background.png"
+door_path = "res://Doors/Castle_door (1).png"
+door_open_path = "res://Doors/Castle_door_open.png"
+enemy_dir = "res://Enemies/Civilization/Castle/"
+nemesis_dir = "res://Nemesis/Civilization/Castle/"
+battle_music_path = "res://Sounds/Location_Backgrounds/Castle_battle_music.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Castle_non_battle.mp3"

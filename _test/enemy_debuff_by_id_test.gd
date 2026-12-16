@@ -80,7 +80,7 @@ func _battle_check(debuff: int) -> void:
 	CombatManager.battle.heroes = heroes
 	var es: Array[String] = [KOBOLD, KOBOLD, "", ""]
 	CombatManager.battle.enemies = es
-	load("res://battle_setup.gd").apply_location_to_combat_manager("tunnels")
+	CombatManager.select_location("tunnels")
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	for k in 60: await get_tree().process_frame
 	var scn = get_tree().current_scene

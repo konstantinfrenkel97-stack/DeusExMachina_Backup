@@ -11,7 +11,7 @@ func _ready():
 func _run():
 	CampaignState.reset_all()
 	CampaignState.first_battle_completed = true
-	for loc in CampaignState.LOCATION_TO_WELCOME_MISSION.keys():
+	for loc in Locations.battle_list().filter(func(l): return l.mission_path(0) != "").map(func(l): return String(l.id)):
 		MissionState.pending_location = loc
 		get_tree().change_scene_to_file("res://Doors/mission_choice_screen.tscn")
 		for k in 15: await get_tree().process_frame
@@ -25,7 +25,7 @@ func _run():
 		if active and DialogueManager._player != null:
 			sp = DialogueManager._player.speaker_label.text
 			tx = DialogueManager._player.body_label.text
-		var m: MissionResource = load(CampaignState.LOCATION_TO_WELCOME_MISSION[loc])
+		var m: MissionResource = load(Locations.find(StringName(loc)).mission_path(0))
 		var god = load(m.get_required_god_path()) if m.get_required_god_path() != "" else null
 		var expect: String = god.unit_name if god != null else ""
 		print("LOCKED %-12s active=%s speaker=%s text=%s" % [loc, active, sp, tx.substr(0, 60)])

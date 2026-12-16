@@ -8,11 +8,12 @@
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/islands_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/crab_loot.tres" id="scene_6"]
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/serpent_lord.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Locations/island.tres" id="loc_island"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.islands_mission_3"
 mission_name = "Острова: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
-location = 10
+location = ExtResource("loc_island")
 required_god = 13

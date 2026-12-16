@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_e")
 id = &"essence.essence_strength"
+short_name = "Сила"
+creation_order = 0
 name = "Эссенция силы"
 icon = ExtResource("1_c53pk")
 amount = 2

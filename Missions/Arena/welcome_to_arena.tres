@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/ArenaScenes/first_blood.tres" id="scene_first_blood"]
 [ext_resource type="Resource" path="res://Scenes/ArenaScenes/arena_break.tres" id="scene_break"]
 [ext_resource type="Resource" path="res://Scenes/ArenaScenes/arena_battle.tres" id="scene_arena_battle"]
+[ext_resource type="Resource" path="res://Locations/arena.tres" id="loc_arena"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_arena"
 mission_name = "Добро пожаловать на Арену"
 scenes = Array[ExtResource("scene_script")]([ExtResource("scene_welcome"), ExtResource("scene_break"), ExtResource("scene_first_blood"), ExtResource("scene_break"), ExtResource("scene_arena_battle")])
-location = 6
+location = ExtResource("loc_arena")
 required_god = 11

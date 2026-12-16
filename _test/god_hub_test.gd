@@ -45,8 +45,9 @@ func _run():
 	for g in [GOD, "res://Gods/Thor/thor.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Zeus/zeus.tres"]: CampaignState.add_god(g)
 	if AUTO:
 		var folder: String = GOD.get_base_dir().get_file()
-		OPENED = CampaignState.GOD_FOLDER_TO_LOCATION.get(folder, "")
-		COMPLETED = CampaignState.LOCATION_TO_WELCOME_MISSION.get(OPENED, "")
+		var hosted := Locations.hosted_by_folder(folder)
+		OPENED = String(hosted.id) if hosted != null else ""
+		COMPLETED = hosted.mission_path(0) if hosted != null else ""
 	if OPENED != "": CampaignState.open_location(OPENED)
 	if COMPLETED != "": CampaignState.complete_mission(COMPLETED)
 	get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")

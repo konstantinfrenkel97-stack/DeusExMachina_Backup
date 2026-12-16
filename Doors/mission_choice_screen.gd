@@ -11,8 +11,8 @@ extends Control
 ## углу картинки (там обычно дверь входа) к самому дальнему; для Замка отдельно —
 ## от самого нижнего трафарета к самому верхнему (у него путь вьётся вверх, а не
 ## идёт по диагонали от угла). Первый по этому порядку трафарет — приветственная
-## миссия локации (CampaignState.LOCATION_TO_WELCOME_MISSION), второй — вторая миссия
-## локации (CampaignState.LOCATION_TO_MISSION_2). Остальные трафареты пока не
+## миссия локации (LocationResource.mission_ids[0]), второй — вторая миссия
+## локации (LocationResource.mission_ids[1]). Остальные трафареты пока не
 ## привязаны ни к одной миссии — клик по ним ничего не делает.
 
 const DOORS_SCENE := "res://Doors/doors.tscn"
@@ -42,24 +42,6 @@ const GOD_PATH_TO_LOCKED_DIALOGUE := {
 	"res://Gods/Chernobog/Chernobog.tres": "res://Dialogues/Mission_Dialogue/mission_locked_chernobog.tres",
 }
 
-# id локации (Locations, как в Doors/doors.gd::LOCATIONS_CLOCKWISE) → фон выбора миссии.
-const LOCATION_BACKGROUNDS := {
-	"helheim": "res://Mission_choice_background/Helheim_mission_choice_background.png",
-	"hell": "res://Mission_choice_background/hell_mission_choice_background.png",
-	"tunnels": "res://Mission_choice_background/Tunnels_mission_choice_background.png",
-	"clouds": "res://Mission_choice_background/clouds_mission_choice_background.png",
-	"stars": "res://Mission_choice_background/Stars_mission_choice_background.png",
-	"mountains": "res://Mission_choice_background/Peaks_mission_choice_background.png",
-	"arena": "res://Mission_choice_background/Arena_mission_choice_background.png",
-	"castle": "res://Mission_choice_background/Castle_mission_choice_background.png",
-	"desert": "res://Mission_choice_background/Desert_mission_choice_background.png",
-	"depths": "res://Mission_choice_background/Deep_mission_choice_background.png",
-	"island": "res://Mission_choice_background/islands_mission_choice_background.png",
-	"ships": "res://Mission_choice_background/Ships_mission_choice_background.png",
-	"jungle": "res://Mission_choice_background/Jungle_mission_choice_background.png",
-	"garden": "res://Mission_choice_background/Garden_mission_choice_background.png",
-	"swamp": "res://Mission_choice_background/Marsh_mission_choice_background.png",
-}
 
 # "Закрашено", если пиксель маски заметно отличается от того же пикселя исходного
 # фона (а не "похож на белый по абсолютной яркости") — так стенсиль ловит закраску
@@ -108,7 +90,7 @@ func _ready() -> void:
 ## выбора миссии — то есть с этого экрана, а не только с экрана подготовки отряда
 ## (Missions/mission_select.gd), куда попадаешь позже, кликнув по конкретной миссии.
 func _start_location_music() -> void:
-	var welcome_path: String = str(CampaignState.LOCATION_TO_WELCOME_MISSION.get(MissionState.pending_location, ""))
+	var welcome_path: String = CampaignState.location_mission_path(MissionState.pending_location, 0)
 	if welcome_path == "" or not ResourceLoader.exists(welcome_path):
 		return
 	var mission := load(welcome_path) as MissionResource
@@ -127,7 +109,7 @@ func _build_background() -> void:
 
 	var bg := TextureRect.new()
 	bg.name = "Background"
-	var bg_path: String = str(LOCATION_BACKGROUNDS.get(MissionState.pending_location, ""))
+	var bg_path: String = _choice_background(MissionState.pending_location)
 	if bg_path != "" and ResourceLoader.exists(bg_path):
 		bg.texture = load(bg_path) as Texture2D
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -165,7 +147,7 @@ func _build_mission_click_regions() -> void:
 	var mask_image := _load_pixel_image(mask_path)
 	if mask_image == null:
 		return
-	var orig_path: String = str(LOCATION_BACKGROUNDS.get(MissionState.pending_location, ""))
+	var orig_path: String = _choice_background(MissionState.pending_location)
 	var orig_image := _load_pixel_image(orig_path)
 	if orig_image == null:
 		return
@@ -196,7 +178,7 @@ func _pick_path_order(regions: Array, image_height: float, location: String) -> 
 	var indices: Array[int] = []
 	for i in range(regions.size()):
 		indices.append(i)
-	if location == "castle":
+	if location == Locations.CASTLE:
 		indices.sort_custom(func(a, b):
 			var ra: Rect2 = regions[a]["rect"]
 			var rb: Rect2 = regions[b]["rect"]
@@ -214,7 +196,7 @@ func _pick_path_order(regions: Array, image_height: float, location: String) -> 
 
 
 func _white_mask_path_for(location: String) -> String:
-	var bg_path: String = str(LOCATION_BACKGROUNDS.get(location, ""))
+	var bg_path: String = _choice_background(location)
 	if bg_path == "":
 		return ""
 	return WHITE_MASK_DIR + bg_path.get_file().get_basename() + "_white.png"
@@ -285,7 +267,7 @@ func _on_mission_region_pressed(mission_path: String, prereq_mission_path: Strin
 ## Играет одностраничную реплику бога-хозяина локации ("мы ещё не можем туда пройти"),
 ## бог берётся из required_god заблокированной миссии.
 func _play_mission_locked_dialogue(mission_path: String) -> void:
-	# Реплику говорит бог-хозяин ЛОКАЦИИ (CampaignState.GOD_FOLDER_TO_LOCATION), а не
+	# Реплику говорит бог-хозяин ЛОКАЦИИ (LocationResource.host_god_id), а не
 	# required_god миссии: обязательный бог будет только у части миссий, и без него
 	# диалог не запускался.
 	var god_path := _location_owner_god_path()
@@ -300,12 +282,8 @@ func _play_mission_locked_dialogue(mission_path: String) -> void:
 
 
 func _location_owner_god_path() -> String:
-	for folder in CampaignState.GOD_FOLDER_TO_LOCATION:
-		if CampaignState.GOD_FOLDER_TO_LOCATION[folder] == MissionState.pending_location:
-			for god_path in GOD_PATH_TO_LOCKED_DIALOGUE:
-				if str(god_path).contains("/Gods/%s/" % folder):
-					return god_path
-	return ""
+	var loc := Locations.find(StringName(MissionState.pending_location))
+	return loc.host_god_path() if loc != null else ""
 
 
 ## Короткое всплывающее сообщение по центру экрана (тот же приём, что и в
@@ -514,3 +492,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		_go_back()
 		get_viewport().set_input_as_handled()
+
+
+## Фон выбора миссии локации (LocationResource), "" — нет.
+static func _choice_background(location_id: String) -> String:
+	var loc := Locations.find(StringName(location_id))
+	return loc.mission_choice_background_path if loc != null else ""

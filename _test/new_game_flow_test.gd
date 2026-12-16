@@ -11,7 +11,7 @@ func _ready() -> void:
 
 func _essences() -> Dictionary:
 	var d := {}
-	for k in CampaignScreen.CREATION_ESSENCES: d[k] = CampaignState.currencies.get_currency_amount(CampaignScreen.CREATION_ESSENCES[k])
+	for e in Essences.creation_list(): d[e.resource_path.get_file().get_basename().trim_prefix("essence_")] = CampaignState.currencies.get_currency_amount(e.resource_path)
 	return d
 
 func _play_dialogues() -> void:
@@ -81,11 +81,11 @@ func _run() -> void:
 		await get_tree().process_frame
 		for si in 2:
 			scr._creation_active_slot = si
-			scr._creation._on_essence_chosen(pair[si])
+			scr._creation._on_essence_chosen("res://Essence/essence_%s.tres" % pair[si])
 		var cbtn: Button = scr._creation_create_btn
 		print("CREATE ", pair, " disabled=", cbtn.disabled, " tip=", cbtn.tooltip_text)
 		if cbtn.disabled:
-			for ep in CampaignScreen.CREATION_ESSENCES.values(): CampaignState.currencies.add_currency_amount(ep, 2)
+			for e in Essences.creation_list(): CampaignState.currencies.add_currency_amount(e.resource_path, 2)
 			scr._creation._update_creation_view()
 			print("  (добавлены эссенции) disabled=", cbtn.disabled)
 		cbtn.pressed.emit()

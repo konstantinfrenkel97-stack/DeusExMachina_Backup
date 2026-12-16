@@ -28,72 +28,6 @@ const CAMPAIGN_MUSIC := "res://Sounds/Music/Campaign_background.mp3"
 const DANGER_MUSIC := "res://Sounds/Music/Danger.mp3"
 const FIRST_BATTLE_MISSION_PATH := "res://Missions/First_battle.tres"
 
-## location_id (MissionResource.LOCATION_IDS) → {"battle": путь, "non_battle": путь}.
-## Пустая строка/отсутствующий ключ = трека для этой роли в этой локации ещё нет —
-## соответствующий play_*()/переключение тогда просто не проигрывает ничего.
-const LOCATION_MUSIC := {
-	"castle": {
-		"battle": "res://Sounds/Location_Backgrounds/Castle_battle_music.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Castle_non_battle.mp3",
-	},
-	"desert": {
-		"battle": "res://Sounds/Location_Backgrounds/Desert_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Desert_non_battle.mp3",
-	},
-	"jungle": {
-		"battle": "res://Sounds/Location_Backgrounds/Jungle_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Jungle_non_battle.mp3",
-	},
-	"stars": {
-		"battle": "res://Sounds/Location_Backgrounds/Stars.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/stars_non_battle.mp3",
-	},
-	"mountains": {
-		"battle": "res://Sounds/Location_Backgrounds/Mountain_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Mountain_non_battle.mp3",
-	},
-	"ships": {
-		"battle": "res://Sounds/Location_Backgrounds/Ships_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Ships_non_battle.mp3",
-	},
-	"helheim": {
-		"battle": "res://Sounds/Location_Backgrounds/Helheim_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Helheim_non_battle.mp3",
-	},
-	"hell": {
-		"battle": "res://Sounds/Location_Backgrounds/hell_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Hell_non_battle.mp3",
-	},
-	"tunnels": {
-		"battle": "res://Sounds/Location_Backgrounds/tunnels_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/tunnels_non_battle.mp3",
-	},
-	"clouds": {
-		"battle": "res://Sounds/Location_Backgrounds/Clouds_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Clouds_non_battle.mp3",
-	},
-	"arena": {
-		"battle": "res://Sounds/Location_Backgrounds/Arena_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Arena_non_battle.mp3",
-	},
-	"depths": {
-		"battle": "res://Sounds/Location_Backgrounds/Depth_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Depth_non_battle.mp3",
-	},
-	"garden": {
-		"battle": "res://Sounds/Location_Backgrounds/Garden_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/garden_non_battle.mp3",
-	},
-	"island": {
-		"battle": "res://Sounds/Location_Backgrounds/Islands_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Islands_non_battle.mp3",
-	},
-	"swamp": {
-		"battle": "res://Sounds/Location_Backgrounds/Marsh_battle.mp3",
-		"non_battle": "res://Sounds/Location_Backgrounds/Marsh_non_battle.mp3",
-	},
-}
-
 var _player: AudioStreamPlayer = null
 ## Путь non_battle-трека, логически активного для текущей миссии — используется,
 ## чтобы после боя возобновить именно его (resume_mission_non_battle()).
@@ -183,7 +117,8 @@ func stop_campaign() -> void:
 func play_mission_non_battle(location_id: String) -> void:
 	if _keep_danger():
 		return
-	var path: String = str((LOCATION_MUSIC.get(location_id, {}) as Dictionary).get("non_battle", ""))
+	var loc := Locations.find(StringName(location_id))
+	var path: String = loc.non_battle_music_path if loc != null else ""
 	# Идемпотентно: экран выбора миссии локации (Doors/mission_choice_screen.gd) и экран
 	# подготовки отряда (Missions/mission_select.gd) оба вызывают это при входе — если
 	# трек этой же локации уже играет без перерыва, повторный вызов не должен рвать и
@@ -202,7 +137,8 @@ func play_battle(location_id: String) -> void:
 		return
 	if _player.playing:
 		_mission_non_battle_position = _player.get_playback_position()
-	var path: String = str((LOCATION_MUSIC.get(location_id, {}) as Dictionary).get("battle", ""))
+	var loc := Locations.find(StringName(location_id))
+	var path: String = loc.battle_music_path if loc != null else ""
 	if path == "":
 		_stop()
 		return

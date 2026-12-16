@@ -46,7 +46,7 @@ func apply() -> void:
 ## быстрой проверки всех исходов без прогона сцен (_test/mission_data_test).
 func validate() -> Array[String]:
 	var out: Array[String] = []
-	if not Locations.NAMES.has(location_id.strip_edges()): out.append("неизвестная локация «%s»" % location_id)
+	if not Locations.exists(StringName(location_id.strip_edges())): out.append("неизвестная локация «%s»" % location_id)
 	if not all_heroes and god == null: out.append("не указан бог и не all_heroes")
 	if majesty == 0 and buffs.is_empty(): out.append("ни величия, ни баффов")
 	out.append_array(MissionEffect.validate_buffs(buffs, "buffs"))

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"clouds"
+location_name = "Облака"
+category = "Небо"
+description = "Без описания"
+rule_text = "Враг (не бог), получивший урон и оставшийся в живых, получает +10 уклонения на 1 ход (стакается; у Купидона — +20)."
+effect_summary = "Облака (враг, выживший после удара, получает +10 уклонения)"
+door_order = 0
+battle_list_order = 3
+host_god_id = &"chernobog"
+mission_ids = Array[StringName]([&"mission.welcome_to_clouds", &"mission.clouds_mission_2"])
+background_path = "res://Background/Clouds.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/clouds_mission_choice_background.png"
+door_path = "res://Doors/Clouds_door.png"
+door_open_path = "res://Doors/Clouds_door_open.png"
+enemy_dir = "res://Enemies/Sky/Clouds/"
+nemesis_dir = ""
+battle_music_path = "res://Sounds/Location_Backgrounds/Clouds_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Clouds_non_battle.mp3"

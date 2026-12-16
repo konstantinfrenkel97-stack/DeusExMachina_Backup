@@ -204,7 +204,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 		_events.add_log(Tr.t("%s %s: ужас без конца (-10 броня/удача/уклонение, +15 атака/точность) на %d ходов.") % [log_prefix, target.unit_name, _eh_dur])
 	# Водяной: «Болотное царство» — копирует эффект локации (Топь) на отмеченную цель на 1 ход (обновляется, пока висит марка)
 	elif mark["effect_type"] == "copy_location_effect":
-		if CombatManager.selected_location_id == "swamp":
+		if CombatManager.selected_location_id == Locations.SWAMP:
 			var _bt_ut_count = 0
 			for _bt_u in (_state.enemies_team if not target.is_enemy else _state.heroes_team):
 				if _bt_u and _bt_u.current_hp > 0 and _bt_u.special_effect_type == "utoplennitsa_location_amplify":

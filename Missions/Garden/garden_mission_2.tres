@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/GardenScenes/garden_ambush.tres" id="scene_ambush"]
 [ext_resource type="Resource" path="res://Scenes/GardenScenes/garden_beauty.tres" id="scene_beauty"]
 [ext_resource type="Resource" path="res://Scenes/GardenScenes/thorn_labyrinth.tres" id="scene_combat"]
+[ext_resource type="Resource" path="res://Locations/garden.tres" id="loc_garden"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.garden_mission_2"
 mission_name = "Возвращение в Сад"
 scenes = [ExtResource("scene_patrol"), ExtResource("scene_noncombat"), ExtResource("scene_ambush"), ExtResource("scene_beauty"), ExtResource("scene_combat"), ExtResource("scene_patrol")]
-location = 13
+location = ExtResource("loc_garden")
 required_god = 2

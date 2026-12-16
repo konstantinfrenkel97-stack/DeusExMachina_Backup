@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"hell"
+location_name = "Ад"
+category = "Подземелье"
+description = "Без описания"
+rule_text = "Каждый раунд все боги теряют 5 величия, игрок теряет 5 фантазии."
+effect_summary = "Ад (-5 величия, -5 фантазии)"
+door_order = 9
+battle_list_order = 1
+host_god_id = &"hades"
+mission_ids = Array[StringName]([&"mission.welcome_to_hell", &"mission.hell_mission_2"])
+background_path = "res://Background/Hell.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/hell_mission_choice_background.png"
+door_path = "res://Doors/Hell_Door (1).png"
+door_open_path = "res://Doors/Hell_door_Open (1).png"
+enemy_dir = "res://Enemies/Dungeon/Hell/"
+nemesis_dir = ""
+battle_music_path = "res://Sounds/Location_Backgrounds/hell_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Hell_non_battle.mp3"

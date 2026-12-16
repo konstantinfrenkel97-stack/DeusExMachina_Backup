@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"ships"
+location_name = "Корабли"
+category = "Море"
+description = "Без описания"
+rule_text = "Героям доступно уникальное заклинание «Ром»."
+effect_summary = "Корабли (уникальное заклинание «Ром»)"
+door_order = 6
+battle_list_order = 11
+host_god_id = &"samdi"
+mission_ids = Array[StringName]([&"mission.welcome_to_ships", &"mission.ships_mission_2"])
+background_path = "res://Background/Ships.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Ships_mission_choice_background.png"
+door_path = "res://Doors/Ships_door.png"
+door_open_path = "res://Doors/Ships_door_open.png"
+enemy_dir = "res://Enemies/Sea/Ships/"
+nemesis_dir = "res://Nemesis/Sea/Ships/"
+battle_music_path = "res://Sounds/Location_Backgrounds/Ships_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Ships_non_battle.mp3"

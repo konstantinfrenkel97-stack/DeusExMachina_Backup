@@ -27,45 +27,8 @@ const SETUP_ACCENT_DISABLED := Color(0.83, 0.72, 0.45, 0.4)
 # Фон всего экрана — темнее основной navy-палитры интерфейса (вместо серого фона по умолчанию).
 const SETUP_SCREEN_BG_COLOR := Color(0.035, 0.042, 0.075, 1.0)
 
-const LOCATIONS := [
-	{"name":"Хельхейм", "category":"Подземелье", "description":"Без описания", "id":"helheim", "background":"res://Background/Helheim.png", "fog":"res://Background/Helheim_fog.png", "enemy_dir":"res://Enemies/Dungeon/Helheim/", "door":"res://Doors/Helheim_door.png", "door_open":"res://Doors/Helheim_door_open.png"},
-	{"name":"Ад", "category":"Подземелье", "description":"Без описания", "id":"hell", "background":"res://Background/Hell.png", "fog":"", "enemy_dir":"res://Enemies/Dungeon/Hell/", "door":"res://Doors/Hell_Door (1).png", "door_open":"res://Doors/Hell_door_Open (1).png"},
-	{"name":"Тоннели", "category":"Подземелье", "description":"Без описания", "id":"tunnels", "background":"res://Background/Tunnels.png", "fog":"", "enemy_dir":"res://Enemies/Dungeon/Tunnels/", "door":"res://Doors/Tunnels_door.png", "door_open":"res://Doors/tunnels_door_open.png"},
-	{"name":"Облака", "category":"Небо", "description":"Без описания", "id":"clouds", "background":"res://Background/Clouds.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Clouds/", "door":"res://Doors/Clouds_door.png", "door_open":"res://Doors/Clouds_door_open.png"},
-	{"name":"Звезды", "category":"Небо", "description":"Без описания", "id":"stars", "background":"res://Background/Stars.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Stars/", "door":"res://Doors/Stars_door.png", "door_open":"res://Doors/Starts_door_open.png"},
-	{"name":"Горы", "category":"Небо", "description":"Без описания", "id":"mountains", "background":"res://Background/Peaks.png", "fog":"", "enemy_dir":"res://Enemies/Sky/Mountains/", "door":"res://Doors/Peaks_door.png", "door_open":"res://Doors/Peaks_door_open.png"},
-	{"name":"Арена", "category":"Цивилизация", "description":"Без описания", "id":"arena", "background":"res://Background/Arena.png", "fog":"", "enemy_dir":"res://Enemies/Civilization/Arena/", "door":"res://Doors/Arena_door (1).png", "door_open":"res://Doors/Arena_door_open.png"},
-	{"name":"Замок", "category":"Цивилизация", "description":"Без описания", "id":"castle", "background":"res://Background/Castle.png", "fog":"", "enemy_dir":"res://Enemies/Civilization/Castle/", "door":"res://Doors/Castle_door (1).png", "door_open":"res://Doors/Castle_door_open.png"},
-	{"name":"Пустыня", "category":"Цивилизация", "description":"Без описания", "id":"desert", "background":"res://Background/Desert.png", "fog":"", "enemy_dir":"res://Enemies/Civilization/Desert/", "door":"res://Doors/Desert_door.png", "door_open":"res://Doors/Desert_door_open.png"},
-	{"name":"Глубина", "category":"Море", "description":"Без описания", "id":"depths", "background":"res://Background/Deep.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Depths/", "door":"res://Doors/Depth_door.png", "door_open":"res://Doors/Depth_door_open.png"},
-	{"name":"Остров", "category":"Море", "description":"Без описания", "id":"island", "background":"res://Background/Islands.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Islands/", "door":"res://Doors/islands_door.png", "door_open":"res://Doors/Islands_door_open.png"},
-	{"name":"Корабли", "category":"Море", "description":"Без описания", "id":"ships", "background":"res://Background/Ships.png", "fog":"", "enemy_dir":"res://Enemies/Sea/Ships/", "door":"res://Doors/Ships_door.png", "door_open":"res://Doors/Ships_door_open.png"},
-	{"name":"Джунгли", "category":"Лес", "description":"Без описания", "id":"jungle", "background":"res://Background/Jungle.png", "fog":"", "enemy_dir":"res://Enemies/Forest/Jungle/", "door":"res://Doors/Jungle_door.png", "door_open":"res://Doors/Jungle_door_open.png"},
-	{"name":"Сад", "category":"Лес", "description":"Без описания", "id":"garden", "background":"res://Background/Garden.png", "fog":"", "enemy_dir":"res://Enemies/Forest/Garden/", "door":"res://Doors/Garden_door.png", "door_open":"res://Doors/Garden_door_open.png"},
-	{"name":"Топь", "category":"Лес", "description":"Без описания", "id":"swamp", "background":"res://Background/Marsh.png", "fog":"", "enemy_dir":"res://Enemies/Forest/Marsh/", "door":"res://Doors/Marsh_door.png", "door_open":"res://Doors/Marsh_door_open.png"},
-]
-
-static func apply_location_to_combat_manager(location_id: String) -> bool:
-	if location_id.strip_edges() == "":
-		return false
-	if location_id == "book":
-		CombatManager.selected_location_name = Tr.t("Книга")
-		CombatManager.selected_location_description = Tr.t("Без описания")
-		CombatManager.selected_location_id = "book"
-		CombatManager.selected_location_category = Tr.t("Особое")
-		CombatManager.selected_background = "res://Background/Book_background.png"
-		CombatManager.selected_fog_background = ""
-		return true
-	for loc in LOCATIONS:
-		if str(loc["id"]) == location_id:
-			CombatManager.selected_location_name = str(loc["name"])
-			CombatManager.selected_location_description = str(loc["description"])
-			CombatManager.selected_location_id = str(loc["id"])
-			CombatManager.selected_location_category = str(loc["category"])
-			CombatManager.selected_background = str(loc["background"])
-			CombatManager.selected_fog_background = str(loc["fog"])
-			return true
-	return false
+## Локации экрана — Locations.battle_list() (ресурсы Locations/*.tres).
+var _locations: Array[LocationResource] = Locations.battle_list()
 
 var available_heroes: Array[String] = []
 var available_enemies: Array[String] = []
@@ -215,7 +178,7 @@ func _build_ui() -> void:
 func _build_locations() -> void:
 	var loc_xs: Array[float] = [50.0, 288.0, 530.0, 766.0, 1003.0]
 	var loc_ys: Array[float] = [48.0, 154.0, 260.0]
-	for i in range(LOCATIONS.size()):
+	for i in range(_locations.size()):
 		var row := floori(i / 5.0)
 		var col := i % 5
 		var button := _make_location_button(i)
@@ -326,8 +289,8 @@ func _make_picker_panel(pos: Vector2, panel_size: Vector2) -> PanelContainer:
 func _apply_mission_location_if_needed() -> void:
 	if CombatManager.battle.location_id == "":
 		return
-	for i in range(LOCATIONS.size()):
-		if LOCATIONS[i]["id"] == CombatManager.battle.location_id:
+	for i in range(_locations.size()):
+		if String(_locations[i].id) == CombatManager.battle.location_id:
 			_select_location(i, false)
 			for button in _location_buttons:
 				button.disabled = true
@@ -337,19 +300,14 @@ func _on_location_pressed(index: int) -> void:
 	_select_location(index, true)
 
 func _select_location(index: int, clear_enemies: bool) -> void:
-	if index < 0 or index >= LOCATIONS.size():
+	if index < 0 or index >= _locations.size():
 		return
 	var changed := _current_location_index != index
 	_current_location_index = index
-	var loc: Dictionary = LOCATIONS[index]
-	CombatManager.selected_location_name = str(loc["name"])
-	CombatManager.selected_location_description = str(loc["description"])
-	CombatManager.selected_location_id = str(loc["id"])
-	CombatManager.selected_location_category = str(loc["category"])
-	CombatManager.selected_background = str(loc["background"])
-	CombatManager.selected_fog_background = str(loc["fog"])
+	var loc: LocationResource = _locations[index]
+	CombatManager.selected_location = loc
 	available_enemies.clear()
-	_scan_directory_for_resources(str(loc["enemy_dir"]), available_enemies)
+	_scan_directory_for_resources(loc.enemy_dir, available_enemies)
 	available_enemies.sort_custom(func(a: String, b: String) -> bool: return _get_name_from_resource(a, a) < _get_name_from_resource(b, b))
 	if clear_enemies and changed and not _enemies_locked:
 		CombatManager.battle.enemies = ["", "", "", ""]
@@ -508,9 +466,9 @@ func _update_all() -> void:
 func _update_location_buttons() -> void:
 	for i in range(_location_buttons.size()):
 		var button := _location_buttons[i]
-		var loc: Dictionary = LOCATIONS[i]
+		var loc: LocationResource = _locations[i]
 		var icon := button.get_node("Icon") as TextureRect
-		var door_path := str(loc.get("door_open", "")) if i == _current_location_index else str(loc.get("door", ""))
+		var door_path := loc.door_open_path if i == _current_location_index else loc.door_path
 		icon.texture = _load_texture_or_null(door_path)
 		button.button_pressed = i == _current_location_index
 	_status_label.text = ""

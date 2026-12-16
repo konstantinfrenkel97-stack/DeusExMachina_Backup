@@ -47,7 +47,7 @@ func _init(scene: BattleScene) -> void:
 # ─── 1) ХЕЛЬХЕЙМ ─────────────────────────────────────────────
 # 30% шанс туманного раунда. Сменяется фон, герои получают -20 урона на 1 раунд.
 func location_helheim():
-	if CombatManager.selected_location_id != "helheim":
+	if CombatManager.selected_location_id != Locations.HELHEIM:
 		if _state.is_fog_round:
 			_state.is_fog_round = false
 			_events.background_changed.emit("")
@@ -75,8 +75,9 @@ func location_helheim():
 	if fog_roll < fog_chance:
 		_state.is_fog_round = true
 		# Сменить фон на туманный
-		if CombatManager.selected_fog_background != "":
-			_events.background_changed.emit(CombatManager.selected_fog_background)
+		var _fog: String = CombatManager.selected_location.fog_background_path if CombatManager.selected_location != null else ""
+		if _fog != "":
+			_events.background_changed.emit(_fog)
 		var fog_chance_text = Tr.t(" (шанс %d%% — живёт Йотун!)") % int(fog_chance * 100) if fog_chance > 0.30 else ""
 		_events.add_log(Tr.t("🌫 [Хельхейм] ТУМАННЫЙ РАУНД!%s Герои получают -20 к урону на этот ход.") % fog_chance_text)
 		_events.status_text.emit(Tr.t("🌫 ТУМАННЫЙ РАУНД! Все герои получают -20 к урону."))
@@ -96,7 +97,7 @@ func location_helheim():
 # ─── 2) ТАРТАР ───────────────────────────────────────────────
 # Боги теряют 5 величия, игрок теряет 5 маны каждый раунд.
 func location_hell():
-	if CombatManager.selected_location_id != "hell":
+	if CombatManager.selected_location_id != Locations.HELL:
 		return
 	if _state.hell_immune_this_battle:
 		_events.add_log(Tr.t("🔥 [Ад] Отряд не слышит нашёптывания ада в этот раз."))
@@ -111,7 +112,7 @@ func location_hell():
 # ─── 3) ТОННЕЛИ ──────────────────────────────────────────────
 # Если текущая броня выше 50%, регенерация 7% на 1 ход.
 func location_tunnels():
-	if CombatManager.selected_location_id != "tunnels":
+	if CombatManager.selected_location_id != Locations.TUNNELS:
 		return
 	for unit in _state.heroes_team + _state.enemies_team:
 		if unit and unit.current_hp > 0:
@@ -126,7 +127,7 @@ func location_tunnels():
 # ─── 5) ЗВЁЗДЫ ───────────────────────────────────────────────
 # Враги получают бонусы по позициям: 0=+10 брони, 1=реген 10%, 2=+10% удачи, 3=+10 урона.
 func location_stars():
-	if CombatManager.selected_location_id != "stars":
+	if CombatManager.selected_location_id != Locations.STARS:
 		return
 	# Удаляем старые баффы Звёзд
 	for unit in _state.enemies_team:
@@ -188,7 +189,7 @@ func apply_star_cell_buff(unit: Combatant, pos_index: int, duration: int):
 # ─── 6) ГОРЫ ─────────────────────────────────────────────────
 # Только флейвор текст — выводится при старте боя (в _ready).
 func location_mountains_label():
-	if CombatManager.selected_location_id != "mountains":
+	if CombatManager.selected_location_id != Locations.MOUNTAINS:
 		return
 	_events.add_log(Tr.t("⛰ [Горы] Разрежённый воздух и грохот далёких обвалов — здесь правит сила, а не хитрость."))
 
@@ -202,7 +203,7 @@ func location_mountains_label():
 # В начале раунда все (герои и враги) получают 5 чистого урона.
 # Жрец Ра защищает всех союзников-врагов от урона локации.
 func location_desert():
-	if CombatManager.selected_location_id != "desert":
+	if CombatManager.selected_location_id != Locations.DESERT:
 		return
 	# Жрец Ра: пока он жив, его союзники не получают урон от локации
 	var ra_protects_enemies = _effects.has_special_on_team(_state.enemies_team, "ra_no_location_damage")
@@ -239,7 +240,7 @@ func location_desert():
 
 # ─── 10) ГЛУБИНА — надпись в начале раунда ────────────────────
 func location_depths_label():
-	if CombatManager.selected_location_id != "depths":
+	if CombatManager.selected_location_id != Locations.DEPTHS:
 		return
 	if _state.current_round % 2 == 1:
 		_events.add_log(Tr.t("🌊 [Глубина] Бурные потоки — смена позиции: 20 чистого урона."))
@@ -248,7 +249,7 @@ func location_depths_label():
 
 # ─── 10) ГЛУБИНА — эффект при перемещении ────────────────────
 func location_depths_on_move(target: Combatant):
-	if CombatManager.selected_location_id != "depths":
+	if CombatManager.selected_location_id != Locations.DEPTHS:
 		return
 	if _state.current_round % 2 == 1:
 		# Нечётный: Бурные потоки — 20 чистого урона
@@ -301,7 +302,7 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 # ─── 11) ОСТРОВ ──────────────────────────────────────────────
 # Каждый ход герои получают -1 инициативу (до 0).
 func location_island():
-	if CombatManager.selected_location_id != "island":
+	if CombatManager.selected_location_id != Locations.ISLAND:
 		return
 	if _state.island_immune_this_battle:
 		_events.add_log(Tr.t("🏝 [Остров] Отряд собран и не поддаётся неге островов в этот раз."))
@@ -326,7 +327,7 @@ func location_island():
 # Утопленница «Вниз»: помечает жертву — покинув позицию 1, она держит дебафф ещё N ходов,
 # а вернувшись до истечения этого срока, продолжает копить стек, а не начинает заново.
 func location_swamp():
-	if CombatManager.selected_location_id != "swamp":
+	if CombatManager.selected_location_id != Locations.SWAMP:
 		# Очистка при смене локации
 		if _state.swamp_tracked_unit != null:
 			_remove_swamp_debuff(_state.swamp_tracked_unit)

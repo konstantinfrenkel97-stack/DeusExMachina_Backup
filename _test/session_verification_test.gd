@@ -222,7 +222,7 @@ func _test_battle_marks() -> void:
 	_check("Мумия: повторное применение проклятия не стакается (урон остаётся 18, не 16)", target.damage == 18, "получено %d" % target.damage)
 
 	# --- Водяной: «Болотное царство» — копирует эффект Топи, только если локация "swamp" ---
-	CombatManager.selected_location_id = ""
+	CombatManager.selected_location = null
 	var hero_no_swamp := _new_combatant("Герой (без Топи)", 100, 20, 20, 80, 10, 0.05, "", false)
 	var vod_mark := {
 		"caster": caster, "team": "ally", "position": 0,
@@ -236,7 +236,7 @@ func _test_battle_marks() -> void:
 		hero_no_swamp.armor == 20 and hero_no_swamp.evasion == 10,
 		"armor=%d evasion=%d" % [hero_no_swamp.armor, hero_no_swamp.evasion])
 
-	CombatManager.selected_location_id = "swamp"
+	CombatManager.select_location("swamp")
 	var hero_swamp := _new_combatant("Герой (в Топи)", 100, 20, 20, 80, 10, 0.05, "", false)
 	scene.state.enemies_team = [caster, null, null, null]
 	scene.marks.apply_mark_to_unit(vod_mark, hero_swamp, true)
@@ -416,7 +416,7 @@ func _test_oboroten_round3() -> void:
 # ────────────────────────────────────────────────────────────────
 
 func _test_swamp_location() -> void:
-	CombatManager.selected_location_id = "swamp"
+	CombatManager.select_location("swamp")
 	var hero := _new_combatant("Герой в Топи", 200, 20, 30, 80, 30, 0.05, "", false)
 	scene.state.heroes_team = [hero, null, null, null]
 	scene.state.enemies_team = [null, null, null, null]

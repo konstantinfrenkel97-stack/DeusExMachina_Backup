@@ -9,5 +9,5 @@ class_name BattleConfig
 @export var enemy_modifiers: Array[UnitModifier] = []   # Array[UnitModifier]
 # Модификаторы на героев.
 @export var hero_modifiers: Array[UnitModifier] = []    # Array[UnitModifier]
-# Локация боя (id из battle_setup: "helheim", "hell", ...). Пусто = локация миссии.
+# Локация боя (id ресурса Locations/<id>.tres: helheim, hell, ...). Пусто = локация миссии.
 @export var location_id: String = ""

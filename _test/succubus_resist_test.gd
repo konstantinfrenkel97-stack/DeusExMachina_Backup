@@ -17,7 +17,7 @@ func _run():
 	CombatManager.battle.heroes = heroes
 	var es: Array[String] = ["res://Enemies/Dungeon/Hell/Succubus/Succubus.tres", "", "", ""]
 	CombatManager.battle.enemies = es
-	load("res://battle_setup.gd").apply_location_to_combat_manager("hell")
+	CombatManager.select_location("hell")
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	for k in 60: await get_tree().process_frame
 	var scn = get_tree().current_scene

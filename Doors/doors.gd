@@ -6,54 +6,13 @@ extends Control
 const CAMPAIGN_SCENE := "res://Campaign/campaign_screen.tscn"
 const MISSION_CHOICE_SCENE := "res://Doors/mission_choice_screen.tscn"
 
-# id локаций (Locations) по кругу по часовой стрелке, начиная с самой верхней.
-const LOCATIONS_CLOCKWISE: Array[String] = [
-	"clouds", "depths", "island", "desert", "arena",
-	"castle", "ships", "tunnels", "helheim", "hell",
-	"jungle", "swamp", "garden", "mountains", "stars",
-]
+## Двери по часовой, начиная с верхней (LocationResource.door_order).
+static var _doors: Array[LocationResource] = []
 
-# Иконка-дверь (закрытая) для каждой локации.
-const LOCATION_DOORS := {
-	"stars": "res://Doors/Stars_door.png",
-	"clouds": "res://Doors/Clouds_door.png",
-	"island": "res://Doors/islands_door.png",
-	"ships": "res://Doors/Ships_door.png",
-	"depths": "res://Doors/Depth_door.png",
-	"helheim": "res://Doors/Helheim_door.png",
-	"hell": "res://Doors/Hell_Door (1).png",
-	"tunnels": "res://Doors/Tunnels_door.png",
-	"swamp": "res://Doors/Marsh_door.png",
-	"garden": "res://Doors/Garden_door.png",
-	"jungle": "res://Doors/Jungle_door.png",
-	"desert": "res://Doors/Desert_door.png",
-	"castle": "res://Doors/Castle_door (1).png",
-	"arena": "res://Doors/Arena_door (1).png",
-	"mountains": "res://Doors/Peaks_door.png",
-}
-
-# Иконка-дверь (открытая) для каждой локации — показывается вместо закрытой,
-# как только соответствующий бог согласился открыть дверь в своём диалоге
-# (CampaignState.is_location_opened). Имена файлов — как есть на диске
-# (в паре мест с опечатками в исходных ассетах).
-const LOCATION_DOORS_OPEN := {
-	"stars": "res://Doors/Starts_door_open.png",
-	"clouds": "res://Doors/Clouds_door_open.png",
-	"island": "res://Doors/Islands_door_open.png",
-	"ships": "res://Doors/Ships_door_open.png",
-	"depths": "res://Doors/Depth_door_open.png",
-	"helheim": "res://Doors/Helheim_door_open.png",
-	"hell": "res://Doors/Hell_door_Open (1).png",
-	"tunnels": "res://Doors/tunnels_door_open.png",
-	"swamp": "res://Doors/Marsh_door_open.png",
-	"garden": "res://Doors/Garden_door_open.png",
-	"jungle": "res://Doors/Jungle_door_open.png",
-	"desert": "res://Doors/Desert_door_open.png",
-	"castle": "res://Doors/Castle_door_open.png",
-	"arena": "res://Doors/Arena_door_open.png",
-	"mountains": "res://Doors/Peaks_door_open.png",
-}
-
+static func doors() -> Array[LocationResource]:
+	if _doors.is_empty():
+		_doors = Locations.doors_clockwise()
+	return _doors
 
 const DOOR_SIZE := Vector2(92, 110)
 
@@ -67,16 +26,18 @@ static func door_center(i: int, vp: Vector2) -> Vector2:
 	var center := vp * 0.5
 	var rx := vp.x * 0.42
 	var ry := vp.y * 0.36
-	var theta := TAU / float(LOCATIONS_CLOCKWISE.size()) * float(i)
+	var theta := TAU / float(doors().size()) * float(i)
 	return Vector2(center.x + rx * sin(theta), center.y - ry * cos(theta))
 
 
 ## Картинка двери локации с учётом того, открыта ли она.
 static func door_texture_path(loc: String) -> String:
-	var door_path: String = LOCATION_DOORS.get(loc, "")
-	if CampaignState.is_location_opened(loc):
-		door_path = LOCATION_DOORS_OPEN.get(loc, door_path)
-	return door_path
+	var res := Locations.find(StringName(loc))
+	if res == null:
+		return ""
+	if CampaignState.is_location_opened(loc) and res.door_open_path != "":
+		return res.door_open_path
+	return res.door_path
 
 
 ## Неинтерактивная копия экрана дверей (карта мира World + все 15 дверей на своих
@@ -93,8 +54,8 @@ static func build_world_view(vp: Vector2) -> Control:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bg)
-	for i in range(LOCATIONS_CLOCKWISE.size()):
-		var path := door_texture_path(LOCATIONS_CLOCKWISE[i])
+	for i in range(doors().size()):
+		var path := door_texture_path(String(doors()[i].id))
 		if path == "":
 			continue
 		var door := TextureRect.new()
@@ -119,9 +80,9 @@ func _build_locations() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	var count := LOCATIONS_CLOCKWISE.size()
+	var count := doors().size()
 	for i in range(count):
-		var loc := LOCATIONS_CLOCKWISE[i]
+		var loc := String(doors()[i].id)
 		var pos := door_center(i, vp)
 		var btn := Button.new()
 		btn.text = "" # только иконка-дверь, без текста

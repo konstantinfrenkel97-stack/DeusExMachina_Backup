@@ -33,6 +33,7 @@ metadata/_custom_type_script = ExtResource("8_vl")
 [resource]
 script = ExtResource("7_cr")
 id = &"koschei"
+creation_recipe = Array[StringName]([&"essence.essence_death", &"essence.essence_nature"])
 unit_name = "Кощей"
 role_description = "Танк с низким уроном, но огромной живучестью"
 priority_positions = Array[int]([1, 2])

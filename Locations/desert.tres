@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"desert"
+location_name = "Пустыня"
+category = "Цивилизация"
+description = "Без описания"
+rule_text = "В начале раунда все юниты получают 5 чистого урона, но не ниже 1 HP (герои — до 10 при «Славе солнцу»). Жрец Ра защищает своих союзников от этого урона."
+effect_summary = "Пустыня (5 чистого урона всем)"
+door_order = 3
+battle_list_order = 8
+host_god_id = &"osiris"
+mission_ids = Array[StringName]([&"mission.welcome_to_desert", &"mission.desert_mission_2"])
+background_path = "res://Background/Desert.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Desert_mission_choice_background.png"
+door_path = "res://Doors/Desert_door.png"
+door_open_path = "res://Doors/Desert_door_open.png"
+enemy_dir = "res://Enemies/Civilization/Desert/"
+nemesis_dir = "res://Nemesis/Civilization/Desert/"
+battle_music_path = "res://Sounds/Location_Backgrounds/Desert_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Desert_non_battle.mp3"

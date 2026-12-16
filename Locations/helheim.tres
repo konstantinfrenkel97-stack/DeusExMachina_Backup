@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"helheim"
+location_name = "Хельхейм"
+category = "Подземелье"
+description = "Без описания"
+rule_text = "30% шанс туманного раунда (60%, пока жив Йотун): у всех героев -20 к урону (атаке) на 1 ход."
+effect_summary = "Хельхейм (туман: -20 к урону героев)"
+door_order = 8
+battle_list_order = 0
+host_god_id = &"loki"
+mission_ids = Array[StringName]([&"mission.welcome_to_helheim_mission", &"mission.helheim_mission_2"])
+background_path = "res://Background/Helheim.png"
+fog_background_path = "res://Background/Helheim_fog.png"
+mission_choice_background_path = "res://Mission_choice_background/Helheim_mission_choice_background.png"
+door_path = "res://Doors/Helheim_door.png"
+door_open_path = "res://Doors/Helheim_door_open.png"
+enemy_dir = "res://Enemies/Dungeon/Helheim/"
+nemesis_dir = "res://Nemesis/Dungeon/Helheim/"
+battle_music_path = "res://Sounds/Location_Backgrounds/Helheim_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Helheim_non_battle.mp3"

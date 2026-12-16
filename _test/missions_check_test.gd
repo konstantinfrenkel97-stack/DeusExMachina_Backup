@@ -18,7 +18,7 @@ func _kind(sc: MissionSceneResource) -> String:
 func _run() -> void:
 	var fails := 0
 	var heroes: Array[String] = ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Poseidon/Poseidon.tres"]
-	for loc in CampaignState.LOCATION_TO_MISSION_2.keys():
+	for loc in Locations.battle_list().filter(func(l): return l.mission_path(1) != "").map(func(l): return String(l.id)):
 		var paths := CampaignState.location_mission_paths(loc)
 		for mi in [1, 2]:
 			var p: String = paths[mi]

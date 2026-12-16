@@ -11,6 +11,7 @@
 [resource]
 script = ExtResource("7_cr")
 id = &"susanoo"
+creation_recipe = Array[StringName]([&"essence.essence_strength", &"essence.essence_strength"])
 unit_name = "Сусаноо"
 role_description = "Мобильный убийца с небольшим здоровьем, но очень высоким уроном"
 priority_positions = Array[int]([1, 2])

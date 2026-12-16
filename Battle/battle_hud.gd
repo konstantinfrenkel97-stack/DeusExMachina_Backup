@@ -116,7 +116,8 @@ func _make_ground_material() -> ShaderMaterial:
 func apply_background():
 	if _scene._bg_sprite == null:
 		return
-	var bg_path: String = _resolve_location_background_path(CombatManager.selected_background)
+	var loc := CombatManager.selected_location
+	var bg_path: String = loc.background_path if loc != null else ""
 	if bg_path == "":
 		return
 	var tex = load(bg_path)
@@ -124,28 +125,6 @@ func apply_background():
 		_scene._bg_sprite.texture = tex
 		fit_background()
 
-func _resolve_location_background_path(path: String) -> String:
-	var cleaned := path.strip_edges()
-	if cleaned != "" and ResourceLoader.exists(cleaned):
-		return cleaned
-	match CombatManager.selected_location_id:
-		"helheim": return "res://Background/Helheim.png"
-		"hell": return "res://Background/Hell.png"
-		"tunnels": return "res://Background/Tunnels.png"
-		"clouds": return "res://Background/Clouds.png"
-		"stars": return "res://Background/Stars.png"
-		"mountains": return "res://Background/Peaks.png"
-		"arena": return "res://Background/Arena.png"
-		"castle": return "res://Background/Castle.png"
-		"desert": return "res://Background/Desert.png"
-		"depths": return "res://Background/Deep.png"
-		"island": return "res://Background/Islands.png"
-		"ships": return "res://Background/Ships.png"
-		"jungle": return "res://Background/Jungle.png"
-		"garden": return "res://Background/Garden.png"
-		"swamp": return "res://Background/Marsh.png"
-		"book": return "res://Background/Book_background.png"
-		_: return ""
 
 func swap_background(tex_path: String):
 	if _scene._bg_sprite == null:
@@ -606,11 +585,11 @@ func _on_turn_portrait_unhovered(u: Combatant) -> void:
 
 ## Создаёт иконку двери текущей локации (верхний правый угол) с подсказкой её правил при наведении.
 func setup_location_door_icon():
-	var loc_id: String = CombatManager.selected_location_id
-	var icon_path: String = str(BattleScene.LOCATION_DOOR_ICON_OPEN.get(loc_id, ""))
+	var loc := CombatManager.selected_location
+	var icon_path: String = loc.door_open_path if loc != null else ""
 	if icon_path == "" or not ResourceLoader.exists(icon_path):
 		return
-	var rule_text: String = str(BattleScene.LOCATION_RULE_TEXT.get(loc_id, ""))
+	var rule_text: String = loc.rule_text
 	var btn := Button.new()
 	btn.name = "LocationDoorIcon"
 	btn.set_script(load("res://location_rule_tooltip_button.gd"))

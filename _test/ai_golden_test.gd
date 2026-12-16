@@ -144,7 +144,7 @@ func _ready() -> void:
 
 func _play(b: Dictionary, battle_seed: int) -> Dictionary:
 	CombatManager.clear_selection()
-	BattleSetupScript.apply_location_to_combat_manager(str(b["location"]))
+	CombatManager.select_location(str(b["location"]))
 	var heroes: Array[String] = []
 	var enemies: Array[String] = []
 	for p in b["heroes"]: heroes.append(str(p))
@@ -179,10 +179,10 @@ func _play(b: Dictionary, battle_seed: int) -> Dictionary:
 ## Бои из настоящих миссий: все построения врагов из исходов с боем.
 func _mission_battles() -> Array:
 	var paths: Array = [BalanceBotPaths.FIRST]
-	for loc_name in CampaignState.LOCATION_TO_WELCOME_MISSION.keys():
-		paths.append(CampaignState.LOCATION_TO_WELCOME_MISSION[loc_name])
-		if CampaignState.LOCATION_TO_MISSION_2.has(loc_name):
-			paths.append(CampaignState.LOCATION_TO_MISSION_2[loc_name])
+	for loc in Locations.battle_list():
+		for mi in 2:
+			if loc.mission_path(mi) != "":
+				paths.append(loc.mission_path(mi))
 	var out: Array = []
 	var seen := {}
 	for mp in paths:
@@ -219,10 +219,11 @@ func _mission_battles() -> Array:
 func _coverage_battles(seeds: int) -> Array:
 	var out: Array = []
 	var dirs: Array = []
-	for loc in CampaignNemeses.LOCATION_ENEMY_DIRS.keys():
-		dirs.append([loc, CampaignNemeses.LOCATION_ENEMY_DIRS[loc]])
-	for loc in CampaignNemeses.LOCATION_NEMESIS_DIRS.keys():
-		dirs.append([loc, CampaignNemeses.LOCATION_NEMESIS_DIRS[loc]])
+	for loc in Locations.battle_list():
+		dirs.append([String(loc.id), loc.enemy_dir])
+	for loc in Locations.battle_list():
+		if loc.nemesis_dir != "":
+			dirs.append([String(loc.id), loc.nemesis_dir])
 	var pools := {}
 	for pair in dirs:
 		for p in _scan(str(pair[1])):

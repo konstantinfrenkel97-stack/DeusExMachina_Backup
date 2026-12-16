@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"stars"
+location_name = "Звезды"
+category = "Небо"
+description = "Без описания"
+rule_text = "Враги на позициях 1-4 получают фиксированные бонусы клетки: +10 брони / регенерация 10% / +10% удачи / +10 урона."
+effect_summary = "Звёзды (баффы по позициям врагов)"
+door_order = 14
+battle_list_order = 4
+host_god_id = &"odin"
+mission_ids = Array[StringName]([&"mission.welcome_to_stars", &"mission.stars_mission_2"])
+background_path = "res://Background/Stars.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Stars_mission_choice_background.png"
+door_path = "res://Doors/Stars_door.png"
+door_open_path = "res://Doors/Starts_door_open.png"
+enemy_dir = "res://Enemies/Sky/Stars/"
+nemesis_dir = ""
+battle_music_path = "res://Sounds/Location_Backgrounds/Stars.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/stars_non_battle.mp3"

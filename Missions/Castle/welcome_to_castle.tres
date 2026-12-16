@@ -7,11 +7,12 @@
 [ext_resource type="Resource" uid="uid://k3oaipidtif8" path="res://Scenes/CastleScenes/castle_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" uid="uid://cai8utj7lpeiw" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" uid="uid://bcldhssy7q31m" path="res://Scenes/CastleScenes/welcome_castle.tres" id="scene_welcome"]
+[ext_resource type="Resource" path="res://Locations/castle.tres" id="loc_castle"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_castle"
 mission_name = "Добро пожаловать в Замок"
 scenes = Array[ExtResource("1_5rerf")]([ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_jester")])
-location = 7
+location = ExtResource("loc_castle")
 required_god = 6

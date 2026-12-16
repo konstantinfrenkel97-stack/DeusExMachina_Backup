@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/ships_ambush.tres" id="scene_ambush"]
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/ships_beauty.tres" id="scene_beauty"]
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/powder_boat.tres" id="scene_combat"]
+[ext_resource type="Resource" path="res://Locations/ships.tres" id="loc_ships"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.ships_mission_2"
 mission_name = "Возвращение на Корабли"
 scenes = [ExtResource("scene_patrol"), ExtResource("scene_noncombat"), ExtResource("scene_ambush"), ExtResource("scene_beauty"), ExtResource("scene_combat"), ExtResource("scene_patrol")]
-location = 11
+location = ExtResource("loc_ships")
 required_god = 10

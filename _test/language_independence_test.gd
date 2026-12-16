@@ -14,7 +14,7 @@ func _f(m): fails += 1; print("FAIL: ", m)
 const KIND_CLASS := {
 	&"ability": "AbilityResource", &"spell": "SpellResource", &"character": "CharacterResource",
 	&"item": "ItemResource", &"essence": "EssenceResource",
-	&"mission": "MissionResource", &"currency": "ThoughtsResource",
+	&"mission": "MissionResource", &"currency": "ThoughtsResource", &"location": "LocationResource",
 }
 const SKIP_DIRS := [".godot", ".git", "Trailer_Editable", "Trailer_RU", "_test", "Tools"]
 

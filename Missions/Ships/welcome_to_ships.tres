@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/ships_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/ShipsScenes/dolphin_hunt.tres" id="scene_dolphin_hunt"]
+[ext_resource type="Resource" path="res://Locations/ships.tres" id="loc_ships"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_ships"
 mission_name = "Добро пожаловать на Корабли"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_dolphin_hunt")]
-location = 11
+location = ExtResource("loc_ships")
 required_god = 10

@@ -25,7 +25,7 @@ func _run():
 	for e in es:
 		if not ResourceLoader.exists(e): _f("нет ресурса " + e)
 	CombatManager.battle.enemies = es
-	load("res://battle_setup.gd").apply_location_to_combat_manager("depths")
+	CombatManager.select_location("depths")
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")
 	var t0 := Time.get_ticks_msec()
 	while not (get_tree().current_scene is BattleScene) and Time.get_ticks_msec() - t0 < 8000:

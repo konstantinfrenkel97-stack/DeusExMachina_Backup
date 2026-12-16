@@ -11,6 +11,7 @@
 [resource]
 script = ExtResource("3_f44iw")
 id = &"zeus"
+creation_recipe = Array[StringName]([&"essence.essence_nature", &"essence.essence_power"])
 unit_name = "Зевс"
 role_description = "Боец дальнего боя с низким здоровьем, но очень большим уроном"
 priority_positions = Array[int]([3, 4])

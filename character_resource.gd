@@ -26,6 +26,8 @@ class_name CharacterResource
 @export_range(1, 6, 1) var god_level: int = 1
 @export var level_bonuses: Array[Resource] = []
 @export var upgrade_essence_paths: Array[String] = []
+## Сад творения: две эссенции (id), из которых сотворяется этот бог; пусто — не творится.
+@export var creation_recipe: Array[StringName] = []
 @export_group("")
 @export var max_hp: int = 100
 # ... остальные поля (damage, armor, и т.д.)

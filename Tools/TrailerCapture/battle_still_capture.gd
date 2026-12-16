@@ -50,9 +50,7 @@ func _ready() -> void:
 	CombatManager.clear_selection()
 	CombatManager.battle.heroes.assign(shot.heroes)
 	CombatManager.battle.enemies.assign(shot.enemies)
-	CombatManager.selected_background = shot.background
-	CombatManager.selected_location_id = shot.location_id
-	CombatManager.selected_location_name = shot.location_name
+	CombatManager.select_location(shot.location_id)
 	GameSettings.battle_speed = 1.0
 
 	battle = preload("res://Battle/battle_scene.tscn").instantiate()

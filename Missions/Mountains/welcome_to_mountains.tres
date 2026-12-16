@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/MountainsScenes/mountains_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/MountainsScenes/cyclops_trial.tres" id="scene_cyclops"]
+[ext_resource type="Resource" path="res://Locations/mountains.tres" id="loc_mountains"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_mountains"
 mission_name = "Добро пожаловать в Горы"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_cyclops")]
-location = 5
+location = ExtResource("loc_mountains")
 required_god = 15

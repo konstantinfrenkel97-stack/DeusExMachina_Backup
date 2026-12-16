@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"island"
+location_name = "Острова"
+category = "Море"
+description = "Без описания"
+rule_text = "Каждый раунд инициатива героев снижается на 1 (до 0)."
+effect_summary = "Остров (-1 инициатива каждый раунд)"
+door_order = 2
+battle_list_order = 10
+host_god_id = &"susanoo"
+mission_ids = Array[StringName]([&"mission.welcome_to_islands", &"mission.islands_mission_2"])
+background_path = "res://Background/Islands.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/islands_mission_choice_background.png"
+door_path = "res://Doors/islands_door.png"
+door_open_path = "res://Doors/Islands_door_open.png"
+enemy_dir = "res://Enemies/Sea/Islands/"
+nemesis_dir = "res://Nemesis/Sea/Islands/"
+battle_music_path = "res://Sounds/Location_Backgrounds/Islands_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Islands_non_battle.mp3"

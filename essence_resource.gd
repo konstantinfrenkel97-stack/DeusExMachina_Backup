@@ -9,4 +9,11 @@ class_name EssenceResource
 
 @export var name: String = ""       # Название
 @export var icon: Texture2D         # Ссылка на иконку
-@export var amount: int = 0         # Текущее количество
+@export var amount: int = 0         # Стартовое количество (шаблон; текущее — CampaignCurrencies)
+## Короткое имя для Сада творения и Весов («Сила»); пусто — эссенция не участвует в творении.
+@export var short_name: String = ""
+## Порядок в Саду творения и на Весах; -1 — не эссенция творения.
+@export var creation_order: int = -1
+
+func get_short_name() -> String:
+	return Tr.t(short_name if short_name != "" else name)

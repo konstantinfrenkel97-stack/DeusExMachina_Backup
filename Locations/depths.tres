@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"depths"
+location_name = "Глубина"
+category = "Море"
+description = "Без описания"
+rule_text = "Смена позиции наносит 20 чистого урона в нечётные раунды («Бурные потоки») или лечит на 10% HP в чётные («Спокойные воды»)."
+effect_summary = "Глубина (урон/лечение при смене позиции)"
+door_order = 1
+battle_list_order = 9
+host_god_id = &"poseidon"
+mission_ids = Array[StringName]([&"mission.welcome_to_depths", &"mission.depths_mission_2"])
+background_path = "res://Background/Deep.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Deep_mission_choice_background.png"
+door_path = "res://Doors/Depth_door.png"
+door_open_path = "res://Doors/Depth_door_open.png"
+enemy_dir = "res://Enemies/Sea/Depths/"
+nemesis_dir = "res://Nemesis/Sea/Depths/"
+battle_music_path = "res://Sounds/Location_Backgrounds/Depth_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Depth_non_battle.mp3"

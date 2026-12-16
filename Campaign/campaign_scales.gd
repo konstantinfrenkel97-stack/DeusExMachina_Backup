@@ -93,7 +93,7 @@ func _set_scales_mode(mode: String) -> void:
 	_screen._scales_mode = mode
 	_screen._scales_picker_visible = false
 	if _screen._scales_mode == "rethink" and _screen._scales_selected_essence_path == "":
-		_screen._scales_selected_essence_path = str(CampaignScreen.CREATION_ESSENCES.values()[0])
+		_screen._scales_selected_essence_path = Essences.creation_list()[0].resource_path
 	_refresh_scales_window()
 
 func _refresh_scales_window() -> void:
@@ -296,11 +296,9 @@ func _build_scales_essence_selector(parent: VBoxContainer) -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.theme_type_variation = &"HBox10"
 	parent.add_child(row)
-	for essence_name_variant in CampaignScreen.CREATION_ESSENCES.keys():
-		var essence_name := str(essence_name_variant)
-		var essence_path := str(CampaignScreen.CREATION_ESSENCES[essence_name])
-		var essence_res := load(essence_path)
-		var button := _make_scales_button("%s: %d" % [CampaignScreen.essence_display_name(essence_name), CampaignState.currencies.get_currency_amount(essence_path)], Vector2(150.0, 54.0))
+	for essence_res in Essences.creation_list():
+		var essence_path := essence_res.resource_path
+		var button := _make_scales_button("%s: %d" % [essence_res.get_short_name(), CampaignState.currencies.get_currency_amount(essence_path)], Vector2(150.0, 54.0))
 		var is_selected := _screen._scales_selected_essence_path == essence_path
 		_screen._apply_essence_button_style(button, is_selected)
 		if essence_res != null and essence_res.icon:

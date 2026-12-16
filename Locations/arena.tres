@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3]
+
+[ext_resource type="Script" path="res://location_resource.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = &"arena"
+location_name = "Арена"
+category = "Цивилизация"
+description = "Без описания"
+rule_text = "Урон от способностей увеличен на 20% (не действует на периодический урон)."
+effect_summary = "Арена (+20% урона от способностей)"
+door_order = 4
+battle_list_order = 6
+host_god_id = &"set"
+mission_ids = Array[StringName]([&"mission.welcome_to_arena", &"mission.arena_mission_2"])
+background_path = "res://Background/Arena.png"
+fog_background_path = ""
+mission_choice_background_path = "res://Mission_choice_background/Arena_mission_choice_background.png"
+door_path = "res://Doors/Arena_door (1).png"
+door_open_path = "res://Doors/Arena_door_open.png"
+enemy_dir = "res://Enemies/Civilization/Arena/"
+nemesis_dir = ""
+battle_music_path = "res://Sounds/Location_Backgrounds/Arena_battle.mp3"
+non_battle_music_path = "res://Sounds/Location_Backgrounds/Arena_non_battle.mp3"

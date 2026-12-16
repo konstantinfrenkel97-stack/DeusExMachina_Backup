@@ -28,24 +28,6 @@ const REASON_COLOR := Color(0.92, 0.4, 0.34, 1.0)
 const BACKGROUND_DIM := Color(0.03, 0.04, 0.09, 0.78)
 # Богини — для «обязательна» вместо «обязателен».
 const FEMALE_GOD_PATHS := ["res://Gods/Danu/Danu.tres", "res://Gods/Morgan/Morgan.tres"]
-# id локации → фон боя этой локации (тот же набор, что в Battle/battle_hud.gd).
-const LOCATION_BACKGROUNDS := {
-	"helheim": "res://Background/Helheim.png",
-	"hell": "res://Background/Hell.png",
-	"tunnels": "res://Background/Tunnels.png",
-	"clouds": "res://Background/Clouds.png",
-	"stars": "res://Background/Stars.png",
-	"mountains": "res://Background/Peaks.png",
-	"arena": "res://Background/Arena.png",
-	"castle": "res://Background/Castle.png",
-	"desert": "res://Background/Desert.png",
-	"depths": "res://Background/Deep.png",
-	"island": "res://Background/Islands.png",
-	"ships": "res://Background/Ships.png",
-	"jungle": "res://Background/Jungle.png",
-	"garden": "res://Background/Garden.png",
-	"swamp": "res://Background/Marsh.png",
-}
 # Позиция (hero_index, 0-3) → значок позиции в углу слота и на карточках богов.
 # Pos1 (hero_index 0) — ближняя линия, Pos4 (hero_index 3) — дальняя.
 const SLOT_ROLE_ICON_PATHS := [
@@ -425,7 +407,7 @@ func _layout_prep_panel() -> void:
 
 func _add_location_background(parent: Control) -> void:
 	var loc_id: String = mission.get_location_id() if mission != null else ""
-	var tex_path: String = str(LOCATION_BACKGROUNDS.get(loc_id, ""))
+	var tex_path: String = Locations.find(StringName(loc_id)).background_path if Locations.exists(StringName(loc_id)) else ""
 	if tex_path != "" and ResourceLoader.exists(tex_path):
 		var bg := TextureRect.new()
 		bg.name = "LocationBackground"

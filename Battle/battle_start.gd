@@ -42,9 +42,9 @@ func apply_pending_mission_modifiers() -> void:
 	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
 	# сюда не входит — он не привязан к старту боя и живёт в массиве до тех пор, пока его не
 	# заберёт battle_locations.gd::_location_helheim() в бою, где локация реально Хельхейм.
-	_state.desert_immune_this_battle = CombatManager.pending_location_immunities.has("desert")
-	_state.hell_immune_this_battle = CombatManager.pending_location_immunities.has("hell")
-	_state.island_immune_this_battle = CombatManager.pending_location_immunities.has("island")
+	_state.desert_immune_this_battle = CombatManager.pending_location_immunities.has(String(Locations.DESERT))
+	_state.hell_immune_this_battle = CombatManager.pending_location_immunities.has(String(Locations.HELL))
+	_state.island_immune_this_battle = CombatManager.pending_location_immunities.has(String(Locations.ISLAND))
 	var _kept_immunities: Array[String] = []
 	for _tag in CombatManager.pending_location_immunities:
 		if _tag == "helheim_fog":

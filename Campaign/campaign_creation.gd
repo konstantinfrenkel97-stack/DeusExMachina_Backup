@@ -20,10 +20,8 @@ func _build_creation_essence_counts_row() -> Control:
 	row.theme_type_variation = &"HBox16"
 	_screen._creation_essence_count_labels.clear()
 	_screen._creation_essence_count_paths.clear()
-	for essence_name_variant in CampaignScreen.CREATION_ESSENCES.keys():
-		var essence_name := str(essence_name_variant)
-		var essence_path := str(CampaignScreen.CREATION_ESSENCES[essence_name])
-		var essence_res := load(essence_path)
+	for essence_res in Essences.creation_list():
+		var essence_path := essence_res.resource_path
 		var pair := HBoxContainer.new()
 		pair.theme_type_variation = &"HBox4"
 		var icon := TextureRect.new()
@@ -32,7 +30,7 @@ func _build_creation_essence_counts_row() -> Control:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		if essence_res != null and essence_res.icon != null:
 			icon.texture = essence_res.icon
-		icon.tooltip_text = CampaignScreen.essence_display_name(essence_name)
+		icon.tooltip_text = essence_res.get_short_name()
 		pair.add_child(icon)
 		var amt := Label.new()
 		amt.text = str(CampaignState.currencies.get_currency_amount(essence_path))
@@ -197,11 +195,11 @@ func _build_creation_popup() -> void:
 	hbox.theme_type_variation = &"HBox8"
 	_screen._creation_popup.add_child(hbox)
 	var essence_btn_size := Vector2(72, 72)
-	for ename in CampaignScreen.CREATION_ESSENCES.keys():
-		var res = load(CampaignScreen.CREATION_ESSENCES[ename])
+	for res in Essences.creation_list():
+		var ename := res.resource_path
 		var btn := Button.new()
 		btn.custom_minimum_size = essence_btn_size
-		btn.tooltip_text = Tr.t("%s — количество: %d") % [CampaignScreen.essence_display_name(ename), CampaignState.currencies.get_currency_amount(str(CampaignScreen.CREATION_ESSENCES[ename])) if res != null else 0]
+		btn.tooltip_text = Tr.t("%s — количество: %d") % [res.get_short_name(), CampaignState.currencies.get_currency_amount(ename)]
 		_screen._apply_essence_button_style(btn)
 		if res != null and res.icon != null:
 			btn.icon = res.icon
@@ -209,7 +207,7 @@ func _build_creation_popup() -> void:
 			btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 		else:
-			btn.text = CampaignScreen.essence_display_name(ename)
+			btn.text = res.get_short_name()
 		btn.pressed.connect(_on_essence_chosen.bind(ename))
 		hbox.add_child(btn)
 
@@ -230,17 +228,11 @@ func _on_essence_chosen(essence_name: String) -> void:
 		_screen._creation_popup.hide()
 	_update_creation_view()
 
-## Ключ рецепта: id двух эссенций по алфавиту через «|».
-func _creation_key(a: String, b: String) -> String:
-	var arr := [a, b]
-	arr.sort()
-	return "%s|%s" % [arr[0], arr[1]]
-
 ## Путь к богу по текущей паре эссенций (или "").
 func _creation_result_god() -> String:
 	if _screen._creation_slots.size() < 2 or _screen._creation_slots[0] == "" or _screen._creation_slots[1] == "":
 		return ""
-	return CampaignScreen.CREATION_RECIPES.get(_creation_key(_screen._creation_slots[0], _screen._creation_slots[1]), "")
+	return Essences.creation_result(_screen._creation_slots[0], _screen._creation_slots[1])
 
 ## Достаточно ли эссенций для создания?
 func _has_enough_essences() -> bool:
@@ -248,10 +240,10 @@ func _has_enough_essences() -> bool:
 		return false
 	var a: String = _screen._creation_slots[0]
 	var b: String = _screen._creation_slots[1]
-	if not CampaignScreen.CREATION_ESSENCES.has(a) or not CampaignScreen.CREATION_ESSENCES.has(b):
+	if a == "" or b == "":
 		return false
-	var pa := str(CampaignScreen.CREATION_ESSENCES[a])
-	var pb := str(CampaignScreen.CREATION_ESSENCES[b])
+	var pa := a
+	var pb := b
 	if a == b:
 		return CampaignState.currencies.get_currency_amount(pa) >= 2
 	return CampaignState.currencies.get_currency_amount(pa) >= 1 and CampaignState.currencies.get_currency_amount(pb) >= 1
@@ -262,7 +254,7 @@ func _update_creation_view() -> void:
 		var ename: String = _screen._creation_slots[i] if i < _screen._creation_slots.size() else ""
 		var tex: Texture2D = null
 		if ename != "":
-			var res = load(CampaignScreen.CREATION_ESSENCES[ename])
+			var res = load(ename)
 			if res != null and res.icon != null:
 				tex = res.icon
 		_screen._creation_slot_icons[i].texture = tex
@@ -309,8 +301,8 @@ func _on_create_pressed() -> void:
 	if not _has_enough_essences():
 		return
 	var costs: Dictionary = {}
-	var first_path := str(CampaignScreen.CREATION_ESSENCES[_screen._creation_slots[0]])
-	var second_path := str(CampaignScreen.CREATION_ESSENCES[_screen._creation_slots[1]])
+	var first_path: String = _screen._creation_slots[0]
+	var second_path: String = _screen._creation_slots[1]
 	costs[first_path] = int(costs.get(first_path, 0)) + 1
 	costs[second_path] = int(costs.get(second_path, 0)) + 1
 	if not CampaignState.currencies.spend_currency_amounts(costs):

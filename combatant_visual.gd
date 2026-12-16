@@ -59,7 +59,7 @@ const VOICE_BUBBLE_SCREEN_MARGIN := 6.0
 const VOICE_BUBBLE_MIN_TOP := 112.0
 const VOICE_BUBBLE_GROUP := &"voice_bubble_units"
 ## Текст и рамка облачка реплики — свои у каждого бога (фон при этом всегда чёрный).
-## Ключ — папка бога (Gods/<Folder>/...), как в CampaignState.GOD_FOLDER_TO_LOCATION.
+## Ключ — папка бога (Gods/<Folder>/...), как у хозяина локации (LocationResource.host_god_id).
 const VOICE_BUBBLE_GOD_COLORS := {
 	"Osiris": Color(1.0, 0.82, 0.0),      # Золотой
 	"Susanoo": Color(1.0, 0.15, 0.1),     # Ярко красный

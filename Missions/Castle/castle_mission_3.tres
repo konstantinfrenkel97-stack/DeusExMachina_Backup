@@ -8,11 +8,12 @@
 [ext_resource type="Resource" path="res://Scenes/CastleScenes/castle_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/CastleScenes/jesters_secret.tres" id="scene_6"]
 [ext_resource type="Resource" path="res://Scenes/CastleScenes/sword_in_stone.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Locations/castle.tres" id="loc_castle"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.castle_mission_3"
 mission_name = "Замок: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
-location = 7
+location = ExtResource("loc_castle")
 required_god = 6

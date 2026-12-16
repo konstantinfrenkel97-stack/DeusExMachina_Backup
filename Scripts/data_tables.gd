@@ -452,35 +452,10 @@ static func get_passive_description(effect_type: String) -> String:
 
 ## Название эффекта боя / локации по идентификатору.
 static func get_battle_effect_name(location_id: String) -> String:
-	match location_id:
-		# Подземелье
-		"helheim": return Tr.t("Хельхейм (туман: -20 к урону героев)")
-		"hell": return Tr.t("Ад (-5 величия, -5 фантазии)")
-		"tunnels": return Tr.t("Тоннели (регенерация при броне >50%)")
-		# Небо
-		"clouds": return Tr.t("Облака (враг, выживший после удара, получает +10 уклонения)")
-		"stars": return Tr.t("Звёзды (баффы по позициям врагов)")
-		"mountains": return Tr.t("Горы (тут не место для малышни)")
-		# Цивилизация
-		"arena": return Tr.t("Арена (+20% урона от способностей)")
-		"castle": return Tr.t("Замок (заклинания x1.5, до 2 за раунд на команду)")
-		"desert": return Tr.t("Пустыня (5 чистого урона всем)")
-		# Море
-		"depths": return Tr.t("Глубина (урон/лечение при смене позиции)")
-		"island": return Tr.t("Остров (-1 инициатива каждый раунд)")
-		"ships": return Tr.t("Корабли (уникальное заклинание «Ром»)")
-		# Лес
-		"jungle": return Tr.t("Джунгли (крит x3)")
-		"garden": return Tr.t("Сад (бог получает +15 урона, если на него наложен дебафф)")
-		"swamp": return Tr.t("Топь (стак дебаффа на первой позиции)")
-		"home": return Tr.t("Дом (без эффектов)")
-		"book": return Tr.t("Книга (без эффектов)")
-		# Старые ID (обратная совместимость)
-		"all_damage_plus20": return Tr.t("Арена (+20% урона всем)")
-		"all_damage_minus20": return Tr.t("Туман войны (-20% урона всем)")
-		"armor_zero": return Tr.t("Пробитие (броня игнорируется)")
-		"crit_double": return Tr.t("Джунгли (крит x3)")
-		_: return location_id
+	var loc := Locations.find(StringName(location_id))
+	if loc == null or loc.effect_summary == "":
+		return location_id
+	return Tr.t(loc.effect_summary)
 
 
 ## Название типа цели (для тултипов).

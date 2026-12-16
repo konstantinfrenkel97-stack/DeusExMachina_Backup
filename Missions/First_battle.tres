@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://fn4cj3u8rsvt" path="res://Missions/reward.gd" id="10_50rdk"]
 [ext_resource type="Script" uid="uid://dvpdwqc5nh1vu" path="res://Missions/mission_outcome.gd" id="11_iy3e3"]
 [ext_resource type="Script" uid="uid://565su18o8um0" path="res://Missions/buff_entry.gd" id="12_rpp10"]
+[ext_resource type="Resource" path="res://Locations/book.tres" id="loc_book"]
 
 [sub_resource type="Resource" id="Resource_p4qgb"]
 script = ExtResource("8_xqaqt")
@@ -53,5 +54,5 @@ script = ExtResource("1_v1n3h")
 id = &"mission.first_battle"
 mission_name = "Первая битва"
 scenes = Array[ExtResource("1_frkos")]([SubResource("Resource_x12jg"), null])
-location = 16
+location = ExtResource("loc_book")
 metadata/_custom_type_script = "uid://cgfjcbn8gssac"

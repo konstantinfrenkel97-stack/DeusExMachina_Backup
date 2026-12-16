@@ -30,6 +30,7 @@ CLASSES = {
     "essence_resource.gd": "essence",
     "Missions/mission_resource.gd": "mission",
     "thoughts_resource.gd": "currency",
+    "location_resource.gd": "location",
 }
 # Особые случаи (иначе id совпали бы)
 OVERRIDES = {

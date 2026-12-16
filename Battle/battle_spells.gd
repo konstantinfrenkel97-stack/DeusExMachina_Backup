@@ -371,7 +371,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				var spell_debuff_duration = _abilities.compute_effect_duration(_state.active_unit, target, duration, true)
 				_effects.add_debuff(target, BattleEffect.make(stat, -val, spell_debuff_duration).with_source(spell.id))
 				# Локация: Сад — при дебаффе на союзника
-				if CombatManager.selected_location_id == "garden" and not target.is_enemy and target.current_hp > 0:
+				if CombatManager.selected_location_id == Locations.GARDEN and not target.is_enemy and target.current_hp > 0:
 					var hp_before_g = target.current_hp
 					target.take_damage(15)
 					_events.add_log(Tr.t("  → [Сад] +15 чистого урона при дебаффе. HP: %d → %d") % [hp_before_g, target.current_hp])

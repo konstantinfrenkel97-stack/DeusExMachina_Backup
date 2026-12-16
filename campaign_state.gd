@@ -134,7 +134,7 @@ var visited_locations: Array[String] = []
 
 ## Локации, чью дверь уже открыл соответствующий бог (выбор "Открыть дверь" в его
 ## диалоге). Хранится как отображаемое имя локации — то же, что в
-## Doors/doors.gd::LOCATIONS_CLOCKWISE / LOCATION_DOORS.
+## LocationResource.door_order / door_path.
 var opened_locations: Array[String] = []
 
 ## Прочитанные варианты диалога — ключ "<dialogue_id>:<choice_id>" (см.
@@ -149,66 +149,6 @@ func is_dialogue_choice_read(dialogue_id: String, choice_id: String) -> bool:
 func mark_dialogue_choice_read(dialogue_id: String, choice_id: String) -> void:
 	read_dialogue_choices[dialogue_id + ":" + choice_id] = true
 
-## Папка бога (Gods/<Folder>/...) → id локации (Locations), которую он открывает.
-const GOD_FOLDER_TO_LOCATION := {
-	"Loki": "helheim",
-	"Hades": "hell",
-	"Thor": "tunnels",
-	"Chernobog": "clouds",
-	"Odin": "stars",
-	"Zeus": "mountains",
-	"Koschei": "swamp",
-	"Danu": "garden",
-	"Shiva": "jungle",
-	"Osiris": "desert",
-	"Set": "arena",
-	"Morgan": "castle",
-	"Samdi": "ships",
-	"Poseidon": "depths",
-	"Susanoo": "island",
-}
-
-## Локация → путь к её миссии "Welcome_to_<локация>". Локации без записи здесь
-## ещё не имеют авторизованной миссии — дверь всё равно откроется, но входа
-## пока не будет (см. Doors/doors.gd::_on_location_selected).
-const LOCATION_TO_WELCOME_MISSION := {
-	"helheim": "res://Missions/Helheim/welcome_to_helheim_mission.tres",
-	"hell": "res://Missions/Hell/welcome_to_hell.tres",
-	"tunnels": "res://Missions/Tunnels/welcome_to_tunnels.tres",
-	"clouds": "res://Missions/Clouds/welcome_to_clouds.tres",
-	"island": "res://Missions/Islands/welcome_to_islands.tres",
-	"stars": "res://Missions/Stars/welcome_to_stars.tres",
-	"desert": "res://Missions/Desert/welcome_to_desert.tres",
-	"arena": "res://Missions/Arena/welcome_to_arena.tres",
-	"castle": "res://Missions/Castle/welcome_to_castle.tres",
-	"ships": "res://Missions/Ships/welcome_to_ships.tres",
-	"mountains": "res://Missions/Mountains/welcome_to_mountains.tres",
-	"swamp": "res://Missions/Marsh/welcome_to_marsh.tres",
-	"garden": "res://Missions/Garden/welcome_to_garden.tres",
-	"depths": "res://Missions/Depths/welcome_to_depths.tres",
-	"jungle": "res://Missions/Jungle/welcome_to_jungle.tres",
-}
-
-## Локация → путь ко второй миссии локации (см. Doors/mission_choice_screen.gd —
-## привязывается ко второму трафарету по пути от нижнего левого угла к верхнему правому).
-const LOCATION_TO_MISSION_2 := {
-	"helheim": "res://Missions/Helheim/helheim_mission_2.tres",
-	"hell": "res://Missions/Hell/hell_mission_2.tres",
-	"tunnels": "res://Missions/Tunnels/tunnels_mission_2.tres",
-	"clouds": "res://Missions/Clouds/clouds_mission_2.tres",
-	"island": "res://Missions/Islands/islands_mission_2.tres",
-	"stars": "res://Missions/Stars/stars_mission_2.tres",
-	"desert": "res://Missions/Desert/desert_mission_2.tres",
-	"arena": "res://Missions/Arena/Arena_Mission_2.tres",
-	"castle": "res://Missions/Castle/castle_mission_2.tres",
-	"ships": "res://Missions/Ships/ships_mission_2.tres",
-	"mountains": "res://Missions/Mountains/mountains_mission_2.tres",
-	"swamp": "res://Missions/Marsh/marsh_mission_2.tres",
-	"garden": "res://Missions/Garden/garden_mission_2.tres",
-	"depths": "res://Missions/Depths/depths_mission_2.tres",
-	"jungle": "res://Missions/Jungle/jungle_mission_2.tres",
-}
-
 ## Сколько миссий у каждой локации (линейка кнопок внизу экрана выбора миссии,
 ## Doors/mission_choice_screen.gd): четыре обычных + пятая — бой с немезидом.
 const LOCATION_MISSION_COUNT := 5
@@ -217,10 +157,16 @@ const LOCATION_MISSION_COUNT := 5
 ## (по образцу второй: <…>_3.tres / <…>_4.tres) и бой с немезидом (<…>_nemesis.tres).
 ## Миссий, которых ещё нет в проекте, путь всё равно возвращается — их создают под этим
 ## именем; существование проверяет вызывающий (ResourceLoader.exists).
+## Путь к миссии локации по номеру (0 — приветственная), "" — нет.
+func location_mission_path(location: String, index: int) -> String:
+	var paths := location_mission_paths(location)
+	return paths[index] if index >= 0 and index < paths.size() else ""
+
 func location_mission_paths(location: String) -> Array[String]:
 	var out: Array[String] = []
-	var welcome: String = str(LOCATION_TO_WELCOME_MISSION.get(location, ""))
-	var second: String = str(LOCATION_TO_MISSION_2.get(location, ""))
+	var loc := Locations.find(StringName(location))
+	var welcome: String = loc.mission_path(0) if loc != null else ""
+	var second: String = loc.mission_path(1) if loc != null else ""
 	out.append(welcome)
 	out.append(second)
 	var base := second.trim_suffix("2.tres") if second.ends_with("2.tres") else ""

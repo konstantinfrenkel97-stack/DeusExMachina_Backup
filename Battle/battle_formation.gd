@@ -93,7 +93,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	_on_unit_moved(target)
 	
 	# ═══ Звёзды — Овен: при перемещении получает бафф каждой пройденной клетки (1 ход) ═══
-	if target.special_effect_type == "aries_path_buffs" and CombatManager.selected_location_id == "stars":
+	if target.special_effect_type == "aries_path_buffs" and CombatManager.selected_location_id == Locations.STARS:
 		for _ar_pos in range(mini(idx, new_idx), maxi(idx, new_idx) + 1):
 			_locations.apply_star_cell_buff(target, _ar_pos, 1)
 		_events.add_log(Tr.t("🐏 [Овен] %s получает звёздные баффы пройденных клеток.") % target.unit_name)

@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/islands_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/crab_loot.tres" id="scene_crab_loot"]
+[ext_resource type="Resource" path="res://Locations/island.tres" id="loc_island"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_islands"
 mission_name = "Добро пожаловать на Острова"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_crab_loot")]
-location = 10
+location = ExtResource("loc_island")
 required_god = 13

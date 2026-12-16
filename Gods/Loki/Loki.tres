@@ -11,6 +11,7 @@
 [resource]
 script = ExtResource("7_cr")
 id = &"loki"
+creation_recipe = Array[StringName]([&"essence.essence_chaos", &"essence.essence_chaos"])
 unit_name = "Локи"
 role_description = "Убийца с высоким уклонением, сильным критом и ослаблениями"
 priority_positions = Array[int]([2, 3])

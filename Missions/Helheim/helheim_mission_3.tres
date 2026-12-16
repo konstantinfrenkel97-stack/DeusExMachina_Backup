@@ -8,11 +8,12 @@
 [ext_resource type="Resource" path="res://Scenes/HelheimScenes/helheim_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/HelheimScenes/floating_drakkar.tres" id="scene_6"]
 [ext_resource type="Resource" path="res://Scenes/HelheimScenes/immortal_soul.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Locations/helheim.tres" id="loc_helheim"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.helheim_mission_3"
 mission_name = "Хельхейм: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
-location = 0
+location = ExtResource("loc_helheim")
 required_god = 5

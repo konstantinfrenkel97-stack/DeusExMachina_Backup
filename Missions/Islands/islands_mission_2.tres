@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/islands_ambush.tres" id="scene_ambush"]
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/islands_beauty.tres" id="scene_beauty"]
 [ext_resource type="Resource" path="res://Scenes/IslandsScenes/fishermen_in_trouble.tres" id="scene_combat"]
+[ext_resource type="Resource" path="res://Locations/island.tres" id="loc_island"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.islands_mission_2"
 mission_name = "Возвращение на Острова"
 scenes = [ExtResource("scene_patrol"), ExtResource("scene_noncombat"), ExtResource("scene_ambush"), ExtResource("scene_beauty"), ExtResource("scene_combat"), ExtResource("scene_patrol")]
-location = 10
+location = ExtResource("loc_island")
 required_god = 13

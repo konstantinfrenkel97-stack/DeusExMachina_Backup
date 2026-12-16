@@ -6,12 +6,13 @@
 [ext_resource type="Resource" path="res://Scenes/ArenaScenes/training_battle.tres" id="scene_training"]
 [ext_resource type="Resource" path="res://Scenes/ArenaScenes/arena_beauty.tres" id="scene_beauty"]
 [ext_resource type="Resource" path="res://Scenes/ArenaScenes/familiar_face_router.tres" id="scene_familiar_face"]
+[ext_resource type="Resource" path="res://Locations/arena.tres" id="loc_arena"]
 
 [resource]
 script = ExtResource("2_47nmb")
 id = &"mission.arena_mission_2"
 mission_name = "Знакомые лица"
 scenes = [ExtResource("scene_battle"), ExtResource("scene_fan"), ExtResource("scene_training"), ExtResource("scene_beauty"), ExtResource("scene_familiar_face"), ExtResource("scene_battle")]
-location = 6
+location = ExtResource("loc_arena")
 required_god = 11
 metadata/_custom_type_script = "uid://cgfjcbn8gssac"

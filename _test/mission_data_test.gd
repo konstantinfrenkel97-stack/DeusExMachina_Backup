@@ -60,7 +60,7 @@ func _check_outcome(where: String, o: MissionOutcome) -> void:
 			for en in o.battle.formation.enemies:
 				if en != null: any = true
 			if not any: _f(where + ": в построении нет врагов")
-		if o.battle.location_id != "" and not Locations.NAMES.has(o.battle.location_id): _f(where + ": неизвестная локация боя " + o.battle.location_id)
+		if o.battle.location_id != "" and not Locations.exists(StringName(o.battle.location_id)): _f(where + ": неизвестная локация боя " + o.battle.location_id)
 	if o.end_mission_as_failure and (o.battle != null or o.next_scene != null): _f(where + ": провал миссии вместе с переходом")
 
 func _walk(dir: String, out: Array[String]) -> void:

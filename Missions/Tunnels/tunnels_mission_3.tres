@@ -8,11 +8,12 @@
 [ext_resource type="Resource" path="res://Scenes/TunnelsScenes/tunnels_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/TunnelsScenes/combat_drills.tres" id="scene_6"]
 [ext_resource type="Resource" path="res://Scenes/TunnelsScenes/dwarf_king_throne.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Locations/tunnels.tres" id="loc_tunnels"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.tunnels_mission_3"
 mission_name = "Тоннели: третья миссия"
 scenes = [ExtResource("scene_1"), ExtResource("scene_2"), ExtResource("scene_3"), ExtResource("scene_4"), ExtResource("scene_5"), ExtResource("scene_6"), ExtResource("scene_7")]
-location = 2
+location = ExtResource("loc_tunnels")
 required_god = 14

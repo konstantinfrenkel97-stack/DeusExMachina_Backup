@@ -8,12 +8,13 @@
 [ext_resource type="Resource" path="res://Scenes/HellScenes/hell_patrol_1.tres" id="5_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="6_rest"]
 [ext_resource type="Resource" uid="uid://cnf67v27hkbnt" path="res://Scenes/HellScenes/soul_escape.tres" id="4_soul_escape"]
+[ext_resource type="Resource" path="res://Locations/hell.tres" id="loc_hell"]
 
 [resource]
 script = ExtResource("2_r7573")
 id = &"mission.welcome_to_hell"
 mission_name = "Добро пожаловать в Ад"
 scenes = Array[ExtResource("1_m52cx")]([ExtResource("3_welcome"), ExtResource("4_chest"), ExtResource("5_patrol"), ExtResource("6_rest"), ExtResource("4_soul_escape")])
-location = 1
+location = ExtResource("loc_hell")
 required_god = 3
 metadata/_custom_type_script = "uid://cgfjcbn8gssac"

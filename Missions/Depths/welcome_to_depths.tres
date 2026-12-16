@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://Scenes/DepthsScenes/depths_patrol_1.tres" id="scene_patrol"]
 [ext_resource type="Resource" path="res://Scenes/rest.tres" id="scene_rest"]
 [ext_resource type="Resource" path="res://Scenes/DepthsScenes/pearl_magic.tres" id="scene_pearl"]
+[ext_resource type="Resource" path="res://Locations/depths.tres" id="loc_depths"]
 
 [resource]
 script = ExtResource("mission_script")
 id = &"mission.welcome_to_depths"
 mission_name = "Добро пожаловать на Глубину"
 scenes = [ExtResource("scene_welcome"), ExtResource("scene_chest"), ExtResource("scene_patrol"), ExtResource("scene_rest"), ExtResource("scene_pearl")]
-location = 9
+location = ExtResource("loc_depths")
 required_god = 9

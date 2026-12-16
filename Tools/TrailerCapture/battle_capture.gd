@@ -18,9 +18,7 @@ func _ready() -> void:
 		"res://Enemies/Dungeon/Helheim/Banshee/banshee.tres",
 		"res://Enemies/Civilization/Desert/Golden_Scarab/Golden_Scarab.tres",
 	]
-	CombatManager.selected_background = "res://Background/Arena.png"
-	CombatManager.selected_location_id = "arena"
-	CombatManager.selected_location_name = "Арена"
+	CombatManager.select_location(Locations.ARENA)
 	GameSettings.battle_speed = 1.0
 
 	battle = preload("res://Battle/battle_scene.tscn").instantiate()

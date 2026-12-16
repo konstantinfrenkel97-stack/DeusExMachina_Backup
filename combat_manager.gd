@@ -72,17 +72,20 @@ func reset_mission():
 	mission_target_buffs = []
 	is_mission_battle = false
 
-# Выбранный бэкграунд (путь к текстуре, "" = нет)
-var selected_background: String = ""
+## Локация боя (фон, туманный фон Хельхейма, название — в самом ресурсе). Одна ссылка
+## вместо пяти копий полей записи локации.
+var selected_location: LocationResource = null
+## id выбранной локации ("" — не выбрана); только чтение — выбирается select_location().
+var selected_location_id: String:
+	get: return String(selected_location.id) if selected_location != null else ""
 
-# Информация о локации для отображения в бою
-var selected_location_name: String = ""
-var selected_location_description: String = ""
-var selected_location_id: String = ""
-var selected_location_category: String = ""
-
-# Хельхейм: путь к туманному фоновому изображению (сменяется на 1 раунд)
-var selected_fog_background: String = ""
+## Выбрать локацию боя по id. false — нет такой локации.
+func select_location(location_id: String) -> bool:
+	var loc := Locations.find(StringName(location_id.strip_edges()))
+	if loc == null:
+		return false
+	selected_location = loc
+	return true
 
 func clear_selection():
 	battle.clear()
@@ -90,17 +93,12 @@ func clear_selection():
 	mission_fantasy_regen_per_turn = 0
 	mission_team_buffs = []
 	mission_target_buffs = []
-	selected_background = ""
-	selected_location_name = ""
-	selected_location_description = ""
-	selected_location_id = ""
-	selected_location_category = ""
-	selected_fog_background = ""
+	selected_location = null
 	is_mission_battle = false
 	
 ## Возвращает глобальный множитель урона от способностей (не периодического).
 func get_damage_multiplier() -> float:
-	if selected_location_id == "arena":
+	if selected_location_id == Locations.ARENA:
 		return 1.2
 	return 1.0
 
@@ -110,23 +108,23 @@ func is_armor_ignored() -> bool:
 
 ## Возвращает множитель критического урона (по умолчанию x2).
 func get_crit_multiplier() -> float:
-	if selected_location_id == "jungle":
+	if selected_location_id == Locations.JUNGLE:
 		return 3.0
 	return 2.0
 
 ## Возвращает множитель стоимости заклинаний по очкам фантазии.
 func get_spell_cost_multiplier() -> float:
-	if selected_location_id == "castle":
+	if selected_location_id == Locations.CASTLE:
 		return 1.5
 	return 1.0
 
 ## Возвращает true если можно применить 2 заклинания за раунд (Замок).
 func can_cast_two_spells() -> bool:
-	return selected_location_id == "castle"
+	return selected_location_id == Locations.CASTLE
 
 ## Возвращает true если данная локация — Корабли (уникальное заклинание «Ром»).
 func is_ships_location() -> bool:
-	return selected_location_id == "ships"
+	return selected_location_id == Locations.SHIPS
 
 ## Переключение полноэкранного режима: F11 или Alt+Enter.
 ## Работает во всех сценах, так как CombatManager — автозагрузчик.

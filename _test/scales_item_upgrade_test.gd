@@ -49,7 +49,7 @@ func _run():
 	var cs = get_tree().current_scene
 	var TH: String = CampaignScreen.THOUGHTS_PATH
 	CampaignState.currencies.add_currency_amount(TH, 5000)
-	var ESS := str(CampaignScreen.CREATION_ESSENCES["strength"])
+	var ESS := "res://Essence/essence_strength.tres"
 	CampaignState.currencies.add_currency_amount(ESS, 2)
 	var t0: int = CampaignState.currencies.get_currency_amount(TH)
 	var e0: int = CampaignState.currencies.get_currency_amount(ESS)
@@ -78,7 +78,7 @@ func _run():
 	_shot("2_rare")
 
 	# ── 2. Редкое → Эпическое (с эссенцией) ──
-	var ess_btn := _button_with_text(ov, CampaignScreen.essence_display_name("strength"))
+	var ess_btn := _button_with_text(ov, (load("res://Essence/essence_strength.tres") as EssenceResource).get_short_name())
 	if ess_btn == null: _f("нет выбора эссенции для эпического улучшения")
 	else: ess_btn.pressed.emit(); await _frames()
 	up = _button_with_text(ov, "Улучшить")

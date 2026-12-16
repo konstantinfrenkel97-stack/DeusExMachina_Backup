@@ -11,41 +11,6 @@ var _c  # CampaignState
 func _init(campaign) -> void:
 	_c = campaign
 
-## location_id (как в CombatManager.selected_location_id / battle_setup.gd::LOCATIONS)
-## → папка с врагами этой локации. Нужна, чтобы найти немезидов данной локации
-## (CharacterResource.is_nemesis) без обращения к battle_setup.gd (сценовый скрипт).
-const LOCATION_ENEMY_DIRS := {
-	"helheim": "res://Enemies/Dungeon/Helheim/",
-	"hell": "res://Enemies/Dungeon/Hell/",
-	"tunnels": "res://Enemies/Dungeon/Tunnels/",
-	"clouds": "res://Enemies/Sky/Clouds/",
-	"stars": "res://Enemies/Sky/Stars/",
-	"mountains": "res://Enemies/Sky/Mountains/",
-	"arena": "res://Enemies/Civilization/Arena/",
-	"castle": "res://Enemies/Civilization/Castle/",
-	"desert": "res://Enemies/Civilization/Desert/",
-	"depths": "res://Enemies/Sea/Depths/",
-	"island": "res://Enemies/Sea/Islands/",
-	"ships": "res://Enemies/Sea/Ships/",
-	"jungle": "res://Enemies/Forest/Jungle/",
-	"garden": "res://Enemies/Forest/Garden/",
-	"swamp": "res://Enemies/Forest/Marsh/",
-}
-
-## location_id → отдельная папка с немезидами этой локации (заведена отдельно от
-## LOCATION_ENEMY_DIRS/Enemies — так их проще держать обособленно от обычных врагов;
-## названия и написание локаций здесь могут отличаться от Enemies, папки уже расставлены
-## художником). Локация без записи здесь просто не сканируется — не ошибка.
-const LOCATION_NEMESIS_DIRS := {
-	"helheim": "res://Nemesis/Dungeon/Helheim/",
-	"castle": "res://Nemesis/Civilization/Castle/",
-	"desert": "res://Nemesis/Civilization/Desert/",
-	"ships": "res://Nemesis/Sea/Ships/",
-	"depths": "res://Nemesis/Sea/Depths/",
-	"island": "res://Nemesis/Sea/Islands/",
-	"mountains": "res://Nemesis/Sky/Mountains/",
-}
-
 func is_nemesis_defeated(path: String) -> bool:
 	return _c.defeated_nemeses.has(path.strip_edges())
 
@@ -59,12 +24,13 @@ func mark_nemesis_defeated(path: String) -> void:
 func get_location_nemesis_paths(location_id: String) -> Array[String]:
 	var out: Array[String] = []
 	var found: Array = []
-	var enemy_dir: String = str(LOCATION_ENEMY_DIRS.get(location_id, ""))
-	if enemy_dir != "":
-		_collect_nemesis_entries(enemy_dir, found)
-	var nemesis_dir: String = str(LOCATION_NEMESIS_DIRS.get(location_id, ""))
-	if nemesis_dir != "":
-		_collect_nemesis_entries(nemesis_dir, found)
+	var loc := Locations.find(StringName(location_id))
+	if loc == null:
+		return out
+	if loc.enemy_dir != "":
+		_collect_nemesis_entries(loc.enemy_dir, found)
+	if loc.nemesis_dir != "":
+		_collect_nemesis_entries(loc.nemesis_dir, found)
 	found.sort_custom(func(a, b): return int(a["order"]) < int(b["order"]))
 	for entry in found:
 		out.append(str(entry["path"]))

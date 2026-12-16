@@ -69,7 +69,7 @@ func _rare(location: String, enemy_path: String, want_ability: String, effects: 
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.first_battle_completed = true
 	CombatManager.reset_mission()
-	load("res://battle_setup.gd").apply_location_to_combat_manager(location)
+	CombatManager.select_location(location)
 	var heroes: Array[String] = ["res://Gods/Thor/thor.tres", "res://Gods/Odin/Odin.tres", "", ""]
 	for h in heroes:
 		if h != "": CampaignState.add_god(h)
