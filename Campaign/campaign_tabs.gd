@@ -92,7 +92,7 @@ func _make_god_card(path: String) -> Control:
 	vb.theme_type_variation = &"VBox6"
 	panel.add_child(vb)
 
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	var display_name := Tr.t("Без имени")
 	if res != null and res.unit_name != "":
 		display_name = res.unit_name

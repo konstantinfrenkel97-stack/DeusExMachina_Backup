@@ -34,6 +34,7 @@ func _show_menu_popup() -> void:
 	if _screen._menu_popup != null and is_instance_valid(_screen._menu_popup):
 		_screen._menu_popup.queue_free()
 	_screen._menu_popup = PopupPanel.new()
+	_screen._menu_popup.visibility_changed.connect(_screen.request_hover_refresh)
 	var vb := VBoxContainer.new()
 	vb.theme_type_variation = &"VBox6"
 	for entry in [

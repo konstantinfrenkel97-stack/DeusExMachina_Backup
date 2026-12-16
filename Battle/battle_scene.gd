@@ -174,11 +174,28 @@ func _init() -> void:
 	_presenter = BattlePresenter.new(self)
 	_presenter.connect_to(events)
 
-## Состояние бойцов изменилось (HP, позиции, эффекты): пересчитать пассивные ауры —
-## это логика боя, она идёт и без экрана (бот баланса), — и сообщить презентеру.
+## Состояние бойцов изменилось (HP, позиции, состав команд, эффекты). Две разные вещи:
+## 1) логика — ауры, зависящие от состава команд (Кракен), пересчитываются сразу: от них
+##    зависят статы в этом же действии; бонус Тора считается в самих get_damage()/get_armor();
+## 2) показ — перерисовка спрайтов и HUD копится и выполняется один раз в конце кадра,
+##    сколько бы раз за кадр её ни запросили (способность по нескольким целям и т.п.).
 func notify_units_changed() -> void:
-	_passives.refresh_passive_auras_for_all_units()
-	events.visuals_changed.emit()
+	_passives.refresh_team_auras()
+	request_visual_refresh()
+
+var _visuals_dirty := false
+
+## Запросить перерисовку бойцов; выполняется один раз в конце кадра.
+func request_visual_refresh() -> void:
+	if _visuals_dirty:
+		return
+	_visuals_dirty = true
+	_flush_visuals.call_deferred()
+
+func _flush_visuals() -> void:
+	_visuals_dirty = false
+	if is_inside_tree():
+		events.visuals_changed.emit()
 
 func _ready():
 	randomize()

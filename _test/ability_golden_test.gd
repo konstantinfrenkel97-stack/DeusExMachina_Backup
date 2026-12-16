@@ -251,6 +251,7 @@ func _state(scn) -> String:
 				if IGNORED_FIELDS.has(p.name): continue
 				var v = u.get(p.name)
 				if p.name == "active_effects": v = _canon_sources(v)
+				elif p.name == "_turn_start_effects": v = v.filter(func(e): return not e.display_only)
 				d[p.name] = _plain(v, 0)
 			parts.append(JSON.stringify(d, "", true))
 	return "|".join(parts)
@@ -267,6 +268,9 @@ func _canon_sources(effects) -> Array:
 	var out: Array = []
 	var seen := {}
 	for e in effects:
+		# Записи «только для показа» (прежние ауры Тора) — не состояние боя: эталон их не учитывает.
+		if e is BattleEffect and e.display_only:
+			continue
 		if e is BattleEffect:
 			e = e.to_dict()
 		if e is Dictionary:
@@ -285,7 +289,7 @@ func _canon_sources(effects) -> Array:
 func _plain(v, depth: int):
 	if depth > 4: return "…"
 	if v is Combatant: return "<%s>" % v.unit_name
-	if v is BattleEffect: return _plain(v.to_dict(), depth)
+	if v is BattleEffect: return "<display>" if v.display_only else _plain(v.to_dict(), depth)
 	if v is Resource: return "<res %s>" % (v.resource_path if v.resource_path != "" else v.get_class())
 	if v is Object: return "<obj %s>" % v.get_class()
 	if v is Array:

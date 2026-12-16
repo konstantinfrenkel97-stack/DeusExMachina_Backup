@@ -135,7 +135,11 @@ var _campaign_hover_section: String = ""
 ## как остальные полноэкранные оверлеи — см. _campaign_room_input_is_blocked()).
 var _tutorial_room_highlight: TextureRect
 var _tutorial_room_highlight_tween: Tween
-var _active_tutorial_hints: int = 0
+var _active_tutorial_hints: int = 0:
+	set(v):
+		_active_tutorial_hints = v
+		if is_inside_tree():
+			request_hover_refresh()
 
 # Кнопка вызова меню (верхний левый угол).
 var _menu_button: Button
@@ -343,6 +347,7 @@ func _ready() -> void:
 		MusicManager.play_campaign()
 	_rebuilding_for_language = false
 	Localization.language_changed.connect(_on_language_changed)
+	_connect_hover_refresh()
 	help = CampaignHelp.new(self)
 	_build_ui()
 	_menu._build_menu()
@@ -436,12 +441,28 @@ func _notification(what: int) -> void:
 		_map._layout_campaign_map.call_deferred()
 
 
-## Наведение на комнаты пересчитывается, только когда что-то поменялось: курсор сдвинулся,
-## под ним сменился элемент интерфейса или открылся/закрылся оверлей (тогда подсветка
-## гаснет и без движения мыши). В покое кадр стоит несколько сравнений.
+## Наведение на комнаты пересчитывается только по событиям — в покое экран ничего не
+## делает: движение мыши (_input), смена размера окна, начало/конец диалога, появление и
+## исчезновение оверлеев и подсказок (дочерние узлы экрана), показ/скрытие меню.
 var _hover_key: Array = []
+var _hover_refresh_queued := false
 
-func _process(_delta: float) -> void:
+## Пересчитать наведение в конце кадра (после того как оверлеи успели открыться/закрыться).
+func request_hover_refresh() -> void:
+	if _hover_refresh_queued:
+		return
+	_hover_refresh_queued = true
+	_refresh_hover_after_frame()
+
+func _refresh_hover_after_frame() -> void:
+	# Ждём кадр: закрытый оверлей удаляется (queue_free) в конце кадра — до этого он ещё
+	# «открыт» для _campaign_room_input_is_blocked().
+	await get_tree().process_frame
+	_hover_refresh_queued = false
+	if is_inside_tree():
+		_refresh_hover()
+
+func _refresh_hover() -> void:
 	var viewport := get_viewport()
 	var hovered := viewport.gui_get_hovered_control()
 	var key: Array = [viewport.get_mouse_position(), viewport.get_visible_rect().size,
@@ -450,6 +471,18 @@ func _process(_delta: float) -> void:
 		return
 	_hover_key = key
 	_map._update_campaign_hover(key[0])
+
+func _connect_hover_refresh() -> void:
+	get_viewport().size_changed.connect(request_hover_refresh)
+	# Методы, а не лямбды: при уходе с экрана соединения с автозагрузками снимаются сами.
+	DialogueManager.dialogue_started.connect(_on_hover_context_changed)
+	DialogueManager.dialogue_finished.connect(_on_hover_context_changed)
+	child_entered_tree.connect(_on_hover_context_changed)
+	child_exiting_tree.connect(_on_hover_context_changed)
+	request_hover_refresh()
+
+func _on_hover_context_changed(_arg = null) -> void:
+	request_hover_refresh()
 
 
 ## Кнопка-раздел кампании (Ворота, Колодец памяти, и т.д.).
@@ -528,6 +561,8 @@ func _try_close_top_overlay() -> bool:
 ## дочерние элементы поглощают событие, поэтому gui_input панели его не получает.
 ## _input срабатывает до обработки GUI и ловит клик над любым элементом оверлея.
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		_refresh_hover()
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F9 and event.ctrl_pressed and event.shift_pressed:
 			_story._debug_skip_first_battle()

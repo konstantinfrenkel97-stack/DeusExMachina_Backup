@@ -832,10 +832,8 @@ func propagate_valkyrie_buff(source: Combatant, source_type: String, target_type
 ## строка сразу уходит в _log_combat.
 ## _check_pegasus_ally_buff перенесена в battle_effects.gd (см. effects._check_pegasus_ally_buff()).
 
-func refresh_passive_auras_for_all_units() -> void:
-	for unit in _state.heroes_team + _state.enemies_team:
-		if unit != null:
-			unit.refresh_passive_auras()
+## Ауры, зависящие от состава команд (Кракен: +броня/уклонение за живого союзника).
+func refresh_team_auras() -> void:
 	_sync_kraken_passive()
 
 func _orochi_alive_on_field() -> bool:

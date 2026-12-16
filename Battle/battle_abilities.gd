@@ -135,9 +135,6 @@ func _redirect_to_random_ally(defender: Combatant, log_format: String, log_lines
 	return defender
 
 func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResource):
-	attacker.refresh_passive_auras()
-	if defender != null:
-		defender.refresh_passive_auras()
 	_events.ability_banner.emit(ability)
 	maybe_play_ability_voice_line(attacker, ability)
 	var log_lines: Array[String] = []

@@ -575,7 +575,7 @@ func _make_effect_icon(texture: Texture2D, tooltip_bbcode: String) -> Button:
 
 func _build_effect_icon_entries() -> Array[Dictionary]:
 	var grouped := {}
-	for effect in data.active_effects:
+	for effect in data.active_effects + data.display_effects():
 		var category := _get_effect_icon_category(effect)
 		if category == "":
 			continue

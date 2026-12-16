@@ -319,7 +319,6 @@ func apply_stat_change(stat: String, amount: int):
 	match stat:
 		"hp":
 			current_hp = clampi(current_hp + value, 0, max_hp)
-			refresh_passive_auras()
 			if value < 0:
 				damage_taken.emit(-value)
 			elif value > 0:
@@ -328,7 +327,6 @@ func apply_stat_change(stat: String, amount: int):
 			max_hp = maxi(1, max_hp + value)
 			if current_hp > max_hp:
 				current_hp = max_hp
-			refresh_passive_auras()
 		"accuracy": accuracy_modifier += value
 		"damage": damage_modifier_flat += value
 		"damage_percent": damage_modifier_percent += value
@@ -388,7 +386,6 @@ func get_front_position() -> int:
 func take_damage(amount: int):
 	var _was_alive := current_hp > 0
 	current_hp = clampi(current_hp - amount, 0, max_hp)
-	refresh_passive_auras()
 	if amount > 0:
 		damage_taken.emit(amount)
 	if _was_alive and current_hp <= 0:
@@ -403,7 +400,6 @@ func take_damage(amount: int):
 		if has_item_effect("phoenix_feather") and not phoenix_feather_shield_used:
 			phoenix_feather_shield_used = true
 			current_hp = max_hp
-			refresh_passive_auras()
 			phoenix_feather_shield_triggered.emit()
 			return
 		# Кощей: заряды жизни — при смерти восстановить 50% HP вместо гибели, пока есть заряды.
@@ -596,21 +592,16 @@ func get_thor_berserk_bonus() -> int:
 	var missing_hp := maxi(0, max_hp - current_hp)
 	return int(floor((float(missing_hp) / float(maxi(1, max_hp))) * 10.0) * 5.0)
 
-## Синхронизирует ТОЛЬКО отображаемые записи пассивки в active_effects (иконки/подсказки) с
-## текущим бонусом. На сами статы это не влияет — они считаются в get_damage()/get_armor().
-func refresh_passive_auras() -> void:
-	_sync_thor_berserk_display()
-
-func _sync_thor_berserk_display() -> void:
-	for i in range(active_effects.size() - 1, -1, -1):
-		var effect_id = active_effects[i].effect_id
-		if effect_id == "thor_berserk_aura_damage" or effect_id == "thor_berserk_aura_armor":
-			active_effects.remove_at(i)
+## Записи для показа (иконки, подсказки), которых нет среди эффектов боя: бонус пассивки
+## Тора считается прямо в get_damage()/get_armor(), а здесь только описывается игроку.
+## Создаются заново при каждом вызове и в active_effects не попадают — логика их не видит.
+func display_effects() -> Array[BattleEffect]:
+	var out: Array[BattleEffect] = []
 	var bonus := get_thor_berserk_bonus()
-	if bonus <= 0:
-		return
-	active_effects.append(BattleEffect.make("damage", bonus, -1, "thor_berserk_aura_damage", &"passive.thor").not_dispellable().for_display())
-	active_effects.append(BattleEffect.make("armor", bonus, -1, "thor_berserk_aura_armor", &"passive.thor").not_dispellable().for_display())
+	if bonus > 0:
+		out.append(BattleEffect.make("damage", bonus, -1, "thor_berserk_aura_damage", &"passive.thor").not_dispellable().for_display())
+		out.append(BattleEffect.make("armor", bonus, -1, "thor_berserk_aura_armor", &"passive.thor").not_dispellable().for_display())
+	return out
 
 func enter_stance(stance: AbilityResource):
 	active_stance = stance

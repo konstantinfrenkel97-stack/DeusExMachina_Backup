@@ -19,14 +19,27 @@ const ULTIMATE_UPGRADE_LEVEL := 6
 ## Состояния богов кампании: путь к CharacterResource → GodState (см. Scripts/god_state.gd).
 var _god_states: Dictionary = {}
 
+## Пустое состояние (бог без записи) — общее, только для чтения через peek().
+var _empty_state := GodState.new()
+## Кэш «вида» бога для чтения: копия ресурса с применённым GodState (см. character_view()).
+var _views: Dictionary = {}
+## Кэш пути к диалогу бога: он у бога не меняется.
+var _dialogue_paths: Dictionary = {}
+
 func clear_god_states() -> void:
 	_god_states.clear()
+	_views.clear()
 	_c.god_state_changed.emit("")
 
 ## Копия состояния бога (изменения копии ничего не меняют — для записи update_god_state).
 func god_state(path: String) -> GodState:
+	return peek(path).copy()
+
+## Состояние бога ТОЛЬКО для чтения — сам объект, без копии. Менять — только через
+## update_god_state() (иначе изменение не нормализуется и не сообщится экранам).
+func peek(path: String) -> GodState:
 	var stored: GodState = _god_states.get(path.strip_edges())
-	return stored.copy() if stored != null else GodState.new()
+	return stored if stored != null else _empty_state
 
 ## Изменить состояние бога: change получает копию GodState и меняет нужные поля;
 ## результат приводится к границам (GodState.normalize) и сохраняется.
@@ -38,20 +51,21 @@ func update_god_state(path: String, change: Callable) -> GodState:
 	change.call(state)
 	state.normalize()
 	_god_states[path] = state
+	_views.erase(path)
 	_c.god_state_changed.emit(path)
 	return state.copy()
 
 func is_god_dead(path: String) -> bool:
-	return god_state(path).is_dead
+	return peek(path).is_dead
 
 func get_god_forgetting_level(path: String) -> float:
-	return god_state(path).forgetting_level
+	return peek(path).forgetting_level
 
 func get_god_level(path: String) -> int:
-	return god_state(path).level
+	return peek(path).level
 
 func get_god_max_hp(path: String) -> int:
-	var resource := load_character_resource(path)
+	var resource := character_view(path)
 	if resource == null:
 		return 1
 	var max_value := maxi(1, resource.max_hp + int(resource.get_total_level_bonus().get("max_hp", 0)))
@@ -67,7 +81,7 @@ func get_god_max_hp(path: String) -> int:
 
 func get_god_current_hp(path: String) -> int:
 	var max_value := get_god_max_hp(path)
-	var stored_hp := god_state(path).current_hp
+	var stored_hp := peek(path).current_hp
 	if stored_hp < 0:
 		return max_value
 	return clampi(stored_hp, 0, max_value)
@@ -92,16 +106,16 @@ func get_god_upgrade_slots(path: String) -> int:
 	return get_god_level(path)
 
 func get_god_upgraded_abilities(path: String) -> Array[String]:
-	return god_state(path).upgraded_abilities
+	return peek(path).upgraded_abilities.duplicate()
 
 func set_god_creation_essences(path: String, essence_paths: Array) -> void:
 	update_god_state(path, func(s: GodState): s.creation_essence_paths = GodState._unique_strings(essence_paths))
 
 func get_god_equipment_paths(path: String) -> Array[String]:
-	return god_state(path).equipment_paths
+	return peek(path).equipment_paths.duplicate()
 
 func get_god_equipment_path(path: String, slot_type: int) -> String:
-	return god_state(path).equipment_path(slot_type)
+	return peek(path).equipment_path(slot_type)
 
 func set_god_equipment_path(path: String, slot_type: int, item_path: String) -> void:
 	path = path.strip_edges()
@@ -191,6 +205,18 @@ func apply_god_state(resource: CharacterResource, path_override: String = "") ->
 
 const SOURCE_PATH_META := &"source_path"
 
+## Бог для ЧТЕНИЯ (экраны, расчёт макс. HP, проверка предметов): копия ресурса с
+## применённым GodState, одна на бога, пока его состояние не изменится. Не менять! Для боя
+## и любых изменений — load_character_resource(), он отдаёт свою копию.
+func character_view(path: String) -> CharacterResource:
+	path = path.strip_edges()
+	if _views.has(path):
+		return _views[path]
+	var view := load_character_resource(path)
+	if view != null:
+		_views[path] = view
+	return view
+
 func load_character_resource(path: String) -> CharacterResource:
 	var loaded := load(path) as CharacterResource
 	if loaded == null:
@@ -205,7 +231,7 @@ func load_character_resource(path: String) -> CharacterResource:
 ## Combatant.has_item_effect() — то же самое, но вне боя, по пути к CharacterResource,
 ## для немедленных эффектов сцен миссии типа "Подлатать раны").
 func god_has_item_effect(path: String, code: String) -> bool:
-	var res := load_character_resource(path)
+	var res := character_view(path)
 	if res == null:
 		return false
 	for item in [res.equipped_weapon, res.equipped_armor, res.equipped_trinket]:
@@ -220,7 +246,12 @@ const GOD_DIALOGUE_DIR := "res://Dialogues/Gods_dialogue"
 func dialogue_path_for_god(god_path: String) -> String:
 	if god_path.strip_edges() == "":
 		return ""
-	var god_res := load_character_resource(god_path)
+	if not _dialogue_paths.has(god_path):
+		_dialogue_paths[god_path] = _find_dialogue_path(god_path)
+	return _dialogue_paths[god_path]
+
+func _find_dialogue_path(god_path: String) -> String:
+	var god_res := load(god_path) as CharacterResource
 	if god_res != null:
 		var explicit_path: String = god_res.campaign_dialogue_path.strip_edges()
 		if explicit_path != "" and ResourceLoader.exists(explicit_path):
@@ -291,7 +322,7 @@ func collect_god_states(paths: Array[String]) -> Dictionary:
 	for path in paths:
 		if path.strip_edges() == "":
 			continue
-		result[path] = god_state(path).to_dict()
+		result[path] = peek(path).to_dict()
 	return result
 
 ## Раздел "gods" файла сохранения: состояния богов из ростера.

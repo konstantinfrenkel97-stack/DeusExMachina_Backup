@@ -123,7 +123,7 @@ func _build_mission_heroes_row() -> void:
 		var clean_path: String = str(hero_path).strip_edges()
 		if clean_path == "":
 			continue
-		var res := CampaignState.gods.load_character_resource(clean_path)
+		var res := CampaignState.gods.character_view(clean_path)
 		if res == null:
 			continue
 		var hero_box := VBoxContainer.new()
@@ -220,7 +220,7 @@ func _refresh_mission_hero_majesty_bars() -> void:
 		bar.value = MissionState.get_hero_majesty(hero_path)
 
 func _load_face_texture(path: String) -> Texture2D:
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	if res != null and res.face_sprite.strip_edges() != "" and ResourceLoader.exists(res.face_sprite):
 		return load(res.face_sprite) as Texture2D
 	if res != null and res.sprite_path.strip_edges() != "" and ResourceLoader.exists(res.sprite_path):

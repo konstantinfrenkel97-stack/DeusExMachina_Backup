@@ -87,7 +87,7 @@ func set_god(path: String) -> void:
 		_dialogue_button.visible = false
 		_hp_bar.visible = false
 		return
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	if res == null:
 		_portrait.texture = null
 		_dialogue_button.visible = false

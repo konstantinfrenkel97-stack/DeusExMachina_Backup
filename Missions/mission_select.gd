@@ -542,7 +542,7 @@ func _make_god_card(path: String) -> Button:
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(face)
 
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	if res != null and not res.priority_positions.is_empty():
 		var chips := HBoxContainer.new()
 		chips.name = "Positions"
@@ -704,7 +704,7 @@ func _refresh_inspector() -> void:
 	for child in _inspector.get_children():
 		_inspector.remove_child(child)
 		child.queue_free()
-	var res := CampaignState.gods.load_character_resource(path) if path != "" else null
+	var res := CampaignState.gods.character_view(path) if path != "" else null
 	if res == null:
 		return
 	var vb := VBoxContainer.new()
@@ -1164,7 +1164,7 @@ func _update_god_card(button: Button, path: String) -> void:
 	(button.get_node("Name") as Label).add_theme_color_override("font_color", MUTED_COLOR if in_squad else Color(1.0, 0.9, 0.62))
 	(button.get_node("InSquad") as Label).visible = in_squad
 	_set_hp_bar(button.get_node("HpBar") as ProgressBar, path)
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	var fg := res.forgetting_level if res != null else 0.0
 	_set_forgetting_bar(button.get_node("Forgetting"), fg)
 	var tag := button.get_node("Tag") as Label
@@ -1205,13 +1205,13 @@ func _get_available_god_paths() -> Array[String]:
 	return result
 
 func _get_god_name(path: String) -> String:
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	if res != null and res.unit_name.strip_edges() != "":
 		return res.unit_name
 	return path.get_file().get_basename()
 
 func _load_face_texture(path: String) -> Texture2D:
-	var res := CampaignState.gods.load_character_resource(path)
+	var res := CampaignState.gods.character_view(path)
 	if res != null and res.face_sprite.strip_edges() != "" and ResourceLoader.exists(res.face_sprite):
 		return load(res.face_sprite) as Texture2D
 	if res != null and res.sprite_path.strip_edges() != "" and ResourceLoader.exists(res.sprite_path):
