@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Poseidon/09_not_a_ripple.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Poseidon/10_dont_move.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_wave.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_calm_1"]
 script = ExtResource("2_vl")
@@ -31,3 +32,5 @@ is_stance = true
 stance_effect_type = "poseidon_calm"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_calm_1"), SubResource("voice_calm_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

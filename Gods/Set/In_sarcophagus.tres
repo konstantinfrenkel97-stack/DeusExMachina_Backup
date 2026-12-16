@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/07_do_come_in.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/08_feel_at_home.mp3" id="4_a2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/09_nothing_to_worry_about.mp3" id="5_a3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_shield.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_sarc_1"]
 script = ExtResource("2_vl")
@@ -37,3 +38,5 @@ usable_from_positions = Array[bool]([false, true, true, false])
 ability_marker = "set_sarcophagus"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_sarc_1"), SubResource("voice_sarc_2"), SubResource("voice_sarc_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

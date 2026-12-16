@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/03_raise_your_glass.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/04_a_toast_to_your_death.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/dark_skull.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Ability_pics/scream_sound.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_drink_with_death_1"]
 script = ExtResource("2_vl")
@@ -28,3 +30,5 @@ usable_from_positions = Array[bool]([false, true, true, true])
 ability_marker = "samdi_drink_with_death"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_drink_with_death_1"), SubResource("voice_drink_with_death_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

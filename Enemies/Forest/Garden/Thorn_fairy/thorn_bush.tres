@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_ab"]
 [ext_resource type="Texture2D" uid="uid://di0nhh060cclp" path="res://Enemies/Forest/Garden/Thorn_fairy/Thorn_bush_icon.png" id="1_csg8o"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_bind.png" id="anim_fx"]
 
 [resource]
 script = ExtResource("1_ab")
@@ -18,3 +19,5 @@ mark_duration = 3
 mark_damage_percent = 0.0
 mark_icon = ExtResource("1_csg8o")
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

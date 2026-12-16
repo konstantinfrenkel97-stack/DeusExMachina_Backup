@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AbilityResource" format=3 uid="uid://cqbllml8sgdv"]
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_ab"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
 
 [resource]
 script = ExtResource("1_ab")
@@ -14,3 +15,5 @@ majesty_cost = 100
 target_type = "Ally"
 ability_marker = "duna_life_celebration"
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

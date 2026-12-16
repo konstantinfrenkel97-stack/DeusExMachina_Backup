@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/08_dont_fail_me.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/09_everyone_got_a_weakness.mp3" id="4_v2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/10_arrogant.mp3" id="5_v3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/Arrow.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/spear_air_whoosh.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_mistletoe_arrow_1"]
 script = ExtResource("2_vl")
@@ -41,3 +43,6 @@ effect_durations = Dictionary[String, int]({
 usable_from_positions = Array[bool]([true, true, true, false])
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_mistletoe_arrow_1"), SubResource("voice_mistletoe_arrow_2"), SubResource("voice_mistletoe_arrow_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true
+attack_sfx = ExtResource("anim_sfx")

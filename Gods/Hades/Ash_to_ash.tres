@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_aa"]
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Hades/06_ash_to_ash.mp3" id="3_v1"]
+[ext_resource type="Texture2D" path="res://Ability_pics/dark_skull.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Ability_pics/scream_sound.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_ash_to_ash_1"]
 script = ExtResource("2_vl")
@@ -23,3 +25,5 @@ targetable_positions = Array[bool]([true, true, true, false])
 ability_marker = "hades_ash_to_ash"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_ash_to_ash_1")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

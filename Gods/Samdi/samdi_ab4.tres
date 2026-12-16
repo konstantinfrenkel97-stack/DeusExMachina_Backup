@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/05_louder.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/06_we_havent_even_started.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_charm.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_party_1"]
 script = ExtResource("2_vl")
@@ -29,3 +30,5 @@ target_type = "All_Allies"
 ability_marker = "samdi_party"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_party_1"), SubResource("voice_party_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Thor/07_pick_on_someone_your_own_size.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Thor/08_stand_behind_me.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_shield.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_fight_me_1"]
 script = ExtResource("2_vl")
@@ -38,3 +39,5 @@ effect_durations = Dictionary[String, int]({
 usable_from_positions = Array[bool]([true, true, true, false])
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_fight_me_1"), SubResource("voice_fight_me_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

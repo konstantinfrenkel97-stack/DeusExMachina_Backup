@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/07_one_two_three.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/08_danse_macabre.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_charm.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_dance_puppet_1"]
 script = ExtResource("2_vl")
@@ -36,3 +37,4 @@ effect_durations = Dictionary[String, int]({
 usable_from_positions = Array[bool]([false, false, true, true])
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_dance_puppet_1"), SubResource("voice_dance_puppet_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")

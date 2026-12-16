@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Osiris/05_kill_that_for_me.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Osiris/06_i_command_you.mp3" id="4_v2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Osiris/07_to_the_front_line.mp3" id="5_v3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_buff_up.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_royal_order_1"]
 script = ExtResource("2_vl")
@@ -45,3 +46,5 @@ effect_durations = Dictionary[String, int]({
 })
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_royal_order_1"), SubResource("voice_royal_order_2"), SubResource("voice_royal_order_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

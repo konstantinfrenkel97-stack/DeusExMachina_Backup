@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="AbilityResource" format=3]
 
 [ext_resource type="Script" path="res://ability_resource.gd" id="1_ab"]
+[ext_resource type="Texture2D" path="res://Ability_pics/dark_skull.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Ability_pics/scream_sound.wav" id="anim_sfx"]
 
 [resource]
 script = ExtResource("1_ab")
@@ -14,3 +16,5 @@ ability_marker = "mummy_death_aura"
 usable_from_positions = Array[bool]([false, false, true, true])
 targetable_positions = Array[bool]([true, true, true, true])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

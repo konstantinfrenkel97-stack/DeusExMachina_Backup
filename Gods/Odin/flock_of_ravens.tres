@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Odin/07_hugin_and_munin.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Odin/08_fly_forth.mp3" id="4_v2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Odin/09_bring_me_their_eyes.mp3" id="5_v3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/Claws.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/hammer_hit_flesh.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_flock_of_ravens_1"]
 script = ExtResource("2_vl")
@@ -42,3 +44,5 @@ mark_damage_percent = 30.0
 mark_icon = ExtResource("1_iiork")
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_flock_of_ravens_1"), SubResource("voice_flock_of_ravens_2"), SubResource("voice_flock_of_ravens_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

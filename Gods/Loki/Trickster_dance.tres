@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/11_laugh.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/12_reason_is_a_cage.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_buff_up.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_trickster_dance_1"]
 script = ExtResource("2_vl")
@@ -30,3 +31,5 @@ usable_from_positions = Array[bool]([false, true, true, false])
 ability_marker = "loki_trickster_dance"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_trickster_dance_1"), SubResource("voice_trickster_dance_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

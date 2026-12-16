@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/06_two_apocalypses_ahead_of_you.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Loki/07_oldest_trick_in_the_book.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/Blue_slash.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/sword-slash_NkdUSLZ.mp3" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_replay_1"]
 script = ExtResource("2_vl")
@@ -38,3 +40,5 @@ condition_effect_duration = 2
 ability_marker = "loki_replay"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_replay_1"), SubResource("voice_replay_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

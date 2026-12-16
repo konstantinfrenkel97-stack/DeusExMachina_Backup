@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Susanoo/06_nowhere_to_run.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Susanoo/07_my_blade_knows_your_name.mp3" id="4_v2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Susanoo/08_you_are_already_dead.mp3" id="5_v3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/red_slash.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/sword-slash_NkdUSLZ.mp3" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_precise_slash_1"]
 script = ExtResource("2_vl")
@@ -44,3 +46,6 @@ mark_damage_percent = 140.0
 mark_icon = ExtResource("1_awyks")
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_precise_slash_1"), SubResource("voice_precise_slash_2"), SubResource("voice_precise_slash_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true
+attack_sfx = ExtResource("anim_sfx")

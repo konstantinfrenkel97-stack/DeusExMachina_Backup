@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/And_another_one.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/Back_you_go.mp3" id="4_a2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/I_said_back.mp3" id="5_a3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_and_another_one"]
 script = ExtResource("2_vl")
@@ -44,3 +45,5 @@ effect_durations = Dictionary[String, int]({
 ability_marker = "koschei_go_back"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_and_another_one"), SubResource("voice_back_you_go"), SubResource("voice_i_said_back")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

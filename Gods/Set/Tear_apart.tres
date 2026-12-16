@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/04_pathetic.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/05_laugh.mp3" id="4_a2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/06_die_die_die.mp3" id="5_a3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/Claws.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/hammer_hit_flesh.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_tear_1"]
 script = ExtResource("2_vl")
@@ -44,3 +46,5 @@ targetable_positions = Array[bool]([true, true, false, false])
 ability_marker = "set_tear_apart"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_tear_1"), SubResource("voice_tear_2"), SubResource("voice_tear_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

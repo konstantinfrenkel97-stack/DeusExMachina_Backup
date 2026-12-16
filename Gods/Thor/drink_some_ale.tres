@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Thor/09_im_not_drunk_you_drunk.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Thor/10_oh_a_squirrel.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_drink_some_ale_1"]
 script = ExtResource("2_vl")
@@ -33,3 +34,5 @@ effect_values = Dictionary[String, int]({
 })
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_drink_some_ale_1"), SubResource("voice_drink_some_ale_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

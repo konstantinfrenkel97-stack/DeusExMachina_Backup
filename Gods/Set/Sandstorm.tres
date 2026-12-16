@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/10_sand_in_your_eye.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/11_something_in_your_eye.mp3" id="4_a2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_whirlwind.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_sand_1"]
 script = ExtResource("2_vl")
@@ -37,3 +38,4 @@ usable_from_positions = Array[bool]([false, true, true, false])
 targetable_positions = Array[bool]([true, true, false, false])
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_sand_1"), SubResource("voice_sand_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")

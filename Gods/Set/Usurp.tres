@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/01_eu_is_that_a_big_spell.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/02_ill_take_that.mp3" id="4_a2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Set/03_yeah_thanks_for_nothing.mp3" id="5_a3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_buff_up.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_usurp_1"]
 script = ExtResource("2_vl")
@@ -37,3 +38,5 @@ target_type = "Ally"
 ability_marker = "set_usurp"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_usurp_1"), SubResource("voice_usurp_2"), SubResource("voice_usurp_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

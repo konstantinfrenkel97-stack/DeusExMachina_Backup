@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/Uuuuh_gold.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/Oh_how_I_glitter.mp3" id="4_a2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_heal.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_gold"]
 script = ExtResource("2_vl")
@@ -30,3 +31,5 @@ effect_types = Array[String](["self_dispel_debuffs"])
 ability_marker = "koschei_hoard_gold"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_gold"), SubResource("voice_glitter")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Chernobog/05_scary.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Chernobog/06_lonely.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/Scream.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Ability_pics/scream_sound.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_endless_horror_1"]
 script = ExtResource("2_vl")
@@ -34,3 +36,6 @@ mark_effect_type = "chernobog_endless_horror"
 mark_icon = ExtResource("1_bjvrg")
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_endless_horror_1"), SubResource("voice_endless_horror_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true
+attack_sfx = ExtResource("anim_sfx")

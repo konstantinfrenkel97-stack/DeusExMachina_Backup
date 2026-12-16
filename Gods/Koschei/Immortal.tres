@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_im"]
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/Test_ypur_luck.mp3" id="3_a1"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_shield.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_test_luck"]
 script = ExtResource("2_vl")
@@ -33,3 +34,5 @@ is_stance = true
 stance_effect_type = "koschei_immortal"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_test_luck")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

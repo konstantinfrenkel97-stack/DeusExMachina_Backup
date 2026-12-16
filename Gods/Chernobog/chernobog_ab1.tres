@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Chernobog/03_end.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Chernobog/04_kill.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/dark_skull.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Ability_pics/scream_sound.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_terrifying_end_1"]
 script = ExtResource("2_vl")
@@ -29,3 +31,5 @@ targetable_positions = Array[bool]([true, true, false, false])
 ability_marker = "chernobog_terrifying_end"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_terrifying_end_1"), SubResource("voice_terrifying_end_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")

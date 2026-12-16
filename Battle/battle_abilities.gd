@@ -205,6 +205,12 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 			attack_landed = CombatCalculator.check_hit(attacker.accuracy, target.evasion)
 			if not attack_landed:
 				log_lines.append(Tr.t("  → %s промахивается мимо %s.") % [attacker.unit_name, target.unit_name])
+		# Способности без обычного удара (баффы, лечение, стойки, дебаффы) с флагом
+		# attack_effect_on_cast: вспышка и звук — в момент применения, на каждой цели
+		# (на противнике — только при попадании). Ударные показывают их ниже, при ударе.
+		if not deals_damage and attack_landed and ability.attack_effect_on_cast \
+				and ability.attack_effect_texture != null:
+			_scene.events.attack_effects.emit(ability, target)
 		var is_crit_landed: bool = false
 
 		if deals_damage:

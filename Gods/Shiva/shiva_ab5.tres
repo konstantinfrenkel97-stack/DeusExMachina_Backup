@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Shiva/09_creation_and_destruction.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Shiva/10_the_circle_is_complete.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fire.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/cinematic-whoosh-fireball-sound-effect-hd.mp3" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_shiva_ab5_1"]
 script = ExtResource("2_vl")
@@ -32,3 +34,7 @@ is_stance = true
 stance_effect_type = "shiva_destruction_cycle"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_shiva_ab5_1"), SubResource("voice_shiva_ab5_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true
+attack_sfx = ExtResource("anim_sfx")
+attack_sfx_max_length = 2.0

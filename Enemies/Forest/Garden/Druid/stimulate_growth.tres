@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_ab"]
 [ext_resource type="Texture2D" uid="uid://dsn86qmrgtw0p" path="res://Enemies/Forest/Garden/Druid/stimulate_growth_icon.png" id="1_nwu7m"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_buff_up.png" id="anim_fx"]
 
 [resource]
 script = ExtResource("1_ab")
@@ -14,3 +15,5 @@ target_type = "Position"
 ability_marker = "druid_stimulate_growth"
 mark_icon = ExtResource("1_nwu7m")
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

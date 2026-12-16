@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Odin/10_i_have_you_on_my_palm.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Odin/11_predictable.mp3" id="4_v2"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Odin/12_your_next_words_will_be.mp3" id="5_v3"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_buff_up.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_foresight_1"]
 script = ExtResource("2_vl")
@@ -37,3 +38,5 @@ is_stance = true
 stance_effect_type = "odin_foresight"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_foresight_1"), SubResource("voice_foresight_2"), SubResource("voice_foresight_3")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

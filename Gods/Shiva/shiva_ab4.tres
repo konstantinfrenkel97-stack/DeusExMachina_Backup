@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Shiva/05_watch_your_karma.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Shiva/06_universe_will_get_you_for_that.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_shield.png" id="anim_fx"]
 
 [sub_resource type="Resource" id="voice_shiva_ab4_1"]
 script = ExtResource("2_vl")
@@ -30,3 +31,5 @@ is_stance = true
 stance_effect_type = "shiva_karma"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_shiva_ab4_1"), SubResource("voice_shiva_ab4_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

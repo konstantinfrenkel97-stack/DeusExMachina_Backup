@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cxy2107rb66ed" path="res://Gods/Danu/Root_shield_icon.png" id="1_2q75q"]
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_ab"]
+[ext_resource type="Texture2D" path="res://Ability_pics/fx_shield.png" id="anim_fx"]
 
 [resource]
 script = ExtResource("1_ab")
@@ -18,3 +19,5 @@ mark_duration = 3
 mark_effect_type = "root_protection"
 mark_icon = ExtResource("1_2q75q")
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true

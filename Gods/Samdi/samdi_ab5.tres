@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/01_i_got_voodoo_i_got_hoodoo.mp3" id="3_v1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Samdi/02_oh_its_just_a_doll.mp3" id="4_v2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/little_hole.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/spear_air_whoosh.wav" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_voodoo_1"]
 script = ExtResource("2_vl")
@@ -32,3 +34,6 @@ ability_marker = "samdi_voodoo"
 mark_type_int = 0
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_voodoo_1"), SubResource("voice_voodoo_2")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_effect_on_cast = true
+attack_sfx = ExtResource("anim_sfx")

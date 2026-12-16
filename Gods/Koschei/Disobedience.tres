@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://voice_line_resource.gd" id="2_vl"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/Disobedinece_.mp3" id="3_a1"]
 [ext_resource type="AudioStream" path="res://Sounds/Voices/Koschei/DISOBEDIENCE!.mp3" id="4_a2"]
+[ext_resource type="Texture2D" path="res://Ability_pics/Crush.png" id="anim_fx"]
+[ext_resource type="AudioStream" path="res://Sounds/hammer-hit-body.mp3" id="anim_sfx"]
 
 [sub_resource type="Resource" id="voice_disobedience_q"]
 script = ExtResource("2_vl")
@@ -29,3 +31,6 @@ targetable_positions = Array[bool]([true, true, false, false])
 ability_marker = "koschei_disobedience"
 voice_lines = Array[ExtResource("2_vl")]([SubResource("voice_disobedience_q"), SubResource("voice_disobedience_shout")])
 metadata/_custom_type_script = "uid://bthajoj5kgfln"
+attack_effect_texture = ExtResource("anim_fx")
+attack_sfx = ExtResource("anim_sfx")
+attack_sfx_max_length = 0.025
