@@ -92,7 +92,7 @@ func _write_catalog(out_path: String) -> int:
 			d["danger_level"] = res.danger_level
 			d["is_boss"] = res.is_boss
 			d["is_nemesis"] = res.is_nemesis
-			d["has_ai"] = res.ai_script != null
+			d["has_ai"] = res.ai != null
 			var abilities: Array = []
 			for ab in res.active_abilities:
 				if ab != null:

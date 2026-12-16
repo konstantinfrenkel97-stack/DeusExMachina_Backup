@@ -6,6 +6,9 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Garden/Alraune/entangle.tres" id="4_en"]
 [ext_resource type="Resource" path="res://Enemies/Forest/Garden/Alraune/life_drain.tres" id="5_ld"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"alraune"
@@ -24,5 +27,5 @@ battle_sprite_scale_percent = 113.0
 special_effect_type = "alraune_regen"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_en"), ExtResource("5_ld")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

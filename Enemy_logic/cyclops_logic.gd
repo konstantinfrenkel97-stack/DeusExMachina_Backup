@@ -61,7 +61,7 @@ static func _get_other_usable_abilities(monster: Combatant) -> Array:
 	for ab in monster.active_abilities:
 		if ab == null or ab.id == GAZE_ABILITY_ID:
 			continue
-		if is_usable(monster, ab):
+		if usable_from(ab, monster.position_index, false):
 			abilities.append(ab)
 	return abilities
 
@@ -112,6 +112,6 @@ static func _has_gaze_debuff(unit: Combatant) -> bool:
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

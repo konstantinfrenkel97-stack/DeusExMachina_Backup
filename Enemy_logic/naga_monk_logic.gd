@@ -23,7 +23,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			ally_count += 1
 	# 2+ союзника → Часть вселенной 70%
 	if ally_count >= 2 and universe_ab != null and randf() < 0.70:
-		if is_usable(monster, universe_ab):
+		if usable_from(universe_ab, monster.position_index, false):
 			return {"ability": universe_ab, "target": monster}
 	# Иначе Наставление на другого союзника
 	if ally_count >= 2 and guidance_ab != null:
@@ -31,7 +31,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			if a != null and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, guidance_ab):
 				return {"ability": guidance_ab, "target": a}
 	# < 2 союзников → Кармическое наказание, иначе Наставление
-	if karma_ab != null and (is_usable(monster, karma_ab)):
+	if karma_ab != null and (usable_from(karma_ab, monster.position_index, false)):
 		return {"ability": karma_ab, "target": monster}
 	if guidance_ab != null:
 		for a in allies:
@@ -39,6 +39,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 				return {"ability": guidance_ab, "target": a}
 	return {}
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

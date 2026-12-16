@@ -257,7 +257,7 @@ func _state(scn) -> String:
 	return "|".join(parts)
 
 ## Служебные поля, которых нет в старом коде (id юнита, исходное имя): не влияют на механику.
-const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai_script", "ai_rule", "_last_debuff_block_text"]
+const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai", "_last_debuff_block_text"]
 const SOURCE_KEYS := ["source_ability", "source_id"]
 
 ## Источник эффекта сравнивается по СТРУКТУРЕ, а не по значению: у каждого бойца источники

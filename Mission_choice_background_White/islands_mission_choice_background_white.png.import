@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bukyocxac6ph8"
-path="res://.godot/imported/islands_mission_choice_background_white.png-475488896bb47a5d11fa4a3d74c4a56e.ctex"
+path="res://.godot/imported/islands_mission_choice_background_white.png-edd3be6e1c2b14c59553a8dce09420f0.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/islands_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/islands_mission_choice_background_white.png-475488896bb47a5d11fa4a3d74c4a56e.ctex"]
+dest_files=["res://.godot/imported/islands_mission_choice_background_white.png-edd3be6e1c2b14c59553a8dce09420f0.ctex"]
 
 [params]
 

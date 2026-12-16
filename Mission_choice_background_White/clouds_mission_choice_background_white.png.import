@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqal3ah8viq02"
-path="res://.godot/imported/clouds_mission_choice_background_white.png-13d27b0000ba5ad0dd5e817fd33d4913.ctex"
+path="res://.godot/imported/clouds_mission_choice_background_white.png-5f9815d6307f404d10617bffc46590a7.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/clouds_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/clouds_mission_choice_background_white.png-13d27b0000ba5ad0dd5e817fd33d4913.ctex"]
+dest_files=["res://.godot/imported/clouds_mission_choice_background_white.png-5f9815d6307f404d10617bffc46590a7.ctex"]
 
 [params]
 

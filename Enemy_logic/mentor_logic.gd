@@ -11,20 +11,20 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	var punish_ab := find_by_marker(monster, "mentor_punishment")
 
 	# 1. Лечение раненого союзника (<70% HP), с шансом 70%.
-	if heal_ab != null and is_usable_from_position(heal_ab, monster.position_index):
+	if heal_ab != null and usable_from(heal_ab, monster.position_index, true):
 		if randf() < 0.70:
 			var wounded := _find_wounded_ally(allies, monster, heal_ab)
 			if wounded != null:
 				return {"ability": heal_ab, "target": wounded}
 
 	# 2. «Преподать урок» — бафф случайного союзника (не Новичка при наличии других).
-	if lesson_ab != null and is_usable_from_position(lesson_ab, monster.position_index):
+	if lesson_ab != null and usable_from(lesson_ab, monster.position_index, true):
 		var buff_target := _find_buff_ally(allies, monster, lesson_ab)
 		if buff_target != null:
 			return {"ability": lesson_ab, "target": buff_target}
 
 	# 3. «Наказание» — атака по врагу.
-	if punish_ab != null and is_usable_from_position(punish_ab, monster.position_index):
+	if punish_ab != null and usable_from(punish_ab, monster.position_index, true):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, punish_ab):
 				return {"ability": punish_ab, "target": h}
@@ -34,7 +34,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -92,6 +92,6 @@ static func _is_novice(unit: Combatant) -> bool:
 	return unit.special_effect_type == "novice_transformation"
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

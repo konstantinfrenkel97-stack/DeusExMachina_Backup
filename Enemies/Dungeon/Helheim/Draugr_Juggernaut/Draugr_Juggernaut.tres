@@ -7,6 +7,9 @@
 [ext_resource type="Resource" uid="uid://m0te0eukiry5" path="res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Final_blow.tres" id="5_fb"]
 [ext_resource type="Resource" uid="uid://dydnuw3wc64y2" path="res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/unstoppable_advance.tres" id="6_ua"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_6pq76")
 id = &"draugr_juggernaut"
@@ -24,5 +27,5 @@ face_sprite = "res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Драугр Дж
 battle_sprite_scale_percent = 105.0
 special_effect_type = "draugr_juggernaut"
 active_abilities = Array[ExtResource("1_231lm")]([ExtResource("4_cut"), ExtResource("5_fb"), ExtResource("6_ua")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

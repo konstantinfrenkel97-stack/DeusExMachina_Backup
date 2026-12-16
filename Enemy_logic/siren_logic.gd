@@ -11,7 +11,7 @@ const TO_THE_BOTTOM_ID := &"siren.to_the_bottom"  # «На дно»
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 1. Проверяем, есть ли враг с 3+ дебаффами → «На дно»
 	var bottom = find_ability(monster, TO_THE_BOTTOM_ID)
-	if bottom and is_usable(monster, bottom):
+	if bottom and usable_from(bottom, monster.position_index, false):
 		var best_target = _get_target_with_most_debuffs(heroes, bottom)
 		if best_target and _count_debuffs(best_target) >= 3:
 			return {"ability": bottom, "target": best_target}
@@ -19,13 +19,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 2. 70% «Ласковый зов», 30% «Нежная песня»
 	if randf() < 0.70:
 		var call = find_ability(monster, GENTLE_CALL_ID)
-		if call and is_usable(monster, call):
+		if call and usable_from(call, monster.position_index, false):
 			var target = random_target(heroes, call)
 			if target:
 				return {"ability": call, "target": target}
 	
 	var song = find_ability(monster, TENDER_SONG_ID)
-	if song and is_usable(monster, song):
+	if song and usable_from(song, monster.position_index, false):
 		# All_Enemies — цель не важна, берём первого живого
 		var any_alive = first_alive(heroes)
 		if any_alive:
@@ -33,7 +33,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	
 	# Резерв — любая доступная
 	var call = find_ability(monster, GENTLE_CALL_ID)
-	if call and is_usable(monster, call):
+	if call and usable_from(call, monster.position_index, false):
 		var target = random_target(heroes, call)
 		if target:
 			return {"ability": call, "target": target}
@@ -66,6 +66,6 @@ static func _get_target_with_most_debuffs(heroes: Array, ability: AbilityResourc
 	return best
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr7mmr3i2iutj"
-path="res://.godot/imported/Драугр Берсерк.jpg-cd9cf033d9d4d3aef7c73956e48625f1.ctex"
+path="res://.godot/imported/Драугр Берсерк.jpg-963c00a4e80a0823abd72e981a590899.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Dungeon/Helheim/Draugr_Berserk/Драугр Берсерк.jpg"
-dest_files=["res://.godot/imported/Драугр Берсерк.jpg-cd9cf033d9d4d3aef7c73956e48625f1.ctex"]
+dest_files=["res://.godot/imported/Драугр Берсерк.jpg-963c00a4e80a0823abd72e981a590899.ctex"]
 
 [params]
 

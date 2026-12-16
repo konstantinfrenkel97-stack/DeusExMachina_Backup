@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wudldf5xawdt"
-path="res://.godot/imported/Lernei_lion_Face.png-392424e555d9aa6e6b4935d7c5e9a473.ctex"
+path="res://.godot/imported/Lernei_lion_Face.png-2283c634602a348bc4b85a3bb09aaa11.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Sky/Mountains/Lernaean_lion/Lernei_lion_Face.png"
-dest_files=["res://.godot/imported/Lernei_lion_Face.png-392424e555d9aa6e6b4935d7c5e9a473.ctex"]
+dest_files=["res://.godot/imported/Lernei_lion_Face.png-2283c634602a348bc4b85a3bb09aaa11.ctex"]
 
 [params]
 

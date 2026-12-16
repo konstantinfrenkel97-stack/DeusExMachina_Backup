@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Marsh/Kikimora/neotsenennaya_krasota.tres" id="5_nk"]
 [ext_resource type="Resource" path="res://Enemies/Forest/Marsh/Kikimora/gryaznye_kogti.tres" id="6_gk"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"kikimora"
@@ -24,4 +27,4 @@ face_sprite = "res://Enemies/Forest/Marsh/Kikimora/Kikimora_Face.png"
 battle_sprite_scale_percent = 74.0
 special_effect_type = "kikimora_extended_debuffs"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_bg"), ExtResource("5_nk"), ExtResource("6_gk")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")

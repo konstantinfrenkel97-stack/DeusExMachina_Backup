@@ -7,7 +7,7 @@ class_name ScorpioLogic
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var cruelty_ab := find_by_marker(monster, "scorpio_cruelty")
 
-	if cruelty_ab != null and is_usable_from_position(cruelty_ab, monster.position_index):
+	if cruelty_ab != null and usable_from(cruelty_ab, monster.position_index, true):
 		if randf() < 0.30:
 			return {"ability": cruelty_ab, "target": monster}
 
@@ -18,12 +18,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			continue
 		if ab == cruelty_ab:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 
 	if usable.is_empty():
 		# Если ничего не осталось — используем Жестокость, если доступна.
-		if cruelty_ab != null and is_usable_from_position(cruelty_ab, monster.position_index):
+		if cruelty_ab != null and usable_from(cruelty_ab, monster.position_index, true):
 			return {"ability": cruelty_ab, "target": monster}
 		return {}
 
@@ -38,6 +38,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

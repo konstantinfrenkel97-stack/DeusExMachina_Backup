@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bb52oikn0cgpc" path="res://Enemy_logic/anubis_logic.gd" id="5_ai"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="6_cr"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("5_ai")
+
 [resource]
 script = ExtResource("6_cr")
 id = &"anubis_priest"
@@ -23,5 +26,5 @@ sprite_path = "res://Enemies/Civilization/Desert/Anubis_Priest/Pristess of Anuby
 face_sprite = "res://Enemies/Civilization/Desert/Anubis_Priest/Pristess of Anubys_Face.png"
 special_effect_type = "anubis_resurrect"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_st"), ExtResource("3_sw"), ExtResource("4_dd")])
-ai_script = ExtResource("5_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

@@ -5,7 +5,11 @@
 [ext_resource type="Resource" uid="uid://dunxppyh7rbgt" path="res://Enemies/Dungeon/Tunnels/Dwarf_smith/smith.tres" id="2_v3ext"]
 [ext_resource type="Resource" uid="uid://7yqqc44keeg5" path="res://Enemies/Dungeon/Tunnels/Dwarf_smith/upgrade.tres" id="3_eja7r"]
 [ext_resource type="Resource" uid="uid://nsnl4n58xu10" path="res://Enemies/Dungeon/Tunnels/Dwarf_smith/forge_flame.tres" id="4_bsy57"]
-[ext_resource type="Script" uid="uid://b1lgt60xmy7n0" path="res://Enemy_logic/dwarf_smith_logic.gd" id="5_ai"]
+[ext_resource type="Script" path="res://Enemy_logic/random_ai.gd" id="5_ai"]
+
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("5_ai")
+policy = 4
 
 [resource]
 script = ExtResource("2_cr")
@@ -24,5 +28,5 @@ face_sprite = "res://Enemies/Dungeon/Tunnels/Dwarf_smith/Dwarth_Smith_Face.png"
 battle_sprite_scale_percent = 118.0
 special_effect_type = "dwarf_smith_ally_buff"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_v3ext"), ExtResource("3_eja7r"), ExtResource("4_bsy57")])
-ai_script = ExtResource("5_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

@@ -6,6 +6,9 @@
 [ext_resource type="Resource" path="res://Enemies/Sea/Islands/Medusa/cursed_gaze.tres" id="4_a1"]
 [ext_resource type="Resource" uid="uid://ks338o1m3bii" path="res://Enemies/Sea/Islands/Medusa/snake_bite.tres" id="5_a2"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"medusa"
@@ -23,5 +26,5 @@ face_sprite = "res://Enemies/Sea/Islands/Medusa/Медуза_Face.png"
 battle_sprite_scale_percent = 105.0
 special_effect_type = "medusa_stun_heal"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_a1"), ExtResource("5_a2")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Marsh/Vodyanoy/vnutri_menya_voditsa.tres" id="5_vm"]
 [ext_resource type="Resource" path="res://Enemies/Forest/Marsh/Vodyanoy/dary_vodyanogo.tres" id="6_dv"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"vodyanoy"
@@ -24,4 +27,4 @@ face_sprite = "res://Enemies/Forest/Marsh/Vodyanoy/Voidanoy_Face.png"
 battle_sprite_scale_percent = 95.0
 special_effect_type = "vodyanoy_location_stun"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_bt"), ExtResource("5_vm"), ExtResource("6_dv")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")

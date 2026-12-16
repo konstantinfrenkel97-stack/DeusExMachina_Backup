@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bciycxqjwy7qp"
-path="res://.godot/imported/Attacking_titan.png-c3b7fd4397963dce6d56182c57c22e1b.ctex"
+path="res://.godot/imported/Attacking_titan.png-b019f49ec3b9c7e63272a9dbfa1f060f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Sky/Mountains/Attacking_titan/Attacking_titan.png"
-dest_files=["res://.godot/imported/Attacking_titan.png-c3b7fd4397963dce6d56182c57c22e1b.ctex"]
+dest_files=["res://.godot/imported/Attacking_titan.png-b019f49ec3b9c7e63272a9dbfa1f060f.ctex"]
 
 [params]
 

@@ -113,10 +113,10 @@ class_name CharacterResource
 @export var active_abilities: Array[AbilityResource] = []
 @export var ultimate_ability: AbilityResource
 	
-@export var ai_script: GDScript # Сюда ты перетащишь файл с логикой в инспекторе
-## ИИ, заданный данными (шаблон «особая способность с шансом, иначе случайная»). Если задан —
-## используется вместо ai_script. См. Enemy_logic/weighted_ai.gd.
-@export var ai_rule: WeightedAI
+## ИИ врага: ресурс-наследник EnemyAI — свой скрипт из Enemy_logic/, WeightedAI
+## (особая способность с шансом) или RandomAI (вариант случайного выбора). Пусто — случайный
+## выбор по умолчанию (EnemyAI.fallback_decision).
+@export var ai: EnemyAI
 
 
 func get_display_name() -> String:

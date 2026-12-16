@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://droa783ft3aq2" path="res://Enemy_logic/oni_sorcerer_logic.gd" id="5_ai"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="6_cr"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("5_ai")
+
 [resource]
 script = ExtResource("6_cr")
 id = &"oni_sorcerer"
@@ -25,5 +28,5 @@ battle_sprite_scale_percent = 70.0
 special_effect_type = "oni_rage"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_fb"), ExtResource("3_fr"), ExtResource("4_fp")])
-ai_script = ExtResource("5_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

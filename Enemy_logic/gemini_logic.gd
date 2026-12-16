@@ -8,7 +8,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	var split_ab := find_by_marker(monster, "gemini_split")
 
 	# Разделиться — один раз за бой при HP < 50%.
-	if split_ab != null and is_usable_from_position(split_ab, monster.position_index):
+	if split_ab != null and usable_from(split_ab, monster.position_index, true):
 		var already_split = monster.has_meta("gemini_split_used") and monster.get_meta("gemini_split_used", false)
 		if not already_split and monster.current_hp < int(monster.max_hp * 0.5):
 			monster.set_meta("gemini_split_used", true)
@@ -21,11 +21,11 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			continue
 		if ab == split_ab:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 
 	if usable.is_empty():
-		if split_ab != null and is_usable_from_position(split_ab, monster.position_index):
+		if split_ab != null and usable_from(split_ab, monster.position_index, true):
 			return {"ability": split_ab, "target": monster}
 		return {}
 
@@ -40,6 +40,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

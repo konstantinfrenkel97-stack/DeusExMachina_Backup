@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_deo4c"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="2_kb7e8"]
-[ext_resource type="Script" uid="uid://b8rdmkfx76q66" path="res://Enemy_logic/boulder_logic.gd" id="3_ai"]
+[ext_resource type="Script" path="res://Enemy_logic/random_ai.gd" id="3_ai"]
 [ext_resource type="Script" uid="uid://crd6rx0jyd7h2" path="res://voice_line_resource.gd" id="3_csl1v"]
+
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+policy = 5
 
 [resource]
 script = ExtResource("2_kb7e8")
@@ -19,5 +23,5 @@ accuracy = 0
 evasion = 0
 crit_chance = 0.0
 special_effect_type = "boulder_provocation"
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

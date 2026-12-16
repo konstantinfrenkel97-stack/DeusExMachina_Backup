@@ -13,7 +13,7 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	var entangle_ab := find_ability(monster, ENTANGLE_ID)
 	var bite_ab := find_ability(monster, DOUBLE_BITE_ID)
 
-	if not is_raging and entangle_ab != null and is_usable_from_position(entangle_ab, monster.position_index):
+	if not is_raging and entangle_ab != null and usable_from(entangle_ab, monster.position_index, true):
 		if randf() < 0.70:
 			# Приоритет — цель в стойке.
 			for h in heroes:
@@ -23,7 +23,7 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, entangle_ab):
 					return {"ability": entangle_ab, "target": h}
 
-	if is_raging and bite_ab != null and is_usable_from_position(bite_ab, monster.position_index):
+	if is_raging and bite_ab != null and usable_from(bite_ab, monster.position_index, true):
 		if randf() < 0.70:
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, bite_ab):
@@ -34,7 +34,7 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -46,6 +46,6 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_depths(monster, ctx.heroes, ctx.is_raging)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_depths(monster, ctx.heroes, ctx.is_raging))

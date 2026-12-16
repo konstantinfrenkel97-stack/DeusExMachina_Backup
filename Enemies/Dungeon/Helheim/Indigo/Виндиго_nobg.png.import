@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnf6s4udasnp1"
-path="res://.godot/imported/Виндиго_nobg.png-4a8066f6ad718959badf4fceac447ca4.ctex"
+path="res://.godot/imported/Виндиго_nobg.png-7c778b7ad345c2cf8e5f342e841f4f78.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Dungeon/Helheim/Indigo/Виндиго_nobg.png"
-dest_files=["res://.godot/imported/Виндиго_nobg.png-4a8066f6ad718959badf4fceac447ca4.ctex"]
+dest_files=["res://.godot/imported/Виндиго_nobg.png-7c778b7ad345c2cf8e5f342e841f4f78.ctex"]
 
 [params]
 

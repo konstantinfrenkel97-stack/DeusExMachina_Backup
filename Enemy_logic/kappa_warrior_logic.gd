@@ -14,7 +14,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Отравить случайного врага «Ядом древнего народа» — но только один раз за бой,
 	# в первый подходящий ход (спека: «...и больше не применяет»).
 	if poison_ab != null and not monster.get_meta("kappa_poison_used", false) \
-			and is_usable_from_position(poison_ab, monster.position_index):
+			and usable_from(poison_ab, monster.position_index, true):
 		var targets: Array = []
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, poison_ab) \
@@ -37,6 +37,6 @@ static func _has_effect_from(unit: Combatant, stat: String, source_id: StringNam
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

@@ -7,6 +7,9 @@
 [ext_resource type="Resource" uid="uid://dgk871qnfu07f" path="res://Enemies/Dungeon/Tunnels/Stone_giant_warrior/power_from_earth.tres" id="4_tgb27"]
 [ext_resource type="Script" uid="uid://c0rde34ib67t0" path="res://Enemy_logic/stone_giant_warrior_logic.gd" id="5_ai"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("5_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"stone_giant_warrior"
@@ -25,5 +28,5 @@ battle_sprite_scale_percent = 75.0
 special_effect_type = "giant_armor_pierce"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_ygxcl"), ExtResource("3_c6s8v"), ExtResource("4_tgb27")])
-ai_script = ExtResource("5_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

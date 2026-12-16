@@ -10,12 +10,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var heaven_ab := find_by_marker(monster, "kirin_heaven_descent")
 
 	# 30% — стойка «Быстрый как молния» (если доступна).
-	if lightning_ab != null and is_usable_from_position(lightning_ab, monster.position_index):
+	if lightning_ab != null and usable_from(lightning_ab, monster.position_index, true):
 		if randf() < 0.30:
 			return {"ability": lightning_ab, "target": monster}
 
 	# «Нисхождение с небес», если у какой-то цели 2+ баффов.
-	if heaven_ab != null and is_usable_from_position(heaven_ab, monster.position_index):
+	if heaven_ab != null and usable_from(heaven_ab, monster.position_index, true):
 		for h in heroes:
 			if h == null or h.current_hp <= 0:
 				continue
@@ -25,7 +25,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 				return {"ability": heaven_ab, "target": h}
 
 	# Иначе — «Укус кирина».
-	if bite_ab != null and is_usable_from_position(bite_ab, monster.position_index):
+	if bite_ab != null and usable_from(bite_ab, monster.position_index, true):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, bite_ab):
 				return {"ability": bite_ab, "target": h}
@@ -35,7 +35,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -47,6 +47,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

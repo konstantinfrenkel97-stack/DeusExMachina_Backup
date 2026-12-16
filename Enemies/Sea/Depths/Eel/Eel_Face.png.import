@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgh5xas1jl8f8"
-path="res://.godot/imported/Eel_Face.png-32426515f64f5ec9f0c6cc3627a37375.ctex"
+path="res://.godot/imported/Eel_Face.png-6418b05565a3c116d514618b985af07a.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Sea/Depths/Eel/Eel_Face.png"
-dest_files=["res://.godot/imported/Eel_Face.png-32426515f64f5ec9f0c6cc3627a37375.ctex"]
+dest_files=["res://.godot/imported/Eel_Face.png-6418b05565a3c116d514618b985af07a.ctex"]
 
 [params]
 

@@ -15,9 +15,9 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	# Если нет эффекта ни Прилива, ни Отлива — случайный из доступных.
 	if not has_flow and not has_ebb:
 		var choices: Array = []
-		if flow_ab != null and is_usable_from_position(flow_ab, monster.position_index):
+		if flow_ab != null and usable_from(flow_ab, monster.position_index, true):
 			choices.append(flow_ab)
-		if ebb_ab != null and is_usable_from_position(ebb_ab, monster.position_index):
+		if ebb_ab != null and usable_from(ebb_ab, monster.position_index, true):
 			choices.append(ebb_ab)
 		if choices.size() > 0:
 			var chosen = choices.pick_random()
@@ -27,17 +27,17 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 				return {"ability": ebb_ab, "target": first_valid_hero(heroes, ebb_ab)}
 
 	# Если нет Прилива — применить Прилив.
-	if not has_flow and flow_ab != null and is_usable_from_position(flow_ab, monster.position_index):
+	if not has_flow and flow_ab != null and usable_from(flow_ab, monster.position_index, true):
 		return {"ability": flow_ab, "target": monster}
 
 	# Если нет Отлива — применить Отлив.
-	if not has_ebb and ebb_ab != null and is_usable_from_position(ebb_ab, monster.position_index):
+	if not has_ebb and ebb_ab != null and usable_from(ebb_ab, monster.position_index, true):
 		var t = first_valid_hero(heroes, ebb_ab)
 		if t:
 			return {"ability": ebb_ab, "target": t}
 
 	# Иначе — Злые волны (приоритет: враг в стойке).
-	if waves_ab != null and is_usable_from_position(waves_ab, monster.position_index):
+	if waves_ab != null and usable_from(waves_ab, monster.position_index, true):
 		var stance_target = _first_stanced_hero(heroes, waves_ab)
 		if stance_target:
 			return {"ability": waves_ab, "target": stance_target}
@@ -76,6 +76,6 @@ static func _first_stanced_hero(heroes: Array, ab: AbilityResource) -> Combatant
 	return null
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

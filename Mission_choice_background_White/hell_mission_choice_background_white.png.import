@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://k6q7adx2fjtm"
-path="res://.godot/imported/hell_mission_choice_background_white.png-66432596ad17f887128be49567d57c70.ctex"
+path="res://.godot/imported/hell_mission_choice_background_white.png-ccadc2d1d3bdf76d374c8beb0be93921.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/hell_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/hell_mission_choice_background_white.png-66432596ad17f887128be49567d57c70.ctex"]
+dest_files=["res://.godot/imported/hell_mission_choice_background_white.png-ccadc2d1d3bdf76d374c8beb0be93921.ctex"]
 
 [params]
 

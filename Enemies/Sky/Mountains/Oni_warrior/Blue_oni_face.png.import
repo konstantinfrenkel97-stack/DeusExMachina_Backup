@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyb0xd2kusasy"
-path="res://.godot/imported/Blue_oni_face.png-034cac82c0eeed8af4df86903514d4d2.ctex"
+path="res://.godot/imported/Blue_oni_face.png-8ccb6009537da8fb3b65763ce5d14063.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Sky/Mountains/Oni_warrior/Blue_oni_face.png"
-dest_files=["res://.godot/imported/Blue_oni_face.png-034cac82c0eeed8af4df86903514d4d2.ctex"]
+dest_files=["res://.godot/imported/Blue_oni_face.png-8ccb6009537da8fb3b65763ce5d14063.ctex"]
 
 [params]
 

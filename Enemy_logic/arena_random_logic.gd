@@ -14,7 +14,7 @@ static func get_decision(monster: Combatant, heroes: Array, allies: Array = [], 
 	for ab in monster.active_abilities:
 		if ab == null or ab in exclude:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -35,6 +35,6 @@ static func get_decision(monster: Combatant, heroes: Array, allies: Array = [], 
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

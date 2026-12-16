@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cq12bqbcm1h66"
-path="res://.godot/imported/Mermaid_sorceress_face.png-bd3c35ed56c886e57a29bd4ae0fb1336.ctex"
+path="res://.godot/imported/Mermaid_sorceress_face.png-a9ada926a81cf95ab54353135770fc6e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Sea/Depths/Mermaid_Sorceress/Mermaid_sorceress_face.png"
-dest_files=["res://.godot/imported/Mermaid_sorceress_face.png-bd3c35ed56c886e57a29bd4ae0fb1336.ctex"]
+dest_files=["res://.godot/imported/Mermaid_sorceress_face.png-a9ada926a81cf95ab54353135770fc6e.ctex"]
 
 [params]
 

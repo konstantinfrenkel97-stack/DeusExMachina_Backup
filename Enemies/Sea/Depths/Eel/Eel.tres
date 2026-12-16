@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://Enemies/Sea/Depths/Eel/entangle.tres" id="5_a2"]
 [ext_resource type="Script" uid="uid://crd6rx0jyd7h2" path="res://voice_line_resource.gd" id="5_eimne"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"eel"
@@ -26,5 +29,5 @@ danger_level = 7
 special_effect_type = "eel_counter_stun"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_a1"), ExtResource("5_a2")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

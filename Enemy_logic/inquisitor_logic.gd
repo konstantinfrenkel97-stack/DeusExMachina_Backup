@@ -11,7 +11,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	var confession_ab := find_by_marker(monster, "inquisitor_confession")
 
 	# Проверить, нет ли уже эффекта Аутодафе на врагах
-	if auto_ab != null and is_usable_from_position(auto_ab, monster.position_index):
+	if auto_ab != null and usable_from(auto_ab, monster.position_index, true):
 		var has_auto = false
 		for h in heroes:
 			if h and h.current_hp > 0 and _has_effect_source(h, &"inquisitor.auto_da_fe"):
@@ -59,7 +59,7 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -85,6 +85,6 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

@@ -82,8 +82,7 @@ var stun_resist_chance: int = 0
 var stun_resist_turns: int = 0
 var pending_crit: bool = false
 var active_stance: AbilityResource = null
-var ai_script: GDScript
-var ai_rule: WeightedAI
+var ai: EnemyAI
 ## Взведён при первом вызове battle_scene.gd::_on_unit_killed() для этого юнита —
 ## не даёт разово-смертным пассивкам (Банши, проклятие Принцессы и т.п.) сработать
 ## дважды, если и обычный код, и подстраховка через сигнал died одновременно
@@ -160,8 +159,7 @@ func _init(resource: CharacterResource):
 	equipped_trinket = resource.equipped_trinket
 	god_level = resource.get_clamped_level()
 	_apply_level_bonuses(resource.get_total_level_bonus())
-	ai_script = resource.ai_script
-	ai_rule = resource.ai_rule
+	ai = resource.ai
 	if special_effect_type == "koschei_life_charges":
 		life_charges = get_max_life_charges()
 	if not is_enemy and resource.forgetting_level > 0.0:

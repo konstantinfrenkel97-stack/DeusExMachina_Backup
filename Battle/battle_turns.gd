@@ -628,8 +628,8 @@ func _run_enemy_turn(monster: Combatant) -> void:
 	# в реальном времени и идёт ОДНОВРЕМЕННО со звуком/вспышкой удара (пауза боя). Раньше
 	# пауза начиналась только после звука, и ход врага растягивался до «звук + пауза» (до ~3,5 с).
 	var _action_started_msec: int = Time.get_ticks_msec()
-	var decision = _ai.get_ai_decision(monster)
-	if decision.has("ability") and decision.ability and decision.has("target") and decision.target:
+	var decision := _ai.get_ai_decision(monster)
+	if decision.is_action():
 		var _used_ability: AbilityResource = decision.ability
 		if _used_ability.majesty_cost > 0:
 			monster.modify_majesty(-_targeting.effective_majesty_cost(monster, _used_ability))

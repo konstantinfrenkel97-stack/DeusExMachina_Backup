@@ -32,5 +32,5 @@ crit_chance = 0.098
 danger_level = 3
 special_effect_type = "jester_fantasy_luck"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_a1"), ExtResource("5_a2"), ExtResource("6_a3")])
-ai_rule = SubResource("ai_rule")
+ai = SubResource("ai_rule")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

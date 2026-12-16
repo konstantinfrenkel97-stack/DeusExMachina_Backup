@@ -13,13 +13,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Проверка условия для «Сила от земли»
 	if power and monster.position_index == 3:
 		var hp_ratio = float(monster.current_hp) / float(monster.max_hp)
-		if hp_ratio < 0.6 and is_usable_from_position(power, monster.position_index):
+		if hp_ratio < 0.6 and usable_from(power, monster.position_index, true):
 			return {"ability": power, "target": monster}
 
 	# В остальных случаях — случайный выбор, но не «Сила от земли» вне условия
 	return ArenaRandomLogic.get_decision(monster, heroes, [], [power] if power else [])
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

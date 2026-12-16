@@ -1,12 +1,10 @@
-extends RefCounted
+extends Resource
 class_name EnemyAI
 
-## Общая основа ИИ врагов (код-ревью п.5).
-##
-## Каждый скрипт Enemy_logic/*_logic.gd наследует EnemyAI и объявляет
-##     static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary
-## — {"ability": AbilityResource, "target": Combatant} или {} (пропустить ход).
-## BattleAI вызывает decide() у CharacterResource.ai_script; список скриптов нигде вести не нужно.
+## ИИ врага — ресурс в .tres врага (CharacterResource.ai). Наследник переопределяет
+##     func decide(me: Combatant, ctx: EnemyAI.Context) -> AIDecision
+## и описывает только свою особую логику. Без ИИ (или у базового класса) — случайный выбор
+## fallback_decision(). Решения без состояния: один ресурс делят все враги этого типа.
 
 ## Данные боя, которые нужны ИИ. Собирает BattleAI.make_ai_context().
 class Context:
@@ -21,23 +19,50 @@ class Context:
 	var is_raging: bool = false
 
 
+## Решение на ход. Базовое поведение — случайная доступная способность и цель.
+func decide(me: Combatant, ctx: Context) -> AIDecision:
+	return AIDecision.from_dict(fallback_decision(me, ctx))
+
+
+## Случайный выбор для врага без своего ИИ: случайная доступная с позиции способность,
+## случайная подходящая цель (боги; для способностей на союзников — своя команда).
+static func fallback_decision(monster: Combatant, ctx: Context) -> Dictionary:
+	var usable: Array = []
+	for ab in monster.active_abilities:
+		if ab != null and usable_from(ab, monster.position_index, false):
+			usable.append(ab)
+	if usable.is_empty():
+		return {}
+	usable.shuffle()
+	for ab in usable:
+		if ab.target_type == "Self":
+			return {"ability": ab, "target": monster}
+		var valid: Array = []
+		for h in ctx.heroes:
+			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
+				valid.append(h)
+		if ab.target_type == "Ally" or ab.target_type == "All_Allies":
+			valid.clear()
+			for a in ctx.allies:
+				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
+					valid.append(a)
+		if valid.size() > 0:
+			return {"ability": ab, "target": valid.pick_random()}
+	return {}
+
+
 # ══════════════════════════════════════════════
 #  Общие помощники. Раньше были скопированы в десятки скриптов ИИ; тела перенесены
 #  без изменений — порядок проверок и бросков случайных чисел тот же.
 # ══════════════════════════════════════════════
 
-## Способность доступна с позиции pos. Позиция не отмечена в usable_from_positions — доступна.
-static func is_usable_from_position(ab: AbilityResource, pos: int) -> bool:
+## Способность доступна с позиции pos. Позиция, не отмеченная в usable_from_positions
+## (список короче), — unmarked_usable: исторически часть ИИ считала такую позицию доступной,
+## часть — нет; поэтому выбор явный при каждом вызове.
+static func usable_from(ab: AbilityResource, pos: int, unmarked_usable: bool) -> bool:
 	if ab.usable_from_positions.size() > pos:
 		return ab.usable_from_positions[pos]
-	return true
-
-## Способность доступна с позиции монстра. Строже is_usable_from_position: позиция не
-## отмечена в usable_from_positions — НЕдоступна.
-static func is_usable(monster: Combatant, ab: AbilityResource) -> bool:
-	if ab.usable_from_positions.size() > monster.position_index:
-		return ab.usable_from_positions[monster.position_index]
-	return false
+	return unmarked_usable
 
 ## Способности, доступные с позиции монстра (строгая проверка, как is_usable).
 static func usable_abilities(monster: Combatant) -> Array:
@@ -99,14 +124,14 @@ static func count_buffs(unit: Combatant) -> int:
 	return cnt
 
 
-## Случайная доступная способность (is_usable_from_position), кроме exclude_ab, на первого
+## Случайная доступная способность (позиция без отметки — доступна), кроме exclude_ab, на первого
 ## подходящего живого бога (способности на себя — на себя).
 static func random_decision(monster: Combatant, heroes: Array, exclude_ab: AbilityResource = null) -> Dictionary:
 	var usable: Array = []
 	for ab in monster.active_abilities:
 		if ab == null or ab == exclude_ab:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -125,7 +150,7 @@ static func random_decision_strict(monster: Combatant, heroes: Array) -> Diction
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable(monster, ab):
+		if usable_from(ab, monster.position_index, false):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -183,6 +208,6 @@ static func find_ability(monster: Combatant, ability_id: StringName) -> AbilityR
 static func usable_abilities_except(monster: Combatant, excluded_ids: Array) -> Array:
 	var abilities: Array = []
 	for ab in monster.active_abilities:
-		if ab and is_usable(monster, ab) and not ab.id in excluded_ids:
+		if ab and usable_from(ab, monster.position_index, false) and not ab.id in excluded_ids:
 			abilities.append(ab)
 	return abilities

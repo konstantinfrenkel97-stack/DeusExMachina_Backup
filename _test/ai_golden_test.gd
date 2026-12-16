@@ -38,12 +38,12 @@ class SeededStart extends "res://Tools/balance_bot/bot_battle_scene.gd".BotStart
 class RecordingAI extends BattleAI:
 	var records: Array = []
 	var scripts: Dictionary = {}
-	func get_ai_decision(monster: Combatant) -> Dictionary:
-		var d: Dictionary = super(monster)
-		var ab = d.get("ability")
-		var t = d.get("target")
-		if monster.ai_script != null:
-			scripts[monster.ai_script.resource_path.get_file()] = true
+	func get_ai_decision(monster: Combatant) -> AIDecision:
+		var d: AIDecision = super(monster)
+		var ab = d.ability
+		var t = d.target
+		if monster.ai != null:
+			scripts[monster.ai.get_script().resource_path.get_file()] = true
 		records.append("r%d %s@%d %s -> %s" % [
 			_state.current_round, monster.unit_name, monster.position_index,
 			(ab.resource_path if ab.resource_path != "" else ab.name) if ab != null else "-",

@@ -34,8 +34,8 @@ func _check_paths() -> void:
 	for root in ["res://Enemies/", "res://Nemesis/"]:
 		for p in _scan(root):
 			var r := load(p) as CharacterResource
-			if r != null and r.is_enemy and r.ai_script != null:
-				var k: String = r.ai_script.resource_path
+			if r != null and r.is_enemy and r.ai != null:
+				var k: String = r.ai.get_script().resource_path
 				if not by_script.has(k): by_script[k] = []
 				by_script[k].append(r)
 	var n := 0
@@ -90,9 +90,9 @@ func _rare(location: String, enemy_path: String, want_ability: String, effects: 
 		target.active_effects.append(e.copy())
 	var hits := 0
 	for i in 20:
-		var d: Dictionary = scn._ai.get_ai_decision(monster)
-		var ab = d.get("ability")
-		if ab != null and ab.resource_path == want_ability and d.get("target") == target: hits += 1
+		var d: AIDecision = scn._ai.get_ai_decision(monster)
+		var ab = d.ability
+		if ab != null and ab.resource_path == want_ability and d.target == target: hits += 1
 	print("%s → %s по %s: %d из 20" % [monster.unit_name, want_ability.get_file(), target.unit_name, hits])
 	if hits != 20: _f("%s не выбрал %s по ослабленному богу (%d из 20)" % [monster.unit_name, want_ability.get_file(), hits])
 
@@ -107,20 +107,20 @@ func _scan(dir_path: String) -> Array[String]:
 	return out
 
 
-## WeightedAI (ai_rule в .tres врага): особая способность и эффект условия — существующие id,
+## WeightedAI (ai в .tres врага): особая способность и эффект условия — существующие id,
 ## и способность действительно есть у этого врага.
 func _check_weighted_ai_rules() -> void:
 	var n := 0
 	for id in GameRegistry.ids_of_kind(&"character"):
 		var ch := GameRegistry.get_resource(id) as CharacterResource
-		if ch == null or ch.ai_rule == null: continue
+		if ch == null or not (ch.ai is WeightedAI): continue
 		n += 1
-		var rule: WeightedAI = ch.ai_rule
+		var rule: WeightedAI = ch.ai
 		if not GameRegistry.has(rule.special_ability_id):
-			_f("%s: ai_rule.special_ability_id %s — нет такого id" % [id, rule.special_ability_id]); continue
+			_f("%s: ai.special_ability_id %s — нет такого id" % [id, rule.special_ability_id]); continue
 		var owned := false
 		for a in ch.abilities:
 			if a != null and a.id == rule.special_ability_id: owned = true
-		if not owned: _f("%s: ai_rule ссылается на %s, которой у врага нет" % [id, rule.special_ability_id])
+		if not owned: _f("%s: ai (WeightedAI) ссылается на %s, которой у врага нет" % [id, rule.special_ability_id])
 	print("врагов с WeightedAI: %d" % n)
 	if n < 7: _f("врагов с WeightedAI меньше 7 (%d)" % n)

@@ -19,7 +19,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		elif ab.is_stance and ab.stance_effect_type == "rakshasa_disharmony":
 			dish_ab = ab
 	var usable_from = func(ab) -> bool:
-		return ab != null and is_usable(monster, ab)
+		return ab != null and usable_from(ab, monster.position_index, false)
 	if monster.position_index <= 1:
 		var roll = randf()
 		if roll < 0.70 and usable_from.call(vicious_ab):
@@ -43,6 +43,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 				return {"ability": ab, "target": h}
 	return {}
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

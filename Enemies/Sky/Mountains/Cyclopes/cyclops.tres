@@ -7,6 +7,9 @@
 [ext_resource type="Resource" uid="uid://cgxuit4khdr21" path="res://Enemies/Sky/Mountains/Cyclopes/cyclops_punch.tres" id="3_t32cv"]
 [ext_resource type="Resource" uid="uid://cw7o0t7vl03rj" path="res://Enemies/Sky/Mountains/Cyclopes/cyclopes_bolder_through.tres" id="4_bthr"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("2_m5kyb")
+
 [resource]
 script = ExtResource("2_i2ty1")
 id = &"cyclopes.cyclops"
@@ -25,5 +28,5 @@ battle_sprite_scale_percent = 58.0
 special_effect_type = "cyclops_sensitive_accuracy"
 is_large = true
 active_abilities = Array[ExtResource("1_ks7qi")]([ExtResource("2_tur05"), ExtResource("3_t32cv"), ExtResource("4_bthr")])
-ai_script = ExtResource("2_m5kyb")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

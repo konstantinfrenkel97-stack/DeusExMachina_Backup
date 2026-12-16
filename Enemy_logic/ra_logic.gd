@@ -7,7 +7,7 @@ class_name RaLogic
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var incin = find_by_marker(monster, "ra_incineration")
 	var sun = find_by_marker(monster, "ra_sun_glory")
-	if incin and is_usable(monster, incin):
+	if incin and usable_from(incin, monster.position_index, false):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, incin):
 				var threshold = float(h.max_hp) * 0.5
@@ -21,11 +21,11 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 					# Применяем, только если урон опустит HP цели ниже 50%.
 					if float(h.current_hp - est) < threshold:
 						return {"ability": incin, "target": h}
-	if sun and is_usable(monster, sun):
+	if sun and usable_from(sun, monster.position_index, false):
 		return {"ability": sun, "target": monster}
 	return random_decision_strict(monster, heroes)
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

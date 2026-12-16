@@ -4,7 +4,11 @@
 [ext_resource type="Resource" uid="uid://clbs4qglx3kfx" path="res://Enemies/Dungeon/Tunnels/Golem/forward.tres" id="2_2ql6a"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="2_cr"]
 [ext_resource type="Resource" uid="uid://bxfaik5chtsg" path="res://Enemies/Dungeon/Tunnels/Golem/Smash.tres" id="3_ylghe"]
-[ext_resource type="Script" uid="uid://52bs6klaf1x5" path="res://Enemy_logic/golem_logic.gd" id="4_ai"]
+[ext_resource type="Script" path="res://Enemy_logic/random_ai.gd" id="4_ai"]
+
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("4_ai")
+policy = 3
 
 [resource]
 script = ExtResource("2_cr")
@@ -24,5 +28,5 @@ battle_sprite_scale_percent = 79.0
 special_effect_type = "golem_end_turn_growth"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_2ql6a"), ExtResource("3_ylghe")])
-ai_script = ExtResource("4_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

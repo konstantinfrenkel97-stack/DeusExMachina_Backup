@@ -8,7 +8,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var heart_ab := find_by_marker(monster, "lava_boar_warm_heart")
 
 	# Горячее сердце только при неполном HP и с шансом 30%.
-	if heart_ab != null and is_usable_from_position(heart_ab, monster.position_index):
+	if heart_ab != null and usable_from(heart_ab, monster.position_index, true):
 		if monster.current_hp < monster.max_hp and randf() < 0.30:
 			return {"ability": heart_ab, "target": monster}
 
@@ -17,7 +17,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if not is_usable_from_position(ab, monster.position_index):
+		if not usable_from(ab, monster.position_index, true):
 			continue
 		if ab.is_stance:
 			continue
@@ -40,6 +40,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

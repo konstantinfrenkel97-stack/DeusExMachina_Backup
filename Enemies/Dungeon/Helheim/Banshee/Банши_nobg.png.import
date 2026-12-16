@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf5326took16m"
-path="res://.godot/imported/Банши_nobg.png-4ac0ede836824f1f4866096d0199c1d1.ctex"
+path="res://.godot/imported/Банши_nobg.png-9bb29a51591d0e8ad206deb14734e9e0.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Dungeon/Helheim/Banshee/Банши_nobg.png"
-dest_files=["res://.godot/imported/Банши_nobg.png-4ac0ede836824f1f4866096d0199c1d1.ctex"]
+dest_files=["res://.godot/imported/Банши_nobg.png-9bb29a51591d0e8ad206deb14734e9e0.ctex"]
 
 [params]
 

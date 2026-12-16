@@ -14,7 +14,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 1. Нет баффа на удачу → Морской кураж
 	if not has_luck_buff:
 		var fervor = find_ability(monster, SEA_FERVOR_ID)
-		if fervor and is_usable(monster, fervor):
+		if fervor and usable_from(fervor, monster.position_index, false):
 			var target = random_target(heroes, fervor)
 			if target:
 				return {"ability": fervor, "target": target}
@@ -22,7 +22,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 2. Есть бафф на удачу → Я знаю, что делаю
 	if has_luck_buff:
 		var iknow = find_ability(monster, I_KNOW_ID)
-		if iknow and is_usable(monster, iknow):
+		if iknow and usable_from(iknow, monster.position_index, false):
 			# Стойка — цель на себя (не используется для атаки)
 			return {"ability": iknow, "target": monster}
 	
@@ -54,6 +54,6 @@ static func _has_crit_buff(unit: Combatant) -> bool:
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

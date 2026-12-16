@@ -13,7 +13,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if not (is_usable(monster, ab)):
+		if not (usable_from(ab, monster.position_index, false)):
 			continue
 		match ab.ability_marker:
 			"saru_tricks": tricks_ab = ab
@@ -48,6 +48,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 				return {"ability": ab, "target": h}
 	return {}
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

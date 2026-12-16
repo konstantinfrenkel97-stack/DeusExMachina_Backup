@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fy13pehoknce"
-path="res://.godot/imported/Stars_mission_choice_background_white.png-ff17c2a5c14411fa58c8934351f8d3c2.ctex"
+path="res://.godot/imported/Stars_mission_choice_background_white.png-4402a5e1e7938c6727641cb6f025176b.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/Stars_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/Stars_mission_choice_background_white.png-ff17c2a5c14411fa58c8934351f8d3c2.ctex"]
+dest_files=["res://.godot/imported/Stars_mission_choice_background_white.png-4402a5e1e7938c6727641cb6f025176b.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2soktn668bok"
-path="res://.godot/imported/Jungle_mission_choice_background_white.png-c42b6bfae1effad458777f2b1d82778a.ctex"
+path="res://.godot/imported/Jungle_mission_choice_background_white.png-35098b009dcb86b4aebf47de68775799.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/Jungle_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/Jungle_mission_choice_background_white.png-c42b6bfae1effad458777f2b1d82778a.ctex"]
+dest_files=["res://.godot/imported/Jungle_mission_choice_background_white.png-35098b009dcb86b4aebf47de68775799.ctex"]
 
 [params]
 

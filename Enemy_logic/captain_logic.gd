@@ -16,13 +16,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# 1. Проверяем, есть ли у союзника дебафф меткости → Мотивация
 	if _has_ally_accuracy_debuff(allies):
 		var motivation = find_ability(monster, MOTIVATION_ID)
-		if motivation and is_usable(monster, motivation):
+		if motivation and usable_from(motivation, monster.position_index, false):
 			return {"ability": motivation, "target": monster}
 	
 	# 2. Пьяный выстрел — только если на капитане есть эффект от «Ром»
 	if _has_rum_effect(monster):
 		var drunk = find_ability(monster, DRUNK_SHOT_ID)
-		if drunk and is_usable(monster, drunk):
+		if drunk and usable_from(drunk, monster.position_index, false):
 			var target = random_target(heroes, drunk)
 			if target:
 				return {"ability": drunk, "target": target}
@@ -78,13 +78,13 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	# 1. Проверяем, есть ли у союзника дебафф меткости → Мотивация
 	if _has_ally_accuracy_debuff(allies):
 		var motivation = find_ability(monster, MOTIVATION_ID)
-		if motivation and is_usable(monster, motivation):
+		if motivation and usable_from(motivation, monster.position_index, false):
 			return {"ability": motivation, "target": monster}
 	
 	# 2. Пьяный выстрел — только если на капитане есть эффект от «Ром»
 	if _has_rum_effect(monster):
 		var drunk = find_ability(monster, DRUNK_SHOT_ID)
-		if drunk and is_usable(monster, drunk):
+		if drunk and usable_from(drunk, monster.position_index, false):
 			var target = random_target(heroes, drunk)
 			if target:
 				return {"ability": drunk, "target": target}
@@ -111,6 +111,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

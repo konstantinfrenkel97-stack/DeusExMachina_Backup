@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Garden/Flower_fairy/flutter.tres" id="5_fl"]
 [ext_resource type="Resource" path="res://Enemies/Forest/Garden/Flower_fairy/unstoppable_bloom.tres" id="6_ub"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"flower_fairy"
@@ -24,5 +27,5 @@ face_sprite = "res://Enemies/Forest/Garden/Flower_fairy/Flower_fairy_face.png"
 battle_sprite_scale_percent = 93.0
 special_effect_type = "flower_fairy_debuff_evasion"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_sp"), ExtResource("5_fl"), ExtResource("6_ub")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

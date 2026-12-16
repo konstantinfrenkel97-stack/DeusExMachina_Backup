@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mueo7o656rje"
-path="res://.godot/imported/Драугр Налетчик.jpg-ead724c23d7dcefec64e2d5ea9d9f870.ctex"
+path="res://.godot/imported/Драугр Налетчик.jpg-5532110c3125af420710294f7a42fd77.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Dungeon/Helheim/Draugr_raider/Драугр Налетчик.jpg"
-dest_files=["res://.godot/imported/Драугр Налетчик.jpg-ead724c23d7dcefec64e2d5ea9d9f870.ctex"]
+dest_files=["res://.godot/imported/Драугр Налетчик.jpg-5532110c3125af420710294f7a42fd77.ctex"]
 
 [params]
 

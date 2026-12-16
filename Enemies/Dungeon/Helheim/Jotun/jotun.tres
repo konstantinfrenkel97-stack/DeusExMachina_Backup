@@ -7,6 +7,9 @@
 [ext_resource type="Resource" uid="uid://bl7f63kqbuphx" path="res://Enemies/Dungeon/Helheim/Jotun/jotun_might.tres" id="5_jm"]
 [ext_resource type="Resource" uid="uid://t7bfxsljpxm6" path="res://Enemies/Dungeon/Helheim/Jotun/immovable_iceberg.tres" id="6_ia"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"jotun"
@@ -25,5 +28,5 @@ battle_sprite_scale_percent = 75.0
 special_effect_type = "jotun_fog"
 is_large = true
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_wb"), ExtResource("5_jm"), ExtResource("6_ia")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

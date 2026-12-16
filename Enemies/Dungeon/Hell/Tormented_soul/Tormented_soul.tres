@@ -6,6 +6,9 @@
 [ext_resource type="Resource" path="res://Enemies/Dungeon/Hell/Tormented_soul/hear_cry.tres" id="4_a2"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="5_cr"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("2_ai")
+
 [resource]
 script = ExtResource("5_cr")
 id = &"tormented_soul"
@@ -22,5 +25,5 @@ sprite_path = "res://Enemies/Dungeon/Hell/Tormented_soul/Tormented_soul.png"
 face_sprite = "res://Enemies/Dungeon/Hell/Tormented_soul/Tormented_sould_face.png"
 special_effect_type = "soul_position_buff"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("3_a1"), ExtResource("4_a2")])
-ai_script = ExtResource("2_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

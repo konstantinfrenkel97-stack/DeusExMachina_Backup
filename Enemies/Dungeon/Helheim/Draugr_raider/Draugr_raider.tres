@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bthajoj5kgfln" path="res://ability_resource.gd" id="1_lc6qv"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="2_p1uyj"]
-[ext_resource type="Script" uid="uid://unn86yr4n88u" path="res://Enemy_logic/draugr_raider_logic.gd" id="3_ai"]
+[ext_resource type="Script" path="res://Enemy_logic/random_ai.gd" id="3_ai"]
 [ext_resource type="Resource" uid="uid://bj30b3qjp0alc" path="res://Enemies/Dungeon/Helheim/Draugr_raider/double_strike.tres" id="4_ds"]
 [ext_resource type="Resource" uid="uid://cjy1ex2b3l2na" path="res://Enemies/Dungeon/Helheim/Draugr_raider/crippling_strike.tres" id="5_cs"]
 [ext_resource type="Resource" uid="uid://cponra7fe1w33" path="res://Enemies/Dungeon/Helheim/Draugr_raider/axe_through.tres" id="6_at"]
+
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+policy = 2
 
 [resource]
 script = ExtResource("2_p1uyj")
@@ -23,5 +27,5 @@ sprite_path = "res://Enemies/Dungeon/Helheim/Draugr_raider/Драугр Нале
 face_sprite = "res://Enemies/Dungeon/Helheim/Draugr_raider/Драугр Налетчик_Face.png"
 special_effect_type = "draugr_raider"
 active_abilities = Array[ExtResource("1_lc6qv")]([ExtResource("4_ds"), ExtResource("5_cs"), ExtResource("6_at")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

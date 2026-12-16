@@ -7,6 +7,9 @@
 [ext_resource type="Resource" uid="uid://sirntndrs001" path="res://Enemies/Sea/Ships/Siren/tender_song.tres" id="5_ts"]
 [ext_resource type="Resource" uid="uid://sirntbtm0001" path="res://Enemies/Sea/Ships/Siren/to_the_bottom.tres" id="6_tb"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"siren"
@@ -24,5 +27,5 @@ face_sprite = "res://Enemies/Sea/Ships/Siren/Сирена_Face.png"
 battle_sprite_scale_percent = 98.0
 special_effect_type = "siren_ally_evasion"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_gc"), ExtResource("5_ts"), ExtResource("6_tb")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

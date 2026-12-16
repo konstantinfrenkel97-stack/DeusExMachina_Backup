@@ -6,7 +6,7 @@ class_name AnubisLogic
 
 static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
 	var heal_ab = find_by_marker(monster, "anubis_death_delay")
-	if heal_ab and is_usable(monster, heal_ab):
+	if heal_ab and usable_from(heal_ab, monster.position_index, false):
 		var low_ally: Combatant = null
 		for a in allies:
 			if a and a.current_hp > 0 and a != monster:
@@ -27,7 +27,7 @@ static func _random_usable(monster: Combatant, heroes: Array) -> Dictionary:
 		# Поддерживающие способности (Ally/All_Allies) не наводятся на врагов
 		if ab.target_type == "Ally" or ab.target_type == "All_Allies":
 			continue
-		if is_usable(monster, ab):
+		if usable_from(ab, monster.position_index, false):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -40,6 +40,6 @@ static func _random_usable(monster: Combatant, heroes: Array) -> Dictionary:
 				return {"ability": ab, "target": h}
 	return {}
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

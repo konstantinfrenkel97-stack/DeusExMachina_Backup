@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1r2wa36omnk8"
-path="res://.godot/imported/Marsh_mission_choice_background_white.png-be47eeacbcf9f165f8102304bf00db02.ctex"
+path="res://.godot/imported/Marsh_mission_choice_background_white.png-82551bd4040d8e746a34274e365c0379.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/Marsh_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/Marsh_mission_choice_background_white.png-be47eeacbcf9f165f8102304bf00db02.ctex"]
+dest_files=["res://.godot/imported/Marsh_mission_choice_background_white.png-82551bd4040d8e746a34274e365c0379.ctex"]
 
 [params]
 

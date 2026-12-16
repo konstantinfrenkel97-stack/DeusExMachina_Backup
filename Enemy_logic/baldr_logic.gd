@@ -7,7 +7,7 @@ class_name BaldrLogic
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var ultimate: AbilityResource = monster.ultimate_ability
 	if ultimate != null and ultimate.majesty_cost > 0 and monster.current_majesty >= ultimate.majesty_cost:
-		if is_usable(monster, ultimate):
+		if usable_from(ultimate, monster.position_index, false):
 			return {"ability": ultimate, "target": monster}
 
 	var usable: Array = usable_abilities(monster)
@@ -23,6 +23,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

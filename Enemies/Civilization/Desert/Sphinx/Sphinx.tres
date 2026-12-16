@@ -34,5 +34,5 @@ face_sprite = "res://Enemies/Civilization/Desert/Sphinx/Sphinx_face.png"
 battle_sprite_scale_percent = 142.0
 special_effect_type = "sphinx_debuff_immune"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_cp"), ExtResource("3_rd"), ExtResource("4_sf")])
-ai_rule = SubResource("ai_rule")
+ai = SubResource("ai_rule")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

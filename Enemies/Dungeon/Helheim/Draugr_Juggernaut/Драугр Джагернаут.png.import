@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1tbdigdtj5t7"
-path="res://.godot/imported/Драугр Джагернаут.png-7d606bf2fb311060654af73e990ef2c3.ctex"
+path="res://.godot/imported/Драугр Джагернаут.png-d1cf74fa7acbf782304ea0d2328a898f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Dungeon/Helheim/Draugr_Juggernaut/Драугр Джагернаут.png"
-dest_files=["res://.godot/imported/Драугр Джагернаут.png-7d606bf2fb311060654af73e990ef2c3.ctex"]
+dest_files=["res://.godot/imported/Драугр Джагернаут.png-d1cf74fa7acbf782304ea0d2328a898f.ctex"]
 
 [params]
 

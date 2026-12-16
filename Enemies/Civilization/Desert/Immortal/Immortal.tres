@@ -33,5 +33,5 @@ sprite_path = "res://Enemies/Civilization/Desert/Immortal/Immortal.png"
 face_sprite = "res://Enemies/Civilization/Desert/Immortal/Immortal_Face.png"
 special_effect_type = "immortal_death_shield"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_eb"), ExtResource("3_ss"), ExtResource("4_mb")])
-ai_rule = SubResource("ai_rule")
+ai = SubResource("ai_rule")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

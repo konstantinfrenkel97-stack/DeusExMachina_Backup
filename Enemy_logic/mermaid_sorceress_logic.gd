@@ -12,7 +12,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		if a and a.current_hp > 0:
 			living_allies += 1
 	var wrath_ab := find_ability(monster, OCEAN_WRATH_ID)
-	if living_allies <= 1 and wrath_ab != null and is_usable_from_position(wrath_ab, monster.position_index):
+	if living_allies <= 1 and wrath_ab != null and usable_from(wrath_ab, monster.position_index, true):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, wrath_ab):
 				return {"ability": wrath_ab, "target": h}
@@ -21,7 +21,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -38,6 +38,6 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

@@ -18,7 +18,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if ab.id == WINGS_ID:
 			wings_ab = ab
 	var usable_from = func(ab) -> bool:
-		return ab != null and is_usable(monster, ab)
+		return ab != null and usable_from(ab, monster.position_index, false)
 	if usable_from.call(acid_ab):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, acid_ab):
@@ -41,6 +41,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 				return {"ability": ab, "target": h}
 	return {}
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

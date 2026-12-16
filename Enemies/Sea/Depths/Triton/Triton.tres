@@ -31,5 +31,5 @@ face_sprite = "res://Enemies/Sea/Depths/Triton/Triton_face.png"
 battle_sprite_scale_percent = 125.0
 special_effect_type = "triton_enemy_move_armor"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_a1"), ExtResource("5_a2"), ExtResource("6_a3")])
-ai_rule = SubResource("ai_rule")
+ai = SubResource("ai_rule")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

@@ -10,25 +10,25 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	var pummel_ab := find_by_marker(monster, "minotaur_pummel")
 
 	# 1. Рёв, если ни у одного союзника нет эффекта рёва.
-	if roar_ab != null and is_usable_from_position(roar_ab, monster.position_index):
+	if roar_ab != null and usable_from(roar_ab, monster.position_index, true):
 		if not _any_ally_has_roar(allies):
 			if randf() < 0.70:
 				return {"ability": roar_ab, "target": monster}
 
 	# 2. «Боднуть» — атака по передним позициям врага.
-	if gore_ab != null and is_usable_from_position(gore_ab, monster.position_index):
+	if gore_ab != null and usable_from(gore_ab, monster.position_index, true):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, gore_ab):
 				return {"ability": gore_ab, "target": h}
 
 	# 3. «Колошматить» — атака по передним позициям врага.
-	if pummel_ab != null and is_usable_from_position(pummel_ab, monster.position_index):
+	if pummel_ab != null and usable_from(pummel_ab, monster.position_index, true):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, pummel_ab):
 				return {"ability": pummel_ab, "target": h}
 
 	# 4. Рёв как fallback (если доступен).
-	if roar_ab != null and is_usable_from_position(roar_ab, monster.position_index):
+	if roar_ab != null and usable_from(roar_ab, monster.position_index, true):
 		return {"ability": roar_ab, "target": monster}
 
 	# 5. Любая доступная способность.
@@ -36,7 +36,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
@@ -59,6 +59,6 @@ static func _any_ally_has_roar(allies: Array) -> bool:
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

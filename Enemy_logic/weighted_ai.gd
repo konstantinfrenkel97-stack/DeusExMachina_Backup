@@ -1,17 +1,17 @@
 class_name WeightedAI
-extends Resource
-## Шаблон ИИ врага, заданный данными (CharacterResource.ai_rule), а не отдельным скриптом:
+extends EnemyAI
+## Шаблон ИИ врага, заданный данными (CharacterResource.ai), а не отдельным скриптом:
 ## «особая способность на себя с шансом chance, если выполнено условие; иначе — случайная
 ## доступная способность». Шанс, способность и условие правятся в инспекторе бойца.
 ##
 ## Порядок проверок и бросков случайных чисел — тот же, что был в заменённых скриптах
 ## (проверено эталоном ИИ, _test/ai_golden_test), поэтому поведение врагов не изменилось.
-## Враги с особой логикой по-прежнему используют ai_script (Enemy_logic/*_logic.gd).
+## Враги с особой логикой — свой наследник EnemyAI (Enemy_logic/*_logic.gd).
 
 ## Как проверять, доступна ли способность с позиции бойца.
 enum UsableCheck {
-	LENIENT,  ## позиция не отмечена в usable_from_positions — доступна (EnemyAI.is_usable_from_position)
-	STRICT,   ## не отмечена — недоступна (EnemyAI.is_usable)
+	LENIENT,  ## позиция не отмечена в usable_from_positions — доступна
+	STRICT,   ## не отмечена — недоступна
 }
 enum Condition {
 	NONE,               ## без условия
@@ -42,7 +42,10 @@ enum Fallback {
 @export var fallback: Fallback = Fallback.RANDOM
 
 
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+func decide(me: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(_decide(me, ctx))
+
+func _decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
 	var heroes: Array = ctx.heroes
 	var special: AbilityResource = null
 	if roll_before_lookup:
@@ -66,8 +69,8 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
 
 func _usable(monster: Combatant, ab: AbilityResource) -> bool:
 	if usable_check == UsableCheck.STRICT:
-		return EnemyAI.is_usable(monster, ab)
-	return EnemyAI.is_usable_from_position(ab, monster.position_index)
+		return usable_from(ab, monster.position_index, false)
+	return usable_from(ab, monster.position_index, true)
 
 
 func _condition_ok(monster: Combatant) -> bool:

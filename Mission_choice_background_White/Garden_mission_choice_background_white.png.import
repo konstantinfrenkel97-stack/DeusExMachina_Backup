@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyuxf61mn6c5j"
-path="res://.godot/imported/Garden_mission_choice_background_white.png-7d140e51f3191260ceaf3a552b4c48a5.ctex"
+path="res://.godot/imported/Garden_mission_choice_background_white.png-d82473bcb706879d72e65cc2be5a7256.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Mission_choice_background_White/Garden_mission_choice_background_white.png"
-dest_files=["res://.godot/imported/Garden_mission_choice_background_white.png-7d140e51f3191260ceaf3a552b4c48a5.ctex"]
+dest_files=["res://.godot/imported/Garden_mission_choice_background_white.png-d82473bcb706879d72e65cc2be5a7256.ctex"]
 
 [params]
 

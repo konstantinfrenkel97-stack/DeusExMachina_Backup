@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Jungle/Naga_warrior/jungle_dance.tres" id="5_a3"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="6_cr"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("2_ai")
+
 [resource]
 script = ExtResource("6_cr")
 id = &"naga_warrior"
@@ -24,5 +27,5 @@ face_sprite = "res://Enemies/Forest/Jungle/Naga_warrior/Naga_warrior_face.png"
 battle_sprite_scale_percent = 104.0
 special_effect_type = "naga_move_luck"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("3_a1"), ExtResource("4_a2"), ExtResource("5_a3")])
-ai_script = ExtResource("2_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

@@ -8,7 +8,7 @@ const DEVOUR_ID := &"nanahue.devour"  # «Поглотить»
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var devour_ab := find_ability(monster, DEVOUR_ID)
-	if devour_ab != null and is_usable_from_position(devour_ab, monster.position_index):
+	if devour_ab != null and usable_from(devour_ab, monster.position_index, true):
 		# Ищем цель с периодическим уроном, по которой можно применить Поглотить.
 		if randf() < 0.70:
 			for h in heroes:
@@ -25,6 +25,6 @@ static func _has_periodic(unit: Combatant) -> bool:
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

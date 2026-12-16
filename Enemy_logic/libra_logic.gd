@@ -16,12 +16,12 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	# Равновесие: стойка (target_type = Self) — приоритет, если есть союзники.
 	if alive_allies > 0:
 		var balance_ab := find_ability(monster, BALANCE_ID)
-		if balance_ab != null and is_usable_from_position(balance_ab, monster.position_index):
+		if balance_ab != null and usable_from(balance_ab, monster.position_index, true):
 			return {"ability": balance_ab, "target": monster}
 
 	# Иначе — Дисбаланс (атака по врагу).
 	var imbalance_ab := find_ability(monster, IMBALANCE_ID)
-	if imbalance_ab != null and is_usable_from_position(imbalance_ab, monster.position_index):
+	if imbalance_ab != null and usable_from(imbalance_ab, monster.position_index, true):
 		var t = first_valid_hero(heroes, imbalance_ab)
 		if t:
 			return {"ability": imbalance_ab, "target": t}
@@ -35,7 +35,7 @@ static func _random_usable(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -47,6 +47,6 @@ static func _random_usable(monster: Combatant, heroes: Array) -> Dictionary:
 		return {"ability": ability, "target": t}
 	return {}
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_with_allies(monster, ctx.heroes, ctx.allies)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

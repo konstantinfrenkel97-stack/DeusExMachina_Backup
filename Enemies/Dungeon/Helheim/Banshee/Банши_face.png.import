@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2blq8kcwmkln"
-path="res://.godot/imported/Банши_face.png-a8f5133f98b2b5c0065db23eb444f416.ctex"
+path="res://.godot/imported/Банши_face.png-619fe6adf0b2445925cd6a4aed59f5e1.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Dungeon/Helheim/Banshee/Банши_face.png"
-dest_files=["res://.godot/imported/Банши_face.png-a8f5133f98b2b5c0065db23eb444f416.ctex"]
+dest_files=["res://.godot/imported/Банши_face.png-619fe6adf0b2445925cd6a4aed59f5e1.ctex"]
 
 [params]
 

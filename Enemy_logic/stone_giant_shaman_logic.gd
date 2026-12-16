@@ -12,13 +12,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Приоритет: «Каменная стена» если ещё не использована в этом бою
 	if wall and not monster.get_meta("shaman_used_stone_wall", false):
-		if is_usable_from_position(wall, monster.position_index):
+		if usable_from(wall, monster.position_index, true):
 			return {"ability": wall, "target": monster}
 
 	# В остальных случаях — случайный выбор, но не повторная «Каменная стена»
 	return ArenaRandomLogic.get_decision(monster, heroes, [], [wall] if wall else [])
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cd58p72ykonjo"
-path="res://.godot/imported/Triton.png-d2bd050aa69add8b3a31ca4fd5502ead.ctex"
+path="res://.godot/imported/Triton.png-4f7dd6db30ce904668701a9112e4e044.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://Enemies/Sea/Depths/Triton/Triton.png"
-dest_files=["res://.godot/imported/Triton.png-d2bd050aa69add8b3a31ca4fd5502ead.ctex"]
+dest_files=["res://.godot/imported/Triton.png-4f7dd6db30ce904668701a9112e4e044.ctex"]
 
 [params]
 

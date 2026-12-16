@@ -5,7 +5,7 @@ class_name KnightLogic
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var banish := find_by_marker(monster, "knight_banish_evil")
-	if banish != null and is_usable_from_position(banish, monster.position_index):
+	if banish != null and usable_from(banish, monster.position_index, true):
 		# Собрать всех героев с баффами и сделать один общий бросок на решение,
 		# а не по броску на каждого (иначе шанс растёт с числом баффнутых целей).
 		var buffed_targets: Array = []
@@ -26,6 +26,6 @@ static func _has_buffs(unit: Combatant) -> bool:
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

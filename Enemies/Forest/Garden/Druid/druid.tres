@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://Enemies/Forest/Garden/Druid/stimulate_growth.tres" id="5_sg"]
 [ext_resource type="Resource" path="res://Enemies/Forest/Garden/Druid/natures_wrath.tres" id="6_nw"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("3_ai")
+
 [resource]
 script = ExtResource("2_cr")
 id = &"druid"
@@ -24,5 +27,5 @@ face_sprite = "res://Enemies/Forest/Garden/Druid/Druid_face.png"
 battle_sprite_scale_percent = 88.0
 special_effect_type = "druid_regen_aura"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("4_hg"), ExtResource("5_sg"), ExtResource("6_nw")])
-ai_script = ExtResource("3_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

@@ -10,7 +10,7 @@ static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array
 	var halt_ab := find_by_marker(monster, "guardsman_halt")
 
 	# Чётный раунд: попытаться использовать «Стой, кто идёт!»
-	if halt_ab != null and current_round % 2 == 0 and is_usable_from_position(halt_ab, monster.position_index):
+	if halt_ab != null and current_round % 2 == 0 and usable_from(halt_ab, monster.position_index, true):
 		# Проверить, нет ли уже активной стойки у другого Стражника
 		var someone_has_halt = false
 		for a in allies:
@@ -31,7 +31,7 @@ static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, e
 	for ab in monster.active_abilities:
 		if ab == null or ab == exclude_ab:
 			continue
-		if is_usable_from_position(ab, monster.position_index):
+		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
 		return {}
@@ -50,6 +50,6 @@ static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, e
 	return {}
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision_castle(monster, ctx.heroes, ctx.allies, ctx.current_round)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision_castle(monster, ctx.heroes, ctx.allies, ctx.current_round))

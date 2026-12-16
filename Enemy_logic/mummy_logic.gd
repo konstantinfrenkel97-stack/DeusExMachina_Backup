@@ -6,7 +6,7 @@ class_name MummyLogic
 
 static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var curse_ab = find_by_marker(monster, "mummy_ancient_curse")
-	if curse_ab and is_usable(monster, curse_ab):
+	if curse_ab and usable_from(curse_ab, monster.position_index, false):
 		var any_cursed = false
 		for h in heroes:
 			if h and h.current_hp > 0:
@@ -23,6 +23,6 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	return random_decision_strict(monster, heroes)
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://bbkco17hwplfq" path="res://Enemy_logic/ra_logic.gd" id="5_ai"]
 [ext_resource type="Script" uid="uid://briall6wwu3rx" path="res://character_resource.gd" id="6_cr"]
 
+[sub_resource type="Resource" id="enemy_ai"]
+script = ExtResource("5_ai")
+
 [resource]
 script = ExtResource("6_cr")
 id = &"ra_priest"
@@ -22,5 +25,5 @@ sprite_path = "res://Enemies/Civilization/Desert/Ra_Priest/Priestess of Ra.png"
 face_sprite = "res://Enemies/Civilization/Desert/Ra_Priest/Priestess of Ra_Face.png"
 special_effect_type = "ra_no_location_damage"
 active_abilities = Array[ExtResource("1_ab")]([ExtResource("2_in"), ExtResource("3_sg")])
-ai_script = ExtResource("5_ai")
+ai = SubResource("enemy_ai")
 metadata/_custom_type_script = "uid://briall6wwu3rx"

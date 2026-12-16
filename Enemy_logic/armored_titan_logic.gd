@@ -12,7 +12,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Нет баффа брони и Несокрушимый доступен — 70% шанс
 	if not has_armor_buff and indestructible != null:
-		if is_usable(monster, indestructible):
+		if usable_from(indestructible, monster.position_index, false):
 			if randf() < 0.70:
 				return {"ability": indestructible, "target": monster}
 
@@ -40,6 +40,6 @@ static func _has_armor_buff(unit: Combatant) -> bool:
 	return false
 
 
-## Вход для BattleAI (код-ревью п.5): данные боя — в ctx.
-static func decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
-	return get_decision(monster, ctx.heroes)
+## Решение на ход (EnemyAI.decide): данные боя — в ctx.
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
