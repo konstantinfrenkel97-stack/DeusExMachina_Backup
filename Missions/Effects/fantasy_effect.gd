@@ -22,7 +22,7 @@ func apply() -> void:
 		Kind.MAX_BONUS:
 			CampaignState.library_max_fantasy_bonus = maxi(0, CampaignState.library_max_fantasy_bonus + amount)
 		Kind.REGEN_PER_TURN:
-			CombatManager.mission_fantasy_regen_per_turn += amount
+			MissionState.run.fantasy_regen_per_turn += amount
 
 
 ## Ошибки в данных этого эффекта (пустые ссылки, неизвестные id, нулевые значения) — для

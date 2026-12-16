@@ -435,7 +435,7 @@ class BotOutcome extends BattleOutcome:
 		if _scene.state.battle_ending:
 			return
 		_scene.state.battle_ending = true
-		if CombatManager.is_mission_battle:
+		if CombatManager.battle.from_mission:
 			_sync_campaign_hero_health()
 			_sync_mission_hero_majesty()
 			if victory:
@@ -445,11 +445,12 @@ class BotOutcome extends BattleOutcome:
 
 	## Как _return_to_mission_after_battle()/_return_to_mission_after_defeat(), без смены сцены.
 	func bot_return_to_mission(victory: bool) -> void:
-		CombatManager.is_mission_battle = false
 		if victory:
 			_apply_post_battle_outcome_effects()
+			CombatManager.new_battle_request()
 			if not MissionState.advance_after_battle():
 				MissionState.pending_mission_end_kind = MissionState.MissionEndKind.VICTORY
 		else:
 			_clear_post_battle_outcome_effects()
+			CombatManager.new_battle_request()
 			MissionState.pending_mission_end_kind = MissionState.MissionEndKind.DEFEAT

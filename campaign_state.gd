@@ -574,13 +574,13 @@ func complete_mission(path: String) -> bool:
 	SaveSystem.save_game(_AUTOSAVE_SLOT_NAME)
 	return true
 
-## Лечит отряд миссии (MissionState.selected_heroes) на heal_percent % от максимального
+## Лечит отряд миссии (MissionState.run.heroes) на heal_percent % от максимального
 ## HP каждого живого бога — часть завершения миссии (100% только после вступительной,
 ## 10% после любой другой, см. complete_mission).
 func _heal_mission_team(heal_percent: int) -> void:
 	if heal_percent <= 0:
 		return
-	for hero_path in MissionState.selected_heroes:
+	for hero_path in MissionState.run.heroes:
 		var clean_hero_path: String = str(hero_path).strip_edges()
 		if clean_hero_path == "" or gods.is_god_dead(clean_hero_path):
 			continue

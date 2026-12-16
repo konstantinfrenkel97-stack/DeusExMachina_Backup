@@ -37,19 +37,19 @@ func apply_pending_mission_modifiers() -> void:
 	_apply_battle_start_item_effects()
 	_state.rum_spell_whole_team_active = CombatManager.battle.rum_spell_whole_team
 	CombatManager.battle.rum_spell_whole_team = false
-	# Иммунитеты локаций (единая очередь, см. CombatManager.pending_location_immunities).
+	# Иммунитеты локаций (единая очередь, см. MissionState.run.location_immunities).
 	# "desert"/"hell"/"island" расходуются целиком в начале КАЖДОГО следующего боя,
 	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
 	# сюда не входит — он не привязан к старту боя и живёт в массиве до тех пор, пока его не
 	# заберёт battle_locations.gd::_location_helheim() в бою, где локация реально Хельхейм.
-	_state.desert_immune_this_battle = CombatManager.pending_location_immunities.has(String(Locations.DESERT))
-	_state.hell_immune_this_battle = CombatManager.pending_location_immunities.has(String(Locations.HELL))
-	_state.island_immune_this_battle = CombatManager.pending_location_immunities.has(String(Locations.ISLAND))
+	_state.desert_immune_this_battle = MissionState.run.location_immunities.has(String(Locations.DESERT))
+	_state.hell_immune_this_battle = MissionState.run.location_immunities.has(String(Locations.HELL))
+	_state.island_immune_this_battle = MissionState.run.location_immunities.has(String(Locations.ISLAND))
 	var _kept_immunities: Array[String] = []
-	for _tag in CombatManager.pending_location_immunities:
+	for _tag in MissionState.run.location_immunities:
 		if _tag == "helheim_fog":
 			_kept_immunities.append(_tag)
-	CombatManager.pending_location_immunities = _kept_immunities
+	MissionState.run.location_immunities = _kept_immunities
 	CombatManager.battle.enemy_modifiers = []
 	CombatManager.battle.hero_modifiers = []
 
@@ -195,7 +195,7 @@ func _apply_pending_mission_party_effects() -> void:
 				_apply_mission_buff(buff, enemy)
 	_apply_pending_mission_target_effects()
 	# Баффы на весь отряд, действующие до конца миссии (не очищаются здесь — применяются в каждом бою).
-	for buff in CombatManager.mission_team_buffs:
+	for buff in MissionState.run.team_buffs:
 		if buff == null:
 			continue
 		for unit_value in _state.heroes_team:
@@ -203,7 +203,7 @@ func _apply_pending_mission_party_effects() -> void:
 			if team_buff_hero != null and team_buff_hero.current_hp > 0:
 				_apply_mission_buff(buff, team_buff_hero)
 	# Баффы на конкретных богов, действующие до конца миссии (не очищаются здесь — применяются в каждом бою).
-	for entry_value in CombatManager.mission_target_buffs:
+	for entry_value in MissionState.run.target_buffs:
 		if not (entry_value is Dictionary):
 			continue
 		var entry: Dictionary = entry_value
@@ -360,7 +360,7 @@ func spawn_teams_from_resources():
 			hero.source_resource_path = hero_path
 			hero.current_hp = clampi(CampaignState.gods.get_god_current_hp(hero_path), 0, hero.max_hp)
 			hero.refresh_passive_auras()
-			if CombatManager.is_mission_battle:
+			if CombatManager.battle.from_mission:
 				hero.current_majesty = MissionState.get_hero_majesty(hero_path)
 			hero.is_enemy = false
 			hero.position_index = i

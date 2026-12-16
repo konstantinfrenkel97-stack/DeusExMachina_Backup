@@ -221,7 +221,7 @@ func _ready():
 		_menus.show_location_visited_hint_if_needed(CombatManager.selected_location_id)
 		# Боевая музыка локации — только для боёв внутри миссии (см. MusicManager);
 		# возврат к non_battle треку миссии — в _exit_tree() ниже.
-		if CombatManager.is_mission_battle:
+		if CombatManager.battle.from_mission:
 			MusicManager.play_battle(CombatManager.selected_location_id)
 	locations.location_mountains_label()
 	_start.apply_pending_mission_modifiers()

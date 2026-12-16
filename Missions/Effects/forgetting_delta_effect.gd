@@ -11,7 +11,7 @@ class_name ForgettingDeltaEffect
 func apply() -> void:
 	if amount == 0.0:
 		return
-	for hero_path in MissionState.selected_heroes:
+	for hero_path in MissionState.run.heroes:
 		var clean_path: String = str(hero_path).strip_edges()
 		if clean_path == "" or CampaignState.gods.is_god_dead(clean_path):
 			continue

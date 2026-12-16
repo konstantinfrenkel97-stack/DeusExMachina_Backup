@@ -10,7 +10,7 @@ extends "res://Missions/mission_scene.gd"
 ##
 ## Узел создаётся через new() и НЕ добавляется в дерево: интерфейс сцены не нужен.
 
-## "choose" — показать текущую сцену (MissionState.current_scene) и выбрать вариант;
+## "choose" — показать текущую сцену (MissionState.run.scene) и выбрать вариант;
 ## "battle" — бой подготовлен (CombatManager заполнен), его нужно сыграть;
 ## "finish" — миссия окончена, исход в bot_victory / bot_end_reason.
 var bot_action: String = ""
@@ -33,8 +33,8 @@ func bot_enter() -> void:
 			bot_end_reason = "victory" if was_victory else "battle_loss"
 		_finish_mission(was_victory, true)
 		return
-	if MissionState.current_scene == null and MissionState.current_mission != null and not MissionState.current_mission.scenes.is_empty():
-		MissionState.set_current_scene(MissionState.current_mission.scenes[0] as MissionSceneResource)
+	if MissionState.run.scene == null and MissionState.run.mission != null and not MissionState.run.mission.scenes.is_empty():
+		MissionState.set_current_scene(MissionState.run.mission.scenes[0] as MissionSceneResource)
 	bot_action = "choose"
 
 
@@ -53,7 +53,7 @@ func _pick_outcome(choice: MissionChoice) -> MissionOutcome:
 	var stat_check: StatCheck = choice.stat_check
 	if stat_check == null:
 		return super(choice)
-	var chance: float = stat_check.success_chance_percent(MissionState.selected_heroes, MissionState.pending_check_difficulty_delta)
+	var chance: float = stat_check.success_chance_percent(MissionState.run.heroes, MissionState.run.check_difficulty_delta)
 	var picked := super(choice)
 	bot_last_check = {
 		"stat": stat_check.display_stat(),
@@ -75,14 +75,14 @@ func _apply_outcome_effects(outcome: MissionOutcome) -> void:
 		_advance_or_finish_mission()
 		return
 	if _apply_outcome_state(outcome):
-		bot_end_reason = "rest_counter" if MissionState.outcome_forced_failure else "scripted_failure"
+		bot_end_reason = "rest_counter" if MissionState.run.forced_failure else "scripted_failure"
 		_finish_mission(false, true)
 		return
 	if outcome.restart_current_scene:
 		bot_action = "choose"
 		return
 	if outcome.battle != null:
-		MissionState.next_scene_after_battle = outcome.next_scene
+		MissionState.run.next_scene_after_battle = outcome.next_scene
 		_launch_battle(outcome.battle, outcome)
 		return
 	if outcome.next_scene != null:
@@ -102,11 +102,11 @@ func _handle_legacy(choice: MissionChoice) -> void:
 	var next_scene: MissionSceneResource = choice.next_scene
 	var formation: FormationResource = choice.formation
 	if formation != null or choice.launch_battle:
-		MissionState.next_scene_after_battle = next_scene
+		MissionState.run.next_scene_after_battle = next_scene
 		if formation != null:
 			CombatManager.battle.formation_enemies = formation.get_enemy_paths()
 		_apply_mission_location()
-		CombatManager.is_mission_battle = true
+		CombatManager.battle.from_mission = true
 		_prepare_legacy_direct_battle(formation)
 		bot_action = "battle"
 		return

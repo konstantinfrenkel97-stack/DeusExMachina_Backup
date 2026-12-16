@@ -37,24 +37,24 @@ func on_unit_damaged(_amount: int, unit: Combatant):
 	_events.unit_damaged.emit(unit)
 	_track_mission_damage_stats(unit, _amount)
 
-## Статистика урона за миссию (см. MissionState.hero_battle_stats), для итогового
+## Статистика урона за миссию (см. MissionState.run.hero_battle_stats), для итогового
 ## экрана после её завершения. «Получено» — считаем прямо на пострадавшем боге.
 ## «Нанесено» — приписываем текущему активному юниту хода, если это бог, а урон
 ## получил враг (эвристика: не проходит per-source атрибуцию через все точки
 ## take_damage(), но верно покрывает подавляющее большинство реального урона —
 ## прямые попадания способностей/ульт/заклинаний — и не путает урон себе/от эффектов).
 func _track_mission_damage_stats(unit: Combatant, amount: int) -> void:
-	if not CombatManager.is_mission_battle or unit == null or amount <= 0:
+	if not CombatManager.battle.from_mission or unit == null or amount <= 0:
 		return
 	if not unit.is_enemy and unit.source_resource_path != "":
 		MissionState.add_hero_damage_taken(unit.source_resource_path, amount)
 	elif unit.is_enemy and _state.active_unit != null and not _state.active_unit.is_enemy and _state.active_unit.source_resource_path != "":
 		MissionState.add_hero_damage_dealt(_state.active_unit.source_resource_path, amount)
 
-## Учёт исцеления за миссию (см. MissionState.hero_battle_stats) — только для героев,
+## Учёт исцеления за миссию (см. MissionState.run.hero_battle_stats) — только для героев,
 ## считаем прямо на исцелённом боге (кто вылечил — не различаем, как и с уроном выше).
 func on_unit_healed(amount: int, unit: Combatant) -> void:
-	if not CombatManager.is_mission_battle or unit == null or amount <= 0:
+	if not CombatManager.battle.from_mission or unit == null or amount <= 0:
 		return
 	if not unit.is_enemy and unit.source_resource_path != "":
 		MissionState.add_hero_damage_healed(unit.source_resource_path, amount)

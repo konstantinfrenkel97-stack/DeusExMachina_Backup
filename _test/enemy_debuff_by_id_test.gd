@@ -26,10 +26,10 @@ func _run():
 	for attempt in 12:
 		CampaignState.reset_all()
 		for g in squad: CampaignState.add_god(g)
-		CombatManager.reset_mission()
-		CombatManager.mission_heroes = squad.duplicate(); CombatManager.mission_heroes_set = true
+		MissionState.clear_mission_run()
+		MissionState.run.heroes = squad.duplicate(); MissionState.run.heroes_set = true
 		MissionState.start_mission(load(MISSION), squad)
-		MissionState.current_scene = load(SCENE)
+		MissionState.run.scene = load(SCENE)
 		get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 		var tw := Time.get_ticks_msec()
 		while Time.get_ticks_msec() - tw < 8000:

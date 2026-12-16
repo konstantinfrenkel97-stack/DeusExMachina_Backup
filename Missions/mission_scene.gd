@@ -43,9 +43,9 @@ func _ready() -> void:
 		MissionState.pending_mission_end_kind = MissionState.MissionEndKind.NONE
 		_finish_mission(was_victory, true)
 		return
-	if MissionState.current_scene == null and MissionState.current_mission != null and not MissionState.current_mission.scenes.is_empty():
-		MissionState.set_current_scene(MissionState.current_mission.scenes[0] as MissionSceneResource)
-	_load_scene(MissionState.current_scene)
+	if MissionState.run.scene == null and MissionState.run.mission != null and not MissionState.run.mission.scenes.is_empty():
+		MissionState.set_current_scene(MissionState.run.mission.scenes[0] as MissionSceneResource)
+	_load_scene(MissionState.run.scene)
 
 func _prepare_layout() -> void:
 	image_rect.custom_minimum_size = Vector2(0, 120)
@@ -116,7 +116,7 @@ func _build_mission_heroes_row() -> void:
 	# Pos1 (индекс 0) — ближайшая к врагам позиция на поле боя, т.е. самая ПРАВАЯ.
 	# Отображаем в том же порядке, что и на экране выбора отряда (mission_select.gd/
 	# battle_setup.gd), иначе портреты здесь оказываются зеркально перевёрнуты.
-	var selected_heroes: Array = MissionState.selected_heroes
+	var selected_heroes: Array = MissionState.run.heroes
 	for visual_index in range(selected_heroes.size()):
 		var hero_index: int = selected_heroes.size() - 1 - visual_index
 		var hero_path = selected_heroes[hero_index]
@@ -239,7 +239,7 @@ func _on_language_changed(_locale: String) -> void:
 	if _shown_outcome != null:
 		_present_outcome(_shown_outcome, _shown_outcome_choice)
 	else:
-		_load_scene(MissionState.current_scene)
+		_load_scene(MissionState.run.scene)
 
 func _load_scene(scene: MissionSceneResource) -> void:
 	_shown_outcome = null
@@ -362,11 +362,11 @@ func _apply_stat_check_icon_label(btn: Button, choice: MissionChoice) -> void:
 
 
 func _stat_check_success_percent(stat_check: StatCheck) -> int:
-	var chance: float = stat_check.success_chance_percent(MissionState.selected_heroes, MissionState.pending_check_difficulty_delta)
+	var chance: float = stat_check.success_chance_percent(MissionState.run.heroes, MissionState.run.check_difficulty_delta)
 	return int(round(chance))
 
 
-## Бог, нужный для этого выбора, должен быть В ОТРЯДЕ ЭТОЙ МИССИИ (MissionState.selected_heroes),
+## Бог, нужный для этого выбора, должен быть В ОТРЯДЕ ЭТОЙ МИССИИ (MissionState.run.heroes),
 ## а не просто где-то открыт в общем ростере игрока — иначе "уникальные" варианты оставались бы
 ## доступны, даже если игрок не взял нужного бога на задание.
 func _is_choice_available(choice: MissionChoice) -> bool:
@@ -376,7 +376,7 @@ func _is_choice_available(choice: MissionChoice) -> bool:
 	var god_path := required_god.resource_path
 	if god_path == "":
 		return true
-	for hero_path in MissionState.selected_heroes:
+	for hero_path in MissionState.run.heroes:
 		if str(hero_path).strip_edges() == god_path:
 			return true
 	return false
@@ -391,18 +391,18 @@ func _on_choice_pressed(choice: MissionChoice) -> void:
 func _pick_outcome(choice: MissionChoice) -> MissionOutcome:
 	var stat_check: StatCheck = choice.stat_check
 	if stat_check != null:
-		var difficulty_delta: int = MissionState.pending_check_difficulty_delta
-		MissionState.pending_check_difficulty_delta = 0
-		# Именно отряд ЭТОЙ миссии (MissionState.selected_heroes), а не весь открытый ростер —
+		var difficulty_delta: int = MissionState.run.check_difficulty_delta
+		MissionState.run.check_difficulty_delta = 0
+		# Именно отряд ЭТОЙ миссии (MissionState.run.heroes), а не весь открытый ростер —
 		# иначе шанс считался бы по богам, которых игрок с собой даже не взял.
-		var chance: float = stat_check.success_chance_percent(MissionState.selected_heroes, difficulty_delta)
+		var chance: float = stat_check.success_chance_percent(MissionState.run.heroes, difficulty_delta)
 		var success: bool = randf() * 100.0 < chance
 		print("[Миссия] Проверка %s: шанс %.0f%% -> %s" % [stat_check.display_stat(), chance, "УСПЕХ" if success else "ПРОВАЛ"])
 		return choice.success_outcome if success else choice.failure_outcome
 	var flag_outcomes: Dictionary = choice.flag_outcomes
 	if not flag_outcomes.is_empty():
 		for flag_name in flag_outcomes.keys():
-			if MissionState.mission_flags.get(str(flag_name), false):
+			if MissionState.run.flags.get(str(flag_name), false):
 				return flag_outcomes[flag_name] as MissionOutcome
 	return choice.outcome
 
@@ -518,14 +518,14 @@ func _apply_outcome_effects(outcome: MissionOutcome) -> void:
 		_finish_mission(false, true)
 		return
 	# Перезапустить текущую сцену (циклы вроде "Отдохнуть ещё немного" → та же сцена
-	# заново). MissionState.current_scene уже указывает на эту сцену — Godot не
+	# заново). MissionState.run.scene уже указывает на эту сцену — Godot не
 	# позволяет .tres ссылаться на самого себя через ext_resource (next_scene), поэтому
 	# цикл реализован кодом, а не данными: просто не меняем current_scene и перезагружаем.
 	if outcome.restart_current_scene:
 		get_tree().reload_current_scene()
 		return
 	if outcome.battle != null:
-		MissionState.next_scene_after_battle = outcome.next_scene
+		MissionState.run.next_scene_after_battle = outcome.next_scene
 		_launch_battle(outcome.battle, outcome)
 		return
 	if outcome.next_scene != null:
@@ -540,9 +540,9 @@ func _apply_outcome_effects(outcome: MissionOutcome) -> void:
 func _apply_outcome_state(outcome: MissionOutcome) -> bool:
 	for reward in outcome.rewards:
 		_grant_and_record_reward(reward)
-	MissionState.outcome_forced_failure = false
+	MissionState.run.forced_failure = false
 	outcome.apply_effects()
-	return outcome.end_mission_as_failure or MissionState.outcome_forced_failure
+	return outcome.end_mission_as_failure or MissionState.run.forced_failure
 
 func _launch_battle(battle: BattleConfig, outcome: MissionOutcome = null) -> void:
 	_prepare_direct_battle(battle)
@@ -566,11 +566,7 @@ func _arm_post_battle_effects(outcome: MissionOutcome) -> void:
 				CombatManager.battle.hero_hp_snapshot[hero_path] = CampaignState.gods.get_god_current_hp(hero_path)
 
 func _prepare_direct_battle(battle: BattleConfig) -> void:
-	CombatManager.battle.heroes = ["", "", "", ""]
-	for i in range(min(4, CombatManager.mission_heroes.size())):
-		var hero_path: String = CombatManager.mission_heroes[i]
-		if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
-			CombatManager.battle.heroes[i] = hero_path
+	CombatManager.battle.heroes = MissionState.run.battle_heroes()
 	CombatManager.battle.enemies = ["", "", "", ""]
 	var formation: FormationResource = battle.formation
 	if formation != null:
@@ -587,11 +583,11 @@ func _prepare_direct_battle(battle: BattleConfig) -> void:
 	else:
 		CombatManager.battle.location_id = location_id
 	CombatManager.select_location(location_id)
-	CombatManager.is_mission_battle = true
+	CombatManager.battle.from_mission = true
 
 ## Забвение за миссию: +MISSION_FORGETTING каждому богу отряда ОДИН раз — когда миссия
 ## заканчивается (победой, поражением или уходом), а не за каждый бой: «растёт на 0.5 за
-## каждую миссию» (character_resource.gd). Павшие в этой миссии (CombatManager.mission_dead_heroes)
+## каждую миссию» (character_resource.gd). Павшие в этой миссии (MissionState.run.dead_heroes)
 ## его не получают — им уже начислено 2 за гибель (battle_outcome.gd::_apply_death_fading), и
 ## миссию они заканчивают ровно с +2. Вступительная миссия — ознакомительная, без забвения.
 const MISSION_FORGETTING := 0.5
@@ -602,21 +598,17 @@ func _apply_mission_end_forgetting() -> void:
 	if _mission_end_forgetting_applied:
 		return
 	_mission_end_forgetting_applied = true
-	if MissionState.current_mission == null or MissionState.current_mission.resource_path == _FIRST_BATTLE_MISSION_PATH:
+	if MissionState.run.mission == null or MissionState.run.mission.resource_path == _FIRST_BATTLE_MISSION_PATH:
 		return
-	for hero_path in MissionState.selected_heroes:
+	for hero_path in MissionState.run.heroes:
 		var clean_path: String = str(hero_path).strip_edges()
-		if clean_path == "" or CampaignState.gods.is_god_dead(clean_path) or CombatManager.mission_dead_heroes.has(clean_path):
+		if clean_path == "" or CampaignState.gods.is_god_dead(clean_path) or MissionState.run.dead_heroes.has(clean_path):
 			continue
 		CampaignState.gods.add_god_forgetting(clean_path, MISSION_FORGETTING)
 		MissionState.add_hero_forgetting_gained(clean_path, MISSION_FORGETTING)
 
 func _prepare_legacy_direct_battle(formation) -> void:
-	CombatManager.battle.heroes = ["", "", "", ""]
-	for i in range(min(4, CombatManager.mission_heroes.size())):
-		var hero_path: String = CombatManager.mission_heroes[i]
-		if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
-			CombatManager.battle.heroes[i] = hero_path
+	CombatManager.battle.heroes = MissionState.run.battle_heroes()
 	if formation != null:
 		var enemies: Array[String] = formation.get_enemy_paths()
 		CombatManager.battle.enemies = ["", "", "", ""]
@@ -630,17 +622,17 @@ func _handle_legacy(choice: MissionChoice) -> void:
 	var next_scene: MissionSceneResource = choice.next_scene
 	var formation: FormationResource = choice.formation
 	if formation != null:
-		MissionState.next_scene_after_battle = next_scene
+		MissionState.run.next_scene_after_battle = next_scene
 		CombatManager.battle.formation_enemies = formation.get_enemy_paths()
 		_apply_mission_location()
-		CombatManager.is_mission_battle = true
+		CombatManager.battle.from_mission = true
 		_prepare_legacy_direct_battle(formation)
 		SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 		return
 	if choice.launch_battle:
-		MissionState.next_scene_after_battle = next_scene
+		MissionState.run.next_scene_after_battle = next_scene
 		_apply_mission_location()
-		CombatManager.is_mission_battle = true
+		CombatManager.battle.from_mission = true
 		_prepare_legacy_direct_battle(formation)
 		SceneTransition.change_scene_with_fade("res://Battle/battle_scene.tscn")
 		return
@@ -654,7 +646,7 @@ func _handle_legacy(choice: MissionChoice) -> void:
 ## локация без фона выбора миссии («Книга») или без локации — фон-картинки нет, остаётся тёмная
 ## подложка Background (ColorRect) как и раньше.
 func _update_location_background() -> void:
-	var loc: LocationResource = MissionState.current_mission.location if MissionState.current_mission != null else null
+	var loc: LocationResource = MissionState.run.mission.location if MissionState.run.mission != null else null
 	var bg_path: String = loc.mission_choice_background_path if loc != null else ""
 	if bg_path != "" and ResourceLoader.exists(bg_path):
 		location_background.texture = load(bg_path)
@@ -663,8 +655,8 @@ func _update_location_background() -> void:
 		location_background.visible = false
 
 func _apply_mission_location() -> void:
-	if MissionState.current_mission != null:
-		CombatManager.battle.location_id = MissionState.current_mission.get_location_id()
+	if MissionState.run.mission != null:
+		CombatManager.battle.location_id = MissionState.run.mission.get_location_id()
 
 func _advance_or_finish_mission() -> void:
 	if MissionState.advance_to_next_scene():
@@ -682,12 +674,12 @@ func _finish_mission(victory: bool = true, show_summary: bool = true) -> void:
 	if return_path == "":
 		return_path = "res://Campaign/campaign_screen.tscn"
 	_pending_finish_return_path = return_path
-	if MissionState.current_mission != null:
-		var finished_mission_path := MissionState.current_mission.resource_path
+	if MissionState.run.mission != null:
+		var finished_mission_path := MissionState.run.mission.resource_path
 		MusicManager.on_mission_finished(finished_mission_path, victory)
 		MissionState.last_completed_mission_path = finished_mission_path
 		if victory and CampaignState.complete_mission(finished_mission_path):
-			MissionState.granted_rewards.append({
+			MissionState.run.granted_rewards.append({
 				"kind": Reward.Kind.CURRENCY,
 				"resource_path": CampaignState.THOUGHTS_PATH,
 				"amount": CampaignState.MISSION_COMPLETION_THOUGHTS_REWARD,
@@ -757,7 +749,7 @@ func _on_mission_banner_input(event: InputEvent) -> void:
 	_show_mission_reward_summary()
 
 ## Экран статистики миссии — урон нанесён/получен/исцелён за всю миссию по каждому
-## богу отряда (MissionState.hero_battle_stats). Последний из итоговых экранов, после
+## богу отряда (MissionState.run.hero_battle_stats). Последний из итоговых экранов, после
 ## наград (см. _finish_mission).
 func _show_mission_stats_summary() -> void:
 	if _mission_stats_overlay != null and is_instance_valid(_mission_stats_overlay):
@@ -829,7 +821,7 @@ func _on_mission_stats_continue_pressed() -> void:
 
 func _populate_mission_stats_summary(content: VBoxContainer) -> void:
 	var hero_paths: Array[String] = []
-	for hero_path_value in MissionState.selected_heroes:
+	for hero_path_value in MissionState.run.heroes:
 		var clean_path: String = str(hero_path_value).strip_edges()
 		if clean_path != "" and not hero_paths.has(clean_path):
 			hero_paths.append(clean_path)
@@ -847,13 +839,13 @@ func _populate_mission_stats_summary(content: VBoxContainer) -> void:
 	var max_taken := 1
 	var max_healed := 1
 	for hero_path in hero_paths:
-		var entry: Dictionary = MissionState.hero_battle_stats.get(hero_path, {})
+		var entry: Dictionary = MissionState.run.hero_battle_stats.get(hero_path, {})
 		max_dealt = maxi(max_dealt, int(entry.get("dealt", 0)))
 		max_taken = maxi(max_taken, int(entry.get("taken", 0)))
 		max_healed = maxi(max_healed, int(entry.get("healed", 0)))
 
 	for hero_path in hero_paths:
-		var entry: Dictionary = MissionState.hero_battle_stats.get(hero_path, {})
+		var entry: Dictionary = MissionState.run.hero_battle_stats.get(hero_path, {})
 		_add_hero_stats_row(content, hero_path, int(entry.get("dealt", 0)), int(entry.get("taken", 0)), int(entry.get("healed", 0)), max_dealt, max_taken, max_healed, float(entry.get("forgetting", 0.0)))
 
 func _add_hero_stats_row(content: VBoxContainer, hero_path: String, dealt: int, taken: int, healed: int, max_dealt: int, max_taken: int, max_healed: int, forgetting_gained: float = 0.0) -> void:
@@ -1003,7 +995,7 @@ func _populate_reward_summary(content: VBoxContainer) -> void:
 	var item_paths: Array[String] = []
 	var item_counts: Dictionary = {}
 	var god_paths: Array[String] = []
-	for entry_value in MissionState.granted_rewards:
+	for entry_value in MissionState.run.granted_rewards:
 		var entry := entry_value as Dictionary
 		if entry == null:
 			continue
@@ -1146,10 +1138,10 @@ func _complete_mission_return() -> void:
 		return_path = "res://Campaign/campaign_screen.tscn"
 	MusicManager.stop_mission()
 	# Расходуемые артефакты (Бочка пороха) сгорают у всех богов, отыгравших миссию.
-	for hero_path in MissionState.selected_heroes:
+	for hero_path in MissionState.run.heroes:
 		CampaignState.consume_single_mission_items(hero_path)
 	MissionState.clear_mission_run()
-	CombatManager.reset_mission()
+	CombatManager.new_battle_request()
 	get_tree().change_scene_to_file(return_path)
 func _res_prop(resource, prop: String, default_value = null):
 	if resource == null:

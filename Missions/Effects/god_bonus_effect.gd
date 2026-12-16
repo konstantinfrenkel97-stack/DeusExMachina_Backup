@@ -51,7 +51,7 @@ func _target_path() -> String:
 static func hero_with_highest_armor() -> String:
 	var best_path: String = ""
 	var best_armor: int = -1
-	for hero_path_value in MissionState.selected_heroes:
+	for hero_path_value in MissionState.run.heroes:
 		var hero_path: String = str(hero_path_value).strip_edges()
 		if hero_path == "" or CampaignState.gods.is_god_dead(hero_path):
 			continue

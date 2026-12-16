@@ -1,7 +1,7 @@
 extends MissionEffect
 class_name FlagEffect
 
-## Ставит флаг: флаг МИССИИ (MissionState.mission_flags, сбрасывается при старте и конце
+## Ставит флаг: флаг МИССИИ (MissionState.run.flags, сбрасывается при старте и конце
 ## миссии, его читает MissionChoice.flag_outcomes) или сюжетный флаг КАМПАНИИ
 ## (CampaignState.story_flags, навсегда — напр. "Откровенность Локи").
 ## Заменяет бывшие поля MissionOutcome.set_mission_flag / set_story_flag.
@@ -19,7 +19,7 @@ func apply() -> void:
 	if scope == Scope.STORY:
 		CampaignState.set_story_flag(name)
 	else:
-		MissionState.mission_flags[name] = true
+		MissionState.run.flags[name] = true
 
 
 ## Ошибки в данных этого эффекта (пустые ссылки, неизвестные id, нулевые значения) — для

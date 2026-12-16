@@ -59,8 +59,8 @@ func location_helheim():
 		_events.background_changed.emit("")
 
 	# Йотун: удваивает шанс тумана, пока жив хотя бы 1 йотун
-	if CombatManager.pending_location_immunities.has("helheim_fog"):
-		CombatManager.pending_location_immunities.erase("helheim_fog")  # снимает только 1 заряд
+	if MissionState.run.location_immunities.has("helheim_fog"):
+		MissionState.run.location_immunities.erase("helheim_fog")  # снимает только 1 заряд
 		_events.add_log("[" + Tr.t("Хельхейм") + "] " + Tr.t("Туман не появляется в этот раунд."))
 		return
 

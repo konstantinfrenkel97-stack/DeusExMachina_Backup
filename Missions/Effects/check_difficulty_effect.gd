@@ -10,7 +10,7 @@ class_name CheckDifficultyEffect
 
 func apply() -> void:
 	if delta != 0:
-		MissionState.pending_check_difficulty_delta += delta
+		MissionState.run.check_difficulty_delta += delta
 
 
 ## Ошибки в данных этого эффекта (пустые ссылки, неизвестные id, нулевые значения) — для

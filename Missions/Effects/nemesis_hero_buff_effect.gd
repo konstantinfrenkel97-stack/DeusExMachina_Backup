@@ -23,7 +23,7 @@ func apply() -> void:
 		return
 	var targets: Array[String] = []
 	if all_heroes:
-		for hero_path_value in MissionState.selected_heroes:
+		for hero_path_value in MissionState.run.heroes:
 			var hero_path: String = str(hero_path_value).strip_edges()
 			if hero_path != "":
 				targets.append(hero_path)

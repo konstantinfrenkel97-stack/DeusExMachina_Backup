@@ -69,7 +69,7 @@ func _run():
 	# --- 2. режим «Битва» ---
 	CampaignState.reset_all()
 	for g in ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres"]: CampaignState.add_god(g)
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	get_tree().change_scene_to_file("res://battle_setup.tscn")
 	await _frames(40)
 	var bs = get_tree().current_scene

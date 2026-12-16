@@ -74,15 +74,15 @@ func _squad() -> Array[String]:
 
 func _mission_open(path: String, scene_index: int = 0, scene_path: String = "") -> Node:
 	var sq := _squad()
-	CombatManager.reset_mission()
-	CombatManager.mission_heroes = sq.duplicate()
-	CombatManager.mission_heroes_set = true
+	MissionState.clear_mission_run()
+	MissionState.run.heroes = sq.duplicate()
+	MissionState.run.heroes_set = true
 	CombatManager.battle.heroes = sq.duplicate()
 	if not MissionState.start_mission(load(path), sq):
 		_f("миссия %s не стартовала" % path); return null
 	var mission: MissionResource = load(path)
-	MissionState.current_scene_index = scene_index
-	MissionState.current_scene = load(scene_path) if scene_path != "" else mission.scenes[scene_index]
+	MissionState.run.scene_index = scene_index
+	MissionState.run.scene = load(scene_path) if scene_path != "" else mission.scenes[scene_index]
 	get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 	await _frames(20)
 	var ms := get_tree().current_scene
@@ -199,7 +199,7 @@ func _battle_open() -> Node:
 	CampaignState.battle_tutorial_intro_shown = true
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.first_battle_completed = true
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	var heroes := _squad()
 	for g in heroes: CampaignState.add_god(g)
 	CombatManager.battle.heroes = heroes

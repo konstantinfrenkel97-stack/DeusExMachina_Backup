@@ -370,7 +370,7 @@ func _run_battle(b: Dictionary, policy, max_rounds: int, want_log: bool) -> Dict
 	# Все поля задания боя (id, team, enemies, location, tag, …) возвращаются как есть.
 	var base: Dictionary = b.duplicate()
 	base["id"] = int(b.get("id", -1))
-	CombatManager.clear_selection()
+	CombatManager.new_battle_request(); MissionState.clear_mission_run()
 	if not CombatManager.select_location(str(b.get("location", ""))):
 		base["result"] = "error"
 		base["error"] = "unknown location"
@@ -448,8 +448,8 @@ func _run_mission(m: Dictionary, policy, max_rounds: int, want_log: bool) -> Dic
 	var raw_team: Array = m.get("team", [])
 	for i in range(4):
 		team[i] = str(raw_team[i]) if i < raw_team.size() else ""
-	CombatManager.mission_heroes = team.duplicate()
-	CombatManager.mission_heroes_set = true
+	MissionState.run.heroes = team.duplicate()
+	MissionState.run.heroes_set = true
 	CombatManager.battle.heroes = team.duplicate()
 	if not MissionState.start_mission(mission, team):
 		res["result"] = "error"
@@ -486,7 +486,7 @@ func _run_mission(m: Dictionary, policy, max_rounds: int, want_log: bool) -> Dic
 			end = "error"
 			res["error"] = "unexpected bot_action '%s'" % ms.bot_action
 			break
-		var scene_res: MissionSceneResource = MissionState.current_scene
+		var scene_res: MissionSceneResource = MissionState.run.scene
 		if scene_res == null:
 			end = "dead_end"
 			break
@@ -504,7 +504,7 @@ func _run_mission(m: Dictionary, policy, max_rounds: int, want_log: bool) -> Dic
 			break
 		var choice = _pick_choice(str(m.get("mission", "")), scene_res, available, all_choices)
 		var step := {
-			"scene": _scene_key(scene_res), "title": scene_res.scene_title, "si": MissionState.current_scene_index,
+			"scene": _scene_key(scene_res), "title": scene_res.scene_title, "si": MissionState.run.scene_index,
 			"choice": all_choices.find(choice), "text": choice.choice_text,
 			"avail": available.size(), "total": all_choices.size(),
 		}
@@ -527,9 +527,9 @@ func _run_mission(m: Dictionary, policy, max_rounds: int, want_log: bool) -> Dic
 	res["steps"] = steps
 	res["battles"] = battles
 	res["heroes"] = _mission_heroes_summary(team)
-	res["flags"] = MissionState.mission_flags.keys()
+	res["flags"] = MissionState.run.flags.keys()
 	var rewards: Array = []
-	for r in MissionState.granted_rewards:
+	for r in MissionState.run.granted_rewards:
 		rewards.append({"kind": int(r.get("kind", -1)), "path": str(r.get("resource_path", "")), "amount": int(r.get("amount", 1))})
 	res["rewards"] = rewards
 	if want_log:
@@ -559,14 +559,14 @@ func _pick_choice(mission_path: String, scene_res: MissionSceneResource, availab
 		return available[randi() % available.size()]
 	# Ключ — миссия, позиция сцены в ней и сама сцена: одна и та же сцена (патруль) в начале
 	# и в конце миссии стоит по-разному.
-	var base := "%s|%d|%s" % [mission_path, MissionState.current_scene_index, _scene_key(scene_res)]
+	var base := "%s|%d|%s" % [mission_path, MissionState.run.scene_index, _scene_key(scene_res)]
 	var evs: Array = []
 	var best := -INF
 	for c in available:
 		var k := "%s|%d|" % [base, all_choices.find(c)]
 		var ev: float
 		if c.stat_check != null:
-			var p: float = c.stat_check.success_chance_percent(MissionState.selected_heroes, MissionState.pending_check_difficulty_delta) / 100.0
+			var p: float = c.stat_check.success_chance_percent(MissionState.run.heroes, MissionState.run.check_difficulty_delta) / 100.0
 			ev = p * float(_choice_values.get(k + "success", _choice_default)) \
 				+ (1.0 - p) * float(_choice_values.get(k + "failure", _choice_default))
 		else:
@@ -641,11 +641,11 @@ func _mission_heroes_summary(team: Array[String]) -> Dictionary:
 	for path in team:
 		if path == "":
 			continue
-		var stats: Dictionary = MissionState.hero_battle_stats.get(path, {})
+		var stats: Dictionary = MissionState.run.hero_battle_stats.get(path, {})
 		out[path] = {
 			"hp": CampaignState.gods.get_god_current_hp(path), "max_hp": CampaignState.gods.get_god_max_hp(path),
 			"forgetting": CampaignState.gods.get_god_forgetting_level(path),
-			"fallen": CombatManager.mission_dead_heroes.has(path), "dead": CampaignState.gods.is_god_dead(path),
+			"fallen": MissionState.run.dead_heroes.has(path), "dead": CampaignState.gods.is_god_dead(path),
 			"majesty": MissionState.get_hero_majesty(path),
 			"dealt": int(stats.get("dealt", 0)), "taken": int(stats.get("taken", 0)), "healed": int(stats.get("healed", 0)),
 		}
@@ -659,9 +659,8 @@ func _reset_campaign_for_mission() -> void:
 	CampaignState.defeated_nemeses.clear()
 	CampaignState.pending_nemesis_buffs.clear()
 	CampaignState.pending_nemesis_enemy_effects.clear()
-	CombatManager.reset_mission()
-	CombatManager.clear_selection()
 	MissionState.clear_mission_run()
+	CombatManager.new_battle_request()
 	MissionState.pending_campaign_dialogue_path = ""
 
 

@@ -113,7 +113,7 @@ func start_new_round():
 			for item_it in hero_it.get_equipped_items():
 				_item_fantasy_regen += item_it.fantasy_regen_per_turn
 	# Сюжетный бонус до конца миссии (см. MissionOutcome.mission_fantasy_regen_per_turn_bonus).
-	_item_fantasy_regen += CombatManager.mission_fantasy_regen_per_turn
+	_item_fantasy_regen += MissionState.run.fantasy_regen_per_turn
 	if _item_fantasy_regen != 0:
 		var _fantasy_before: int = _state.current_fantasy
 		_state.current_fantasy = clampi(_state.current_fantasy + _item_fantasy_regen, 0, _state.max_fantasy)

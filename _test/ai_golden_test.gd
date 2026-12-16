@@ -143,7 +143,7 @@ func _ready() -> void:
 	get_tree().quit(code)
 
 func _play(b: Dictionary, battle_seed: int) -> Dictionary:
-	CombatManager.clear_selection()
+	CombatManager.new_battle_request(); MissionState.clear_mission_run()
 	CombatManager.select_location(str(b["location"]))
 	var heroes: Array[String] = []
 	var enemies: Array[String] = []

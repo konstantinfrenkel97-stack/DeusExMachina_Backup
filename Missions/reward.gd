@@ -22,7 +22,7 @@ enum Kind { ITEM, ESSENCE, GOD, CURRENCY, LOCATION_IMMUNITY }
 @export var random_item_rarity: ItemResource.Rarity = ItemResource.Rarity.COMMON
 @export_dir var random_item_root: String = "res://Items"
 # Только для Kind.LOCATION_IMMUNITY: какие теги иммунитета выдать (см.
-# CombatManager.pending_location_immunities) — "desert", "hell", "island", "helheim_fog".
+# MissionState.run.location_immunities) — "desert", "hell", "island", "helheim_fog".
 # Единая механика для всех 4 иммунитетов локаций, которые раньше были отдельными
 # булевыми полями MissionOutcome (их больше нет) — теперь это
 # просто одна из разновидностей стандартной награды, а не поле исхода сцены.
@@ -69,7 +69,7 @@ func grant_resolved(resolved_resource: Resource) -> void:
 	if kind == Kind.LOCATION_IMMUNITY:
 		for tag in location_immunity_tags:
 			if tag != "":
-				CombatManager.pending_location_immunities.append(tag)
+				MissionState.run.location_immunities.append(tag)
 		return
 	if resolved_resource == null:
 		return

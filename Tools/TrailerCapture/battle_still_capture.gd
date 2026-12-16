@@ -47,7 +47,7 @@ func _ready() -> void:
 	get_viewport().physics_object_picking = false
 
 	var shot: Dictionary = SHOTS[_shot_name()]
-	CombatManager.clear_selection()
+	CombatManager.new_battle_request(); MissionState.clear_mission_run()
 	CombatManager.battle.heroes.assign(shot.heroes)
 	CombatManager.battle.enemies.assign(shot.enemies)
 	CombatManager.select_location(shot.location_id)

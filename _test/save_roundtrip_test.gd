@@ -79,13 +79,13 @@ func snapshot() -> Dictionary:
 	for g in CampaignState.available_gods:
 		gods[g] = _plain(CampaignState.gods.god_state(g).to_dict())
 	var m := {
-		"is_mission_battle": CombatManager.is_mission_battle,
-		"mission_heroes": Array(CombatManager.mission_heroes),
-		"mission_heroes_set": CombatManager.mission_heroes_set,
-		"mission_dead_heroes": Array(CombatManager.mission_dead_heroes),
-		"hero_majesty": _plain(MissionState.hero_majesty),
-		"granted_rewards": _plain(MissionState.granted_rewards),
-		"current_mission": MissionState.current_mission.resource_path if MissionState.current_mission != null else "",
+		"is_mission_battle": CombatManager.battle.from_mission,
+		"mission_heroes": Array(MissionState.run.heroes),
+		"mission_heroes_set": MissionState.run.heroes_set,
+		"mission_dead_heroes": Array(MissionState.run.dead_heroes),
+		"hero_majesty": _plain(MissionState.run.hero_majesty),
+		"granted_rewards": _plain(MissionState.run.granted_rewards),
+		"current_mission": MissionState.run.mission.resource_path if MissionState.run.mission != null else "",
 	}
 	return {"campaign": c, "gods": gods, "mission": m}
 
@@ -108,7 +108,7 @@ func _dump_dir(dir_path: String, out_path: String) -> void:
 		var slot: String = SLOT_PREFIX + str(names.find(f))
 		_copy_in(dir_path.path_join(f), slot)
 		CampaignState.reset_all()
-		CombatManager.reset_mission()
+		MissionState.clear_mission_run()
 		var ok := SaveSystem.load_game(slot)
 		out[f] = {"loaded": ok, "state": snapshot()}
 		print("DUMP %s: загружено=%s, богов %d" % [f, ok, CampaignState.available_gods.size()])
@@ -135,7 +135,7 @@ func _cleanup() -> void:
 
 func _roundtrip(slot: String, label: String) -> void:
 	CampaignState.reset_all()
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	if not SaveSystem.load_game(slot): _f("%s: не загрузилось" % label); return
 	var a := _canon(snapshot())
 	if not SaveSystem.save_game(slot + "_b"): _f("%s: не сохранилось" % label); return
@@ -145,7 +145,7 @@ func _roundtrip(slot: String, label: String) -> void:
 	if not text.contains(SaveRefs.ID_PREFIX): _f("%s: в файле нет ссылок id:" % label)
 	if not SaveRefs.unresolved.is_empty(): _f("%s: неразрешённые ссылки %s" % [label, SaveRefs.unresolved])
 	CampaignState.reset_all()
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	if not SaveSystem.load_game(slot + "_b"): _f("%s: пересохранённое не загрузилось" % label); return
 	var b := _canon(snapshot())
 	if a != b: _f("%s: загрузка → сохранение → загрузка изменила состояние" % label)

@@ -36,7 +36,7 @@ class_name MissionOutcome
 # после ПОБЕДЫ в нём, до перехода на next_scene (CombatManager.battle.zero_hero_majesty_after/
 # restore_hero_hp_after, battle_scene.gd::_return_to_mission_after_battle). При поражении не
 # применяются. Это настройки боя, а не эффекты исхода: в момент исхода им нечего делать.
-# Обнуляет банк величия (MissionState.hero_majesty) всех героев отряда после победы.
+# Обнуляет банк величия (MissionState.run.hero_majesty) всех героев отряда после победы.
 @export var zero_hero_majesty_after_battle: bool = false
 # Возвращает HP каждого героя к значению, которое было ПЕРЕД началом именно этого боя.
 @export var restore_hero_hp_to_pre_battle_after_battle: bool = false
@@ -44,7 +44,7 @@ class_name MissionOutcome
 
 
 ## Применяет все эффекты исхода по порядку. Если какой-то эффект требует немедленно
-## провалить миссию (RestCounterEffect), он взводит MissionState.outcome_forced_failure —
+## провалить миссию (RestCounterEffect), он взводит MissionState.run.forced_failure —
 ## вызывающий сбрасывает флаг перед вызовом и читает после.
 func apply_effects() -> void:
 	for effect in effects:

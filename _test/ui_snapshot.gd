@@ -68,9 +68,9 @@ func _run():
 	# экран миссии: сцена отдыха, исход «Подлатать раны»
 	_state()
 	var squad: Array[String] = ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Loki/Loki.tres"]
-	CombatManager.reset_mission(); CombatManager.mission_heroes = squad.duplicate(); CombatManager.mission_heroes_set = true
+	MissionState.clear_mission_run(); MissionState.run.heroes = squad.duplicate(); MissionState.run.heroes_set = true
 	MissionState.start_mission(load("res://Missions/Marsh/welcome_to_marsh.tres"), squad)
-	MissionState.current_scene = load("res://Scenes/rest.tres")
+	MissionState.run.scene = load("res://Scenes/rest.tres")
 	get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 	await _frames(30); await _shot("mission_scene")
 	var ms = get_tree().current_scene
@@ -79,7 +79,7 @@ func _run():
 	ms._show_mission_result_banner(true); await _frames(10); await _shot("mission_banner")
 	# бой
 	_state()
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	CombatManager.battle.heroes = squad.duplicate()
 	CombatManager.battle.enemies = ["res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "", ""] as Array[String]
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")

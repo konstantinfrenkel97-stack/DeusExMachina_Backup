@@ -5,7 +5,7 @@ var battle: BattleScene
 func _ready() -> void:
 	preload("res://Tools/TrailerCapture/capture_window.gd").apply()
 	# A full real battle setup using the same resources, UI, targeting and ability code as gameplay.
-	CombatManager.clear_selection()
+	CombatManager.new_battle_request(); MissionState.clear_mission_run()
 	CombatManager.battle.heroes = [
 		"res://Gods/Thor/thor.tres",
 		"res://Gods/Susanoo/Susanoo.tres",

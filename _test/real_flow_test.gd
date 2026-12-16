@@ -136,9 +136,9 @@ func _new_campaign(scene_path: String) -> void:
 	var heroes: Array[String] = []
 	for g in SQUAD: heroes.append(g)
 	# то же, что mission_select.gd::_start_selected_mission()
-	CombatManager.reset_mission()
-	CombatManager.mission_heroes = heroes.duplicate()
-	CombatManager.mission_heroes_set = true
+	MissionState.clear_mission_run()
+	MissionState.run.heroes = heroes.duplicate()
+	MissionState.run.heroes_set = true
 	CombatManager.battle.heroes = heroes.duplicate()
 	var dir := scene_path.get_base_dir().get_file()
 	var mission: MissionResource = load(MISSION_BY_DIR.get(dir, MISSION_BY_DIR["Scenes"]))
@@ -181,7 +181,7 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 	seed(s)
 	var outcome = null
 	if c.stat_check != null:
-		var chance: float = c.stat_check.success_chance_percent(MissionState.selected_heroes, MissionState.pending_check_difficulty_delta)
+		var chance: float = c.stat_check.success_chance_percent(MissionState.run.heroes, MissionState.run.check_difficulty_delta)
 		# Нужный исход — подбором зерна ГСЧ, а не повторами наугад: чётная попытка — успех,
 		# нечётная — провал. Бросок делает сама игра (mission_scene._pick_outcome) тем же
 		# randf() с этим зерном, так что путь выполнения настоящий; раньше при шансе 76%
@@ -199,7 +199,7 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 		var fo = c.get("flag_outcomes")
 		if fo is Dictionary:
 			for k in fo.keys():
-				if MissionState.mission_flags.get(str(k), false): outcome = fo[k]; break
+				if MissionState.run.flags.get(str(k), false): outcome = fo[k]; break
 	seed(s)
 	if outcome == null: return null
 	var tag := "%s #%d [%s]" % [path.trim_prefix("res://Scenes/"), ci, outcome.resource_name if outcome.resource_name != "" else str(outcome.get_instance_id())]
@@ -220,10 +220,10 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 	# ---- бой
 	if outcome.get("battle") != null and not bool(outcome.get("end_mission_as_failure")):
 		var per := {}
-		var team_n: int = CombatManager.battle.hero_buffs.size() + CombatManager.mission_team_buffs.size()
+		var team_n: int = CombatManager.battle.hero_buffs.size() + MissionState.run.team_buffs.size()
 		for g in SQUAD:
 			if CampaignState.gods.get_god_current_hp(g) > 0: per[g] = team_n
-		for e in CombatManager.battle.target_effects + CombatManager.mission_target_buffs:
+		for e in CombatManager.battle.target_effects + MissionState.run.target_buffs:
 			if per.has(e["resource_path"]): per[e["resource_path"]] += (e.get("buffs", []) as Array).size()
 		for g in CampaignState.permanent_god_buffs.keys():
 			if per.has(g): per[g] += (CampaignState.permanent_god_buffs[g] as Array).size()
@@ -255,10 +255,10 @@ func _snapshot() -> Dictionary:
 	var cur := {}
 	for p in _all_currency_paths(): cur[p] = CampaignState.currencies.get_currency_amount(p)
 	return {"hp": hp, "maj": maj, "treasury": CampaignState.treasury.duplicate(), "gods": CampaignState.available_gods.duplicate(),
-		"cur": cur, "imm": CombatManager.pending_location_immunities.duplicate(),
-		"q_team": CombatManager.battle.hero_buffs.size(), "q_team_end": CombatManager.mission_team_buffs.size(),
+		"cur": cur, "imm": MissionState.run.location_immunities.duplicate(),
+		"q_team": CombatManager.battle.hero_buffs.size(), "q_team_end": MissionState.run.team_buffs.size(),
 		"q_enemy": CombatManager.battle.enemy_buffs.size(), "q_target": CombatManager.battle.target_effects.duplicate(true),
-		"q_target_end": CombatManager.mission_target_buffs.duplicate(true), "perm": CampaignState.permanent_god_buffs.duplicate(true)}
+		"q_target_end": MissionState.run.target_buffs.duplicate(true), "perm": CampaignState.permanent_god_buffs.duplicate(true)}
 
 var _god_cache: Array = []
 func _all_god_paths() -> Array:
@@ -287,7 +287,7 @@ func _check_rewards(tag: String, o, pre: Dictionary) -> void:
 		match rw.kind:
 			Reward.Kind.LOCATION_IMMUNITY:
 				for t in rw.location_immunity_tags:
-					if CombatManager.pending_location_immunities.count(t) <= (pre.imm as Array).count(t): _f(tag + ": иммунитет не выдан: " + t)
+					if MissionState.run.location_immunities.count(t) <= (pre.imm as Array).count(t): _f(tag + ": иммунитет не выдан: " + t)
 			Reward.Kind.ITEM:
 				if rw.resource != null: item_counts[rw.resource.resource_path] = int(item_counts.get(rw.resource.resource_path, 0)) + maxi(rw.amount, 1)
 				else: random_items += maxi(rw.amount, 1)
@@ -381,10 +381,10 @@ func _check_effects(tag: String, o, pre: Dictionary) -> Dictionary:
 		if e is RestCounterEffect and e.delta > 0: rest_extra = 1
 	var d_team: int = CombatManager.battle.hero_buffs.size() - int(pre.q_team)
 	if d_team != team_once and d_team != team_once + rest_extra: _f("%s: баффы отряду на бой %d, ожидалось %d" % [tag, d_team, team_once])
-	if CombatManager.mission_team_buffs.size() - int(pre.q_team_end) != team_end: _f("%s: баффы отряду до конца миссии %d, ожидалось %d" % [tag, CombatManager.mission_team_buffs.size() - int(pre.q_team_end), team_end])
+	if MissionState.run.team_buffs.size() - int(pre.q_team_end) != team_end: _f("%s: баффы отряду до конца миссии %d, ожидалось %d" % [tag, MissionState.run.team_buffs.size() - int(pre.q_team_end), team_end])
 	if CombatManager.battle.enemy_buffs.size() - int(pre.q_enemy) != enemy: _f("%s: баффы врагам %d, ожидалось %d" % [tag, CombatManager.battle.enemy_buffs.size() - int(pre.q_enemy), enemy])
 	var got_once := _per_path(CombatManager.battle.target_effects, pre.q_target)
-	var got_end := _per_path(CombatManager.mission_target_buffs, pre.q_target_end)
+	var got_end := _per_path(MissionState.run.target_buffs, pre.q_target_end)
 	var rnd_seen := 0
 	for g in got_once.keys(): rnd_seen += int(got_once[g]) - int(tgt_once.get(g, 0))
 	for g in got_end.keys(): rnd_seen += int(got_end[g]) - int(tgt_end.get(g, 0))
@@ -429,7 +429,7 @@ func _check_battle(tag: String, scn: BattleScene, exp: Dictionary) -> void:
 	if not CombatManager.battle.hero_buffs.is_empty() or not CombatManager.battle.enemy_buffs.is_empty() or not CombatManager.battle.target_effects.is_empty():
 		_f(tag + ": очереди «на следующий бой» не израсходованы при старте боя")
 	for t in ["desert", "hell", "island"]:
-		if CombatManager.pending_location_immunities.has(t): _f(tag + ": иммунитет " + t + " не израсходован при старте боя")
+		if MissionState.run.location_immunities.has(t): _f(tag + ": иммунитет " + t + " не израсходован при старте боя")
 	var spell_on_enemies := 0
 	for e in scn.state.enemies_team:
 		if e == null: continue

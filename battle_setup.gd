@@ -122,26 +122,19 @@ func _prepare_selection_state() -> void:
 		if path != "":
 			has_formation = true
 			break
-	var saved_is_mission := CombatManager.is_mission_battle
-	var saved_mission_set := CombatManager.mission_heroes_set
-	var saved_mission_heroes := CombatManager.mission_heroes.duplicate()
-	var saved_dead := CombatManager.mission_dead_heroes.duplicate()
-	var saved_location_id := CombatManager.battle.location_id
-	CombatManager.clear_selection()
-	CombatManager.is_mission_battle = saved_is_mission
-	CombatManager.mission_heroes_set = saved_mission_set
-	CombatManager.mission_heroes = saved_mission_heroes
-	CombatManager.mission_dead_heroes = saved_dead
-	CombatManager.battle.location_id = saved_location_id
+	# Новый запрос боя; из прежнего переносится только то, что задала миссия (локация,
+	# построение врагов, бой миссии). Состояние миссии живёт в MissionState.run и не трогается.
+	var previous := CombatManager.battle
+	CombatManager.new_battle_request()
+	CombatManager.selected_location = null
+	CombatManager.battle.from_mission = previous.from_mission
+	CombatManager.battle.location_id = previous.location_id
 	if has_formation:
 		_enemies_locked = true
 		CombatManager.battle.enemies = formation_enemies
-	if CombatManager.mission_heroes_set:
+	if MissionState.run.heroes_set:
 		_heroes_locked = true
-		for i in range(4):
-			var hero_path: String = CombatManager.mission_heroes[i]
-			if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
-				CombatManager.battle.heroes[i] = hero_path
+		CombatManager.battle.heroes = MissionState.run.battle_heroes()
 
 func _build_ui() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -495,7 +488,7 @@ func _update_slot_button(button: Button, is_enemy: bool, index: int) -> void:
 		label.text = ""
 		return
 	if not is_enemy and _is_mission_dead_slot(index):
-		var dead_path: String = CombatManager.mission_heroes[index]
+		var dead_path: String = MissionState.run.heroes[index]
 		# "Погиб" — только если это окончательная смерть (5.0 забвения, CampaignState.gods.is_god_dead);
 		# если бог погиб В БОЮ, но забвение не добило до предела, он воскрешён с полным HP и
 		# просто выбыл из ОСТАВШИХСЯ боёв этой миссии (см. battle_scene.gd::_apply_death_fading()) —
@@ -538,10 +531,10 @@ func _is_enemy_slot_blocked(index: int) -> bool:
 	return prev_res != null and prev_res.is_large
 
 func _is_mission_dead_slot(index: int) -> bool:
-	if not _heroes_locked or index >= CombatManager.mission_heroes.size():
+	if not _heroes_locked or index >= MissionState.run.heroes.size():
 		return false
-	var mission_path: String = CombatManager.mission_heroes[index]
-	return mission_path != "" and CombatManager.mission_dead_heroes.has(mission_path)
+	var mission_path: String = MissionState.run.heroes[index]
+	return mission_path != "" and MissionState.run.dead_heroes.has(mission_path)
 
 func _update_start_button() -> void:
 	var has_hero := false
@@ -559,12 +552,12 @@ func _update_start_button() -> void:
 func _get_alive_heroes() -> Array[String]:
 	var result: Array[String] = []
 	if _heroes_locked:
-		for hero_path in CombatManager.mission_heroes:
-			if hero_path != "" and not CombatManager.mission_dead_heroes.has(hero_path):
+		for hero_path in MissionState.run.heroes:
+			if hero_path != "" and not MissionState.run.dead_heroes.has(hero_path):
 				result.append(hero_path)
 		return result
 	for hero_path in available_heroes:
-		if CombatManager.mission_dead_heroes.has(hero_path):
+		if MissionState.run.dead_heroes.has(hero_path):
 			continue
 		var res := CampaignState.gods.load_character_resource(hero_path)
 		if res != null and res.is_dead:
@@ -672,9 +665,9 @@ func _load_texture_or_null(path: String) -> Texture2D:
 	return load(path) as Texture2D
 
 func _on_start_battle_pressed() -> void:
-	if CombatManager.is_mission_battle and not CombatManager.mission_heroes_set:
-		CombatManager.mission_heroes = CombatManager.battle.heroes.duplicate()
-		CombatManager.mission_heroes_set = true
+	if CombatManager.battle.from_mission and not MissionState.run.heroes_set:
+		MissionState.run.heroes = CombatManager.battle.heroes.duplicate()
+		MissionState.run.heroes_set = true
 	# Забвение за миссию начисляется один раз в её конце (mission_scene.gd::_apply_mission_end_forgetting),
 	# не за каждый бой.
 	get_tree().change_scene_to_file("res://Battle/battle_scene.tscn")

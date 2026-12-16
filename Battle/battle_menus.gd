@@ -252,7 +252,7 @@ func _do_surrender() -> void:
 	_state.waiting_for_player = false
 	_state.active_unit = null
 	_field.update_active_highlight()
-	if CombatManager.is_mission_battle:
+	if CombatManager.battle.from_mission:
 		_apply_surrender_forgetting()
 		_scene._set_status(Tr.t("Поражение! Отряд сдался. Возврат в главное меню..."))
 		_scene._log_combat(Tr.t("Игрок сдался. Бой окончен."))

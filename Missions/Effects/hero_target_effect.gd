@@ -30,9 +30,9 @@ enum Target {
 ## Пути (.tres) живых богов отряда миссии, которых затрагивает эффект — по правилу target.
 func _resolve_target_paths() -> Array[String]:
 	var alive: Array[String] = []
-	for hero_path in CombatManager.mission_heroes:
+	for hero_path in MissionState.run.heroes:
 		var path: String = str(hero_path).strip_edges()
-		if path == "" or CombatManager.mission_dead_heroes.has(path):
+		if path == "" or MissionState.run.dead_heroes.has(path):
 			continue
 		if CampaignState.gods.get_god_current_hp(path) <= 0:
 			continue

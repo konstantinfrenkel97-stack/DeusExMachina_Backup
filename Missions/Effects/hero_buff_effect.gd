@@ -37,7 +37,7 @@ func apply() -> void:
 			if buff == null:
 				continue
 			if duration == Duration.UNTIL_MISSION_END:
-				CombatManager.mission_team_buffs.append(buff)
+				MissionState.run.team_buffs.append(buff)
 			else:
 				CombatManager.battle.hero_buffs.append(buff)
 		return
@@ -46,7 +46,7 @@ func apply() -> void:
 			Duration.PERMANENT:
 				CampaignState.add_permanent_god_buffs(path, buffs)
 			Duration.UNTIL_MISSION_END:
-				CombatManager.mission_target_buffs.append({
+				MissionState.run.target_buffs.append({
 					"resource_path": path,
 					"buffs": buffs,
 				})

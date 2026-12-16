@@ -1,7 +1,7 @@
 extends MissionEffect
 class_name RestCounterEffect
 
-## Счётчик отдыха миссии (MissionState.rest_counter) — для циклов вроде
+## Счётчик отдыха миссии (MissionState.run.rest_counter) — для циклов вроде
 ## "Отдохнуть ещё немного". Порядок: сперва прибавляется delta; если задан
 ## fail_threshold и счётчик его достиг — миссия проваливается (MissionState.
 ## outcome_forced_failure), а на экране кампании один раз проигрывается fail_dialogue_path;
@@ -18,24 +18,24 @@ class_name RestCounterEffect
 
 func apply() -> void:
 	if delta != 0:
-		MissionState.rest_counter += delta
-	if fail_threshold > 0 and MissionState.rest_counter >= fail_threshold:
+		MissionState.run.rest_counter += delta
+	if fail_threshold > 0 and MissionState.run.rest_counter >= fail_threshold:
 		var fail_dialogue: String = fail_dialogue_path.strip_edges()
 		if fail_dialogue != "":
 			MissionState.pending_campaign_dialogue_path = fail_dialogue
-		MissionState.outcome_forced_failure = true
+		MissionState.run.forced_failure = true
 		return
 	if initiative_penalty:
-		var penalty := MissionState.rest_counter
+		var penalty := MissionState.run.rest_counter
 		if penalty > 0:
 			var initiative_debuff := BuffEntry.new()
 			initiative_debuff.stat = BuffEntry.Stat.INITIATIVE
 			initiative_debuff.value = -penalty
 			initiative_debuff.duration = 1
 			CombatManager.battle.hero_buffs.append(initiative_debuff)
-		MissionState.rest_counter = 0
+		MissionState.run.rest_counter = 0
 	elif reset:
-		MissionState.rest_counter = 0
+		MissionState.run.rest_counter = 0
 
 
 ## Ошибки в данных этого эффекта (пустые ссылки, неизвестные id, нулевые значения) — для

@@ -85,7 +85,7 @@ func _run():
 	await _click(_btn(w, "Назад").get_global_rect().get_center()); await _frames(4)
 	if is_instance_valid(w) and w.is_inside_tree(): _f("«Назад» из списка не закрыл окно")
 	# бой
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	CombatManager.battle.heroes = ["res://Gods/Thor/thor.tres", "", "", ""] as Array[String]
 	CombatManager.battle.enemies = ["res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "", "", ""] as Array[String]
 	CampaignState.battle_tutorial_intro_shown = true; CampaignState.battle_tutorial_targeting_shown = true

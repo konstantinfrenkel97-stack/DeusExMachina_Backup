@@ -33,10 +33,10 @@ func _run():
 			for attempt in 3:  # проверка характеристики случайна — пробуем несколько раз
 				CampaignState.reset_all()
 				for g in squad: CampaignState.add_god(g)
-				CombatManager.reset_mission()
-				CombatManager.mission_heroes = squad.duplicate(); CombatManager.mission_heroes_set = true
+				MissionState.clear_mission_run()
+				MissionState.run.heroes = squad.duplicate(); MissionState.run.heroes_set = true
 				MissionState.start_mission(mission, squad)
-				MissionState.current_scene = scene_res
+				MissionState.run.scene = scene_res
 				get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 				var tw := Time.get_ticks_msec()
 				while Time.get_ticks_msec() - tw < 8000:
@@ -75,7 +75,7 @@ func _run():
 						var cont: Button = cs.choices_container.get_children().filter(func(b): return b is Button)[-1]
 						cont.pressed.emit()
 						for k in 4: await get_tree().process_frame
-						var rec = MissionState.granted_rewards.filter(func(r): return r.get("title", "") == "Осколок истины водолея")
+						var rec = MissionState.run.granted_rewards.filter(func(r): return r.get("title", "") == "Осколок истины водолея")
 						var box := VBoxContainer.new(); add_child(box)
 						var ms_script = load("res://Missions/mission_scene.gd")
 						var tmp = ms_script.new()

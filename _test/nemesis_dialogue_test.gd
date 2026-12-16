@@ -67,9 +67,9 @@ func _run() -> void:
 	DialogueManager.close_dialogue()
 	for k in 5: await get_tree().process_frame
 	# --- миссия
-	CombatManager.reset_mission()
-	CombatManager.mission_heroes = squad.duplicate()
-	CombatManager.mission_heroes_set = true
+	MissionState.clear_mission_run()
+	MissionState.run.heroes = squad.duplicate()
+	MissionState.run.heroes_set = true
 	CombatManager.battle.heroes = squad.duplicate()
 	var mission: MissionResource = load(MISSION)
 	if not MissionState.start_mission(mission, squad):
@@ -84,7 +84,7 @@ func _run() -> void:
 			var btns := []
 			if cs != null and cs.get("choices_container") != null:
 				for b in cs.choices_container.get_children(): if b is Button: btns.append("%s%s" % [b.text, "(off)" if b.disabled else ""])
-			print("DBG idx=", MissionState.current_scene_index, " cur=", MissionState.current_scene.resource_path.get_file() if MissionState.current_scene else "null", " paused=", get_tree().paused, " cs_id=", cs.get_instance_id() if cs else 0, " scene=", cs.scene_file_path if cs else "null", " dlg=", DialogueManager.is_active(), " btns=", btns)
+			print("DBG idx=", MissionState.run.scene_index, " cur=", MissionState.run.scene.resource_path.get_file() if MissionState.run.scene else "null", " paused=", get_tree().paused, " cs_id=", cs.get_instance_id() if cs else 0, " scene=", cs.scene_file_path if cs else "null", " dlg=", DialogueManager.is_active(), " btns=", btns)
 		if cs == null: continue
 		if cs.scene_file_path == "res://Campaign/campaign_screen.tscn": break
 		if cs is BattleScene:
@@ -102,7 +102,7 @@ func _run() -> void:
 			if cs._mission_banner_overlay != null and is_instance_valid(cs._mission_banner_overlay):
 				var ev := InputEventMouseButton.new(); ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = true
 				cs._on_mission_banner_input(ev); continue
-			var cur = MissionState.current_scene
+			var cur = MissionState.run.scene
 			if cur != null and not scenes_seen.has(cur.resource_path):
 				scenes_seen.append(cur.resource_path)
 				print("SCENE ", cur.resource_path.get_file())
@@ -113,7 +113,7 @@ func _run() -> void:
 					if pick == null: pick = b
 			if pick != null:
 				var before_id = cs.get_instance_id()
-				var before_idx = MissionState.current_scene_index
+				var before_idx = MissionState.run.scene_index
 				var before_btn = pick.text
 				pick.pressed.emit()
 				# не жмём повторно, пока идёт переход (повторное нажатие перезапускает переход)

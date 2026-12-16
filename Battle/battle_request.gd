@@ -4,8 +4,12 @@ class_name BattleRequest
 ## объектом CombatManager.battle вместо ~15 глобальных pending_* в CombatManager.
 ## Бой (Battle/battle_start.gd, battle_outcome.gd) читает отсюда и расходует одноразовое.
 ##
-## Состояние, которое живёт всю МИССИЮ (отряд, павшие, иммунитеты локаций, баффы до конца
-## миссии, реген фантазии), остаётся в CombatManager: оно не про один бой.
+## Запрос живёт один бой: CombatManager.new_battle_request() создаёт новый (при старте и конце
+## миссии, на экране выбора боя и после каждого боя) — методов сброса нет, перетекать нечему.
+## Состояние на всю миссию — в MissionState.run (MissionRun).
+
+## Бой запущен из миссии (после него — возврат в миссию, павшие выбывают до её конца).
+var from_mission: bool = false
 
 ## Состав боя: пути .tres героев и врагов по позициям 0..3 ("" — пусто).
 var heroes: Array[String] = ["", "", "", ""]
@@ -32,25 +36,3 @@ var zero_hero_majesty_after: bool = false
 var restore_hero_hp_after: bool = false
 ## Снимок HP героев перед боем (path -> HP) для restore_hero_hp_after.
 var hero_hp_snapshot: Dictionary = {}
-
-## Сброс эффектов сцен миссии и постбоевых флагов (при старте/конце миссии). Состав боя,
-## построение и локация не трогаются — как прежний CombatManager.reset_mission().
-func clear_mission_effects() -> void:
-	enemy_modifiers = []
-	hero_modifiers = []
-	fantasy_delta = 0
-	hero_buffs = []
-	enemy_buffs = []
-	target_effects = []
-	zero_hero_majesty_after = false
-	restore_hero_hp_after = false
-	hero_hp_snapshot = {}
-	rum_spell_whole_team = false
-
-## Полный сброс (CombatManager.clear_selection()).
-func clear() -> void:
-	clear_mission_effects()
-	heroes = ["", "", "", ""]
-	enemies = ["", "", "", ""]
-	formation_enemies = ["", "", "", ""]
-	location_id = ""

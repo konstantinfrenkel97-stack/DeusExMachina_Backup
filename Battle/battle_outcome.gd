@@ -38,7 +38,7 @@ func check_battle_end() -> bool:
 		_state.waiting_for_player = false
 		_state.active_unit = null
 		_events.active_highlight_changed.emit()
-		if CombatManager.is_mission_battle:
+		if CombatManager.battle.from_mission:
 			_events.status_text.emit(Tr.t("Поражение! Миссия провалена. Возврат в главное меню..."))
 		else:
 			_events.status_text.emit(Tr.t("Поражение! Все герои мертвы. Возврат в главное меню..."))
@@ -51,7 +51,7 @@ func check_battle_end() -> bool:
 		_state.waiting_for_player = false
 		_state.active_unit = null
 		_events.active_highlight_changed.emit()
-		if CombatManager.is_mission_battle:
+		if CombatManager.battle.from_mission:
 			_events.status_text.emit(Tr.t("Победа! Все враги повержены. Переход к следующей сцене миссии..."))
 		else:
 			_events.status_text.emit(Tr.t("Победа! Все враги повержены. Возврат в главное меню..."))
@@ -72,20 +72,20 @@ func end_battle(victory: bool = false) -> void:
 	if victory:
 		_mark_defeated_nemeses()
 	# Забвение: боги, погибшие в бою миссии, получают +2.5 усталости.
-	if CombatManager.is_mission_battle:
+	if CombatManager.battle.from_mission:
 		_apply_death_fading()
 	# 2,5 с после последнего удара — время боя: на паузе (доигрывает звук/вспышка
 	# последнего удара) не идёт, со скоростью боя ускоряется.
 	await _scene.battle_wait(2.5)
 	if not _scene.is_inside_tree():
 		return
-	if CombatManager.is_mission_battle:
+	if CombatManager.battle.from_mission:
 		if victory:
 			_return_to_mission_after_battle()
 		else:
 			_return_to_mission_after_defeat()
 	else:
-		CombatManager.is_mission_battle = false
+		CombatManager.new_battle_request()
 		_scene.get_tree().change_scene_to_file("res://main_menu.tscn")
 
 ## Все боги отряда этого боя по пути .tres: и живые (heroes_team), и павшие (_hero_graveyard).
@@ -112,7 +112,7 @@ func _sync_campaign_hero_health() -> void:
 		CampaignState.gods.set_god_current_hp(hero_path, hero.current_hp, hero.max_hp)
 
 func _sync_mission_hero_majesty() -> void:
-	if not CombatManager.is_mission_battle:
+	if not CombatManager.battle.from_mission:
 		return
 	var heroes := _battle_heroes_by_path()
 	for hero_path in heroes:
@@ -128,8 +128,8 @@ func _mark_defeated_nemeses() -> void:
 			CampaignState.nemeses.mark_nemesis_defeated(enemy.source_resource_path)
 
 func _return_to_mission_after_battle() -> void:
-	CombatManager.is_mission_battle = false
 	_apply_post_battle_outcome_effects()
+	CombatManager.new_battle_request()
 	if MissionState.advance_after_battle():
 		SceneTransition.change_scene_with_fade("res://Missions/mission_scene.tscn")
 		return
@@ -164,8 +164,8 @@ func _apply_post_battle_outcome_effects() -> void:
 ## у боя next_scene_after_battle — экран поражения/наград/статистики покажет
 ## mission_scene.gd (см. MissionState.pending_mission_end_kind).
 func _return_to_mission_after_defeat() -> void:
-	CombatManager.is_mission_battle = false
 	_clear_post_battle_outcome_effects()
+	CombatManager.new_battle_request()
 	MissionState.pending_mission_end_kind = MissionState.MissionEndKind.DEFEAT
 	SceneTransition.change_scene_with_fade("res://Missions/mission_scene.tscn")
 
@@ -174,14 +174,12 @@ func _return_to_mission_after_defeat() -> void:
 ## теперь уже никогда не "выиграется". Отдельная функция — чтобы её можно было
 ## проверить без реального перехода на сцену миссии.
 func _clear_post_battle_outcome_effects() -> void:
-	MissionState.next_scene_after_battle = null
-	CombatManager.battle.zero_hero_majesty_after = false
-	CombatManager.battle.restore_hero_hp_after = false
-	CombatManager.battle.hero_hp_snapshot = {}
+	MissionState.run.next_scene_after_battle = null
+	# Постбоевые флаги остаются в отыгравшем запросе боя — следом создаётся новый.
 
 ## Начисляет ровно 2 полных уровня забвения каждому богу, погибшему в текущем
 ## бою миссии, и в ЛЮБОМ случае делает его недоступным до конца этой миссии
-## (CombatManager.mission_dead_heroes — несмотря на название, функционально это
+## (MissionState.run.dead_heroes — несмотря на название, функционально это
 ## список "не участвует в ОСТАВШИХСЯ боях текущей миссии", читается везде, где
 ## собирается отряд на следующий бой — mission_scene.gd/battle_setup.gd).
 ## Если добавленное забвение НЕ привело к окончательной смерти (5.0 — is_dead),
@@ -205,8 +203,8 @@ func _apply_death_fading() -> void:
 		var state: GodState = CampaignState.gods.add_god_forgetting(hero_path, 2.0)
 		MissionState.add_hero_forgetting_gained(hero_path, 2.0)
 		var is_dead: bool = state.is_dead
-		if not CombatManager.mission_dead_heroes.has(hero_path):
-			CombatManager.mission_dead_heroes.append(hero_path)
+		if not MissionState.run.dead_heroes.has(hero_path):
+			MissionState.run.dead_heroes.append(hero_path)
 		# Расходуемые артефакты сгорают сразу при смерти владельца в миссии.
 		for item_name in CampaignState.consume_single_mission_items(hero_path):
 			_events.add_log(Tr.t("%s: «%s» сгорает вместе с гибелью владельца.") % [hero.unit_name, item_name])

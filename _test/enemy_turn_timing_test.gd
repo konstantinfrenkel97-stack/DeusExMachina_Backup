@@ -17,7 +17,7 @@ func _run():
 	CampaignState.battle_tutorial_intro_shown = true
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.first_battle_completed = true
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	var heroes: Array[String] = ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "", ""]
 	for g in heroes: if g != "": CampaignState.add_god(g)
 	CombatManager.battle.heroes = heroes

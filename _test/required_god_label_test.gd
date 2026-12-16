@@ -17,16 +17,16 @@ func _run():
 	CampaignState.reset_all()
 	var sq: Array[String] = []
 	for g in SQUAD: sq.append(g); CampaignState.add_god(g)
-	CombatManager.reset_mission()
-	CombatManager.mission_heroes = sq.duplicate()
-	CombatManager.mission_heroes_set = true
+	MissionState.clear_mission_run()
+	MissionState.run.heroes = sq.duplicate()
+	MissionState.run.heroes_set = true
 	CombatManager.battle.heroes = sq.duplicate()
 	var mission: MissionResource = load(MISSION)
 	print("MISSION required_god=", mission.get("required_god"))
 	for i in mission.scenes.size():
 		MissionState.start_mission(mission, sq)
-		MissionState.current_scene_index = i
-		MissionState.current_scene = mission.scenes[i]
+		MissionState.run.scene_index = i
+		MissionState.run.scene = mission.scenes[i]
 		get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 		for k in 20: await get_tree().process_frame
 		var cs = get_tree().current_scene

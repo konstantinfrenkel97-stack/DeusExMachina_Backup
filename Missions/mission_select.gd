@@ -1058,12 +1058,10 @@ func _cancel_mission_selection() -> void:
 func _start_selected_mission() -> void:
 	if _selected_scene == null or not _can_start_mission():
 		return
-	CombatManager.reset_mission()
-	CombatManager.mission_heroes = _selected_heroes.duplicate()
-	CombatManager.mission_heroes_set = true
-	CombatManager.battle.heroes = _selected_heroes.duplicate()
 	if not MissionState.start_mission(mission, _selected_heroes):
 		return
+	CombatManager.new_battle_request()
+	CombatManager.battle.heroes = _selected_heroes.duplicate()
 	get_tree().change_scene_to_file("res://Missions/mission_scene.tscn")
 
 func _can_start_mission() -> bool:

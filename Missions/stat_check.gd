@@ -67,9 +67,9 @@ func display_stat() -> String:
 
 
 ## Итоговый шанс успеха в процентах (0..100), уже с учётом одноразовой скидки сложности
-## эффектов миссии (difficulty_delta, см. MissionState.pending_check_difficulty_delta).
+## эффектов миссии (difficulty_delta, см. MissionState.run.check_difficulty_delta).
 ## god_paths — пути (.tres) ИМЕННО отряда, участвующего в проверке (обычно
-## MissionState.selected_heroes) — НЕ весь открытый ростер игрока.
+## MissionState.run.heroes) — НЕ весь открытый ростер игрока.
 func success_chance_percent(god_paths: Array, difficulty_delta: int = 0) -> float:
 	var team_score: float = normalized_average(god_paths)
 	var team_score_bonus: float = team_score * coefficient * 100.0

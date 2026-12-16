@@ -68,7 +68,7 @@ func _rare(location: String, enemy_path: String, want_ability: String, effects: 
 	CampaignState.battle_tutorial_intro_shown = true
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.first_battle_completed = true
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	CombatManager.select_location(location)
 	var heroes: Array[String] = ["res://Gods/Thor/thor.tres", "res://Gods/Odin/Odin.tres", "", ""]
 	for h in heroes:

@@ -52,7 +52,7 @@ func _run():
 			await _click(dlg.find_child("Cancel", true, false).get_global_rect().get_center()); await _frames(6)
 			if is_instance_valid(dlg) and dlg.is_inside_tree(): _f("«Отмена» не закрыла окно")
 	# 3) бой
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	CombatManager.battle.heroes = ["res://Gods/Thor/thor.tres", "", "", ""] as Array[String]
 	CombatManager.battle.enemies = ["res://Enemies/Civilization/Arena/Gladiator/Gladiator.tres", "", "", ""] as Array[String]
 	CampaignState.battle_tutorial_intro_shown = true; CampaignState.battle_tutorial_targeting_shown = true

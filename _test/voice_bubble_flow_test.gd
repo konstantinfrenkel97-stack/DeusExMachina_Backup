@@ -22,7 +22,7 @@ func _run():
 	CampaignState.battle_tutorial_intro_shown = true
 	CampaignState.battle_tutorial_targeting_shown = true
 	CampaignState.first_battle_completed = true
-	CombatManager.reset_mission()
+	MissionState.clear_mission_run()
 	var hs: Array[String] = []
 	for g in HEROES: CampaignState.add_god(g); hs.append(g)
 	CombatManager.battle.heroes = hs
