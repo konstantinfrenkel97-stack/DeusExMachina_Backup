@@ -1,4 +1,22 @@
 extends Node
+## Для раннера: у каждого бога-хозяина локации, у которого немезис-диалог уже написан
+## (есть строка nemesis_1), — бог и миссия 3 его локации берутся из файла диалога.
+static func test_cases(_full: bool, _jobs: int) -> Array:
+	var out: Array = []
+	var re := RegEx.create_from_string("id=\"nemesis_choice\"\\][\\s\\S]*?required_mission_path = \"([^\"]+)\"")
+	for g in Locations.host_god_paths():
+		var folder: String = g.get_base_dir().get_file()
+		var path := "res://Dialogues/Gods_dialogue/%s_dialogue_1.tres" % folder
+		if not FileAccess.file_exists(path):
+			continue
+		var text := FileAccess.get_file_as_string(path)
+		if not text.contains("line_id = \"nemesis_1\""):
+			continue
+		var m := re.search(text)
+		if m == null:
+			continue
+		out.append({"name": g.get_file().get_basename(), "args": ["--god=" + g, "--mission=" + m.get_string(1)]})
+	return out
 ## Реальный путь: новая кампания → диалог бога в экране кампании (варианта «Немезис» нет) →
 ## настоящая третья миссия локации через MissionState.start_mission и кнопки mission_scene,
 ## бои — настоящий battle_scene (завершаются штатной победой BattleOutcome._end_battle(true),
@@ -89,6 +107,8 @@ func _run() -> void:
 		if cs.scene_file_path == "res://Campaign/campaign_screen.tscn": break
 		if cs is BattleScene:
 			for k in 20: await get_tree().process_frame
+			# За 20 кадров бой мог закончиться сам и сцена уже освобождена.
+			if not is_instance_valid(cs) or not (get_tree().current_scene == cs): continue
 			if not cs.state.battle_ending:
 				print("BATTLE won (штатный _end_battle(true))")
 				cs._outcome.end_battle(true)

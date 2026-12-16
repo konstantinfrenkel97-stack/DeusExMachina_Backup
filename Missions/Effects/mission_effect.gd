@@ -16,8 +16,7 @@ class_name MissionEffect
 ## файл-наследник, а не новое поле на MissionOutcome и не правка диспетчера в mission_scene.gd
 ## (MissionOutcome.apply_effects() просто вызывает effect.apply() по очереди).
 ##
-## Все механические поля MissionOutcome перенесены сюда (последняя волна — код-ревью
-## «новые замечания»): в самом MissionOutcome остались только текст, переходы, награды и
+## Все механические поля MissionOutcome перенесены сюда: в самом MissionOutcome остались только текст, переходы, награды и
 ## постбоевые флаги своего боя. Список классов — Missions/Effects/README.md.
 
 ## Выполняет эффект. Вызывается из MissionOutcome.apply_effects() (через mission_scene.gd::

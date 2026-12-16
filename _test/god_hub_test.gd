@@ -9,6 +9,13 @@ var AUTO := false
 const EXPECTED_HUB := ["Открыть дверь", "Мнение о богах", "Новый мир", "Твоя помощь", "Выбранный мир", "Завершить диалог"]
 var fails := 0
 func _f(m): fails += 1; print("FAIL: ", m)
+
+## Для раннера: хаб диалога у каждого бога — хозяина локации (из данных локаций).
+static func test_cases(_full: bool, _jobs: int) -> Array:
+	var out: Array = []
+	for g in Locations.host_god_paths():
+		out.append({"name": g.get_file().get_basename(), "args": ["--god=" + g, "--auto"]})
+	return out
 func _ready():
 	get_tree().current_scene = null
 	process_mode = Node.PROCESS_MODE_ALWAYS

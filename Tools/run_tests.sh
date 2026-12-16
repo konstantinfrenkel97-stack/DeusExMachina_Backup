@@ -1,5 +1,5 @@
 #!/bin/sh
-# Код-ревью п.20: прогон всех тестов одной командой (Linux, без экрана — через xvfb).
+# прогон всех тестов одной командой (Linux, без экрана — через xvfb).
 # GODOT=путь/к/godot  Tools/run_tests.sh [--full] [--only=имя]
 cd "$(dirname "$0")/.." || exit 1
 GODOT="${GODOT:-godot}"

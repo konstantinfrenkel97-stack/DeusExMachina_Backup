@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BattlePresenter
 
-## Показ событий боя (код-ревью п.4): подписан на BattleEvents и рисует их — журнал,
+## Показ событий боя: подписан на BattleEvents и рисует их — журнал,
 ## HUD, звуки и вспышки ударов, спрайты бойцов. Боевая логика о нём не знает.
 
 var _scene: BattleScene

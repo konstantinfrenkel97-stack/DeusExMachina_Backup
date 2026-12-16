@@ -1,4 +1,6 @@
 extends Node
+## Не тест — утилита для снимков; раннер её не запускает.
+static func test_cases(_full: bool, _jobs: int) -> Array: return []
 ## Скриншот экрана выбора богов в отряд (mission_select, подготовка к миссии) —
 ## размер и положение кнопки «?».
 func _ready():

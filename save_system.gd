@@ -226,13 +226,13 @@ func _migrate_save_data(data: Variant) -> Variant:
 			campaign4["permanent_god_buffs"] = {}
 		normalized["campaign"] = campaign4
 	if version < 5:
-		# Код-ревью п.19: папки переименованы (Peaks→Mountains, Depth→Depths, Hellheim→Helheim,
+		# папки переименованы (Peaks→Mountains, Depth→Depths, Hellheim→Helheim,
 		# пробелы в именах → «_», battle_scene перенесён в Battle/, tests/ → _test/).
 		# Сохранения хранят res://-пути богов/миссий/предметов — переводим их на новые.
 		normalized["version"] = 5
 		normalized = _rewrite_moved_paths(normalized)
 	if version < 6:
-		# Код-ревью п.11: восемь bool-флагов сюжета/подсказок → множество milestones.
+		# восемь bool-флагов сюжета/подсказок → множество milestones.
 		normalized["version"] = 6
 		var campaign6: Dictionary = normalized.get("campaign", {})
 		var ids: Array = []
@@ -243,7 +243,7 @@ func _migrate_save_data(data: Variant) -> Variant:
 		campaign6["milestones"] = ids
 		normalized["campaign"] = campaign6
 	if version < 7:
-		# Код-ревью п.14 (локализация): открытые двери хранились русскими названиями
+		# открытые двери хранились русскими названиями
 		# локаций («Хельхейм») — теперь постоянными id (helheim), см. Scripts/locations.gd.
 		normalized["version"] = 7
 		var campaign7: Dictionary = normalized.get("campaign", {})
@@ -291,7 +291,7 @@ static func _character_id_from_legacy_name(name: String) -> StringName:
 	return &""
 
 
-## Старые → новые префиксы путей (п.19 код-ревью). Старые пути собраны из частей
+## Старые → новые префиксы путей. Старые пути собраны из частей
 ## специально: скрипт переноса файлов заменяет пути во всех файлах проекта, и цельная
 ## строка старого пути здесь тоже была бы заменена — миграция перестала бы работать.
 static func _moved_path_prefixes() -> Array:

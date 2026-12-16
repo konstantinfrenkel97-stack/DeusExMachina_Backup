@@ -1,6 +1,6 @@
 extends RefCounted
 class_name BattleRequest
-## Код-ревью п.13: всё, что экран миссии (или выбор боя) передаёт СЛЕДУЮЩЕМУ бою, — одним
+## всё, что экран миссии (или выбор боя) передаёт СЛЕДУЮЩЕМУ бою, — одним
 ## объектом CombatManager.battle вместо ~15 глобальных pending_* в CombatManager.
 ## Бой (Battle/battle_start.gd, battle_outcome.gd) читает отсюда и расходует одноразовое.
 ##

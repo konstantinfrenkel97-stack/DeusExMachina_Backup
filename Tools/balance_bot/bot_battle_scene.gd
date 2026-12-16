@@ -46,7 +46,7 @@ func install_bot_modules(policy, max_rounds: int, log_enabled: bool) -> void:
 	bot_policy = policy
 	bot_max_rounds = max_rounds
 	bot_log_enabled = log_enabled
-	# Звук и вспышки ударов показывает презентер (п.4 код-ревью) — боту они не нужны.
+	# Звук и вспышки ударов показывает презентер — боту они не нужны.
 	events.attack_effects.disconnect(_presenter._play_attack_effects)
 	events.attack_sfx.disconnect(_presenter._play_attack_sfx)
 	events.attack_flash.disconnect(_presenter._show_attack_flash)

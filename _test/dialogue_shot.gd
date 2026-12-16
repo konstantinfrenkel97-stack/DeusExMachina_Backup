@@ -1,4 +1,6 @@
 extends Node
+## Не тест — утилита для снимков; раннер её не запускает.
+static func test_cases(_full: bool, _jobs: int) -> Array: return []
 ## Скриншоты настоящих реплик: DialogueManager.show_dialogue_path(путь, фон), листание
 ## настоящим _advance() до нужных индексов. Аргументы: --dialogue=res://... --bg=res://...
 ## --at=3,4,19 --out=/tmp/dlg

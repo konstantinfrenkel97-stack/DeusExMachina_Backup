@@ -1,5 +1,5 @@
 extends Node
-## Прогон ВСЕХ тестов одной командой (код-ревью п.20).
+## Прогон ВСЕХ тестов одной командой.
 ##
 ## Каждый тест — отдельная сцена в _test/, работающая на настоящих данных игры
 ## (настоящие миссии, бои, диалоги). Раннер запускает каждую сцену отдельным процессом
@@ -14,6 +14,7 @@ extends Node
 ##                   при этом проверяет mission_data_test за секунды)
 ##   --only=имя      только тесты, в имени которых есть эта подстрока
 ##   --render=opengl3  драйвер отрисовки для дочерних процессов (по умолчанию как у Godot)
+##   --list          только показать случаи прогона (имя, аргументы, таймаут) и выйти
 ##   --jobs=N        сколько тестов идёт одновременно (по умолчанию — число ядер; на Windows 1).
 ##                   Каждый параллельный процесс получает СВОЮ папку данных пользователя
 ##                   (XDG_DATA_HOME) с копией settings.cfg, поэтому тесты, которые пишут
@@ -26,16 +27,6 @@ extends Node
 ## Код выхода раннера: 0 — всё пройдено, 1 — есть провалы.
 
 const DEFAULT_TIMEOUT_SEC := 300.0
-const GODS_WITH_LOCATIONS := ["Chernobog/Chernobog", "Danu/Danu", "Hades/Hades", "Koschei/Koschei",
-	"Loki/Loki", "Morgan/Morgan", "Odin/Odin", "Osiris/Osiris", "Poseidon/Poseidon", "Samdi/Samdi",
-	"Set/Set", "Shiva/Shiva", "Susanoo/Susanoo", "Thor/thor", "Zeus/zeus"]
-## Сцены в _test/, которые не тесты (утилиты для скриншотов) и сам раннер.
-const NOT_TESTS := ["run_all_tests", "dialogue_shot", "squad_help_shot", "ui_snapshot"]
-## Эталоны поведения (без аргументов сравнивают с хэшами в _test/data/golden/): идут в каждом
-## прогоне, им нужно больше времени (~6 мин каждый).
-const GOLDEN_TESTS := ["ability_golden_test", "ai_golden_test"]
-## Тесты, которым нужны аргументы, или долгие.
-const LONG_TESTS := ["real_flow_test"]
 
 var _fails := 0
 var _results: Array = []
@@ -46,59 +37,45 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run.call_deferred()
 
+## Случаи прогона. Раннер не знает про отдельные тесты: тест сам объявляет свои случаи
+## статической функцией в своём скрипте (_test/<имя>.gd):
+##     static func test_cases(full: bool, jobs: int) -> Array
+## — массив {"name": суффикс или "", "args": [...], "timeout": сек}; пустой массив — сцена
+## не тест (утилита для скриншотов). Нет функции — один случай без аргументов.
+## Таймаут по умолчанию — DEFAULT_TIMEOUT_SEC, либо const TIMEOUT_SEC в скрипте теста.
 func _cases(full: bool, only: String) -> Array:
 	var cases: Array = []
-	var dir := DirAccess.open("res://_test")
-	var files: Array = Array(dir.get_files())
+	var files: Array = Array(DirAccess.get_files_at("res://_test"))
 	files.sort()
 	for f in files:
 		if not f.ends_with(".tscn"):
 			continue
 		var name: String = f.get_basename()
-		if NOT_TESTS.has(name):
+		if name == "run_all_tests":
 			continue
-		if name == "nemesis_dialogue_test":
-			cases.append_array(_nemesis_cases("res://_test/" + f))
-			continue
-		if name == "god_hub_test":
-			for g in GODS_WITH_LOCATIONS:
-				cases.append({"name": "god_hub_test[%s]" % g.get_file(), "scene": "res://_test/" + f,
-					"args": ["--god=res://Gods/%s.tres" % g, "--auto"]})
-			continue
-		var timeout := DEFAULT_TIMEOUT_SEC * (6.0 if LONG_TESTS.has(name) or GOLDEN_TESTS.has(name) else 1.0)
-		if name == "real_flow_test" and _jobs > 1:
-			for i in _jobs:
-				var shard_args := ["--shard=%d/%d" % [i, _jobs]]
-				if full: shard_args.append("--all")
-				cases.append({"name": "real_flow_test[%d/%d]" % [i, _jobs], "scene": "res://_test/" + f,
-					"args": shard_args, "timeout": timeout})
-			continue
-		var case_args: Array = []
-		# ИИ-эталон: по одному бою на врага в обычном прогоне, все три — в --full.
-		if name == "ai_golden_test" and not full: case_args = ["--seeds=1"]
-		cases.append({"name": name, "scene": "res://_test/" + f, "args": case_args, "timeout": timeout})
+		var scene: String = "res://_test/" + f
+		var script := load("res://_test/%s.gd" % name) as GDScript
+		var timeout := DEFAULT_TIMEOUT_SEC
+		var own: Array = [{}]
+		if script != null:
+			var consts := script.get_script_constant_map()
+			if consts.has("TIMEOUT_SEC"):
+				timeout = float(consts["TIMEOUT_SEC"])
+			if _has_static(script, "test_cases"):
+				own = script.call("test_cases", full, _jobs)
+		for c in own:
+			var suffix: String = str(c.get("name", ""))
+			cases.append({"name": name + ("[%s]" % suffix if suffix != "" else ""), "scene": scene,
+				"args": c.get("args", []), "timeout": float(c.get("timeout", timeout))})
 	if only != "":
 		cases = cases.filter(func(c): return str(c["name"]).contains(only))
 	return cases
 
-## Немезис-диалог проверяется у каждого бога, у которого он уже написан (есть строка
-## nemesis_1): бог и миссия 3 его локации берутся из настоящих данных — из файла диалога.
-func _nemesis_cases(scene: String) -> Array:
-	var out: Array = []
-	for g in GODS_WITH_LOCATIONS:
-		var folder: String = g.get_base_dir()
-		var path := "res://Dialogues/Gods_dialogue/%s_dialogue_1.tres" % folder
-		if not FileAccess.file_exists(path):
-			continue
-		var text := FileAccess.get_file_as_string(path)
-		if not text.contains("line_id = \"nemesis_1\""):
-			continue
-		var m := RegEx.create_from_string("id=\"nemesis_choice\"\\][\\s\\S]*?required_mission_path = \"([^\"]+)\"").search(text)
-		if m == null:
-			continue
-		out.append({"name": "nemesis_dialogue_test[%s]" % g.get_file(), "scene": scene,
-			"args": ["--god=res://Gods/%s.tres" % g, "--mission=" + m.get_string(1)]})
-	return out
+static func _has_static(script: GDScript, method: String) -> bool:
+	for m in script.get_script_method_list():
+		if m.name == method and (int(m.flags) & METHOD_FLAG_STATIC):
+			return true
+	return false
 
 func _run() -> void:
 	var full := false
@@ -118,6 +95,10 @@ func _run() -> void:
 	var log_dir := ProjectSettings.globalize_path("user://test_logs")
 	DirAccess.make_dir_recursive_absolute(log_dir)
 	var cases := _cases(full, only)
+	if "--list" in OS.get_cmdline_user_args():
+		for c in cases: print("CASE %s %s %.0f" % [c["name"], " ".join(c["args"]), float(c["timeout"])])
+		get_tree().quit(0)
+		return
 	# Долгие — первыми, чтобы параллельный прогон не заканчивался одним длинным хвостом.
 	cases.sort_custom(func(a, b): return float(a.get("timeout", DEFAULT_TIMEOUT_SEC)) > float(b.get("timeout", DEFAULT_TIMEOUT_SEC)))
 	print("=== Тестов: %d, одновременно: %d (журналы: %s) ===" % [cases.size(), _jobs, log_dir])

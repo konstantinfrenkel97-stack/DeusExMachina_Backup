@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CampaignSpellUpgrades
 
-## Бесконечная библиотека и улучшение заклинаний (код-ревью п.6). Выделено из
+## Бесконечная библиотека и улучшение заклинаний. Выделено из
 ## CampaignState; доступ — CampaignState.spells. Сохраняемые данные
 ## (library_max_fantasy_bonus, spell_upgrade_levels) остаются полями CampaignState.
 

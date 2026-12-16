@@ -64,6 +64,16 @@ static func doors_clockwise() -> Array[LocationResource]:
 	return out
 
 
+## Пути к .tres богов — хозяев локаций (по алфавиту пути).
+static func host_god_paths() -> Array[String]:
+	var out: Array[String] = []
+	for loc in all():
+		if loc.host_god_id != &"" and not out.has(loc.host_god_path()):
+			out.append(loc.host_god_path())
+	out.sort()
+	return out
+
+
 ## Локация, хозяином которой является бог (путь к .tres бога); null — ни одной.
 static func hosted_by(god_path: String) -> LocationResource:
 	for loc in all():

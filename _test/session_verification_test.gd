@@ -31,8 +31,8 @@ func _run_all() -> void:
 	print("\n════════ 0. Компиляция изменённых скриптов ════════")
 	_check_compiles([
 		"res://Battle/battle_scene.gd",
-		"res://battle_marks.gd",
-		"res://combatant.gd",
+		"res://Battle/battle_marks.gd",
+		"res://Battle/combatant.gd",
 		"res://character_resource.gd",
 		"res://ability_resource.gd",
 		"res://combat_manager.gd",

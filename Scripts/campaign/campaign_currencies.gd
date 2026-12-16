@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CampaignCurrencies
 
-## Валюты и эссенции кампании (код-ревью п.6): количество, траты, сброс, сохранение.
+## Валюты и эссенции кампании: количество, траты, сброс, сохранение.
 ## Выделено из CampaignState; доступ — CampaignState.currencies. Сигнал currency_changed
 ## остаётся на CampaignState. Ресурсы валют (.tres) — только шаблоны: из них берётся
 ## стартовое количество, текущее хранится здесь (_currency_amounts).

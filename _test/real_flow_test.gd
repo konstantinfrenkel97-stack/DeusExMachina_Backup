@@ -1,4 +1,15 @@
 extends Node
+## Для раннера: --full — все выборы всех сцен (--all); при нескольких процессах прогон
+## делится на части (--shard=i/N). Раньше при одном процессе (Windows) --full не передавался.
+const TIMEOUT_SEC := 1800.0
+static func test_cases(full: bool, jobs: int) -> Array:
+	var extra: Array = ["--all"] if full else []
+	if jobs <= 1:
+		return [{"args": extra}]
+	var out: Array = []
+	for i in jobs:
+		out.append({"name": "%d/%d" % [i, jobs], "args": ["--shard=%d/%d" % [i, jobs]] + extra})
+	return out
 ## Сквозная проверка на РЕАЛЬНЫХ данных и реальном пути выполнения:
 ## новая кампания (CampaignState.reset_all, как «Новая игра») -> реальные боги в отряде ->
 ## реальная mission_scene.tscn с каждой сценой проекта -> нажатие НАСТОЯЩИХ кнопок выбора и

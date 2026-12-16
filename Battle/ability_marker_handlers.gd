@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AbilityMarkerHandlers
 
-## Уникальные механики способностей по ability_marker (код-ревью п.1).
+## Уникальные механики способностей по ability_marker.
 ##
 ## Раньше все они были ветками `if ability.ability_marker == "..."` внутри одной огромной
 ## BattleAbilities._use_ability(). Теперь у каждой механики свой метод, а _use_ability()

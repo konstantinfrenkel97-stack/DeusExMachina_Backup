@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CampaignNemeses
 
-## Немезиды локаций (код-ревью п.6): поиск немезидов локации, побеждённые, отложенные
+## Немезиды локаций: поиск немезидов локации, побеждённые, отложенные
 ## баффы и эффекты для боя с немезидом. Выделено из CampaignState; доступ —
 ## CampaignState.nemeses. Сохраняемые данные (defeated_nemeses, pending_nemesis_buffs,
 ## pending_nemesis_enemy_effects) остаются полями CampaignState (SAVED_FIELDS).

@@ -1,5 +1,5 @@
 extends Node
-## Код-ревью «Сцена как склад сервисов»: зависимости модулей боя — явные.
+## зависимости модулей боя — явные.
 ##
 ## Статическая проверка исходников (без запуска боя, доли секунды):
 ##  1. Модуль обращается к другим модулям только через объявленные в начале файла
@@ -18,8 +18,8 @@ const UI_MODULES := ["_targeting", "_spells", "_hud", "_info", "_menus", "_field
 ## Что логика может брать у сцены напрямую: состояние боя, уведомление об изменении бойцов,
 ## ожидание с учётом паузы и скорости боя, дерево сцен (смена сцены в конце боя).
 const SCENE_API := ["state", "notify_units_changed", "battle_wait", "wait_while_paused", "is_inside_tree", "get_tree"]
-const LOGIC_FILES := ["res://Battle/battle_abilities.gd", "res://Battle/battle_passives.gd", "res://battle_effects.gd",
-	"res://battle_marks.gd", "res://battle_locations.gd", "res://Battle/battle_formation.gd",
+const LOGIC_FILES := ["res://Battle/battle_abilities.gd", "res://Battle/battle_passives.gd", "res://Battle/battle_effects.gd",
+	"res://Battle/battle_marks.gd", "res://Battle/battle_locations.gd", "res://Battle/battle_formation.gd",
 	"res://Battle/battle_unit_events.gd", "res://Battle/battle_outcome.gd", "res://Battle/battle_start.gd",
 	"res://Battle/battle_ai.gd", "res://Battle/Markers/marker_handler_group.gd"]
 ## Модули экрана и оркестратор ходов: им можно брать узлы и поля сцены (это и есть экран).

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CampaignGods
 
-## Боги кампании (код-ревью п.6): состояние каждого бога (GodState), здоровье, уровень,
+## Боги кампании: состояние каждого бога (GodState), здоровье, уровень,
 ## экипировка, улучшение способностей, забвение, загрузка CharacterResource с учётом
 ## состояния и диалоги богов. Выделено из CampaignState (было ~350 строк в нём);
 ## доступ — CampaignState.gods. Сигналы god_state_changed/roster_changed остаются на

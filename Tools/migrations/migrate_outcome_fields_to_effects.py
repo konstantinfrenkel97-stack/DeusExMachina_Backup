@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Переносит последние legacy-поля MissionOutcome в MissionOutcome.effects (код-ревью,
-«новые замечания»: исход — только структура, вся механика — в MissionEffect).
+"""Переносит последние legacy-поля MissionOutcome в MissionOutcome.effects:
+исход — только структура, вся механика — в MissionEffect).
 
 usage: migrate_outcome_fields_to_effects.py <project_root> [--dry]
 
