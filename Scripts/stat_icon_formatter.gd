@@ -128,16 +128,15 @@ static func position_dots(flags: Array, on_token: String, mirrored: bool) -> Str
 		dots.reverse()
 	return " ".join(dots)
 
-## Строки «Доступно с линий» / «Цель на линиях» для тултипа умения.
-static func ability_position_lines(ability: AbilityResource, user_is_enemy: bool) -> Array[String]:
-	var lines: Array[String] = []
-	# Сторона пользователя: у героев зеркальный порядок.
-	lines.append(Tr.f("Доступно с линий: %s", position_dots(ability.usable_from_positions, "{pos_from}", not user_is_enemy)))
+## Одна компактная строка позиций без подписей: «с каких линий ● ● ● ○  →  по каким ○ ○ ● ●».
+## Для заголовка карточки и верха подсказки — не занимает места под описание.
+static func ability_position_row(ability: AbilityResource, user_is_enemy: bool) -> String:
+	var row := position_dots(ability.usable_from_positions, "{pos_from}", not user_is_enemy)
 	if ability.target_type != "Self" and ability.targetable_positions.has(true):
 		var targets_own_side: bool = ability.target_type == "Ally" or ability.target_type == "All_Allies"
 		var target_is_hero_side: bool = targets_own_side != user_is_enemy
-		lines.append(Tr.f("Цель на линиях: %s", position_dots(ability.targetable_positions, "{pos_target}", target_is_hero_side)))
-	return lines
+		row += "   →   " + position_dots(ability.targetable_positions, "{pos_target}", target_is_hero_side)
+	return row
 
 static func stat_icon_bbcode(stat_key: String) -> String:
 	var path := str(STAT_ICON_PATHS.get(stat_key, ""))
@@ -150,11 +149,11 @@ static func escape_bbcode_text(text: String) -> String:
 
 ## Заменяет слова характеристик в тексте на инлайн-иконки (BBCode). Текст должен
 ## отображаться в RichTextLabel с bbcode_enabled = true.
-static func format_text(text: String) -> String:
+static func format_text(text: String, position_icon_size: int = POSITION_ICON_SIZE) -> String:
 	var result := escape_bbcode_text(text)
 	for token in POSITION_ICON_PATHS:
 		if result.contains(token):
-			result = result.replace(token, "[img width=%d height=%d]%s[/img]" % [POSITION_ICON_SIZE, POSITION_ICON_SIZE, POSITION_ICON_PATHS[token]])
+			result = result.replace(token, "[img width=%d height=%d]%s[/img]" % [position_icon_size, position_icon_size, POSITION_ICON_PATHS[token]])
 	# Живые значения в описаниях умений (AbilityTooltip.gold) — золотым.
 	result = result.replace("{gold}", "[color=%s]" % GOLD_COLOR).replace("{/gold}", "[/color]")
 	# Слова характеристик меняются на иконки только в русском тексте: там английские

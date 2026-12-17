@@ -49,9 +49,18 @@ func setup_hover_info_panel():
 	# Карточка не раздвигается за отведённое место (на заклинания) — лишнее прокручивается.
 	_scene._hover_info_panel.clip_contents = true
 	# Курсор перешёл с юнита на карточку — не прятать её (иначе по вкладкам не кликнуть).
-	_scene._hover_info_panel.mouse_entered.connect(func(): _unhover_token += 1)
+	# Курсор на карточке — она раскрывается вверх под всё описание (_fit_card_height);
+	# ушёл — обычная высота, чтобы не закрывать юнитов, их полоски и иконки эффектов.
+	_scene._hover_info_panel.mouse_entered.connect(func():
+		_unhover_token += 1
+		_card_expanded = true
+		_fit_card_height.call_deferred())
 	_scene._hover_info_panel.mouse_exited.connect(func():
-		if _scene._pinned_hover_unit == null and not _scene._hover_info_panel.get_global_rect().has_point(_scene._hover_info_panel.get_global_mouse_position()):
+		if _scene._hover_info_panel.get_global_rect().has_point(_scene._hover_info_panel.get_global_mouse_position()):
+			return
+		_card_expanded = false
+		_fit_card_height.call_deferred()
+		if _scene._pinned_hover_unit == null:
 			on_unit_unhovered())
 	position_hover_info_panel()
 
@@ -108,10 +117,24 @@ func setup_hover_info_panel():
 	_scene._hover_ability_grid.add_theme_constant_override("h_separation", 4)
 	_scene._hover_ability_grid.mouse_filter = Control.MOUSE_FILTER_PASS
 	tabs_row.add_child(_scene._hover_ability_grid)
+	# Название вкладки и под ним — кружки позиций способности (с каких линий → по каким).
+	var title_row := VBoxContainer.new()
+	title_row.add_theme_constant_override("separation", 0)
+	title_row.mouse_filter = Control.MOUSE_FILTER_PASS
+	right.add_child(title_row)
 	_card_tab_title = UiStyle.make_title("", 20)
 	_card_tab_title.clip_text = true
 	_card_tab_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	right.add_child(_card_tab_title)
+	_card_tab_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_row.add_child(_card_tab_title)
+	_card_tab_positions = RichTextLabel.new()
+	_card_tab_positions.name = "CardPositions"
+	_card_tab_positions.bbcode_enabled = true
+	_card_tab_positions.fit_content = true
+	_card_tab_positions.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_card_tab_positions.scroll_active = false
+	_card_tab_positions.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_row.add_child(_card_tab_positions)
 
 	_scene._hover_label = RichTextLabel.new()
 	_scene._hover_label.name = "CardDescription"
@@ -144,6 +167,10 @@ const CARD_TAB_SIZE := Vector2(32.0, 32.0)
 const CARD_STAT_ICON := 18.0
 ## Текст описания в карточке мельче общего (места мало); длинное — прокручивается.
 const CARD_TEXT_SIZE := 14
+## Кружки позиций под названием способности — мельче, чем в подсказках.
+const CARD_POSITION_ICON := 15
+## Выше этой доли экрана (снизу) карточка не растёт; дальше — прокрутка.
+const CARD_MAX_SCREEN_SHARE := 0.5
 
 ## Заметный ползунок прокрутки описания: золотой бегунок на тёмной дорожке.
 func _style_card_scrollbar(bar: VScrollBar) -> void:
@@ -170,6 +197,9 @@ var _card_hp_label: Label
 var _card_majesty_bar: ProgressBar
 var _card_stats: GridContainer
 var _card_tab_title: Label
+var _card_tab_positions: RichTextLabel
+## Курсор на карточке — она раскрыта под всё описание.
+var _card_expanded := false
 var _card_unit: Combatant = null
 var _card_tab: int = 0
 ## Вкладки текущего юнита: [{"title", "text", "button"}], последняя — «Пассивно», если есть.
@@ -290,7 +320,8 @@ func _rebuild_hover_ability_buttons(unit: Combatant) -> void:
 			if ResourceLoader.exists(enemy_icon_path):
 				btn.icon = load(enemy_icon_path) as Texture2D
 				btn.text = ""
-		_card_tabs.append({"title": ability.get_display_name(), "text": _ability_card_text(ability, unit), "button": btn})
+		_card_tabs.append({"title": ability.get_display_name(), "text": _ability_card_text(ability, unit),
+			"positions": StatIconFormatter.ability_position_row(ability, unit.is_enemy), "button": btn})
 	var passive := DataTables.get_passive_description(unit.special_effect_type)
 	var extra := _card_status_lines(unit)
 	if passive != "" or extra != "":
@@ -318,6 +349,7 @@ func _rebuild_hover_ability_buttons(unit: Combatant) -> void:
 func _show_card_tab(index: int, select: bool) -> void:
 	if index < 0 or index >= _card_tabs.size():
 		_card_tab_title.text = ""
+		_card_tab_positions.text = ""
 		_scene._hover_label.text = ""
 		return
 	if select:
@@ -327,14 +359,43 @@ func _show_card_tab(index: int, select: bool) -> void:
 		if is_instance_valid(b):
 			UiStyle.apply_icon_button(b, i == _card_tab)
 	_card_tab_title.text = str(_card_tabs[index]["title"])
+	var positions := str(_card_tabs[index].get("positions", ""))
+	_card_tab_positions.visible = positions != ""
+	_card_tab_positions.text = StatIconFormatter.format_text(positions, CARD_POSITION_ICON)
 	# Тот же формат, что у подсказок способностей: значки позиций и характеристик,
 	# живые значения урона — золотом.
 	_scene._hover_label.text = StatIconFormatter.format_text(str(_card_tabs[index]["text"]))
+	_fit_card_height.call_deferred()
+
+## Длинное описание (в карточке обычной высоты видно 3 строки из 5–8; владелец, 17 декабря):
+## пока курсор на карточке, она растёт вверх ровно настолько, чтобы описание выбранной
+## вкладки поместилось целиком, но не выше CARD_MAX_SCREEN_SHARE экрана. При наведении на
+## юнита карточка обычной высоты: выросшая, она закрыла бы самих юнитов, их полоски и иконки
+## эффектов (курсор, уходя с юнита вниз, попадал бы на карточку).
+func _fit_card_height() -> void:
+	var panel: PanelContainer = _scene._hover_info_panel
+	var scroll: ScrollContainer = _scene._hover_label_scroll
+	if panel == null or scroll == null or not panel.is_inside_tree():
+		return
+	position_hover_info_panel()  # обычная высота
+	if not _card_expanded:
+		return
+	await _scene.get_tree().process_frame
+	if not is_instance_valid(panel) or not panel.is_inside_tree() or not _card_expanded:
+		return
+	var missing: float = _scene._hover_label.get_content_height() - scroll.size.y
+	if missing <= 0.0:
+		return
+	var min_top: float = _scene.get_viewport_rect().size.y * (1.0 - CARD_MAX_SCREEN_SHARE)
+	var new_top: float = maxf(min_top, panel.offset_top - missing - 4.0)
+	panel.offset_top = new_top
+	panel.custom_minimum_size.y = panel.offset_bottom - new_top
+	panel.size.y = panel.custom_minimum_size.y
 
 ## Текст способности для карточки: описание и данные без строки-заголовка
 ## (название уже стоит над текстом).
 func _ability_card_text(ability: AbilityResource, unit: Combatant) -> String:
-	var lines := get_ability_tooltip(ability, unit).split("\n")
+	var lines := AbilityTooltip.build(ability, unit.damage if unit != null else -1, unit != null and unit.is_enemy, false).split("\n")
 	if not lines.is_empty() and lines[0].begins_with("==="):
 		lines.remove_at(0)
 	while not lines.is_empty() and lines[0].strip_edges() == "":
@@ -356,6 +417,7 @@ func clear_pinned_unit_info() -> void:
 	_scene._pinned_hover_unit = null
 	if _scene._hover_info_panel != null:
 		_scene._hover_info_panel.hide()
+		_card_expanded = false
 
 ## Обработчик наведения на юнит
 func on_unit_hovered(unit: Combatant):
@@ -382,6 +444,7 @@ func on_unit_unhovered():
 		return
 	if _scene._hover_info_panel and _scene._pinned_hover_unit == null:
 		_scene._hover_info_panel.hide()
+		_card_expanded = false
 	clear_ability_target_preview()
 
 ## Предпросмотр цели способности при наведении: для ВСЕХ юнитов, которые реально

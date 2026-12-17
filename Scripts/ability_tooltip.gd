@@ -50,13 +50,15 @@ static func expand_tokens(text: String, attack: int) -> String:
 	return out
 
 
-static func build(ability: AbilityResource, attack: int, user_is_enemy: bool) -> String:
+## with_positions = false — без строки позиций (карточка бойца показывает её в строке
+## названия, чтобы описание помещалось в карточку).
+static func build(ability: AbilityResource, attack: int, user_is_enemy: bool, with_positions: bool = true) -> String:
 	var lines: Array[String] = []
 	lines.append("=== %s ===" % ability.get_display_name())
-	# Позиции — сразу под названием (владелец, 17 декабря): с каких линий применяется и по
-	# каким бьёт, кружками, как на карточке бога.
-	lines.append_array(StatIconFormatter.ability_position_lines(ability, user_is_enemy))
-	lines.append("")
+	# Позиции — сверху (владелец, 17 декабря): с каких линий применяется → по каким бьёт,
+	# одной строкой кружков, чтобы не отнимать место у описания.
+	if with_positions:
+		lines.append(StatIconFormatter.ability_position_row(ability, user_is_enemy))
 	var description: String = ability.get_display_description().strip_edges()
 	var has_description := not DataTables.is_placeholder_description(description)
 	# Урон — первой фразой описания (владелец, 15 декабря: урон должен быть в самом описании,
