@@ -53,6 +53,10 @@ static func expand_tokens(text: String, attack: int) -> String:
 static func build(ability: AbilityResource, attack: int, user_is_enemy: bool) -> String:
 	var lines: Array[String] = []
 	lines.append("=== %s ===" % ability.get_display_name())
+	# Позиции — сразу под названием (владелец, 17 декабря): с каких линий применяется и по
+	# каким бьёт, кружками, как на карточке бога.
+	lines.append_array(StatIconFormatter.ability_position_lines(ability, user_is_enemy))
+	lines.append("")
 	var description: String = ability.get_display_description().strip_edges()
 	var has_description := not DataTables.is_placeholder_description(description)
 	# Урон — первой фразой описания (владелец, 15 декабря: урон должен быть в самом описании,
@@ -78,9 +82,7 @@ static func build(ability: AbilityResource, attack: int, user_is_enemy: bool) ->
 			for f in facts:
 				lines.append("  • %s" % f)
 
-	lines.append("")
-	lines.append_array(StatIconFormatter.ability_position_lines(ability, user_is_enemy))
-	return "\n".join(lines)
+	return "\n".join(lines).strip_edges()
 
 
 ## «Наносит 36 урона (120% от атаки).» — урон способности по противнику; "" если урона нет.
