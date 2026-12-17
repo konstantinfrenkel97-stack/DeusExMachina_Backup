@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"medusa.cursed_gaze"
-name = "Проклятый взгляд"
+name_ru = "Проклятый взгляд"
 description = "Цель теряет 3 инициативы на 2 хода. Если суммарный штраф инициативы на цели достигает -5, она оглушается на 1 ход."
 damage_modifier = 0.5
 majesty_gain = 0

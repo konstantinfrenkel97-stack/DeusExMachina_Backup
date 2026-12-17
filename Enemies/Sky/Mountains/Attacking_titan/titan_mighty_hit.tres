@@ -8,7 +8,7 @@
 majesty_gain = 0
 script = ExtResource("1_ab")
 id = &"attacking_titan.titan_mighty_hit"
-name = "Могучий удар"
+name_ru = "Могучий удар"
 description = "Каждое применение навсегда даёт титану +5 атаки."
 usable_from_positions = Array[bool]([true, true, false, false])
 targetable_positions = Array[bool]([true, true, true, false])

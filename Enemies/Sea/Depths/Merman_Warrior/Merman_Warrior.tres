@@ -12,7 +12,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"merman_warrior"
-unit_name = "Русал-воин"
+unit_name_ru = "Русал-воин"
 max_hp = 44
 damage = 15
 armor = 6

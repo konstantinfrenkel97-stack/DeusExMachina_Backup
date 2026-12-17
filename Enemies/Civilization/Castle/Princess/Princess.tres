@@ -13,7 +13,7 @@ policy = 0
 [resource]
 script = ExtResource("2_ch")
 id = &"princess"
-unit_name = "Принцесса"
+unit_name_ru = "Принцесса"
 sprite_path = "res://Enemies/Civilization/Castle/Princess/Princess.png"
 face_sprite = "res://Enemies/Civilization/Castle/Princess/Princess_face.png"
 battle_sprite_scale_percent = 97.0

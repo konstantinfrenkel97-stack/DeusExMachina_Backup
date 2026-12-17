@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"aries.bounce"
-name = "Отскочить"
+name_ru = "Отскочить"
 description = "Овен отходит назад на 2."
 damage_modifier = 0.5
 majesty_gain = 0

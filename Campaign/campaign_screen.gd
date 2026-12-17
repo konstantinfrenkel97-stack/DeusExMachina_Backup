@@ -378,6 +378,19 @@ func _ready() -> void:
 	# боя), уже никогда не возвращалось: после диалога пропадал весь интерфейс.
 	if DialogueManager.is_active():
 		_on_any_dialogue_started("")
+	notify_skipped_save_data.call_deferred()
+
+
+## После загрузки сохранения, где часть ссылок не разрешилась (бог, предмет или миссия
+## удалены из игры), — одно сообщение игроку; данные уже пропущены (SaveRefs.decode).
+func notify_skipped_save_data() -> void:
+	if SaveSystem.skipped_on_last_load.is_empty() or not is_inside_tree():
+		return
+	push_warning("Сохранение: пропущены удалённые ресурсы: %s" % [SaveSystem.skipped_on_last_load])
+	SaveSystem.skipped_on_last_load = []
+	var dlg := ConfirmDialog.create(Tr.t("Часть данных сохранения устарела и пропущена."),
+		{"confirm_text": Tr.t("Понятно"), "notice_only": true})
+	SystemUI.add(self, dlg)
 
 
 ## Смена языка: пересобрать экран, когда закроют окно настроек и закончится диалог

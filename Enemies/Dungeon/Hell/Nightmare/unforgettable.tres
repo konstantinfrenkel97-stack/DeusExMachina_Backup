@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"nightmare.unforgettable"
-name = "Незабываемый"
+name_ru = "Незабываемый"
 description = "Стойка до следующего хода кошмара. В начале этого хода он получает щит смерти на 1 ход: следующий смертельный удар его не убьёт."
 damage_modifier = 0.0
 majesty_gain = 0

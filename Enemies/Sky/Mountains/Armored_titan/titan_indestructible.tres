@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"armored_titan.titan_indestructible"
-name = "Несокрушимый"
+name_ru = "Несокрушимый"
 description = "Титан получает метку провокации на 1 ход и встаёт в стойку до своего следующего хода. Пока стойка активна, каждая атака по нему даёт ему +5 брони на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0

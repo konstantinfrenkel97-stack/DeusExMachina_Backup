@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"crab_collector.steal"
-name = "Украсть"
+name_ru = "Украсть"
 description = "Забирает с цели все баффы и переносит их на краба с той же длительностью."
 damage_modifier = 0.4
 majesty_gain = 0

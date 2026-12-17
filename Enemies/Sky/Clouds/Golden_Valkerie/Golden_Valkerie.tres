@@ -17,7 +17,7 @@ condition_effect_id = "warrior_of_day_stance"
 [resource]
 script = ExtResource("2_4ahni")
 id = &"golden_valkerie"
-unit_name = "Золотая валькирия"
+unit_name_ru = "Золотая валькирия"
 max_hp = 55
 damage = 22
 armor = 7

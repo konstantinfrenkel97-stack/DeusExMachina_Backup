@@ -18,7 +18,7 @@ fallback = 1
 [resource]
 script = ExtResource("2_ch")
 id = &"jester"
-unit_name = "Мистический шут"
+unit_name_ru = "Мистический шут"
 sprite_path = "res://Enemies/Civilization/Castle/Jester/Jester.png"
 face_sprite = "res://Enemies/Civilization/Castle/Jester/Jester_Face.png"
 battle_sprite_scale_percent = 95.0

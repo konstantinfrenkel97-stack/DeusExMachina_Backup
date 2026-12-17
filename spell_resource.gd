@@ -6,7 +6,13 @@ class_name SpellResource
 
 @export_file("*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.res", "*.tres") var icon_path: String = ""
 
-@export var spell_name: String = "Заклинание"
+## Исходный русский текст — ключ перевода (в .tres хранится только он). Игроку не показывать.
+@export var spell_name_ru: String = "Заклинание"
+## Название для показа — перевод при каждом чтении (смена языка видна сразу). Хранится
+## исходное поле spell_name_ru; присвоение пишет в него.
+var spell_name: String:
+	get: return Tr.t(spell_name_ru)
+	set(value): spell_name_ru = value
 ## Путь исходного .tres для копий (улучшенное заклинание — duplicate(), у копии resource_path
 ## пустой). Опознание конкретного заклинания — по id (копия его сохраняет), см. GameIds.
 var origin_path: String = ""
@@ -42,7 +48,7 @@ func get_icon_texture() -> Texture2D:
 	return load(icon_path) as Texture2D
 
 func get_display_name() -> String:
-	return Tr.t(spell_name)
+	return Tr.t(spell_name_ru)
 
 func get_display_description() -> String:
 	return Tr.t(description)

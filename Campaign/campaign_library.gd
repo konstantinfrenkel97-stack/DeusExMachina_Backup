@@ -177,7 +177,7 @@ func _show_library_spell_upgrade_window() -> void:
 		card.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.theme_type_variation = &"Button15"
 		var level_text := Tr.f("\n(ур. %d/2)", level) if level > 0 else ""
-		card.text = "%s%s" % [Tr.t(spell.spell_name), level_text]
+		card.text = "%s%s" % [spell.get_display_name(), level_text]
 		var icon_tex := spell.get_icon_texture()
 		if icon_tex != null:
 			card.icon = icon_tex
@@ -235,7 +235,7 @@ func _show_spell_upgrade_detail(path: String) -> void:
 	var vb := _build_spell_detail_overlay(CampaignScreen.ROOM_PANEL_SIZE)
 
 	var title := Label.new()
-	title.text = Tr.t(spell.spell_name)
+	title.text = spell.get_display_name()
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"TitleLabel"
 	vb.add_child(title)
@@ -349,7 +349,7 @@ func _make_spell_stage_panel(stage_title: String, spell: SpellResource, display:
 		inner.add_child(icon)
 
 	var name_label := Label.new()
-	name_label.text = Tr.t(spell.spell_name)
+	name_label.text = spell.get_display_name()
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.theme_type_variation = &"Label18"
 	inner.add_child(name_label)
@@ -375,7 +375,7 @@ func _do_upgrade_spell(path: String) -> void:
 		return
 	_screen._roster._refresh_currencies()
 	var spell := load(path) as SpellResource
-	var spell_name := Tr.t(spell.spell_name) if spell != null else Tr.t("Заклинание")
+	var spell_name := spell.get_display_name() if spell != null else Tr.t("Заклинание")
 	var new_level := CampaignState.spells.get_spell_upgrade_level(path)
 	_show_library_result(
 		Tr.t("Сюжет осмыслен!"),

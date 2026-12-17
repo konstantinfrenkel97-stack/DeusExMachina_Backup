@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"aries.horn"
-name = "Боднуть"
+name_ru = "Боднуть"
 description = "Овен продвигается вперёд на 2."
 damage_modifier = 1.0
 majesty_gain = 0

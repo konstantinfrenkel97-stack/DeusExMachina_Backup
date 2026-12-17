@@ -12,7 +12,7 @@
 script = ExtResource("2_f5u2r")
 id = &"set"
 creation_recipe = Array[StringName]([&"essence.essence_chaos", &"essence.essence_power"])
-unit_name = "Сет"
+unit_name_ru = "Сет"
 role_description = "Универсал с возможностью использовать чужие способности"
 priority_positions = Array[int]([2, 3])
 sprite_path = "res://Gods/Set/Set.png"

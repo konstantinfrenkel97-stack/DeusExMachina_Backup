@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"hoplite.raise_shields"
-name = "Поднять щиты"
+name_ru = "Поднять щиты"
 description = "Гоплит получает +20 брони и встаёт в стойку до своего следующего хода. Пока стойка активна, каждый, кто его атакует, получает урон {atk:60}."
 damage_modifier = 0.0
 majesty_gain = 0

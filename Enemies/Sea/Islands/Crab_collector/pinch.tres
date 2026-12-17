@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"crab_collector.pinch"
-name = "Ущипнуть"
+name_ru = "Ущипнуть"
 description = "Цель отлетает назад на 1."
 damage_modifier = 0.6
 majesty_gain = 0

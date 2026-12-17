@@ -11,7 +11,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"satyr"
-unit_name = "Сатир"
+unit_name_ru = "Сатир"
 max_hp = 74
 damage = 0
 armor = 10

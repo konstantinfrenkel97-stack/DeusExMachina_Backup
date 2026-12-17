@@ -20,7 +20,7 @@ fallback = 2
 [resource]
 script = ExtResource("6_cr")
 id = &"immortal"
-unit_name = "Бессмертный"
+unit_name_ru = "Бессмертный"
 max_hp = 72
 damage = 20
 armor = 10

@@ -6,7 +6,7 @@
 script = ExtResource("1_sp_criticize")
 id = &"spell.criticize"
 icon_path = "res://Icons/Spells/Critisize.png"
-spell_name = "Критиковать"
+spell_name_ru = "Критиковать"
 description = "Все враги получают периодический урон 5% от макс. здоровья на 2 хода."
 fantasy_cost = 30
 target_type = "All_Enemies"

@@ -7,7 +7,7 @@
 majesty_gain = 0
 script = ExtResource("1_ab")
 id = &"scorpio.cruelty"
-name = "Жестокость"
+name_ru = "Жестокость"
 description = "Все бойцы на поле — и союзники, и противники — получают +10 атаки и теряют 10 брони на 1 ход."
 damage_modifier = 0.0
 target_type = "Self"

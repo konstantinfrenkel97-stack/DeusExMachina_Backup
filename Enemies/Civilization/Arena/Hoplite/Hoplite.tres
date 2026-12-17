@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"hoplite"
-unit_name = "Гоплит"
+unit_name_ru = "Гоплит"
 max_hp = 79
 damage = 15
 armor = 14

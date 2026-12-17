@@ -9,7 +9,7 @@
 majesty_gain = 0
 script = ExtResource("1_bagde")
 id = &"stone_giant_warrior.fall_the_ceiling"
-name = "Обрушить потолок"
+name_ru = "Обрушить потолок"
 description = "Стойка до следующего хода великана. В начале этого хода все противники получают урон {atk:70} и до конца боя теряют 10 брони."
 damage_modifier = 0.0
 target_type = "Self"

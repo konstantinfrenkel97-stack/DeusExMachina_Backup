@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"immortal.sand_step"
-name = "Двигаться вместе с песком"
+name_ru = "Двигаться вместе с песком"
 description = "Бессмертный продвигается вперёд на 1 и получает +20 уклонения на 2 хода."
 damage_modifier = 0.7
 majesty_gain = 0

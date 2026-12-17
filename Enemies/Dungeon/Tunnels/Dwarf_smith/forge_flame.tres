@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_jme5v")
 id = &"dwarf_smith.forge_flame"
-name = "Пламя горнила"
+name_ru = "Пламя горнила"
 description = "Бьёт цель и ещё 2 противников позади неё. При попадании каждый получает периодический урон {atk:15} на 2 хода. Кузнец отходит назад на 1."
 damage_modifier = 0.3
 majesty_gain = 0

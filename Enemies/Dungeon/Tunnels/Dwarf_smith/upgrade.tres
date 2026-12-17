@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_fv54q")
 id = &"dwarf_smith.upgrade"
-name = "Улучшить снаряжение"
+name_ru = "Улучшить снаряжение"
 description = "Союзник получает +5 брони и +5 атаки на 2 хода; каждый жетон ковки удваивает бонус (+10, +20, +40…). Сам кузнец получает +5 брони на 2 хода."
 damage_modifier = 0.0
 majesty_gain = 0

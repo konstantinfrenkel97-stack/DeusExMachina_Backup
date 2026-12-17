@@ -14,7 +14,7 @@ policy = 1
 [resource]
 script = ExtResource("6_cr")
 id = &"attacking_titan"
-unit_name = "Атакующий титан"
+unit_name_ru = "Атакующий титан"
 max_hp = 172
 damage = 50
 armor = 18

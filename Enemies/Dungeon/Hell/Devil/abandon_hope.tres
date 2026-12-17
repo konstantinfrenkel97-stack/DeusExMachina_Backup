@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"devil.abandon_hope"
-name = "Оставь надежду"
+name_ru = "Оставь надежду"
 description = "Стойка, пока её не прервут. Пока стойка активна, противники не могут получать баффы: вместо каждого баффа противник получает урон {atk:15} и теряет 10 величия."
 damage_modifier = 0.0
 majesty_gain = 0

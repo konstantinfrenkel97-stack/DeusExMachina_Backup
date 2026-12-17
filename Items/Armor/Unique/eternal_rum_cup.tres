@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.eternal_rum_cup"
-item_name = "Чарка вечного рома"
+item_name_ru = "Чарка вечного рома"
 item_type = 1
 rarity = 3
 icon = null

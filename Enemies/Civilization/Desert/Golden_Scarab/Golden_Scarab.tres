@@ -13,7 +13,7 @@ script = ExtResource("5_ai")
 [resource]
 script = ExtResource("6_cr")
 id = &"golden_scarab"
-unit_name = "Золотой скарабей"
+unit_name_ru = "Золотой скарабей"
 max_hp = 27
 damage = 6
 armor = 4

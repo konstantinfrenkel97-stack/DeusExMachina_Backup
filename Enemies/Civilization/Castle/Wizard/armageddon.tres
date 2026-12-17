@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"wizard.armageddon"
-name = "Армагеддон"
+name_ru = "Армагеддон"
 description = "Стойка до следующего хода волшебника. В начале этого хода все остальные бойцы на поле — и противники, и союзники — получают урон {atk:80}."
 damage_modifier = 0.0
 majesty_gain = 0

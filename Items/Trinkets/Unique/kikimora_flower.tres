@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("item_script")
 id = &"item.kikimora_flower"
-item_name = "Цветок кикиморы"
+item_name_ru = "Цветок кикиморы"
 item_type = 2
 rarity = 3
 icon = ExtResource("item_icon")

@@ -4,7 +4,13 @@ class_name CharacterResource
 ## Логика игры ссылается на ресурс только по нему; текст — только для показа.
 @export var id: StringName = &""
 
-@export var unit_name: String
+## Исходный русский текст — ключ перевода (в .tres хранится только он). Игроку не показывать.
+@export var unit_name_ru: String
+## Имя для показа — перевод при каждом чтении (смена языка видна сразу). Хранится
+## исходное поле unit_name_ru; присвоение пишет в него.
+var unit_name: String:
+	get: return Tr.t(unit_name_ru)
+	set(value): unit_name_ru = value
 @export_group("Localization")
 @export_group("")
 @export var sprite_path: String # Сюда будем вписывать путь к файлу картинки, например "res://assets/cyclops.png"
@@ -120,7 +126,7 @@ class_name CharacterResource
 
 
 func get_display_name() -> String:
-	return Tr.t(unit_name)
+	return Tr.t(unit_name_ru)
 
 func get_clamped_level() -> int:
 	return clampi(god_level, 1, 6)

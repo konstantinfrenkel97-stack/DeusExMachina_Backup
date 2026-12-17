@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"pegasus.judgment_from_sky"
-name = "Кара с небес"
+name_ru = "Кара с небес"
 description = "Пегас отходит назад на 1 и до конца боя получает +10 точности и +10 удачи."
 damage_modifier = 0.0
 majesty_gain = 0

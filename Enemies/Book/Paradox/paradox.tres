@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("2_cr")
 id = &"paradox"
-unit_name = "Парадокс"
+unit_name_ru = "Парадокс"
 metadata/_custom_type_script = "uid://briall6wwu3rx"

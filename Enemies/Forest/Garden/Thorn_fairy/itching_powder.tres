@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"thorn_fairy.itching_powder"
-name = "Чесоточный порошок"
+name_ru = "Чесоточный порошок"
 description = "Цель притягивается вперёд на 1. При попадании она получает периодический урон {atk:20} на 3 хода."
 damage_modifier = 0.2
 majesty_gain = 0

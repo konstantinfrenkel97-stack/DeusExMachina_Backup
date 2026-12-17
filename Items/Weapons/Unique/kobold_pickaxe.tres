@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.kobold_pickaxe"
-item_name = "Кирка кобольда"
+item_name_ru = "Кирка кобольда"
 item_type = 0
 rarity = 3
 icon = null

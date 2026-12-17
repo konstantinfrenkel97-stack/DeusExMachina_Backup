@@ -12,7 +12,7 @@
 script = ExtResource("2_n5l4j")
 id = &"poseidon"
 creation_recipe = Array[StringName]([&"essence.essence_chaos", &"essence.essence_nature"])
-unit_name = "Посейдон"
+unit_name_ru = "Посейдон"
 role_description = "Танк, который хорошо восстанавливает здоровье и контролирует противника"
 priority_positions = Array[int]([1, 2])
 sprite_path = "res://Gods/Poseidon/Poseidon.png"

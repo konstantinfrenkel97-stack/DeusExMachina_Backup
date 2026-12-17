@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"unicorn.cleansing_horn"
-name = "Очищающий рог"
+name_ru = "Очищающий рог"
 description = "При попадании наносит дополнительный чистый урон {atk:15} за каждый дебафф на цели, затем снимает с цели все дебаффы."
 damage_modifier = 1.0
 majesty_gain = 0

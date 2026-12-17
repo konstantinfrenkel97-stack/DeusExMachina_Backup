@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_bf")
 id = &"draugr_berserk.blind_fury"
-name = "Слепая ярость"
+name_ru = "Слепая ярость"
 description = "Бьёт цель и противника позади неё. Драугр теряет 40 точности на 1 ход."
 damage_modifier = 0.8
 majesty_gain = 0

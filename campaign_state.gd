@@ -392,7 +392,9 @@ func _set_saved_field(field: String, value: Variant) -> void:
 	if current is Array:
 		var items: Array = (value as Array).duplicate(true) if value is Array else (default as Array).duplicate(true)
 		if (current as Array).get_typed_builtin() == TYPE_STRING:
-			items = items.map(func(x): return str(x))
+			# Сохранённые списки путей и id — не позиционные: "" — ресурс, удалённый из
+			# игры (SaveRefs), его в списке быть не должно.
+			items = items.map(func(x): return str(x)).filter(func(x): return x != "")
 		(current as Array).assign(items)
 	elif current is Dictionary:
 		var target: Dictionary = current
@@ -556,7 +558,8 @@ func reset_all() -> void:
 const MISSION_COMPLETION_THOUGHTS_REWARD := 700
 # Должно совпадать с Campaign/campaign_screen.gd::FIRST_BATTLE_MISSION_PATH.
 const _FIRST_BATTLE_MISSION_PATH := "res://Missions/First_battle.tres"
-const _AUTOSAVE_SLOT_NAME := "Автосохранение"
+## Имя слота автосохранения — имя файла (не переводится); игроку — SaveSystem.slot_display_name.
+const AUTOSAVE_SLOT_NAME := "Автосохранение"
 
 func is_mission_completed(path: String) -> bool:
 	return completed_missions.has(path.strip_edges())
@@ -573,7 +576,7 @@ func complete_mission(path: String) -> bool:
 	add_pages(1)
 	var heal_percent := 100 if clean_path == _FIRST_BATTLE_MISSION_PATH else 10
 	_heal_mission_team(heal_percent)
-	SaveSystem.save_game(_AUTOSAVE_SLOT_NAME)
+	SaveSystem.save_game(AUTOSAVE_SLOT_NAME)
 	return true
 
 ## Лечит отряд миссии (MissionState.run.heroes) на heal_percent % от максимального

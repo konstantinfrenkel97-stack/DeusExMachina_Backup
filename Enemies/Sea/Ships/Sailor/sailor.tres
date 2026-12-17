@@ -14,7 +14,7 @@ policy = 2
 [resource]
 script = ExtResource("2_cr")
 id = &"sailor"
-unit_name = "Матрос"
+unit_name_ru = "Матрос"
 max_hp = 34
 damage = 13
 armor = 4

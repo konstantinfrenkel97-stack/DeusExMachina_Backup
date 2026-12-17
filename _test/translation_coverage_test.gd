@@ -9,6 +9,7 @@ var fails := 0
 func _f(m): fails += 1; print("FAIL: ", m)
 
 const TEXT_FIELDS := ["name", "description", "extra_effect_description", "unit_name", "spell_name", "item_name",
+	"unit_name_ru", "name_ru", "item_name_ru", "spell_name_ru",
 	"location_name", "mission_name", "scene_title", "body_text", "choice_text", "result_text", "speaker_name",
 	"text", "dialogue_name", "title"]
 const SKIP_DIRS := [".godot", ".git", "Trailer_Editable", "Trailer_RU", "_test", "Tools"]

@@ -13,7 +13,7 @@ script = ExtResource("2_m5kyb")
 [resource]
 script = ExtResource("2_i2ty1")
 id = &"cyclopes.cyclops"
-unit_name = "Циклоп"
+unit_name_ru = "Циклоп"
 max_hp = 87
 damage = 24
 armor = 8

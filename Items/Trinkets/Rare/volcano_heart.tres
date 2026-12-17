@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.volcano_heart"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Сердце вулкана"
+item_name_ru = "Сердце вулкана"
 item_type = 2
 rarity = 1
 description = "Редкая безделушка. Светящийся камень, вырванный из жерла вулкана — он сросся с одним из богов, прижившись в области солнечного сплетения. +8 к урону. Дарит тепло: восстанавливает 3% здоровья в начале каждого хода боя."

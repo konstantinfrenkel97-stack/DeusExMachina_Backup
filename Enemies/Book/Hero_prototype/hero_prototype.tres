@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("2_cr")
 id = &"hero_prototype"
-unit_name = "Прототип героя"
+unit_name_ru = "Прототип героя"
 metadata/_custom_type_script = "uid://briall6wwu3rx"

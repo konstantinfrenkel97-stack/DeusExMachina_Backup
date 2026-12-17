@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.petrified_snake"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Окаменевшая змея"
+item_name_ru = "Окаменевшая змея"
 item_type = 2
 rarity = 1
 description = "Редкая безделушка. Увеличивает на 20% весь периодический урон, наносимый владельцем."

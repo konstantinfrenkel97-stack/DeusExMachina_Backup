@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("item_script")
 id = &"item.shiny_pearl"
-item_name = "Блестящая жемчужина"
+item_name_ru = "Блестящая жемчужина"
 item_type = 2
 rarity = 1
 icon = ExtResource("item_icon")

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"knight.banish_evil"
-name = "Изгнать зло"
+name_ru = "Изгнать зло"
 description = "Снимает с цели все баффы. Если снято больше 2 баффов, цель оглушается на 1 ход."
 damage_modifier = 0.5
 majesty_gain = 0

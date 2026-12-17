@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"nanahue.flesh_tear"
-name = "Драть плоть"
+name_ru = "Драть плоть"
 description = "При попадании цель получает периодический урон {atk:50} на 2 хода."
 damage_modifier = 0.5
 majesty_gain = 0

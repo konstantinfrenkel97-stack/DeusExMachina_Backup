@@ -74,12 +74,26 @@ func _write_atomic(path: String, text: String) -> bool:
 
 ## Загружает состояние игры из указанного слота.
 func load_game(slot_name: String) -> bool:
+	_read_skipped = []
 	var data: Variant = _read_save(_sanitize_slot_name(slot_name))
 	if data == null:
 		push_error("SaveSystem: не удалось прочитать сохранение: " + slot_name)
 		return false
 	_apply_state(data)
+	skipped_on_last_load = _read_skipped
 	return true
+
+
+## Ссылки последней загрузки, которые не разрешились (ресурс удалён из игры) и пропущены.
+## Экран кампании после загрузки один раз сообщает об этом игроку и очищает список.
+var skipped_on_last_load: Array[String] = []
+var _read_skipped: Array[String] = []
+
+
+## Название слота для показа: имя файла автосохранения переводится, имя, данное игроком, —
+## как есть.
+func slot_display_name(slot: String) -> String:
+	return Tr.t(slot) if slot == CampaignState.AUTOSAVE_SLOT_NAME else slot
 
 
 ## Возвращает список сохранений с метаданными.
@@ -184,7 +198,11 @@ func _read_save_file(path: String) -> Variant:
 		push_error("SaveSystem: ошибка парсинга JSON в " + path + ": " + json.get_error_message())
 		return null
 	var migrated: Variant = _migrate_save_data(json.data)
-	return SaveRefs.decode(migrated) if migrated != null else null
+	if migrated == null:
+		return null
+	var decoded := SaveRefs.decode(migrated)
+	_read_skipped = decoded.unresolved
+	return decoded.data
 
 
 ## Создаёт директорию для сохранений, если её нет.
@@ -286,7 +304,7 @@ static func _character_id_from_legacy_name(name: String) -> StringName:
 		return StringName(name)
 	for id in GameRegistry.ids_of_kind(&"character"):
 		var res := GameRegistry.get_resource(id) as CharacterResource
-		if res != null and res.unit_name == name:
+		if res != null and res.unit_name_ru == name:
 			return id
 	return &""
 

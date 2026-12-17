@@ -7,7 +7,7 @@
 majesty_gain = 0
 script = ExtResource("1_ab")
 id = &"libra.balance"
-name = "Равновесие"
+name_ru = "Равновесие"
 description = "Стойка до следующего хода Весов. Пока стойка активна, каждый раз, когда другой союзник Весов получает урон, все противники получают четверть этого урона чистым уроном."
 damage_modifier = 0.0
 target_type = "Self"

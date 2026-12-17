@@ -6,7 +6,7 @@
 script = ExtResource("1_sp_reread")
 id = &"spell.reread"
 icon_path = "res://Icons/Spells/Reread.png"
-spell_name = "Перечитать"
+spell_name_ru = "Перечитать"
 description = "Начинает битву заново в тех же условиях, в которых она начиналась."
 fantasy_cost = 50
 target_type = "Self"

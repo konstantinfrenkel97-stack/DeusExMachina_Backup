@@ -44,6 +44,7 @@ func _run():
 	_roundtrip_live_state()
 	_moved_file_survives()
 	_atomic_write()
+	await _deleted_god_in_real_save()
 	_cleanup()
 	for line in ResourceIntegrity.diff(templates_before): _f(line)
 	print("SAVE ROUNDTRIP TEST FAILS=", fails)
@@ -143,10 +144,10 @@ func _roundtrip(slot: String, label: String) -> void:
 	var text := FileAccess.get_file_as_string(_path(slot + "_b"))
 	if text.contains("res://"): _f("%s: в файле сохранения остались пути res://" % label)
 	if not text.contains(SaveRefs.ID_PREFIX): _f("%s: в файле нет ссылок id:" % label)
-	if not SaveRefs.unresolved.is_empty(): _f("%s: неразрешённые ссылки %s" % [label, SaveRefs.unresolved])
 	CampaignState.reset_all()
 	MissionState.clear_mission_run()
 	if not SaveSystem.load_game(slot + "_b"): _f("%s: пересохранённое не загрузилось" % label); return
+	if not SaveSystem.skipped_on_last_load.is_empty(): _f("%s: неразрешённые ссылки %s" % [label, SaveSystem.skipped_on_last_load])
 	var b := _canon(snapshot())
 	if a != b: _f("%s: загрузка → сохранение → загрузка изменила состояние" % label)
 	else: print("ROUNDTRIP %s: OK (%d байт снимка)" % [label, a.length()])
@@ -188,10 +189,67 @@ func _moved_file_survives() -> void:
 	if not key.begins_with(SaveRefs.ID_PREFIX): _f("путь бога не стал id: " + key)
 	var item: String = (enc as Dictionary)[key][0]
 	if not (item.begins_with(SaveRefs.ID_PREFIX) and item.ends_with("#rare")): _f("ссылка артефакта с редкостью: " + item)
-	var dec: Dictionary = SaveRefs.decode(enc)
+	var dec: Dictionary = SaveRefs.decode(enc).data
 	if not dec.has("res://Gods/Thor/thor.tres") or dec["res://Gods/Thor/thor.tres"][0] != "res://Items/Weapons/Rare/beautiful_stone.tres#rare":
 		_f("decode(encode(x)) != x: %s" % dec)
 	else: print("REFS: id-ссылки и суффикс редкости — OK (%s, %s)" % [key, item])
+	_deleted_resource_dropped()
+
+# Ресурс удалён из игры (ссылки нет в реестре): запись словаря с ним выброшена, в массиве и
+# одиночном поле — "" (массив может быть позиционным), список пропущенного — в результате
+# decode(), без глобального состояния. Списки кампании выбрасывают "" при загрузке —
+# проверка _deleted_god_in_real_save на настоящем сохранении.
+func _deleted_resource_dropped() -> void:
+	var gone := SaveRefs.ID_PREFIX + "no_such_god_deleted"
+	var thor: String = SaveRefs.encode("res://Gods/Thor/thor.tres")
+	var r := SaveRefs.decode({"available_gods": [thor, gone], "god_states": {gone: {"level": 3}, thor: {"level": 2}}, "slot": gone})
+	var d: Dictionary = r.data
+	var gods: Array = d["available_gods"]
+	print("REFS deleted: gods=%s states=%s slot='%s' unresolved=%s" % [gods, d["god_states"].keys(), d["slot"], r.unresolved])
+	if gods != ["res://Gods/Thor/thor.tres", ""]: _f("в массиве удалённый ресурс должен стать \"\" на своём месте: %s" % [gods])
+	if d["god_states"].size() != 1: _f("состояние удалённого бога осталось: %s" % [d["god_states"].keys()])
+	if d["slot"] != "": _f("одиночное поле с удалённым ресурсом: '%s'" % d["slot"])
+	if r.unresolved != [gone]: _f("список пропущенного: %s" % [r.unresolved])
+	if not SaveRefs.decode({"x": thor}).unresolved.is_empty(): _f("список пропущенного не очищается между загрузками")
+
+# Настоящее сохранение владельца, в котором есть бог, удалённый из игры: он в списке
+# доступных, у него есть состояние, он стоит в отряде миссии на линии 2. После загрузки
+# настоящей SaveSystem.load_game: из списка и состояний он пропал, линии отряда на месте,
+# игроку на экране кампании — одно сообщение.
+func _deleted_god_in_real_save() -> void:
+	var slot := SLOT_PREFIX + "deleted"
+	_copy_in("res://_test/data/saves/owner_autosave.json", slot)
+	if not SaveSystem.load_game(slot): _f("сохранение владельца не загрузилось"); return
+	if not SaveSystem.save_game(slot): _f("не сохранилось"); return
+	var gone := SaveRefs.ID_PREFIX + "god_deleted_from_game"
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_path(slot)))
+	var gods_before: int = (data["campaign"]["available_gods"] as Array).size()
+	(data["campaign"]["available_gods"] as Array).append(gone)
+	(data["gods"] as Dictionary)[gone] = {"level": 2}
+	var squad: Array = data["mission"].get("mission_heroes", ["", "", "", ""])
+	var thor_ref: String = SaveRefs.encode("res://Gods/Thor/thor.tres")
+	squad.assign([thor_ref, gone, "", ""])
+	data["mission"]["mission_heroes"] = squad
+	var fa := FileAccess.open(_path(slot), FileAccess.WRITE); fa.store_string(JSON.stringify(data)); fa.close()
+	CampaignState.reset_all(); MissionState.clear_mission_run()
+	if not SaveSystem.load_game(slot): _f("сохранение с удалённым богом не загрузилось"); return
+	var gods: Array[String] = CampaignState.available_gods
+	print("DELETED GOD: gods %d (было %d) пустых=%d squad=%s skipped=%s" % [gods.size(), gods_before, gods.count(""), MissionState.run.heroes, SaveSystem.skipped_on_last_load])
+	if gods.has("") or gods.size() != gods_before: _f("в списке богов осталась пустая запись или потерян бог: %s" % [gods])
+	if CampaignState.gods.to_save_dict().has(""): _f("состояние удалённого бога загрузилось")
+	if MissionState.run.heroes.size() != 4 or MissionState.run.heroes[0] != "res://Gods/Thor/thor.tres" or MissionState.run.heroes[1] != "":
+		_f("линии отряда сдвинулись: %s" % [MissionState.run.heroes])
+	if SaveSystem.skipped_on_last_load != [gone]: _f("о пропущенном не сообщено: %s" % [SaveSystem.skipped_on_last_load])
+	# Настоящий экран кампании показывает сообщение один раз.
+	MissionState.clear_mission_run()
+	get_tree().change_scene_to_file("res://Campaign/campaign_screen.tscn")
+	for k in 60: await get_tree().process_frame
+	var notices := get_tree().root.find_children("*", "ConfirmDialog", true, false)
+	print("DELETED GOD: сообщений на экране кампании: %d" % notices.size())
+	if notices.size() != 1: _f("сообщение о пропущенных данных: %d окон" % notices.size())
+	if not SaveSystem.skipped_on_last_load.is_empty(): _f("после сообщения список не очищен")
+	get_tree().current_scene.queue_free(); get_tree().current_scene = null
+	await get_tree().process_frame
 
 # ═══ п.10: атомарная запись ═══
 

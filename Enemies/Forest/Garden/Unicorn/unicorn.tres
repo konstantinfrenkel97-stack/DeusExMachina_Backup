@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"unicorn"
-unit_name = "Единорог"
+unit_name_ru = "Единорог"
 max_hp = 141
 damage = 24
 armor = 15

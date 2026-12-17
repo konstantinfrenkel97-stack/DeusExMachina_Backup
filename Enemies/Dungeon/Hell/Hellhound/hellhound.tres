@@ -13,7 +13,7 @@ script = ExtResource("2_ai")
 [resource]
 script = ExtResource("6_cr")
 id = &"hellhound"
-unit_name = "Адская гончая"
+unit_name_ru = "Адская гончая"
 max_hp = 34
 damage = 15
 armor = 4

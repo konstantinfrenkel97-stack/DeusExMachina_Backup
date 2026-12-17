@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("item_script")
 id = &"item.maui_hook"
-item_name = "Крючок Мауи"
+item_name_ru = "Крючок Мауи"
 item_type = 2
 rarity = 1
 icon = null

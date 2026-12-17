@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"kraken.storm_of_tentacles"
-name = "Шторм щупалец"
+name_ru = "Шторм щупалец"
 description = "Четыре щупальца одновременно бьют по всей линии врагов. 55% урона каждой цели."
 damage_modifier = 0.55
 majesty_gain = 15

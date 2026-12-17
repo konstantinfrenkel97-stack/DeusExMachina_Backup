@@ -2941,6 +2941,9 @@ msgstr "The qilin gets +10 Luck for 3 turns."
 msgid "Вот с кем я давно хотел силушкой померяться."
 msgstr "That's who I've long wanted to test my strength against."
 
+msgid "Часть данных сохранения устарела и пропущена."
+msgstr "Some save data is outdated and was skipped."
+
 msgid "Укус стража"
 msgstr "Guardian's Bite"
 

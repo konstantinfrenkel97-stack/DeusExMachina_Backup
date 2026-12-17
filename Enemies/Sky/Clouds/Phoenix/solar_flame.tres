@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"phoenix.solar_flame"
-name = "Солнечное пламя"
+name_ru = "Солнечное пламя"
 description = ""
 damage_modifier = 0.7
 majesty_gain = 0

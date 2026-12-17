@@ -17,7 +17,7 @@ condition_effect_id = "warrior_of_night_stance"
 [resource]
 script = ExtResource("2_b0vrm")
 id = &"silver_valkerie"
-unit_name = "Серебряная валькирия"
+unit_name_ru = "Серебряная валькирия"
 max_hp = 55
 damage = 19
 armor = 7

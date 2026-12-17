@@ -5,6 +5,8 @@ extends Node
 ##     (раньше глобальный ONE_SHOT-обработчик A срабатывал на конце B).
 ##  2. Диалог A с продолжением → A закрыли: продолжение вызвано ровно один раз, с id A.
 ##  3. when_current_finished во время диалога → вызвано после его конца.
+##  4. Диалог в момент смены сцены (current_scene == null) не показан — продолжение всё равно
+##     вызвано, один раз (третье ревью, ошибка №4: раньше терялось, обучение застревало).
 var fails := 0
 func _f(m): fails += 1; print("FAIL: ", m)
 const A := "res://Dialogues/Introduction/Before_doors.tres"
@@ -50,6 +52,16 @@ func _run():
 	await _frames(3)
 	print("3) when_current_finished: вызовы ", calls)
 	if calls.size() != 1: _f("when_current_finished: %s" % [calls])
+	# 4
+	calls.clear()
+	var scn := get_tree().current_scene
+	get_tree().current_scene = null
+	DialogueManager.show_dialogue_path(A, "", func(id): calls.append(["A", id]))
+	get_tree().current_scene = scn
+	await _frames(3)
+	print("4) без сцены: вызовы ", calls, " диалог открыт=", DialogueManager.is_active())
+	if calls.size() != 1: _f("продолжение диалога, не показанного без сцены: %s" % [calls])
+	if DialogueManager.is_active(): _f("диалог без сцены всё же открылся")
 	print("DIALOGUE FINISH HANDLER TEST FAILS=%d" % fails)
 	get_tree().quit(fails)
 

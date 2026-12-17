@@ -215,7 +215,7 @@ func on_ultimate_clicked():
 		_scene.waiting_for_target = true
 		_scene._waiting_for_ultimate_target = true
 		_hud.hide_ability_controls()
-		_scene._set_status(Tr.t("Выберите цель для ульты: ") + Tr.t(ultimate.name))
+		_scene._set_status(Tr.t("Выберите цель для ульты: ") + ultimate.get_display_name())
 		update_target_highlights()
 		return
 	var target = _find_valid_target(ultimate)
@@ -325,7 +325,7 @@ func _restore_usurped_ultimate_after_use(unit: Combatant, used_ultimate: Ability
 		return
 	unit.ultimate_ability = unit.original_ultimate_ability
 	unit.has_usurped_ultimate = false
-	_scene._log_combat(Tr.f("%s возвращает ульту «%s».", [unit.unit_name, Tr.t(unit.ultimate_ability.name)]))
+	_scene._log_combat(Tr.f("%s возвращает ульту «%s».", [unit.unit_name, unit.ultimate_ability.get_display_name()]))
 
 func _find_valid_target(ability: AbilityResource) -> Combatant:
 	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":

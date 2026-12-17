@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"mermaid_sorceress"
-unit_name = "Русалка-волшебница"
+unit_name_ru = "Русалка-волшебница"
 max_hp = 46
 damage = 10
 armor = 6

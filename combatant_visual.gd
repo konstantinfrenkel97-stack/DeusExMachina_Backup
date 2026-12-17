@@ -671,7 +671,7 @@ func _stat_icon_key(stat: String) -> String:
 	return ""
 
 func _format_stance_tooltip_line(stance: AbilityResource, attack: int = -1) -> String:
-	var details := Tr.f("Стойка: %s", Tr.t(stance.name))
+	var details := Tr.f("Стойка: %s", stance.get_display_name())
 	# Собственное описание способности — выверенный текст с числами; общая таблица
 	# стоек — только запасной вариант для способностей без описания.
 	var description := stance.get_display_description().strip_edges()

@@ -23,17 +23,21 @@ const DIALOGUE_DIM_COLOR := Color(0.0, 0.0, 0.0, 0.35)
 var _finish_callbacks: Array[Callable] = []
 
 ## on_finished(dialogue_id) — продолжение после ЭТОГО диалога.
+## Диалог не показан (нет ресурса или сцены) — продолжение вызывается сразу (отложенно),
+## иначе сценарий за ним (обучение и т.п.) застрял бы навсегда.
 func show_dialogue(dialogue, bg_path: String = "", on_finished: Callable = Callable()) -> void:
 	if dialogue == null:
 		_clear_background()
+		_continue_without_dialogue(on_finished, "")
 		return
 	_close_existing_player()
-	if on_finished.is_valid():
-		_finish_callbacks.append(on_finished)
 	var scene := get_tree().current_scene
 	if scene == null:
 		push_warning("DialogueManager: current_scene is null")
+		_continue_without_dialogue(on_finished, _dialogue_id(dialogue))
 		return
+	if on_finished.is_valid():
+		_finish_callbacks.append(on_finished)
 	_player_layer = CanvasLayer.new()
 	_player_layer.name = "DialogueTopLayer"
 	_player_layer.layer = DIALOGUE_CANVAS_LAYER
@@ -137,6 +141,11 @@ func _close_existing_player() -> void:
 	_player = null
 	_player_layer = null
 	_dim_layer = null
+
+func _continue_without_dialogue(on_finished: Callable, dialogue_id: String) -> void:
+	if on_finished.is_valid():
+		on_finished.call_deferred(dialogue_id)
+
 
 func _on_dialogue_closed(dialogue_id: String) -> void:
 	if _player_layer != null and is_instance_valid(_player_layer):

@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.coral_cup"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Коралловый кубок"
+item_name_ru = "Коралловый кубок"
 item_type = 0
 rarity = 1
 description = "Редкое оружие. Даёт +6 атаки, а в начале боя владелец сразу получает +20 величия."

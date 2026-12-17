@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_tg")
 id = &"sailor_with_barrel.throw_grenade"
-name = "Метнуть гранату"
+name_ru = "Метнуть гранату"
 description = "Бьёт цель и противника позади неё."
 damage_modifier = 0.7
 majesty_gain = 0

@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.sinners_cloak"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Плащ грешника"
+item_name_ru = "Плащ грешника"
 item_type = 1
 rarity = 1
 description = "Редкая броня. Подарок душ грешников из Ада. Даёт 15 уклонения, но бог теряет 1 величие в начале каждого хода."

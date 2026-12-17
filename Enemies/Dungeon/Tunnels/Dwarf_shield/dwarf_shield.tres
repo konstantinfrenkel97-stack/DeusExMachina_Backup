@@ -13,7 +13,7 @@ policy = 3
 [resource]
 script = ExtResource("2_cr")
 id = &"dwarf_shield"
-unit_name = "Гном-щитовик"
+unit_name_ru = "Гном-щитовик"
 max_hp = 63
 damage = 12
 armor = 10

@@ -13,7 +13,7 @@ script = ExtResource("5_ai")
 [resource]
 script = ExtResource("6_cr")
 id = &"oni_sorcerer"
-unit_name = "Красный Они"
+unit_name_ru = "Красный Они"
 max_hp = 92
 damage = 45
 armor = 8

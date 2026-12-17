@@ -138,7 +138,7 @@ func use_ability(attacker: Combatant, defender: Combatant, ability: AbilityResou
 	_events.ability_banner.emit(ability)
 	maybe_play_ability_voice_line(attacker, ability)
 	var log_lines: Array[String] = []
-	log_lines.append(Tr.f("%s использует «%s».", [attacker.unit_name, Tr.t(ability.name)]))
+	log_lines.append(Tr.f("%s использует «%s».", [attacker.unit_name, ability.get_display_name()]))
 	var voodoo_effect_snapshot: Array = _passives.snapshot_active_effects()
 	# Контекст применения — единственное место, где живёт его состояние (цель, попадание,
 	# крит, урон); фазы ниже и обработчики маркеров читают и меняют одни и те же поля.
@@ -1129,7 +1129,7 @@ func _enter_ability_stance(ctx: AbilityContext) -> void:
 	var log_lines: Array[String] = ctx.log_lines
 	if ability.is_stance:
 		attacker.enter_stance(ability)
-		log_lines.append(Tr.f("  → %s входит в стойку: %s.", [attacker.unit_name, Tr.t(ability.name)]))
+		log_lines.append(Tr.f("  → %s входит в стойку: %s.", [attacker.unit_name, ability.get_display_name()]))
 		# Гном-кузнец: «Ковать железо» не наносит урона, поэтому единственный момент
 		# для звука/вспышки удара молотом — сам вход в стойку (удар по наковальне).
 		if ability.stance_effect_type == "smith_forge":
@@ -1244,7 +1244,7 @@ func _place_ability_mark(ctx: AbilityContext) -> void:
 		}
 		_marks.add_position_mark(mark)
 		log_lines.append(Tr.f("  → %s накладывает марку «%s» на позицию %d на %d {ход|хода|ходов}.", [
-			attacker.unit_name, Tr.t(ability.name), defender.position_index + 1, ability.mark_duration]))
+			attacker.unit_name, ability.get_display_name(), defender.position_index + 1, ability.mark_duration]))
 		# Персистентная марка срабатывает сразу при наложении (но не чаще раза за раунд);
 		# одноразовая (once) — только в начале следующего хода заклинателя.
 		if ability.mark_type == "persistent" and defender.current_hp > 0:
@@ -1269,7 +1269,7 @@ func _place_ability_mark(ctx: AbilityContext) -> void:
 		}
 		_marks.add_position_mark(_pos_mark)
 		log_lines.append(Tr.f("  → %s накладывает марку «%s» на позицию %d на %d {ход|хода|ходов}.", [
-			attacker.unit_name, Tr.t(ability.name), defender.position_index + 1, _pos_mark["rounds_left"]]))
+			attacker.unit_name, ability.get_display_name(), defender.position_index + 1, _pos_mark["rounds_left"]]))
 		if ability.mark_type == "persistent" and defender.current_hp > 0:
 			_marks.apply_mark_to_unit(_pos_mark, defender, true)
 			_pos_mark["triggered_units_this_round"].append(defender)
@@ -1296,7 +1296,7 @@ func _apply_standard_hit_dot(attacker: Combatant, target: Combatant, ability: Ab
 	_effects.add_debuff(target, BattleEffect.make("periodic_damage", dot, duration).with_source(ability.id))
 	if ability.hit_dot_tormentor_regen:
 		_effects.apply_tormentor_regen(attacker, dot, duration)
-	log_lines.append(Tr.f("  → [%s] %s получает периодический урон (%d) на %d {ход|хода|ходов}.", [Tr.t(ability.name), target.unit_name, dot, duration]))
+	log_lines.append(Tr.f("  → [%s] %s получает периодический урон (%d) на %d {ход|хода|ходов}.", [ability.get_display_name(), target.unit_name, dot, duration]))
 
 ## Оглушение цели при критическом ударе по данным способности.
 func _apply_standard_crit_stun(target: Combatant, ability: AbilityResource, log_lines: Array[String]) -> void:
@@ -1304,9 +1304,9 @@ func _apply_standard_crit_stun(target: Combatant, ability: AbilityResource, log_
 		return
 	if target.apply_stun(ability.crit_stun_turns, ability.id):
 		_passives.notify_stun_applied(target)
-		log_lines.append(Tr.f("  → [%s] %s оглушён критическим ударом!", [Tr.t(ability.name), target.unit_name]))
+		log_lines.append(Tr.f("  → [%s] %s оглушён критическим ударом!", [ability.get_display_name(), target.unit_name]))
 	else:
-		log_lines.append("  → [%s] " % Tr.t(ability.name) + target.stun_resisted_text())
+		log_lines.append("  → [%s] " % ability.get_display_name() + target.stun_resisted_text())
 
 ## Централизованный расчёт итоговой длительности НОВОГО баффа/дебаффа с учётом пассивок,
 ## которые её продлевают. Единственная точка входа для этой логики — использовать её

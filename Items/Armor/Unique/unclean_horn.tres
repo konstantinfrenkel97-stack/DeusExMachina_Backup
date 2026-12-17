@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.unclean_horn"
-item_name = "Рог Нечистого"
+item_name_ru = "Рог Нечистого"
 item_type = 1
 rarity = 3
 icon = null

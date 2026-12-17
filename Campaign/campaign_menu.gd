@@ -150,7 +150,7 @@ func _show_save_dialog() -> void:
 			var row := HBoxContainer.new()
 			row.theme_type_variation = &"HBox10"
 			var info_btn := Button.new()
-			info_btn.text = Tr.f("«%s»\n%s | Богов: %d", [slot_info["slot"], slot_info["timestamp"], slot_info["gods_count"]])
+			info_btn.text = Tr.f("«%s»\n%s | Богов: %d", [SaveSystem.slot_display_name(slot_info["slot"]), slot_info["timestamp"], slot_info["gods_count"]])
 			info_btn.theme_type_variation = &"Button14"
 			info_btn.custom_minimum_size = Vector2(400, 44)
 			info_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -192,7 +192,9 @@ func _show_load_dialog() -> void:
 	_screen._close_dialog()
 	var dlg := LoadDialog.create(Tr.t("Загрузить кампанию"), true)
 	# Загрузилось — обновляем текущую вкладку кампании.
-	dlg.loaded.connect(func(_slot): _screen._tabs._select_tab(_screen._tabs._current_tab_index()))
+	dlg.loaded.connect(func(_slot):
+		_screen._tabs._select_tab(_screen._tabs._current_tab_index())
+		_screen.notify_skipped_save_data())
 	_screen._dialog_overlay = dlg
 	SystemUI.add(_screen, dlg)
 

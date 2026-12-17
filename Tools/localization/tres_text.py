@@ -8,6 +8,8 @@ TEXT_FIELDS = {
     "name", "scene_title", "unit_name", "mission_name", "role_description", "item_name",
     "stat_label", "spell_name", "title", "extra_effect_description", "dialogue_name",
     "location_name", "tooltip_text", "placeholder_text",
+    # исходные имена (вычисляемые unit_name/name/item_name/spell_name в .tres не хранятся)
+    "unit_name_ru", "name_ru", "item_name_ru", "spell_name_ru",
 }
 _FIELD = re.compile(r'^([A-Za-z_][\w/]*)\s*=\s*"', re.M)
 

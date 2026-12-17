@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.wave_cleaver"
-item_name = "Рассекающий волны"
+item_name_ru = "Рассекающий волны"
 item_type = 0
 rarity = 3
 icon = null

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"golden_scarab.good_luck"
-name = "На удачу"
+name_ru = "На удачу"
 description = "Все союзники скарабея получают +30 удачи на 1 ход."
 damage_modifier = 0.0
 majesty_gain = 0

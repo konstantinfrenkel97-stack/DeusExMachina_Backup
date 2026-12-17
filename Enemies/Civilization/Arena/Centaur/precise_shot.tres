@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"centaur.precise_shot"
-name = "Точный выстрел"
+name_ru = "Точный выстрел"
 description = "Не может промахнуться."
 damage_modifier = 1.2
 majesty_gain = 0

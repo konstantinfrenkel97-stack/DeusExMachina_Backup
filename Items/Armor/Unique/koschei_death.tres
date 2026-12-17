@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.koschei_death"
-item_name = "Смерть Кощея"
+item_name_ru = "Смерть Кощея"
 item_type = 1
 rarity = 3
 icon = null

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"cupid.im_so_cute"
-name = "Я такой милый"
+name_ru = "Я такой милый"
 description = "Купидон отходит назад на 2. При попадании цель до конца боя получает метку невинности: одиночные атаки по ней с шансом 50% уходят в случайного её союзника."
 damage_modifier = 0.6
 majesty_gain = 0

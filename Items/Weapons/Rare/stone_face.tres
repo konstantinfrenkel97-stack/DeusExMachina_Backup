@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.stone_face"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Камень с мордочкой"
+item_name_ru = "Камень с мордочкой"
 item_type = 0
 rarity = 1
 description = "Редкое оружие. +2% регенерации здоровья за ход в бою. Каждый раз, когда бог восстанавливает здоровье вне боя во время миссии, он восстанавливает ещё 2% от максимального здоровья."

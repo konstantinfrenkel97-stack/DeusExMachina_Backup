@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.zeus_lightning"
-item_name = "Молния Зевса"
+item_name_ru = "Молния Зевса"
 item_type = 0
 rarity = 3
 icon = null

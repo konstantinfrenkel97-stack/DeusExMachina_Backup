@@ -14,7 +14,7 @@ policy = 1
 [resource]
 script = ExtResource("6_cr")
 id = &"lernaean_lion"
-unit_name = "Лернейский лев"
+unit_name_ru = "Лернейский лев"
 max_hp = 87
 damage = 24
 armor = 8

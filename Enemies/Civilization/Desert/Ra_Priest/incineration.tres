@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"ra_priest.incineration"
-name = "Испепеление"
+name_ru = "Испепеление"
 description = "Жрец применяет его, только если удар может опустить здоровье цели ниже 50%."
 damage_modifier = 1.4
 majesty_gain = 0

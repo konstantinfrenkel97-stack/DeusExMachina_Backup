@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"vodyanoy.dary_vodyanogo"
-name = "Дары водяного"
+name_ru = "Дары водяного"
 description = "Цель получает +10 к случайной характеристике на 3 хода, но на те же 3 хода теряет по 10 атаки, брони, точности, уклонения и инициативы."
 damage_modifier = 1.0
 majesty_gain = 0

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"sphinx.crushing_paw"
-name = "Сокрушающая лапа"
+name_ru = "Сокрушающая лапа"
 description = "Цель отлетает назад на 1."
 damage_modifier = 1.0
 majesty_gain = 0

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_dl")
 id = &"banshee.dont_look"
-name = "Не смотри!"
+name_ru = "Не смотри!"
 description = "Банши отходит назад на 2."
 damage_modifier = 1.0
 majesty_gain = 0

@@ -13,7 +13,7 @@ policy = 1
 [resource]
 script = ExtResource("5_cr")
 id = &"oni_warrior"
-unit_name = "Синий Они"
+unit_name_ru = "Синий Они"
 max_hp = 135
 damage = 40
 armor = 14

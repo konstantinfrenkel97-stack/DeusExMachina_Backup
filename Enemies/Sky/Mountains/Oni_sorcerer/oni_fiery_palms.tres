@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"oni_sorcerer.oni_fiery_palms"
-name = "Огненные ладони"
+name_ru = "Огненные ладони"
 description = "Бьёт цель и противника позади неё. Каждый, по кому удар попал, получает периодический урон {atk:40} на 2 хода."
 damage_modifier = 0.6
 majesty_gain = 0

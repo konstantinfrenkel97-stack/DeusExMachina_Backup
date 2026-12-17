@@ -2941,6 +2941,9 @@ msgstr "El qilin obtiene +10 de suerte durante 3 turnos."
 msgid "Вот с кем я давно хотел силушкой померяться."
 msgstr "Con ese llevo mucho tiempo queriendo medir mis fuerzas."
 
+msgid "Часть данных сохранения устарела и пропущена."
+msgstr "Algunos datos de la partida guardada están obsoletos y se han omitido."
+
 msgid "Укус стража"
 msgstr "Mordisco del guardián"
 

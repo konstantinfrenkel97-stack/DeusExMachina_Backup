@@ -13,7 +13,7 @@ script = ExtResource("2_ai")
 [resource]
 script = ExtResource("6_cr")
 id = &"naga_warrior"
-unit_name = "Нага-воин"
+unit_name_ru = "Нага-воин"
 max_hp = 55
 damage = 19
 armor = 7

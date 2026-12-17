@@ -8,7 +8,7 @@
 majesty_gain = 0
 script = ExtResource("1_ab")
 id = &"gemini.split"
-name = "Разделиться"
+name_ru = "Разделиться"
 description = "Близнецы восстанавливают 50% максимального здоровья, но до конца боя теряют половину базовой атаки."
 damage_modifier = 0.0
 target_type = "Self"

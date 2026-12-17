@@ -13,7 +13,7 @@ script = ExtResource("5_ai")
 [resource]
 script = ExtResource("6_cr")
 id = &"anubis_priest"
-unit_name = "Жрец Анубиса"
+unit_name_ru = "Жрец Анубиса"
 max_hp = 66
 damage = 12
 armor = 10

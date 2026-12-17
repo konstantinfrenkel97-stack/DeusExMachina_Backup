@@ -12,7 +12,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"gemini"
-unit_name = "Близнецы"
+unit_name_ru = "Близнецы"
 max_hp = 131
 damage = 48
 armor = 12

@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"mentor.back_in_formation"
-name = "Обратно в строй"
+name_ru = "Обратно в строй"
 description = "Союзник восстанавливает 20% максимального здоровья и продвигается вперёд на 1."
 damage_modifier = 0.0
 majesty_gain = 0

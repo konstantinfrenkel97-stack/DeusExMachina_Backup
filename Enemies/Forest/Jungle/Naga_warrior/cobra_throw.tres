@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"naga_warrior.cobra_throw"
-name = "Бросок кобры"
+name_ru = "Бросок кобры"
 description = "Нага продвигается вперёд на 1. При попадании цель получает периодический урон {atk:30} на 2 хода."
 damage_modifier = 0.8
 majesty_gain = 0

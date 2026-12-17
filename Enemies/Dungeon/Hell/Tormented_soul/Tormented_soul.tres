@@ -12,7 +12,7 @@ script = ExtResource("2_ai")
 [resource]
 script = ExtResource("5_cr")
 id = &"tormented_soul"
-unit_name = "Страдающая душа"
+unit_name_ru = "Страдающая душа"
 max_hp = 39
 damage = 18
 armor = 5

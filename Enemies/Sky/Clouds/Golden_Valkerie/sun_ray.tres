@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"golden_valkerie.sun_ray"
-name = "Луч солнца"
+name_ru = "Луч солнца"
 description = "Валькирия продвигается вперёд на 1 и получает +20 атаки на 1 ход."
 damage_modifier = 1.5
 majesty_gain = 0

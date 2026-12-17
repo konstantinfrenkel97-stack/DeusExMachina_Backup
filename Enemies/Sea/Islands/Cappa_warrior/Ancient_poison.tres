@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"cappa_warrior.ancient_poison"
-name = "Яд древнего народа"
+name_ru = "Яд древнего народа"
 description = "Цель до конца боя получает периодический урон 15."
 damage_modifier = 0.0
 majesty_gain = 0

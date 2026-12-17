@@ -118,7 +118,7 @@ static func from_save_dict(src: Dictionary) -> MissionRun:
 	run.mission = load(mission_path) if mission_path != "" and ResourceLoader.exists(mission_path) else null
 	run.heroes.assign((src.get("mission_heroes", ["", "", "", ""]) as Array).map(func(x): return str(x)))
 	run.heroes_set = bool(src.get("mission_heroes_set", false))
-	run.dead_heroes.assign((src.get("mission_dead_heroes", []) as Array).map(func(x): return str(x)))
+	run.dead_heroes.assign((src.get("mission_dead_heroes", []) as Array).map(func(x): return str(x)).filter(func(x): return x != ""))
 	var majesty: Variant = src.get("hero_majesty", {})
 	if majesty is Dictionary:
 		for path in majesty:

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ps")
 id = &"filibuster.pistol"
-name = "Пистоль"
+name_ru = "Пистоль"
 description = ""
 damage_modifier = 1.5
 majesty_gain = 0

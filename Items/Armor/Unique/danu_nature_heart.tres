@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.danu_nature_heart"
-item_name = "Сердце природы"
+item_name_ru = "Сердце природы"
 item_type = 1
 rarity = 3
 icon = null

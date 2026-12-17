@@ -14,7 +14,7 @@ policy = 0
 [resource]
 script = ExtResource("2_ch")
 id = &"wizard"
-unit_name = "Волшебник"
+unit_name_ru = "Волшебник"
 max_hp = 78
 damage = 38
 armor = 10

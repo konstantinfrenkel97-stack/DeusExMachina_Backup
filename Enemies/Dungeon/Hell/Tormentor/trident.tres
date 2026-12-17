@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"tormentor.trident"
-name = "Зазубренный трезубец"
+name_ru = "Зазубренный трезубец"
 description = "При попадании цель теряет 10 брони на 2 хода, получает периодический урон {atk:30} на 2 хода и притягивается вперёд на 1."
 damage_modifier = 1.0
 majesty_gain = 0

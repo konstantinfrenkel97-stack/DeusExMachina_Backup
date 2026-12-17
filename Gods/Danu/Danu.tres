@@ -12,7 +12,7 @@
 script = ExtResource("2_l3hle")
 id = &"danu"
 creation_recipe = Array[StringName]([&"essence.essence_nature", &"essence.essence_nature"])
-unit_name = "Дану"
+unit_name_ru = "Дану"
 role_description = "Поддержка, помогающая союзникам, с сильным исцелением"
 priority_positions = Array[int]([3, 4])
 sprite_path = "res://Gods/Danu/Danu.png"

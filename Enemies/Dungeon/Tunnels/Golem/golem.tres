@@ -13,7 +13,7 @@ policy = 3
 [resource]
 script = ExtResource("2_cr")
 id = &"golem"
-unit_name = "Голем"
+unit_name_ru = "Голем"
 max_hp = 147
 damage = 29
 armor = 18

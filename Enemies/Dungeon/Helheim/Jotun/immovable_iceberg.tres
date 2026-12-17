@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ia")
 id = &"jotun.immovable_iceberg"
-name = "Недвижим, словно айсберг"
+name_ru = "Недвижим, словно айсберг"
 description = "Йотун получает метку провокации и +10 брони на 3 хода: одиночные атаки противников по его союзникам с шансом 50% уходят в него."
 damage_modifier = 0.0
 majesty_gain = 0

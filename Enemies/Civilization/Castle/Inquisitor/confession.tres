@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"inquisitor.confession"
-name = "Исповедь"
+name_ru = "Исповедь"
 description = "Снимает с союзника все дебаффы и лечит его на 5% максимального здоровья за каждый снятый дебафф."
 damage_modifier = 0.0
 majesty_gain = 0

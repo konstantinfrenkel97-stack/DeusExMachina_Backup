@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"golden_valkerie.dawn_blade"
-name = "Клинок рассвета"
+name_ru = "Клинок рассвета"
 description = "Бьёт цель и противника позади неё."
 damage_modifier = 0.8
 majesty_gain = 0

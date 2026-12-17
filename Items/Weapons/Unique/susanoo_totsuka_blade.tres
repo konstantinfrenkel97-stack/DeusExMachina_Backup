@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.susanoo_totsuka_blade"
-item_name = "Тоцука-но цуруги"
+item_name_ru = "Тоцука-но цуруги"
 item_type = 0
 rarity = 3
 icon = null

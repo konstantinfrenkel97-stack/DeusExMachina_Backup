@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"inquisitor.holy_judgment"
-name = "Священная кара"
+name_ru = "Священная кара"
 description = "При попадании наносит дополнительный урон {atk:50} за каждого погибшего союзника инквизитора."
 damage_modifier = 0.8
 majesty_gain = 0

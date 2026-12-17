@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"kikimora.bolotnaya_gryaz"
-name = "Болотная грязь"
+name_ru = "Болотная грязь"
 description = "Каждый задетый противник теряет 10 уклонения на 2 хода."
 damage_modifier = 0.3
 majesty_gain = 0

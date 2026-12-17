@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("2_cr")
 id = &"plot_hole"
-unit_name = "Сюжетная дыра"
+unit_name_ru = "Сюжетная дыра"
 metadata/_custom_type_script = "uid://briall6wwu3rx"

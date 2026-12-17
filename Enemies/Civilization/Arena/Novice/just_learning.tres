@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"novice.just_learning"
-name = "Я только учусь"
+name_ru = "Я только учусь"
 description = "Новичок получает +30 уклонения и встаёт в стойку до своего следующего хода."
 damage_modifier = 0.0
 majesty_gain = 0

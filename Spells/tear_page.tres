@@ -6,7 +6,7 @@
 script = ExtResource("1_sp03")
 id = &"spell.tear_page"
 icon_path = "res://Icons/Spells/Tear_a_page.png"
-spell_name = "Порвать страницу"
+spell_name_ru = "Порвать страницу"
 description = "Нанести выбранному врагу 15 чистого урона"
 fantasy_cost = 10
 target_type = "Enemy"

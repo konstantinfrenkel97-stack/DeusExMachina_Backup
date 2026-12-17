@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_unetk")
 id = &"dwarf_shield.hammer_hit"
-name = "Удар молотом"
+name_ru = "Удар молотом"
 description = ""
 majesty_gain = 0
 usable_from_positions = Array[bool]([true, true, false, false])

@@ -5,7 +5,13 @@ class_name AbilityResource
 @export var id: StringName = &""
 @export_file("*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg", "*.res", "*.tres") var icon_path: String = ""
 
-@export var name: String = "Название"
+## Исходный русский текст — ключ перевода (в .tres хранится только он). Игроку не показывать.
+@export var name_ru: String = "Название"
+## Название для показа — перевод при каждом чтении (смена языка видна сразу). Хранится
+## исходное поле name_ru; присвоение пишет в него.
+var name: String:
+	get: return Tr.t(name_ru)
+	set(value): name_ru = value
 @export_multiline var description: String = "Описание"
 @export_multiline var extra_effect_description: String = ""
 @export_group("Localization")
@@ -152,7 +158,7 @@ func get_icon_texture() -> Texture2D:
 	return load(icon_path) as Texture2D
 
 func get_display_name() -> String:
-	return Tr.t(name)
+	return Tr.t(name_ru)
 
 func get_display_description() -> String:
 	return Tr.t(description)

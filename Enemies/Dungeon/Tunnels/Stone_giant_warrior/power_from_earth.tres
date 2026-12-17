@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_11oka")
 id = &"stone_giant_warrior.power_from_earth"
-name = "Сила от земли"
+name_ru = "Сила от земли"
 description = "Великан продвигается вперёд на 1 и восстанавливает 10% максимального здоровья."
 damage_modifier = 0.0
 majesty_gain = 0

@@ -12,7 +12,7 @@ policy = 5
 [resource]
 script = ExtResource("2_kb7e8")
 id = &"bolder"
-unit_name = "Валун"
+unit_name_ru = "Валун"
 sprite_path = "res://Enemies/Dungeon/Tunnels/Bolder/Boulder.png"
 face_sprite = "res://Enemies/Dungeon/Tunnels/Bolder/Boulder_face.png"
 max_hp = 28

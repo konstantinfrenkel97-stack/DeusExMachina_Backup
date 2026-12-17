@@ -6,7 +6,7 @@
 script = ExtResource("1_sp01")
 id = &"spell.accelerate"
 icon_path = "res://Icons/Spells/Speed_up.png"
-spell_name = "Ускориться"
+spell_name_ru = "Ускориться"
 description = "Передвинуть союзника на 1 позицию вперёд"
 fantasy_cost = 5
 target_type = "Ally"

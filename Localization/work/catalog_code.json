@@ -14691,5 +14691,14 @@
   ],
   "abil": false,
   "code": true
+ },
+ {
+  "ru": "Часть данных сохранения устарела и пропущена.",
+  "group": "code/Campaign",
+  "where": [
+   "Campaign/campaign_screen.gd"
+  ],
+  "abil": false,
+  "code": true
  }
 ]

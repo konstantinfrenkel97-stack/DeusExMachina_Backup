@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_8h28o")
 id = &"draugr_juggernaut.final_blow"
-name = "Добивающий удар"
+name_ru = "Добивающий удар"
 description = ""
 damage_modifier = 2.0
 majesty_gain = 0

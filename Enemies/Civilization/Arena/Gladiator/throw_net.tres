@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"gladiator.throw_net"
-name = "Бросить сеть"
+name_ru = "Бросить сеть"
 description = "Цель теряет 30 уклонения на 2 хода."
 damage_modifier = 0.2
 majesty_gain = 0

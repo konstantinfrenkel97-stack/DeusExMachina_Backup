@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.gusli_sadko"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Гусли Садко"
+item_name_ru = "Гусли Садко"
 item_type = 0
 rarity = 1
 description = "Редкое оружие. Гусли утонувшего музыканта, чья игра однажды свела с ума целый косяк русалок. Даёт +10 уклонения и +10 удачи."

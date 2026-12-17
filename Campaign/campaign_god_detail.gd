@@ -201,7 +201,7 @@ func _make_ability_button(ability: AbilityResource) -> Button:
 	var btn: Button = CampaignScreen.STAT_ICON_TOOLTIP_BUTTON_SCRIPT.new()
 	var icon := ability.get_icon_texture()
 	btn.icon = icon
-	btn.text = "" if icon != null else Tr.t(ability.name)
+	btn.text = "" if icon != null else ability.get_display_name()
 	btn.add_theme_font_size_override("font_size", 16)
 	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER if icon != null else HORIZONTAL_ALIGNMENT_LEFT
 	btn.custom_minimum_size = CampaignScreen._ABILITY_ICON_BUTTON_SIZE if icon != null else Vector2(0, 36)

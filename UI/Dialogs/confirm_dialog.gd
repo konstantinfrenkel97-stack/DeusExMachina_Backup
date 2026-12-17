@@ -23,6 +23,7 @@ var _opts: Dictionary = {}
 ## Создать окно. options (всё необязательно):
 ##   confirm_text, cancel_text — надписи кнопок («Да» / «Отмена»);
 ##   confirm_first — кнопка подтверждения слева (как у «Сдаться»);
+##   notice_only — только сообщение и одна кнопка (confirm_text), без «Отмена»;
 ##   panel_width (460), margin (0), dim_alpha (0.5), message_variation (&"Label18"),
 ##   message_color, button_variation (&"Button16"), button_size (160×46), panel_style.
 static func create(message: String, options: Dictionary = {}) -> ConfirmDialog:
@@ -54,6 +55,8 @@ func _ready() -> void:
 	_confirm.text = str(_opts.get("confirm_text", Tr.t("Да")))
 	if bool(_opts.get("confirm_first", false)):
 		_buttons.move_child(_confirm, 0)
+	if bool(_opts.get("notice_only", false)):
+		_cancel.hide()
 	_cancel.pressed.connect(_on_cancel)
 	_confirm.pressed.connect(_on_confirm)
 	BackInputCatcher.attach(self, _on_cancel)

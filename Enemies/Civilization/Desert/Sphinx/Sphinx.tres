@@ -20,7 +20,7 @@ fallback = 2
 [resource]
 script = ExtResource("6_cr")
 id = &"sphinx"
-unit_name = "Сфинкс"
+unit_name_ru = "Сфинкс"
 max_hp = 102
 damage = 26
 armor = 14

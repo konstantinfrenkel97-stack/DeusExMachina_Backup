@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"gemini.dance_of_two"
-name = "Танец двоих"
+name_ru = "Танец двоих"
 description = "Бьёт цель и противника позади неё."
 damage_modifier = 0.7
 majesty_gain = 0

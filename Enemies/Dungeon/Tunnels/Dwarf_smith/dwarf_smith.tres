@@ -14,7 +14,7 @@ policy = 4
 [resource]
 script = ExtResource("2_cr")
 id = &"dwarf_smith"
-unit_name = "Гном-кузнец"
+unit_name_ru = "Гном-кузнец"
 max_hp = 46
 damage = 10
 armor = 6

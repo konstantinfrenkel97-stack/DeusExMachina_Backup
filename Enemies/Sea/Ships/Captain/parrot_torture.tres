@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_pt")
 id = &"captain.parrot_torture"
-name = "Пытка попугаем"
+name_ru = "Пытка попугаем"
 description = "Ставит метку попугая на позицию цели на 5 ходов. Противник на этой позиции — сразу, в начале каждого своего хода и при входе на неё — получает урон {atk:40}."
 damage_modifier = 0.0
 majesty_gain = 0

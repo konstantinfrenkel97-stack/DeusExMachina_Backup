@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_1o1u1")
 id = &"kobold.pike_strike"
-name = "Удар киркой"
+name_ru = "Удар киркой"
 description = "Цель теряет 7 брони на 4 хода."
 majesty_gain = 0
 effect_types = Array[String](["enemy_debuff_armor"])

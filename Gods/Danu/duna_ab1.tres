@@ -7,7 +7,7 @@
 script = ExtResource("1_ab")
 id = &"danu.duna_ab1"
 icon_path = "uid://cy884a2kf8y76"
-name = "Поглощение жизни"
+name_ru = "Поглощение жизни"
 description = "Союзник с наименьшим здоровьем восстанавливает 50% нанесённого урона."
 majesty_gain = 15
 usable_from_positions = Array[bool]([false, true, true, true])

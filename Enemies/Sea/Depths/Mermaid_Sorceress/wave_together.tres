@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"mermaid_sorceress.wave_together"
-name = "Вместе с волной"
+name_ru = "Вместе с волной"
 description = "Союзник продвигается вперёд на 1 и получает регенерацию 5% здоровья на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0

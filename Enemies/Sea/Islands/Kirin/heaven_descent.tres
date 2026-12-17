@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"kirin.heaven_descent"
-name = "Нисхождение с небес"
+name_ru = "Нисхождение с небес"
 description = "Урон увеличивается на 10% за каждый бафф на цели, затем удар снимает с неё все баффы."
 damage_modifier = 0.8
 majesty_gain = 0

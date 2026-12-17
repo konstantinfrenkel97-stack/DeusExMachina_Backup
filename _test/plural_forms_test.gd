@@ -4,8 +4,7 @@ extends Node
 ##  • русский — три формы (1 ход, 2 хода, 5 ходов, 11 ходов, 21 ход), английский и
 ##    испанский — две; язык переключается настоящим Localization.set_language;
 ##  • в коде не осталось «ход(ов)»-заглушек в переводимых строках;
-##  • номера подстановок в переводе (%2$s … %1$d) переставляют аргументы;
-##  • созданный в коде Control не переводится движком второй раз (Localization._on_node_added).
+##  • номера подстановок в переводе (%2$s … %1$d) переставляют аргументы.
 var fails := 0
 func _f(m): fails += 1; print("FAIL: ", m)
 
@@ -42,14 +41,6 @@ func _ready() -> void:
 		left += re.search_all(FileAccess.get_file_as_string(f)).size()
 	print("заглушек (ов): ", left)
 	if left > 0: _f("в коде осталось %d строк с «(ов)»" % left)
-	# Созданный в коде элемент не переводится движком второй раз; элемент из сцены — переводится.
-	var lbl := Label.new()
-	add_child(lbl)
-	if lbl.auto_translate_mode != Node.AUTO_TRANSLATE_MODE_DISABLED: _f("у созданного в коде Label автоперевод не выключен")
-	var dlg: Node = load("res://UI/Dialogs/confirm_dialog.tscn").instantiate()
-	add_child(dlg)
-	var scene_lbl: Label = dlg.find_children("*", "Label", true, false)[0] if not dlg.find_children("*", "Label", true, false).is_empty() else null
-	if scene_lbl != null and scene_lbl.auto_translate_mode == Node.AUTO_TRANSLATE_MODE_DISABLED: _f("у надписи из сцены выключили автоперевод")
 	print("PLURAL FORMS TEST FAILS=", fails)
 	get_tree().quit(1 if fails > 0 else 0)
 

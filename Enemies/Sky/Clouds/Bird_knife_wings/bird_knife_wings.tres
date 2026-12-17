@@ -13,7 +13,7 @@ policy = 0
 [resource]
 script = ExtResource("2_cr")
 id = &"bird_knife_wings"
-unit_name = "Стимфалийская птица"
+unit_name_ru = "Стимфалийская птица"
 max_hp = 26
 damage = 10
 armor = 3

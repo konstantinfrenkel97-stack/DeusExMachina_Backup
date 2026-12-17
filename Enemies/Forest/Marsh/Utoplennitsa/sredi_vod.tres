@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"utoplennitsa.sredi_vod"
-name = "Среди вод"
+name_ru = "Среди вод"
 description = "Утопленница продвигается вперёд на 1 и получает +3 инициативы на 2 хода."
 damage_modifier = 0.5
 majesty_gain = 0

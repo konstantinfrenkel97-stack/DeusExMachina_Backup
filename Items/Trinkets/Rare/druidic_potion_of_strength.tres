@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.druidic_potion_of_strength"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Друидическое зелье силы"
+item_name_ru = "Друидическое зелье силы"
 item_type = 2
 rarity = 1
 description = "Редкая безделушка. В начале боя даёт носителю +20 атаки на первый раунд."

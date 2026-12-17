@@ -13,7 +13,7 @@ script = ExtResource("2_ai")
 [resource]
 script = ExtResource("6_cr")
 id = &"devil"
-unit_name = "Дьявол"
+unit_name_ru = "Дьявол"
 max_hp = 234
 damage = 70
 armor = 24

@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"cappa_shaman"
-unit_name = "Каппа-шаман"
+unit_name_ru = "Каппа-шаман"
 max_hp = 58
 damage = 12
 armor = 8

@@ -25,13 +25,23 @@ static func encode(v: Variant) -> Variant:
 	return _walk(v, _encode_string)
 
 
+## Результат decode(): данные с текущими путями и ссылки, которые разрешить не удалось
+## (ресурс удалён из игры). Неразрешённый ключ словаря выброшен вместе с записью (состояние
+## удалённого бога и т.п.); значение — "" и в одиночном поле, и в массиве: массив может быть
+## позиционным (отряд по линиям, слоты снаряжения), и только модуль знает, список это или
+## слоты, — списки выбрасывают "" сами (CampaignState._set_saved_field, MissionRun).
+class Decoded:
+	var data: Variant
+	var unresolved: Array[String] = []
+
+
 ## Постоянная ссылка → текущий путь (после чтения файла).
-static func decode(v: Variant) -> Variant:
-	return _walk(v, _decode_string)
-
-
-## Ссылки, которые не удалось разрешить при последнем decode() (ресурс удалён из игры).
-static var unresolved: Array[String] = []
+static func decode(v: Variant) -> Decoded:
+	var result := Decoded.new()
+	result.data = _walk_decode(v, result.unresolved)
+	if result.data == null:
+		result.data = ""
+	return result
 
 
 static func _encode_string(s: String) -> String:
@@ -52,7 +62,8 @@ static func _encode_string(s: String) -> String:
 	return s
 
 
-static func _decode_string(s: String) -> String:
+## null — ссылка не разрешилась (записана в unresolved).
+static func _decode_string(s: String, unresolved: Array[String]) -> Variant:
 	var is_id := s.begins_with(ID_PREFIX)
 	if not is_id and not s.begins_with(UID_PREFIX):
 		return s
@@ -73,8 +84,31 @@ static func _decode_string(s: String) -> String:
 		if not unresolved.has(s):
 			unresolved.append(s)
 		push_warning("SaveRefs: ресурс из сохранения больше не существует: " + s)
-		return ""
+		return null
 	return path + suffix
+
+
+static func _walk_decode(v: Variant, unresolved: Array[String]) -> Variant:
+	if v is String or v is StringName:
+		return _decode_string(String(v), unresolved)
+	if v is Array:
+		var out: Array = []
+		for item in v:
+			var d: Variant = _walk_decode(item, unresolved)
+			out.append("" if d == null else d)
+		return out
+	if v is Dictionary:
+		var out: Dictionary = {}
+		for key in v:
+			var k: Variant = key
+			if key is String or key is StringName:
+				k = _decode_string(String(key), unresolved)
+				if k == null:
+					continue  # удалённый ресурс — запись словаря целиком
+			var d: Variant = _walk_decode(v[key], unresolved)
+			out[k] = "" if d == null else d
+		return out
+	return v
 
 
 static func _walk(v: Variant, f: Callable) -> Variant:

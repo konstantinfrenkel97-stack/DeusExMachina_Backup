@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"mermaid_sorceress.ocean_wrath"
-name = "Гнев океана"
+name_ru = "Гнев океана"
 description = ""
 damage_modifier = 1.0
 majesty_gain = 0

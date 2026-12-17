@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"centaur"
-unit_name = "Кентавр"
+unit_name_ru = "Кентавр"
 max_hp = 116
 damage = 42
 armor = 10

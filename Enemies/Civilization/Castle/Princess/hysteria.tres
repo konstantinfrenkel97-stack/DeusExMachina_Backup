@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"princess.hysteria"
-name = "Истерика"
+name_ru = "Истерика"
 description = "Принцесса отходит назад на 2. При критическом ударе цель оглушается на 1 ход."
 damage_modifier = 1.0
 majesty_gain = 0

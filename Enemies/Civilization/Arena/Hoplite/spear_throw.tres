@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"hoplite.spear_throw"
-name = "Бросок копья"
+name_ru = "Бросок копья"
 description = ""
 damage_modifier = 1.2
 majesty_gain = 0

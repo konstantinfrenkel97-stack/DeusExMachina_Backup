@@ -13,7 +13,7 @@ policy = 0
 [resource]
 script = ExtResource("2_cr")
 id = &"cupid"
-unit_name = "Купидон"
+unit_name_ru = "Купидон"
 max_hp = 46
 damage = 10
 armor = 6

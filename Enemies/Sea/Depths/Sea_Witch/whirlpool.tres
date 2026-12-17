@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"sea_witch.whirlpool"
-name = "Водоворот"
+name_ru = "Водоворот"
 description = "Порядок противников меняется на обратный: 1 и 4, 2 и 3. Для эффектов локации это считается четырьмя перемещениями."
 damage_modifier = 0.0
 majesty_gain = 0

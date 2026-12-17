@@ -6,7 +6,7 @@
 script = ExtResource("item_script")
 id = &"item.beautiful_stone"
 metadata/_custom_type_script = ExtResource("item_script")
-item_name = "Красивый камень"
+item_name_ru = "Красивый камень"
 item_type = 0
 rarity = 1
 description = "Редкое оружие. Приз циклопа-метателя. Когда на поле боя есть свободное место, призывает союзного Булыжника."

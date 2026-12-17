@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"coatl.wings"
-name = "Крылья урагана"
+name_ru = "Крылья урагана"
 description = "Коатль отходит назад на 3."
 damage_modifier = 0.5
 majesty_gain = 0

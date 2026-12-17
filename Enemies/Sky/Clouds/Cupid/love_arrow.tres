@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"cupid.love_arrow"
-name = "Стрела любви"
+name_ru = "Стрела любви"
 description = "Цель теряет 40 атаки на 1 ход."
 damage_modifier = 1.0
 majesty_gain = 0

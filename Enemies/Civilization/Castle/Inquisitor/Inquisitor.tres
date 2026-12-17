@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_ch")
 id = &"inquisitor"
-unit_name = "Инквизитор"
+unit_name_ru = "Инквизитор"
 max_hp = 72
 damage = 15
 armor = 10

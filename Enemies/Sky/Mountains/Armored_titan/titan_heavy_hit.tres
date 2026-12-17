@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"armored_titan.titan_heavy_hit"
-name = "Тяжелый удар"
+name_ru = "Тяжелый удар"
 description = "Урон увеличивается на столько процентов атаки, сколько у титана брони."
 damage_modifier = 1.0
 majesty_gain = 0

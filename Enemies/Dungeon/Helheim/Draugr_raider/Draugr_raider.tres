@@ -14,7 +14,7 @@ policy = 2
 [resource]
 script = ExtResource("2_p1uyj")
 id = &"draugr_raider"
-unit_name = "Драугр-налетчик"
+unit_name_ru = "Драугр-налетчик"
 max_hp = 44
 damage = 15
 armor = 6

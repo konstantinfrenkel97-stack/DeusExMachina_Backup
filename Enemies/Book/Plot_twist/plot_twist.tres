@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("2_cr")
 id = &"plot_twist"
-unit_name = "Сюжетный поворот"
+unit_name_ru = "Сюжетный поворот"
 metadata/_custom_type_script = "uid://briall6wwu3rx"

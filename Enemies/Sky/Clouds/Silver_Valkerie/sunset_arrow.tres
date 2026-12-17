@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"silver_valkerie.sunset_arrow"
-name = "Стрела заката"
+name_ru = "Стрела заката"
 description = "Цель теряет 20 точности на 2 хода."
 damage_modifier = 1.5
 majesty_gain = 0

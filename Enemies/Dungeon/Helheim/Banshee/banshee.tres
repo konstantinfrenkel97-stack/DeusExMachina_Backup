@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"banshee"
-unit_name = "Банши"
+unit_name_ru = "Банши"
 max_hp = 36
 damage = 9
 armor = 4

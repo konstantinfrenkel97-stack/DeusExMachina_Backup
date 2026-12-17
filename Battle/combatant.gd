@@ -126,7 +126,7 @@ func _init(resource: CharacterResource):
 	if source_resource_path == "":
 		source_resource_path = str(resource.get_meta(CampaignState.gods.SOURCE_PATH_META, ""))
 	unit_id = resource.id
-	_source_unit_name = resource.unit_name
+	_source_unit_name = resource.unit_name_ru
 	sprite_path = resource.sprite_path
 	face_sprite = resource.face_sprite
 	battle_sprite_scale_percent = resource.battle_sprite_scale_percent

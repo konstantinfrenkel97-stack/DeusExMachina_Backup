@@ -13,7 +13,7 @@ script = ExtResource("5_hug8f")
 [resource]
 script = ExtResource("6_rq1hf")
 id = &"leshy"
-unit_name = "Леший"
+unit_name_ru = "Леший"
 max_hp = 178
 damage = 44
 armor = 17

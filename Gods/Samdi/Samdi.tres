@@ -12,7 +12,7 @@
 script = ExtResource("2_ip6br")
 id = &"samdi"
 creation_recipe = Array[StringName]([&"essence.essence_death", &"essence.essence_death"])
-unit_name = "Самди"
+unit_name_ru = "Самди"
 role_description = "Поддержка, специализирующаяся на ослаблениях"
 priority_positions = Array[int]([3, 4])
 sprite_path = "res://Gods/Samdi/Samdi.png"

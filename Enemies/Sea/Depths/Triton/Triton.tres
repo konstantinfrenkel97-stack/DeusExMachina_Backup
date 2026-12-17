@@ -17,7 +17,7 @@ condition_effect_id = "triton_cavalry"
 [resource]
 script = ExtResource("2_cr")
 id = &"triton"
-unit_name = "Тритон"
+unit_name_ru = "Тритон"
 max_hp = 88
 damage = 18
 armor = 16

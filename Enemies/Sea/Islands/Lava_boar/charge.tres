@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"lava_boar.charge"
-name = "Разгон"
+name_ru = "Разгон"
 description = "Кабан продвигается вперёд на 2, цель отлетает назад на 2. Кабан получает +15 удачи на 3 хода."
 damage_modifier = 1.2
 majesty_gain = 0

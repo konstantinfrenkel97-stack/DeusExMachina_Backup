@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"flower_fairy.flutter"
-name = "Порхать над цветами"
+name_ru = "Порхать над цветами"
 description = "Фея продвигается вперёд на 1 и получает +15 уклонения и +15 удачи на 3 хода."
 damage_modifier = 0.0
 majesty_gain = 0

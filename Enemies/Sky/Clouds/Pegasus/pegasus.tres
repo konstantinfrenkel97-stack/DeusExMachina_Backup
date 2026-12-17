@@ -15,7 +15,7 @@ chance = 0.3
 [resource]
 script = ExtResource("2_cr")
 id = &"pegasus"
-unit_name = "Пегас"
+unit_name_ru = "Пегас"
 max_hp = 122
 damage = 26
 armor = 13

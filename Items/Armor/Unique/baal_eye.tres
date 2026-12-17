@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.baal_eye"
-item_name = "Око Баала"
+item_name_ru = "Око Баала"
 item_type = 1
 rarity = 3
 icon = null

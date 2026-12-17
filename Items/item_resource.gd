@@ -26,8 +26,16 @@ enum Rarity {
 
 # ─── Основные поля ─────────────────────────────────────────────
 
-# Название предмета.
-@export var item_name: String = "Предмет"
+## Исходный русский текст — ключ перевода (в .tres хранится только он). Игроку не показывать.
+@export var item_name_ru: String = "Предмет"
+## Название предмета для показа — перевод при каждом чтении (смена языка видна сразу). Хранится
+## исходное поле item_name_ru; присвоение пишет в него.
+var item_name: String:
+	get: return Tr.t(item_name_ru)
+	set(value): item_name_ru = value
+
+func get_display_name() -> String:
+	return Tr.t(item_name_ru)
 # Тип предмета (Оружие / Броня / Безделушка).
 @export var item_type: ItemType = ItemType.WEAPON
 # Редкость предмета.

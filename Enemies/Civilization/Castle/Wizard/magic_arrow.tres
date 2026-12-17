@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"wizard.magic_arrow"
-name = "Волшебная стрела"
+name_ru = "Волшебная стрела"
 description = "Не может промахнуться."
 damage_modifier = 1.0
 majesty_gain = 0

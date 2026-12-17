@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_ir")
 id = &"item.poseidon_trident"
-item_name = "Трезубец Посейдона"
+item_name_ru = "Трезубец Посейдона"
 item_type = 0
 rarity = 3
 icon = null

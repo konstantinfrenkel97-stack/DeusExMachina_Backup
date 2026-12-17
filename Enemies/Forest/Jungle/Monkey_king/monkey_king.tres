@@ -13,7 +13,7 @@ script = ExtResource("3_ai")
 [resource]
 script = ExtResource("2_cr")
 id = &"monkey_king"
-unit_name = "Король обезьян"
+unit_name_ru = "Король обезьян"
 is_nemesis = true
 nemesis_order = 1
 max_hp = 51

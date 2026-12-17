@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ab")
 id = &"leshy.ty_prinadlezhish_lesu"
-name = "Ты принадлежишь лесу"
+name_ru = "Ты принадлежишь лесу"
 description = "Цель притягивается вперёд на 2."
 damage_modifier = 0.7
 majesty_gain = 0

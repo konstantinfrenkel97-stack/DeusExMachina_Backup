@@ -12,7 +12,7 @@
 script = ExtResource("2_m3npq")
 id = &"odin"
 creation_recipe = Array[StringName]([&"essence.essence_power", &"essence.essence_strength"])
-unit_name = "Один"
+unit_name_ru = "Один"
 role_description = "Боец поддержки, усиливающий всю команду"
 priority_positions = Array[int]([2, 3])
 sprite_path = "res://Gods/Odin/Odin.png"

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_tb")
 id = &"siren.to_the_bottom"
-name = "На дно"
+name_ru = "На дно"
 description = "Урон увеличивается на {atk:50} за каждый дебафф на цели."
 damage_modifier = 1.0
 majesty_gain = 0

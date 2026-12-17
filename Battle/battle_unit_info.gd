@@ -410,7 +410,7 @@ func _card_status_lines(unit: Combatant) -> String:
 	if unit.stun_resist_turns > 0 and unit.stun_resist_chance > 0:
 		lines.append(Tr.f("🛡 Сопротивление оглушению: %d%% (%d ход.)", [unit.stun_resist_chance, unit.stun_resist_turns]))
 	if unit.active_stance:
-		lines.append(Tr.f("★ Стойка: %s", Tr.t(unit.active_stance.name)))
+		lines.append(Tr.f("★ Стойка: %s", unit.active_stance.get_display_name()))
 	return "\n".join(lines)
 
 func clear_pinned_unit_info() -> void:
@@ -537,7 +537,7 @@ func _get_unit_hover_text(unit: Combatant) -> String:
 	if unit.stun_resist_turns > 0 and unit.stun_resist_chance > 0:
 		lines.append(Tr.f("[color=lightblue]🛡 Сопротивление оглушению: %d%% (%d ход.)[/color]", [unit.stun_resist_chance, unit.stun_resist_turns]))
 	if unit.active_stance:
-		lines.append(Tr.f("★ Стойка: %s", Tr.t(unit.active_stance.name)))
+		lines.append(Tr.f("★ Стойка: %s", unit.active_stance.get_display_name()))
 	return "\n".join(lines)
 
 ## Формирует текст тултипа для способности (обычный текст, без BBCode)
