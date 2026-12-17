@@ -11,11 +11,12 @@ class_name CerberusLogic
 const SEQUENCE_MARKERS: Array[String] = ["cerberus_bite_of_guard", "cerberus_three_on_one", "cerberus_watchdog"]
 
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	if monster.mech.cerberus_three_active:
 		var step: int = clampi(monster.actions_taken_this_round, 0, SEQUENCE_MARKERS.size() - 1)
 		var planned: AbilityResource = find_by_marker(monster, SEQUENCE_MARKERS[step])
-		var planned_decision: Dictionary = _decision_for(monster, heroes, planned)
+		var planned_decision: AIDecision = _decision_for(monster, heroes, planned)
 		if not planned_decision.is_empty():
 			return planned_decision
 
@@ -29,25 +30,21 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		pool.append(ultimate)
 	pool.shuffle()
 	for ab in pool:
-		var decision: Dictionary = _decision_for(monster, heroes, ab)
+		var decision: AIDecision = _decision_for(monster, heroes, ab)
 		if not decision.is_empty():
 			return decision
-	return {}
+	return AIDecision.none()
 
 
-## {"ability", "target"} для способности, если её можно применить с текущей позиции и есть цель.
-static func _decision_for(monster: Combatant, heroes: Array, ability: AbilityResource) -> Dictionary:
+## Решение (AIDecision) для способности, если её можно применить с текущей позиции и есть цель.
+static func _decision_for(monster: Combatant, heroes: Array, ability: AbilityResource) -> AIDecision:
 	if ability == null:
-		return {}
+		return AIDecision.none()
 	if not monster.can_use_ability_from_position(ability):
-		return {}
+		return AIDecision.none()
 	if ability.target_type == "Self" or ability.target_type == "All_Enemies":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	for h in heroes:
 		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):
-			return {"ability": ability, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+			return AIDecision.new(ability, h)
+	return AIDecision.none()

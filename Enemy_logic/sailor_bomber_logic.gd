@@ -7,38 +7,34 @@ class_name SailorBomberLogic
 
 const SELF_DESTRUCT_ID := &"sailor_with_barrel.self_destruct"  # «Самоподрыв»
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	# Проверяем пассивку: если HP < 20% → обязательно Самоподрыв
 	if float(monster.current_hp) / float(monster.max_hp) < 0.2:
 		var self_destruct = find_ability(monster, SELF_DESTRUCT_ID)
 		if self_destruct:
 			var any_alive = first_alive(heroes)
 			if any_alive:
-				return {"ability": self_destruct, "target": any_alive}
+				return AIDecision.new(self_destruct, any_alive)
 	
 	var usable: Array = usable_abilities(monster)
 	
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	
 	var ability: AbilityResource = usable[randi() % usable.size()]
 	
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	
 	if ability.target_type == "All_Enemies":
 		var any_alive = first_alive(heroes)
 		if any_alive:
-			return {"ability": ability, "target": any_alive}
-		return {}
+			return AIDecision.new(ability, any_alive)
+		return AIDecision.none()
 	
 	var target = random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 	
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+	return AIDecision.none()

@@ -9,7 +9,9 @@ const CLEANSING_HORN_ID := &"unicorn.cleansing_horn"  # «Очищающий р�
 const UNICORN_BLOOD_ID := &"unicorn.unicorn_blood"  # «Кровь единорога»
 const GRACEFUL_POSTURE_ID := &"unicorn.graceful_posture"  # «Грациозная осанка»
 
-static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
 	var usable: Array = usable_abilities(monster)
 	var horn: AbilityResource = null
 	var blood: AbilityResource = null
@@ -20,13 +22,13 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			UNICORN_BLOOD_ID: blood = ab
 			GRACEFUL_POSTURE_ID: grace = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	# Союзник < 40%% HP → Кровь единорога
 	if blood:
 		for ally in allies:
 			if ally and ally.current_hp > 0 and float(ally.current_hp) / float(maxi(1, ally.max_hp)) < 0.4:
-				return {"ability": blood, "target": ally}
+				return AIDecision.new(blood, ally)
 
 	# 70%% Очищающий рог, 30%% Грациозная осанка
 	var ability: AbilityResource
@@ -35,17 +37,12 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	else:
 		ability = grace if grace else usable.pick_random()
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	var target = first_valid_hero(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 	# fallback
 	var fb = usable.pick_random()
 	if fb.target_type == "Self":
-		return {"ability": fb, "target": monster}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))
+		return AIDecision.new(fb, monster)
+	return AIDecision.none()

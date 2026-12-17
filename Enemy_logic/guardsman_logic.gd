@@ -6,7 +6,10 @@ class_name GuardsmanLogic
 ## • иначе случайный навык (без «Стой, кто идёт!», чтобы не обойти условия выше);
 ## • предпочитает атаковать убийц союзников.
 
-static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array, current_round: int) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
+	var current_round: int = ctx.current_round
 	var halt_ab := find_by_marker(monster, "guardsman_halt")
 
 	# Чётный раунд: попытаться использовать «Стой, кто идёт!»
@@ -19,14 +22,14 @@ static func get_decision_castle(monster: Combatant, heroes: Array, allies: Array
 					someone_has_halt = true
 					break
 		if not someone_has_halt:
-			return {"ability": halt_ab, "target": monster}
+			return AIDecision.new(halt_ab, monster)
 
 	# Случайный навык с приоритетом на убийц; «Стой, кто идёт!» сюда не попадает,
 	# иначе случайный выбор мог бы применить его в нечётный раунд или поверх чужой стойки.
 	return _random_decision_prefer_killers(monster, heroes, halt_ab)
 
 
-static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, exclude_ab: AbilityResource) -> Dictionary:
+static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, exclude_ab: AbilityResource) -> AIDecision:
 	var usable: Array = []
 	for ab in monster.active_abilities:
 		if ab == null or ab == exclude_ab:
@@ -34,22 +37,17 @@ static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, e
 		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		# Сначала пытаемся атаковать убийцу союзников
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab) and h.has_killed_enemy:
-				return {"ability": ab, "target": h}
+				return AIDecision.new(ab, h)
 		# Иначе любой враг
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_castle(monster, ctx.heroes, ctx.allies, ctx.current_round))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

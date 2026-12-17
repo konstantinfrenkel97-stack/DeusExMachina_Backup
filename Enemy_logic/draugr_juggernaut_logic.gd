@@ -6,14 +6,15 @@ const SHREDDING_CUT := &"draugr_juggernaut.shredding_cut"  # «рассекаю�
 const FINAL_BLOW := &"draugr_juggernaut.final_blow"  # «добивающий удар»
 const ARMOR_DEBUFF_THRESHOLD = -30
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var pos = monster.position_index
 
 	# На задних позициях (2-3): выдвигаемся вперёд
 	if pos >= 2:
 		var advance = find_ability(monster, UNSTOPPABLE_ADVANCE)
 		if advance:
-			return {"ability": advance, "target": monster}
+			return AIDecision.new(advance, monster)
 
 	# На передних позициях (0-1): атакуем
 	# Приоритет: если у бога дебафф брони >= 30 — добивающий удар
@@ -21,14 +22,14 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if debuffed_target:
 		var final_blow = find_ability(monster, FINAL_BLOW)
 		if final_blow and Combatant.can_be_targeted_at(debuffed_target, final_blow):
-			return {"ability": final_blow, "target": debuffed_target}
+			return AIDecision.new(final_blow, debuffed_target)
 
 	# По умолчанию: рассекающий удар
 	var cut = find_ability(monster, SHREDDING_CUT)
 	if cut:
 		var cut_target = random_target(heroes, cut)
 		if cut_target:
-			return {"ability": cut, "target": cut_target}
+			return AIDecision.new(cut, cut_target)
 
 	# Запасной вариант: любая доступная способность
 	return _fallback_ability(monster, heroes)
@@ -48,18 +49,13 @@ static func _find_high_armor_debuff_target(heroes: Array) -> Combatant:
 	return null
 
 
-static func _fallback_ability(monster: Combatant, heroes: Array) -> Dictionary:
+static func _fallback_ability(monster: Combatant, heroes: Array) -> AIDecision:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		var target = random_target(heroes, ab)
 		if target:
-			return {"ability": ab, "target": target}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+			return AIDecision.new(ab, target)
+	return AIDecision.none()

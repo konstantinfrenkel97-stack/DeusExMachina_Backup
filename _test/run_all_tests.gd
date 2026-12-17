@@ -181,9 +181,9 @@ func _judge(log_path: String, timed_out: bool, pid: int) -> Array:
 			fail_lines.append(l)
 		if l.begins_with("SCRIPT ERROR"):
 			script_errors += 1
-			# Скрипт теста или игры не собрался — тест не проверял ничего, это провал.
-			if l.contains("Parse Error") or l.contains("Compile Error"):
-				fail_lines.append(l)
+			# Ошибка скрипта во время теста — провал: проверка после неё не выполнилась
+			# (так enemy_ai_paths_test с e8e4506 молча не проверял правила WeightedAI).
+			fail_lines.append(l)
 		if l.contains("ALL_TESTS_PASSED"):
 			marker = "FAILS=0"
 		if l.contains("HAS_FAILURES"):

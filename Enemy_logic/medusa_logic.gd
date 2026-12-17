@@ -3,7 +3,8 @@ class_name MedusaLogic
 
 ## Медуза: с вероятностью 70% — «Проклятый взгляд», иначе — «Змеиный укус».
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var gaze_ab := find_by_marker(monster, "medusa_cursed_gaze")
 	var bite_ab := find_by_marker(monster, "medusa_snake_bite")
 
@@ -23,10 +24,5 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	for h in heroes:
 		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, chosen):
-			return {"ability": chosen, "target": h}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+			return AIDecision.new(chosen, h)
+	return AIDecision.none()

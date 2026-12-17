@@ -6,14 +6,15 @@ class_name NanahueLogic
 
 const DEVOUR_ID := &"nanahue.devour"  # «Поглотить»
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var devour_ab := find_ability(monster, DEVOUR_ID)
 	if devour_ab != null and usable_from(devour_ab, monster.position_index, true):
 		# Ищем цель с периодическим уроном, по которой можно применить Поглотить.
 		if randf() < 0.70:
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, devour_ab) and _has_periodic(h):
-					return {"ability": devour_ab, "target": h}
+					return AIDecision.new(devour_ab, h)
 	# Иначе — случайная доступная способность.
 	return random_decision(monster, heroes)
 
@@ -23,8 +24,3 @@ static func _has_periodic(unit: Combatant) -> bool:
 		if e.stat == "periodic_damage":
 			return true
 	return false
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

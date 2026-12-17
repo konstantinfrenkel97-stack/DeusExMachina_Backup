@@ -4,7 +4,8 @@ class_name RaLogic
 ## Жрец Ра: если «Испепеление» может опустить цель ниже 50% HP — бить её.
 ## Иначе — «Слава солнцу».
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var incin = find_by_marker(monster, "ra_incineration")
 	var sun = find_by_marker(monster, "ra_sun_glory")
 	if incin and usable_from(incin, monster.position_index, false):
@@ -20,12 +21,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 						est = CombatCalculator.apply_armor(est_raw, h.armor)
 					# Применяем, только если урон опустит HP цели ниже 50%.
 					if float(h.current_hp - est) < threshold:
-						return {"ability": incin, "target": h}
+						return AIDecision.new(incin, h)
 	if sun and usable_from(sun, monster.position_index, false):
-		return {"ability": sun, "target": monster}
+		return AIDecision.new(sun, monster)
 	return random_decision_strict(monster, heroes)
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

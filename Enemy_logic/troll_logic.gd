@@ -4,7 +4,8 @@ class_name TrollLogic
 ## Тролль: если HP < 50% и нет активной регенерации — применяет "Тролли не умирают".
 ## Иначе применяет другой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var heal_ability: AbilityResource = null
 	for ab in usable:
@@ -12,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			heal_ability = ab
 
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	# Проверяем активна ли регенерация от "Тролли не умирают"
 	var regen_active := false
@@ -24,7 +25,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Если HP < 50% и нет регенерации — лечимся
 	var hp_pct = float(monster.current_hp) / float(monster.max_hp) if monster.max_hp > 0 else 1.0
 	if hp_pct < 0.5 and not regen_active and heal_ability:
-		return {"ability": heal_ability, "target": monster}
+		return AIDecision.new(heal_ability, monster)
 
 	# Иначе — случайный другой навык
 	var other: Array = []
@@ -34,19 +35,14 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if other.is_empty() and heal_ability:
 		other = [heal_ability]
 	if other.is_empty():
-		return {}
+		return AIDecision.none()
 
 	var ability: AbilityResource = other[randi() % other.size()]
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 
 	var target = random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+	return AIDecision.none()

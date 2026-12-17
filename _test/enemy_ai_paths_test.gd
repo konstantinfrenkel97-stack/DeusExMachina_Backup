@@ -119,7 +119,7 @@ func _check_weighted_ai_rules() -> void:
 		if not GameRegistry.has(rule.special_ability_id):
 			_f("%s: ai.special_ability_id %s — нет такого id" % [id, rule.special_ability_id]); continue
 		var owned := false
-		for a in ch.abilities:
+		for a in ch.active_abilities + [ch.ultimate_ability]:
 			if a != null and a.id == rule.special_ability_id: owned = true
 		if not owned: _f("%s: ai (WeightedAI) ссылается на %s, которой у врага нет" % [id, rule.special_ability_id])
 	print("врагов с WeightedAI: %d" % n)

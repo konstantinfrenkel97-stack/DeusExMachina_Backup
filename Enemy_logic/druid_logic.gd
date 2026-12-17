@@ -10,7 +10,9 @@ const STIMULATE_GROWTH_ID := &"druid.stimulate_growth"  # «Стимулиров
 const HIDE_IN_GRASS_ID := &"druid.hide_in_grass"  # «Укрыть среди трав»
 const NATURES_WRATH_ID := &"druid.natures_wrath"  # «Гнев природы»
 
-static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
 	var usable: Array = usable_abilities(monster)
 	var growth: AbilityResource = null
 	var hide: AbilityResource = null
@@ -21,7 +23,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			HIDE_IN_GRASS_ID: hide = ab
 			NATURES_WRATH_ID: wrath = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	# Проверяем, есть ли уже +урон от Стимулировать рост на союзниках
 	var growth_active := false
@@ -41,7 +43,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			if ally and ally.current_hp > 0 and ally != monster:
 				candidates.append(ally)
 		if not candidates.is_empty():
-			return {"ability": growth, "target": candidates.pick_random()}
+			return AIDecision.new(growth, candidates.pick_random())
 
 	# 2) Укрыть среди трав, если никто под ним
 	if hide:
@@ -55,18 +57,13 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			if hide_active:
 				break
 		if not hide_active and randf() < 0.7:
-			return {"ability": hide, "target": monster}
+			return AIDecision.new(hide, monster)
 
 	# 3) Гнев природы (или любой доступный)
 	var ability: AbilityResource = wrath if wrath else usable.pick_random()
 	if ability.target_type == "Self" or ability.target_type == "All_Allies":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	var target = first_valid_hero(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))
+		return AIDecision.new(ability, target)
+	return AIDecision.none()

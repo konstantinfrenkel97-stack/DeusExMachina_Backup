@@ -4,7 +4,8 @@ class_name OborotenLogic
 ## Оборотень: если не активен бафф от "Звериные повадки" — применяет его (70%).
 ## Иначе применяет другой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var buff_ability: AbilityResource = null
 	for ab in usable:
@@ -12,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			buff_ability = ab
 
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	# Проверяем, активен ли бафф от "Звериные повадки"
 	var buff_active := false
@@ -24,7 +25,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 
 	# Если бафф не активен — 70% шанс применить его
 	if not buff_active and buff_ability and randi() % 100 < 70:
-		return {"ability": buff_ability, "target": monster}
+		return AIDecision.new(buff_ability, monster)
 
 	# Иначе — случайный другой навык
 	var other: Array = []
@@ -34,19 +35,14 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if other.is_empty() and buff_ability:
 		other = [buff_ability]
 	if other.is_empty():
-		return {}
+		return AIDecision.none()
 
 	var ability: AbilityResource = other[randi() % other.size()]
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 
 	var target = random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+	return AIDecision.none()

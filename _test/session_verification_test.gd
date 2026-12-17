@@ -282,9 +282,12 @@ func _test_ai_logic() -> void:
 	hero_cursed.active_effects.append(BattleEffect.make("damage", -2, -1, "mummy_ancient_curse_mark"))
 	var curse_picks := 0
 	var trials := 60
+	var mummy_ai := MummyLogic.new()
+	var mummy_ctx := EnemyAI.Context.new()
+	mummy_ctx.heroes = [hero_cursed]
 	for i in range(trials):
-		var decision := MummyLogic.get_decision(mummy, [hero_cursed])
-		if not decision.is_empty() and decision.get("ability") == curse_ab:
+		var decision := mummy_ai.decide(mummy, mummy_ctx)
+		if not decision.is_empty() and decision.ability == curse_ab:
 			curse_picks += 1
 	_check("MummyLogic: герой уже проклят -> приоритетный ход не форсирует проклятие (выбрано %d/%d раз, не все)" % [curse_picks, trials],
 		curse_picks < trials, "получено %d/%d — похоже, приоритетный ход срабатывает всегда" % [curse_picks, trials])

@@ -6,7 +6,8 @@ const INDESTRUCTIBLE_ID := &"armored_titan.titan_indestructible"  # «несок
 ## Бронированный титан: 70% Несокрушимый если нет баффа на броню.
 ## Иначе случайная способность.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var indestructible = _find_indestructible(monster)
 	var has_armor_buff = _has_armor_buff(monster)
 
@@ -14,7 +15,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if not has_armor_buff and indestructible != null:
 		if usable_from(indestructible, monster.position_index, false):
 			if randf() < 0.70:
-				return {"ability": indestructible, "target": monster}
+				return AIDecision.new(indestructible, monster)
 
 	# Иначе случайная доступная способность
 	var usable = usable_abilities(monster)
@@ -22,9 +23,9 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ability in usable:
 		var target = random_target(heroes, ability)
 		if target:
-			return {"ability": ability, "target": target}
+			return AIDecision.new(ability, target)
 
-	return {}
+	return AIDecision.none()
 
 static func _find_indestructible(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
@@ -38,8 +39,3 @@ static func _has_armor_buff(unit: Combatant) -> bool:
 		if stat == "armor" and eff.value > 0:
 			return true
 	return false
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

@@ -25,13 +25,13 @@ enum Policy {
 func decide(me: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	match policy:
 		Policy.FIRST_VALID:
-			return AIDecision.from_dict(random_decision(me, ctx.heroes))
+			return random_decision(me, ctx.heroes)
 		Policy.RANDOM_TARGET:
-			return AIDecision.from_dict(random_ability_random_target(me, ctx.heroes))
+			return random_ability_random_target(me, ctx.heroes)
 		Policy.RANDOM_PICK:
-			return AIDecision.from_dict(random_pick_decision(me, ctx.heroes))
+			return random_pick_decision(me, ctx.heroes)
 		Policy.ARENA:
-			return AIDecision.from_dict(ArenaRandomLogic.get_decision(me, ctx.heroes))
+			return arena_decision(me, ctx.heroes)
 		Policy.ARENA_WITH_ALLIES:
-			return AIDecision.from_dict(ArenaRandomLogic.get_decision(me, ctx.heroes, ctx.allies))
-	return AIDecision.new()
+			return arena_decision(me, ctx.heroes, ctx.allies)
+	return AIDecision.none()

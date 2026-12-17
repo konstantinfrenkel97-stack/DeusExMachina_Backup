@@ -10,7 +10,8 @@ const PUNISHMENT_TARGET_MAJESTY := 20
 ## У цели с величием не больше этого порога «Наказание» наносит +80% урона (см. battle_abilities.gd).
 const PUNISHMENT_BONUS_MAJESTY := 10
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var pun_ab = null
 	var guil_ab = null
@@ -21,7 +22,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			"devil_guillotine": guil_ab = ab
 			"": if ab.is_stance: hope_ab = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	# Есть ли противник, у которого меньше 20 величия?
 	var pun_target = null
 	for h in heroes:
@@ -32,24 +33,24 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if pun_target == null or _better_punishment_target(h, pun_target):
 			pun_target = h
 	if pun_ab != null and pun_target != null:
-		return {"ability": pun_ab, "target": pun_target}
+		return AIDecision.new(pun_ab, pun_target)
 	# Иначе 70% гильотина / 30% «Оставь надежду»
 	var roll := randf()
 	if roll < 0.70 and guil_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, guil_ab):
-				return {"ability": guil_ab, "target": h}
+				return AIDecision.new(guil_ab, h)
 	if hope_ab != null:
-		return {"ability": hope_ab, "target": monster}
+		return AIDecision.new(hope_ab, monster)
 	# Fallback
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
+				return AIDecision.new(ab, h)
+	return AIDecision.none()
 
 
 ## Сначала цель, по которой будет бонус урона (величие ≤ 10), затем самая раненая.
@@ -59,7 +60,3 @@ static func _better_punishment_target(a: Combatant, b: Combatant) -> bool:
 	if a_bonus != b_bonus:
 		return a_bonus
 	return a.current_hp < b.current_hp
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

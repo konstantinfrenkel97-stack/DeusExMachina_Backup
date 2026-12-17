@@ -3,16 +3,17 @@ class_name KikimoraLogic
 
 ## Кикимора: использует случайный доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	var ability: AbilityResource = usable[randi() % usable.size()]
 
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 
 	if ability.target_type == "All_Enemies":
 		var alive: Array = []
@@ -20,16 +21,11 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			if h and h.current_hp > 0:
 				alive.append(h)
 		if not alive.is_empty():
-			return {"ability": ability, "target": alive[0]}
-		return {}
+			return AIDecision.new(ability, alive[0])
+		return AIDecision.none()
 
 	var target = random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+	return AIDecision.none()

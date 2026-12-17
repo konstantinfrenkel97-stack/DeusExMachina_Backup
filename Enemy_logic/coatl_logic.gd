@@ -5,7 +5,8 @@ class_name CoatlLogic
 
 const WINGS_ID := &"coatl.wings"  # «Крылья урагана»
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var acid_ab = null
 	var wings_ab = null
 	var winds_ab = null
@@ -22,25 +23,21 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if usable_from.call(acid_ab):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, acid_ab):
-				return {"ability": acid_ab, "target": h}
+				return AIDecision.new(acid_ab, h)
 	var roll := randf()
 	if roll < 0.70 and usable_from.call(winds_ab):
-		return {"ability": winds_ab, "target": monster}
+		return AIDecision.new(winds_ab, monster)
 	if usable_from.call(wings_ab):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, wings_ab):
-				return {"ability": wings_ab, "target": h}
+				return AIDecision.new(wings_ab, h)
 	# Fallback
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

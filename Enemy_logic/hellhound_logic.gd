@@ -4,7 +4,8 @@ class_name HellhoundLogic
 ## ИИ Адской гончей: с шансом 70% применяет «Не бояться смерти», если эффект ещё не наложен.
 ## Иначе — другой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var has_no_fear := false
 	for eff in monster.active_effects:
 		if eff.effect_id == "hellhound_no_fear":
@@ -16,9 +17,9 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if ab.ability_marker == "hellhound_no_fear":
 			no_fear_ab = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	if no_fear_ab != null and not has_no_fear and randf() < 0.70:
-		return {"ability": no_fear_ab, "target": monster}
+		return AIDecision.new(no_fear_ab, monster)
 	# Иначе — любой другой навык
 	var others = usable.duplicate()
 	if no_fear_ab != null:
@@ -28,17 +29,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		for ab in others:
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-					return {"ability": ab, "target": h}
+					return AIDecision.new(ab, h)
 	# Fallback на любой
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

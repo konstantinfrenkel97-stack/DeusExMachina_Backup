@@ -5,7 +5,8 @@ class_name RakshasaLogic
 
 const SWEEP_ID := &"rakshasa.sweep"  # «Подсечка»
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var vicious_ab = null
 	var sweep_ab = null
 	var dish_ab = null
@@ -25,24 +26,20 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if roll < 0.70 and usable_from.call(vicious_ab):
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, vicious_ab):
-					return {"ability": vicious_ab, "target": h}
+					return AIDecision.new(vicious_ab, h)
 		if usable_from.call(sweep_ab):
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, sweep_ab):
-					return {"ability": sweep_ab, "target": h}
+					return AIDecision.new(sweep_ab, h)
 	if dish_ab != null and usable_from.call(dish_ab):
-		return {"ability": dish_ab, "target": monster}
+		return AIDecision.new(dish_ab, monster)
 	# Fallback
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

@@ -4,7 +4,8 @@ class_name KappaWarriorLogic
 ## Каппа воин: в первый ход применяет «Яд древнего народа» на случайного врага без этого эффекта,
 ## затем — случайный доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var poison_ab: AbilityResource = null
 	for ab in monster.active_abilities:
 		if ab != null and ab.ability_marker == "kappa_ancient_poison":
@@ -22,7 +23,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 				targets.append(h)
 		if targets.size() > 0:
 			monster.mech.kappa_poison_used = true
-			return {"ability": poison_ab, "target": targets.pick_random()}
+			return AIDecision.new(poison_ab, targets.pick_random())
 
 	# Иначе — случайный доступный навык (яд сюда уже не попадёт после первого применения).
 	return random_decision(monster, heroes, poison_ab if monster.mech.kappa_poison_used else null)
@@ -35,8 +36,3 @@ static func _has_effect_from(unit: Combatant, stat: String, source_id: StringNam
 			if sa == source_id:
 				return true
 	return false
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

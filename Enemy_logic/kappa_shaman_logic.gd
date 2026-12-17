@@ -4,7 +4,9 @@ class_name KappaShamanLogic
 ## Каппа шаман: поддерживает хотя бы один эффект — Прилив (бафф союзников) или Отлив (дебафф врагов).
 ## Если оба отсутствуют — случайный из них. Иначе — Злые волны (приоритет на врага в стойке).
 
-static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
 	var flow_ab := find_by_marker(monster, "kappa_flow")
 	var ebb_ab := find_by_marker(monster, "kappa_ebb")
 	var waves_ab := find_by_marker(monster, "kappa_angry_waves")
@@ -22,28 +24,28 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		if choices.size() > 0:
 			var chosen = choices.pick_random()
 			if chosen == flow_ab:
-				return {"ability": flow_ab, "target": monster}
+				return AIDecision.new(flow_ab, monster)
 			else:
-				return {"ability": ebb_ab, "target": first_valid_hero(heroes, ebb_ab)}
+				return AIDecision.new(ebb_ab, first_valid_hero(heroes, ebb_ab))
 
 	# Если нет Прилива — применить Прилив.
 	if not has_flow and flow_ab != null and usable_from(flow_ab, monster.position_index, true):
-		return {"ability": flow_ab, "target": monster}
+		return AIDecision.new(flow_ab, monster)
 
 	# Если нет Отлива — применить Отлив.
 	if not has_ebb and ebb_ab != null and usable_from(ebb_ab, monster.position_index, true):
 		var t = first_valid_hero(heroes, ebb_ab)
 		if t:
-			return {"ability": ebb_ab, "target": t}
+			return AIDecision.new(ebb_ab, t)
 
 	# Иначе — Злые волны (приоритет: враг в стойке).
 	if waves_ab != null and usable_from(waves_ab, monster.position_index, true):
 		var stance_target = _first_stanced_hero(heroes, waves_ab)
 		if stance_target:
-			return {"ability": waves_ab, "target": stance_target}
+			return AIDecision.new(waves_ab, stance_target)
 		var any_target = first_valid_hero(heroes, waves_ab)
 		if any_target:
-			return {"ability": waves_ab, "target": any_target}
+			return AIDecision.new(waves_ab, any_target)
 
 	# Fallback: любой доступный навык.
 	return random_decision(monster, heroes)
@@ -74,8 +76,3 @@ static func _first_stanced_hero(heroes: Array, ab: AbilityResource) -> Combatant
 		if h and h.current_hp > 0 and h.active_stance != null and Combatant.can_be_targeted_at(h, ab):
 			return h
 	return null
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))

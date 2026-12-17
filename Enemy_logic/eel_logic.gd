@@ -9,7 +9,9 @@ class_name EelLogic
 const ENTANGLE_ID := &"eel.entangle"  # «Оплетание»
 const DOUBLE_BITE_ID := &"eel.double_bite"  # «Двойной укус»
 
-static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var is_raging: bool = ctx.is_raging
 	var entangle_ab := find_ability(monster, ENTANGLE_ID)
 	var bite_ab := find_ability(monster, DOUBLE_BITE_ID)
 
@@ -18,16 +20,16 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 			# Приоритет — цель в стойке.
 			for h in heroes:
 				if h and h.current_hp > 0 and h.active_stance != null and Combatant.can_be_targeted_at(h, entangle_ab):
-					return {"ability": entangle_ab, "target": h}
+					return AIDecision.new(entangle_ab, h)
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, entangle_ab):
-					return {"ability": entangle_ab, "target": h}
+					return AIDecision.new(entangle_ab, h)
 
 	if is_raging and bite_ab != null and usable_from(bite_ab, monster.position_index, true):
 		if randf() < 0.70:
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, bite_ab):
-					return {"ability": bite_ab, "target": h}
+					return AIDecision.new(bite_ab, h)
 
 	# Fallback: любой доступный навык.
 	var usable: Array = []
@@ -39,13 +41,8 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_depths(monster, ctx.heroes, ctx.is_raging))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

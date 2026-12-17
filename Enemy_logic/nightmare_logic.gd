@@ -4,14 +4,15 @@ class_name NightmareLogic
 ## ИИ Кошмара: если нет щита от смерти, с шансом 70% — «Незабываемый».
 ## Иначе случайный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var unforg_ab = null
 	for ab in usable:
 		if ab.ability_marker == "nightmare_unforgettable" or ab.stance_effect_type == "nightmare_unforgettable":
 			unforg_ab = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	# Есть ли уже активный щит от смерти?
 	var has_shield = (monster.special_effect_type == "immortal_death_shield")
 	for eff in monster.active_effects:
@@ -19,18 +20,14 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			has_shield = true
 			break
 	if unforg_ab != null and not has_shield and randf() < 0.70:
-		return {"ability": unforg_ab, "target": monster}
+		return AIDecision.new(unforg_ab, monster)
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		if ab.target_type == "All_Enemies":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

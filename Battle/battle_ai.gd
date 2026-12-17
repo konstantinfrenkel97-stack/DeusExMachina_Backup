@@ -20,7 +20,7 @@ func get_ai_decision(monster: Combatant) -> AIDecision:
 	var ctx := make_ai_context()
 	if monster.ai != null:
 		return monster.ai.decide(monster, ctx)
-	return AIDecision.from_dict(EnemyAI.fallback_decision(monster, ctx))
+	return EnemyAI.fallback_decision(monster, ctx)
 
 ## Данные боя для скриптов ИИ.
 func make_ai_context() -> EnemyAI.Context:

@@ -5,33 +5,30 @@ class_name IndigoLogic
 
 const HUNT := &"indigo.hunt"  # «охота»
 
-static func get_decision(monster: Combatant, heroes: Array, is_fog: bool) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var is_fog: bool = ctx.is_fog_round
 	# В туманный раунд: всегда Охота
 	if is_fog:
 		var hunt = find_ability(monster, HUNT)
 		if hunt:
 			var target = random_target(heroes, hunt)
 			if target:
-				return {"ability": hunt, "target": target}
+				return AIDecision.new(hunt, target)
 	
 	# Без тумана: случайная доступная способность
 	var usable: Array = usable_abilities(monster)
 	
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	
 	var ability: AbilityResource = usable[randi() % usable.size()]
 	
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	
 	var target = random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 	
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes, ctx.is_fog_round))
+	return AIDecision.none()

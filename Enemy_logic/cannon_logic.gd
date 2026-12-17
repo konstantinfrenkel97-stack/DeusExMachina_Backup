@@ -8,7 +8,8 @@ const CHARGE_ID := &"cannon.charge"  # «Заряжай»
 const AIM_ID := &"cannon.aim"  # «Цельсь»
 const FIRE_ID := &"cannon.fire"  # «Пли»
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var step = monster.mech.cannon_step
 	
 	var charge = find_ability(monster, CHARGE_ID)
@@ -20,19 +21,19 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			# Заряжай
 			if charge:
 				monster.mech.cannon_step = 1
-				return {"ability": charge, "target": monster}
+				return AIDecision.new(charge, monster)
 		1:
 			# Цельсь
 			if aim:
 				monster.mech.cannon_step = 2
-				return {"ability": aim, "target": monster}
+				return AIDecision.new(aim, monster)
 		2:
 			# Пли
 			if fire:
 				monster.mech.cannon_step = 0
 				var target = _get_target_for_ability(monster, heroes, fire)
 				if target:
-					return {"ability": fire, "target": target}
+					return AIDecision.new(fire, target)
 				# Нет цели — всё равно сбрасываем цикл
 				monster.mech.cannon_step = 0
 	
@@ -41,12 +42,12 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if not usable.is_empty():
 		var ab = usable[0]
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		var t = _get_target_for_ability(monster, heroes, ab)
 		if t:
-			return {"ability": ab, "target": t}
+			return AIDecision.new(ab, t)
 	
-	return {}
+	return AIDecision.none()
 
 
 static func _get_usable_abilities(monster: Combatant) -> Array:
@@ -58,7 +59,3 @@ static func _get_target_for_ability(monster: Combatant, heroes: Array, ab: Abili
 		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 			return h
 	return null
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

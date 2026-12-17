@@ -3,7 +3,8 @@ class_name AsuraLogic
 
 ## ИИ Асура: если не активна «Чёрная полоса» (марка) — применяет её. Иначе другой навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var streak_ab = null
 	var chaos_ab = null
 	var curse_ab = null
@@ -18,27 +19,23 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var streak_active := monster.mech.asura_streak_active
 	var usable: Array = usable_abilities(monster)
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	if not streak_active and streak_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, streak_ab):
-				return {"ability": streak_ab, "target": h}
+				return AIDecision.new(streak_ab, h)
 	# Иначе другой навык (предпочтение curse → chaos)
 	if curse_ab != null and usable.has(curse_ab):
-		return {"ability": curse_ab, "target": monster}
+		return AIDecision.new(curse_ab, monster)
 	if chaos_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, chaos_ab):
-				return {"ability": chaos_ab, "target": h}
+				return AIDecision.new(chaos_ab, h)
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

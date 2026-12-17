@@ -6,14 +6,16 @@ class_name ThornFairyLogic
 
 const THORN_BUSH_ID := &"thorn_fairy.thorn_bush"  # «Колючий куст»
 
-static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
 	var usable: Array = usable_abilities(monster)
 	var bush: AbilityResource = null
 	for ab in usable:
 		if ab.id == THORN_BUSH_ID:
 			bush = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	# Проверяем, есть ли уже активная марка «Колючий куст» на союзниках
 	var bush_active := false
 	for ally in allies:
@@ -31,19 +33,14 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 			if ally and ally.current_hp > 0:
 				ally_targets.append(ally)
 		if not ally_targets.is_empty():
-			return {"ability": bush, "target": ally_targets.pick_random()}
+			return AIDecision.new(bush, ally_targets.pick_random())
 	# Иначе другой навык
 	var others = usable.duplicate()
 	others.erase(bush)
 	var ability: AbilityResource = (others.pick_random() if not others.is_empty() else usable.pick_random())
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	var target = first_valid_hero(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))
+		return AIDecision.new(ability, target)
+	return AIDecision.none()

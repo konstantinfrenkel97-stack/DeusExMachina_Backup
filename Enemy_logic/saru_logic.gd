@@ -6,7 +6,9 @@ class_name SaruLogic
 const PLAY_ID := &"saru.play"  # «Играться»
 const LEAP_ID := &"saru.leap"  # «Напрыгнуть»
 
-static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
 	var play_ab = null
 	var tricks_ab = null
 	var leap_ab = null
@@ -28,26 +30,22 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 	if ally_count >= 2 and play_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, play_ab):
-				return {"ability": play_ab, "target": h}
+				return AIDecision.new(play_ab, h)
 	if ally_count < 2 and tricks_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, tricks_ab):
-				return {"ability": tricks_ab, "target": h}
+				return AIDecision.new(tricks_ab, h)
 	if leap_ab != null:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, leap_ab):
-				return {"ability": leap_ab, "target": h}
+				return AIDecision.new(leap_ab, h)
 	# Fallback на любой
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

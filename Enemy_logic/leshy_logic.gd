@@ -7,7 +7,8 @@ class_name LeshyLogic
 ## Иначе — 70% "Ни шагу".
 ## Иначе атакует цель с максимумом дебаффов.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var ni_shagu: AbilityResource = null
 	var ty_lesu: AbilityResource = null
@@ -21,11 +22,11 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			ni_shagu = ab
 
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	# 30% шанс применить "Ужас"
 	if uzhas and randi() % 100 < 30:
-		return {"ability": uzhas, "target": monster}
+		return AIDecision.new(uzhas, monster)
 
 	# Подсчитываем дебаффы на каждом живом герое
 	var best_target: Combatant = null
@@ -46,13 +47,13 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if not has_2stack_location and ty_lesu and randi() % 100 < 70:
 		var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ty_lesu) else random_target(heroes, ty_lesu)
 		if target:
-			return {"ability": ty_lesu, "target": target}
+			return AIDecision.new(ty_lesu, target)
 
 	# Иначе — 70% "Ни шагу"
 	if has_2stack_location and ni_shagu and randi() % 100 < 70:
 		var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ni_shagu) else random_target(heroes, ni_shagu)
 		if target:
-			return {"ability": ni_shagu, "target": target}
+			return AIDecision.new(ni_shagu, target)
 
 	# По умолчанию — атака по цели с максимумом дебаффов
 	# Выбираем атакующий навык (Ни шагу есть_DAMAGE, либо другой не-self)
@@ -66,9 +67,9 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	var ability: AbilityResource = attack_abilities[randi() % attack_abilities.size()]
 	var target = best_target if best_target and Combatant.can_be_targeted_at(best_target, ability) else random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 
-	return {}
+	return AIDecision.none()
 
 ## Подсчёт количества дебаффов на combatant (по active_effects)
 static func _count_debuffs(c: Combatant) -> int:
@@ -85,8 +86,3 @@ static func _count_location_debuffs(c: Combatant) -> int:
 		if e.effect_id == "swamp_debuff":
 			return e.stacks
 	return 0
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

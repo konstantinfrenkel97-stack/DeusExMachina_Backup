@@ -6,7 +6,8 @@ const BEADS_ID := &"oni_sorcerer.oni_flaming_beads"  # «Пылающие бус
 ## Красный Они: если ни на ком нет дебаффа пылающих бусин — 70% использовать их.
 ## Иначе применяет другой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var beads_ability = _find_beads_ability(monster)
 	var has_beads_debuff = _any_hero_has_beads_debuff(heroes)
 
@@ -15,7 +16,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if randf() < 0.70:
 			var target = random_target(heroes, beads_ability)
 			if target:
-				return {"ability": beads_ability, "target": target}
+				return AIDecision.new(beads_ability, target)
 
 	# Иначе случайная доступная способность — не бусины, если дебафф уже есть
 	# (если условие для бусин выше просто не выпало на броске, они остаются в пуле)
@@ -26,15 +27,15 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ability in usable:
 		var target = random_target(heroes, ability)
 		if target:
-			return {"ability": ability, "target": target}
+			return AIDecision.new(ability, target)
 
 	# Фолбэк — бусины как последний вариант, только если дебаффа ещё ни на ком нет
 	if not has_beads_debuff and beads_ability != null:
 		var target = random_target(heroes, beads_ability)
 		if target:
-			return {"ability": beads_ability, "target": target}
+			return AIDecision.new(beads_ability, target)
 
-	return {}
+	return AIDecision.none()
 
 static func _find_beads_ability(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
@@ -54,8 +55,3 @@ static func _any_hero_has_beads_debuff(heroes: Array) -> bool:
 			if eid != "" and eid == "oni_flaming_beads":
 				return true
 	return false
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

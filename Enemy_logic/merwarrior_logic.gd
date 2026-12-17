@@ -7,14 +7,16 @@ class_name MerwarriorLogic
 const CATCH_IN_NET_ID := &"merman_warrior.catch_in_net"  # «Поймать в сеть»
 const PIERCE_WITH_TRIDENT_ID := &"merman_warrior.pierce_with_trident"  # «Пронзить трезубцем»
 
-static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bool) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var is_raging: bool = ctx.is_raging
 	var net_ab := find_ability(monster, CATCH_IN_NET_ID)
 	var trident_ab := find_ability(monster, PIERCE_WITH_TRIDENT_ID)
 	var chosen := trident_ab if not is_raging else net_ab
 	if chosen != null and usable_from(chosen, monster.position_index, true):
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, chosen):
-				return {"ability": chosen, "target": h}
+				return AIDecision.new(chosen, h)
 	# Fallback: любой доступный навык.
 	var usable: Array = []
 	for ab in monster.active_abilities:
@@ -25,13 +27,8 @@ static func get_decision_depths(monster: Combatant, heroes: Array, is_raging: bo
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_depths(monster, ctx.heroes, ctx.is_raging))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

@@ -43,21 +43,21 @@ enum Fallback {
 
 
 func decide(me: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(_decide(me, ctx))
+	return _decide(me, ctx)
 
-func _decide(monster: Combatant, ctx: EnemyAI.Context) -> Dictionary:
+func _decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	var heroes: Array = ctx.heroes
 	var special: AbilityResource = null
 	if roll_before_lookup:
 		if _condition_ok(monster) and randf() < chance:
 			special = EnemyAI.find_ability(monster, special_ability_id)
 			if special != null and _usable(monster, special):
-				return {"ability": special, "target": monster}
+				return AIDecision.new(special, monster)
 	else:
 		special = EnemyAI.find_ability(monster, special_ability_id)
 		if special != null and _usable(monster, special) and _condition_ok(monster):
 			if randf() < chance:
-				return {"ability": special, "target": monster}
+				return AIDecision.new(special, monster)
 	match fallback:
 		Fallback.RANDOM_STRICT:
 			return EnemyAI.random_decision_strict(monster, heroes)

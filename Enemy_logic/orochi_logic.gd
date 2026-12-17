@@ -8,7 +8,8 @@ class_name OrochiLogic
 const MAX_SHIELDS := 8
 
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var pool: Array = []
 	for ab in monster.active_abilities:
 		if ab != null:
@@ -19,11 +20,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		pool.append(ultimate)
 	pool.shuffle()
 	for ab in pool:
-		var decision: Dictionary = NemesisRandomLogic.decision_for(monster, heroes, ab)
+		var decision: AIDecision = NemesisRandomLogic.decision_for(monster, heroes, ab)
 		if not decision.is_empty():
 			return decision
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+	return AIDecision.none()

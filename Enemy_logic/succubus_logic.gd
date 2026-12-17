@@ -4,14 +4,15 @@ class_name SuccubusLogic
 ## ИИ Суккуба: если нет противника с меткой провокации, с шансом 70% — «Я выбираю тебя».
 ## Иначе — другой навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var choose_ab = null
 	for ab in usable:
 		if ab.ability_marker == "succubus_choose_you":
 			choose_ab = ab
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	# Есть ли уже противник с меткой провокации?
 	var has_prov := false
 	for h in heroes:
@@ -26,7 +27,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if choose_ab != null and not has_prov and randf() < 0.70:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, choose_ab):
-				return {"ability": choose_ab, "target": h}
+				return AIDecision.new(choose_ab, h)
 	# Иначе другой навык
 	var others = usable.duplicate()
 	if choose_ab != null:
@@ -35,9 +36,5 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	for ab in others:
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

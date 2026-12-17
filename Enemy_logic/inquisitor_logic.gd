@@ -6,7 +6,9 @@ class_name InquisitorLogic
 ## • иначе случайный навык; если случайно выпала «Исповедь» — выбрать союзника
 ##   с наибольшим числом дебаффов (если такого нет, «Исповедь» пропускается).
 
-static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
+	var allies: Array = ctx.allies
 	var auto_ab := find_by_marker(monster, "inquisitor_auto_da_fe")
 	var confession_ab := find_by_marker(monster, "inquisitor_confession")
 
@@ -20,7 +22,7 @@ static func get_decision_with_allies(monster: Combatant, heroes: Array, allies: 
 		if not has_auto:
 			for h in heroes:
 				if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, auto_ab):
-					return {"ability": auto_ab, "target": h}
+					return AIDecision.new(auto_ab, h)
 
 	return _random_decision(monster, heroes, allies, confession_ab)
 
@@ -54,7 +56,7 @@ static func _count_debuffs(unit: Combatant) -> int:
 	return cnt
 
 
-static func _random_decision(monster: Combatant, heroes: Array, allies: Array, confession_ab: AbilityResource) -> Dictionary:
+static func _random_decision(monster: Combatant, heroes: Array, allies: Array, confession_ab: AbilityResource) -> AIDecision:
 	var usable: Array = []
 	for ab in monster.active_abilities:
 		if ab == null:
@@ -62,7 +64,7 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
 		if ab == confession_ab:
@@ -70,21 +72,16 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 			# Нет подходящей цели — пропускаем и пробуем следующий навык.
 			var best_ally := _find_best_debuffed_ally(monster, allies, confession_ab)
 			if best_ally != null:
-				return {"ability": confession_ab, "target": best_ally}
+				return AIDecision.new(confession_ab, best_ally)
 			continue
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		if ab.target_type == "Ally":
 			for a in allies:
 				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
-					return {"ability": ab, "target": a}
+					return AIDecision.new(ab, a)
 			continue
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision_with_allies(monster, ctx.heroes, ctx.allies))
+				return AIDecision.new(ab, h)
+	return AIDecision.none()

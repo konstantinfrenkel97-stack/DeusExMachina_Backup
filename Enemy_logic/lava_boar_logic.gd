@@ -4,13 +4,14 @@ class_name LavaBoarLogic
 ## Лавовый кабан: с вероятностью 30% и при неполном HP — «Горячее сердце».
 ## Иначе — любой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var heart_ab := find_by_marker(monster, "lava_boar_warm_heart")
 
 	# Горячее сердце только при неполном HP и с шансом 30%.
 	if heart_ab != null and usable_from(heart_ab, monster.position_index, true):
 		if monster.current_hp < monster.max_hp and randf() < 0.30:
-			return {"ability": heart_ab, "target": monster}
+			return AIDecision.new(heart_ab, monster)
 
 	# Иначе — любой доступный навык, кроме стойки.
 	var usable: Array = []
@@ -25,21 +26,16 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if usable.is_empty():
 		# Если не осталось ничего, кроме стойки — применим стойку.
 		if heart_ab != null:
-			return {"ability": heart_ab, "target": monster}
-		return {}
+			return AIDecision.new(heart_ab, monster)
+		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
+			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
-				return {"ability": ab, "target": h}
+				return AIDecision.new(ab, h)
 	for ab in usable:
 		if ab.target_type == "Self":
-			return {"ability": ab, "target": monster}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+			return AIDecision.new(ab, monster)
+	return AIDecision.none()

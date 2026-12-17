@@ -5,7 +5,8 @@ const GAZE_ABILITY_ID := &"cyclopes.cyclops_gaze"  # «взгляд циклоп
 const GAZE_SELF_EFFECT = "self_buff_accuracy"
 const GAZE_TARGET_EFFECT = "target_debuff_accuracy"
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var has_gaze_buff = _has_gaze_self_buff(monster)
 	var gaze_ability = _find_gaze_ability(monster)
 	var other_abilities = _get_other_usable_abilities(monster)
@@ -13,33 +14,33 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	# Бафф точности активен — не используем взгляд, атакуем
 	if has_gaze_buff:
 		var attack = _pick_attack_ability(monster, heroes, other_abilities)
-		if attack.has("ability"):
+		if not attack.is_empty():
 			return attack
-		return {}
+		return AIDecision.none()
 
 	# Нет баффа — 70% взгляд, 30% атака
 	if randf() < 0.70 and gaze_ability != null:
 		var gaze_target = _get_gaze_target(monster, heroes)
 		if gaze_target:
-			return {"ability": gaze_ability, "target": gaze_target}
+			return AIDecision.new(gaze_ability, gaze_target)
 
 	# 30% атака (или взгляд недоступен — тоже атакуем)
 	if not other_abilities.is_empty():
 		var attack = _pick_attack_ability(monster, heroes, other_abilities)
-		if attack.has("ability"):
+		if not attack.is_empty():
 			return attack
 
 	# Совсем ничего не нашли — всё равно попробуем взгляд как последний вариант
 	if gaze_ability != null:
 		var gaze_target = _get_gaze_target(monster, heroes)
 		if gaze_target:
-			return {"ability": gaze_ability, "target": gaze_target}
+			return AIDecision.new(gaze_ability, gaze_target)
 
-	return {}
+	return AIDecision.none()
 
-static func _pick_attack_ability(monster: Combatant, heroes: Array, abilities: Array) -> Dictionary:
+static func _pick_attack_ability(monster: Combatant, heroes: Array, abilities: Array) -> AIDecision:
 	if abilities.is_empty():
-		return {}
+		return AIDecision.none()
 	var shuffled = abilities.duplicate()
 	shuffled.shuffle()
 	for ability in shuffled:
@@ -47,8 +48,8 @@ static func _pick_attack_ability(monster: Combatant, heroes: Array, abilities: A
 		if target == null:
 			target = _get_random_target(heroes, ability)
 		if target:
-			return {"ability": ability, "target": target}
-	return {}
+			return AIDecision.new(ability, target)
+	return AIDecision.none()
 
 static func _find_gaze_ability(monster: Combatant) -> AbilityResource:
 	for ab in monster.active_abilities:
@@ -110,8 +111,3 @@ static func _has_gaze_debuff(unit: Combatant) -> bool:
 		if effect.stat == "accuracy" and effect.value < 0:
 			return true
 	return false
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))

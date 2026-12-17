@@ -4,7 +4,8 @@ class_name VodyanoyLogic
 ## Водяной: если не активна марка "Болотное царство" — применяет её (70%).
 ## Иначе применяет другой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	var mark_ability: AbilityResource = null
 	for ab in usable:
@@ -12,7 +13,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 			mark_ability = ab
 
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 
 	# Проверяем, активна ли уже марка «Болотное царство» на ком-то из героев
 	# (сама марка хранится в BattleMarks и недоступна отсюда напрямую, поэтому
@@ -33,7 +34,7 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if not mark_active and mark_ability and randi() % 100 < 70:
 		var target = random_target(heroes, mark_ability)
 		if target:
-			return {"ability": mark_ability, "target": target}
+			return AIDecision.new(mark_ability, target)
 
 	# Иначе — случайный другой навык
 	var other: Array = []
@@ -43,19 +44,14 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 	if other.is_empty() and mark_ability:
 		other = [mark_ability]
 	if other.is_empty():
-		return {}
+		return AIDecision.none()
 
 	var ability: AbilityResource = other[randi() % other.size()]
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 
 	var target = random_target(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
+		return AIDecision.new(ability, target)
 
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+	return AIDecision.none()

@@ -5,12 +5,13 @@ class_name AquariusLogic
 
 const ENDLESS_FLOW_ID := &"aquarius.endless_flow"  # «Нескончаемый поток»
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var flow_ab := find_ability(monster, ENDLESS_FLOW_ID)
 	if flow_ab != null and usable_from(flow_ab, monster.position_index, true):
 		var t = first_valid_hero(heroes, flow_ab)
 		if t:
-			return {"ability": flow_ab, "target": t}
+			return AIDecision.new(flow_ab, t)
 
 	# Fallback: любой доступный навык.
 	var usable: Array = []
@@ -20,14 +21,9 @@ static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
 		if usable_from(ab, monster.position_index, true):
 			usable.append(ab)
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	var ability: AbilityResource = usable.pick_random()
 	var t2 = first_valid_hero(heroes, ability)
 	if t2:
-		return {"ability": ability, "target": t2}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+		return AIDecision.new(ability, t2)
+	return AIDecision.none()

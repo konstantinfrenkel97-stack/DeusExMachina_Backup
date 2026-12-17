@@ -3,19 +3,15 @@ class_name AlrauneLogic
 
 ## Альрауне: использует любой доступный навык.
 
-static func get_decision(monster: Combatant, heroes: Array) -> Dictionary:
+func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
+	var heroes: Array = ctx.heroes
 	var usable: Array = usable_abilities(monster)
 	if usable.is_empty():
-		return {}
+		return AIDecision.none()
 	var ability: AbilityResource = usable.pick_random()
 	if ability.target_type == "Self":
-		return {"ability": ability, "target": monster}
+		return AIDecision.new(ability, monster)
 	var target = first_valid_hero(heroes, ability)
 	if target:
-		return {"ability": ability, "target": target}
-	return {}
-
-
-## Решение на ход (EnemyAI.decide): данные боя — в ctx.
-func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
-	return AIDecision.from_dict(get_decision(monster, ctx.heroes))
+		return AIDecision.new(ability, target)
+	return AIDecision.none()
