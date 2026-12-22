@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GodCombo" format=3]
+
+[ext_resource type="Script" path="res://Missions/god_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="2_buff"]
+[ext_resource type="Texture2D" path="res://Icons/Combo icons/Truly Deathless.png" id="3_icon"]
+[ext_resource type="Resource" path="res://Gods/Koschei/Koschei.tres" id="god_0"]
+
+[sub_resource type="Resource" id="buff_1"]
+script = ExtResource("2_buff")
+stat = 0
+value = 10
+
+[resource]
+script = ExtResource("1_combo")
+title = "Воистину бессмертный"
+description = "Кощей получает +10 урона и +30 здоровья."
+icon = ExtResource("3_icon")
+gods = [ExtResource("god_0")]
+member_buffs = Array[ExtResource("2_buff")]([SubResource("buff_1")])
+member_max_hp_bonus = 30

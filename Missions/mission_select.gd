@@ -4,8 +4,11 @@ extends Control
 
 const DEFAULT_RETURN_SCENE_PATH := "res://main_menu.tscn"
 # Размеры — в единицах холста 1280×720 (как у остальных окон игры).
-const SLOT_SIZE := Vector2(172, 176)
-const SLOT_FACE_SIZE := 92.0
+const SLOT_SIZE := Vector2(150, 150)
+const SLOT_FACE_SIZE := 76.0
+## Полоса над слотами отряда: картинки активных комбинаций богов (GodCombo).
+const COMBO_AREA_HEIGHT := 96.0
+const COMBO_GAP := 12.0
 const SLOT_GAP := 14.0
 const CARD_SIZE := Vector2(106, 112)
 const CARD_FACE_SIZE := 64.0
@@ -42,6 +45,9 @@ var mission: MissionResource = null
 var _selected_scene = null
 var _selected_heroes: Array[String] = ["", "", "", ""]
 var _slot_buttons: Array[Button] = []
+## Полоса картинок активных комбинаций над слотами отряда; пути богов, для которых она построена.
+var _combo_row: HBoxContainer = null
+var _combo_row_key: String = "-"
 var _god_buttons: Array[Button] = []
 var _god_button_paths: Array[String] = []
 var _selected_slot_index: int = -1
@@ -301,11 +307,25 @@ func _build_prep_panel(_scene) -> void:
 	columns.add_child(left)
 
 	left.add_child(_make_section_header(Tr.t("Отряд"), ""))
+	# Картинки комбинаций — над слотами, по центру их ряда (_refresh_combo_banners).
+	var squad_box := VBoxContainer.new()
+	squad_box.name = "SquadBox"
+	squad_box.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	squad_box.add_theme_constant_override("separation", 6)
+	squad_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left.add_child(squad_box)
+	_combo_row = HBoxContainer.new()
+	_combo_row.name = "ComboBanners"
+	_combo_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_combo_row.custom_minimum_size = Vector2(0, COMBO_AREA_HEIGHT)
+	_combo_row.add_theme_constant_override("separation", int(COMBO_GAP))
+	_combo_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	squad_box.add_child(_combo_row)
 	var slots_row := HBoxContainer.new()
 	slots_row.name = "SquadSlots"
 	slots_row.add_theme_constant_override("separation", int(SLOT_GAP))
 	slots_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	left.add_child(slots_row)
+	squad_box.add_child(slots_row)
 
 	# Слева направо на экране = задняя позиция → передняя (та же логика, что и в
 	# battle_setup.gd), т.к. на самом поле боя Pos1 — правая (ближняя к врагам)
@@ -488,31 +508,31 @@ func _make_slot_button(hero_index: int) -> Button:
 
 	var face := TextureRect.new()
 	face.name = "Icon"
-	face.position = Vector2((SLOT_SIZE.x - SLOT_FACE_SIZE) * 0.5, 8)
+	face.position = Vector2((SLOT_SIZE.x - SLOT_FACE_SIZE) * 0.5, 6)
 	face.size = Vector2(SLOT_FACE_SIZE, SLOT_FACE_SIZE)
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(face)
 
-	var name_lbl := _make_label("Name", &"Label18", Vector2(10, 102), Vector2(SLOT_SIZE.x - 20, 24))
+	var name_lbl := _make_label("Name", &"Label18", Vector2(10, 84), Vector2(SLOT_SIZE.x - 20, 24))
 	UiStyle.apply_name_font(name_lbl, 18)
 	name_lbl.set_meta("max_font", 18)
 	button.add_child(name_lbl)
-	var fit := _make_label("Fit", &"Label16", Vector2(10, 124), Vector2(SLOT_SIZE.x - 20, 22))
+	var fit := _make_label("Fit", &"Label16", Vector2(10, 105), Vector2(SLOT_SIZE.x - 20, 22))
 	button.add_child(fit)
-	var hp := _make_flat_bar(HP_COLOR, Vector2(10, 151), Vector2(SLOT_SIZE.x - 20, 7))
+	var hp := _make_flat_bar(HP_COLOR, Vector2(10, 130), Vector2(SLOT_SIZE.x - 20, 7))
 	hp.name = "HpBar"
 	button.add_child(hp)
-	var fg := _make_forgetting_bar(Vector2(10, 163), Vector2(SLOT_SIZE.x - 20, 6), 3)
+	var fg := _make_forgetting_bar(Vector2(10, 140), Vector2(SLOT_SIZE.x - 20, 6), 3)
 	button.add_child(fg)
 
 	# Пустая позиция: подсказка «Сюда — <обязательный бог>».
-	var hint := _make_label("Hint", &"Label16", Vector2(6, 118), Vector2(SLOT_SIZE.x - 12, 24))
+	var hint := _make_label("Hint", &"Label16", Vector2(6, 98), Vector2(SLOT_SIZE.x - 12, 24))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_color_override("font_color", Color(1.0, 0.9, 0.62))
 	button.add_child(hint)
-	var sub := _make_label("SubHint", &"Label14", Vector2(6, 142), Vector2(SLOT_SIZE.x - 12, 22))
+	var sub := _make_label("SubHint", &"Label14", Vector2(6, 120), Vector2(SLOT_SIZE.x - 12, 22))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_color_override("font_color", MUTED_COLOR)
 	button.add_child(sub)
@@ -1061,6 +1081,7 @@ func _can_start_mission() -> bool:
 func _update_prep_ui() -> void:
 	for i in range(_slot_buttons.size()):
 		_update_slot_button(i)
+	_refresh_combo_banners()
 	for i in range(_god_buttons.size()):
 		_update_god_card(_god_buttons[i], _god_button_paths[i])
 	var need_required := _required_god_path != ""
@@ -1081,6 +1102,80 @@ func _update_prep_ui() -> void:
 		if _start_reason != null:
 			_start_reason.text = reason
 	_refresh_inspector()
+
+## Картинки комбинаций, все боги которых сейчас в отряде (GodComboList.active_for).
+## Наведение — название, эффект и боги комбинации. Нет картинки — название в рамке.
+func _refresh_combo_banners() -> void:
+	if _combo_row == null or not is_instance_valid(_combo_row):
+		return
+	var combos := GodComboList.active_for(_selected_heroes)
+	var key := ",".join(combos.map(func(c): return c.resource_path))
+	if key == _combo_row_key:
+		return
+	_combo_row_key = key
+	for child in _combo_row.get_children():
+		child.queue_free()
+	if combos.is_empty():
+		return
+	var row_width: float = SLOT_SIZE.x * 4.0 + SLOT_GAP * 3.0
+	var max_w: float = (row_width - COMBO_GAP * float(combos.size() - 1)) / float(combos.size())
+	for combo in combos:
+		_combo_row.add_child(_make_combo_banner(combo, max_w))
+
+func _make_combo_banner(combo: GodCombo, max_w: float) -> Control:
+	var tip := _combo_tooltip(combo)
+	if combo.icon != null:
+		var tex := TextureRect.new()
+		tex.name = "Combo_" + combo.resource_path.get_file().get_basename()
+		tex.set_meta("combo", combo.resource_path.get_file().get_basename())
+		tex.texture = combo.icon
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var aspect: float = float(combo.icon.get_width()) / maxf(1.0, float(combo.icon.get_height()))
+		var h: float = minf(COMBO_AREA_HEIGHT, max_w / aspect)
+		tex.custom_minimum_size = Vector2(h * aspect, h)
+		tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tex.tooltip_text = tip
+		tex.mouse_filter = Control.MOUSE_FILTER_STOP
+		return tex
+	# Картинки ещё нет — название комбинации в рамке.
+	var panel := PanelContainer.new()
+	panel.name = "Combo_" + combo.resource_path.get_file().get_basename()
+	panel.set_meta("combo", combo.resource_path.get_file().get_basename())
+	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_apply_panel_style(panel)
+	panel.tooltip_text = tip
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var lbl := Label.new()
+	lbl.text = "✦ " + Localization.text_from(combo, "title", combo.title) + " ✦"
+	lbl.theme_type_variation = &"Label18"
+	UiStyle.apply_name_font(lbl, 18)
+	lbl.add_theme_color_override("font_color", CampaignTheme.ACCENT)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Одна строка: шрифт меньше, пока название не влезет в ширину картинки.
+	var font: Font = lbl.get_theme_font("font")
+	var fs := 18
+	while fs > 12 and font != null and font.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w - 60.0:
+		fs -= 1
+	lbl.add_theme_font_size_override("font_size", fs)
+	var m := MarginContainer.new()
+	for side in ["margin_left", "margin_right"]:
+		m.add_theme_constant_override(side, 12)
+	for side in ["margin_top", "margin_bottom"]:
+		m.add_theme_constant_override(side, 8)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(lbl)
+	panel.add_child(m)
+	return panel
+
+func _combo_tooltip(combo: GodCombo) -> String:
+	var names: Array[String] = []
+	for path in combo.god_paths():
+		names.append(_get_god_name(path))
+	return "%s\n%s\n%s" % [Tr.f("Комбинация «%s»", Localization.text_from(combo, "title", combo.title)),
+		Localization.text_from(combo, "description", combo.description), Tr.f("Боги: %s", ", ".join(names))]
 
 ## Почему нельзя начать миссию ("" — можно). Показывается под кнопкой «В путь».
 func _start_block_reason() -> String:

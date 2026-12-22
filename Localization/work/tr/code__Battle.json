@@ -339,6 +339,10 @@
   "en": "🌿 %s is entangled in roots and can't move.",
   "es": "🌿 %s está enredado en raíces y no puede moverse."
  },
+ "260244d121": {
+  "en": "  → [Combo] %s restores %d HP (%d%% of damage dealt): %d → %d.",
+  "es": "  → [Combinación] %s recupera %d HP (%d%% del daño infligido): %d → %d."
+ },
  "267e726b2b": {
   "en": "Campaign",
   "es": "Campaña"
@@ -586,6 +590,10 @@
  "405e8c3840": {
   "en": "  → [Qilin] +%d damage for the initiative difference (%d).",
   "es": "  → [Qilin] +%d de daño por la diferencia de iniciativa (%d)."
+ },
+ "4197dd6a2d": {
+  "en": "✦ [Combo] %s restores %d HP (%d → %d).",
+  "es": "✦ [Combinación] %s recupera %d HP (%d → %d)."
  },
  "41a44b6f24": {
   "en": "🦈 [Jaw Mark] %s deals %d damage to %s. HP: %d → %d",
@@ -1327,6 +1335,10 @@
   "en": "🎭 [Jester's Mask] %s: +%d%% luck (Fantasy spent).",
   "es": "🎭 [Máscara de bufón] %s: +%d%% de suerte (fantasía gastada)."
  },
+ "9e082c0272": {
+  "en": "✦ [Combo] %s acts again this turn!",
+  "es": "✦ [Combinación] ¡%s actúa otra vez en este turno!"
+ },
  "9f88c74961": {
   "en": " (DEAD)",
   "es": " (MUERTO)"
@@ -1830,6 +1842,10 @@
  "e543c6e767": {
   "en": "  → [Fear No Death] %s: -20 armor, +20 damage for 3 turns.",
   "es": "  → [No temer a la muerte] %s: -20 de armadura, +20 de daño durante 3 turnos."
+ },
+ "e5875764d1": {
+  "en": "✦ Combo \"%s\": %s",
+  "es": "✦ Combinación «%s»: %s"
  },
  "e5965ecfc8": {
   "en": "Cobblestone",

@@ -32,6 +32,8 @@ func apply_pending_mission_modifiers() -> void:
 	_apply_modifier_list(CombatManager.battle.enemy_modifiers, _state.enemies_team)
 	_apply_modifier_list(CombatManager.battle.hero_modifiers, _state.heroes_team)
 	_apply_pending_mission_party_effects()
+	if CombatManager.battle.from_mission:
+		_apply_mission_combos(GodComboList.active_for(MissionState.run.heroes))
 	_apply_pending_nemesis_buffs()
 	_apply_pending_nemesis_enemy_effects()
 	_apply_battle_start_item_effects()
@@ -52,6 +54,54 @@ func apply_pending_mission_modifiers() -> void:
 	MissionState.run.location_immunities = _kept_immunities
 	CombatManager.battle.enemy_modifiers = []
 	CombatManager.battle.hero_modifiers = []
+
+## Комбинации богов отряда миссии (GodCombo): эффекты на весь бой — живым богам отряда,
+## живым членам комбинации и врагам. Отдельная функция с явным списком — чтобы её можно
+## было проверить и вне миссии.
+func _apply_mission_combos(combos: Array[GodCombo]) -> void:
+	for combo in combos:
+		var members: Array[String] = combo.god_paths()
+		var heroes: Array[Combatant] = []
+		for unit_value in _state.heroes_team:
+			var hero: Combatant = unit_value as Combatant
+			if hero != null and hero.current_hp > 0:
+				heroes.append(hero)
+		for hero in heroes:
+			for buff in combo.team_buffs:
+				if buff != null:
+					_apply_mission_buff(buff, hero)
+			if combo.team_damage_percent != 0:
+				hero.combo_damage_mult *= 1.0 + combo.team_damage_percent / 100.0
+			if combo.team_no_majesty:
+				hero.combo_no_majesty = true
+			hero.combo_hp_per_round += combo.team_hp_per_round
+			if not members.has(hero.source_resource_path):
+				continue
+			for buff in combo.member_buffs:
+				if buff != null:
+					_apply_mission_buff(buff, hero)
+			if combo.member_max_hp_bonus != 0:
+				hero.max_hp = maxi(1, hero.max_hp + combo.member_max_hp_bonus)
+				hero.current_hp = clampi(hero.current_hp + combo.member_max_hp_bonus, 1, hero.max_hp)
+			if combo.member_lifesteal_percent > 0:
+				hero.combo_lifesteal_percent = maxi(hero.combo_lifesteal_percent, combo.member_lifesteal_percent)
+			if combo.member_double_action:
+				hero.combo_double_action = true
+			if combo.thor_hammer_start_turns > 0 and hero.unit_id == GameIds.THOR_GOD:
+				hero.active_effects.append(BattleEffect.make("trigger_marker", 0, combo.thor_hammer_start_turns).with_id(Stats.THOR_HAMMER_OF_LIGHTNING).with_source(&"thor.hammer_of_lightning"))
+			if combo.zeus_storm_start_marks > 0 and hero.unit_id == GameIds.ZEUS_GOD:
+				for i in combo.zeus_storm_start_marks:
+					hero.active_effects.append(BattleEffect.make(Stats.NEVERENDING_STORM_MARK, 1, -1, Stats.NEVERENDING_STORM_MARK).not_dispellable())
+		for unit_value in _state.enemies_team:
+			var enemy: Combatant = unit_value as Combatant
+			if enemy == null or enemy.current_hp <= 0:
+				continue
+			for buff in combo.enemy_buffs:
+				if buff != null:
+					_apply_mission_buff(buff, enemy)
+		_events.add_log(Tr.f("✦ Комбинация «%s»: %s", [Localization.text_from(combo, "title", combo.title), Localization.text_from(combo, "description", combo.description)]))
+	if not combos.is_empty():
+		_scene.notify_units_changed()
 
 ## Немезис: если этот бой — против ближайшего непобеждённого немезида выбранной
 ## локации, применяет все отложенные баффы (CampaignState.pending_nemesis_buffs),

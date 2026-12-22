@@ -996,6 +996,9 @@ msgstr "Coste: %d de fantasía"
 msgid "Ты же с этого. Остров такой длинный и немного загнутый."
 msgstr "Tú eres de ahí. Esa isla larga y un poco curvada."
 
+msgid "Странствия Ронина"
+msgstr "Andanzas del ronin"
+
 msgid "Как и слово «красив»."
 msgstr "Ni la palabra «hermoso»."
 
@@ -1108,6 +1111,9 @@ msgstr "Bien, continuaré."
 
 msgid "Сюжетный поворот"
 msgstr "Giro argumental"
+
+msgid "Союз королей"
+msgstr "Unión de reyes"
 
 msgid "Возвращение в Джунгли"
 msgstr "Regreso a la Jungla"
@@ -2571,6 +2577,9 @@ msgstr "Pero ¿de dónde saliste? ¿Y cómo creaste este mundo?"
 msgid "Ох, дверь в цветущий сад."
 msgstr "Oh, una puerta a un jardín en flor."
 
+msgid "Боги: %s"
+msgstr "Dioses: %s"
+
 msgid "  → [Карма] "
 msgstr "  → [Karma] "
 
@@ -3629,6 +3638,9 @@ msgstr "Ojalá supiera por qué es así. ¿Acaso la propia naturaleza puso tanto
 msgid "Книга (без эффектов)"
 msgstr "Libro (sin efectos)"
 
+msgid "  → [Комбинация] %s восстанавливает %d HP (%d%% от нанесённого урона): %d → %d."
+msgstr "  → [Combinación] %s recupera %d HP (%d%% del daño infligido): %d → %d."
+
 msgid "Станет доступно, когда откроете первую дверь"
 msgstr "Estará disponible cuando abra la primera puerta"
 
@@ -3835,6 +3847,9 @@ msgstr "He aprendido mucho sobre usted."
 
 msgid "Нага-воин"
 msgstr "Naga guerrero"
+
+msgid "Команда злодеев"
+msgstr "Equipo de villanos"
 
 msgid "Меня хочет убить орда чудовищ, и мне нужен защитник. "
 msgstr "Una horda de monstruos quiere matarme y necesito un protector. "
@@ -4635,6 +4650,9 @@ msgstr "Vaya, usted es…"
 msgid "Мертвым воспрещается самовольно покидать царство смерти."
 msgstr "A los muertos les está prohibido abandonar por su cuenta el reino de la muerte."
 
+msgid "Штормовое предупреждение"
+msgstr "Alerta de tormenta"
+
 msgid "Бой идет по очереди. Выберите способность или заклинание, затем цель, если она нужна. Правая кнопка мыши отменяет текущий выбор."
 msgstr "El combate es por turnos. Elija una habilidad o un hechizo y, después, un objetivo si hace falta. El botón derecho del ratón cancela la selección actual."
 
@@ -4690,6 +4708,9 @@ msgstr "«¡Está bien! La cripta está detrás de esa duna. ¡Maten a la maldit
 
 msgid "Клёпаная броня"
 msgstr "Armadura tachonada"
+
+msgid "Тор начинает каждый бой с меткой Громового молота на 2 хода, Зевс — с одной меткой Нескончаемого шторма."
+msgstr "Thor empieza cada combate con la marca del Martillo del Trueno durante 2 turnos, y Zeus con una marca de Tormenta Interminable."
 
 msgid "У вас тут необычно."
 msgstr "Esto es muy peculiar."
@@ -5792,6 +5813,9 @@ msgstr "Y lo que hacen es mucho más increíble."
 msgid "Приоритетные позиции: %s"
 msgstr "Posiciones prioritarias: %s"
 
+msgid "Комбинация «%s»"
+msgstr "Combinación «%s»"
+
 msgid "А, ну так это Овен."
 msgstr "Ah, es que eso es Aries."
 
@@ -6377,6 +6401,9 @@ msgstr "Yo soy el dolor"
 msgid "Да, вот и я."
 msgstr "Sí, aquí estoy."
 
+msgid "✦ [Комбинация] %s восстанавливает %d HP (%d → %d)."
+msgstr "✦ [Combinación] %s recupera %d HP (%d → %d)."
+
 msgid "Сюжет осмыслен!"
 msgstr "¡Historia asimilada!"
 
@@ -6846,6 +6873,9 @@ msgstr ""
 "«Sálvenme... Rápido...»\n"
 "El calor los abrasa y la ceniza caliente se les mete por la nariz. Estar más cerca de la lava es casi insoportable: sienten cómo la piel se les va escaldando. Enganchando de golpe con un arma el cristal luminoso que descansa sobre un saliente de piedra, se lanzan hacia arriba.\n"
 "Y no llegan a tiempo. Una ola de ceniza negra los envuelve. Están a oscuras, sin ver nada, con los pulmones ardiendo. Piedras al rojo vivo les golpean la espalda y los talones, y sienten que se acerca un calor inmenso y mortal. El único camino es hacia arriba; la única esperanza, seguir moviéndose. Sus cuerpos arden. Los pulmones se les queman, la piel se les derrite, y por fin respirar se vuelve un poco más fácil. Luego un poco más, pero no se detienen. Ni siquiera cuando dejan de sentir el calor por completo se detienen, hasta que se les acaban las fuerzas. Por dentro y por fuera, todo duele. Tosen agua negra y miran hacia abajo: allí se ha extendido una muerte ardiente, negra y naranja. La piedra luminosa no está con ustedes. Por lo visto, se la ha quedado el volcán."
+
+msgid "Боги получают +30 уклонения и +30 удачи."
+msgstr "Los dioses obtienen +30 de evasión y +30 de suerte."
 
 msgid "А. Вы немного подавляете…"
 msgstr "Ah. Es usted un poco abrumador…"
@@ -9963,6 +9993,9 @@ msgstr "¡Ya se nos ocurrirá algo!"
 msgid "Мертвой и замершей, покрытой желтым металлом."
 msgstr "Muerta e inmóvil, cubierta de metal amarillo."
 
+msgid "Боги не получают величия, но наносят на 20% больше урона."
+msgstr "Los dioses no obtienen majestad, pero infligen un 20% más de daño."
+
 msgid "Каменный сад"
 msgstr "El jardín de piedra"
 
@@ -10735,6 +10768,9 @@ msgstr ""
 
 msgid "О нет…"
 msgstr "Oh, no…"
+
+msgid "Воистину бессмертный"
+msgstr "Verdaderamente inmortal"
 
 msgid "И за многое ему благодарен."
 msgstr "Y le agradezco muchas cosas."
@@ -12383,6 +12419,9 @@ msgstr "  → [Ataque de cobra] %s recibe daño periódico (%d) durante 2 turnos
 msgid "Король Артур…"
 msgstr "El rey Arturo…"
 
+msgid "Темнейшая ночь"
+msgstr "La noche más oscura"
+
 msgid "Проклясть матроса Черной Бороды"
 msgstr "Maldecir a un marinero de Barbanegra"
 
@@ -12468,6 +12507,9 @@ msgstr ""
 
 msgid "Бой на арене"
 msgstr "Combate en la arena"
+
+msgid "Все враги получают −10 точности и −5 удачи."
+msgstr "Todos los enemigos reciben −10 de precisión y −5 de suerte."
 
 msgid "Может быть..."
 msgstr "Puede ser..."
@@ -15150,6 +15192,9 @@ msgstr "Eh...\nLo harán, pero... ¿qué?"
 msgid "Великие боги не преклоняются перед обстоятельствами. Вы используете те способности, что в вашем распоряжении, и так или иначе вам удаётся перелететь через пропасть. Воистину, ничто не способно бросить вызов мощи богов."
 msgstr "Los grandes dioses no se doblegan ante las circunstancias. Usan las capacidades de que disponen y, de un modo u otro, logran cruzar el abismo volando. En verdad, nada puede desafiar el poder de los dioses."
 
+msgid "✦ [Комбинация] %s действует ещё раз в этом ходу!"
+msgstr "✦ [Combinación] ¡%s actúa otra vez en este turno!"
+
 msgid "Мальчик, которого растили как волка"
 msgstr "El niño criado como un lobo"
 
@@ -17655,6 +17700,9 @@ msgstr ""
 msgid "И что? Считается, что он так уж хорошо адом управляет? Он уважаем?"
 msgstr "¿Y? ¿Se considera que gestiona tan bien el Infierno? ¿Lo respetan?"
 
+msgid "Каждый ход боги получают 5 величия."
+msgstr "Cada turno los dioses obtienen 5 de majestad."
+
 msgid "Вы пользуетесь ее отвлеченностью и прорываетесь сквозь облако. Всадница вскрикивает, а ваше оружие уже в опасной близости от нее."
 msgstr "Aprovechan que está distraída e irrumpen a través de la nube. La amazona grita, y sus armas ya están peligrosamente cerca de ella."
 
@@ -18239,6 +18287,9 @@ msgstr "Lo conocía de antes. Es culpa mía que se haya vuelto así."
 
 msgid "Да. Он был мне как сын."
 msgstr "Sí. Era como un hijo para mí."
+
+msgid "Атаки Сусаноо восстанавливают ему здоровье в размере 50% от нанесённого урона. К тому же он ходит два раза за ход."
+msgstr "Los ataques de Susanoo le restauran salud equivalente al 50% del daño infligido. Además, actúa dos veces por turno."
 
 msgid "Да… Нет…"
 msgstr "Sí… No…"
@@ -22308,6 +22359,9 @@ msgstr "La voz del pueblo"
 msgid "Дверку открыть? Уж чай нам по силам."
 msgstr "¿Abrir una puertecita? Eso seguro que está a nuestro alcance."
 
+msgid "✦ Комбинация «%s»: %s"
+msgstr "✦ Combinación «%s»: %s"
+
 msgid "Булыжник"
 msgstr "Guijarro"
 
@@ -22331,6 +22385,9 @@ msgstr "Olvido: reduce la suerte (crítico) un 10 % por cada nivel acumulado."
 
 msgid "Ситуация выглядит крайне подозрительно. Может, вы и могли бы помочь, но не можете рисковать миссией ради незнакомцев. С тяжестью на сердце вы уходите вдаль от потерянного каравана. Вы не сделали им ничего плохого. И ничего хорошего."
 msgstr "La situación parece de lo más sospechosa. Quizá podrían ayudar, pero no pueden arriesgar la misión por unos desconocidos. Con el corazón encogido, se alejan de la caravana perdida. No les han hecho ningún mal. Ni tampoco ningún bien."
+
+msgid "Убийственная красота"
+msgstr "Belleza letal"
 
 msgid "Но как будто чего-то не хватает."
 msgstr "Pero es como si faltara algo."
@@ -23651,6 +23708,9 @@ msgstr ""
 msgid "Сила моря: союзники получают атаку."
 msgstr "Poder del mar: los aliados obtienen ataque."
 
+msgid "Кощей получает +10 урона и +30 здоровья."
+msgstr "Koschéi obtiene +10 de daño y +30 de salud."
+
 msgid "Отталкивание назад на %d"
 msgstr "Empuja %d hacia atrás"
 
@@ -24301,6 +24361,9 @@ msgstr "ROBÓ…"
 
 msgid "Власть"
 msgstr "Poder"
+
+msgid "Каждый ход боги восстанавливают 5 здоровья, а враги теряют 5 здоровья."
+msgstr "Cada turno los dioses recuperan 5 de salud y los enemigos pierden 5 de salud."
 
 msgid "Оплетание"
 msgstr "Enredar"

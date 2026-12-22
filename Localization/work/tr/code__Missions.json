@@ -43,6 +43,10 @@
   "en": "Position %d is taken by a large unit — leave position %d empty.",
   "es": "La posición %d la ocupa una unidad grande: deje vacía la posición %d."
  },
+ "1a6875eeff": {
+  "en": "Gods: %s",
+  "es": "Dioses: %s"
+ },
  "2292f8b636": {
   "en": "unique",
   "es": "único"
@@ -62,6 +66,10 @@
  "359e13d516": {
   "en": "%s%% health — the god with the most armor",
   "es": "%s%% de salud — el dios con más armadura"
+ },
+ "3a846bd6e2": {
+  "en": "Combo \"%s\"",
+  "es": "Combinación «%s»"
  },
  "423018e5ee": {
   "en": "Reward",

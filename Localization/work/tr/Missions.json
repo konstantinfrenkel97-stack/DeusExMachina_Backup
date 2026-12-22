@@ -7,6 +7,14 @@
   "en": "Return to the Ships",
   "es": "Regreso a los Barcos"
  },
+ "09212b1fdc": {
+  "en": "Ronin's Wanderings",
+  "es": "Andanzas del ronin"
+ },
+ "0a591fd300": {
+  "en": "Unity of Kings",
+  "es": "Unión de reyes"
+ },
  "0a5efb949f": {
   "en": "Return to the Jungle",
   "es": "Regreso a la Jungla"
@@ -19,6 +27,10 @@
   "en": "Familiar Faces",
   "es": "Caras conocidas"
  },
+ "27c9b751fb": {
+  "en": "Team of Villains",
+  "es": "Equipo de villanos"
+ },
  "2f6ba2cc1b": {
   "en": "Welcome to the Mountains",
   "es": "Bienvenidos a las Montañas"
@@ -26,6 +38,14 @@
  "2f87f7a856": {
   "en": "Hell: Third Mission",
   "es": "El Infierno: tercera misión"
+ },
+ "2fecc977d7": {
+  "en": "Storm Warning",
+  "es": "Alerta de tormenta"
+ },
+ "305d9ac267": {
+  "en": "Thor starts every battle with the Thunder Hammer mark for 2 turns, and Zeus with one Neverending Storm mark.",
+  "es": "Thor empieza cada combate con la marca del Martillo del Trueno durante 2 turnos, y Zeus con una marca de Tormenta Interminable."
  },
  "394284acac": {
   "en": "Scene text.",
@@ -42,6 +62,10 @@
  "41ff24e87b": {
   "en": "Welcome to the Arena",
   "es": "Bienvenidos a la Arena"
+ },
+ "4687546e16": {
+  "en": "The gods gain +30 Evasion and +30 Luck.",
+  "es": "Los dioses obtienen +30 de evasión y +30 de suerte."
  },
  "46a26c581a": {
   "en": "Welcome to the Ships",
@@ -75,6 +99,10 @@
   "en": "We will survive!",
   "es": "¡Sobreviviremos!"
  },
+ "6828957f0e": {
+  "en": "The gods gain no Majesty, but deal 20% more damage.",
+  "es": "Los dioses no obtienen majestad, pero infligen un 20% más de daño."
+ },
  "689049c6d9": {
   "en": "Welcome to the Garden",
   "es": "Bienvenidos al Jardín"
@@ -86,6 +114,10 @@
  "6e03288941": {
   "en": "Helheim: Third Mission",
   "es": "Helheim: tercera misión"
+ },
+ "6feb623b3f": {
+  "en": "Truly Deathless",
+  "es": "Verdaderamente inmortal"
  },
  "7177f813de": {
   "en": "The Castle: Third Mission",
@@ -102,6 +134,14 @@
  "79a4f41a09": {
   "en": "The Marsh: Third Mission",
   "es": "La Ciénaga: tercera misión"
+ },
+ "81c4d48e15": {
+  "en": "Darkest Night",
+  "es": "La noche más oscura"
+ },
+ "823dc559b9": {
+  "en": "All enemies get −10 Accuracy and −5 Luck.",
+  "es": "Todos los enemigos reciben −10 de precisión y −5 de suerte."
  },
  "82649ece58": {
   "en": "The moment you have got your bearings and introduced yourselves, the main gates burst open with a loud crash.\nMonsters of every kind pour into the hall. There is no more time to wait. You must give battle.",
@@ -155,6 +195,10 @@
   "en": "Return to the Mountains",
   "es": "Regreso a las Montañas"
  },
+ "b7d2832964": {
+  "en": "Every turn the gods gain 5 Majesty.",
+  "es": "Cada turno los dioses obtienen 5 de majestad."
+ },
  "b950a15460": {
   "en": "Welcome to the Marsh",
   "es": "Bienvenidos a la Ciénaga"
@@ -166,6 +210,10 @@
  "bab4fc4880": {
   "en": "Welcome to Helheim",
   "es": "Bienvenidos a Helheim"
+ },
+ "bbd2d9c39a": {
+  "en": "Susanoo's attacks restore his health by 50% of the damage dealt. On top of that, he acts twice per turn.",
+  "es": "Los ataques de Susanoo le restauran salud equivalente al 50% del daño infligido. Además, actúa dos veces por turno."
  },
  "be2f65236e": {
   "en": "The Stars: Third Mission",
@@ -191,6 +239,10 @@
   "en": "Return to the Clouds",
   "es": "Regreso a las Nubes"
  },
+ "e5b129c6ad": {
+  "en": "Killer Beauty",
+  "es": "Belleza letal"
+ },
  "e9b8ebc185": {
   "en": "Welcome to the Desert",
   "es": "Bienvenidos al Desierto"
@@ -202,6 +254,14 @@
  "ed57160903": {
   "en": "Return to the Tunnels",
   "es": "Regreso a los Túneles"
+ },
+ "f455798c5d": {
+  "en": "Koschei gains +10 damage and +30 health.",
+  "es": "Koschéi obtiene +10 de daño y +30 de salud."
+ },
+ "fae41b5b3a": {
+  "en": "Every turn the gods restore 5 health and enemies lose 5 health.",
+  "es": "Cada turno los dioses recuperan 5 de salud y los enemigos pierden 5 de salud."
  },
  "fb7e979de1": {
   "en": "The Ships: Third Mission",

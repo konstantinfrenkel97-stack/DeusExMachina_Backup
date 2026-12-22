@@ -69,6 +69,8 @@ static func calculate_ability_damage(attacker: Combatant, target: Combatant, abi
 	var battle_dmg_mult := CombatManager.get_damage_multiplier()
 	if battle_dmg_mult != 1.0:
 		total_damage = int(total_damage * battle_dmg_mult)
+	if attacker.combo_damage_mult != 1.0:
+		total_damage = int(total_damage * attacker.combo_damage_mult)
 
 	var is_crit := check_crit(attacker.crit_chance)
 	var crit_mult := CombatManager.get_crit_multiplier() if is_crit else 1.0
@@ -123,6 +125,8 @@ static func preview_ability_damage(attacker: Combatant, target: Combatant, abili
 	var battle_dmg_mult := CombatManager.get_damage_multiplier()
 	if battle_dmg_mult != 1.0:
 		total_damage = int(total_damage * battle_dmg_mult)
+	if attacker.combo_damage_mult != 1.0:
+		total_damage = int(total_damage * attacker.combo_damage_mult)
 
 	var is_crit := attacker.crit_chance >= 1.0
 	var crit_mult := CombatManager.get_crit_multiplier() if is_crit else 1.0
@@ -155,7 +159,7 @@ static func calculate_fixed_damage(attacker: Combatant, target: Combatant, damag
 
 	var is_crit := check_crit(attacker.crit_chance)
 	var crit_mult := 2.0 if is_crit else 1.0
-	var raw_damage := int(attacker.damage * damage_percent * crit_mult)
+	var raw_damage := int(attacker.damage * damage_percent * crit_mult * attacker.combo_damage_mult)
 	var final_damage := apply_armor(raw_damage, target.armor)
 
 	return {
@@ -177,6 +181,8 @@ static func calculate_forced_hit_damage(attacker: Combatant, target: Combatant, 
 	var battle_dmg_mult := CombatManager.get_damage_multiplier()
 	if battle_dmg_mult != 1.0:
 		total_damage = int(total_damage * battle_dmg_mult)
+	if attacker.combo_damage_mult != 1.0:
+		total_damage = int(total_damage * attacker.combo_damage_mult)
 
 	var is_crit := check_crit(attacker.crit_chance)
 	var crit_mult := CombatManager.get_crit_multiplier() if is_crit else 1.0

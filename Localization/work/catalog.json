@@ -36891,6 +36891,135 @@
 "abil": false
 },
 {
+"ru": "Темнейшая ночь",
+"group": "Missions",
+"where": [
+"Missions/Combos/darkest_night.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Все враги получают −10 точности и −5 удачи.",
+"group": "Missions",
+"where": [
+"Missions/Combos/darkest_night.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Вечный цикл",
+"group": "Missions",
+"where": [
+"Missions/Combos/eternal_cycle.tres:title",
+"Scenes/CloudsScenes/eternal_cycle.tres:scene_title"
+],
+"abil": false
+},
+{
+"ru": "Каждый ход боги восстанавливают 5 здоровья, а враги теряют 5 здоровья.",
+"group": "Missions",
+"where": [
+"Missions/Combos/eternal_cycle.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Убийственная красота",
+"group": "Missions",
+"where": [
+"Missions/Combos/killer_beauty.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Боги получают +30 уклонения и +30 удачи.",
+"group": "Missions",
+"where": [
+"Missions/Combos/killer_beauty.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Странствия Ронина",
+"group": "Missions",
+"where": [
+"Missions/Combos/ronin_wanderings.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Атаки Сусаноо восстанавливают ему здоровье в размере 50% от нанесённого урона. К тому же он ходит два раза за ход.",
+"group": "Missions",
+"where": [
+"Missions/Combos/ronin_wanderings.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Штормовое предупреждение",
+"group": "Missions",
+"where": [
+"Missions/Combos/storm_warning.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Тор начинает каждый бой с меткой Громового молота на 2 хода, Зевс — с одной меткой Нескончаемого шторма.",
+"group": "Missions",
+"where": [
+"Missions/Combos/storm_warning.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Воистину бессмертный",
+"group": "Missions",
+"where": [
+"Missions/Combos/truly_deathless.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Кощей получает +10 урона и +30 здоровья.",
+"group": "Missions",
+"where": [
+"Missions/Combos/truly_deathless.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Союз королей",
+"group": "Missions",
+"where": [
+"Missions/Combos/union_of_kings.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Каждый ход боги получают 5 величия.",
+"group": "Missions",
+"where": [
+"Missions/Combos/union_of_kings.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Команда злодеев",
+"group": "Missions",
+"where": [
+"Missions/Combos/villains.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Боги не получают величия, но наносят на 20% больше урона.",
+"group": "Missions",
+"where": [
+"Missions/Combos/villains.tres:description"
+],
+"abil": false
+},
+{
 "ru": "Возвращение на Глубину",
 "group": "Missions",
 "where": [
@@ -39866,14 +39995,6 @@
 "group": "Scenes/CloudsScenes",
 "where": [
 "Scenes/CloudsScenes/eternal_cycle.tres:choice_text"
-],
-"abil": false
-},
-{
-"ru": "Вечный цикл",
-"group": "Scenes/CloudsScenes",
-"where": [
-"Scenes/CloudsScenes/eternal_cycle.tres:scene_title"
 ],
 "abil": false
 },

@@ -744,7 +744,7 @@ func _after_target_hit(ctx: AbilityContext) -> void:
 				attacker.take_damage(self_dmg)
 				log_lines.append(Tr.f("  → %s получает %d ответного урона (%d%% от нанесённого).", [attacker.unit_name, self_dmg, pct]))
 
-	if (not attacker.is_enemy or attacker.is_nemesis or attacker.uses_majesty) and ability.majesty_gain > 0 and not attacker.mech.cerberus_three_active:
+	if (not attacker.is_enemy or attacker.is_nemesis or attacker.uses_majesty) and ability.majesty_gain > 0 and not attacker.mech.cerberus_three_active and not attacker.combo_no_majesty:
 		if not _passives.redirect_majesty_to_set_true_king(attacker, ability.majesty_gain, log_lines):
 			attacker.modify_majesty(ability.majesty_gain)
 			log_lines.append(Tr.f("  → %s получает %d величия.", [attacker.unit_name, ability.majesty_gain]))
@@ -763,6 +763,14 @@ func _finish_ability(ctx: AbilityContext) -> void:
 	var ability: AbilityResource = ctx.ability
 	var log_lines: Array[String] = ctx.log_lines
 	_enter_ability_stance(ctx)
+	# ═══ Комбинация «Странствия Ронина»: атаки лечат на % от нанесённого урона ═══
+	if attacker.combo_lifesteal_percent > 0 and ctx.total_damage_dealt > 0 and attacker.current_hp > 0:
+		var _ls_heal := int(ctx.total_damage_dealt * attacker.combo_lifesteal_percent / 100.0)
+		var _ls_before := attacker.current_hp
+		if _ls_heal > 0:
+			attacker.apply_stat_change("hp", _ls_heal)
+		if attacker.current_hp > _ls_before:
+			log_lines.append(Tr.f("  → [Комбинация] %s восстанавливает %d HP (%d%% от нанесённого урона): %d → %d.", [attacker.unit_name, attacker.current_hp - _ls_before, attacker.combo_lifesteal_percent, _ls_before, attacker.current_hp]))
 	# ═══ Индиго: при использовании Охоты/Разорвать — снять все стаки «Взять след» ═══
 	if GameIds.is_ability(ability, GameIds.INDIGO_HUNT) or GameIds.is_ability(ability, GameIds.INDIGO_TEAR):
 		_passives.remove_indigo_trail_buffs(attacker, log_lines)

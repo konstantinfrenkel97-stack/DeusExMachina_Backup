@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GodComboList" format=3]
+
+[ext_resource type="Script" path="res://Missions/god_combo_list.gd" id="1_list"]
+[ext_resource type="Resource" path="res://Missions/Combos/union_of_kings.tres" id="c_0"]
+[ext_resource type="Resource" path="res://Missions/Combos/villains.tres" id="c_1"]
+[ext_resource type="Resource" path="res://Missions/Combos/eternal_cycle.tres" id="c_2"]
+[ext_resource type="Resource" path="res://Missions/Combos/storm_warning.tres" id="c_3"]
+[ext_resource type="Resource" path="res://Missions/Combos/killer_beauty.tres" id="c_4"]
+[ext_resource type="Resource" path="res://Missions/Combos/truly_deathless.tres" id="c_5"]
+[ext_resource type="Resource" path="res://Missions/Combos/darkest_night.tres" id="c_6"]
+[ext_resource type="Resource" path="res://Missions/Combos/ronin_wanderings.tres" id="c_7"]
+
+[resource]
+script = ExtResource("1_list")
+combos = [ExtResource("c_0"), ExtResource("c_1"), ExtResource("c_2"), ExtResource("c_3"), ExtResource("c_4"), ExtResource("c_5"), ExtResource("c_6"), ExtResource("c_7")]

@@ -14700,5 +14700,59 @@
   ],
   "abil": false,
   "code": true
+ },
+ {
+  "ru": "  → [Комбинация] %s восстанавливает %d HP (%d%% от нанесённого урона): %d → %d.",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_abilities.gd:773"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "✦ Комбинация «%s»: %s",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_start.gd:102"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "✦ [Комбинация] %s восстанавливает %d HP (%d → %d).",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_turns.gd:192"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "✦ [Комбинация] %s действует ещё раз в этом ходу!",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_turns.gd:810"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "Комбинация «%s»",
+  "group": "code/Missions",
+  "where": [
+   "Missions/mission_select.gd:1177"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "Боги: %s",
+  "group": "code/Missions",
+  "where": [
+   "Missions/mission_select.gd:1178"
+  ],
+  "abil": false,
+  "code": true
  }
 ]

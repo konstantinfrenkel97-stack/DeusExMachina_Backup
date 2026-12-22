@@ -996,6 +996,9 @@ msgstr "Cost: %d Fantasy"
 msgid "Ты же с этого. Остров такой длинный и немного загнутый."
 msgstr "You're from that one. The island that's long and a bit curved."
 
+msgid "Странствия Ронина"
+msgstr "Ronin's Wanderings"
+
 msgid "Как и слово «красив»."
 msgstr "Or the word \"beautiful.\""
 
@@ -1108,6 +1111,9 @@ msgstr "Very well, I shall continue."
 
 msgid "Сюжетный поворот"
 msgstr "Plot Twist"
+
+msgid "Союз королей"
+msgstr "Unity of Kings"
 
 msgid "Возвращение в Джунгли"
 msgstr "Return to the Jungle"
@@ -2571,6 +2577,9 @@ msgstr "But where did you come from? And how did you create this world?"
 msgid "Ох, дверь в цветущий сад."
 msgstr "Oh, a door to a blooming garden."
 
+msgid "Боги: %s"
+msgstr "Gods: %s"
+
 msgid "  → [Карма] "
 msgstr "  → [Karma] "
 
@@ -3629,6 +3638,9 @@ msgstr "Would that I knew what made him so. Could nature itself have poured so m
 msgid "Книга (без эффектов)"
 msgstr "Book (no effects)"
 
+msgid "  → [Комбинация] %s восстанавливает %d HP (%d%% от нанесённого урона): %d → %d."
+msgstr "  → [Combo] %s restores %d HP (%d%% of damage dealt): %d → %d."
+
 msgid "Станет доступно, когда откроете первую дверь"
 msgstr "Becomes available once you open the first door"
 
@@ -3835,6 +3847,9 @@ msgstr "I've learned a lot about you."
 
 msgid "Нага-воин"
 msgstr "Naga Warrior"
+
+msgid "Команда злодеев"
+msgstr "Team of Villains"
 
 msgid "Меня хочет убить орда чудовищ, и мне нужен защитник. "
 msgstr "A horde of monsters wants me dead, and I need a protector. "
@@ -4635,6 +4650,9 @@ msgstr "Oh, you're…"
 msgid "Мертвым воспрещается самовольно покидать царство смерти."
 msgstr "The dead are forbidden to leave the realm of death of their own will."
 
+msgid "Штормовое предупреждение"
+msgstr "Storm Warning"
+
 msgid "Бой идет по очереди. Выберите способность или заклинание, затем цель, если она нужна. Правая кнопка мыши отменяет текущий выбор."
 msgstr "Battle is turn-based. Choose an ability or a spell, then a target if one is needed. The right mouse button cancels the current selection."
 
@@ -4690,6 +4708,9 @@ msgstr "\"Fine! The crypt is behind that dune. Just kill the damned mummy!\" You
 
 msgid "Клёпаная броня"
 msgstr "Studded Armor"
+
+msgid "Тор начинает каждый бой с меткой Громового молота на 2 хода, Зевс — с одной меткой Нескончаемого шторма."
+msgstr "Thor starts every battle with the Thunder Hammer mark for 2 turns, and Zeus with one Neverending Storm mark."
 
 msgid "У вас тут необычно."
 msgstr "It's unusual here."
@@ -5792,6 +5813,9 @@ msgstr "And what they get up to is far more incredible."
 msgid "Приоритетные позиции: %s"
 msgstr "Priority positions: %s"
 
+msgid "Комбинация «%s»"
+msgstr "Combo \"%s\""
+
 msgid "А, ну так это Овен."
 msgstr "Ah, well, that's Aries."
 
@@ -6377,6 +6401,9 @@ msgstr "I Am Pain"
 msgid "Да, вот и я."
 msgstr "Yes, here I am."
 
+msgid "✦ [Комбинация] %s восстанавливает %d HP (%d → %d)."
+msgstr "✦ [Combo] %s restores %d HP (%d → %d)."
+
 msgid "Сюжет осмыслен!"
 msgstr "Story understood!"
 
@@ -6846,6 +6873,9 @@ msgstr ""
 "\"Save me... Hurry...\"\n"
 "The heat scorches you; hot ash clogs your nostrils. Being any closer to the lava is almost unbearable — you can feel your skin slowly scalding. Sharply hooking the glowing crystal lying on a stone ledge with a weapon, you dash back up.\n"
 "And you don't make it. A wave of black ash engulfs you. You're in darkness where nothing can be seen, your lungs burning. Red-hot stones pound your backs and heels, and you feel an immense, deadly heat closing in. The only way is up, the only hope is to keep moving. Your bodies are burning. Your lungs are seared, your skin melts, and at last breathing gets a little easier. Then a little more, but you don't stop. Even when you no longer feel the heat at all, you don't stop until your strength runs out. Inside and out — everything hurts. You cough up black water and look down: below, a black-and-orange scorching death has spread out. The glowing stone isn't with you. Apparently the volcano claimed it."
+
+msgid "Боги получают +30 уклонения и +30 удачи."
+msgstr "The gods gain +30 Evasion and +30 Luck."
 
 msgid "А. Вы немного подавляете…"
 msgstr "Ah. You're a bit overwhelming…"
@@ -9963,6 +9993,9 @@ msgstr "We'll think of something!"
 msgid "Мертвой и замершей, покрытой желтым металлом."
 msgstr "Dead and frozen, covered in yellow metal."
 
+msgid "Боги не получают величия, но наносят на 20% больше урона."
+msgstr "The gods gain no Majesty, but deal 20% more damage."
+
 msgid "Каменный сад"
 msgstr "The Stone Garden"
 
@@ -10735,6 +10768,9 @@ msgstr ""
 
 msgid "О нет…"
 msgstr "Oh no…"
+
+msgid "Воистину бессмертный"
+msgstr "Truly Deathless"
 
 msgid "И за многое ему благодарен."
 msgstr "And I'm grateful to him for a lot."
@@ -12383,6 +12419,9 @@ msgstr "  → [Cobra Strike] %s takes damage over time (%d) for 2 turns."
 msgid "Король Артур…"
 msgstr "King Arthur…"
 
+msgid "Темнейшая ночь"
+msgstr "Darkest Night"
+
 msgid "Проклясть матроса Черной Бороды"
 msgstr "Curse one of Blackbeard's sailors"
 
@@ -12468,6 +12507,9 @@ msgstr ""
 
 msgid "Бой на арене"
 msgstr "Arena Bout"
+
+msgid "Все враги получают −10 точности и −5 удачи."
+msgstr "All enemies get −10 Accuracy and −5 Luck."
 
 msgid "Может быть..."
 msgstr "Maybe..."
@@ -15148,6 +15190,9 @@ msgstr "Um...\nThey'll break through, but...?"
 msgid "Великие боги не преклоняются перед обстоятельствами. Вы используете те способности, что в вашем распоряжении, и так или иначе вам удаётся перелететь через пропасть. Воистину, ничто не способно бросить вызов мощи богов."
 msgstr "Great gods don't bow to circumstances. You use the abilities at your disposal, and one way or another you manage to fly across the chasm. Truly, nothing can challenge the might of the gods."
 
+msgid "✦ [Комбинация] %s действует ещё раз в этом ходу!"
+msgstr "✦ [Combo] %s acts again this turn!"
+
 msgid "Мальчик, которого растили как волка"
 msgstr "The Boy Raised as a Wolf"
 
@@ -17653,6 +17698,9 @@ msgstr ""
 msgid "И что? Считается, что он так уж хорошо адом управляет? Он уважаем?"
 msgstr "And? Is he considered to run Hell all that well? Is he respected?"
 
+msgid "Каждый ход боги получают 5 величия."
+msgstr "Every turn the gods gain 5 Majesty."
+
 msgid "Вы пользуетесь ее отвлеченностью и прорываетесь сквозь облако. Всадница вскрикивает, а ваше оружие уже в опасной близости от нее."
 msgstr "You take advantage of her distraction and burst through the cloud. The rider cries out, and your weapons are already dangerously close to her."
 
@@ -18237,6 +18285,9 @@ msgstr "I knew him before. It's my fault he turned out like this."
 
 msgid "Да. Он был мне как сын."
 msgstr "Yes. He was like a son to me."
+
+msgid "Атаки Сусаноо восстанавливают ему здоровье в размере 50% от нанесённого урона. К тому же он ходит два раза за ход."
+msgstr "Susanoo's attacks restore his health by 50% of the damage dealt. On top of that, he acts twice per turn."
 
 msgid "Да… Нет…"
 msgstr "Yes… No…"
@@ -22306,6 +22357,9 @@ msgstr "Voice of the People"
 msgid "Дверку открыть? Уж чай нам по силам."
 msgstr "Open a little door? I reckon we can manage that."
 
+msgid "✦ Комбинация «%s»: %s"
+msgstr "✦ Combo \"%s\": %s"
+
 msgid "Булыжник"
 msgstr "Cobblestone"
 
@@ -22329,6 +22383,9 @@ msgstr "Oblivion: reduces Luck (crit) by 10% per stack level."
 
 msgid "Ситуация выглядит крайне подозрительно. Может, вы и могли бы помочь, но не можете рисковать миссией ради незнакомцев. С тяжестью на сердце вы уходите вдаль от потерянного каравана. Вы не сделали им ничего плохого. И ничего хорошего."
 msgstr "The situation looks extremely suspicious. Perhaps you could help, but you can't risk the mission for strangers. With heavy hearts, you walk off into the distance, away from the lost caravan. You did them no harm. And no good."
+
+msgid "Убийственная красота"
+msgstr "Killer Beauty"
 
 msgid "Но как будто чего-то не хватает."
 msgstr "But it's like something's missing."
@@ -23649,6 +23706,9 @@ msgstr ""
 msgid "Сила моря: союзники получают атаку."
 msgstr "Might of the Sea: allies get Attack."
 
+msgid "Кощей получает +10 урона и +30 здоровья."
+msgstr "Koschei gains +10 damage and +30 health."
+
 msgid "Отталкивание назад на %d"
 msgstr "Knocks back %d"
 
@@ -24299,6 +24359,9 @@ msgstr "STOLE…"
 
 msgid "Власть"
 msgstr "Power"
+
+msgid "Каждый ход боги восстанавливают 5 здоровья, а враги теряют 5 здоровья."
+msgstr "Every turn the gods restore 5 health and enemies lose 5 health."
 
 msgid "Оплетание"
 msgstr "Entangle"

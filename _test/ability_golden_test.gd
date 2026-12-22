@@ -252,6 +252,9 @@ func _state(scn) -> String:
 				if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE): continue
 				if IGNORED_FIELDS.has(p.name): continue
 				var v = u.get(p.name)
+				# Поля комбинаций богов (GodCombo) — в эталон только если не по умолчанию:
+				# эталон записан до них, а в его боях комбинаций нет.
+				if COMBO_DEFAULTS.has(p.name) and v == COMBO_DEFAULTS[p.name]: continue
 				if p.name == "active_effects": v = _canon_sources(v)
 				elif p.name == "_turn_start_effects": v = v.filter(func(e): return not e.display_only)
 				d[p.name] = _plain(v, 0)
@@ -266,6 +269,8 @@ func _state(scn) -> String:
 ## Служебные поля, которых нет в старом коде (id юнита, исходное имя): не влияют на механику.
 const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai", "_last_debuff_block_text", "mech"]
 const SOURCE_KEYS := ["source_ability", "source_id"]
+const COMBO_DEFAULTS := {"combo_damage_mult": 1.0, "combo_no_majesty": false, "combo_hp_per_round": 0,
+	"combo_lifesteal_percent": 0, "combo_double_action": false, "combo_extra_action_used": false}
 
 ## Источник эффекта сравнивается по СТРУКТУРЕ, а не по значению: у каждого бойца источники
 ## нумеруются по порядку первого появления (#0, #1…). Так эталон, записанный, когда в эффекте

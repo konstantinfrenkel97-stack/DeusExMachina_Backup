@@ -19,6 +19,10 @@ const DANU_GOD := &"danu"
 const MORGAN_GOD := &"morgan"
 const CHERNOBOG_GOD := &"chernobog"
 const SUCCUBUS_RESIST_IGNORED_BY: Array[StringName] = [DANU_GOD, MORGAN_GOD, CHERNOBOG_GOD]
+## Комбинация «Штормовое предупреждение»: Тор начинает бой с меткой Громового молота,
+## Зевс — с метками Нескончаемого шторма (GodCombo.thor_hammer_start_turns / zeus_storm_start_marks).
+const THOR_GOD := &"thor"
+const ZEUS_GOD := &"zeus"
 
 ## id → ожидаемый класс ресурса (для проверки при запуске).
 const EXPECTED := {
@@ -30,6 +34,8 @@ const EXPECTED := {
 	DANU_GOD: "CharacterResource",
 	MORGAN_GOD: "CharacterResource",
 	CHERNOBOG_GOD: "CharacterResource",
+	THOR_GOD: "CharacterResource",
+	ZEUS_GOD: "CharacterResource",
 }
 
 ## Это именно это заклинание? Копия с улучшениями (duplicate) сохраняет id.

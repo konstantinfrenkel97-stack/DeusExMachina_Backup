@@ -185,6 +185,11 @@ func _round_start_regeneration() -> void:
 		for item_reg in hero_reg.get_equipped_items():
 			_item_majesty_regen += item_reg.majesty_regen_per_turn
 			_item_hp_regen_pct += item_reg.hp_regen_percent
+		# Комбинация «Вечный цикл»: HP в начале раунда.
+		if hero_reg.combo_hp_per_round > 0 and hero_reg.current_hp < hero_reg.max_hp:
+			var _ch_before: int = hero_reg.current_hp
+			hero_reg.apply_stat_change("hp", hero_reg.combo_hp_per_round)
+			_events.add_log(Tr.f("✦ [Комбинация] %s восстанавливает %d HP (%d → %d).", [hero_reg.unit_name, hero_reg.current_hp - _ch_before, _ch_before, hero_reg.current_hp]))
 		# Баффы миссии «величие за ход» (BuffEntry.Stat.MAJESTY_PER_TURN, напр. бонус Осириса против немезиса).
 		for _mr_eff in hero_reg.active_effects:
 			if str(_mr_eff.stat) == "majesty_regen":
@@ -350,6 +355,7 @@ func _next_turn():
 	
 	_state.active_unit = _state.turn_order.pop_front()
 	_state.active_unit.turn_open = true
+	_state.active_unit.combo_extra_action_used = false
 	_state.turn_serial += 1
 	_state.duna_turn_heal = 0
 	
@@ -796,6 +802,14 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 	# между ожидающей AI-корутиной и случайным повторным кликом — см. баг-репорт про
 	# "боги ходят сами"), повторный вызов не должен снова тикать эффекты/двигать очередь.
 	if unit.has_acted_this_round or not unit.turn_open:
+		return
+	# Комбинация «Странствия Ронина»: после первого действия — второе в этом же ходу.
+	if after_action and unit.combo_double_action and not unit.combo_extra_action_used and unit.current_hp > 0 \
+			and _state.battle_running and _state.is_player_hero(unit) and not unit.is_stunned:
+		unit.combo_extra_action_used = true
+		_events.add_log(Tr.f("✦ [Комбинация] %s действует ещё раз в этом ходу!", unit.unit_name))
+		_state.waiting_for_player = true
+		_events.player_turn_started.emit(unit)
 		return
 	unit.tick_effects()
 	if unit.current_hp <= 0:

@@ -90,6 +90,18 @@ var death_processed: bool = false
 var phoenix_feather_shield_used: bool = false
 var life_charges: int = 0
 var mission_charges: int = -1
+## Комбинации богов (GodCombo, battle_start.gd::_apply_mission_combos). По умолчанию — нет эффекта.
+## Множитель всего наносимого урона (Команда злодеев: 1.2).
+var combo_damage_mult: float = 1.0
+## Величие не растёт (Команда злодеев); траты величия работают как обычно.
+var combo_no_majesty: bool = false
+## HP в начале каждого раунда (Вечный цикл).
+var combo_hp_per_round: int = 0
+## Атаки лечат на % от нанесённого урона (Странствия Ронина).
+var combo_lifesteal_percent: int = 0
+## Два действия за ход (Странствия Ронина); второе уже использовано в этом ходу.
+var combo_double_action: bool = false
+var combo_extra_action_used: bool = false
 var ultimate_blocked: bool = false
 var jaw_mark_target: Combatant = null
 var moved_this_round: bool = false
@@ -392,7 +404,10 @@ func take_damage(amount: int):
 		died.emit()
 ## Немезиды (is_nemesis) — единственные враги, которые копят и тратят величие, как герои;
 ## обычные враги величия не имеют (см. "Отличительная особенность немезисов — у них есть величие").
-func modify_majesty(amount: int): current_majesty = clampi(current_majesty + amount, 0, 100) if (!is_enemy or is_nemesis or uses_majesty) else 0
+func modify_majesty(amount: int):
+	if amount > 0 and combo_no_majesty:
+		return
+	current_majesty = clampi(current_majesty + amount, 0, 100) if (!is_enemy or is_nemesis or uses_majesty) else 0
 ## Кракен и его щупальца: сдвинуть их нельзя (см. battle_scene.gd::_apply_shift_effect).
 func is_immovable() -> bool: return special_effect_type == Mechanics.KRAKEN_STATS_PER_ALLY or special_effect_type == Mechanics.KRAKEN_TENTACLE
 ## Яматано Орочи «Змеиный король»: немедленно срабатывает тик каждого периодического урона,
