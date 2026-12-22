@@ -42,7 +42,8 @@ func _ready() -> void:
 ##     static func test_cases(full: bool, jobs: int) -> Array
 ## — массив {"name": суффикс или "", "args": [...], "timeout": сек}; пустой массив — сцена
 ## не тест (утилита для скриншотов). Нет функции — один случай без аргументов.
-## Таймаут по умолчанию — DEFAULT_TIMEOUT_SEC, либо const TIMEOUT_SEC в скрипте теста.
+## Таймаут по умолчанию — DEFAULT_TIMEOUT_SEC, либо const TIMEOUT_SEC в скрипте теста;
+## const EXCLUSIVE := true — тест двигает настоящий курсор и идёт без соседей (_may_start).
 func _cases(full: bool, only: String) -> Array:
 	var cases: Array = []
 	var files: Array = Array(DirAccess.get_files_at("res://_test"))
@@ -56,20 +57,33 @@ func _cases(full: bool, only: String) -> Array:
 		var scene: String = "res://_test/" + f
 		var script := load("res://_test/%s.gd" % name) as GDScript
 		var timeout := DEFAULT_TIMEOUT_SEC
+		var exclusive := false
 		var own: Array = [{}]
 		if script != null:
 			var consts := script.get_script_constant_map()
 			if consts.has("TIMEOUT_SEC"):
 				timeout = float(consts["TIMEOUT_SEC"])
+			exclusive = bool(consts.get("EXCLUSIVE", false))
 			if _has_static(script, "test_cases"):
 				own = script.call("test_cases", full, _jobs)
 		for c in own:
 			var suffix: String = str(c.get("name", ""))
 			cases.append({"name": name + ("[%s]" % suffix if suffix != "" else ""), "scene": scene,
-				"args": c.get("args", []), "timeout": float(c.get("timeout", timeout))})
+				"args": c.get("args", []), "timeout": float(c.get("timeout", timeout)), "exclusive": exclusive})
 	if only != "":
 		cases = cases.filter(func(c): return str(c["name"]).contains(only))
 	return cases
+
+## Тест с const EXCLUSIVE := true двигает настоящий курсор (warp_mouse): при параллельном
+## запуске процессы на одном дисплее делят мышь и мешают друг другу (так «нестабильно»
+## падали portrait_drag, preview_blink, cursor_highlight). Такой тест идёт один:
+## ждёт, пока освободятся все слоты, и пока он идёт, другие не стартуют.
+static func _may_start(c: Dictionary, slots: Array) -> bool:
+	if slots.any(func(x): return x != null and bool(x.case.get("exclusive", false))):
+		return false
+	if bool(c.get("exclusive", false)):
+		return slots.all(func(x): return x == null)
+	return true
 
 static func _has_static(script: GDScript, method: String) -> bool:
 	for m in script.get_script_method_list():
@@ -120,7 +134,7 @@ func _run() -> void:
 					timed_out = true
 				_finish(run, timed_out, elapsed / 1000.0)
 				slots[k] = null
-			if next < cases.size():
+			if next < cases.size() and _may_start(cases[next], slots):
 				slots[k] = _start(cases[next], k, exe, project, log_dir, render)
 				next += 1
 		OS.delay_msec(200)
