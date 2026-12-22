@@ -36891,6 +36891,22 @@
 "abil": false
 },
 {
+"ru": "Абсолютный хаос",
+"group": "Missions",
+"where": [
+"Missions/Combos/absolute_chaos.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Все боги получают +10 удачи. Крит восстанавливает 5% здоровья.",
+"group": "Missions",
+"where": [
+"Missions/Combos/absolute_chaos.tres:description"
+],
+"abil": false
+},
+{
 "ru": "Темнейшая ночь",
 "group": "Missions",
 "where": [
@@ -36972,6 +36988,22 @@
 "abil": false
 },
 {
+"ru": "Живущие под солнцем",
+"group": "Missions",
+"where": [
+"Missions/Combos/sun_dwellers.tres:title"
+],
+"abil": false
+},
+{
+"ru": "В начале каждого раунда боги восстанавливают 15 здоровья, противники получают 15 чистого урона.",
+"group": "Missions",
+"where": [
+"Missions/Combos/sun_dwellers.tres:description"
+],
+"abil": false
+},
+{
 "ru": "Воистину бессмертный",
 "group": "Missions",
 "where": [
@@ -36984,6 +37016,22 @@
 "group": "Missions",
 "where": [
 "Missions/Combos/truly_deathless.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Подводный ужас",
+"group": "Missions",
+"where": [
+"Missions/Combos/underwater_horror.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Все противники теряют 1 инициативы, 5 уклонения и 5 точности.",
+"group": "Missions",
+"where": [
+"Missions/Combos/underwater_horror.tres:description"
 ],
 "abil": false
 },
@@ -37016,6 +37064,22 @@
 "group": "Missions",
 "where": [
 "Missions/Combos/villains.tres:description"
+],
+"abil": false
+},
+{
+"ru": "Белый трон",
+"group": "Missions",
+"where": [
+"Missions/Combos/white_throne.tres:title"
+],
+"abil": false
+},
+{
+"ru": "Каждый раз, когда Дану атакует, другие союзники получают +3 урона до конца боя.",
+"group": "Missions",
+"where": [
+"Missions/Combos/white_throne.tres:description"
 ],
 "abil": false
 },

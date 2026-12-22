@@ -23,6 +23,10 @@
   "en": "Return to Hell",
   "es": "Regreso al Infierno"
  },
+ "26dd4a3d9b": {
+  "en": "Absolute Chaos",
+  "es": "Caos absoluto"
+ },
  "277f779371": {
   "en": "Familiar Faces",
   "es": "Caras conocidas"
@@ -83,6 +87,10 @@
   "en": "Welcome to the Depths",
   "es": "Bienvenidos a las Profundidades"
  },
+ "5b5baa1200": {
+  "en": "The White Throne",
+  "es": "El Trono Blanco"
+ },
  "5d448ec872": {
   "en": "The Desert: Third Mission",
   "es": "El Desierto: tercera misión"
@@ -127,6 +135,10 @@
   "en": "The Mountains: Third Mission",
   "es": "Las Montañas: tercera misión"
  },
+ "747d47b1b0": {
+  "en": "All gods gain +10 Luck. A critical hit restores 5% health.",
+  "es": "Todos los dioses obtienen +10 de suerte. Un crítico restaura un 5% de salud."
+ },
  "75510312c0": {
   "en": "Return to Helheim",
   "es": "Regreso a Helheim"
@@ -138,6 +150,10 @@
  "81c4d48e15": {
   "en": "Darkest Night",
   "es": "La noche más oscura"
+ },
+ "8204e38f0f": {
+  "en": "All enemies lose 1 Initiative, 5 Evasion and 5 Accuracy.",
+  "es": "Todos los enemigos pierden 1 de iniciativa, 5 de evasión y 5 de precisión."
  },
  "823dc559b9": {
   "en": "All enemies get −10 Accuracy and −5 Luck.",
@@ -154,6 +170,10 @@
  "83c09a9be6": {
   "en": "Scene",
   "es": "Escena"
+ },
+ "843d44fd15": {
+  "en": "Every time Danu attacks, the other allies gain +3 damage until the end of the battle.",
+  "es": "Cada vez que Danu ataca, los demás aliados obtienen +3 de daño hasta el final del combate."
  },
  "860b964224": {
   "en": "Welcome to the Islands",
@@ -182,6 +202,10 @@
  "9c760a40b5": {
   "en": "← Back",
   "es": "← Atrás"
+ },
+ "a8a262bf98": {
+  "en": "Those Who Live Under the Sun",
+  "es": "Los que viven bajo el sol"
  },
  "ae051e1f4e": {
   "en": "Welcome to the Tunnels",
@@ -215,6 +239,10 @@
   "en": "Susanoo's attacks restore his health by 50% of the damage dealt. On top of that, he acts twice per turn.",
   "es": "Los ataques de Susanoo le restauran salud equivalente al 50% del daño infligido. Además, actúa dos veces por turno."
  },
+ "be13a9bdc7": {
+  "en": "Underwater Horror",
+  "es": "Horror submarino"
+ },
  "be2f65236e": {
   "en": "The Stars: Third Mission",
   "es": "Las Estrellas: tercera misión"
@@ -230,6 +258,10 @@
  "d8bde5283a": {
   "en": "Welcome to Hell",
   "es": "Bienvenidos al Infierno"
+ },
+ "d9fdf08356": {
+  "en": "At the start of each round the gods restore 15 health and enemies take 15 pure damage.",
+  "es": "Al inicio de cada ronda los dioses recuperan 15 de salud y los enemigos reciben 15 de daño puro."
  },
  "df6517444d": {
   "en": "Return to the Desert",

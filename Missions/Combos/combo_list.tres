@@ -9,7 +9,11 @@
 [ext_resource type="Resource" path="res://Missions/Combos/truly_deathless.tres" id="c_5"]
 [ext_resource type="Resource" path="res://Missions/Combos/darkest_night.tres" id="c_6"]
 [ext_resource type="Resource" path="res://Missions/Combos/ronin_wanderings.tres" id="c_7"]
+[ext_resource type="Resource" path="res://Missions/Combos/sun_dwellers.tres" id="c_8"]
+[ext_resource type="Resource" path="res://Missions/Combos/underwater_horror.tres" id="c_9"]
+[ext_resource type="Resource" path="res://Missions/Combos/absolute_chaos.tres" id="c_10"]
+[ext_resource type="Resource" path="res://Missions/Combos/white_throne.tres" id="c_11"]
 
 [resource]
 script = ExtResource("1_list")
-combos = [ExtResource("c_0"), ExtResource("c_1"), ExtResource("c_2"), ExtResource("c_3"), ExtResource("c_4"), ExtResource("c_5"), ExtResource("c_6"), ExtResource("c_7")]
+combos = [ExtResource("c_0"), ExtResource("c_1"), ExtResource("c_2"), ExtResource("c_3"), ExtResource("c_4"), ExtResource("c_5"), ExtResource("c_6"), ExtResource("c_7"), ExtResource("c_8"), ExtResource("c_9"), ExtResource("c_10"), ExtResource("c_11")]

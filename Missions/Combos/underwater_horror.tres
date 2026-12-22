@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="GodCombo" format=3]
+
+[ext_resource type="Script" path="res://Missions/god_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="2_buff"]
+[ext_resource type="Resource" path="res://Gods/Poseidon/Poseidon.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Chernobog/Chernobog.tres" id="god_1"]
+[ext_resource type="Resource" path="res://Gods/Samdi/Samdi.tres" id="god_2"]
+[ext_resource type="Resource" path="res://Gods/Danu/Danu.tres" id="god_3"]
+
+[sub_resource type="Resource" id="buff_1"]
+script = ExtResource("2_buff")
+stat = 6
+value = -1
+
+[sub_resource type="Resource" id="buff_2"]
+script = ExtResource("2_buff")
+stat = 3
+value = -5
+
+[sub_resource type="Resource" id="buff_3"]
+script = ExtResource("2_buff")
+stat = 2
+value = -5
+
+[resource]
+script = ExtResource("1_combo")
+title = "Подводный ужас"
+description = "Все противники теряют 1 инициативы, 5 уклонения и 5 точности."
+gods = [ExtResource("god_0"), ExtResource("god_1"), ExtResource("god_2"), ExtResource("god_3")]
+enemy_buffs = Array[ExtResource("2_buff")]([SubResource("buff_1"), SubResource("buff_2"), SubResource("buff_3")])

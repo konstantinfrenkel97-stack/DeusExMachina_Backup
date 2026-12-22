@@ -53,6 +53,8 @@ func start_new_round():
 
 	_round_start_regeneration()
 
+	_round_start_combo_enemy_damage()
+
 	_round_start_beautiful_stone()
 
 	for unit in _state.heroes_team + _state.enemies_team:
@@ -185,7 +187,7 @@ func _round_start_regeneration() -> void:
 		for item_reg in hero_reg.get_equipped_items():
 			_item_majesty_regen += item_reg.majesty_regen_per_turn
 			_item_hp_regen_pct += item_reg.hp_regen_percent
-		# Комбинация «Вечный цикл»: HP в начале раунда.
+		# Комбинации («Вечный цикл», «Живущие под солнцем»): HP в начале раунда.
 		if hero_reg.combo_hp_per_round > 0 and hero_reg.current_hp < hero_reg.max_hp:
 			var _ch_before: int = hero_reg.current_hp
 			hero_reg.apply_stat_change("hp", hero_reg.combo_hp_per_round)
@@ -208,6 +210,22 @@ func _round_start_regeneration() -> void:
 					_events.add_log(Tr.f("✨ [Артефакт] %s восстанавливает %d HP (%d → %d).", [hero_reg.unit_name, _hp_regen_amount, _hp_before_reg, hero_reg.current_hp]))
 
 ## Артефакт «Красивый камень»: свободное место в отряде — призыв Булыжника.
+## Комбинация «Живущие под солнцем»: чистый урон всем живым врагам в начале раунда.
+func _round_start_combo_enemy_damage() -> void:
+	var dmg: int = _state.combo_enemy_damage_per_round
+	if dmg <= 0:
+		return
+	for enemy in _state.enemies_team.duplicate():
+		if enemy == null or enemy.current_hp <= 0:
+			continue
+		var hp_before: int = enemy.current_hp
+		enemy.take_damage(dmg)
+		_events.add_log(Tr.f("✦ [Комбинация] %s получает %d чистого урона. HP: %d → %d", [enemy.unit_name, hp_before - enemy.current_hp, hp_before, enemy.current_hp]))
+		if enemy.current_hp <= 0:
+			_events.add_log(Tr.f("  → %s повержен!", enemy.unit_name))
+			_unit_events.on_unit_killed(enemy)
+			_formation.compact_team(_state.enemies_team)
+
 func _round_start_beautiful_stone() -> void:
 	# ═══ Артефакт «Красивый камень»: свободное место в отряде героев — призыв Булыжника ═══
 	for hero_bs in _state.heroes_team:

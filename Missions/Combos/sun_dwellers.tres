@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GodCombo" format=3]
+
+[ext_resource type="Script" path="res://Missions/god_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="2_buff"]
+[ext_resource type="Resource" path="res://Gods/Osiris/Osiris.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Set/Set.tres" id="god_1"]
+
+[resource]
+script = ExtResource("1_combo")
+title = "Живущие под солнцем"
+description = "В начале каждого раунда боги восстанавливают 15 здоровья, противники получают 15 чистого урона."
+gods = [ExtResource("god_0"), ExtResource("god_1")]
+team_hp_per_round = 15
+enemy_pure_damage_per_round = 15

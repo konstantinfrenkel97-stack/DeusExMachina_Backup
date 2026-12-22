@@ -3710,6 +3710,9 @@ msgstr "No, es que vivo en el norte."
 msgid "Я бы предпочел не возвращаться."
 msgstr "Preferiría no retomarla."
 
+msgid "Абсолютный хаос"
+msgstr "Caos absoluto"
+
 msgid "Броситься в атаку"
 msgstr "Lanzarse al ataque"
 
@@ -8786,6 +8789,9 @@ msgstr "Susanoo…"
 msgid "Сломать оковы"
 msgstr "Romper los grilletes"
 
+msgid "Белый трон"
+msgstr "El Trono Blanco"
+
 msgid "Нет, не знаток."
 msgstr "No, no soy experta."
 
@@ -11264,6 +11270,9 @@ msgstr "✨ [Bendición] %s recibe la bendición de su ídolo."
 msgid "Часть вселенной"
 msgstr "Parte del universo"
 
+msgid "Все боги получают +10 удачи. Крит восстанавливает 5% здоровья."
+msgstr "Todos los dioses obtienen +10 de suerte. Un crítico restaura un 5% de salud."
+
 msgid "Я о нем говорю, не о тебе."
 msgstr "Hablo de él, no de ti."
 
@@ -12443,6 +12452,9 @@ msgstr "Ya ha creado a este dios"
 msgid "О, это не просто так."
 msgstr "Oh, eso tiene su motivo."
 
+msgid "Все противники теряют 1 инициативы, 5 уклонения и 5 точности."
+msgstr "Todos los enemigos pierden 1 de iniciativa, 5 de evasión y 5 de precisión."
+
 msgid "Но по-своему самая невероятная здесь вы."
 msgstr "Pero, a su manera, la más increíble aquí es usted."
 
@@ -12689,6 +12701,9 @@ msgstr ""
 
 msgid "Создать"
 msgstr "Crear"
+
+msgid "Каждый раз, когда Дану атакует, другие союзники получают +3 урона до конца боя."
+msgstr "Cada vez que Danu ataca, los demás aliados obtienen +3 de daño hasta el final del combate."
 
 msgid "Более-менее, да."
 msgstr "Más o menos, sí."
@@ -14119,6 +14134,9 @@ msgstr "No solo quería. Se zampó a dos de mis hermanos."
 msgid "Он прикладывает к этому немалые усилия."
 msgstr "Se esfuerza mucho para ello."
 
+msgid "  → [Комбинация] %s восстанавливает %d HP за крит (%d → %d)."
+msgstr "  → [Combinación] %s recupera %d HP por el crítico (%d → %d)."
+
 msgid "Хах, молодежная бравада."
 msgstr "Je, bravuconería juvenil."
 
@@ -14870,6 +14888,9 @@ msgstr "Eh..."
 
 msgid "В БОЙ!"
 msgstr "¡AL COMBATE!"
+
+msgid "  → [Комбинация] Союзники %s получают +%d урона до конца боя."
+msgstr "  → [Combinación] Los aliados de %s obtienen +%d de daño hasta el final del combate."
 
 msgid "Минотавр"
 msgstr "Minotauro"
@@ -16319,6 +16340,9 @@ msgstr "Curado"
 
 msgid "(Локи, до этого смотрящий в потолок, молча переводит взгляд на тебя.)"
 msgstr "(Loki, que hasta entonces miraba al techo, desvía en silencio la mirada hacia ti.)"
+
+msgid "Живущие под солнцем"
+msgstr "Los que viven bajo el sol"
 
 msgid "Ну, недаром же я отдал свой глаз."
 msgstr "Bueno, no en vano di mi ojo."
@@ -18517,6 +18541,9 @@ msgstr "Bueno… Para un dios no parece mal rasgo."
 msgid "Зарыться в песок: +40 уклонения на 1 ход, затем случайный враг получает удар 40% атаки."
 msgstr "Enterrarse en la arena: +40 de evasión durante 1 turno; después, un enemigo al azar recibe un golpe del 40 % del ataque."
 
+msgid "Подводный ужас"
+msgstr "Horror submarino"
+
 msgid "  → %s повержен ответным уроном Птицы!"
 msgstr "  → ¡%s cae derrotado por el daño de respuesta del Pájaro!"
 
@@ -18791,6 +18818,9 @@ msgstr "daño periódico %d%s"
 
 msgid "Да я просто… Надеюсь, вы не обижаетесь."
 msgstr "No, es que… Espero que no se ofenda."
+
+msgid "✦ [Комбинация] %s получает %d чистого урона. HP: %d → %d"
+msgstr "✦ [Combinación] %s recibe %d de daño puro. HP: %d → %d"
 
 msgid "Гоплит получает +20 брони и встаёт в стойку до своего следующего хода. Пока стойка активна, каждый, кто его атакует, получает урон {atk:60}."
 msgstr "El hoplita obtiene +20 de armadura y adopta una postura hasta su siguiente turno. Mientras dure, quien lo ataque recibe un daño de {atk:60}."
@@ -21271,6 +21301,9 @@ msgstr "Castigo del cielo"
 
 msgid "Из глубины поднимается имя, которое бог начал забывать."
 msgstr "De las profundidades surge un nombre que el dios había empezado a olvidar."
+
+msgid "В начале каждого раунда боги восстанавливают 15 здоровья, противники получают 15 чистого урона."
+msgstr "Al inicio de cada ronda los dioses recuperan 15 de salud y los enemigos reciben 15 de daño puro."
 
 msgid "При перемещении получает бафф каждой пройденной клетки (1 ход)"
 msgstr "Al desplazarse, obtiene la mejora de cada casilla por la que pasa (1 turno)"

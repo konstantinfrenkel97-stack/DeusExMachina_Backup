@@ -1223,6 +1223,10 @@
   "en": "On the campaign screen you choose sections, open rooms and launch missions. Right-click closes the current window or goes back.",
   "es": "En la pantalla de campaña se eligen secciones, se abren salas y se inician misiones. El clic derecho cierra la ventana actual o vuelve atrás."
  },
+ "9380280c89": {
+  "en": "  → [Combo] %s restores %d HP for a critical hit (%d → %d).",
+  "es": "  → [Combinación] %s recupera %d HP por el crítico (%d → %d)."
+ },
  "93b42bee3a": {
   "en": "  → [Hot Heart] %s reflects %d damage (%d%%) onto %s. HP: %d → %d",
   "es": "  → [Corazón ardiente] %s refleja %d de daño (%d%%) sobre %s. PS: %d → %d"
@@ -1290,6 +1294,10 @@
  "9ab9583c6d": {
   "en": "🏹 [Rain of Arrows] %s deals %d damage to %s. HP: %d → %d",
   "es": "🏹 [Lluvia de flechas] %s inflige %d de daño a %s. PS: %d → %d"
+ },
+ "9b198033be": {
+  "en": "  → [Combo] %s's allies gain +%d damage until the end of the battle.",
+  "es": "  → [Combinación] Los aliados de %s obtienen +%d de daño hasta el final del combate."
  },
  "9b920be4d1": {
   "en": "  → [Miss] %s: effect %s triggers.",
@@ -1558,6 +1566,10 @@
  "c0d00cca37": {
   "en": "✨ [Nemesis] %s receives a buff before the encounter with the Nemesis.",
   "es": "✨ [Némesis] %s recibe una mejora antes del encuentro con la Némesis."
+ },
+ "c10306ae02": {
+  "en": "✦ [Combo] %s takes %d pure damage. HP: %d → %d",
+  "es": "✦ [Combinación] %s recibe %d de daño puro. HP: %d → %d"
  },
  "c1572a2fd7": {
   "en": "  → [I Am Pain] %s also takes damage over time (%d) for %d turns.",

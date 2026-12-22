@@ -771,6 +771,15 @@ func _finish_ability(ctx: AbilityContext) -> void:
 			attacker.apply_stat_change("hp", _ls_heal)
 		if attacker.current_hp > _ls_before:
 			log_lines.append(Tr.f("  → [Комбинация] %s восстанавливает %d HP (%d%% от нанесённого урона): %d → %d.", [attacker.unit_name, attacker.current_hp - _ls_before, attacker.combo_lifesteal_percent, _ls_before, attacker.current_hp]))
+	# ═══ Комбинация «Белый трон»: атака этого бога — остальным союзникам +урон до конца боя ═══
+	if attacker.combo_attack_ally_damage > 0 and (ability.target_type == TargetTypes.ENEMY or ability.target_type == TargetTypes.ALL_ENEMIES):
+		var _wt := attacker.combo_attack_ally_damage
+		for _wt_u in (_state.enemies_team if attacker.is_enemy else _state.heroes_team):
+			if _wt_u == null or _wt_u == attacker or _wt_u.current_hp <= 0:
+				continue
+			_wt_u.apply_stat_change("damage", _wt)
+			_wt_u.active_effects.append(BattleEffect.make("damage", _wt, -1, "combo_attack_ally_damage", &"mission.spell"))
+		log_lines.append(Tr.f("  → [Комбинация] Союзники %s получают +%d урона до конца боя.", [attacker.unit_name, _wt]))
 	# ═══ Индиго: при использовании Охоты/Разорвать — снять все стаки «Взять след» ═══
 	if GameIds.is_ability(ability, GameIds.INDIGO_HUNT) or GameIds.is_ability(ability, GameIds.INDIGO_TEAR):
 		_passives.remove_indigo_trail_buffs(attacker, log_lines)
@@ -1092,6 +1101,12 @@ func _crit_and_location_effects(ctx: AbilityContext) -> void:
 				_sr_u.apply_stat_change("evasion", 7)
 				_sr_u.active_effects.append(BattleEffect.make("evasion", 7, 1, "saru_crit_ev", &"passive.saru"))
 				log_lines.append(Tr.f("  → [Сару] %s получает +7%% уклонения за крит (1 ход).", _sr_u.unit_name))
+	# Комбинация «Абсолютный хаос»: крит бога восстанавливает % от макс. здоровья.
+	if ctx.is_crit and attacker.combo_crit_heal_percent > 0 and attacker.current_hp > 0:
+		var _cc_before := attacker.current_hp
+		attacker.apply_stat_change("hp", maxi(1, int(attacker.max_hp * attacker.combo_crit_heal_percent / 100.0)))
+		if attacker.current_hp > _cc_before:
+			log_lines.append(Tr.f("  → [Комбинация] %s восстанавливает %d HP за крит (%d → %d).", [attacker.unit_name, attacker.current_hp - _cc_before, _cc_before, attacker.current_hp]))
 	# Коатль: пассивка — при крите восстанавливает 5% HP
 	if ctx.is_crit and attacker.special_effect_type == Mechanics.COATL_CRIT_HEAL:
 		var _ct_heal := int(attacker.max_hp * 0.05)

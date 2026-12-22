@@ -99,6 +99,10 @@ var combo_no_majesty: bool = false
 var combo_hp_per_round: int = 0
 ## Атаки лечат на % от нанесённого урона (Странствия Ронина).
 var combo_lifesteal_percent: int = 0
+## Крит лечит на % от макс. здоровья (Абсолютный хаос).
+var combo_crit_heal_percent: int = 0
+## Атака этого бога даёт остальным союзникам +урон до конца боя (Белый трон).
+var combo_attack_ally_damage: int = 0
 ## Два действия за ход (Странствия Ронина); второе уже использовано в этом ходу.
 var combo_double_action: bool = false
 var combo_extra_action_used: bool = false

@@ -21,10 +21,14 @@ class_name GodCombo
 @export var team_no_majesty: bool = false
 ## Каждый раунд живые боги отряда восстанавливают столько HP.
 @export var team_hp_per_round: int = 0
+## Крит бога восстанавливает ему % от максимального здоровья.
+@export var team_crit_heal_percent: int = 0
 
 @export_group("Враги")
 ## Баффы/дебаффы всем врагам на весь бой (напр. периодический урон, −точность).
 @export var enemy_buffs: Array[BuffEntry] = []
+## В начале каждого раунда живые враги получают столько чистого урона.
+@export var enemy_pure_damage_per_round: int = 0
 
 @export_group("Члены комбинации")
 ## Баффы только богам из gods.
@@ -39,6 +43,10 @@ class_name GodCombo
 @export var thor_hammer_start_turns: int = 0
 ## Зевс начинает бой с таким числом меток Нескончаемого шторма.
 @export var zeus_storm_start_marks: int = 0
+## Каждый раз, когда бог из gods атакует (способность по врагам), остальные живые союзники
+## получают столько урона до конца боя. Действует для attack_bonus_god (если задан) или всех из gods.
+@export var member_attack_allies_damage: int = 0
+@export var attack_bonus_god: CharacterResource = null
 
 func god_paths() -> Array[String]:
 	var out: Array[String] = []

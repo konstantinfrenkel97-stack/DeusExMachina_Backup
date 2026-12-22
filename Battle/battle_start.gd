@@ -75,6 +75,7 @@ func _apply_mission_combos(combos: Array[GodCombo]) -> void:
 			if combo.team_no_majesty:
 				hero.combo_no_majesty = true
 			hero.combo_hp_per_round += combo.team_hp_per_round
+			hero.combo_crit_heal_percent += combo.team_crit_heal_percent
 			if not members.has(hero.source_resource_path):
 				continue
 			for buff in combo.member_buffs:
@@ -87,6 +88,8 @@ func _apply_mission_combos(combos: Array[GodCombo]) -> void:
 				hero.combo_lifesteal_percent = maxi(hero.combo_lifesteal_percent, combo.member_lifesteal_percent)
 			if combo.member_double_action:
 				hero.combo_double_action = true
+			if combo.member_attack_allies_damage > 0 and (combo.attack_bonus_god == null or combo.attack_bonus_god.resource_path == hero.source_resource_path):
+				hero.combo_attack_ally_damage += combo.member_attack_allies_damage
 			if combo.thor_hammer_start_turns > 0 and hero.unit_id == GameIds.THOR_GOD:
 				hero.active_effects.append(BattleEffect.make("trigger_marker", 0, combo.thor_hammer_start_turns).with_id(Stats.THOR_HAMMER_OF_LIGHTNING).with_source(&"thor.hammer_of_lightning"))
 			if combo.zeus_storm_start_marks > 0 and hero.unit_id == GameIds.ZEUS_GOD:
@@ -99,6 +102,7 @@ func _apply_mission_combos(combos: Array[GodCombo]) -> void:
 			for buff in combo.enemy_buffs:
 				if buff != null:
 					_apply_mission_buff(buff, enemy)
+		_state.combo_enemy_damage_per_round += combo.enemy_pure_damage_per_round
 		_events.add_log(Tr.f("✦ Комбинация «%s»: %s", [Localization.text_from(combo, "title", combo.title), Localization.text_from(combo, "description", combo.description)]))
 	if not combos.is_empty():
 		_scene.notify_units_changed()

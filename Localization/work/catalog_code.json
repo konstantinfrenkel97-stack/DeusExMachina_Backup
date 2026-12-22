@@ -14754,5 +14754,32 @@
   ],
   "abil": false,
   "code": true
+ },
+ {
+  "ru": "  → [Комбинация] Союзники %s получают +%d урона до конца боя.",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_abilities.gd:782"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "  → [Комбинация] %s восстанавливает %d HP за крит (%d → %d).",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_abilities.gd:1109"
+  ],
+  "abil": false,
+  "code": true
+ },
+ {
+  "ru": "✦ [Комбинация] %s получает %d чистого урона. HP: %d → %d",
+  "group": "code/Battle",
+  "where": [
+   "Battle/battle_turns.gd:223"
+  ],
+  "abil": false,
+  "code": true
  }
 ]

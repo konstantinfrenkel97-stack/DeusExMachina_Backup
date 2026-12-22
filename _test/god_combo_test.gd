@@ -23,12 +23,16 @@ const CASES := {
 	"cycle": ["res://Missions/Hell/welcome_to_hell.tres", ["res://Gods/Hades/Hades.tres", "res://Gods/Shiva/Shiva.tres", "res://Gods/Odin/Odin.tres", "res://Gods/Danu/Danu.tres"], ["eternal_cycle"]],
 	"night": ["res://Missions/Ships/welcome_to_ships.tres", ["res://Gods/Samdi/Samdi.tres", "res://Gods/Chernobog/Chernobog.tres", "res://Gods/Hades/Hades.tres", "res://Gods/Morgan/Morgan.tres"], ["darkest_night"]],
 	"beauty": ["res://Missions/Garden/welcome_to_garden.tres", ["res://Gods/Danu/Danu.tres", "res://Gods/Morgan/Morgan.tres", "res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres"], ["killer_beauty"]],
+	"sun": ["res://Missions/Desert/welcome_to_desert.tres", ["res://Gods/Osiris/Osiris.tres", "res://Gods/Set/Set.tres", "res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres"], ["sun_dwellers"]],
+	"underwater": ["res://Missions/Depths/welcome_to_depths.tres", ["res://Gods/Poseidon/Poseidon.tres", "res://Gods/Chernobog/Chernobog.tres", "res://Gods/Samdi/Samdi.tres", "res://Gods/Danu/Danu.tres"], ["underwater_horror"]],
+	"chaos": ["res://Missions/Jungle/welcome_to_jungle.tres", ["res://Gods/Shiva/Shiva.tres", "res://Gods/Loki/Loki.tres", "res://Gods/Set/Set.tres", "res://Gods/Samdi/Samdi.tres"], ["absolute_chaos"]],
+	"throne": ["res://Missions/Ships/welcome_to_ships.tres", ["res://Gods/Samdi/Samdi.tres", "res://Gods/Osiris/Osiris.tres", "res://Gods/Set/Set.tres", "res://Gods/Danu/Danu.tres"], ["sun_dwellers", "white_throne"]],
 	"none": ["res://Missions/Helheim/welcome_to_helheim_mission.tres", ["res://Gods/Loki/Loki.tres", "res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres", "res://Gods/Poseidon/Poseidon.tres"], []],
 }
 
 static func test_cases(_full: bool, _jobs: int) -> Array:
 	var out: Array = []
-	for c in ["villains", "kings", "storm", "cycle", "night", "beauty", "none"]:
+	for c in ["villains", "kings", "storm", "cycle", "night", "beauty", "sun", "underwater", "chaos", "throne", "none"]:
 		out.append({"name": c, "args": ["--case=" + c]})
 	return out
 
@@ -251,6 +255,66 @@ func _check_beauty(scn) -> void:
 		if h.evasion != base.evasion + 30: _f("%s: уклонение %d, ожидалось %d" % [h.unit_name, h.evasion, base.evasion + 30])
 		if absf(h.crit_chance - (base.crit_chance + 0.30)) > 0.001: _f("%s: удача %.2f, ожидалось %.2f" % [h.unit_name, h.crit_chance, base.crit_chance + 0.30])
 
+func _check_sun(scn) -> void:
+	var lines := _battle_log(scn)
+	# В журнале на русском слова урона/HP заменяются значками — ищем по имени врага.
+	var names: Array = []
+	for e in scn.state.enemies_team: if e != null: names.append(e.unit_name)
+	# Скобки в журнале экранированы ([lb]…[rb]) — ищем само слово.
+	var dmg := lines.filter(func(t): return str(t).contains("Комбинация[rb]") and str(t).contains("получает 15") and names.any(func(n): return str(t).contains(n)))
+	print("SUN enemy damage=", dmg.slice(0, 3), " per_round=", scn.state.combo_enemy_damage_per_round)
+	if scn.state.combo_enemy_damage_per_round != 15: _f("нет 15 чистого урона врагам за раунд")
+	if dmg.is_empty(): _f("в начале раунда враги не получили чистый урон")
+	for h in scn.state.heroes_team:
+		if h != null and h.combo_hp_per_round != 15: _f("%s: нет +15 HP за раунд" % h.unit_name)
+
+func _check_underwater(scn) -> void:
+	for e in scn.state.enemies_team:
+		if e == null: continue
+		var ok := ["initiative:-1", "evasion:-5", "accuracy:-5"].all(func(k): return e.active_effects.any(func(x): return "%s:%d" % [str(x.stat), x.value] == k))
+		print("ENEMY %s initiative=%d evasion=%d accuracy=%d" % [e.unit_name, e.initiative, e.evasion, e.accuracy])
+		if not ok: _f("%s: нет −1 инициативы / −5 уклонения / −5 точности" % e.unit_name)
+
+func _check_chaos(scn) -> void:
+	for h in scn.state.heroes_team:
+		if h == null: continue
+		var base := _fresh(h)
+		var luck: Array = h.active_effects.filter(func(x): return str(x.stat) == "luck" and x.value == 10 and x.duration == -1)
+		print("HERO %s crit=%.2f (без %.2f)" % [h.unit_name, h.crit_chance, base.crit_chance])
+		if luck.is_empty() or h.crit_chance < base.crit_chance + 0.10 - 0.001: _f("%s: нет +10 удачи" % h.unit_name)
+		if h.combo_crit_heal_percent != 5: _f("%s: нет лечения за крит" % h.unit_name)
+	# Настоящее действие с гарантированным критом (удача 100% — только для проверки лечения).
+	var u = scn.state.active_unit
+	u.current_hp = maxi(1, u.max_hp / 2)
+	u.base_crit_chance = 1.0
+	u.crit_modifier = 1.0
+	var log0 := log.size()
+	await _act(scn, true)
+	var heal := log.slice(log0).filter(func(t): return t.contains("[Комбинация]") and t.contains("за крит"))
+	print("CHAOS ", log.slice(log0).filter(func(t): return t.contains("использует") or t.contains("Комбинация") or t.contains("Крит") or t.contains("крит")).slice(0, 6))
+	if heal.is_empty(): print("NOTE: атака промахнулась — лечение за крит не проверено") if log.slice(log0).any(func(t): return t.contains("Промах") or t.contains("промах")) else _f("крит не восстановил здоровье")
+
+func _check_throne(scn) -> void:
+	await _check_sun(scn)
+	var danu := _hero(scn, &"danu")
+	if danu == null or danu.combo_attack_ally_damage != 3: _f("у Дану нет эффекта Белого трона"); return
+	var t1 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t1 < 60000:
+		await get_tree().process_frame
+		if not scn.state.battle_running: break
+		if scn.state.waiting_for_player and scn.state.active_unit != null:
+			if scn.state.active_unit == danu: break
+			scn._turns.on_skip_turn_pressed()
+	if scn.state.active_unit != danu: _f("не дождались хода Дану"); return
+	var before := {}
+	for h in scn.state.heroes_team: if h != null: before[h] = h.damage
+	await _act(scn, true)
+	for h in before:
+		if h.current_hp <= 0: continue
+		var want: int = before[h] + (0 if h == danu else 3)
+		print("THRONE %s damage %d → %d" % [h.unit_name, before[h], h.damage])
+		if h.damage != want and not (h != danu and h.damage > before[h]): _f("%s: урон %d, ожидалось %d" % [h.unit_name, h.damage, want])
+
 func _check_none(scn) -> void:
 	for h in scn.state.heroes_team:
 		if h == null: continue
@@ -259,13 +323,14 @@ func _check_none(scn) -> void:
 
 ## Действие активного бога: первая доступная способность по первому живому врагу
 ## (настоящие обработчики кнопки способности и выбора цели).
-func _act(scn) -> void:
+func _act(scn, attack_only := false) -> void:
 	var u = scn.state.active_unit
 	var enemy = null
 	for e in scn.state.enemies_team: if e != null and e.current_hp > 0: enemy = e; break
 	for i in u.active_abilities.size():
 		var ab = u.active_abilities[i]
 		if ab == null or not scn._targeting.is_ability_usable(u, ab): continue
+		if attack_only and ab.target_type != TargetTypes.ENEMY and ab.target_type != TargetTypes.ALL_ENEMIES: continue
 		scn._targeting.on_ability_clicked(i)
 		if scn.waiting_for_target:
 			var tgt = enemy if ab.target_type == TargetTypes.ENEMY or ab.target_type == TargetTypes.ALL_ENEMIES else u

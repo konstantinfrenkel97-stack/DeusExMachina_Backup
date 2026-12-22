@@ -270,7 +270,8 @@ func _state(scn) -> String:
 const IGNORED_FIELDS := ["unit_id", "_source_unit_name", "ai", "_last_debuff_block_text", "mech"]
 const SOURCE_KEYS := ["source_ability", "source_id"]
 const COMBO_DEFAULTS := {"combo_damage_mult": 1.0, "combo_no_majesty": false, "combo_hp_per_round": 0,
-	"combo_lifesteal_percent": 0, "combo_double_action": false, "combo_extra_action_used": false}
+	"combo_lifesteal_percent": 0, "combo_double_action": false, "combo_extra_action_used": false,
+	"combo_crit_heal_percent": 0, "combo_attack_ally_damage": 0}
 
 ## Источник эффекта сравнивается по СТРУКТУРЕ, а не по значению: у каждого бойца источники
 ## нумеруются по порядку первого появления (#0, #1…). Так эталон, записанный, когда в эффекте

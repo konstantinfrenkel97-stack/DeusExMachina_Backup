@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GodCombo" format=3]
+
+[ext_resource type="Script" path="res://Missions/god_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://Missions/buff_entry.gd" id="2_buff"]
+[ext_resource type="Resource" path="res://Gods/Osiris/Osiris.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Set/Set.tres" id="god_1"]
+[ext_resource type="Resource" path="res://Gods/Samdi/Samdi.tres" id="god_2"]
+[ext_resource type="Resource" path="res://Gods/Danu/Danu.tres" id="god_3"]
+
+[resource]
+script = ExtResource("1_combo")
+title = "Белый трон"
+description = "Каждый раз, когда Дану атакует, другие союзники получают +3 урона до конца боя."
+gods = [ExtResource("god_0"), ExtResource("god_1"), ExtResource("god_2"), ExtResource("god_3")]
+member_attack_allies_damage = 3
+attack_bonus_god = ExtResource("god_3")

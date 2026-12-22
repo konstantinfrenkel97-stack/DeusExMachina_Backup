@@ -11,6 +11,8 @@ class_name BattleState
 
 ## Команды по позициям 0–3; null — пустая клетка. Большой юнит занимает две клетки.
 var heroes_team: Array[Combatant] = [null, null, null, null]
+## Комбинация «Живущие под солнцем»: чистый урон всем врагам в начале каждого раунда.
+var combo_enemy_damage_per_round: int = 0
 var enemies_team: Array[Combatant] = [null, null, null, null]
 ## Для паузы HERO_TO_ENEMY_TURN_DELAY_SEC — true, если последний закончивший ход
 ## юнит был героем (см. _next_turn()); сбрасывается в false, как только пауза
