@@ -76,10 +76,6 @@ const ROSTER_Z_INDEX := 80
 # Единый фиксированный размер окна для всех комнат кампании (Сад творения,
 # Библиотека, Весы) — не меняется от вкладки к вкладке и от шага к шагу.
 const ROOM_PANEL_SIZE := Vector2(980, 640)
-const SCALES_COMMON_TO_RARE_COST := 800
-const SCALES_RARE_TO_EPIC_THOUGHTS_COST := 1200
-const SCALES_BUY_ESSENCE_COST := 600
-const SCALES_SELL_ESSENCE_GAIN := 400
 const SCALES_ITEM_SLOT_SIZE := Vector2(164.0, 164.0)
 const SCALES_ARTIFACT_CARD_SIZE := Vector2(128.0, 144.0)
 const _STAT_ICON_SIZE := Vector2(24.0, 24.0)

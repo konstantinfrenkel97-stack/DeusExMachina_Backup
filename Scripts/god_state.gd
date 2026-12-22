@@ -8,7 +8,7 @@ class_name GodState
 ## Теперь CampaignState.gods (CampaignGods) хранит GodState и меняет только нужное поле
 ## (CampaignState.gods.update_god_state). В сохранение пишется to_dict() — формат прежний.
 
-const MAX_FORGETTING := 5.0
+const MAX_FORGETTING := Forgetting.MAX
 const SLOT_COUNT := 3  # оружие, броня, безделушка
 
 var forgetting_level: float = 0.0

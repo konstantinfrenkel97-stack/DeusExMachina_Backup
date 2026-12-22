@@ -41,6 +41,18 @@ class_name LocationResource
 @export var battle_music_path: String = ""
 @export var non_battle_music_path: String = ""
 
+## Числовые правила боя на локации (текст правила для игрока — rule_text).
+## Особые механики локаций, которые не сводятся к числу, — в Battle/battle_locations.gd.
+@export_group("Правила боя")
+## Множитель урона от способностей (не действует на периодический урон).
+@export var ability_damage_multiplier: float = 1.0
+## Множитель критического урона.
+@export var crit_multiplier: float = 2.0
+## Множитель стоимости заклинаний в очках фантазии.
+@export var spell_cost_multiplier: float = 1.0
+## Можно применить два заклинания за раунд.
+@export var two_spells_per_round: bool = false
+
 func get_display_name() -> String:
 	return Tr.t(location_name)
 

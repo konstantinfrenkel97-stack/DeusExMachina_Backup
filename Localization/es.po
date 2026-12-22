@@ -540,6 +540,9 @@ msgstr "¿Estamos jugando a «enumera lo evidente»?"
 msgid "🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d."
 msgstr "🐍 [Escudo de la muerte] %s no muere: PS al máximo (%d), majestad perdida (%d → 0). Escudos restantes: %d."
 
+msgid "Продать эссенцию\n%d {мысль|мысли|мыслей}"
+msgstr "Vender esencia\n%d {pensamiento|pensamientos}"
+
 msgid "Обратно в строй"
 msgstr "¡A la formación!"
 
@@ -2335,9 +2338,6 @@ msgstr ""
 "Notan el regusto agrio de la sangre en el agua. Siguiendo el rastro carmesí, encuentran a una joven sirena atrapada en una red con púas. Las cuchillas metálicas le han rasgado la piel delicada y las escamas, todavía jóvenes y flexibles. De los cortes manan hilillos de sangre y, si hasta ustedes los notan, no cabe duda de que pronto llegarán los tiburones.\n"
 "Y, en efecto: ven cómo se les acerca a toda velocidad una manada de siluetas humanoides con cabeza de tiburón."
 
-msgid "Продать эссенцию\n400 мыслей"
-msgstr "Vender esencia\n400 pensamientos"
-
 msgid "Ой, ну ладно. Чувствую, скучно с вами точно не будет."
 msgstr "Ay, está bien. Algo me dice que con usted no me voy a aburrir."
 
@@ -3990,9 +3990,6 @@ msgstr "Y un vacío que se lo traga todo."
 msgid "Почему вы полуголая?"
 msgstr "¿Por qué está medio desnuda?"
 
-msgid "Стоимость улучшения: 1200 мыслей и 1 выбранная эссенция"
-msgstr "Coste de mejora: 1200 pensamientos y 1 esencia seleccionada"
-
 msgid "Танец джунглей"
 msgstr "Danza de la jungla"
 
@@ -4103,6 +4100,9 @@ msgstr "Seguramente no deberían oír lo que se discute aquí. Tan sigilosamente
 
 msgid "Не может промахнуться."
 msgstr "No puede fallar."
+
+msgid "Стоимость улучшения: %d {мысль|мысли|мыслей} и 1 выбранная эссенция"
+msgstr "Coste de mejora: %d {pensamiento|pensamientos} y 1 esencia seleccionada"
 
 msgid "Ииииии!!!"
 msgstr "¡¡¡Iiiiii!!!"
@@ -11583,6 +11583,9 @@ msgstr "Un terror sin fin"
 msgid "  → [Кукла вуду] Метка на %s: 50%% урона и дебаффы уходят юниту позади (2 хода)."
 msgstr "  → [Muñeco vudú] Marca sobre %s: el 50%% del daño y las penalizaciones pasan a la unidad de detrás (2 turnos)."
 
+msgid "Купить эссенцию\n%d {мысль|мысли|мыслей}"
+msgstr "Comprar esencia\n%d {pensamiento|pensamientos}"
+
 msgid "Ты знаешь. Ты чертовски пугаешь меня."
 msgstr "¿Sabes? Me das un miedo de mil demonios."
 
@@ -18166,9 +18169,6 @@ msgstr "Bienvenidos a las Estrellas"
 msgid "Где наши мысли становятся правдой."
 msgstr "Donde nuestros pensamientos se hacen realidad."
 
-msgid "Купить эссенцию\n600 мыслей"
-msgstr "Comprar esencia\n600 pensamientos"
-
 msgid "Да и глупость все это. Только время и силы тратит."
 msgstr "Además, todo eso son tonterías. Solo malgasta tiempo y energía."
 
@@ -18639,6 +18639,9 @@ msgstr "Sarcófago: el objetivo es invulnerable hasta el siguiente turno de Set.
 
 msgid "Вы взлетаете и, маскируясь среди облаков, оказываетесь с тварями на одном уровне. Выждав момент, вы врываетесь в круг птиц. Они в хаосе разлетаются, не готовые к вашему броску."
 msgstr "Alzan el vuelo y, camuflados entre las nubes, se colocan a la misma altura que las criaturas. Esperando el momento oportuno, irrumpen en el círculo de aves. Estas se dispersan en desbandada, sin estar preparadas para su embestida."
+
+msgid "Стоимость улучшения: %d {мысль|мысли|мыслей}"
+msgstr "Coste de mejora: %d {pensamiento|pensamientos}"
 
 msgid "Любопытно."
 msgstr "Curioso."
@@ -22806,9 +22809,6 @@ msgstr "«%s»\n%s | Dioses: %d"
 
 msgid "🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%."
 msgstr "🔥 [Loki] ¡Ragnarök! Probabilidad de crítico duplicada: %d%% → %d%%."
-
-msgid "Стоимость улучшения: 800 мыслей"
-msgstr "Coste de mejora: 800 pensamientos"
 
 msgid "Да… Наверное, ты прав. Глупый вопрос, прости."
 msgstr "Sí… Seguramente tienes razón. Pregunta tonta, perdona."

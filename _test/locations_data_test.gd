@@ -15,11 +15,27 @@ func _f(m): fails += 1; print("FAIL: ", m)
 
 func _ready() -> void:
 	_check_resources()
+	_check_battle_rules()
 	_check_missions()
 	_check_code()
 	_check_creation()
 	print("LOCATIONS DATA TEST FAILS=", fails)
 	get_tree().quit(0)
+
+## Числовые правила боя — поля ресурса; CombatManager отдаёт их для выбранной локации.
+## Значения — те, что раньше были зашиты в combat_manager.gd (и что обещает rule_text).
+func _check_battle_rules() -> void:
+	var expected := {"arena": [1.2, 2.0, 1.0, false], "jungle": [1.0, 3.0, 1.0, false], "castle": [1.0, 2.0, 1.5, true]}
+	for loc: LocationResource in Locations.all():
+		var id := String(loc.id)
+		var want: Array = expected.get(id, [1.0, 2.0, 1.0, false])
+		CombatManager.select_location(id)
+		var got := [CombatManager.get_damage_multiplier(), CombatManager.get_crit_multiplier(), CombatManager.get_spell_cost_multiplier(), CombatManager.can_cast_two_spells()]
+		for i in 4:
+			var ok: bool = got[i] == want[i] if i == 3 else is_equal_approx(float(got[i]), float(want[i]))
+			if not ok: _f("%s: правило боя %d = %s, ожидалось %s" % [id, i, got[i], want[i]])
+	CombatManager.selected_location = null
+	if CombatManager.get_crit_multiplier() != 2.0 or CombatManager.get_damage_multiplier() != 1.0: _f("без локации правила не по умолчанию")
 
 func _check_resources() -> void:
 	var all := Locations.all()

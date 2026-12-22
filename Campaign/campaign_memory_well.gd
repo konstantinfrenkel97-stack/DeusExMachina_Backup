@@ -26,8 +26,6 @@ const LIST_ROW_HEIGHT := 66.0
 const LIST_FACE_SIZE := 52.0
 const DETAIL_FACE_SIZE := 120.0
 const RITUAL_ICON_SIZE := 96.0  # картинка со свечением; сам медальон — 2/3 от неё
-const FORGETTING_SEGMENTS := 5
-const FORGETTING_DANGER_LEVEL := 4.0
 
 const ICON_FORGET_PAIN := "res://UI/Rooms/well_forget_pain.png"
 const ICON_REMEMBER_PAST := "res://UI/Rooms/well_remember_past.png"
@@ -35,8 +33,6 @@ const THOUGHTS_ICON := "res://Essence/Thoughts.png"
 
 const HP_FILL_COLOR := Color(0.81, 0.24, 0.2, 1.0)
 const BAR_BG_COLOR := Color(0.05, 0.05, 0.08, 0.9)
-const FORGETTING_COLOR := Color(0.67, 0.51, 0.9, 1.0)
-const FORGETTING_DANGER_COLOR := Color(0.9, 0.31, 0.27, 1.0)
 const SEGMENT_BORDER_COLOR := Color(0.35, 0.31, 0.43, 1.0)
 const PENALTY_COLOR := Color(0.92, 0.4, 0.34, 1.0)
 const EFFECT_COLOR := Color(0.47, 0.82, 0.58, 1.0)
@@ -246,10 +242,10 @@ func _make_god_row(path: String) -> Control:
 	fg_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fg_head.add_child(fg_lbl)
 	var fg_val := Label.new()
-	fg_val.text = _format_level(fg)
+	fg_val.text = Forgetting.format_level(fg)
 	fg_val.theme_type_variation = &"Label13"
-	if fg >= FORGETTING_DANGER_LEVEL:
-		fg_val.add_theme_color_override("font_color", FORGETTING_DANGER_COLOR)
+	if fg >= Forgetting.DANGER_LEVEL:
+		fg_val.add_theme_color_override("font_color", Forgetting.DANGER_COLOR)
 	fg_head.add_child(fg_val)
 	right.add_child(_make_forgetting_segments(fg, Vector2(104, 8), 3))
 
@@ -295,7 +291,7 @@ func _make_detail() -> Control:
 	stats.add_child(name_lbl)
 	stats.add_child(_make_value_row(Tr.t("Здоровье"), "%d / %d" % [cur_hp, max_hp]))
 	stats.add_child(_make_flat_bar(float(cur_hp), float(maxi(1, max_hp)), HP_FILL_COLOR, Vector2(0, 12)))
-	stats.add_child(_make_value_row(Tr.t("Забвение"), Tr.f("%s из %d", [_format_level(fg), FORGETTING_SEGMENTS])))
+	stats.add_child(_make_value_row(Tr.t("Забвение"), Tr.f("%s из %d", [Forgetting.format_level(fg), Forgetting.SEGMENTS])))
 	var segments := _make_forgetting_segments(fg, Vector2(0, 14), 6)
 	segments.name = "MemoryWellForgettingBar"
 	stats.add_child(segments)
@@ -478,8 +474,8 @@ func _make_forgetting_segments(level: float, min_size: Vector2, gap: int) -> HBo
 	row.custom_minimum_size = min_size
 	row.add_theme_constant_override("separation", gap)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var color := FORGETTING_DANGER_COLOR if level >= FORGETTING_DANGER_LEVEL else FORGETTING_COLOR
-	for i in FORGETTING_SEGMENTS:
+	var color := Forgetting.bar_color(level)
+	for i in Forgetting.SEGMENTS:
 		var seg := _make_flat_bar(clampf(level - float(i), 0.0, 1.0), 1.0, color, Vector2(0, min_size.y))
 		seg.step = 0.0
 		seg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -506,11 +502,6 @@ func _god_name(res: CharacterResource) -> String:
 	return display_name
 
 ## 2.5 → «2,5», 2.0 → «2».
-func _format_level(level: float) -> String:
-	if is_equal_approx(level, roundf(level)):
-		return str(int(roundf(level)))
-	return ("%.1f" % level).replace(".", ",")
-
 func _forgetting_tutorial_active() -> bool:
 	return CampaignState.forgetting_tutorial_stage == CampaignState.FORGETTING_TUTORIAL_ACTIVE
 

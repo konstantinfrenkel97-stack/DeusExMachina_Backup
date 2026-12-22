@@ -428,9 +428,6 @@ const ATTACK_SFX_VOLUME_SCALE_WITH_VOICE := 0.7
 ## отрисовывались бы визуально в один и тот же момент времени.
 const THUNDER_WRATH_HIT_GAP_SEC := 0.5
 
-# ═══ Яматано Орочи: общий пул щитов смерти команды (счётчик — state.orochi_death_shields) ═══
-const OROCHI_MAX_SHIELDS := UnitMechanics.OROCHI_MAX_SHIELDS
-
 # ══════════════════════════════════════════════
 #  ЭФФЕКТЫ СПОСОБНОСТЕЙ НА ЦЕЛЯХ
 # ══════════════════════════════════════════════

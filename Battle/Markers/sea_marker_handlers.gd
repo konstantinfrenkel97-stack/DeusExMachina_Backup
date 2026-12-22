@@ -155,7 +155,7 @@ func _orochi_endless_growth(ctx: AbilityContext) -> void:
 		return
 	var _eg_before: int = _state.orochi_death_shields
 	_passives.set_orochi_shields(_state.orochi_death_shields + 1)
-	ctx.log_lines.append(Tr.f("  → [Нескончаемый рост] Щитов смерти: %d → %d (максимум %d).", [_eg_before, _state.orochi_death_shields, BattleScene.OROCHI_MAX_SHIELDS]))
+	ctx.log_lines.append(Tr.f("  → [Нескончаемый рост] Щитов смерти: %d → %d (максимум %d).", [_eg_before, _state.orochi_death_shields, UnitMechanics.OROCHI_MAX_SHIELDS]))
 
 # ═══ Кракен: «Ярость океана» — за каждое живое щупальце случайный противник получает 150% урона;
 # если все щупальца мертвы — 150% урона получает сам Кракен ═══

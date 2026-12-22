@@ -540,6 +540,9 @@ msgstr "Are we playing \"state the obvious\"?"
 msgid "🐍 [Щит смерти] %s не погибает: полное HP (%d), величие потеряно (%d → 0). Щитов осталось: %d."
 msgstr "🐍 [Death Shield] %s doesn't die: full HP (%d), Majesty lost (%d → 0). Shields left: %d."
 
+msgid "Продать эссенцию\n%d {мысль|мысли|мыслей}"
+msgstr "Sell essence\n%d {thought|thoughts}"
+
 msgid "Обратно в строй"
 msgstr "Back in Line"
 
@@ -2335,9 +2338,6 @@ msgstr ""
 "You taste the sourish tang of blood in the water. Following the crimson trail, you find a young mermaid caught in a spiked net. The metal blades have slashed her delicate skin and her still-young, supple scales. Rivulets of blood trickle from the cuts, and if even you can sense them, there's no doubt sharks will be along soon.\n"
 "And indeed: you see a pack of humanoid silhouettes with shark heads swiftly approaching."
 
-msgid "Продать эссенцию\n400 мыслей"
-msgstr "Sell essence\n400 thoughts"
-
 msgid "Ой, ну ладно. Чувствую, скучно с вами точно не будет."
 msgstr "Oh, all right. Something tells me it won't be boring with you around."
 
@@ -3990,9 +3990,6 @@ msgstr "And a void that swallows everything."
 msgid "Почему вы полуголая?"
 msgstr "Why are you half-naked?"
 
-msgid "Стоимость улучшения: 1200 мыслей и 1 выбранная эссенция"
-msgstr "Upgrade cost: 1200 thoughts and 1 selected essence"
-
 msgid "Танец джунглей"
 msgstr "Jungle Dance"
 
@@ -4103,6 +4100,9 @@ msgstr "You probably shouldn't be hearing what's being discussed here. As quietl
 
 msgid "Не может промахнуться."
 msgstr "Cannot miss."
+
+msgid "Стоимость улучшения: %d {мысль|мысли|мыслей} и 1 выбранная эссенция"
+msgstr "Upgrade cost: %d {thought|thoughts} and 1 selected essence"
 
 msgid "Ииииии!!!"
 msgstr "Eeeeee!!!"
@@ -11583,6 +11583,9 @@ msgstr "Terror Without End"
 msgid "  → [Кукла вуду] Метка на %s: 50%% урона и дебаффы уходят юниту позади (2 хода)."
 msgstr "  → [Voodoo Doll] Mark on %s: 50%% of damage and debuffs go to the unit behind (2 turns)."
 
+msgid "Купить эссенцию\n%d {мысль|мысли|мыслей}"
+msgstr "Buy essence\n%d {thought|thoughts}"
+
 msgid "Ты знаешь. Ты чертовски пугаешь меня."
 msgstr "You know. You scare the hell out of me."
 
@@ -18164,9 +18167,6 @@ msgstr "Welcome to the Stars"
 msgid "Где наши мысли становятся правдой."
 msgstr "Where our thoughts become truth."
 
-msgid "Купить эссенцию\n600 мыслей"
-msgstr "Buy essence\n600 thoughts"
-
 msgid "Да и глупость все это. Только время и силы тратит."
 msgstr "It's all nonsense anyway. Just wastes time and energy."
 
@@ -18637,6 +18637,9 @@ msgstr "Sarcophagus: the target is invulnerable until Set's next turn."
 
 msgid "Вы взлетаете и, маскируясь среди облаков, оказываетесь с тварями на одном уровне. Выждав момент, вы врываетесь в круг птиц. Они в хаосе разлетаются, не готовые к вашему броску."
 msgstr "You take to the air and, hiding among the clouds, end up at the same level as the creatures. Biding your time, you burst into the circle of birds. They scatter in chaos, unprepared for your attack."
+
+msgid "Стоимость улучшения: %d {мысль|мысли|мыслей}"
+msgstr "Upgrade cost: %d {thought|thoughts}"
 
 msgid "Любопытно."
 msgstr "Curious."
@@ -22804,9 +22807,6 @@ msgstr "\"%s\"\n%s | Gods: %d"
 
 msgid "🔥 [Локи] Рагнарек! Шанс крита удвоен: %d%% → %d%%."
 msgstr "🔥 [Loki] Ragnarok! Crit chance doubled: %d%% → %d%%."
-
-msgid "Стоимость улучшения: 800 мыслей"
-msgstr "Upgrade cost: 800 thoughts"
 
 msgid "Да… Наверное, ты прав. Глупый вопрос, прости."
 msgstr "Yeah… You're probably right. Silly question, sorry."

@@ -23,3 +23,4 @@ enemy_dir = "res://Enemies/Civilization/Arena/"
 nemesis_dir = ""
 battle_music_path = "res://Sounds/Location_Backgrounds/Arena_battle.mp3"
 non_battle_music_path = "res://Sounds/Location_Backgrounds/Arena_non_battle.mp3"
+ability_damage_multiplier = 1.2

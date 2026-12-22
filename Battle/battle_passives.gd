@@ -840,11 +840,11 @@ func _orochi_alive_on_field() -> bool:
 func init_orochi_pool() -> void:
 	for e in _state.enemies_team:
 		if e != null and e.special_effect_type == Mechanics.OROCHI_SHARED_SHIELDS:
-			set_orochi_shields(BattleScene.OROCHI_MAX_SHIELDS)
+			set_orochi_shields(UnitMechanics.OROCHI_MAX_SHIELDS)
 			return
 
 func set_orochi_shields(value: int) -> void:
-	_state.orochi_death_shields = clampi(value, 0, BattleScene.OROCHI_MAX_SHIELDS)
+	_state.orochi_death_shields = clampi(value, 0, UnitMechanics.OROCHI_MAX_SHIELDS)
 	var seen: Dictionary = {}
 	for e in _state.enemies_team:
 		if e == null or seen.has(e) or e.special_effect_type != Mechanics.OROCHI_SHARED_SHIELDS:

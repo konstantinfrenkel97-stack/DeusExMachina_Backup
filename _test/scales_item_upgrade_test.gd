@@ -22,6 +22,12 @@ func _button_with_text(root: Node, prefix: String) -> Button:
 		if (b as Button).text.begins_with(prefix): return b
 	return null
 
+func _screen_has_text(root: Node, part: String) -> bool:
+	for n in root.find_children("*", "", true, false):
+		if (n is Label or n is Button or n is RichTextLabel) and n.is_visible_in_tree() and str(n.get("text")).contains(part):
+			return true
+	return false
+
 func _run():
 	var GLADIUS := "res://Items/Weapons/Common/Attack_item1.tres"
 	var THOR := "res://Gods/Thor/thor.tres"; var ZEUS := "res://Gods/Zeus/zeus.tres"
@@ -61,6 +67,9 @@ func _run():
 	if ov == null: _f("Весы не открылись"); _end(); return
 	await _pick_item(cs, ov, GLADIUS)
 	_shot("1_selected")
+	# Цена на экране берётся из данных (Campaign/scales_economy.tres), с правильной формой слова.
+	var cost := CampaignScales.ECONOMY.common_to_rare_cost
+	if not _screen_has_text(ov, "Стоимость улучшения: %d мыслей" % cost): _f("на Весах не видно цены улучшения %d мыслей" % cost)
 	var up := _button_with_text(ov, "Улучшить")
 	if up == null or up.disabled: _f("кнопка «Улучшить» недоступна: %s" % (up.tooltip_text if up else "нет кнопки")); _end(); return
 	up.pressed.emit(); await _frames()
@@ -68,7 +77,7 @@ func _run():
 	print("STEP1 treasury=", CampaignState.treasury, " thor=", CampaignState.gods.get_god_equipment_paths(THOR), " thoughts=", CampaignState.currencies.get_currency_amount(TH))
 	if CampaignState.treasury.count(rare_ref) != 1 or CampaignState.treasury.count(GLADIUS) != 1: _f("в сокровищнице не одна редкая и одна обычная копия")
 	if CampaignState.gods.get_god_equipment_path(THOR, 0) != rare_ref: _f("надетая на Тора копия не стала редкой")
-	if CampaignState.currencies.get_currency_amount(TH) != t0 - CampaignScreen.SCALES_COMMON_TO_RARE_COST: _f("мысли списаны неверно (800)")
+	if CampaignState.currencies.get_currency_amount(TH) != t0 - CampaignScales.ECONOMY.common_to_rare_cost: _f("мысли списаны неверно (800)")
 	_check_template(GLADIUS, tpl_rarity, tpl_damage, file_md5_before, "после улучшения до редкого")
 	var thor_res = CampaignState.gods.load_character_resource(THOR)
 	var w: ItemResource = thor_res.equipped_weapon

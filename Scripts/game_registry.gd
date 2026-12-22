@@ -26,6 +26,12 @@ static func path_of(id: StringName) -> String:
 
 static var _id_by_path: Dictionary = {}
 
+## Сбросить кэши (ресурсы и обратный индекс путей) — после переимпорта ресурсов в редакторе
+## или в тестах, которым нужен «холодный» реестр. Следующие обращения загрузят всё заново.
+static func clear() -> void:
+	_cache.clear()
+	_id_by_path.clear()
+
 ## id ресурса по пути к файлу; &"" — если по этому пути нет ресурса из реестра.
 static func id_of_path(path: String) -> StringName:
 	if _id_by_path.is_empty():

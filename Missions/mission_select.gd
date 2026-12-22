@@ -16,12 +16,8 @@ const INSPECTOR_FACE_SIZE := 92.0
 const ABILITY_ICON_SIZE := 54.0
 const START_BUTTON_SIZE := Vector2(0, 62)
 const HELP_BUTTON_DIAMETER := 46.0
-const FORGETTING_SEGMENTS := 5
-const FORGETTING_DANGER_LEVEL := 4.0
 const HP_COLOR := Color(0.81, 0.24, 0.2, 1.0)
 const BAR_BG_COLOR := Color(0.05, 0.05, 0.08, 0.92)
-const FORGETTING_COLOR := Color(0.67, 0.51, 0.9, 1.0)
-const FORGETTING_DANGER_COLOR := Color(0.9, 0.31, 0.27, 1.0)
 const MUTED_COLOR := UiStyle.MUTED
 const GOOD_FIT_COLOR := Color(0.47, 0.82, 0.58, 1.0)
 const REASON_COLOR := Color(0.92, 0.4, 0.34, 1.0)
@@ -634,8 +630,8 @@ func _make_forgetting_bar(pos: Vector2, bar_size: Vector2, gap: int) -> HBoxCont
 	row.custom_minimum_size = Vector2(0, bar_size.y) if pos == Vector2.ZERO else bar_size
 	row.add_theme_constant_override("separation", gap)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for i in FORGETTING_SEGMENTS:
-		var seg := _make_flat_bar(FORGETTING_COLOR, Vector2.ZERO, Vector2(0, bar_size.y))
+	for i in Forgetting.SEGMENTS:
+		var seg := _make_flat_bar(Forgetting.COLOR, Vector2.ZERO, Vector2(0, bar_size.y))
 		seg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(seg)
 	return row
@@ -643,7 +639,7 @@ func _make_forgetting_bar(pos: Vector2, bar_size: Vector2, gap: int) -> HBoxCont
 func _set_forgetting_bar(row: Node, level: float) -> void:
 	if row == null:
 		return
-	var color := FORGETTING_DANGER_COLOR if level >= FORGETTING_DANGER_LEVEL else FORGETTING_COLOR
+	var color := Forgetting.bar_color(level)
 	for i in row.get_child_count():
 		var seg := row.get_child(i) as ProgressBar
 		seg.value = clampf(level - float(i), 0.0, 1.0)
@@ -789,7 +785,7 @@ func _refresh_inspector() -> void:
 	fg_cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fg_row.add_child(fg_cap)
 	var fg_val := Label.new()
-	fg_val.text = Tr.f("%s из %d", [_format_level(res.forgetting_level), FORGETTING_SEGMENTS])
+	fg_val.text = Tr.f("%s из %d", [Forgetting.format_level(res.forgetting_level), Forgetting.SEGMENTS])
 	fg_val.theme_type_variation = &"Label15"
 	fg_row.add_child(fg_val)
 	var fg_bar := _make_forgetting_bar(Vector2.ZERO, Vector2(0, 10), 4)
@@ -853,11 +849,6 @@ func _make_stat_row(icon_name: String, caption: String, value: String) -> Contro
 	return row
 
 ## 2.5 → «2,5», 2.0 → «2».
-func _format_level(level: float) -> String:
-	if is_equal_approx(level, roundf(level)):
-		return str(int(roundf(level)))
-	return ("%.1f" % level).replace(".", ",")
-
 ## Навy — та же палитра, что в остальном интерфейсе (кампания, подготовка к бою).
 ## Общий источник — Scripts/campaign_theme.gd (тот же campaign_screen.gd и battle_setup.gd).
 const _PANEL_BG := CampaignTheme.PANEL_BG

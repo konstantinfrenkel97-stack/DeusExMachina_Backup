@@ -13158,7 +13158,7 @@
   "code": true
  },
  {
-  "ru": "Купить эссенцию\n600 мыслей",
+  "ru": "Купить эссенцию\n%d {мысль|мысли|мыслей}",
   "group": "code/Campaign",
   "where": [
    "Campaign/campaign_scales.gd:183"
@@ -13167,7 +13167,7 @@
   "code": true
  },
  {
-  "ru": "Продать эссенцию\n400 мыслей",
+  "ru": "Продать эссенцию\n%d {мысль|мысли|мыслей}",
   "group": "code/Campaign",
   "where": [
    "Campaign/campaign_scales.gd:188"
@@ -13225,7 +13225,7 @@
   "code": true
  },
  {
-  "ru": "Стоимость улучшения: 800 мыслей",
+  "ru": "Стоимость улучшения: %d {мысль|мысли|мыслей}",
   "group": "code/Campaign",
   "where": [
    "Campaign/campaign_scales.gd:334"
@@ -13234,7 +13234,7 @@
   "code": true
  },
  {
-  "ru": "Стоимость улучшения: 1200 мыслей и 1 выбранная эссенция",
+  "ru": "Стоимость улучшения: %d {мысль|мысли|мыслей} и 1 выбранная эссенция",
   "group": "code/Campaign",
   "where": [
    "Campaign/campaign_scales.gd:336"

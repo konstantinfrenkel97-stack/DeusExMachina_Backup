@@ -165,6 +165,6 @@ func get_forgetting_levels() -> int:
 
 ## Добавляет усталость. При достижении 5 уровней бог умирает.
 func add_forgetting(amount: float) -> void:
-	forgetting_level = clampf(forgetting_level + amount, 0.0, 5.0)
-	if forgetting_level >= 5.0:
+	forgetting_level = clampf(forgetting_level + amount, 0.0, Forgetting.MAX)
+	if forgetting_level >= Forgetting.MAX:
 		is_dead = true

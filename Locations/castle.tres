@@ -23,3 +23,5 @@ enemy_dir = "res://Enemies/Civilization/Castle/"
 nemesis_dir = "res://Nemesis/Civilization/Castle/"
 battle_music_path = "res://Sounds/Location_Backgrounds/Castle_battle_music.mp3"
 non_battle_music_path = "res://Sounds/Location_Backgrounds/Castle_non_battle.mp3"
+spell_cost_multiplier = 1.5
+two_spells_per_round = true

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScalesEconomy" format=3]
+
+[ext_resource type="Script" uid="uid://c5xee2vgga5nq" path="res://Campaign/scales_economy.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+common_to_rare_cost = 800
+rare_to_epic_cost = 1200
+buy_essence_cost = 600
+sell_essence_gain = 400

@@ -6,6 +6,8 @@ class_name CampaignScales
 ## Выделено из campaign_screen.gd. Состояние боя/экрана и прочие методы — через `_screen.`
 ## (типизированная ссылка: парсер Godot проверяет каждое обращение).
 
+const ECONOMY: ScalesEconomy = preload("res://Campaign/scales_economy.tres")
+
 var _screen: CampaignScreen
 
 func _init(owner_scene: CampaignScreen) -> void:
@@ -182,13 +184,13 @@ func _build_scales_rethink_tab() -> void:
 	actions.theme_type_variation = &"HBox18"
 	_screen._scales_body.add_child(actions)
 
-	var buy_btn := _make_scales_button(Tr.t("Купить эссенцию\n600 мыслей"), Vector2(320.0, 84.0))
-	buy_btn.disabled = _screen._scales_selected_essence_path == "" or CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_BUY_ESSENCE_COST
+	var buy_btn := _make_scales_button(Tr.f("Купить эссенцию\n%d {мысль|мысли|мыслей}", [ECONOMY.buy_essence_cost]), Vector2(320.0, 84.0))
+	buy_btn.disabled = _screen._scales_selected_essence_path == "" or CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < ECONOMY.buy_essence_cost
 	buy_btn.pressed.connect(_buy_scales_essence)
 	_set_scales_button_medallion(buy_btn, ICON_BUY)
 	actions.add_child(buy_btn)
 
-	var sell_btn := _make_scales_button(Tr.t("Продать эссенцию\n400 мыслей"), Vector2(320.0, 84.0))
+	var sell_btn := _make_scales_button(Tr.f("Продать эссенцию\n%d {мысль|мысли|мыслей}", [ECONOMY.sell_essence_gain]), Vector2(320.0, 84.0))
 	sell_btn.disabled = _screen._scales_selected_essence_path == "" or selected_amount < 1
 	sell_btn.pressed.connect(_sell_scales_essence)
 	_set_scales_button_medallion(sell_btn, ICON_SELL)
@@ -333,9 +335,9 @@ func _scales_upgrade_cost_text() -> String:
 		return Tr.t("Предмет не загрузился")
 	match item.rarity:
 		ItemResource.Rarity.COMMON:
-			return Tr.t("Стоимость улучшения: 800 мыслей")
+			return Tr.f("Стоимость улучшения: %d {мысль|мысли|мыслей}", [ECONOMY.common_to_rare_cost])
 		ItemResource.Rarity.RARE:
-			return Tr.t("Стоимость улучшения: 1200 мыслей и 1 выбранная эссенция")
+			return Tr.f("Стоимость улучшения: %d {мысль|мысли|мыслей} и 1 выбранная эссенция", [ECONOMY.rare_to_epic_cost])
 	return Tr.t("Этот артефакт пока нельзя улучшить")
 
 func _scales_selected_item_needs_essence() -> bool:
@@ -351,11 +353,11 @@ func _scales_upgrade_error() -> String:
 	if item == null:
 		return Tr.t("Предмет не загрузился")
 	if item.rarity == ItemResource.Rarity.COMMON:
-		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_COMMON_TO_RARE_COST:
+		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < ECONOMY.common_to_rare_cost:
 			return Tr.t("Недостаточно мыслей")
 		return ""
 	if item.rarity == ItemResource.Rarity.RARE:
-		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST:
+		if CampaignState.currencies.get_currency_amount(CampaignScreen.THOUGHTS_PATH) < ECONOMY.rare_to_epic_cost:
 			return Tr.t("Недостаточно мыслей")
 		if _screen._scales_selected_essence_path == "":
 			return Tr.t("Выберите эссенцию")
@@ -375,11 +377,11 @@ func _upgrade_scales_selected_item() -> void:
 	# (см. ItemRef). Шаблон .tres не перезаписывается — ни на диске, ни в памяти.
 	var new_rarity := -1
 	if item.rarity == ItemResource.Rarity.COMMON:
-		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_COMMON_TO_RARE_COST}):
+		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: ECONOMY.common_to_rare_cost}):
 			return
 		new_rarity = ItemResource.Rarity.RARE
 	elif item.rarity == ItemResource.Rarity.RARE:
-		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_RARE_TO_EPIC_THOUGHTS_COST, _screen._scales_selected_essence_path: 1}):
+		if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: ECONOMY.rare_to_epic_cost, _screen._scales_selected_essence_path: 1}):
 			return
 		new_rarity = ItemResource.Rarity.EPIC
 	if new_rarity < 0:
@@ -393,7 +395,7 @@ func _upgrade_scales_selected_item() -> void:
 func _buy_scales_essence() -> void:
 	if _screen._scales_selected_essence_path == "":
 		return
-	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: CampaignScreen.SCALES_BUY_ESSENCE_COST}):
+	if not CampaignState.currencies.spend_currency_amounts({CampaignScreen.THOUGHTS_PATH: ECONOMY.buy_essence_cost}):
 		return
 	CampaignState.currencies.add_currency_amount(_screen._scales_selected_essence_path, 1)
 	_screen._roster._refresh_currencies()
@@ -404,7 +406,7 @@ func _sell_scales_essence() -> void:
 		return
 	if not CampaignState.currencies.spend_currency_amounts({_screen._scales_selected_essence_path: 1}):
 		return
-	CampaignState.currencies.add_currency_amount(CampaignScreen.THOUGHTS_PATH, CampaignScreen.SCALES_SELL_ESSENCE_GAIN)
+	CampaignState.currencies.add_currency_amount(CampaignScreen.THOUGHTS_PATH, ECONOMY.sell_essence_gain)
 	_screen._roster._refresh_currencies()
 	_refresh_scales_window()
 

@@ -38,11 +38,16 @@ func select_location(location_id: String) -> bool:
 	selected_location = loc
 	return true
 
+## Числовые правила локации боя — поля LocationResource (группа «Правила боя»);
+## без выбранной локации — значения по умолчанию.
+static var _DEFAULT_RULES := LocationResource.new()
+
+func _rules() -> LocationResource:
+	return selected_location if selected_location != null else _DEFAULT_RULES
+
 ## Возвращает глобальный множитель урона от способностей (не периодического).
 func get_damage_multiplier() -> float:
-	if selected_location_id == Locations.ARENA:
-		return 1.2
-	return 1.0
+	return _rules().ability_damage_multiplier
 
 ## Возвращает true если броня должна игнорироваться.
 func is_armor_ignored() -> bool:
@@ -50,19 +55,15 @@ func is_armor_ignored() -> bool:
 
 ## Возвращает множитель критического урона (по умолчанию x2).
 func get_crit_multiplier() -> float:
-	if selected_location_id == Locations.JUNGLE:
-		return 3.0
-	return 2.0
+	return _rules().crit_multiplier
 
 ## Возвращает множитель стоимости заклинаний по очкам фантазии.
 func get_spell_cost_multiplier() -> float:
-	if selected_location_id == Locations.CASTLE:
-		return 1.5
-	return 1.0
+	return _rules().spell_cost_multiplier
 
 ## Возвращает true если можно применить 2 заклинания за раунд (Замок).
 func can_cast_two_spells() -> bool:
-	return selected_location_id == Locations.CASTLE
+	return _rules().two_spells_per_round
 
 ## Возвращает true если данная локация — Корабли (уникальное заклинание «Ром»).
 func is_ships_location() -> bool:

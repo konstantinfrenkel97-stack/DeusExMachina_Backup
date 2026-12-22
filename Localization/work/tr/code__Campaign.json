@@ -11,6 +11,10 @@
   "en": "Maximum Fantasy increased by %d (total: +%d).",
   "es": "Fantasía máxima aumentada en %d (total: +%d)."
  },
+ "050a4c4b4f": {
+  "en": "Sell essence\n%d {thought|thoughts}",
+  "es": "Vender esencia\n%d {pensamiento|pensamientos}"
+ },
  "07f46f4448": {
   "en": "Garden of Creation",
   "es": "Jardín de la Creación"
@@ -42,10 +46,6 @@
  "184febaab0": {
   "en": "(you have:",
   "es": "(tiene:"
- },
- "1918f68614": {
-  "en": "Sell essence\n400 thoughts",
-  "es": "Vender esencia\n400 pensamientos"
  },
  "1b0089c58f": {
   "en": "The god forgets the wounds received: health is fully restored.\nCost: %d thoughts.",
@@ -95,10 +95,6 @@
   "en": "Strength",
   "es": "Fuerza"
  },
- "2a9958c5ce": {
-  "en": "Upgrade cost: 1200 thoughts and 1 selected essence",
-  "es": "Coste de mejora: 1200 pensamientos y 1 esencia seleccionada"
- },
  "2b4d7f4e2a": {
   "en": "Oblivion",
   "es": "Olvido"
@@ -110,6 +106,10 @@
  "2b87dd3d5a": {
   "en": "Battle tutorial",
   "es": "Tutorial de combate"
+ },
+ "2bf934edb3": {
+  "en": "Upgrade cost: %d {thought|thoughts} and 1 selected essence",
+  "es": "Coste de mejora: %d {pensamiento|pensamientos} y 1 esencia seleccionada"
  },
  "2ff7e84ada": {
   "en": "Battle is turn-based. Choose an ability or a spell, then a target if one is needed. The right mouse button cancels the current selection.",
@@ -303,6 +303,10 @@
   "en": "%d thoughts",
   "es": "%d pensamientos"
  },
+ "7d64708a88": {
+  "en": "Buy essence\n%d {thought|thoughts}",
+  "es": "Comprar esencia\n%d {pensamiento|pensamientos}"
+ },
  "7dd24778a0": {
   "en": " + 1 essence (none available)",
   "es": " + 1 esencia (no disponible)"
@@ -439,10 +443,6 @@
   "en": "Choose an essence",
   "es": "Elija una esencia"
  },
- "c172a35f9e": {
-  "en": "Buy essence\n600 thoughts",
-  "es": "Comprar esencia\n600 pensamientos"
- },
  "c24cc55257": {
   "en": "Eva %+d",
   "es": "Evas. %+d"
@@ -462,6 +462,10 @@
  "c56ad42e6f": {
   "en": "Unequip",
   "es": "Quitar equipo"
+ },
+ "c5efd8a12d": {
+  "en": "Upgrade cost: %d {thought|thoughts}",
+  "es": "Coste de mejora: %d {pensamiento|pensamientos}"
  },
  "c793860864": {
   "en": "The god remembers who they were: oblivion decreases by 1 level.\nCost: %d thoughts.",
@@ -518,10 +522,6 @@
  "f2f79b9eff": {
   "en": "Health is already full",
   "es": "La salud ya está completa"
- },
- "f3fe3e24ec": {
-  "en": "Upgrade cost: 800 thoughts",
-  "es": "Coste de mejora: 800 pensamientos"
  },
  "f5aa00e24d": {
   "en": "Init %+d",
