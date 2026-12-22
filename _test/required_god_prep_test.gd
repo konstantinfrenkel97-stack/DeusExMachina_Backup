@@ -56,5 +56,33 @@ func _run():
 		for sb in ms._slot_buttons: ghost = ghost or (sb.get_node("Hint") as Label).text.begins_with("Сюда")
 		if not ghost: _f("%s: нет подсказки «Сюда — …» в пустой позиции" % mp)
 		if not ms._start_button.disabled: _f("%s: «В путь» доступна без обязательного бога" % mp)
+	# Обратное: у 2-й и 3-й миссии обязательного бога нет (только 1, 5, 10 — решение владельца).
+	# Тот же настоящий экран подготовки, в отряде нет хозяина локации — надписи нет, «В путь» доступна.
+	for mp in ["res://Missions/Helheim/helheim_mission_2.tres", "res://Missions/Helheim/helheim_mission_3.tres", "res://Missions/Hell/hell_mission_2.tres"]:
+		CampaignState.reset_all()
+		for g in ["res://Gods/Thor/thor.tres", "res://Gods/Zeus/zeus.tres"]: CampaignState.add_god(g)
+		CampaignState.before_first_battle_played = true
+		MissionState.requested_mission_path = mp
+		MissionState.return_scene_path = "res://Campaign/campaign_screen.tscn"
+		get_tree().change_scene_to_file("res://Missions/mission_select.tscn")
+		var t1 := Time.get_ticks_msec()
+		while Time.get_ticks_msec() - t1 < 8000:
+			await get_tree().process_frame
+			var cs2 = get_tree().current_scene
+			if cs2 != null and cs2.get("_start_button") != null and cs2.get("_required_label") != null: break
+		for k in 5: await get_tree().process_frame
+		var ms2 = get_tree().current_scene
+		var ev := InputEventMouseButton.new(); ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = true
+		ms2._god_buttons[0].gui_input.emit(ev)
+		ms2._slot_buttons[0].gui_input.emit(ev)
+		for k in 3: await get_tree().process_frame
+		var tags := []
+		for gb in ms2._god_buttons:
+			var tag = gb.find_child("Tag", true, false)
+			if tag != null and tag.visible: tags.append(tag.text)
+		print("%-28s banner_visible=%s start_disabled=%s reason='%s' tags=%s" % [mp.get_file(), ms2._required_banner.visible, ms2._start_button.disabled, ms2._start_reason.text, tags])
+		if ms2._required_banner.visible: _f("%s: показана строка обязательного бога" % mp)
+		if ms2._start_button.disabled: _f("%s: «В путь» недоступна: %s" % [mp, ms2._start_reason.text])
+		if tags.has("нужен"): _f("%s: на карточке бога пометка «нужен»" % mp)
 	print("REQUIRED GOD PREP TEST FAILS=", fails)
 	get_tree().quit(0)

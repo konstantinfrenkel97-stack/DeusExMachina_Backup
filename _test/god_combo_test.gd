@@ -91,7 +91,8 @@ func _run() -> void:
 	names.sort(); var want_sorted := want.duplicate(); want_sorted.sort()
 	if names != want_sorted: _f("картинки комбинаций %s, ожидалось %s" % [names, want_sorted])
 	for b in banners:
-		if b.tooltip_text.count("\n") < 2: _f("подсказка без названия/эффекта/богов: " + b.tooltip_text)
+		if b.tooltip_text.count("\n") != 1: _f("подсказка не «название + эффект»: " + b.tooltip_text)
+		if b.tooltip_text.contains("Боги:"): _f("в подсказке перечислены боги")
 		if not b.is_visible_in_tree(): _f("картинка комбинации не видна")
 	# Картинки — над слотами, слоты под ними.
 	if not banners.is_empty() and banners[0].get_global_rect().end.y > ms._slot_buttons[0].get_global_rect().position.y + 1.0:
@@ -155,7 +156,15 @@ func _check_villains(scn) -> void:
 	var base := _fresh(k)
 	print("KOSCHEI max_hp=%d (без комбинации %d) damage=%d (без %d)" % [k.max_hp, base.max_hp, k.damage, base.damage])
 	if k.max_hp != base.max_hp + 30: _f("Кощей: макс. HP %d, ожидалось %d" % [k.max_hp, base.max_hp + 30])
-	if k.damage != base.damage + 10: _f("Кощей: урон %d, ожидалось %d" % [k.damage, base.damage + 10])
+	# Урон Кощея сравнивается без временных эффектов боя (в Хельхейме туманный раунд даёт −20):
+	# бафф комбинации — эффект «урон +10» до конца боя.
+	var dmg_buff: Array = k.active_effects.filter(func(e): return str(e.stat) == "damage" and e.value == 10 and e.duration == -1)
+	var fog := 0
+	for e in k.active_effects:
+		if str(e.stat) == "damage" and e.duration != -1: fog += int(e.value)
+	print("KOSCHEI temp damage effects=%d" % fog)
+	if dmg_buff.is_empty(): _f("Кощей: нет баффа +10 урона")
+	elif k.damage - fog != base.damage + 10 and k.damage != base.damage + 10: _f("Кощей: урон %d, ожидалось %d" % [k.damage, base.damage + 10])
 	# Настоящее действие бога: величие не растёт.
 	var u = scn.state.active_unit
 	var maj_before: int = u.current_majesty

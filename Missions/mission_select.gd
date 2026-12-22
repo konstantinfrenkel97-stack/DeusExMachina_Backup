@@ -7,8 +7,11 @@ const DEFAULT_RETURN_SCENE_PATH := "res://main_menu.tscn"
 const SLOT_SIZE := Vector2(150, 150)
 const SLOT_FACE_SIZE := 76.0
 ## Полоса над слотами отряда: картинки активных комбинаций богов (GodCombo).
-const COMBO_AREA_HEIGHT := 96.0
+const COMBO_AREA_HEIGHT := 106.0  # +10% по просьбе владельца (было 96)
 const COMBO_GAP := 12.0
+## Белый световой контур картинки комбинации при наведении: толщина в пикселях экрана.
+const COMBO_GLOW_PX := 3.0
+const COMBO_GLOW_SHADER := preload("res://Theme/outline_glow.gdshader")
 const SLOT_GAP := 14.0
 const CARD_SIZE := Vector2(106, 112)
 const CARD_FACE_SIZE := 64.0
@@ -1137,6 +1140,13 @@ func _make_combo_banner(combo: GodCombo, max_w: float) -> Control:
 		tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tex.tooltip_text = tip
 		tex.mouse_filter = Control.MOUSE_FILTER_STOP
+		# Наведение — белый световой контур вокруг рисунка (как подсветка курсора).
+		var mat := ShaderMaterial.new()
+		mat.shader = COMBO_GLOW_SHADER
+		mat.set_shader_parameter("radius", COMBO_GLOW_PX * float(combo.icon.get_width()) / maxf(1.0, h * aspect))
+		tex.material = mat
+		tex.mouse_entered.connect(func(): mat.set_shader_parameter("glow", 0.85))
+		tex.mouse_exited.connect(func(): mat.set_shader_parameter("glow", 0.0))
 		return tex
 	# Картинки ещё нет — название комбинации в рамке.
 	var panel := PanelContainer.new()
@@ -1146,6 +1156,22 @@ func _make_combo_banner(combo: GodCombo, max_w: float) -> Control:
 	_apply_panel_style(panel)
 	panel.tooltip_text = tip
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	# Наведение — белое свечение вокруг рамки.
+	var halo := Panel.new()
+	halo.name = "Glow"
+	halo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	halo.show_behind_parent = true
+	var halo_style := StyleBoxFlat.new()
+	halo_style.bg_color = Color(1, 1, 1, 0)
+	halo_style.shadow_color = Color(1, 1, 1, 0.85)
+	halo_style.shadow_size = int(COMBO_GLOW_PX * 2.0)
+	halo_style.set_corner_radius_all(8)
+	halo.add_theme_stylebox_override("panel", halo_style)
+	halo.visible = false
+	panel.add_child(halo)
+	panel.mouse_entered.connect(func(): halo.visible = true)
+	panel.mouse_exited.connect(func(): halo.visible = false)
 	var lbl := Label.new()
 	lbl.text = "✦ " + Localization.text_from(combo, "title", combo.title) + " ✦"
 	lbl.theme_type_variation = &"Label18"
@@ -1171,11 +1197,8 @@ func _make_combo_banner(combo: GodCombo, max_w: float) -> Control:
 	return panel
 
 func _combo_tooltip(combo: GodCombo) -> String:
-	var names: Array[String] = []
-	for path in combo.god_paths():
-		names.append(_get_god_name(path))
-	return "%s\n%s\n%s" % [Tr.f("Комбинация «%s»", Localization.text_from(combo, "title", combo.title)),
-		Localization.text_from(combo, "description", combo.description), Tr.f("Боги: %s", ", ".join(names))]
+	return "%s\n%s" % [Tr.f("Комбинация «%s»", Localization.text_from(combo, "title", combo.title)),
+		Localization.text_from(combo, "description", combo.description)]
 
 ## Почему нельзя начать миссию ("" — можно). Показывается под кнопкой «В путь».
 func _start_block_reason() -> String:

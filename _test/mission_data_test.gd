@@ -32,6 +32,19 @@ func _ready():
 				if not (c.flag_outcomes[k] is MissionOutcome): _f(where + ": флаг %s ведёт не к исходу" % k)
 				else: outs[c.flag_outcomes[k]] = true
 			for o in outs: _check_outcome(where, o)
+	# Обязательный бог — только у 1-й, 5-й и 10-й миссии локации (решение владельца).
+	# Номер миссии — по имени файла: welcome_* = 1, *_mission_N = N.
+	var mfiles: Array[String] = []
+	_walk("res://Missions", mfiles)
+	var with_god := 0
+	for f in mfiles:
+		var m = load(f)
+		if not (m is MissionResource) or m.get_required_god_path() == "": continue
+		with_god += 1
+		var base := f.get_file().get_basename().to_lower()
+		var n := 1 if base.begins_with("welcome") else int(base.get_slice("_mission_", 1)) if base.contains("_mission_") else -1
+		if not [1, 5, 10].has(n): _f("%s: обязательный бог у миссии №%d (можно только у 1, 5, 10)" % [f, n])
+	print("миссий с обязательным богом: ", with_god)
 	print("проверено: ", checked)
 	if checked.outcomes < 500: _f("слишком мало исходов (%d) — сцены не нашлись?" % checked.outcomes)
 	print("MISSION DATA TEST FAILS=", fails)
