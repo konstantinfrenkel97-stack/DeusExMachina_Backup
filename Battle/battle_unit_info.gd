@@ -402,7 +402,7 @@ func _ability_card_text(ability: AbilityResource, unit: Combatant) -> String:
 		lines.remove_at(0)
 	return "\n".join(lines).strip_edges()
 
-## Состояния, которые раньше шли строками в тексте карточки (оглушение, стойка и т. п.).
+## Состояния бойца для карточки (оглушение, стойка и т. п.).
 func _card_status_lines(unit: Combatant) -> String:
 	var lines: Array[String] = []
 	if unit.is_stunned:

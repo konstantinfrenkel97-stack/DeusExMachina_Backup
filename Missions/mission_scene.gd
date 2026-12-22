@@ -644,7 +644,7 @@ func _handle_legacy(choice: MissionChoice) -> void:
 ## Полноэкранный растянутый фон текущей локации миссии — виден на протяжении всей
 ## сцены (текст, выборы), не только конкретной картинки внутри панели. Пусто/
 ## локация без фона выбора миссии («Книга») или без локации — фон-картинки нет, остаётся тёмная
-## подложка Background (ColorRect) как и раньше.
+## подложка Background (ColorRect).
 func _update_location_background() -> void:
 	var loc: LocationResource = MissionState.run.mission.location if MissionState.run.mission != null else null
 	var bg_path: String = loc.mission_choice_background_path if loc != null else ""
@@ -1079,7 +1079,7 @@ func _reward_icon_from_resource(resource: Resource) -> Texture2D:
 	return null
 
 ## BBCode-иконка ресурса (эссенция/мысли) для текста итога вместо текстового названия.
-## Пусто, если у ресурса нет иконки — тогда вызывающий код показывает текст как раньше.
+## Пусто, если у ресурса нет иконки — тогда вызывающий код показывает текстовое название.
 func _reward_icon_bbcode(resource: Resource) -> String:
 	if resource == null:
 		return ""

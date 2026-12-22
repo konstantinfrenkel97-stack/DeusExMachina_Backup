@@ -477,7 +477,7 @@ func _turn_start_unit_effects() -> void:
 			_events.add_log(Tr.f("🔥 [Перо феникса] %s теряет %d HP в начале хода (%d → %d).", [_state.active_unit.unit_name, _pf_dmg, _pf_hp_b, _state.active_unit.current_hp]))
 
 ## Стойки, срабатывающие в начале хода владельца: stance_effect_type → обработчик.
-## Раньше — цепочка elif на 30 веток в _next_turn. После срабатывания стойка снимается,
+## После срабатывания стойка снимается,
 ## кроме KEEP_STANCE_AT_TURN_START; BREAK_ONLY_AT_TURN_START — стойка просто снимается
 ## (её эффект действовал «до следующего хода»). Стойки вне этих списков в начале хода
 ## ничего не делают. «Гнев Бога Грома» — отдельно в _next_turn: он ждёт все 5 ударов.
@@ -830,7 +830,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		_state.duna_turn_heal = 0
 	_scene.notify_units_changed()
 	# Ход завершён; has_acted_this_round ставится только после последнего хода раунда
-	# (у обычного юнита с одним ходом — сразу, как и раньше).
+	# (у обычного юнита с одним ходом — сразу).
 	unit.actions_taken_this_round += 1
 	unit.turn_open = false
 	if unit.actions_taken_this_round >= unit.actions_per_round:

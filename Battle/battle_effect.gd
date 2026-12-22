@@ -1,8 +1,7 @@
 class_name BattleEffect
 extends RefCounted
 ## Один активный эффект бойца (Combatant.active_effects): бафф, дебафф, метка, оглушение,
-## периодический урон. Раньше — словарь {"stat", "value", ...}, где опечатка в ключе молча
-## давала значение по умолчанию; теперь поля с типами проверяет компилятор.
+## периодический урон. Поля с типами (а не словарь): опечатку в имени поля ловит компилятор.
 ##
 ## Создание:  BattleEffect.make("armor", -5, 2, "unicorn_counter_accuracy", &"passive.unicorn")
 ## Дополнительно (цепочкой): .not_dispellable(), .for_display(), .with_owner(caster),

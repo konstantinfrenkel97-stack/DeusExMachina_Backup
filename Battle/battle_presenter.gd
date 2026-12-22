@@ -49,7 +49,7 @@ func connect_to(events: BattleEvents) -> void:
 	events.targeting_cleared.connect(_on_targeting_cleared)
 
 ## Иконки марок перерисовываются один раз в конце кадра, сколько бы изменений марок
-## ни случилось за действие (раньше — сравнение «подписи» всех марок каждый кадр).
+## ни случилось за действие.
 ## Все изменения position_marks идут через BattleMarks и сообщают marks_changed.
 var _marks_refresh_queued := false
 

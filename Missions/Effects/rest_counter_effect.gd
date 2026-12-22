@@ -7,7 +7,6 @@ class_name RestCounterEffect
 ## outcome_forced_failure), а на экране кампании один раз проигрывается fail_dialogue_path;
 ## иначе — штраф инициативы (initiative_penalty: герои получают в следующем бою дебафф
 ## инициативы, равный счётчику, после чего он обнуляется) или просто reset.
-## Заменяет бывшие поля MissionOutcome.rest_counter_* и apply_rest_counter_initiative_penalty.
 
 @export var delta: int = 0
 @export var reset: bool = false

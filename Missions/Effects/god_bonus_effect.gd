@@ -9,9 +9,6 @@ class_name GodBonusEffect
 ##   crit_bonus     — постоянный (до конца игры) бонус удачи, доли от 1.0 (0.02 = +2%);
 ##   max_hp_bonus   — постоянный бонус максимального здоровья, очки;
 ##   hp_percent_now — немедленное изменение текущего здоровья в % от максимума.
-## Заменяет бывшие поля MissionOutcome.permanent_god_crit_bonus_*,
-## permanent_god_max_hp_bonus_*, highest_armor_hero_permanent_crit_bonus,
-## highest_armor_hero_hp_percent_delta.
 
 enum Target { SPECIFIC, HIGHEST_ARMOR }
 

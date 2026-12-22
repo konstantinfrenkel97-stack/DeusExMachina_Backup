@@ -2,8 +2,7 @@ extends MissionEffect
 class_name CheckDifficultyEffect
 
 ## Одноразовое изменение сложности СЛЕДУЮЩЕЙ проверки характеристики в миссии
-## (отрицательное — легче, напр. "жульничество"). Заменяет бывшее поле
-## MissionOutcome.next_check_difficulty_delta.
+## (отрицательное — легче, напр. "жульничество").
 
 @export var delta: int = 0
 

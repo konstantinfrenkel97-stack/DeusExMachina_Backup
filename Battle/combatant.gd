@@ -629,7 +629,7 @@ func stun_resisted_text() -> String:
 ## «В гармонии с природой»). "" — дебафф проходит; иначе он отменён, а строка — запись
 ## в журнал. Под стойкой Дану каждый отменённый дебафф лечит на 10% макс. здоровья.
 ## Через неё идут все пути наложения дебаффа (BattleEffects.debuff_blocked/add_debuff,
-## apply_stun) — раньше пассивки, марки и особые механики её обходили.
+## apply_stun); новые пути наложения дебаффа тоже должны идти через неё.
 func block_incoming_debuff() -> String:
 	if special_effect_type == Mechanics.SPHINX_DEBUFF_IMMUNE or has_item_effect("chernobog_debuff_immune"):
 		return Tr.f("%s: иммунен к дебаффам.", unit_name)

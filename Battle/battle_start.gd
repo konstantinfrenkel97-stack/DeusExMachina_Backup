@@ -39,7 +39,7 @@ func apply_pending_mission_modifiers() -> void:
 	CombatManager.battle.rum_spell_whole_team = false
 	# Иммунитеты локаций (единая очередь, см. MissionState.run.location_immunities).
 	# "desert"/"hell"/"island" расходуются целиком в начале КАЖДОГО следующего боя,
-	# независимо от его локации (как и раньше с отдельными pending_*_immunity). "helheim_fog"
+	# независимо от его локации. "helheim_fog"
 	# сюда не входит — он не привязан к старту боя и живёт в массиве до тех пор, пока его не
 	# заберёт battle_locations.gd::_location_helheim() в бою, где локация реально Хельхейм.
 	_state.immune_locations.clear()

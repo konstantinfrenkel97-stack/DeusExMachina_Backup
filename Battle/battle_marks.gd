@@ -160,7 +160,7 @@ func apply_mark_to_unit(mark: Dictionary, target: Combatant, is_placement: bool 
 var _mark_handlers_cache: Dictionary[String, Callable] = {}
 
 ## Эффекты марок с собственной логикой: effect_type → обработчик (mark, target, caster, log_prefix).
-## Раньше — цепочка elif в apply_mark_to_unit. Нет в таблице — общий путь эффекта способности.
+## Нет в таблице — общий путь эффекта способности.
 func _mark_effect_handlers() -> Dictionary[String, Callable]:
 	if _mark_handlers_cache.is_empty():
 		_mark_handlers_cache = {

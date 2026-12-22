@@ -2,16 +2,15 @@ extends MissionEffect
 class_name HeroTargetEffect
 
 ## Общий способ выбрать, КОГО из богов текущего отряда миссии затрагивает эффект.
-## Наследуют HeroBuffEffect, HeroHpDeltaEffect, HeroMajestyDeltaEffect — вместо того, чтобы
-## городить в MissionOutcome отдельные team_*/target_*/random_hero_* поля под один и тот же
-## эффект на разные цели (как было раньше).
+## Наследуют HeroBuffEffect, HeroHpDeltaEffect, HeroMajestyDeltaEffect: один эффект — любая
+## цель (поле target), без отдельных полей под каждую цель.
 ##
 ## ВСЕ варианты target, включая STRONGEST_ATTACK/STRONGEST_ARMOR, вычисляются В МОМЕНТ
 ## РАЗРЕШЕНИЯ ИСХОДА СЦЕНЫ (вызова apply()), а не в момент старта боя — так решил
 ## дизайнер: "сильнейший бог" выбирается сразу, как и любой другой target, по базовым
 ## статам CharacterResource (без учёта временных баффов, которые ещё не наложены).
-## Раньше (strongest_hero_buffs) это выбиралось в начале боя по живому Combatant —
-## то поведение сохранено как legacy-путь (см. Effects/README.md), этот effects-путь
+## Старое поле strongest_hero_buffs выбирает цель в начале боя по живому Combatant —
+## это legacy-путь (см. Effects/README.md), этот effects-путь
 ## его не использует и не обязан совпадать с ним по таймингу.
 
 enum Target {

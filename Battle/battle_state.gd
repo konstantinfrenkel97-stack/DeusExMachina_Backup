@@ -38,7 +38,7 @@ var pending_spell_refund: bool = false
 var rum_spell_whole_team_active: bool = false
 ## Локации (id, см. Locations), от эффекта которых отряд героев защищён в этом бою целиком:
 ## иммунитеты из MissionState.run.location_immunities, израсходованные при старте боя
-## (награды «запас воды из оазиса» и т.п.). Раньше — отдельный флаг на каждую локацию.
+## (награды «запас воды из оазиса» и т.п.).
 var immune_locations: Dictionary[StringName, bool] = {}
 
 func is_location_immune(location_id: StringName) -> bool:
@@ -71,7 +71,7 @@ var turn_serial: int = 0
 var orochi_death_shields: int = 0
 
 
-# ═══ Общие запросы к состоянию боя (раньше — методы BattleScene) ═══
+# ═══ Общие запросы к состоянию боя ═══
 
 func is_player_hero(unit: Combatant) -> bool:
 	return not unit.is_enemy

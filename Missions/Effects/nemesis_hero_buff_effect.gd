@@ -7,8 +7,6 @@ class_name NemesisHeroBuffEffect
 ## следующий бой — и переживает сохранение.
 ## Кому: all_heroes = true — каждому богу ТЕКУЩЕГО отряда миссии по отдельности,
 ## иначе — богу god. Что: величие majesty и/или баффы характеристик buffs.
-## Заменяет бывшие поля MissionOutcome.nemesis_buff_god/_majesty/_stat/_extra_stats/
-## _location_id/_all_heroes (бывший nemesis_buff_stat — первый элемент buffs).
 
 @export var location_id: String = ""
 @export var all_heroes: bool = false

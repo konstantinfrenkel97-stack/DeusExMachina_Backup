@@ -3,10 +3,8 @@ class_name GodState
 
 ## Состояние одного бога кампании: забвение, гибель, уровень,
 ## улучшенные способности, эссенции создания, текущее HP, экипировка.
-## Раньше это был словарь с семью ключами, который каждый сеттер CampaignState
-## пересобирал целиком, передавая восемь позиционных аргументов в прежний set_god_state().
-## Теперь CampaignState.gods (CampaignGods) хранит GodState и меняет только нужное поле
-## (CampaignState.gods.update_god_state). В сохранение пишется to_dict() — формат прежний.
+## CampaignState.gods (CampaignGods) хранит GodState и меняет только нужное поле
+## (CampaignState.gods.update_god_state). В сохранение пишется to_dict().
 
 const MAX_FORGETTING := Forgetting.MAX
 const SLOT_COUNT := 3  # оружие, броня, безделушка
@@ -22,7 +20,7 @@ var current_hp: int = -1
 var equipment_paths: Array[String] = ["", "", ""]
 
 ## Из словаря сохранения (или чего угодно): недостающие ключи — значения по умолчанию,
-## типы и границы приводятся так же, как раньше в CampaignState._normalize_god_state().
+## типы и границы приводятся к допустимым.
 static func from_dict(value: Variant) -> GodState:
 	var d: Dictionary = value if value is Dictionary else {}
 	var s := GodState.new()

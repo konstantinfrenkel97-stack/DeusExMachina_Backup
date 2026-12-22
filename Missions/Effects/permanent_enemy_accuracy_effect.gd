@@ -4,7 +4,6 @@ class_name PermanentEnemyAccuracyEffect
 ## Постоянный (на весь остаток игры, все локации) штраф точности всем врагам этого вида —
 ## напр. Кобольд получает -5 точности навсегда. Враг указывается ресурсом и хранится по его
 ## id (CampaignState.permanent_enemy_accuracy_debuffs), а не по имени: имя переводится, id — нет.
-## Заменяет бывшие поля MissionOutcome.permanent_enemy_debuff_unit/_accuracy.
 
 @export var enemy: CharacterResource
 @export var amount: int = 0

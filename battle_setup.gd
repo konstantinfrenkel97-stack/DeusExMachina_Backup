@@ -620,7 +620,7 @@ func _build_character_info_text(res: CharacterResource) -> String:
 	lines.append(Tr.f("Урон: %d | Броня: %d", [res.damage, res.armor]))
 	lines.append(Tr.f("Иниц.: %d | Точн.: %d%%", [res.initiative, res.accuracy]))
 	lines.append(Tr.f("Уклон.: %d%% | Удача: %d%%", [res.evasion, int(round(res.crit_chance * 100.0))]))
-	# Описание пассивки (раньше выводился её служебный id, например koschei_life_charges).
+	# Описание пассивки для игрока (не служебный id вроде koschei_life_charges).
 	var passive := DataTables.get_passive_description(res.special_effect_type)
 	if passive != "":
 		lines.append(Tr.f("Пассивка: %s", passive))

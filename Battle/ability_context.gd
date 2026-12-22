@@ -31,7 +31,7 @@ var _kraken_ink_bonus_given: bool = false
 ## Блок «Звёзд»: обработчик выполняется один раз за применение (первая цель).
 var _stars_run_once: bool = false
 
-## Управление циклом по целям из обработчика (бывшие return/continue/break).
+## Управление циклом по целям из обработчика (аналоги return/continue/break).
 var abort: bool = false
 var skip_target: bool = false
 var stop_targets: bool = false

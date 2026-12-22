@@ -98,9 +98,8 @@ func check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 ## строка — запись в журнал. Сфинкс и Чёрная маска Чернобога просто не получают дебафф;
 ## под стойкой Дану «В гармонии с природой» каждый отменённый дебафф лечит цель на 10%
 ## максимального здоровья. Единая точка для всех путей наложения дебаффа: эффекты
-## способностей (apply_effect_to_target), apply_buff_to_unit и add_debuff() — раньше
-## пассивки, марки, ауры и особые механики клали дебафф в active_effects напрямую, мимо
-## иммунитета, и стойка Дану их не останавливала.
+## способностей (apply_effect_to_target), apply_buff_to_unit и add_debuff(). Класть дебафф в
+## active_effects напрямую нельзя — он пройдёт мимо иммунитета и стойки Дану.
 func debuff_blocked(target: Combatant) -> String:
 	return target.block_incoming_debuff()
 
@@ -151,8 +150,7 @@ func apply_effect_to_target(attacker: Combatant, target: Combatant, effect: Stri
 var _effect_handlers_cache: Dictionary[String, Callable] = {}
 
 ## Эффекты способностей с собственной логикой: имя эффекта (effect_types) → обработчик.
-## Раньше — одна цепочка elif на 250 строк в apply_effect_to_target. Все обработчики
-## принимают одно и то же (attacker, target, effect, ability, val, duration, is_crit) и возвращают
+## Все обработчики принимают одно и то же (attacker, target, effect, ability, val, duration, is_crit) и возвращают
 ## строку для лога; эффекта нет в таблице — изменение характеристики (_fx_stat_change).
 func _effect_handlers() -> Dictionary[String, Callable]:
 	if _effect_handlers_cache.is_empty():
@@ -520,8 +518,7 @@ func apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int)
 ## также забирает 10 величия). Возвращает true, если бафф был заблокирован (вызывающий
 ## должен пропустить применение бафа). Общая точка входа для всех путей наложения
 ## баффа — apply_buff_to_unit(), генерального обработчика в apply_effect_to_target()
-## и _apply_spell_to_target(); раньше проверка была только в apply_buff_to_unit(),
-## и большинство баффов (через effect_types способностей и заклинания) её не проходили.
+## и _apply_spell_to_target(). Новый путь наложения баффа тоже должен идти через неё.
 func block_buff_for_hopeless_stance(target: Combatant) -> bool:
 	var enemy_team_of_target = _state.heroes_team if target.is_enemy else _state.enemies_team
 	for u in enemy_team_of_target:

@@ -2,10 +2,9 @@ extends MissionEffect
 class_name FantasyEffect
 
 ## Изменение фантазии игрока. Что именно меняется — поле kind:
-##   NEXT_BATTLE    — одноразово, в следующем бою (бывшее MissionOutcome.fantasy_delta);
-##   MAX_BONUS      — максимум фантазии на всю кампанию (бывшее max_fantasy_bonus_delta);
-##   REGEN_PER_TURN — восстановление за ход в каждом бою до конца миссии
-##                    (бывшее mission_fantasy_regen_per_turn_bonus).
+##   NEXT_BATTLE    — одноразово, в следующем бою;
+##   MAX_BONUS      — максимум фантазии на всю кампанию;
+##   REGEN_PER_TURN — восстановление за ход в каждом бою до конца миссии.
 
 enum Kind { NEXT_BATTLE, MAX_BONUS, REGEN_PER_TURN }
 

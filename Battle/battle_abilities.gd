@@ -105,8 +105,8 @@ const DANU_HEART_HEAL_FRACTION := 0.10
 ## 1) Метка невинности на цели — на случайного союзника цели;
 ## 2) Сатир-цель (special_effect_type "satyr_redirect") — на случайного союзника;
 ## 3) союзник цели с Провокацией — на него самого (первый такой в команде).
-## Каждый шаг смотрит на уже перенаправленную цель. Порядок проверок и бросков randf()
-## тот же, что был у трёх прежних отдельных блоков (эталон способностей совпадает).
+## Каждый шаг смотрит на уже перенаправленную цель. Порядок проверок и бросков randf() —
+## часть поведения (эталон способностей).
 func redirect_single_target_attack(attacker: Combatant, defender: Combatant, ability: AbilityResource, log_lines: Array[String]) -> Combatant:
 	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.ALL_ENEMIES or ability.target_type == TargetTypes.ALL_ALLIES:
 		return defender
@@ -1275,7 +1275,7 @@ func _place_ability_mark(ctx: AbilityContext) -> void:
 			_pos_mark["triggered_units_this_round"].append(defender)
 
 
-## Периодический урон от удара по данным способности (формулы прежних веток по маркерам):
+## Периодический урон от удара по данным способности:
 ## int(урон * доля) [+ int(макс.HP цели * доля)], либо round(... * (1 + бонус%)) с бонусом.
 func _apply_standard_hit_dot(attacker: Combatant, target: Combatant, ability: AbilityResource, log_lines: Array[String]) -> void:
 	if target == null or target.current_hp <= 0:

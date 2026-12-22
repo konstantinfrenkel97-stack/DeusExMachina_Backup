@@ -23,9 +23,7 @@ enum Kind { ITEM, ESSENCE, GOD, CURRENCY, LOCATION_IMMUNITY }
 @export_dir var random_item_root: String = "res://Items"
 # Только для Kind.LOCATION_IMMUNITY: какие теги иммунитета выдать (см.
 # MissionState.run.location_immunities) — "desert", "hell", "island", "helheim_fog".
-# Единая механика для всех 4 иммунитетов локаций, которые раньше были отдельными
-# булевыми полями MissionOutcome (их больше нет) — теперь это
-# просто одна из разновидностей стандартной награды, а не поле исхода сцены.
+# Иммунитет локации — разновидность стандартной награды, а не поле исхода сцены.
 @export var location_immunity_tags: Array[String] = []
 
 

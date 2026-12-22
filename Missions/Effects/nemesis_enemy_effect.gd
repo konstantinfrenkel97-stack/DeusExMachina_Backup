@@ -8,8 +8,6 @@ class_name NemesisEnemyEffect
 ##   others_hp_percent   — все враги, кроме немезида, теряют столько %;
 ##   voodoo_curse_random — случайный живой враг (не немезид) получает «Куклу вуду» на 1 ход;
 ##   nemesis_buffs       — баффы/дебаффы самому немезиду на этот бой.
-## Заменяет бывшие поля MissionOutcome.nemesis_enemy_hp_percent, nemesis_others_hp_percent,
-## nemesis_voodoo_curse_random, nemesis_enemy_buffs.
 
 @export var location_id: String = ""
 @export var nemesis_hp_percent: int = 0

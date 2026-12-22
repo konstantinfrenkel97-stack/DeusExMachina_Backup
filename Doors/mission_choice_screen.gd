@@ -248,7 +248,7 @@ func _on_mission_slot_pressed(index: int, paths: Array[String]) -> void:
 ## 1. Миссия уже пройдена — всплывающая подсказка, дальше не идём.
 ## 2. Не пройдена предыдущая миссия локации (prereq_mission_path) — короткий диалог
 ##    от бога-хозяина локации, миссия не запускается.
-## 3. Иначе — обычный переход к подготовке отряда, как раньше.
+## 3. Иначе — обычный переход к подготовке отряда.
 func _on_mission_region_pressed(mission_path: String, prereq_mission_path: String = "") -> void:
 	if mission_path == "" or not ResourceLoader.exists(mission_path):
 		push_warning("Не найдена миссия: " + mission_path)

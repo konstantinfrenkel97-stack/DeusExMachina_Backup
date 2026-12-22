@@ -1,8 +1,7 @@
 extends Control
 class_name LoadDialog
 
-## Окно «Загрузить» — одно на главное меню, кампанию и бой (раньше три
-## почти одинаковые копии по ~80 строк, собранные кодом). Разметка — load_dialog.tscn,
+## Окно «Загрузить» — одно на главное меню, кампанию и бой. Разметка — load_dialog.tscn,
 ## шрифты — вариации темы main_theme.tres (DialogTitle, SlotButton, DialogButton,
 ## EmptyListLabel). Что делать после загрузки, решает вызывающий экран (сигнал loaded).
 

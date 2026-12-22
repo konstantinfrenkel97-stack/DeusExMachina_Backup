@@ -3,8 +3,7 @@ class_name AbilityMarkerHandlers
 
 ## Уникальные механики способностей по ability_marker.
 ##
-## Раньше все они были ветками `if ability.ability_marker == "..."` внутри одной огромной
-## BattleAbilities._use_ability(). Теперь у каждой механики свой метод, а _use_ability()
+## У каждой механики свой метод, а BattleAbilities._use_ability()
 ## в нужной точке цикла по целям вызывает dispatch(фаза, контекст) — выполняется только
 ## обработчик маркера этой способности (у способности ровно один маркер).
 ##
@@ -12,7 +11,7 @@ class_name AbilityMarkerHandlers
 ##   before_targets — один раз до цикла по целям;
 ##   post_hit      — сразу после урона/эффектов по цели;
 ##   post_majesty  — после стандартного DoT, self-эффектов и начисления величия;
-##   post_stars    — после проверки «Молота молний» Тора (бывший блок «Звёзд» и далее);
+##   post_stars    — после проверки «Молота молний» Тора (блок «Звёзд» и далее);
 ##   damage_bonus / damage_pure / damage_scaling / damage_fate — модификаторы урона
 ##                   при попадании, в тех же местах среди пассивок, где были ветки;
 ##   after_damage  — сразу после нанесения урона цели.
@@ -22,7 +21,7 @@ class_name AbilityMarkerHandlers
 ## своей группы + строка в её register(). Один маркер — в одной группе (проверяется при старте).
 ## Состояние текущего применения — в AbilityContext (ctx.attacker, ctx.target, ctx.log_lines, ...).
 ## `ctx.abort = true` + return — прервать всё применение (бой закончился);
-## `ctx.skip_target` / `ctx.stop_targets` — бывшие continue/break цикла по целям.
+## `ctx.skip_target` / `ctx.stop_targets` — continue/break цикла по целям.
 
 ## Группы обработчиков. Таблица фаз хранит Callable на их методы, а Callable не удерживает
 ## объект — поэтому группы держим здесь.

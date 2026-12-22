@@ -2,7 +2,6 @@ extends MissionEffect
 class_name ThoughtsDeltaEffect
 
 ## Немедленное изменение мыслей игрока в кампании (отрицательное — цена выбора).
-## Заменяет бывшее поле MissionOutcome.thoughts_delta.
 
 @export var amount: int = 0
 

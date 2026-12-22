@@ -3,7 +3,6 @@ class_name RumWholeTeamEffect
 
 ## В следующем бою заклинание «Ром» бьёт не только выбранную цель, но и всю её команду
 ## (союзников или врагов — смотря кого выбрал игрок при касте).
-## Заменяет бывшее поле MissionOutcome.rum_spell_whole_team_next_battle.
 
 
 func apply() -> void:

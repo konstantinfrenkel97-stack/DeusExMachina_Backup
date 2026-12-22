@@ -57,3 +57,12 @@ Koschei the Deathless / Koschéi el Inmortal; Baron Samedi / el Barón Samedi; �
 («Додумать» Think Further / Profundizar; «Передумать» Reconsider / Reconsiderar) · Бесконечная библиотека Infinite Library / la Biblioteca Infinita ·
 Колодец памяти Well of Memory / el Pozo de la Memoria («Забыть боль» Forget the Pain / Olvidar el dolor; «Вспомнить прошлое» Remember the Past / Recordar el pasado) ·
 забвение oblivion / olvido · мысли Thoughts / pensamientos · артефакт artifact / artefacto · оружие / броня / безделушка weapon / armor / trinket — arma / armadura / baratija
+
+## Подстановки и формы множественного числа (для переводчиков)
+Строки с числами переводятся шаблоном, а не готовым текстом (их обрабатывает `Tr.f`, Localization/tr.gd):
+- `%d`, `%s` — подставляемое число / текст. Их количество и типы в переводе должны совпадать с оригиналом.
+- `{форма|форма|…}` — формы слова для ближайшего числа слева. Русский пишет три формы (1 ход, 2 хода, 5 ходов),
+  английский и испанский — две: `на %d {ход|хода|ходов}` → `for %d {turn|turns}` / `durante %d {turno|turnos}`.
+  Группа всегда относится к числу СЛЕВА от неё — ставить её перед числом нельзя.
+- `%2$s`, `%1$d` — подстановка по номеру аргумента (с 1), если в переводе порядок слов другой.
+- Пример с Весов: `Купить эссенцию\n%d {мысль|мысли|мыслей}` → `Buy essence\n%d {thought|thoughts}`.

@@ -4,7 +4,6 @@ class_name FlagEffect
 ## Ставит флаг: флаг МИССИИ (MissionState.run.flags, сбрасывается при старте и конце
 ## миссии, его читает MissionChoice.flag_outcomes) или сюжетный флаг КАМПАНИИ
 ## (CampaignState.story_flags, навсегда — напр. "Откровенность Локи").
-## Заменяет бывшие поля MissionOutcome.set_mission_flag / set_story_flag.
 
 enum Scope { MISSION, STORY }
 
