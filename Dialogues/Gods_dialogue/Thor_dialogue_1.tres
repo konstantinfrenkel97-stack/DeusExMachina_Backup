@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c41xe23xeeys3" path="res://Main_characters/Lena/Lena_sad.png" id="5_vsu5k"]
 [ext_resource type="Texture2D" uid="uid://bq5671vbp3ry4" path="res://Main_characters/Lena/Lena_smile_2.png" id="6_yo2r4"]
 [ext_resource type="Texture2D" uid="uid://duogyyhwd3igs" path="res://Main_characters/Lena/Lena_sceptical.png" id="7_83qwo"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_neutral.png" id="nem_lena_neutral"]
 
 [sub_resource type="Resource" id="Resource_q6xlw"]
 script = ExtResource("1_ccp7y")
@@ -64,7 +65,7 @@ required_mission_path = "res://Missions/Tunnels/welcome_to_tunnels.tres"
 script = ExtResource("2_ndmco")
 choice_id = "nemesis"
 choice_text = "Немезис"
-next_line_id = "Thor_choices_1"
+next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Tunnels/tunnels_mission_3.tres"
 
 [sub_resource type="Resource" id="Resource_end_dialogue"]
@@ -769,9 +770,292 @@ speaker_name = "Тор"
 text = "Ха! Помяни мое слово. Моя чуйка не подводит."
 next_line_id = "Thor_choices_1"
 
+[sub_resource type="Resource" id="nemesis_line_1"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_1"
+speaker_name = "Лена"
+text = "Слушай, Тор."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_2"
+
+[sub_resource type="Resource" id="nemesis_line_2"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_2"
+speaker_name = "Тор"
+text = "А?"
+next_line_id = "nemesis_3"
+
+[sub_resource type="Resource" id="nemesis_line_3"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_3"
+speaker_name = "Лена"
+text = "Что у тебя за история с Двалином? Королем дварфов?"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_4"
+
+[sub_resource type="Resource" id="nemesis_line_4"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_4"
+speaker_name = "Тор"
+text = "Двалином? Да нет у нас никакой истории."
+next_line_id = "nemesis_5"
+
+[sub_resource type="Resource" id="nemesis_line_5"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_5"
+speaker_name = "Тор"
+text = "Дварфы нам много помогали в свое время. С оружкой, броней, всем таким."
+next_line_id = "nemesis_6"
+
+[sub_resource type="Resource" id="nemesis_line_6"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_6"
+speaker_name = "Тор"
+text = "Никаких проблем с ними у меня никогда не было."
+next_line_id = "nemesis_7"
+
+[sub_resource type="Resource" id="nemesis_line_7"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_7"
+speaker_name = "Лена"
+text = "А Двалин?"
+sprite = ExtResource("7_83qwo")
+next_line_id = "nemesis_8"
+
+[sub_resource type="Resource" id="nemesis_line_8"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_8"
+speaker_name = "Тор"
+text = "Двалин..."
+next_line_id = "nemesis_9"
+
+[sub_resource type="Resource" id="nemesis_line_9"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_9"
+speaker_name = "Тор"
+text = "Двалин."
+next_line_id = "nemesis_10"
+
+[sub_resource type="Resource" id="nemesis_line_10"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_10"
+speaker_name = "Тор"
+text = "Javla, ну не люблю я его! Не нравится мне."
+next_line_id = "nemesis_11"
+
+[sub_resource type="Resource" id="nemesis_line_11"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_11"
+speaker_name = "Лена"
+text = "Тебе не нравится то, как он правит?"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_12"
+
+[sub_resource type="Resource" id="nemesis_line_12"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_12"
+speaker_name = "Тор"
+text = "Мне не нравится, кто он как человек."
+next_line_id = "nemesis_13"
+
+[sub_resource type="Resource" id="nemesis_line_13"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_13"
+speaker_name = "Тор"
+text = "В смысле дварф."
+next_line_id = "nemesis_14"
+
+[sub_resource type="Resource" id="nemesis_line_14"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_14"
+speaker_name = "Лена"
+text = "Хмм?"
+sprite = ExtResource("7_83qwo")
+next_line_id = "nemesis_15"
+
+[sub_resource type="Resource" id="nemesis_line_15"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_15"
+speaker_name = "Тор"
+text = "Понимаешь. Ну я, как сказать..."
+next_line_id = "nemesis_16"
+
+[sub_resource type="Resource" id="nemesis_line_16"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_16"
+speaker_name = "Тор"
+text = "Люблю жизнь."
+next_line_id = "nemesis_17"
+
+[sub_resource type="Resource" id="nemesis_line_17"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_17"
+speaker_name = "Лена"
+text = "Ничего себе! Вот это откровение от главного воина Асгарда."
+sprite = ExtResource("6_yo2r4")
+next_line_id = "nemesis_18"
+
+[sub_resource type="Resource" id="nemesis_line_18"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_18"
+speaker_name = "Тор"
+text = "А ты не смейся, это правда."
+next_line_id = "nemesis_19"
+
+[sub_resource type="Resource" id="nemesis_line_19"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_19"
+speaker_name = "Тор"
+text = "Я убиваю в бою, да."
+next_line_id = "nemesis_20"
+
+[sub_resource type="Resource" id="nemesis_line_20"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_20"
+speaker_name = "Тор"
+text = "Но я схожусь со своим врагом, веря в свои силы. И он верит в свои силы. И мы оба знаем, что можем не выйти из передряги живыми."
+next_line_id = "nemesis_21"
+
+[sub_resource type="Resource" id="nemesis_line_21"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_21"
+speaker_name = "Тор"
+text = "А потом ты побеждаешь, и такой -"
+next_line_id = "nemesis_22"
+
+[sub_resource type="Resource" id="nemesis_line_22"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_22"
+speaker_name = "Тор"
+text = "ДААААААА!"
+next_line_id = "nemesis_23"
+
+[sub_resource type="Resource" id="nemesis_line_23"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_23"
+speaker_name = "Тор"
+text = "И это жизнь."
+next_line_id = "nemesis_24"
+
+[sub_resource type="Resource" id="nemesis_line_24"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_24"
+speaker_name = "Лена"
+text = "Хих, я понимаю, да."
+sprite = ExtResource("4_ifp4b")
+next_line_id = "nemesis_25"
+
+[sub_resource type="Resource" id="nemesis_line_25"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_25"
+speaker_name = "Лена"
+text = "А Двалин против жизни?"
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_26"
+
+[sub_resource type="Resource" id="nemesis_line_26"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_26"
+speaker_name = "Тор"
+text = "Будто да."
+next_line_id = "nemesis_27"
+
+[sub_resource type="Resource" id="nemesis_line_27"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_27"
+speaker_name = "Тор"
+text = "Он не хочет двигаться, не хочет бороться."
+next_line_id = "nemesis_28"
+
+[sub_resource type="Resource" id="nemesis_line_28"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_28"
+speaker_name = "Тор"
+text = "Будто хочет стать вот этой золотой статуей."
+next_line_id = "nemesis_29"
+
+[sub_resource type="Resource" id="nemesis_line_29"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_29"
+speaker_name = "Тор"
+text = "Мертвой и замершей, покрытой желтым металлом."
+next_line_id = "nemesis_30"
+
+[sub_resource type="Resource" id="nemesis_line_30"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_30"
+speaker_name = "Лена"
+text = "Да уж."
+sprite = ExtResource("5_vsu5k")
+next_line_id = "nemesis_31"
+
+[sub_resource type="Resource" id="nemesis_line_31"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_31"
+speaker_name = "Тор"
+text = "Мне обычно поровну, что там кто думает и как живет."
+next_line_id = "nemesis_32"
+
+[sub_resource type="Resource" id="nemesis_line_32"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_32"
+speaker_name = "Тор"
+text = "Я ж тоже не философ."
+next_line_id = "nemesis_33"
+
+[sub_resource type="Resource" id="nemesis_line_33"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_33"
+speaker_name = "Тор"
+text = "Но иногда смотришь и думаешь."
+next_line_id = "nemesis_34"
+
+[sub_resource type="Resource" id="nemesis_line_34"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_34"
+speaker_name = "Тор"
+text = "Ведь жизнь же так прекрасна. Как можно этого не видеть? Как можно воспевать такое отсутствие движения..."
+next_line_id = "nemesis_35"
+
+[sub_resource type="Resource" id="nemesis_line_35"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_35"
+speaker_name = "Лена"
+text = "Ну, это может раздражать, да. Но так злиться..."
+sprite = ExtResource("7_83qwo")
+next_line_id = "nemesis_36"
+
+[sub_resource type="Resource" id="nemesis_line_36"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_36"
+speaker_name = "Тор"
+text = "Знаю, знаю."
+next_line_id = "nemesis_37"
+
+[sub_resource type="Resource" id="nemesis_line_37"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_37"
+speaker_name = "Тор"
+text = "Не хочу я его трогать."
+next_line_id = "nemesis_38"
+
+[sub_resource type="Resource" id="nemesis_line_38"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_38"
+speaker_name = "Тор"
+text = "Хотя, честно, думаю, битва изначально была неизбежна."
+next_line_id = "nemesis_39"
+
+[sub_resource type="Resource" id="nemesis_line_39"]
+script = ExtResource("1_ccp7y")
+line_id = "nemesis_39"
+speaker_name = "Тор"
+text = "Но ничего, я пришел сюда за великанами, а они-то как раз после него пойдут."
+next_line_id = "Thor_choices_1"
+
 [resource]
 script = ExtResource("3_ijq5e")
 dialogue_id = "thor_dialogue_1"
 dialogue_name = ""
 start_line_id = "intro_action"
-lines = Array[ExtResource("1_ccp7y")]([SubResource("Resource_q6xlw"), SubResource("Resource_21ap6"), SubResource("Resource_8ew8v"), SubResource("Resource_emsjh"), SubResource("Resource_1f62f"), SubResource("Resource_qwvkk"), SubResource("Resource_mt0sq"), SubResource("Resource_tbw4w"), SubResource("Resource_rtbxd"), SubResource("Resource_io2a3"), SubResource("Resource_8exye"), SubResource("Resource_4jwg3"), SubResource("Resource_t6ktu"), SubResource("Resource_m07nm"), SubResource("Resource_bhxxq"), SubResource("Resource_pgunh"), SubResource("Resource_pkqvr"), SubResource("Resource_cbkdh"), SubResource("Resource_7xa7f"), SubResource("Resource_q0xd2"), SubResource("Resource_w2h52"), SubResource("Resource_3tfd2"), SubResource("Resource_4q2gd"), SubResource("Resource_du1xa"), SubResource("Resource_m3bd7"), SubResource("Resource_b2arl"), SubResource("Resource_hf54r"), SubResource("Resource_7r84f"), SubResource("Resource_t3oag"), SubResource("Resource_kwcdx"), SubResource("Resource_i6hju"), SubResource("Resource_8ep1s"), SubResource("Resource_a3wes"), SubResource("Resource_xwoo8"), SubResource("Resource_1qcrt"), SubResource("Resource_2kfsn"), SubResource("Resource_7v7up"), SubResource("Resource_jxbb8"), SubResource("Resource_x2xf8"), SubResource("Resource_egl1v"), SubResource("Resource_5gd1o"), SubResource("Resource_r5m5i"), SubResource("Resource_gnpnp"), SubResource("Resource_htcnm"), SubResource("Resource_g10bh"), SubResource("Resource_18jry"), SubResource("Resource_r4f12"), SubResource("Resource_el8rg"), SubResource("Resource_klqi1"), SubResource("Resource_alyay"), SubResource("Resource_gq0fu"), SubResource("Resource_iu44q"), SubResource("Resource_lv26v"), SubResource("Resource_41r8l"), SubResource("Resource_g15rl"), SubResource("Resource_uatt3"), SubResource("Resource_i6upy"), SubResource("Resource_nx377"), SubResource("Resource_e64gd"), SubResource("Resource_ajrti"), SubResource("Resource_bbteu"), SubResource("Resource_fh5lb"), SubResource("Resource_b3gf7"), SubResource("Resource_1ms3w"), SubResource("Resource_1ii0l"), SubResource("Resource_i8sr8"), SubResource("Resource_rosfd"), SubResource("Resource_anrr2"), SubResource("Resource_tfb07"), SubResource("Resource_a4d28"), SubResource("Resource_sdsvu"), SubResource("Resource_t3wus"), SubResource("Resource_wkhqt"), SubResource("Resource_hkuci"), SubResource("Resource_kq3s3"), SubResource("Resource_7dcpu"), SubResource("Resource_lj54m"), SubResource("Resource_42h4i"), SubResource("Resource_d7ay5"), SubResource("Resource_4g43t"), SubResource("Resource_itwa2"), SubResource("Resource_1mr0u"), SubResource("Resource_m545u"), SubResource("Resource_vvr83"), SubResource("Resource_46sd3"), SubResource("Resource_f3t47"), SubResource("Resource_mfwr1"), SubResource("Resource_yabiq"), SubResource("Resource_7ouab"), SubResource("Resource_dhave"), SubResource("Resource_lhlgr"), SubResource("Resource_xww11"), SubResource("Resource_o2rhs"), SubResource("Resource_u8hro"), SubResource("Resource_e0vju")])
+lines = Array[ExtResource("1_ccp7y")]([SubResource("Resource_q6xlw"), SubResource("Resource_21ap6"), SubResource("Resource_8ew8v"), SubResource("Resource_emsjh"), SubResource("Resource_1f62f"), SubResource("Resource_qwvkk"), SubResource("Resource_mt0sq"), SubResource("Resource_tbw4w"), SubResource("Resource_rtbxd"), SubResource("Resource_io2a3"), SubResource("Resource_8exye"), SubResource("Resource_4jwg3"), SubResource("Resource_t6ktu"), SubResource("Resource_m07nm"), SubResource("Resource_bhxxq"), SubResource("Resource_pgunh"), SubResource("Resource_pkqvr"), SubResource("Resource_cbkdh"), SubResource("Resource_7xa7f"), SubResource("Resource_q0xd2"), SubResource("Resource_w2h52"), SubResource("Resource_3tfd2"), SubResource("Resource_4q2gd"), SubResource("Resource_du1xa"), SubResource("Resource_m3bd7"), SubResource("Resource_b2arl"), SubResource("Resource_hf54r"), SubResource("Resource_7r84f"), SubResource("Resource_t3oag"), SubResource("Resource_kwcdx"), SubResource("Resource_i6hju"), SubResource("Resource_8ep1s"), SubResource("Resource_a3wes"), SubResource("Resource_xwoo8"), SubResource("Resource_1qcrt"), SubResource("Resource_2kfsn"), SubResource("Resource_7v7up"), SubResource("Resource_jxbb8"), SubResource("Resource_x2xf8"), SubResource("Resource_egl1v"), SubResource("Resource_5gd1o"), SubResource("Resource_r5m5i"), SubResource("Resource_gnpnp"), SubResource("Resource_htcnm"), SubResource("Resource_g10bh"), SubResource("Resource_18jry"), SubResource("Resource_r4f12"), SubResource("Resource_el8rg"), SubResource("Resource_klqi1"), SubResource("Resource_alyay"), SubResource("Resource_gq0fu"), SubResource("Resource_iu44q"), SubResource("Resource_lv26v"), SubResource("Resource_41r8l"), SubResource("Resource_g15rl"), SubResource("Resource_uatt3"), SubResource("Resource_i6upy"), SubResource("Resource_nx377"), SubResource("Resource_e64gd"), SubResource("Resource_ajrti"), SubResource("Resource_bbteu"), SubResource("Resource_fh5lb"), SubResource("Resource_b3gf7"), SubResource("Resource_1ms3w"), SubResource("Resource_1ii0l"), SubResource("Resource_i8sr8"), SubResource("Resource_rosfd"), SubResource("Resource_anrr2"), SubResource("Resource_tfb07"), SubResource("Resource_a4d28"), SubResource("Resource_sdsvu"), SubResource("Resource_t3wus"), SubResource("Resource_wkhqt"), SubResource("Resource_hkuci"), SubResource("Resource_kq3s3"), SubResource("Resource_7dcpu"), SubResource("Resource_lj54m"), SubResource("Resource_42h4i"), SubResource("Resource_d7ay5"), SubResource("Resource_4g43t"), SubResource("Resource_itwa2"), SubResource("Resource_1mr0u"), SubResource("Resource_m545u"), SubResource("Resource_vvr83"), SubResource("Resource_46sd3"), SubResource("Resource_f3t47"), SubResource("Resource_mfwr1"), SubResource("Resource_yabiq"), SubResource("Resource_7ouab"), SubResource("Resource_dhave"), SubResource("Resource_lhlgr"), SubResource("Resource_xww11"), SubResource("Resource_o2rhs"), SubResource("Resource_u8hro"), SubResource("Resource_e0vju"), SubResource("nemesis_line_1"), SubResource("nemesis_line_2"), SubResource("nemesis_line_3"), SubResource("nemesis_line_4"), SubResource("nemesis_line_5"), SubResource("nemesis_line_6"), SubResource("nemesis_line_7"), SubResource("nemesis_line_8"), SubResource("nemesis_line_9"), SubResource("nemesis_line_10"), SubResource("nemesis_line_11"), SubResource("nemesis_line_12"), SubResource("nemesis_line_13"), SubResource("nemesis_line_14"), SubResource("nemesis_line_15"), SubResource("nemesis_line_16"), SubResource("nemesis_line_17"), SubResource("nemesis_line_18"), SubResource("nemesis_line_19"), SubResource("nemesis_line_20"), SubResource("nemesis_line_21"), SubResource("nemesis_line_22"), SubResource("nemesis_line_23"), SubResource("nemesis_line_24"), SubResource("nemesis_line_25"), SubResource("nemesis_line_26"), SubResource("nemesis_line_27"), SubResource("nemesis_line_28"), SubResource("nemesis_line_29"), SubResource("nemesis_line_30"), SubResource("nemesis_line_31"), SubResource("nemesis_line_32"), SubResource("nemesis_line_33"), SubResource("nemesis_line_34"), SubResource("nemesis_line_35"), SubResource("nemesis_line_36"), SubResource("nemesis_line_37"), SubResource("nemesis_line_38"), SubResource("nemesis_line_39")])
