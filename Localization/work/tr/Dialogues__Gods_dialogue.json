@@ -15,6 +15,10 @@
   "en": "Hurling lightning, dispensing justice, enjoying life.",
   "es": "Lanzar rayos, impartir justicia, disfrutar de la vida."
  },
+ "00340d4790": {
+  "en": "Is it that obvious?",
+  "es": "¿Se nota?"
+ },
  "00814f8342": {
   "en": "He decided to start by testing it on me.",
   "es": "Decidió empezar probándolo conmigo."
@@ -315,6 +319,10 @@
   "en": "I like it there. I'm right in tune with that place.",
   "es": "Me gusta estar allí. Estoy en plena sintonía con ese lugar."
  },
+ "0851429ce3": {
+  "en": "Yeah. I hoped time would change him for the better.",
+  "es": "Sí. Esperaba que el tiempo lo cambiara para bien."
+ },
  "085283c51c": {
   "en": "(Hades's room is surprisingly cramped and gloomy. It holds only a table, a chair and a bed. He sits hunched over the table, writing something. When you appear, he puts the paper away and quickly rubs the bridge of his nose with his fingers.)",
   "es": "(La habitación de Hades es sorprendentemente estrecha y lúgubre. Solo hay una mesa, una silla y una cama. Está sentado, encorvado sobre la mesa, escribiendo algo. Al verte, aparta el papel y se frota rápidamente el puente de la nariz con los dedos.)"
@@ -414,6 +422,10 @@
  "0b65d7a8f5": {
   "en": "There's one opponent I've been trying to defeat for a long time, but I just can't.",
   "es": "Hay un rival al que llevo mucho tiempo intentando vencer, pero no lo consigo."
+ },
+ "0b87b20318": {
+  "en": "You're angry.",
+  "es": "Está enfadado."
  },
  "0bfd677fba": {
   "en": "You seem to be having fun on the Ships.",
@@ -1039,6 +1051,14 @@
   "en": "Wow! What a revelation from Asgard's greatest warrior.",
   "es": "¡Vaya! Menuda revelación del mayor guerrero de Asgard."
  },
+ "1cc1fdfc69": {
+  "en": "I… Yeah.",
+  "es": "Yo… Sí."
+ },
+ "1cf99afe68": {
+  "en": "Their lives were wrecked, and for what? What did my storms bring? A drop of fun?",
+  "es": "Sus destinos quedaron destrozados, ¿y para qué? ¿Qué traían mis tormentas? ¿Una gota de diversión?"
+ },
  "1d2caa3b0a": {
   "en": "A new one rose from the ashes... I see.",
   "es": "Uno nuevo surgió de las cenizas... Ya veo."
@@ -1163,6 +1183,10 @@
   "en": "Not to mention with your help.",
   "es": "Por no hablar de tu ayuda."
  },
+ "2107dd1866": {
+  "en": "But you seem to be taking it very personally.",
+  "es": "Pero parece que se lo toma de forma muy emocional."
+ },
  "214d2e5f74": {
   "en": "I failed them all...",
   "es": "Les fallé a todos..."
@@ -1242,6 +1266,10 @@
  "22e4b66fb9": {
   "en": "Thank you for sharing them with me.",
   "es": "Gracias por compartirlas conmigo."
+ },
+ "23005fc055": {
+  "en": "He scared the mermaids. Churned up the sea. Attacked ships.",
+  "es": "Asustaba a las sirenas. Agitaba el mar. Atacaba barcos."
  },
  "23186440fe": {
   "en": "Huh?",
@@ -1590,6 +1618,10 @@
  "2c162e1b05": {
   "en": "I want to guess why you chose this particular world.",
   "es": "Quiero adivinar por qué elegiste precisamente este mundo."
+ },
+ "2c2f55fb09": {
+  "en": "No, he got worse.",
+  "es": "No, empeoró."
  },
  "2c34432b7b": {
   "en": "And my journey wasn't long and hard?",
@@ -2971,6 +3003,10 @@
   "en": "I… All right. Like I promised, I won't.",
   "es": "Yo… Está bien, como prometí, no lo contaré."
  },
+ "544b545c38": {
+  "en": "The Kraken.",
+  "es": "El Kraken."
+ },
  "545b905bb4": {
   "en": "Blow off steam.",
   "es": "Desahogarse."
@@ -3130,6 +3166,10 @@
  "57f5e7004f": {
   "en": "I worry about the poor guy.",
   "es": "Me preocupa el pobre."
+ },
+ "57f9e097e9": {
+  "en": "We raised hell, did whatever we wanted. Rocked the waves. The sea was boiling.",
+  "es": "Armábamos jaleo, hacíamos lo que queríamos. Agitábamos las olas. El mar hervía."
  },
  "581728f668": {
   "en": "Oh, it's Set…",
@@ -3955,6 +3995,10 @@
   "en": "Well, I never expected to hear that about Hell.",
   "es": "Vaya. No esperaba oír algo así del Infierno."
  },
+ "6d9f1da614": {
+  "en": "I started looking for another way. Another meaning. But the Kraken…",
+  "es": "Empecé a buscar otro camino. Otro sentido. Pero el Kraken…"
+ },
  "6db25605a3": {
   "en": "Do you mind if I ask a question?",
   "es": "¿Le importa que le haga una pregunta?"
@@ -4335,6 +4379,10 @@
   "en": "The Titan who holds the sky itself on his shoulders.",
   "es": "El titán que sostiene el mismísimo cielo sobre sus hombros."
  },
+ "7904162e4b": {
+  "en": "When I found him, he was just a little guy. Bigger than me, but still…",
+  "es": "Cuando lo encontré, era muy pequeñito. Más grande que yo, pero aun así…"
+ },
  "79319f9b04": {
   "en": "Anger. Very strong anger.",
   "es": "Ira. Una ira muy fuerte."
@@ -4410,6 +4458,10 @@
  "7adfceb0fc": {
   "en": "At least a fraction of the mechanisms I see before me.",
   "es": "Aunque sea una pequeña parte de los mecanismos que veo ante mí."
+ },
+ "7ae6337777": {
+  "en": "It hurts me too.",
+  "es": "A mí también me duele."
  },
  "7b10bad91b": {
   "en": "But it doesn't entirely depend on us.",
@@ -4554,6 +4606,10 @@
  "7f0d41f2d0": {
   "en": "In my past life…",
   "es": "En mi vida anterior…"
+ },
+ "7f110182b2": {
+  "en": "By the time I realized what had happened, it was too late. People were dead.",
+  "es": "Cuando entendí lo que había pasado, ya era tarde. La gente había muerto."
  },
  "7f66bb1b7c": {
   "en": "Now which one to pick?",
@@ -5311,6 +5367,10 @@
   "en": "Otherwise you'll fly all the way to the sun and burn your wings.",
   "es": "Si no, llegarás volando hasta el sol y te quemarás las alas."
  },
+ "9210e754df": {
+  "en": "The Kraken went feral.",
+  "es": "El Kraken se volvió salvaje."
+ },
  "922d5eaa57": {
   "en": "I think he doesn't understand it himself.",
   "es": "Creo que ni él mismo lo entiende."
@@ -5715,6 +5775,10 @@
   "en": "You know, when you live endlessly long, you ask yourself a question.",
   "es": "¿Sabes? Cuando vives una eternidad, te haces una pregunta."
  },
+ "9ba045c128": {
+  "en": "Is that when you started thinking about it?",
+  "es": "¿Fue entonces cuando empezó a pensarlo?"
+ },
  "9baedeaec9": {
   "en": "And then he'd slip away again, and I'd be left lost in guesses.",
   "es": "Y entonces volvía a escabullirse, y yo me perdía en conjeturas."
@@ -5762,6 +5826,10 @@
  "9c58c4dfd3": {
   "en": "But right now I know exactly what I'm feeling.",
   "es": "Pero ahora mismo sé exactamente lo que siento."
+ },
+ "9c64b0a437": {
+  "en": "He's changed.",
+  "es": "Ha cambiado."
  },
  "9c99faddef": {
   "en": "Poseidon's eyes really do light up.",
@@ -5874,6 +5942,10 @@
  "9fb5d21f26": {
   "en": "And I don't know if I'm ready to hear from them what's happening to this place.",
   "es": "Y no sé si estoy preparada para oír de ellos qué le pasa a este lugar."
+ },
+ "9fbcfa2fc0": {
+  "en": "That's right.",
+  "es": "Así es."
  },
  "9ff99c4cf0": {
   "en": "Hmmm.",
@@ -6203,6 +6275,10 @@
   "en": "Remember how I said \"ask\"?",
   "es": "¿Recuerdas que te dije «pregunta»?"
  },
+ "a793867fd4": {
+  "en": "I could feel how lonely he was. But I didn't want anyone getting hurt by my stupidity again.",
+  "es": "Sentía su soledad. Pero no quería que nadie volviera a sufrir por mis tonterías."
+ },
  "a7c68d51a6": {
   "en": "Belobog has your other half?",
   "es": "¿Belobog tiene tu otra mitad?"
@@ -6439,6 +6515,10 @@
   "en": "I wish only to perform enough good deeds for myself and my people.",
   "es": "Solo deseo realizar suficientes buenas obras por mí y por mi pueblo."
  },
+ "ad2f3312b8": {
+  "en": "And he was my friend. Still very young back then.",
+  "es": "Y él era mi amigo. Por entonces todavía muy joven."
+ },
  "ad32a77778": {
   "en": "Yes, but I'm glad there are animals here too.",
   "es": "Sí, pero me alegra que también haya animales."
@@ -6650,6 +6730,10 @@
  "b3046040f8": {
   "en": "I deserve it, of course.",
   "es": "Lo merezco, por supuesto."
+ },
+ "b30f860390": {
+  "en": "He sank a ship for no reason at all. He didn't even eat the sailors' bodies.",
+  "es": "Hundió un barco sin ningún motivo. Ni siquiera se comió los cuerpos de los marineros."
  },
  "b312db7b8e": {
   "en": "As if I'd been accumulating knowledge all my life, and now I've come face to face with the one who first discovered it.",
@@ -6959,9 +7043,17 @@
   "en": "Come on, let's go sort out this situation of yours.",
   "es": "Vamos, a arreglar ese lío tuyo."
  },
+ "bb6e20f7a9": {
+  "en": "A lot of time has passed since then.",
+  "es": "Ha pasado mucho tiempo desde entonces."
+ },
  "bbbe255216": {
   "en": "It's just that I probably can't understand him.",
   "es": "Es solo que, seguramente, no logro entenderlo."
+ },
+ "bbca44dd18": {
+  "en": "I knew him before. It's my fault he turned out like this.",
+  "es": "Lo conocía de antes. Es culpa mía que se haya vuelto así."
  },
  "bbcd0a3f75": {
   "en": "Yes. He was like a son to me.",
@@ -7002,6 +7094,10 @@
  "bc56d861dc": {
   "en": "And you still decided to go to the castles of all places.",
   "es": "Y, aun así, decidió ir precisamente a los castillos."
+ },
+ "bc67eef4b6": {
+  "en": "I was wild, out of control. I rode the storms.",
+  "es": "Yo era salvaje, incontrolable. Surfeaba las tormentas."
  },
  "bc9e07f754": {
   "en": "And I'll open what no one else would.",
@@ -7219,6 +7315,10 @@
   "en": "Uh-huh… And you'd like them to tear me to pieces along with you?",
   "es": "Ajá… ¿Y quieres que me hagan pedazos contigo?"
  },
+ "c0a201b559": {
+  "en": "I get it: an aggressive monster that kills people. Obviously he has to be stopped.",
+  "es": "Lo entiendo: un monstruo agresivo que mata gente. Está claro que hay que detenerlo."
+ },
  "c0bb1e37a2": {
   "en": "I don't understand the point of the question.",
   "es": "No entiendo el sentido de la pregunta."
@@ -7270,6 +7370,10 @@
  "c23341b2d5": {
   "en": "But in truth those challenges are easy and comfortable for him.",
   "es": "Pero en realidad esos desafíos le resultan fáciles y cómodos."
+ },
+ "c2469ce9fa": {
+  "en": "It hurts, what I have to do.",
+  "es": "Me duele lo que tengo que hacer."
  },
  "c248eece1c": {
   "en": "I'm so sorry. If there's anything I can do to help…",
@@ -7699,6 +7803,10 @@
   "en": "What the hell was that?",
   "es": "¿Qué demonios ha sido eso?"
  },
+ "ce2bae4967": {
+  "en": "He didn't change.",
+  "es": "Él no cambió."
+ },
  "ce2deb4bee": {
   "en": "You're always rude and unfriendly, and you don't answer my questions.",
   "es": "Siempre es grosera y antipática, y no responde a mis preguntas."
@@ -7730,6 +7838,10 @@
  "cefda38a0c": {
   "en": "And then I end up in a completely new world.",
   "es": "Y entonces aparezco en un mundo completamente nuevo."
+ },
+ "cf25de2ff4": {
+  "en": "He'd swim up to me. Begging me to stir up another storm. And I didn't want to.",
+  "es": "Venía nadando hasta mí. Me pedía que armáramos otra tormenta. Y yo no quería."
  },
  "cf291518db": {
   "en": "Listen, what do you think about...",
@@ -8014,6 +8126,10 @@
  "d576ca6efe": {
   "en": "It's just that you agreed right away.",
   "es": "Es que aceptó enseguida."
+ },
+ "d57e846745": {
+  "en": "How many ships must I have sent to the bottom without even realizing it!",
+  "es": "¡Cuántos barcos habré mandado al fondo sin darme cuenta siquiera!"
  },
  "d59340ff29": {
   "en": "Why can't I use it? Why can't I summon a deity?",
@@ -8507,6 +8623,10 @@
   "en": "All right, my little chatterbox, you gonna drink or what?",
   "es": "Bueno, parlanchina mía, ¿vas a beber o qué?"
  },
+ "e0331144a0": {
+  "en": "Not like this time. He'd pound the deck, yank the masts. But he wasn't a killer…",
+  "es": "No como esta vez. Golpeaba la cubierta, sacudía los mástiles. Pero no era un asesino…"
+ },
  "e09757754b": {
   "en": "And you're really ready to rip my head off?",
   "es": "¿Y de verdad estás dispuesto a arrancarme la cabeza?"
@@ -8846,6 +8966,10 @@
  "eaf60d8ada": {
   "en": "You don't? You killed your brother for fun.",
   "es": "¿Ah, no? Mataste a tu hermano para divertirte."
+ },
+ "eafdf82b3f": {
+  "en": "And one day we sank a ship.",
+  "es": "Y un día hundimos un barco."
  },
  "eb3332bc65": {
   "en": "Well, I don't know. Something that matters to you.",

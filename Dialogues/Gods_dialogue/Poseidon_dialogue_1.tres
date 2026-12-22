@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cl8wacfrih2fj" path="res://Main_characters/Lena/Lena_smile_1.png" id="5_tgjxb"]
 [ext_resource type="Texture2D" uid="uid://bq5671vbp3ry4" path="res://Main_characters/Lena/Lena_smile_2.png" id="6_3v0a5"]
 [ext_resource type="Texture2D" uid="uid://c41xe23xeeys3" path="res://Main_characters/Lena/Lena_sad.png" id="7_xb4kn"]
+[ext_resource type="Texture2D" path="res://Main_characters/Lena/Lena_neutral.png" id="nem_lena_neutral"]
 
 [sub_resource type="Resource" id="Resource_poseidon_line_2"]
 script = ExtResource("1_line")
@@ -66,7 +67,7 @@ required_mission_path = "res://Missions/Depths/welcome_to_depths.tres"
 script = ExtResource("2_choice")
 choice_id = "nemesis"
 choice_text = "Немезис"
-next_line_id = "Poseidon_choices_1"
+next_line_id = "nemesis_1"
 required_mission_path = "res://Missions/Depths/depths_mission_3.tres"
 
 [sub_resource type="Resource" id="Resource_end_dialogue"]
@@ -887,9 +888,280 @@ text = "Когда вы так говорите, я и сама не поним�
 sprite = ExtResource("6_3v0a5")
 next_line_id = "Poseidon_choices_1"
 
+[sub_resource type="Resource" id="nemesis_line_1"]
+script = ExtResource("1_line")
+line_id = "nemesis_1"
+speaker_name = "Лена"
+text = "Кракен."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_2"
+
+[sub_resource type="Resource" id="nemesis_line_2"]
+script = ExtResource("1_line")
+line_id = "nemesis_2"
+speaker_name = "Посейдон"
+text = "Кракен."
+next_line_id = "nemesis_3"
+
+[sub_resource type="Resource" id="nemesis_line_3"]
+script = ExtResource("1_line")
+line_id = "nemesis_3"
+speaker_name = "Лена"
+text = "Он потопил корабль, не имея на то причины. Даже не стал есть тела моряков."
+sprite = ExtResource("7_xb4kn")
+next_line_id = "nemesis_4"
+
+[sub_resource type="Resource" id="nemesis_line_4"]
+script = ExtResource("1_line")
+line_id = "nemesis_4"
+speaker_name = "Посейдон"
+text = "Все так."
+next_line_id = "nemesis_5"
+
+[sub_resource type="Resource" id="nemesis_line_5"]
+script = ExtResource("1_line")
+line_id = "nemesis_5"
+speaker_name = "Лена"
+text = "Ты злишься."
+sprite = ExtResource("3_0gyj2")
+next_line_id = "nemesis_6"
+
+[sub_resource type="Resource" id="nemesis_line_6"]
+script = ExtResource("1_line")
+line_id = "nemesis_6"
+speaker_name = "Посейдон"
+text = "Заметно?"
+next_line_id = "nemesis_7"
+
+[sub_resource type="Resource" id="nemesis_line_7"]
+script = ExtResource("1_line")
+line_id = "nemesis_7"
+speaker_name = "Лена"
+text = "Ну… Да."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_8"
+
+[sub_resource type="Resource" id="nemesis_line_8"]
+script = ExtResource("1_line")
+line_id = "nemesis_8"
+speaker_name = "Лена"
+text = "Я понимаю: агрессивный монстр, убивает людей. Понятно, что его нужно остановить."
+sprite = ExtResource("nem_lena_neutral")
+next_line_id = "nemesis_9"
+
+[sub_resource type="Resource" id="nemesis_line_9"]
+script = ExtResource("1_line")
+line_id = "nemesis_9"
+speaker_name = "Лена"
+text = "Но ты как будто очень эмоционально реагируешь."
+sprite = ExtResource("3_0gyj2")
+next_line_id = "nemesis_10"
+
+[sub_resource type="Resource" id="nemesis_line_10"]
+script = ExtResource("1_line")
+line_id = "nemesis_10"
+speaker_name = "Посейдон"
+text = "Я… Да."
+next_line_id = "nemesis_11"
+
+[sub_resource type="Resource" id="nemesis_line_11"]
+script = ExtResource("1_line")
+line_id = "nemesis_11"
+speaker_name = "Посейдон"
+text = "Я знал его и раньше. Это моя вина, что он стал таким."
+next_line_id = "nemesis_12"
+
+[sub_resource type="Resource" id="nemesis_line_12"]
+script = ExtResource("1_line")
+line_id = "nemesis_12"
+speaker_name = "Лена"
+text = "Вот как?"
+sprite = ExtResource("4_xb4kn")
+next_line_id = "nemesis_13"
+
+[sub_resource type="Resource" id="nemesis_line_13"]
+script = ExtResource("1_line")
+line_id = "nemesis_13"
+speaker_name = "Посейдон"
+text = "Я был диким, неуправляемым. Катался на штормах."
+next_line_id = "nemesis_14"
+
+[sub_resource type="Resource" id="nemesis_line_14"]
+script = ExtResource("1_line")
+line_id = "nemesis_14"
+speaker_name = "Посейдон"
+text = "А он был моим другом. Тогда еще совсем молодым."
+next_line_id = "nemesis_15"
+
+[sub_resource type="Resource" id="nemesis_line_15"]
+script = ExtResource("1_line")
+line_id = "nemesis_15"
+speaker_name = "Посейдон"
+text = "Мы буянили, делали что хотели. Раскачивали волны. Море бурлило."
+next_line_id = "nemesis_16"
+
+[sub_resource type="Resource" id="nemesis_line_16"]
+script = ExtResource("1_line")
+line_id = "nemesis_16"
+speaker_name = "Посейдон"
+text = "И однажды потопили корабль."
+next_line_id = "nemesis_17"
+
+[sub_resource type="Resource" id="nemesis_line_17"]
+script = ExtResource("1_line")
+line_id = "nemesis_17"
+speaker_name = "Лена"
+text = "…"
+sprite = ExtResource("7_xb4kn")
+next_line_id = "nemesis_18"
+
+[sub_resource type="Resource" id="nemesis_line_18"]
+script = ExtResource("1_line")
+line_id = "nemesis_18"
+speaker_name = "Посейдон"
+text = "Когда я понял, что произошло, было уже поздно. Люди погибли."
+next_line_id = "nemesis_19"
+
+[sub_resource type="Resource" id="nemesis_line_19"]
+script = ExtResource("1_line")
+line_id = "nemesis_19"
+speaker_name = "Лена"
+text = "Тогда вы и задумались?"
+sprite = ExtResource("7_xb4kn")
+next_line_id = "nemesis_20"
+
+[sub_resource type="Resource" id="nemesis_line_20"]
+script = ExtResource("1_line")
+line_id = "nemesis_20"
+speaker_name = "Посейдон"
+text = "Да."
+next_line_id = "nemesis_21"
+
+[sub_resource type="Resource" id="nemesis_line_21"]
+script = ExtResource("1_line")
+line_id = "nemesis_21"
+speaker_name = "Посейдон"
+text = "Их судьбы были уничтожены, и ради чего? Что приносили мои штормы? Каплю веселья?"
+next_line_id = "nemesis_22"
+
+[sub_resource type="Resource" id="nemesis_line_22"]
+script = ExtResource("1_line")
+line_id = "nemesis_22"
+speaker_name = "Посейдон"
+text = "Я стал искать иной путь. Иной смысл. А Кракен…"
+next_line_id = "nemesis_23"
+
+[sub_resource type="Resource" id="nemesis_line_23"]
+script = ExtResource("1_line")
+line_id = "nemesis_23"
+speaker_name = "Посейдон"
+text = "Он не изменился."
+next_line_id = "nemesis_24"
+
+[sub_resource type="Resource" id="nemesis_line_24"]
+script = ExtResource("1_line")
+line_id = "nemesis_24"
+speaker_name = "Посейдон"
+text = "Нет, он стал хуже."
+next_line_id = "nemesis_25"
+
+[sub_resource type="Resource" id="nemesis_line_25"]
+script = ExtResource("1_line")
+line_id = "nemesis_25"
+speaker_name = "Посейдон"
+text = "Он приплывал ко мне. Призывал устроить новый шторм. А я не хотел."
+next_line_id = "nemesis_26"
+
+[sub_resource type="Resource" id="nemesis_line_26"]
+script = ExtResource("1_line")
+line_id = "nemesis_26"
+speaker_name = "Посейдон"
+text = "Я чувствовал его одиночество. Но не хотел, чтобы кто-то снова пострадал от моей дури."
+next_line_id = "nemesis_27"
+
+[sub_resource type="Resource" id="nemesis_line_27"]
+script = ExtResource("1_line")
+line_id = "nemesis_27"
+speaker_name = "Посейдон"
+text = "Сколько кораблей я, наверное, отправил на дно, сам того не осознавая!"
+next_line_id = "nemesis_28"
+
+[sub_resource type="Resource" id="nemesis_line_28"]
+script = ExtResource("1_line")
+line_id = "nemesis_28"
+speaker_name = "Посейдон"
+text = "Кракен одичал."
+next_line_id = "nemesis_29"
+
+[sub_resource type="Resource" id="nemesis_line_29"]
+script = ExtResource("1_line")
+line_id = "nemesis_29"
+speaker_name = "Лена"
+text = "…"
+sprite = ExtResource("7_xb4kn")
+next_line_id = "nemesis_30"
+
+[sub_resource type="Resource" id="nemesis_line_30"]
+script = ExtResource("1_line")
+line_id = "nemesis_30"
+speaker_name = "Посейдон"
+text = "Он пугал русалок. Волновал море. Нападал на корабли."
+next_line_id = "nemesis_31"
+
+[sub_resource type="Resource" id="nemesis_line_31"]
+script = ExtResource("1_line")
+line_id = "nemesis_31"
+speaker_name = "Посейдон"
+text = "Не как в этот раз. Он бил по палубе, дергал мачты. Но он не был убийцей…"
+next_line_id = "nemesis_32"
+
+[sub_resource type="Resource" id="nemesis_line_32"]
+script = ExtResource("1_line")
+line_id = "nemesis_32"
+speaker_name = "Посейдон"
+text = "С тех пор прошло много времени."
+next_line_id = "nemesis_33"
+
+[sub_resource type="Resource" id="nemesis_line_33"]
+script = ExtResource("1_line")
+line_id = "nemesis_33"
+speaker_name = "Лена"
+text = "Он изменился."
+sprite = ExtResource("7_xb4kn")
+next_line_id = "nemesis_34"
+
+[sub_resource type="Resource" id="nemesis_line_34"]
+script = ExtResource("1_line")
+line_id = "nemesis_34"
+speaker_name = "Посейдон"
+text = "Да. Я надеялся, что время переменит его в лучшую сторону."
+next_line_id = "nemesis_35"
+
+[sub_resource type="Resource" id="nemesis_line_35"]
+script = ExtResource("1_line")
+line_id = "nemesis_35"
+speaker_name = "Посейдон"
+text = "Когда я нашел его, он был совсем маленьким. Больше меня, но все равно…"
+next_line_id = "nemesis_36"
+
+[sub_resource type="Resource" id="nemesis_line_36"]
+script = ExtResource("1_line")
+line_id = "nemesis_36"
+speaker_name = "Посейдон"
+text = "Мне больно от того, что я должен сделать."
+next_line_id = "nemesis_37"
+
+[sub_resource type="Resource" id="nemesis_line_37"]
+script = ExtResource("1_line")
+line_id = "nemesis_37"
+speaker_name = "Лена"
+text = "Мне тоже от этого больно."
+sprite = ExtResource("7_xb4kn")
+next_line_id = "Poseidon_choices_1"
+
 [resource]
 script = ExtResource("3_dialogue")
 dialogue_id = "poseidon_dialogue_1"
 dialogue_name = ""
 start_line_id = "intro_1"
-lines = Array[ExtResource("1_line")]([SubResource("Resource_poseidon_line_2"), SubResource("Resource_poseidon_line_3"), SubResource("Resource_poseidon_line_4"), SubResource("Resource_poseidon_line_10"), SubResource("Resource_poseidon_line_11"), SubResource("Resource_poseidon_line_12"), SubResource("Resource_poseidon_line_13"), SubResource("Resource_poseidon_line_14"), SubResource("Resource_poseidon_line_15"), SubResource("Resource_poseidon_line_16"), SubResource("Resource_poseidon_line_17"), SubResource("Resource_poseidon_line_18"), SubResource("Resource_poseidon_line_19"), SubResource("Resource_poseidon_line_20"), SubResource("Resource_poseidon_line_21"), SubResource("Resource_poseidon_line_22"), SubResource("Resource_poseidon_line_23"), SubResource("Resource_poseidon_line_24"), SubResource("Resource_poseidon_line_25"), SubResource("Resource_poseidon_line_26"), SubResource("Resource_poseidon_line_27"), SubResource("Resource_poseidon_line_30"), SubResource("Resource_poseidon_line_31"), SubResource("Resource_poseidon_line_32"), SubResource("Resource_poseidon_line_33"), SubResource("Resource_poseidon_line_34"), SubResource("Resource_poseidon_line_35"), SubResource("Resource_poseidon_line_36"), SubResource("Resource_poseidon_line_37"), SubResource("Resource_poseidon_line_38"), SubResource("Resource_poseidon_line_39"), SubResource("Resource_poseidon_line_40"), SubResource("Resource_poseidon_line_41"), SubResource("Resource_poseidon_line_42"), SubResource("Resource_poseidon_line_43"), SubResource("Resource_poseidon_line_44"), SubResource("Resource_poseidon_line_45"), SubResource("Resource_poseidon_line_46"), SubResource("Resource_poseidon_line_47"), SubResource("Resource_poseidon_line_48"), SubResource("Resource_poseidon_line_49"), SubResource("Resource_poseidon_line_50"), SubResource("Resource_poseidon_line_51"), SubResource("Resource_poseidon_line_52"), SubResource("Resource_poseidon_line_53"), SubResource("Resource_poseidon_line_54"), SubResource("Resource_poseidon_line_55"), SubResource("Resource_poseidon_line_56"), SubResource("Resource_poseidon_line_57"), SubResource("Resource_poseidon_line_58"), SubResource("Resource_poseidon_line_59"), SubResource("Resource_poseidon_line_60"), SubResource("Resource_poseidon_line_61"), SubResource("Resource_poseidon_line_62"), SubResource("Resource_poseidon_line_63"), SubResource("Resource_poseidon_line_64"), SubResource("Resource_poseidon_line_65"), SubResource("Resource_poseidon_line_66"), SubResource("Resource_poseidon_line_67"), SubResource("Resource_poseidon_line_68"), SubResource("Resource_poseidon_line_69"), SubResource("Resource_poseidon_line_70"), SubResource("Resource_poseidon_line_71"), SubResource("Resource_poseidon_line_72"), SubResource("Resource_poseidon_line_73"), SubResource("Resource_poseidon_line_74"), SubResource("Resource_poseidon_line_75"), SubResource("Resource_poseidon_line_76"), SubResource("Resource_poseidon_line_77"), SubResource("Resource_poseidon_line_78"), SubResource("Resource_poseidon_line_79"), SubResource("Resource_poseidon_line_80"), SubResource("Resource_poseidon_line_81"), SubResource("Resource_poseidon_line_82"), SubResource("Resource_poseidon_line_83"), SubResource("Resource_poseidon_line_84"), SubResource("Resource_poseidon_line_85"), SubResource("Resource_poseidon_line_86"), SubResource("Resource_poseidon_line_87"), SubResource("Resource_poseidon_line_88"), SubResource("Resource_poseidon_line_89"), SubResource("Resource_poseidon_line_90"), SubResource("Resource_poseidon_line_91"), SubResource("Resource_poseidon_line_92"), SubResource("Resource_poseidon_line_93"), SubResource("Resource_poseidon_line_94"), SubResource("Resource_poseidon_line_95"), SubResource("Resource_poseidon_line_96"), SubResource("Resource_poseidon_line_97"), SubResource("Resource_poseidon_line_98"), SubResource("Resource_poseidon_line_99"), SubResource("Resource_poseidon_line_100"), SubResource("Resource_poseidon_line_101"), SubResource("Resource_poseidon_line_102"), SubResource("Resource_poseidon_line_103"), SubResource("Resource_poseidon_line_104"), SubResource("Resource_poseidon_line_105"), SubResource("Resource_poseidon_line_106"), SubResource("Resource_poseidon_line_107"), SubResource("Resource_poseidon_line_108"), SubResource("Resource_poseidon_line_109"), SubResource("Resource_poseidon_line_110"), SubResource("Resource_poseidon_line_111"), SubResource("Resource_poseidon_line_112"), SubResource("Resource_poseidon_line_113"), SubResource("Resource_poseidon_line_114"), SubResource("Resource_poseidon_line_115"), SubResource("Resource_poseidon_line_116"), SubResource("Resource_poseidon_line_117"), SubResource("Resource_poseidon_line_118"), SubResource("Resource_poseidon_line_119")])
+lines = Array[ExtResource("1_line")]([SubResource("Resource_poseidon_line_2"), SubResource("Resource_poseidon_line_3"), SubResource("Resource_poseidon_line_4"), SubResource("Resource_poseidon_line_10"), SubResource("Resource_poseidon_line_11"), SubResource("Resource_poseidon_line_12"), SubResource("Resource_poseidon_line_13"), SubResource("Resource_poseidon_line_14"), SubResource("Resource_poseidon_line_15"), SubResource("Resource_poseidon_line_16"), SubResource("Resource_poseidon_line_17"), SubResource("Resource_poseidon_line_18"), SubResource("Resource_poseidon_line_19"), SubResource("Resource_poseidon_line_20"), SubResource("Resource_poseidon_line_21"), SubResource("Resource_poseidon_line_22"), SubResource("Resource_poseidon_line_23"), SubResource("Resource_poseidon_line_24"), SubResource("Resource_poseidon_line_25"), SubResource("Resource_poseidon_line_26"), SubResource("Resource_poseidon_line_27"), SubResource("Resource_poseidon_line_30"), SubResource("Resource_poseidon_line_31"), SubResource("Resource_poseidon_line_32"), SubResource("Resource_poseidon_line_33"), SubResource("Resource_poseidon_line_34"), SubResource("Resource_poseidon_line_35"), SubResource("Resource_poseidon_line_36"), SubResource("Resource_poseidon_line_37"), SubResource("Resource_poseidon_line_38"), SubResource("Resource_poseidon_line_39"), SubResource("Resource_poseidon_line_40"), SubResource("Resource_poseidon_line_41"), SubResource("Resource_poseidon_line_42"), SubResource("Resource_poseidon_line_43"), SubResource("Resource_poseidon_line_44"), SubResource("Resource_poseidon_line_45"), SubResource("Resource_poseidon_line_46"), SubResource("Resource_poseidon_line_47"), SubResource("Resource_poseidon_line_48"), SubResource("Resource_poseidon_line_49"), SubResource("Resource_poseidon_line_50"), SubResource("Resource_poseidon_line_51"), SubResource("Resource_poseidon_line_52"), SubResource("Resource_poseidon_line_53"), SubResource("Resource_poseidon_line_54"), SubResource("Resource_poseidon_line_55"), SubResource("Resource_poseidon_line_56"), SubResource("Resource_poseidon_line_57"), SubResource("Resource_poseidon_line_58"), SubResource("Resource_poseidon_line_59"), SubResource("Resource_poseidon_line_60"), SubResource("Resource_poseidon_line_61"), SubResource("Resource_poseidon_line_62"), SubResource("Resource_poseidon_line_63"), SubResource("Resource_poseidon_line_64"), SubResource("Resource_poseidon_line_65"), SubResource("Resource_poseidon_line_66"), SubResource("Resource_poseidon_line_67"), SubResource("Resource_poseidon_line_68"), SubResource("Resource_poseidon_line_69"), SubResource("Resource_poseidon_line_70"), SubResource("Resource_poseidon_line_71"), SubResource("Resource_poseidon_line_72"), SubResource("Resource_poseidon_line_73"), SubResource("Resource_poseidon_line_74"), SubResource("Resource_poseidon_line_75"), SubResource("Resource_poseidon_line_76"), SubResource("Resource_poseidon_line_77"), SubResource("Resource_poseidon_line_78"), SubResource("Resource_poseidon_line_79"), SubResource("Resource_poseidon_line_80"), SubResource("Resource_poseidon_line_81"), SubResource("Resource_poseidon_line_82"), SubResource("Resource_poseidon_line_83"), SubResource("Resource_poseidon_line_84"), SubResource("Resource_poseidon_line_85"), SubResource("Resource_poseidon_line_86"), SubResource("Resource_poseidon_line_87"), SubResource("Resource_poseidon_line_88"), SubResource("Resource_poseidon_line_89"), SubResource("Resource_poseidon_line_90"), SubResource("Resource_poseidon_line_91"), SubResource("Resource_poseidon_line_92"), SubResource("Resource_poseidon_line_93"), SubResource("Resource_poseidon_line_94"), SubResource("Resource_poseidon_line_95"), SubResource("Resource_poseidon_line_96"), SubResource("Resource_poseidon_line_97"), SubResource("Resource_poseidon_line_98"), SubResource("Resource_poseidon_line_99"), SubResource("Resource_poseidon_line_100"), SubResource("Resource_poseidon_line_101"), SubResource("Resource_poseidon_line_102"), SubResource("Resource_poseidon_line_103"), SubResource("Resource_poseidon_line_104"), SubResource("Resource_poseidon_line_105"), SubResource("Resource_poseidon_line_106"), SubResource("Resource_poseidon_line_107"), SubResource("Resource_poseidon_line_108"), SubResource("Resource_poseidon_line_109"), SubResource("Resource_poseidon_line_110"), SubResource("Resource_poseidon_line_111"), SubResource("Resource_poseidon_line_112"), SubResource("Resource_poseidon_line_113"), SubResource("Resource_poseidon_line_114"), SubResource("Resource_poseidon_line_115"), SubResource("Resource_poseidon_line_116"), SubResource("Resource_poseidon_line_117"), SubResource("Resource_poseidon_line_118"), SubResource("Resource_poseidon_line_119"), SubResource("nemesis_line_1"), SubResource("nemesis_line_2"), SubResource("nemesis_line_3"), SubResource("nemesis_line_4"), SubResource("nemesis_line_5"), SubResource("nemesis_line_6"), SubResource("nemesis_line_7"), SubResource("nemesis_line_8"), SubResource("nemesis_line_9"), SubResource("nemesis_line_10"), SubResource("nemesis_line_11"), SubResource("nemesis_line_12"), SubResource("nemesis_line_13"), SubResource("nemesis_line_14"), SubResource("nemesis_line_15"), SubResource("nemesis_line_16"), SubResource("nemesis_line_17"), SubResource("nemesis_line_18"), SubResource("nemesis_line_19"), SubResource("nemesis_line_20"), SubResource("nemesis_line_21"), SubResource("nemesis_line_22"), SubResource("nemesis_line_23"), SubResource("nemesis_line_24"), SubResource("nemesis_line_25"), SubResource("nemesis_line_26"), SubResource("nemesis_line_27"), SubResource("nemesis_line_28"), SubResource("nemesis_line_29"), SubResource("nemesis_line_30"), SubResource("nemesis_line_31"), SubResource("nemesis_line_32"), SubResource("nemesis_line_33"), SubResource("nemesis_line_34"), SubResource("nemesis_line_35"), SubResource("nemesis_line_36"), SubResource("nemesis_line_37")])

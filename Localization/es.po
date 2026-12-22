@@ -22,6 +22,9 @@ msgstr "Parecía sorprendida allí, tras la puerta del jardín."
 msgid "Метать молнии, вершить справедливость, наслаждаться жизнью."
 msgstr "Lanzar rayos, impartir justicia, disfrutar de la vida."
 
+msgid "Заметно?"
+msgstr "¿Se nota?"
+
 msgid "Принять бой"
 msgstr "Aceptar el combate"
 
@@ -286,6 +289,9 @@ msgstr "¿Debería haberlos?"
 
 msgid "Ну что?"
 msgstr "¿Y bien?"
+
+msgid "Не тебе судить меня, неверный."
+msgstr "No te corresponde juzgarme, infiel."
 
 msgid ""
 "Осирис поднимает руку над пергаментом. Черный Анкх светлеет и становится золотым. Он возвращает бумагу жрице.\n"
@@ -895,6 +901,9 @@ msgstr "Me gusta estar allí. Estoy en plena sintonía con ese lugar."
 msgid "Мы на плане фантазий."
 msgstr "Estamos en el Reino de la Fantasía."
 
+msgid "Да. Я надеялся, что время переменит его в лучшую сторону."
+msgstr "Sí. Esperaba que el tiempo lo cambiara para bien."
+
 msgid "(Комната Аида удивительно тесная и мрачная. В ней только стол, стул и кровать. Он сидит, согнувшись над столом, и что-то пишет. При твоем появлении убирает бумагу и быстро протирает пальцами переносицу.)"
 msgstr "(La habitación de Hades es sorprendentemente estrecha y lúgubre. Solo hay una mesa, una silla y una cama. Está sentado, encorvado sobre la mesa, escribiendo algo. Al verte, aparta el papel y se frota rápidamente el puente de la nariz con los dedos.)"
 
@@ -1204,6 +1213,9 @@ msgstr "Golpea al objetivo y al enemigo que tenga detrás. Cada alcanzado recibe
 
 msgid "Ты принадлежишь лесу"
 msgstr "Perteneces al bosque"
+
+msgid "Ты злишься."
+msgstr "Está enfadado."
 
 msgid "Смертельный удар"
 msgstr "Golpe mortal"
@@ -1873,6 +1885,9 @@ msgstr "Intentaré investigarlo."
 
 msgid "Локи двигается вперёд на 1 и получает 30 уклонения на 1 ход. Все враги теряют 10 удачи на 2 хода, а Локи получает 10 удачи на 2 хода за каждого врага."
 msgstr "Loki avanza 1 y obtiene 30 de evasión durante 1 turno. Todos los enemigos pierden 10 de suerte durante 2 turnos, y Loki obtiene 10 de suerte durante 2 turnos por cada enemigo."
+
+msgid "Ибо царь твой прямо перед тобой. И сейчас я сам буду вершить твою судьбу."
+msgstr "Pues tu rey está ante ti. Y ahora yo mismo decidiré tu destino."
 
 msgid "Но это вопрос времени. Я допытаюсь."
 msgstr "Pero es cuestión de tiempo. Se lo sacaré."
@@ -2618,6 +2633,9 @@ msgstr "Jungla"
 msgid "После попадания весь периодический урон на цели сразу срабатывает ещё раз; его длительность не уменьшается."
 msgstr "Tras acertar, todo el daño periódico del objetivo se activa una vez más al instante; su duración no disminuye."
 
+msgid "И приговариваю к немедленной смерти."
+msgstr "Y te condeno a muerte inmediata."
+
 msgid "Что с ним? Вот он."
 msgstr "¿Qué le pasa? Aquí está."
 
@@ -2691,6 +2709,9 @@ msgstr "Pero ¿acaso ahora no ve sentido en matar al monstruo?"
 msgid "И, задавая вопрос, ты бросаешь в пруд камень. Круги изменятся."
 msgstr "Y al hacer una pregunta, lanzas una piedra al estanque. Las ondas cambiarán."
 
+msgid "Я полагал, вы выше этого."
+msgstr "Creía que estaba por encima de eso."
+
 msgid "%s%% от атаки"
 msgstr "%s%% del ataque"
 
@@ -2736,8 +2757,14 @@ msgstr "¡Vaya! Menuda revelación del mayor guerrero de Asgard."
 msgid "Каждый раунд инициатива героев снижается на 1 (до 0)."
 msgstr "En cada ronda la iniciativa de los héroes baja en 1 (hasta 0)."
 
+msgid "Я… Да."
+msgstr "Yo… Sí."
+
 msgid "На дно"
 msgstr "Al fondo"
+
+msgid "Их судьбы были уничтожены, и ради чего? Что приносили мои штормы? Каплю веселья?"
+msgstr "Sus destinos quedaron destrozados, ¿y para qué? ¿Qué traían mis tormentas? ¿Una gota de diversión?"
 
 msgid "Боги мы или кто?!"
 msgstr "¡¿Somos dioses o qué?!"
@@ -2983,6 +3010,9 @@ msgstr "  → [Estimular el crecimiento] %s: +4 de daño hasta el final del comb
 msgid "Самоподрыв"
 msgstr "Autodetonación"
 
+msgid "Ваша судьба прискорбна. Но пускаться на мелкие хитрости, дабы избежать смерти."
+msgstr "Su destino es lamentable. Pero recurrir a pequeñas artimañas para eludir la muerte..."
+
 msgid "Ну, у вас есть какие-то цели, наверное. Свой интерес."
 msgstr "Bueno, tendrá algún objetivo. Algún interés propio."
 
@@ -3073,6 +3103,9 @@ msgstr "en la escuadra"
 
 msgid "Не говоря уже про твою помощь."
 msgstr "Por no hablar de tu ayuda."
+
+msgid "Но ты как будто очень эмоционально реагируешь."
+msgstr "Pero parece que se lo toma de forma muy emocional."
 
 msgid "Дать себе время полюбоваться красотой"
 msgstr "Tomarse un momento para admirar la belleza"
@@ -3261,6 +3294,9 @@ msgstr "¿Tienes miedo?"
 
 msgid "Спасибо, что поделились со мной."
 msgstr "Gracias por compartirlas conmigo."
+
+msgid "Он пугал русалок. Волновал море. Нападал на корабли."
+msgstr "Asustaba a las sirenas. Agitaba el mar. Atacaba barcos."
 
 msgid "Чего?"
 msgstr "¿Qué?"
@@ -4167,6 +4203,9 @@ msgstr "Golpea al objetivo y al enemigo que tenga detrás; cada alcanzado pierde
 msgid "Я открыла книгу ключом... И сразу оказалась здесь..."
 msgstr "Abrí un libro con una llave... Y enseguida aparecí aquí..."
 
+msgid "Нет, он стал хуже."
+msgstr "No, empeoró."
+
 msgid "А мой путь не был долгим и сложным?"
 msgstr "¿Y mi camino no ha sido largo y difícil?"
 
@@ -4514,6 +4553,9 @@ msgstr "El «Ron» afecta a todo el escuadrón en el próximo combate"
 
 msgid "Ох, вы…"
 msgstr "Vaya, usted es…"
+
+msgid "Мертвым воспрещается самовольно покидать царство смерти."
+msgstr "A los muertos les está prohibido abandonar por su cuenta el reino de la muerte."
 
 msgid "Бой идет по очереди. Выберите способность или заклинание, затем цель, если она нужна. Правая кнопка мыши отменяет текущий выбор."
 msgstr "El combate es por turnos. Elija una habilidad o un hechizo y, después, un objetivo si hace falta. El botón derecho del ratón cancela la selección actual."
@@ -5061,6 +5103,9 @@ msgid ""
 msgstr ""
 "Ninguno de los dioses muestra el menor deseo de intimar con la kikímora. Durante un rato los mira con sus ojos amarillos. Ladea la cabeza y luego la echa hacia atrás. De su garganta sale un chillido chirriante. Tienen que taparse los oídos. Del agua empezaron a surgir criaturas.\n"
 "«¡Los mataré! ¡Los mataré a todos! ¡Mentirosos! ¡Muerte! ¡Muerte!»"
+
+msgid "Что можете вы сказать в свое оправдание?"
+msgstr "¿Qué puede decir en su defensa?"
 
 msgid "О Сет!"
 msgstr "¡Oh, Set!"
@@ -5814,6 +5859,9 @@ msgstr "Repiten la frase hasta que el loro empieza a repetirla. Después, la mar
 msgid "Насчет Цербера."
 msgstr "Sobre Cerbero."
 
+msgid "Владыка Анубис."
+msgstr "Señor Anubis."
+
 msgid "В начале следующего хода наносит 80% урона всем остальным юнитам: союзникам и врагам."
 msgstr "Al inicio del siguiente turno, inflige un 80 % de daño a todas las demás unidades: aliados y enemigos."
 
@@ -6088,6 +6136,9 @@ msgstr "Vientos aplastantes"
 
 msgid "Обрушивает потолок в начале следующего хода."
 msgstr "Derrumba el techo al inicio del siguiente turno."
+
+msgid "Подождите! Может, мы могли бы..."
+msgstr "¡Esperen! Quizá podríamos..."
 
 msgid "Погоди, а где я?"
 msgstr "Espera, ¿dónde estoy?"
@@ -6374,6 +6425,9 @@ msgstr "Combate contra la Némesis"
 
 msgid "  → [Принцесса] Предсмертное проклятие! %s теряет %d брони навсегда и получает метку провокации."
 msgstr "  → [Princesa] ¡Maldición agónica! %s pierde %d de armadura para siempre y recibe una marca de provocación."
+
+msgid "Вы обвиняетесь в нарушении законов вселенной."
+msgstr "Se le acusa de quebrantar las leyes del universo."
 
 msgid "Добро пожаловать в пустыню"
 msgstr "Bienvenidos al Desierto"
@@ -7366,6 +7420,9 @@ msgstr "Bueno, eh…"
 msgid "одноразовая"
 msgstr "de un solo uso"
 
+msgid "Вы, однако, попираете мир живых в материальном обличии, являясь к людям."
+msgstr "Usted, sin embargo, pisotea el mundo de los vivos en forma corpórea y se aparece ante los mortales."
+
 msgid "И вот я наконец здесь."
 msgstr "Y por fin estoy aquí."
 
@@ -7429,6 +7486,9 @@ msgstr "El enano avanza 1 y obtiene +20 de armadura durante 2 turnos."
 
 msgid "Помешать одному овну, дисбалансировать битву"
 msgstr "Estorbar a un carnero y desequilibrar el combate"
+
+msgid "Да будет так."
+msgstr "Así sea."
 
 msgid "Нага продвигается вперёд на 1. При попадании цель получает периодический урон {atk:30} на 2 хода."
 msgstr "La naga avanza 1. Si acierta, el objetivo recibe un daño periódico de {atk:30} durante 2 turnos."
@@ -7882,6 +7942,9 @@ msgstr "Fingir que huyen"
 msgid "Я… Хорошо, как и обещала, не буду."
 msgstr "Yo… Está bien, como prometí, no lo contaré."
 
+msgid "Кракен."
+msgstr "El Kraken."
+
 msgid ""
 "Перед вашим взором появляется зрелище столь же прекрасное, сколь и пугающее. Сад из безупречных каменных статуй. Мужчины и женщины. Люди, монстры и животные. Серые фигуры, выражающие самые разные эмоции от страха до восхищения. Вы чувствуете неловкость и давящую тревогу. Слишком они натуральны, и слишком недвижны.\n"
 "Вы слышите шуршание песка. Оборачиваетесь на звук и едва успеваете опустить глаза. Что вы успеваете увидеть – женский силуэт с перепончатыми крыльями и змеями в волосах. Чешуйчатая кожа переливается радужным цветом на солнце. К счастью, вы достаточно хорошо знаете легенды о медузе, чтобы не смотреть ей в глаза. Не стать частью каменного сада. Вы стараетесь смотреть на ее ноги, когда та лениво и вальяжно направляется к вам, по пути проводя пальцем по гладкой поверхности статуй.\n"
@@ -8220,6 +8283,9 @@ msgstr "Me preocupa el pobre."
 
 msgid "%s: нет баффов для кражи у %s."
 msgstr "%s: %s no tiene mejoras que robar."
+
+msgid "Мы буянили, делали что хотели. Раскачивали волны. Море бурлило."
+msgstr "Armábamos jaleo, hacíamos lo que queríamos. Agitábamos las olas. El mar hervía."
 
 msgid "Пробираясь по лесу сквозь слепящую пелену, вы слышите хор заунывного плача. Идя на звук, вы находите группу баньши. Паря в круге, они в унисон издают жалобные всхлипывания, то затихая, то переходя на крик. Их скорбное пение напоминает вам о тех, кого вы сами потеряли."
 msgstr "Avanzando por el bosque entre una bruma cegadora, oyen un coro de llantos lastimeros. Siguiendo el sonido, encuentran a un grupo de banshees. Flotando en círculo, emiten al unísono sollozos quejumbrosos que tan pronto se apagan como se convierten en gritos. Su canto fúnebre les recuerda a quienes ustedes mismos han perdido."
@@ -8623,6 +8689,9 @@ msgstr "  [Muñeco vudú] %s queda marcado (no hay nadie detrás)."
 
 msgid "В том, что я создатель всего, что ты видишь вокруг."
 msgstr "En el sentido de que soy el creador de todo lo que ves a tu alrededor."
+
+msgid "Владыка Осирис."
+msgstr "Señor Osiris."
 
 msgid "Я могу просто стоять и кидать камень вверх, но это бессмысленно. Таким не развлечешься."
 msgstr "Podría quedarme aquí tirando una piedra hacia arriba, pero no tiene sentido. Así no hay quien se divierta."
@@ -10089,6 +10158,9 @@ msgstr "Evas. %s%d"
 msgid "Спасибо. Я думаю, я могу понять, о чем ты."
 msgstr "Gracias. Creo que entiendo lo que quieres decir."
 
+msgid "Признаю тебя, бог Анубис, виновным в предательстве."
+msgstr "Te declaro a ti, dios Anubis, culpable de traición."
+
 msgid "Ну, может, каждый раз, когда Владелец проходит через эти ворота, ему это немного сил придает."
 msgstr "Bueno, quizá cada vez que el Dueño cruza esas puertas, eso le da un poco de fuerza."
 
@@ -10238,6 +10310,9 @@ msgstr "¿Qué, te voy a dejar tirada?"
 
 msgid "Да уж. Не ожидала такое про ад услышать."
 msgstr "Vaya. No esperaba oír algo así del Infierno."
+
+msgid "Я стал искать иной путь. Иной смысл. А Кракен…"
+msgstr "Empecé a buscar otro camino. Otro sentido. Pero el Kraken…"
 
 msgid "Вы не против, если я задам вопрос?"
 msgstr "¿Le importa que le haga una pregunta?"
@@ -10750,6 +10825,9 @@ msgstr "Escuche, necesito que abra una de estas puertas. Solo un dios puede."
 
 msgid "Но, если ты не против, хочу побыть один."
 msgstr "Pero, si no te importa, me gustaría estar solo."
+
+msgid "Вы забываетесь."
+msgstr "Se olvida de su lugar."
 
 msgid "Воин ночи"
 msgstr "Guerrera de la noche"
@@ -11338,6 +11416,9 @@ msgstr "Lo que pasa es que no quieres escuchar."
 msgid "Титан, что держит на своих плечах само небо."
 msgstr "El titán que sostiene el mismísimo cielo sobre sus hombros."
 
+msgid "Когда я нашел его, он был совсем маленьким. Больше меня, но все равно…"
+msgstr "Cuando lo encontré, era muy pequeñito. Más grande que yo, pero aun así…"
+
 msgid "Кирин"
 msgstr "Qilin"
 
@@ -11443,6 +11524,9 @@ msgstr "De verdad le encanta el mar."
 msgid "НЕТ…"
 msgstr "NO…"
 
+msgid "Мне казалось, вы мудрый и справедливый правитель."
+msgstr "Lo creía un soberano sabio y justo."
+
 msgid "Солнечное пламя"
 msgstr "Llama solar"
 
@@ -11484,6 +11568,9 @@ msgstr "Aunque sea una pequeña parte de los mecanismos que veo ante mí."
 
 msgid "Ничего не поняла..."
 msgstr "No he entendido nada..."
+
+msgid "Мне тоже от этого больно."
+msgstr "A mí también me duele."
 
 msgid ""
 "Вы идете к моряку с пистолетом. На его лице самодовольная, провокационная улыбка. Вы делаете вид, что его прикол вас не задел.\n"
@@ -11712,6 +11799,9 @@ msgstr "¿Sabes? Me das un miedo de mil demonios."
 msgid "Цель отлетает назад на 3, а кентавр отходит назад на 2."
 msgstr "El objetivo sale despedido 3 hacia atrás y el centauro retrocede 2."
 
+msgid "И суд начинается прямо сейчас."
+msgstr "Y el juicio comienza ahora mismo."
+
 msgid "Лечит цель на %d%% HP"
 msgstr "Cura al objetivo un %d%% de PS"
 
@@ -11870,6 +11960,9 @@ msgstr "¿De verdad lo sostiene?"
 
 msgid "В моей прошлой жизни…"
 msgstr "En mi vida anterior…"
+
+msgid "Когда я понял, что произошло, было уже поздно. Люди погибли."
+msgstr "Cuando entendí lo que había pasado, ya era tarde. La gente había muerto."
 
 msgid "Настройки"
 msgstr "Ajustes"
@@ -12092,6 +12185,9 @@ msgstr "Ya ha creado a este dios"
 msgid "Но по-своему самая невероятная здесь вы."
 msgstr "Pero, a su manera, la más increíble aquí es usted."
 
+msgid "Я ожидал от вас большего."
+msgstr "Esperaba más de usted."
+
 msgid "Преподать урок"
 msgstr "Dar una lección"
 
@@ -12206,6 +12302,9 @@ msgstr "Amenazar al monstruo"
 
 msgid "Сражаться с чудовищами — это то, ради чего я живу."
 msgstr "Pelear contra monstruos es para lo que vivo."
+
+msgid "Вы все еще в присутствии царя."
+msgstr "Sigue en presencia de un rey."
 
 msgid "Союзник получает +20 удачи и +10 атаки на 3 хода."
 msgstr "El aliado obtiene +20 de suerte y +10 de ataque durante 3 turnos."
@@ -13024,6 +13123,9 @@ msgstr "Atacar sin matar"
 msgid "Матрос"
 msgstr "Marinero"
 
+msgid "Анубис"
+msgstr "Anubis"
+
 msgid "Сад"
 msgstr "Jardín"
 
@@ -13569,6 +13671,9 @@ msgstr "Si no, llegarás volando hasta el sol y te quemarás las alas."
 
 msgid "Трое на одного"
 msgstr "Tres contra uno"
+
+msgid "Кракен одичал."
+msgstr "El Kraken se volvió salvaje."
 
 msgid "Благословить юношу"
 msgstr "Bendecir al joven"
@@ -14536,6 +14641,9 @@ msgstr "😈 [Pesadilla] %s: escudo contra la muerte activado durante 1 turno."
 msgid "+%d к %s"
 msgstr "+%d a %s"
 
+msgid "Тогда вы и задумались?"
+msgstr "¿Fue entonces cuando empezó a pensarlo?"
+
 msgid ""
 "Неуверенно вы начинаете комментировать происходящее. Вы не особо понимаете, как хорошо комментировать, но одно вам понятно: вы хорошо разбираетесь в битвах. Поэтому вы просто говорите то, что приходит в голову. Вот этот боец действительно силен, а другой больше красуется. Тут победа была не из-за удачи — команда умело разбила построение соперника. Фаворитами считаются эти, но их соперники действуют куда более слаженно.\n"
 "\n"
@@ -14620,6 +14728,9 @@ msgstr "Porque esa es la verdad."
 
 msgid "Но сейчас я точно понимаю, что чувствую."
 msgstr "Pero ahora mismo sé exactamente lo que siento."
+
+msgid "Он изменился."
+msgstr "Ha cambiado."
 
 msgid "Далее"
 msgstr "Siguiente"
@@ -14885,6 +14996,9 @@ msgstr "Salud: %d/%d\n"
 
 msgid "И не знаю, готова ли услышать от них, что происходит с этим местом."
 msgstr "Y no sé si estoy preparada para oír de ellos qué le pasa a este lugar."
+
+msgid "Все так."
+msgstr "Así es."
 
 msgid "Снятие баффов"
 msgstr "Quita mejoras"
@@ -15746,6 +15860,9 @@ msgstr "Asesino ágil con poca salud, pero un daño altísimo"
 msgid "Помнишь, я говорила «спрашивай»?"
 msgstr "¿Recuerdas que te dije «pregunta»?"
 
+msgid "Я чувствовал его одиночество. Но не хотел, чтобы кто-то снова пострадал от моей дури."
+msgstr "Sentía su soledad. Pero no quería que nadie volviera a sufrir por mis tonterías."
+
 msgid "✨ [Артефакт] %s: величие %+d (%d → %d)."
 msgstr "✨ [Artefacto] %s: majestad %+d (%d → %d)."
 
@@ -16305,6 +16422,9 @@ msgstr "En su turno, elija una habilidad del dios. Tenga en cuenta que las habil
 msgid "Я хочу лишь совершить достаточно благих деяний для себя и своего народа."
 msgstr "Solo deseo realizar suficientes buenas obras por mí y por mi pueblo."
 
+msgid "А он был моим другом. Тогда еще совсем молодым."
+msgstr "Y él era mi amigo. Por entonces todavía muy joven."
+
 msgid "Да, но я рада, что тут и звери водятся."
 msgstr "Sí, pero me alegra que también haya animales."
 
@@ -16481,6 +16601,9 @@ msgstr "Espero que no le guarde rencor; no creo que quisiera hacerle daño."
 
 msgid "[b]Эффект:[/b]"
 msgstr "[b]Efecto:[/b]"
+
+msgid "Нет, я в присутствии подсудимого."
+msgstr "No. Estoy en presencia de un acusado."
 
 msgid "%s [%s] %s наносит %d урона %s за действие. HP: %d → %d"
 msgstr "%s [%s] %s inflige %d de daño a %s por actuar. PS: %d → %d"
@@ -16772,6 +16895,9 @@ msgstr "Banshee: al morir, todos los héroes obtienen +20 de ataque durante 1 tu
 
 msgid "Драугр-берсерк"
 msgstr "Draugr berserker"
+
+msgid "Он потопил корабль, не имея на то причины. Даже не стал есть тела моряков."
+msgstr "Hundió un barco sin ningún motivo. Ni siquiera se comió los cuerpos de los marineros."
 
 msgid "Будто я всю жизнь накапливала знания, а сейчас столкнулась с кем-то, кто их изначально открыл."
 msgstr "Como si me hubiera pasado la vida acumulando conocimiento y ahora me encontrara con quien lo descubrió en un principio."
@@ -17746,6 +17872,9 @@ msgstr "Dedican el tiempo a curar sus heridas y descansar. Entrarán en el próx
 msgid "Оставить их"
 msgstr "Dejarlos"
 
+msgid "С тех пор прошло много времени."
+msgstr "Ha pasado mucho tiempo desde entonces."
+
 msgid ""
 "Вам попадается кусок свободного пространства.\n"
 "\n"
@@ -17795,6 +17924,9 @@ msgstr ""
 "Se lanzan hacia delante. El aire les silba en los oídos mientras ganan velocidad. Parece que incluso el sol al que persiguen se acerca; sus propias capacidades los embriagan.\n"
 "\n"
 "Pero hay cosas que escapan incluso a las capacidades divinas. El sol se oculta inexorablemente tras el horizonte y los deja en el crepúsculo que se espesa. Aunque, quién sabe, quizá la carrera contra el astro no haya sido en vano."
+
+msgid "Я знал его и раньше. Это моя вина, что он стал таким."
+msgstr "Lo conocía de antes. Es culpa mía que se haya vuelto así."
 
 msgid "Да. Он был мне как сын."
 msgstr "Sí. Era como un hijo para mí."
@@ -17870,6 +18002,9 @@ msgstr ""
 
 msgid "⚡ %s: %s: -%d к %s на %d {ход|хода|ходов}."
 msgstr "⚡ %s: %s: -%d de %s durante %d {turno|turnos}."
+
+msgid "Я был диким, неуправляемым. Катался на штормах."
+msgstr "Yo era salvaje, incontrolable. Surfeaba las tormentas."
 
 msgid "Сила от земли"
 msgstr "Fuerza de la tierra"
@@ -18261,6 +18396,9 @@ msgstr "Sí, yo…"
 msgid "Ага… И ты хочешь, чтобы меня разорвали вместе с тобой?"
 msgstr "Ajá… ¿Y quieres que me hagan pedazos contigo?"
 
+msgid "Я понимаю: агрессивный монстр, убивает людей. Понятно, что его нужно остановить."
+msgstr "Lo entiendo: un monstruo agresivo que mata gente. Está claro que hay que detenerlo."
+
 msgid "При попадании: "
 msgstr "Si acierta: "
 
@@ -18409,6 +18547,9 @@ msgstr "  → [Moverse con la arena] %s: +20 de evasión durante 2 turnos."
 
 msgid "Но на самом деле эти вызовы для него просты и удобны."
 msgstr "Pero en realidad esos desafíos le resultan fáciles y cómodos."
+
+msgid "Мне больно от того, что я должен сделать."
+msgstr "Me duele lo que tengo que hacer."
 
 msgid "Мне очень жаль. Если я могу чем-то помочь…"
 msgstr "Lo siento mucho. Si puedo ayudar en algo…"
@@ -19099,6 +19240,9 @@ msgstr "Hay leyes que escapan incluso al dominio de los más grandes. No se pued
 msgid "Наверное, нет."
 msgstr "Supongo que no."
 
+msgid "Я, Осирис. Царь царей, бог богов, владыка земли Египетской."
+msgstr "Yo, Osiris. Rey de reyes, dios de dioses, señor de la tierra de Egipto."
+
 msgid "Наносит себе %d%% от максимального здоровья"
 msgstr "Se inflige un %d%% de su salud máxima"
 
@@ -19581,6 +19725,9 @@ msgstr "No hay tiempo que perder: hay que darse prisa"
 msgid "Что, черт возьми, это было?"
 msgstr "¿Qué demonios ha sido eso?"
 
+msgid "Он не изменился."
+msgstr "Él no cambió."
+
 msgid "Ты всегда грубая и неприветливая, и не отвечаешь на мои вопросы."
 msgstr "Siempre es grosera y antipática, y no responde a mis preguntas."
 
@@ -19651,6 +19798,9 @@ msgstr "Cazador de almas"
 
 msgid "А-та-та, куда мы так гоним? Садизмом нужно наслаждаться постепенно."
 msgstr "Ta-ta-ta, ¿a qué viene tanta prisa? El sadismo hay que disfrutarlo poco a poco."
+
+msgid "Он приплывал ко мне. Призывал устроить новый шторм. А я не хотел."
+msgstr "Venía nadando hasta mí. Me pedía que armáramos otra tormenta. Y yo no quería."
 
 msgid "Слушай, а что ты думаешь о..."
 msgstr "Oiga, ¿qué opina de..."
@@ -20186,6 +20336,9 @@ msgstr "¡Presente y a tus órdenes!"
 
 msgid "Просто вы сразу же согласились."
 msgstr "Es que aceptó enseguida."
+
+msgid "Сколько кораблей я, наверное, отправил на дно, сам того не осознавая!"
+msgstr "¡Cuántos barcos habré mandado al fondo sin darme cuenta siquiera!"
 
 msgid "Чарующая песня"
 msgstr "Canción hechizante"
@@ -21286,6 +21439,9 @@ msgstr ""
 msgid "Чахнуть над златом"
 msgstr "Consumirse sobre el oro"
 
+msgid "Не как в этот раз. Он бил по палубе, дергал мачты. Но он не был убийцей…"
+msgstr "No como esta vez. Golpeaba la cubierta, sacudía los mástiles. Pero no era un asesino…"
+
 msgid ""
 "Лезть в жерло вулкана — просто безумие, но и пропустить такое невероятное событие тоже будет упущением. Вы отплываете в сторону и готовитесь наблюдать извержение. Голос до вас больше не доносится.\n"
 "Сначала выходит струя чёрной воды вперемешку с пеплом, потом начинают разлетаться огненные шары магмы, и, наконец, мантия земли начинает покрывать дно. Торжественная и величественная, она заливает поверхность, захватывая всё новые и новые территории. Хоть вы и боги, но величие и мощь природы очаровывают вас. Есть вещи куда крупнее человека, и даже бога."
@@ -22128,6 +22284,9 @@ msgstr "  → [Saru] %s obtiene +7%% de evasión por un crítico (1 turno)."
 
 msgid "Не любишь? Ты убил брата для развлечения."
 msgstr "¿Ah, no? Mataste a tu hermano para divertirte."
+
+msgid "И однажды потопили корабль."
+msgstr "Y un día hundimos un barco."
 
 msgid "Щит смерти: цель не погибнет от следующего смертельного урона."
 msgstr "Escudo de la muerte: el objetivo no morirá por el siguiente daño mortal."

@@ -872,6 +872,15 @@
 "Dialogues/Gods_dialogue/Osiris_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Osiris_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_osiris.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
 "Gods/Osiris/Osiris.tres:unit_name_ru"
 ],
 "abil": false
@@ -881,6 +890,31 @@
 "group": "Dialogues",
 "where": [
 "Dialogues/speaker_profiles.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
@@ -2301,6 +2335,18 @@
 "Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_summon.tres:speaker_name",
@@ -2831,7 +2877,8 @@
 "Dialogues/Myth/Myth_Dialogue_1.tres:speaker_name",
 "Dialogues/Myth/Myth_Dialogue_1.tres:speaker_name",
 "Dialogues/Myth/Myth_Dialogue_1.tres:speaker_name",
-"Dialogues/Myth/Myth_Dialogue_1.tres:speaker_name"
+"Dialogues/Myth/Myth_Dialogue_1.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name"
 ],
 "abil": false
 },
@@ -4206,7 +4253,8 @@
 "ru": "Ну… Да.",
 "group": "Dialogues/Gods_dialogue",
 "where": [
-"Dialogues/Gods_dialogue/Danu_dialogue_1.tres:text"
+"Dialogues/Gods_dialogue/Danu_dialogue_1.tres:text",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
 ],
 "spk": "Дану",
 "abil": false
@@ -5596,6 +5644,7 @@
 "Dialogues/Gods_dialogue/Loki_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Loki_summon.tres:text",
 "Dialogues/Gods_dialogue/Osiris_dialogue_1.tres:text",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text",
@@ -15824,6 +15873,296 @@
 "abil": false
 },
 {
+"ru": "Кракен.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text",
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Он потопил корабль, не имея на то причины. Даже не стал есть тела моряков.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Все так.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Ты злишься.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Заметно?",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Я понимаю: агрессивный монстр, убивает людей. Понятно, что его нужно остановить.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Но ты как будто очень эмоционально реагируешь.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Я… Да.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Я знал его и раньше. Это моя вина, что он стал таким.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Вот как?",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text",
+"Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Я был диким, неуправляемым. Катался на штормах.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "А он был моим другом. Тогда еще совсем молодым.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Мы буянили, делали что хотели. Раскачивали волны. Море бурлило.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "И однажды потопили корабль.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Когда я понял, что произошло, было уже поздно. Люди погибли.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Тогда вы и задумались?",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Их судьбы были уничтожены, и ради чего? Что приносили мои штормы? Каплю веселья?",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Я стал искать иной путь. Иной смысл. А Кракен…",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Он не изменился.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Нет, он стал хуже.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Он приплывал ко мне. Призывал устроить новый шторм. А я не хотел.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Я чувствовал его одиночество. Но не хотел, чтобы кто-то снова пострадал от моей дури.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Сколько кораблей я, наверное, отправил на дно, сам того не осознавая!",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Кракен одичал.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Он пугал русалок. Волновал море. Нападал на корабли.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Не как в этот раз. Он бил по палубе, дергал мачты. Но он не был убийцей…",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "С тех пор прошло много времени.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Он изменился.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
+"ru": "Да. Я надеялся, что время переменит его в лучшую сторону.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Когда я нашел его, он был совсем маленьким. Больше меня, но все равно…",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Мне больно от того, что я должен сделать.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Мне тоже от этого больно.",
+"group": "Dialogues/Gods_dialogue",
+"where": [
+"Dialogues/Gods_dialogue/Poseidon_dialogue_1.tres:text"
+],
+"spk": "Лена",
+"abil": false
+},
+{
 "ru": "О! Один из трех олимпийских братьев. Бог морей Посейдон.",
 "group": "Dialogues/Gods_dialogue",
 "where": [
@@ -19353,15 +19692,6 @@
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text"
 ],
 "spk": "Шива",
-"abil": false
-},
-{
-"ru": "Вот как?",
-"group": "Dialogues/Gods_dialogue",
-"where": [
-"Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text"
-],
-"spk": "Лена",
 "abil": false
 },
 {
@@ -27526,6 +27856,214 @@
 "where": [
 "Dialogues/Myth/Myth_Dialogue_1.tres:choice_text"
 ],
+"abil": false
+},
+{
+"ru": "Анубис",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name"
+],
+"abil": false
+},
+{
+"ru": "Владыка Осирис.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Владыка Анубис.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Я ожидал от вас большего.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Мне казалось, вы мудрый и справедливый правитель.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Ваша судьба прискорбна. Но пускаться на мелкие хитрости, дабы избежать смерти.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Я полагал, вы выше этого.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Вы забываетесь.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Вы все еще в присутствии царя.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Нет, я в присутствии подсудимого.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "И суд начинается прямо сейчас.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Не тебе судить меня, неверный.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Ибо царь твой прямо перед тобой. И сейчас я сам буду вершить твою судьбу.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Вы обвиняетесь в нарушении законов вселенной.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Мертвым воспрещается самовольно покидать царство смерти.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Вы, однако, попираете мир живых в материальном обличии, являясь к людям.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Что можете вы сказать в свое оправдание?",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Я, Осирис. Царь царей, бог богов, владыка земли Египетской.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Признаю тебя, бог Анубис, виновным в предательстве.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "И приговариваю к немедленной смерти.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Да будет так.",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Анубис",
+"abil": false
+},
+{
+"ru": "Подождите! Может, мы могли бы...",
+"group": "Dialogues/Nemesis_battle",
+"where": [
+"Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
+],
+"spk": "Лена",
 "abil": false
 },
 {

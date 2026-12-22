@@ -7,7 +7,7 @@
 [ext_resource type="Resource" path="res://Scenes/HelheimScenes/helheim_beauty.tres" id="scene_4"]
 [ext_resource type="Resource" path="res://Scenes/HelheimScenes/helheim_clash.tres" id="scene_5"]
 [ext_resource type="Resource" path="res://Scenes/HelheimScenes/floating_drakkar.tres" id="scene_6"]
-[ext_resource type="Resource" path="res://Scenes/HelheimScenes/immortal_soul.tres" id="scene_7"]
+[ext_resource type="Resource" path="res://Scenes/HelheimScenes/deceived_soul.tres" id="scene_7"]
 [ext_resource type="Resource" path="res://Locations/helheim.tres" id="loc_helheim"]
 
 [resource]
