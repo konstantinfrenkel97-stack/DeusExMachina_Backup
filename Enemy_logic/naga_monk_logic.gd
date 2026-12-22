@@ -17,7 +17,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 			universe_ab = ab
 		elif ab.ability_marker == "naga_karma_punish":
 			karma_ab = ab
-		elif ab.target_type == "Ally":
+		elif ab.target_type == TargetTypes.ALLY:
 			guidance_ab = ab
 	var ally_count := 0
 	for a in allies:

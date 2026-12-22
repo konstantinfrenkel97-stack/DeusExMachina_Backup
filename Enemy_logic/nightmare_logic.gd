@@ -14,7 +14,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	if usable.is_empty():
 		return AIDecision.none()
 	# Есть ли уже активный щит от смерти?
-	var has_shield = (monster.special_effect_type == "immortal_death_shield")
+	var has_shield = (monster.special_effect_type == Mechanics.IMMORTAL_DEATH_SHIELD)
 	for eff in monster.active_effects:
 		if eff.effect_id == "nightmare_death_shield":
 			has_shield = true
@@ -23,9 +23,9 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		return AIDecision.new(unforg_ab, monster)
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
-		if ab.target_type == "All_Enemies":
+		if ab.target_type == TargetTypes.ALL_ENEMIES:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):

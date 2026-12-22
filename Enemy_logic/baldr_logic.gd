@@ -16,7 +16,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self" or ab.target_type == "All_Enemies":
+		if ab.target_type == TargetTypes.SELF or ab.target_type == TargetTypes.ALL_ENEMIES:
 			return AIDecision.new(ab, monster)
 		var target = first_valid_hero(heroes, ab)
 		if target:

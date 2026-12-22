@@ -38,7 +38,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 		return
 	# Леший «Ни шагу» / иммобилизация: цель с эффектом «rooted» не может двигаться
 	for _rs_eff in target.active_effects:
-		if _rs_eff.stat == "rooted":
+		if _rs_eff.stat == Stats.ROOTED:
 			_events.add_log(Tr.f("🌿 %s опутан корнями и не может двигаться.", target.unit_name))
 			return
 	
@@ -74,7 +74,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 						break
 	_marks.check_on_move(target)
 	# Нага воин: пассивка — при перемещении +7 удачи на 2 хода
-	if target.special_effect_type == "naga_move_luck":
+	if target.special_effect_type == Mechanics.NAGA_MOVE_LUCK:
 		target.apply_stat_change("crit", 7)
 		target.active_effects.append(BattleEffect.make("crit", 7, 2, "naga_move_luck", &"passive.naga_warrior"))
 		_events.add_log(Tr.f("🐍 [Нага] %s получает +7 удачи за перемещение (2 хода).", target.unit_name))
@@ -93,7 +93,7 @@ func apply_shift_effect(target: Combatant, distance: int, is_hero: bool):
 	_on_unit_moved(target)
 	
 	# ═══ Звёзды — Овен: при перемещении получает бафф каждой пройденной клетки (1 ход) ═══
-	if target.special_effect_type == "aries_path_buffs" and CombatManager.selected_location_id == Locations.STARS:
+	if target.special_effect_type == Mechanics.ARIES_PATH_BUFFS and CombatManager.selected_location_id == Locations.STARS:
 		for _ar_pos in range(mini(idx, new_idx), maxi(idx, new_idx) + 1):
 			_locations.apply_star_cell_buff(target, _ar_pos, 1)
 		_events.add_log(Tr.f("🐏 [Овен] %s получает звёздные баффы пройденных клеток.", target.unit_name))
@@ -134,13 +134,13 @@ func _on_unit_moved(target: Combatant):
 		return
 	target.moved_this_round = true
 	# Русал воин: +10 удачи (крит) на 1 ход при собственном перемещении
-	if target.special_effect_type == "merwarrior_move_luck":
+	if target.special_effect_type == Mechanics.MERWARRIOR_MOVE_LUCK:
 		target.apply_stat_change("crit", 10)
 		target.active_effects.append(BattleEffect.make("crit", 10, 1, "merwarrior_move_luck", &"passive.merman_warrior"))
 	# Тритон: когда враг двигается — -10 брони на 1 ход
 	var _tr_team = _state.enemies_team if not target.is_enemy else _state.heroes_team
 	for _triton in _tr_team:
-		if _triton and _triton.current_hp > 0 and _triton.special_effect_type == "triton_enemy_move_armor":
+		if _triton and _triton.current_hp > 0 and _triton.special_effect_type == Mechanics.TRITON_ENEMY_MOVE_ARMOR:
 			_effects.add_debuff(target, BattleEffect.make("armor", -10, 1, "triton_enemy_move_armor", &"passive.triton"))
 			break
 	# Рассекающий волны: когда враг двигается — наносит ему 15% урона носителя
@@ -190,16 +190,16 @@ func swap_enemy_positions(caster: Combatant) -> Array[String]:
 func can_target_unit(target: Combatant, ability: AbilityResource) -> bool:
 	# Чернобог: союзники не могут выбрать его целью (пассивка «uncurseable»).
 	# Белая маска снимает это ограничение.
-	if target.special_effect_type == "chernobog_uncurseable" and not target.is_enemy \
+	if target.special_effect_type == Mechanics.CHERNOBOG_UNCURSEABLE and not target.is_enemy \
 			and not target.has_item_effect("chernobog_white_mask_allow_target"):
-		if ability.target_type == "Ally" or ability.target_type == "All_Allies" or ability.mark_target_team == "ally":
+		if ability.target_type == TargetTypes.ALLY or ability.target_type == TargetTypes.ALL_ALLIES or ability.mark_target_team == "ally":
 			return false
 	return Combatant.can_be_targeted_at(target, ability)
 
 ## Все допустимые живые цели способности; attacker == null — с точки зрения игрока.
 func get_all_targets(ability: AbilityResource, attacker: Combatant = null) -> Array:
 	var targets := []
-	var is_enemy_target = (ability.target_type == "Enemy" or ability.target_type == "All_Enemies")
+	var is_enemy_target = (ability.target_type == TargetTypes.ENEMY or ability.target_type == TargetTypes.ALL_ENEMIES)
 	var team: Array
 	if attacker != null:
 		# Команда определяется относительно атакующего

@@ -31,7 +31,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		others.erase(symphony_ab)
 	others.shuffle()
 	for ab in others:
-		if ab.target_type in ["Self", "All_Allies", "All_Enemies"]:
+		if ab.target_type in [TargetTypes.SELF, TargetTypes.ALL_ALLIES, TargetTypes.ALL_ENEMIES]:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):

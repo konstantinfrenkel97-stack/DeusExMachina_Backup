@@ -35,13 +35,13 @@ static func fallback_decision(monster: Combatant, ctx: Context) -> AIDecision:
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		var valid: Array = []
 		for h in ctx.heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 				valid.append(h)
-		if ab.target_type == "Ally" or ab.target_type == "All_Allies":
+		if ab.target_type == TargetTypes.ALLY or ab.target_type == TargetTypes.ALL_ALLIES:
 			valid.clear()
 			for a in ctx.allies:
 				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
@@ -71,9 +71,9 @@ static func arena_decision(monster: Combatant, heroes: Array, allies: Array = []
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
-		if ab.target_type == "Ally" or ab.target_type == "All_Allies":
+		if ab.target_type == TargetTypes.ALLY or ab.target_type == TargetTypes.ALL_ALLIES:
 			for a in allies:
 				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
 					return AIDecision.new(ab, a)
@@ -166,7 +166,7 @@ static func random_decision(monster: Combatant, heroes: Array, exclude_ab: Abili
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
@@ -185,7 +185,7 @@ static func random_decision_strict(monster: Combatant, heroes: Array) -> AIDecis
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
@@ -218,7 +218,7 @@ static func random_pick_decision(monster: Combatant, heroes: Array) -> AIDecisio
 	if usable.is_empty():
 		return AIDecision.none()
 	var ability: AbilityResource = usable[randi() % usable.size()]
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		return AIDecision.new(ability, monster)
 	var target = random_target(heroes, ability)
 	if target:

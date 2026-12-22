@@ -25,7 +25,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 static func decision_for(monster: Combatant, heroes: Array, ability: AbilityResource) -> AIDecision:
 	if ability == null or not monster.can_use_ability_from_position(ability):
 		return AIDecision.none()
-	if ability.target_type == "Self" or ability.target_type == "All_Enemies":
+	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.ALL_ENEMIES:
 		return AIDecision.new(ability, monster)
 	var valid: Array = []
 	for h in heroes:

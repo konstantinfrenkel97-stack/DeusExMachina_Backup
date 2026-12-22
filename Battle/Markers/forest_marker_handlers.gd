@@ -163,7 +163,7 @@ func _druid_natures_wrath(ctx: AbilityContext) -> void:
 	for _nw_e in ctx.target.active_effects:
 		var _nw_v = _nw_e.value
 		var _nw_d = _nw_e.duration
-		if _nw_v < 0 and _nw_d > 0 and _nw_e.stat != "stun":
+		if _nw_v < 0 and _nw_d > 0 and _nw_e.stat != Stats.STUN:
 			_nw_e.duration = _nw_d + 1
 			_nw_cnt += 1
 	ctx.log_lines.append(Tr.f("  → [Гнев природы] %s: длительность %d {дебафф|дебаффа|дебаффов} +1.", [ctx.target.unit_name, _nw_cnt]))

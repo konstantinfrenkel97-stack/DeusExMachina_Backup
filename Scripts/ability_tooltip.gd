@@ -74,7 +74,7 @@ static func build(ability: AbilityResource, attack: int, user_is_enemy: bool, wi
 		lines.append(Tr.f("Стоимость: %d величия", ability.majesty_cost))
 	if ability.majesty_gain > 0:
 		lines.append(Tr.f("Величие: +%d", ability.majesty_gain))
-	if ability.target_type != "":
+	if ability.target_type != TargetTypes.NONE:
 		lines.append(Tr.f("Цель: %s", DataTables.get_target_type_name(ability.target_type)))
 
 	if not has_description:
@@ -90,12 +90,12 @@ static func build(ability: AbilityResource, attack: int, user_is_enemy: bool, wi
 ## «Наносит 36 урона (120% от атаки).» — урон способности по противнику; "" если урона нет.
 ## attack < 0 — атака владельца неизвестна (карточка вне боя без бога): только проценты.
 static func damage_sentence(ability: AbilityResource, attack: int) -> String:
-	if ability.damage_modifier <= 0 or ability.target_type in ["Self", "Ally", "All_Allies"]:
+	if ability.damage_modifier <= 0 or ability.target_type in [TargetTypes.SELF, TargetTypes.ALLY, TargetTypes.ALL_ALLIES]:
 		return ""
 	var pct := ability.damage_modifier * 100.0
 	var pct_text := ("%d" % int(pct)) if is_equal_approx(pct, roundf(pct)) else ("%.1f" % pct)
 	var pure := ability.damage_type == "Pure"
-	var all := ability.target_type == "All_Enemies"
+	var all := ability.target_type == TargetTypes.ALL_ENEMIES
 	if attack < 0:
 		var t := ""
 		if pure: t = Tr.t("Наносит всем противникам чистый урон: %s%% от атаки.") if all else Tr.t("Наносит чистый урон: %s%% от атаки.")

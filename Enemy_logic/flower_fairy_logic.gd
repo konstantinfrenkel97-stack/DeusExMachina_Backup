@@ -22,11 +22,11 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	others.erase(bloom)
 	if others.is_empty():
 		var picked = usable.pick_random()
-		if picked.target_type == "Self" or picked.target_type == "All_Enemies":
+		if picked.target_type == TargetTypes.SELF or picked.target_type == TargetTypes.ALL_ENEMIES:
 			return AIDecision.new(picked, monster)
 		return AIDecision.new(picked, first_valid_hero(heroes, picked))
 	var ability: AbilityResource = others.pick_random()
-	if ability.target_type == "Self" or ability.target_type == "All_Enemies":
+	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.ALL_ENEMIES:
 		return AIDecision.new(ability, monster)
 	var target = first_valid_hero(heroes, ability)
 	if target:

@@ -68,7 +68,7 @@ func is_ability_usable(user: Combatant, ability: AbilityResource) -> bool:
 		return false
 	if ability.ability_marker == "set_usurp":
 		return _has_set_usurp_target(user, ability)
-	if ability.target_type == "Self" or ability.target_type == "Position":
+	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.POSITION:
 		return true
 	return _find_valid_target(ability) != null
 
@@ -86,14 +86,14 @@ func on_ability_clicked(ability_index: int):
 	if not is_ability_usable(_state.active_unit, _scene.selected_ability):
 		return
 	
-	if _scene.selected_ability.target_type == "Self":
+	if _scene.selected_ability.target_type == TargetTypes.SELF:
 		_abilities.use_ability(_state.active_unit, _state.active_unit, _scene.selected_ability)
 		_hud.hide_ability_controls()
 		_scene._set_status("")
 		_turns.finish_unit_turn(_state.active_unit, true)
 		return
 	
-	if _scene.selected_ability.target_type == "Position":
+	if _scene.selected_ability.target_type == TargetTypes.POSITION:
 		# Марка ставится на позицию, которую выберет игрок.
 		_scene.waiting_for_target = true
 		_hud.hide_ability_controls()
@@ -102,7 +102,7 @@ func on_ability_clicked(ability_index: int):
 		_menus.show_battle_targeting_tutorial_if_needed()
 		return
 	
-	if _scene.selected_ability.target_type == "All_Enemies" or _scene.selected_ability.target_type == "All_Allies":
+	if _scene.selected_ability.target_type == TargetTypes.ALL_ENEMIES or _scene.selected_ability.target_type == TargetTypes.ALL_ALLIES:
 		var target = _find_valid_target(_scene.selected_ability)
 		if target:
 			_abilities.use_ability(_state.active_unit, target, _scene.selected_ability)
@@ -152,7 +152,7 @@ func on_unit_selected(target: Combatant):
 		return
 	
 	# === Марка на выбранную позицию (target_type = "Position") ===
-	if _scene.selected_ability.target_type == "Position":
+	if _scene.selected_ability.target_type == TargetTypes.POSITION:
 		var side_ok := false
 		if _scene.selected_ability.mark_target_team == "ally":
 			side_ok = _state.is_player_hero(target)
@@ -239,7 +239,7 @@ func finish_or_continue_turn(ability: AbilityResource) -> void:
 	_turns.finish_unit_turn(unit, true)
 
 func _ultimate_requires_manual_target(ability: AbilityResource) -> bool:
-	return ability.target_type == "Enemy" or ability.target_type == "Ally"
+	return ability.target_type == TargetTypes.ENEMY or ability.target_type == TargetTypes.ALLY
 
 ## Проверка допустимости цели для заклинания (вынесена из on_unit_selected,
 ## чтобы одной и той же логикой пользовались и разрешение выбора, и подсветка целей).
@@ -247,13 +247,13 @@ func can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool:
 	if target == null or target.current_hp <= 0:
 		return false
 	var can_target := false
-	if spell.target_type == "Any":
+	if spell.target_type == TargetTypes.ANY:
 		# «Ром» и аналогичные — можно на любого живого юнита
 		can_target = true
 	else:
-		if spell.target_type == "Enemy" and _state.is_on_enemies_team(target):
+		if spell.target_type == TargetTypes.ENEMY and _state.is_on_enemies_team(target):
 			can_target = true
-		if spell.target_type == "Ally" and _state.is_player_hero(target):
+		if spell.target_type == TargetTypes.ALLY and _state.is_player_hero(target):
 			can_target = true
 	if can_target:
 		var tp = spell.targetable_positions
@@ -269,9 +269,9 @@ func can_target_unit_for_spell(spell: SpellResource, target: Combatant) -> bool:
 func can_user_target_unit(user: Combatant, target: Combatant, ability: AbilityResource) -> bool:
 	if user == null or target == null or ability == null or target.current_hp <= 0:
 		return false
-	if ability.target_type == "Enemy" and target.is_enemy == user.is_enemy:
+	if ability.target_type == TargetTypes.ENEMY and target.is_enemy == user.is_enemy:
 		return false
-	if ability.target_type == "Ally" and target.is_enemy != user.is_enemy:
+	if ability.target_type == TargetTypes.ALLY and target.is_enemy != user.is_enemy:
 		return false
 	if ability.ability_marker == "set_usurp":
 		if target == user or target.ultimate_ability == null:
@@ -304,7 +304,7 @@ func update_target_highlights() -> void:
 		if mode != "" and unit.current_hp > 0:
 			var is_valid := false
 			if mode == "ability":
-				if _scene.selected_ability.target_type == "Position":
+				if _scene.selected_ability.target_type == TargetTypes.POSITION:
 					if _scene.selected_ability.mark_target_team == "ally":
 						is_valid = _state.is_player_hero(unit)
 					else:
@@ -328,14 +328,14 @@ func _restore_usurped_ultimate_after_use(unit: Combatant, used_ultimate: Ability
 	_scene._log_combat(Tr.f("%s возвращает ульту «%s».", [unit.unit_name, unit.ultimate_ability.get_display_name()]))
 
 func _find_valid_target(ability: AbilityResource) -> Combatant:
-	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
+	if ability.target_type == TargetTypes.ALL_ENEMIES or ability.target_type == TargetTypes.ALL_ALLIES:
 		var all_targets = get_all_targets(ability)
 		return all_targets[0] if all_targets.size() > 0 else null
 	
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		return _state.active_unit
 	
-	var team = _state.enemies_team if (ability.target_type == "Enemy" or ability.target_type == "All_Enemies") else _state.heroes_team
+	var team = _state.enemies_team if (ability.target_type == TargetTypes.ENEMY or ability.target_type == TargetTypes.ALL_ENEMIES) else _state.heroes_team
 	for unit in team:
 		if unit and unit.current_hp > 0 and _can_target_unit(unit, ability):
 			return unit

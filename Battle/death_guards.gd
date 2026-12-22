@@ -36,7 +36,7 @@ static func _try(kind: StringName, unit: Combatant) -> bool:
 			return true
 		KOSCHEI_LIFE_CHARGE:
 			# Кощей: пока есть заряды жизни — 50% HP вместо гибели.
-			if unit.special_effect_type != "koschei_life_charges" or unit.life_charges <= 0:
+			if unit.special_effect_type != Mechanics.KOSCHEI_LIFE_CHARGES or unit.life_charges <= 0:
 				return false
 			unit.life_charges -= 1
 			unit.current_hp = int(unit.max_hp * 0.5)
@@ -49,7 +49,7 @@ static func _try(kind: StringName, unit: Combatant) -> bool:
 			return true
 		IMMORTAL_SHIELD:
 			# Бессмертный: впервые при HP = 0 — полное HP (одноразово за бой).
-			if unit.special_effect_type != "immortal_death_shield":
+			if unit.special_effect_type != Mechanics.IMMORTAL_DEATH_SHIELD:
 				return false
 			for e in unit.active_effects:
 				if e.effect_id == "immortal_shield_used":

@@ -460,7 +460,7 @@ func _update_ability_target_preview(hovered: Combatant) -> void:
 		return
 	if hovered == null or hovered.current_hp <= 0:
 		return
-	if _scene.selected_ability.target_type == "Self" or _scene.selected_ability.target_type == "Position":
+	if _scene.selected_ability.target_type == TargetTypes.SELF or _scene.selected_ability.target_type == TargetTypes.POSITION:
 		return
 	if not _targeting.can_user_target_unit(_state.active_unit, hovered, _scene.selected_ability):
 		return
@@ -496,7 +496,7 @@ func clear_ability_target_preview() -> void:
 ## (Self/All_Enemies/All_Allies/одиночная цель + extra_targets_count), но БЕЗ
 ## случайных эффектов перенаправления (см. комментарий у _update_ability_target_preview).
 func _resolve_preview_targets(ability: AbilityResource, attacker: Combatant, defender: Combatant) -> Array:
-	if ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
+	if ability.target_type == TargetTypes.ALL_ENEMIES or ability.target_type == TargetTypes.ALL_ALLIES:
 		return _formation.get_all_targets(ability, attacker)
 	var targets: Array = [defender]
 	if ability.extra_targets_count > 0:

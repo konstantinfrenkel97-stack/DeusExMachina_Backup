@@ -584,7 +584,7 @@ func _build_effect_icon_entries() -> Array[Dictionary]:
 		grouped[category].append(_format_effect_tooltip_line(effect))
 	if data.active_stance != null:
 		grouped["stance"] = [_StatIcons.format_text(_format_stance_tooltip_line(data.active_stance, data.damage))]
-	if data.special_effect_type == "satyr_redirect":
+	if data.special_effect_type == Mechanics.SATYR_REDIRECT:
 		if not grouped.has("innocence_mark"):
 			grouped["innocence_mark"] = []
 		grouped["innocence_mark"].append(Tr.t("[b]Метка невинности[/b]: 50% шанс перенаправить атаку на случайного союзника."))
@@ -603,26 +603,26 @@ func _get_effect_icon_category(effect: BattleEffect) -> String:
 	var effect_id := str(effect.effect_id)
 	var source := str(effect.source_id)
 	var key := (stat + " " + effect_id + " " + source).to_lower()
-	if effect_id == "thor_hammer_of_lightning" or stat == "thor_hammer_of_lightning":
+	if effect_id == "thor_hammer_of_lightning" or stat == Stats.THOR_HAMMER_OF_LIGHTNING:
 		return "hammer_of_lightning"
-	if effect_id == "neverending_storm_mark" or stat == "neverending_storm_mark":
+	if effect_id == "neverending_storm_mark" or stat == Stats.NEVERENDING_STORM_MARK:
 		return "neverending_storm"
-	if stat == "provocation_mark" or effect_id == "provocation_mark" or effect_id == "princess_provocation":
+	if stat == Stats.PROVOCATION_MARK or effect_id == "provocation_mark" or effect_id == "princess_provocation":
 		return "provocation_mark"
 	if effect_id == "cupid_innocence":
 		return "innocence_mark"
 	if effect_id == "plant_poison_buff":
 		return "plant_poison"
-	if stat == "regeneration":
+	if stat == Stats.REGENERATION:
 		return "regeneration"
-	if stat == "periodic_damage":
+	if stat == Stats.PERIODIC_DAMAGE:
 		return "periodic_damage"
 	if key.contains("voodoo") or key.contains("vodoo") or key.contains("curse") or key.contains("прокля"):
 		return "voodoo_curse"
-	if stat == "trigger_marker":
+	if stat == Stats.TRIGGER_MARKER:
 		return "buff"
 	var value := int(effect.value)
-	if stat == "stun" or stat == "rooted" or value < 0:
+	if stat == Stats.STUN or stat == Stats.ROOTED or value < 0:
 		return "debuff"
 	if value > 0:
 		return "buff"
@@ -661,13 +661,13 @@ func _format_effect_tooltip_line(effect: BattleEffect) -> String:
 ## Характеристика эффекта → ключ иконки (Scripts/stat_icon_formatter.gd). "" — иконки нет.
 func _stat_icon_key(stat: String) -> String:
 	match stat:
-		"damage", "attack": return "attack"
-		"armor": return "armor"
-		"accuracy": return "accuracy"
-		"evasion": return "evasion"
-		"crit", "crit_chance", "luck": return "luck"
-		"initiative": return "initiative"
-		"hp", "max_hp": return "health"
+		Stats.DAMAGE, Stats.ATTACK: return "attack"
+		Stats.ARMOR: return "armor"
+		Stats.ACCURACY: return "accuracy"
+		Stats.EVASION: return "evasion"
+		Stats.CRIT, Stats.CRIT_CHANCE, Stats.LUCK: return "luck"
+		Stats.INITIATIVE: return "initiative"
+		Stats.HP, Stats.MAX_HP: return "health"
 	return ""
 
 func _format_stance_tooltip_line(stance: AbilityResource, attack: int = -1) -> String:
@@ -684,15 +684,15 @@ func _format_stance_tooltip_line(stance: AbilityResource, attack: int = -1) -> S
 	return details
 
 func _effect_value_text(stat: String, value: int) -> String:
-	if stat == "periodic_damage":
+	if stat == Stats.PERIODIC_DAMAGE:
 		return Tr.f("периодический урон %d", value)
-	if stat == "regeneration":
+	if stat == Stats.REGENERATION:
 		return Tr.f("регенерация %d%%", value)
-	if stat == "stun":
+	if stat == Stats.STUN:
 		return Tr.t("оглушение")
-	if stat == "rooted":
+	if stat == Stats.ROOTED:
 		return Tr.t("обездвиживание")
-	if stat == "trigger_marker":
+	if stat == Stats.TRIGGER_MARKER:
 		return Tr.t("уникальная метка")
 	if value > 0:
 		return Tr.f("+%d к %s", [value, _effect_stat_title(stat)])
@@ -743,17 +743,17 @@ func _stance_duration_text(duration_type: String) -> String:
 
 func _effect_stat_title(stat: String) -> String:
 	match stat:
-		"hp": return Tr.t("здоровье")
-		"max_hp": return Tr.t("максимальное здоровье")
-		"damage", "attack": return Tr.t("атаку")
-		"armor": return Tr.t("броню")
-		"accuracy": return Tr.t("точность")
-		"evasion": return Tr.t("уклонение")
-		"crit", "crit_chance", "luck": return Tr.t("удачу")
-		"initiative": return Tr.t("инициативу")
-		"provocation_mark": return Tr.t("метку провокации")
-		"invulnerable": return Tr.t("неуязвимость")
-		"crit_modifier": return Tr.t("шанс крита")
+		Stats.HP: return Tr.t("здоровье")
+		Stats.MAX_HP: return Tr.t("максимальное здоровье")
+		Stats.DAMAGE, Stats.ATTACK: return Tr.t("атаку")
+		Stats.ARMOR: return Tr.t("броню")
+		Stats.ACCURACY: return Tr.t("точность")
+		Stats.EVASION: return Tr.t("уклонение")
+		Stats.CRIT, Stats.CRIT_CHANCE, Stats.LUCK: return Tr.t("удачу")
+		Stats.INITIATIVE: return Tr.t("инициативу")
+		Stats.PROVOCATION_MARK: return Tr.t("метку провокации")
+		Stats.INVULNERABLE: return Tr.t("неуязвимость")
+		Stats.CRIT_MODIFIER: return Tr.t("шанс крита")
 		_: return stat
 func flash_damage():
 	if flash_sprite == null:

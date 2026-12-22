@@ -27,7 +27,7 @@ static func _random_usable(monster: Combatant, heroes: Array) -> AIDecision:
 		if ab == null:
 			continue
 		# Поддерживающие способности (Ally/All_Allies) не наводятся на врагов
-		if ab.target_type == "Ally" or ab.target_type == "All_Allies":
+		if ab.target_type == TargetTypes.ALLY or ab.target_type == TargetTypes.ALL_ALLIES:
 			continue
 		if usable_from(ab, monster.position_index, false):
 			usable.append(ab)
@@ -35,7 +35,7 @@ static func _random_usable(monster: Combatant, heroes: Array) -> AIDecision:
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):

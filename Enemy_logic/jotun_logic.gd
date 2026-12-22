@@ -39,7 +39,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 ## Проверяет, есть ли на юните активная метка провокации.
 static func _has_provocation_mark(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
-		if effect.stat == "provocation_mark":
+		if effect.stat == Stats.PROVOCATION_MARK:
 			return true
 	return false
 
@@ -52,7 +52,7 @@ static func _fallback(monster: Combatant, heroes: Array) -> AIDecision:
 			continue
 		if not usable_from(ab, monster.position_index, false):
 			continue
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		var target = random_target(heroes, ab)
 		if target:

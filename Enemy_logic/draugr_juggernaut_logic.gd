@@ -42,7 +42,7 @@ static func _find_high_armor_debuff_target(heroes: Array) -> Combatant:
 		if h and h.current_hp > 0:
 			var total_armor_debuff: float = 0.0
 			for effect in h.active_effects:
-				if effect.stat == "armor" and effect.value < 0:
+				if effect.stat == Stats.ARMOR and effect.value < 0:
 					total_armor_debuff += effect.value
 			if total_armor_debuff <= ARMOR_DEBUFF_THRESHOLD:
 				return h
@@ -53,7 +53,7 @@ static func _fallback_ability(monster: Combatant, heroes: Array) -> AIDecision:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		var target = random_target(heroes, ab)
 		if target:

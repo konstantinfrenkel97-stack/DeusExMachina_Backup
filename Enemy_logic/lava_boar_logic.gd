@@ -30,12 +30,12 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
 				return AIDecision.new(ab, h)
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 	return AIDecision.none()

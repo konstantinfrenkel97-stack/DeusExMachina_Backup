@@ -66,7 +66,7 @@ func location_helheim():
 
 	var fog_chance := 0.30
 	for unit in _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "jotun_fog":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.JOTUN_FOG:
 			fog_chance = 0.60
 			break
 
@@ -88,7 +88,7 @@ func location_helheim():
 				hero.active_effects.append(BattleEffect.make("damage", -20, 1, "helheim_fog", &"location.helheim").not_dispellable())
 		# Индиго: +25 уклонения в туманный раунд
 		for enemy in _state.enemies_team:
-			if enemy and enemy.current_hp > 0 and enemy.special_effect_type == "indigo_fog_evasion":
+			if enemy and enemy.current_hp > 0 and enemy.special_effect_type == Mechanics.INDIGO_FOG_EVASION:
 				enemy.apply_stat_change("evasion", 25)
 				enemy.active_effects.append(BattleEffect.make("evasion", 25, 1, "indigo_fog", &"location.helheim"))
 				_events.add_log(Tr.f("  → [Индиго] %s: +25 уклонения в тумане (итого %d).", [enemy.unit_name, enemy.evasion]))
@@ -138,7 +138,7 @@ func location_stars():
 			if eid == "stars_bonus":
 				var stat = unit.active_effects[i].stat
 				var val = unit.active_effects[i].value
-				if stat != "regeneration":
+				if stat != Stats.REGENERATION:
 					unit.apply_stat_change(stat, -val)
 				unit.active_effects.remove_at(i)
 			else:
@@ -160,7 +160,7 @@ func location_stars():
 	# ═══ Звёзды — Весы: союзники на соседних клетках получают звёздный бафф Весов ═══
 	for li in range(_state.enemies_team.size()):
 		var _lib_u = _state.enemies_team[li]
-		if _lib_u == null or _lib_u.current_hp <= 0 or _lib_u.special_effect_type != "libra_adjacent_buff":
+		if _lib_u == null or _lib_u.current_hp <= 0 or _lib_u.special_effect_type != Mechanics.LIBRA_ADJACENT_BUFF:
 			continue
 		for _adj in [li - 1, li + 1]:
 			if _adj >= 0 and _adj < _state.enemies_team.size():
@@ -271,9 +271,9 @@ func _apply_depths_effect_on_unit(target: Combatant, raw_dmg: int, heal: int) ->
 	if target == null or target.current_hp <= 0:
 		return lines
 	var is_raging = (_state.current_round % 2 == 1)
-	var doubled = target.special_effect_type == "seawitch_double_depth"
+	var doubled = target.special_effect_type == Mechanics.SEAWITCH_DOUBLE_DEPTH
 	# Русалка-волшебница: вместо урона от Бурных потоков союзники лечатся на столько же
-	if is_raging and target.special_effect_type == "mermaid_depth_heal":
+	if is_raging and target.special_effect_type == Mechanics.MERMAID_DEPTH_HEAL:
 		var inv_heal = raw_dmg * (2 if doubled else 1)
 		var hp_b = target.current_hp
 		target.apply_stat_change("hp", inv_heal)
@@ -376,7 +376,7 @@ func location_swamp():
 	# Утопленница: за каждую живую Утопленницу в команде эффект локации усиливается на 5%
 	var _ut_count := 0
 	for _ut_u in _state.enemies_team:
-		if _ut_u and _ut_u.current_hp > 0 and _ut_u.special_effect_type == "utoplennitsa_location_amplify":
+		if _ut_u and _ut_u.current_hp > 0 and _ut_u.special_effect_type == Mechanics.UTOPLENNITSA_LOCATION_AMPLIFY:
 			_ut_count += 1
 	var _swamp_mult = 1.0 + 0.05 * _ut_count
 	var _armor_step := int(round(5 * _swamp_mult))
@@ -412,7 +412,7 @@ func location_swamp():
 		if _effects.has_special_on_team(_state.enemies_team, "vodyanoy_location_stun"):
 			var _vd_caster: Combatant = null
 			for _vd_u in _state.enemies_team:
-				if _vd_u and _vd_u.current_hp > 0 and _vd_u.special_effect_type == "vodyanoy_location_stun":
+				if _vd_u and _vd_u.current_hp > 0 and _vd_u.special_effect_type == Mechanics.VODYANOY_LOCATION_STUN:
 					_vd_caster = _vd_u
 					break
 			var _vd_stun_duration = _abilities.compute_effect_duration(_vd_caster, first_hero, 1, true)

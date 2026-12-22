@@ -38,7 +38,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	# 4. Резерв — любой доступный
 	var all_usable = usable_abilities(monster)
 	for ab in all_usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		var t = random_target(heroes, ab)
 		if t:
@@ -50,6 +50,6 @@ static func _has_crit_buff(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
 		var stat = eff.stat
 		var val = eff.value
-		if stat == "crit" and val > 0:
+		if stat == Stats.CRIT and val > 0:
 			return true
 	return false

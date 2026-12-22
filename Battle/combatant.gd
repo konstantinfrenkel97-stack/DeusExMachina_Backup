@@ -158,7 +158,7 @@ func _init(resource: CharacterResource):
 	god_level = resource.get_clamped_level()
 	_apply_level_bonuses(resource.get_total_level_bonus())
 	ai = resource.ai
-	if special_effect_type == "koschei_life_charges":
+	if special_effect_type == Mechanics.KOSCHEI_LIFE_CHARGES:
 		life_charges = get_max_life_charges()
 	if not is_enemy and resource.forgetting_level > 0.0:
 		var fm: float = resource.get_forgetting_multiplier()
@@ -256,7 +256,7 @@ func get_max_life_charges() -> int:
 func get_accuracy() -> int: return max(0, base_accuracy + accuracy_modifier)
 func get_damage() -> int:
 	var bonus = 0
-	if special_effect_type == "scorpio_debuff_damage":
+	if special_effect_type == Mechanics.SCORPIO_DEBUFF_DAMAGE:
 		bonus += int((base_damage + damage_modifier_flat) * 0.05 * _count_active_debuffs())
 	# Рог Нечистого: при 0 величия +20 атаки
 	if current_majesty == 0 and has_item_effect("unclean_horn_zero_majesty_buff"):
@@ -286,7 +286,7 @@ func get_evasion() -> int: return max(0, base_evasion + evasion_modifier)
 func get_forget_levels() -> float:
 	var total: float = 0.0
 	for e in active_effects:
-		if e.stat == "forget":
+		if e.stat == Stats.FORGET:
 			total += e.forget_levels
 	return total
 
@@ -301,33 +301,33 @@ func get_crit() -> float:
 
 func apply_stat_change(stat: String, amount: int):
 	var value = amount
-	if special_effect_type == "cyclops_sensitive_accuracy" and stat == "accuracy":
+	if special_effect_type == Mechanics.CYCLOPS_SENSITIVE_ACCURACY and stat == Stats.ACCURACY:
 		value *= 2
-	if special_effect_type == "titan_armor_double" and stat == "armor":
+	if special_effect_type == Mechanics.TITAN_ARMOR_DOUBLE and stat == Stats.ARMOR:
 		value *= 2
-	if special_effect_type == "titan_damage_double" and stat == "damage":
+	if special_effect_type == Mechanics.TITAN_DAMAGE_DOUBLE and stat == Stats.DAMAGE:
 		value *= 2
 	# Бальдр: если броня уменьшается — атака растёт на ту же величину.
-	if special_effect_type == "baldr_armor_to_attack" and stat == "armor" and value < 0:
+	if special_effect_type == Mechanics.BALDR_ARMOR_TO_ATTACK and stat == Stats.ARMOR and value < 0:
 		damage_modifier_flat += -value
 	match stat:
-		"hp":
+		Stats.HP:
 			current_hp = clampi(current_hp + value, 0, max_hp)
 			if value < 0:
 				damage_taken.emit(-value)
 			elif value > 0:
 				healed.emit(value)
-		"max_hp":
+		Stats.MAX_HP:
 			max_hp = maxi(1, max_hp + value)
 			if current_hp > max_hp:
 				current_hp = max_hp
-		"accuracy": accuracy_modifier += value
-		"damage": damage_modifier_flat += value
-		"damage_percent": damage_modifier_percent += value
-		"armor": armor_modifier += value
-		"evasion": evasion_modifier += value
-		"crit": crit_modifier += (float(value) / 100.0)
-		"initiative": initiative += value
+		Stats.ACCURACY: accuracy_modifier += value
+		Stats.DAMAGE: damage_modifier_flat += value
+		Stats.DAMAGE_PERCENT: damage_modifier_percent += value
+		Stats.ARMOR: armor_modifier += value
+		Stats.EVASION: evasion_modifier += value
+		Stats.CRIT: crit_modifier += (float(value) / 100.0)
+		Stats.INITIATIVE: initiative += value
 
 func occupies_position(pos: int) -> bool:
 	if pos == position_index:
@@ -346,7 +346,7 @@ static func can_be_targeted_at(unit: Combatant, ability: AbilityResource) -> boo
 	return false
 
 func get_damage_modifier(target_pos: int) -> float:
-	if special_effect_type == "zeus_position_bonus":
+	if special_effect_type == Mechanics.ZEUS_POSITION_BONUS:
 		if target_pos == 0: return 0.8
 		if target_pos == 2: return 1.2
 		if target_pos == 3: return 1.5
@@ -357,15 +357,15 @@ func on_targeted_by_attack() -> String:
 
 func on_hit_by_attack() -> String:
 	match special_effect_type:
-		"draugr_raider":
+		Mechanics.DRAUGR_RAIDER:
 			crit_modifier += 0.05
 			active_effects.append(BattleEffect.make("crit", 5, -1, "draugr_raider_luck", &"passive.draugr"))
 			return Tr.f("[Драугр-налётчик] %s: +5%% к удаче (итого %d%%)", [unit_name, int(crit_chance * 100)])
-		"draugr_juggernaut":
+		Mechanics.DRAUGR_JUGGERNAUT:
 			armor_modifier += 5
 			active_effects.append(BattleEffect.make("armor", 5, -1, "draugr_juggernaut_armor", &"passive.draugr"))
 			return Tr.f("[Драугр-джаггернаут] %s: +5 брони (итого %d%%)", [unit_name, armor])
-		"draugr_berserker":
+		Mechanics.DRAUGR_BERSERKER:
 			damage_modifier_flat += 5
 			active_effects.append(BattleEffect.make("damage", 5, -1, "draugr_berserker_damage", &"passive.draugr"))
 			return Tr.f("[Драугр-берсерк] %s: +5 атаки (итого %d)", [unit_name, damage])
@@ -394,7 +394,7 @@ func take_damage(amount: int):
 ## обычные враги величия не имеют (см. "Отличительная особенность немезисов — у них есть величие").
 func modify_majesty(amount: int): current_majesty = clampi(current_majesty + amount, 0, 100) if (!is_enemy or is_nemesis or uses_majesty) else 0
 ## Кракен и его щупальца: сдвинуть их нельзя (см. battle_scene.gd::_apply_shift_effect).
-func is_immovable() -> bool: return special_effect_type == "kraken_stats_per_ally" or special_effect_type == "kraken_tentacle"
+func is_immovable() -> bool: return special_effect_type == Mechanics.KRAKEN_STATS_PER_ALLY or special_effect_type == Mechanics.KRAKEN_TENTACLE
 ## Яматано Орочи «Змеиный король»: немедленно срабатывает тик каждого периодического урона,
 ## длительность при этом уменьшается (как при обычном тике в конце хода). Возвращает сумму урона.
 func trigger_periodic_damage_now() -> int:
@@ -402,10 +402,10 @@ func trigger_periodic_damage_now() -> int:
 	var i := 0
 	while i < active_effects.size() and current_hp > 0:
 		var effect = active_effects[i]
-		if effect.stat == "periodic_damage":
+		if effect.stat == Stats.PERIODIC_DAMAGE:
 			var is_invuln := false
 			for e in active_effects:
-				if e.stat == "invulnerable":
+				if e.stat == Stats.INVULNERABLE:
 					is_invuln = true
 					break
 			var dot_value := int(effect.value)
@@ -507,7 +507,7 @@ func tick_effects():
 		elif stat_name == "periodic_damage":
 				var is_invuln := false
 				for e in active_effects:
-					if e.stat == "invulnerable":
+					if e.stat == Stats.INVULNERABLE:
 						is_invuln = true
 						break
 				if not is_invuln:
@@ -543,7 +543,7 @@ func tick_effects():
 ## хранится в модификаторах — поэтому всегда соответствует текущему здоровью, как бы оно ни
 ## изменилось (урон, лечение, перо феникса, эффекты локаций, загрузка HP из кампании и т.д.).
 func get_thor_berserk_bonus() -> int:
-	if special_effect_type != "thor_berserk" or current_hp <= 0:
+	if special_effect_type != Mechanics.THOR_BERSERK or current_hp <= 0:
 		return 0
 	var missing_hp := maxi(0, max_hp - current_hp)
 	return int(floor((float(missing_hp) / float(maxi(1, max_hp))) * 10.0) * 5.0)
@@ -631,7 +631,7 @@ func stun_resisted_text() -> String:
 ## Через неё идут все пути наложения дебаффа (BattleEffects.debuff_blocked/add_debuff,
 ## apply_stun) — раньше пассивки, марки и особые механики её обходили.
 func block_incoming_debuff() -> String:
-	if special_effect_type == "sphinx_debuff_immune" or has_item_effect("chernobog_debuff_immune"):
+	if special_effect_type == Mechanics.SPHINX_DEBUFF_IMMUNE or has_item_effect("chernobog_debuff_immune"):
 		return Tr.f("%s: иммунен к дебаффам.", unit_name)
 	for e in active_effects:
 		if e.effect_id == "duna_harmony_immune":

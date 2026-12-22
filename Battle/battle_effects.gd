@@ -49,7 +49,7 @@ func _init(scene: BattleScene) -> void:
 ## Проверяет, есть ли у юнита активная метка провокации.
 func has_provocation(unit: Combatant) -> bool:
 	for eff in unit.active_effects:
-		if eff.stat == "provocation_mark":
+		if eff.stat == Stats.PROVOCATION_MARK:
 			return true
 	return false
 
@@ -81,7 +81,7 @@ func check_pegasus_ally_buff(buffed_unit: Combatant, log_lines = null):
 		return
 	var team = _state.enemies_team if buffed_unit.is_enemy else _state.heroes_team
 	for pegasus in team:
-		if pegasus and pegasus.current_hp > 0 and pegasus != buffed_unit and pegasus.special_effect_type == "pegasus_ally_buff":
+		if pegasus and pegasus.current_hp > 0 and pegasus != buffed_unit and pegasus.special_effect_type == Mechanics.PEGASUS_ALLY_BUFF:
 			pegasus.apply_stat_change("damage", 5)
 			pegasus.active_effects.append(BattleEffect.make("damage", 5, -1, "pegasus_ally_buff_stack", &"passive.pegasus"))
 			var _pg_line := Tr.f("  → [Пегас] %s: +5 атаки (союзник получил бафф).", pegasus.unit_name)
@@ -115,7 +115,7 @@ func add_debuff(target: Combatant, effect: BattleEffect) -> bool:
 	if blocked != "":
 		_events.add_log("  " + blocked)
 		return false
-	if effect.stat != "periodic_damage":
+	if effect.stat != Stats.PERIODIC_DAMAGE:
 		target.apply_stat_change(effect.stat, effect.value)
 	target.active_effects.append(effect)
 	return true
@@ -225,7 +225,7 @@ func _fx_stun(attacker: Combatant, target: Combatant, _effect: String, ability: 
 func _fx_crit_stun(attacker: Combatant, target: Combatant, _effect: String, ability: AbilityResource, _val, duration, is_crit: bool) -> String:
 	if not is_crit or target.is_stunned:
 		return ""
-	if target.special_effect_type == "sphinx_debuff_immune" or target.has_item_effect("chernobog_debuff_immune"):
+	if target.special_effect_type == Mechanics.SPHINX_DEBUFF_IMMUNE or target.has_item_effect("chernobog_debuff_immune"):
 		return Tr.f("%s: иммунен к дебаффам.", target.unit_name)
 	var cs_duration = _abilities.compute_effect_duration(attacker, target, duration, true)
 	if not target.apply_stun(cs_duration, ability.id):
@@ -304,7 +304,7 @@ func _fx_self_thor_fight_me_heal(attacker: Combatant, target: Combatant, _effect
 
 func _fx_target_stun_chance(attacker: Combatant, target: Combatant, _effect: String, ability: AbilityResource, val, duration, _is_crit: bool) -> String:
 	# Щупальце кракена «Захват щупальцем»: с вероятностью val% цель оглушена.
-	if target.special_effect_type == "sphinx_debuff_immune" or target.has_item_effect("chernobog_debuff_immune"):
+	if target.special_effect_type == Mechanics.SPHINX_DEBUFF_IMMUNE or target.has_item_effect("chernobog_debuff_immune"):
 		return Tr.f("%s: иммунен к дебаффам.", target.unit_name)
 	if randi() % 100 >= val:
 		return Tr.f("%s: оглушение не сработало (шанс %d%%).", [target.unit_name, val])
@@ -358,7 +358,7 @@ func _fx_medusa_curse_initiative(_attacker: Combatant, target: Combatant, _effec
 	# Накопление: если суммарный дебафф инициативы <= -5 → стан
 	var total_init_debuff = 0
 	for e in target.active_effects:
-		if e.stat == "initiative" and e.value < 0:
+		if e.stat == Stats.INITIATIVE and e.value < 0:
 			total_init_debuff += e.value
 	if total_init_debuff <= -5 and not target.is_stunned:
 		if target.apply_stun(1, &"medusa.cursed_gaze"):
@@ -510,7 +510,7 @@ func apply_tormentor_regen(caster: Combatant, dot_value: int, dot_duration: int)
 		return
 	var team = _state.enemies_team if caster.is_enemy else _state.heroes_team
 	for _t_u in team:
-		if _t_u != null and _t_u.current_hp > 0 and _t_u.special_effect_type == "tormentor_dot_regen":
+		if _t_u != null and _t_u.current_hp > 0 and _t_u.special_effect_type == Mechanics.TORMENTOR_DOT_REGEN:
 			_t_u.active_effects.append(BattleEffect.make("regeneration", dot_value, dot_duration, "tormentor_regen", &"passive.tormentor"))
 			_events.add_log(Tr.f("⛓ [Мучитель] %s получает регенерацию %d%% на %d {ход|хода|ходов} за наложение DoT союзником.", [_t_u.unit_name, dot_value, dot_duration]))
 	return
@@ -557,7 +557,7 @@ func block_buff_for_hopeless_stance(target: Combatant) -> bool:
 func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: int, effect_id: String, source: StringName, log_arr: Array = []) -> void:
 	if target == null or target.current_hp <= 0:
 		return
-	var is_buff = value > 0 and stat in ["accuracy", "damage", "armor", "evasion", "crit", "initiative"]
+	var is_buff = value > 0 and stat in [Stats.ACCURACY, Stats.DAMAGE, Stats.ARMOR, Stats.EVASION, Stats.CRIT, Stats.INITIATIVE]
 	var team = _state.enemies_team if target.is_enemy else _state.heroes_team
 	# Нага монах: «Часть вселенной» — при получении баффа союзником, +7 удачи 1 ход + heal 7%
 	if is_buff:
@@ -571,7 +571,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 				break
 		# Гном-кузнец: пассивка — при баффе союзника получает +5 брони на 2 хода
 		for _ds_u in team:
-			if _ds_u != null and _ds_u.current_hp > 0 and _ds_u != target and _ds_u.special_effect_type == "dwarf_smith_ally_buff":
+			if _ds_u != null and _ds_u.current_hp > 0 and _ds_u != target and _ds_u.special_effect_type == Mechanics.DWARF_SMITH_ALLY_BUFF:
 				_ds_u.apply_stat_change("armor", 5)
 				_ds_u.active_effects.append(BattleEffect.make("armor", 5, 2, "dwarf_smith_ally_buff", &"passive.dwarf_smith_allies"))
 	# Иммунитет к дебаффам (Сфинкс, Чёрная маска Чернобога, стойка Дану)
@@ -588,7 +588,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 		# Дева: +100% к изначальному баффу за каждую живую Деву в команде цели (линейно)
 		var virgo_count := 0
 		for u in team:
-			if u and u.current_hp > 0 and u.special_effect_type == "virgo_buff_amplify":
+			if u and u.current_hp > 0 and u.special_effect_type == Mechanics.VIRGO_BUFF_AMPLIFY:
 				virgo_count += 1
 		if virgo_count > 0:
 			value *= (1 + virgo_count)
@@ -599,7 +599,7 @@ func apply_buff_to_unit(target: Combatant, stat: String, value: int, duration: i
 	if is_buff:
 		# Близнецы: копия баффа на каждого живого Близнеца в команде цели
 		for u in team:
-			if u and u.current_hp > 0 and u != target and u.special_effect_type == "gemini_buff_copy":
+			if u and u.current_hp > 0 and u != target and u.special_effect_type == Mechanics.GEMINI_BUFF_COPY:
 				u.apply_stat_change(stat, value)
 				u.active_effects.append(BattleEffect.make(stat, value, duration).with_id(effect_id + "_gemini_copy").with_source(EffectSource.variant(source, &"gemini_copy")))
 				if not log_arr.is_empty():

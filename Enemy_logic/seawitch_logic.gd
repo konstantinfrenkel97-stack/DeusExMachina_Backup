@@ -49,7 +49,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
@@ -62,7 +62,7 @@ static func _any_hero_has_curse(heroes: Array) -> bool:
 		if h == null or h.current_hp <= 0:
 			continue
 		for e in h.active_effects:
-			if e.stat == "periodic_damage" \
+			if e.stat == Stats.PERIODIC_DAMAGE \
 					and e.source_id == &"sea_witch.abyssal_curse":
 				return true
 	return false

@@ -434,7 +434,7 @@ func _chernobog_triumph_evil(ctx: AbilityContext) -> void:
 func _duna_life_celebration(ctx: AbilityContext) -> void:
 	if not (ctx.attack_landed and ctx.target.current_hp > 0):
 		return
-	if ctx.attacker.special_effect_type == "duna_heal_damage":
+	if ctx.attacker.special_effect_type == Mechanics.DUNA_HEAL_DAMAGE:
 		_state.duna_turn_heal += maxi(0, ctx.target.max_hp - ctx.target.current_hp)
 	ctx.target.current_hp = ctx.target.max_hp
 	ctx.target.apply_stat_change("damage", 10)
@@ -459,7 +459,7 @@ func _duna_life_steal(ctx: AbilityContext) -> void:
 	if heal > 0 and _ls_ally != null:
 		var _ls_before = _ls_ally.current_hp
 		_ls_ally.apply_stat_change("hp", heal)
-		if ctx.attacker.special_effect_type == "duna_heal_damage":
+		if ctx.attacker.special_effect_type == Mechanics.DUNA_HEAL_DAMAGE:
 			_state.duna_turn_heal += maxi(0, _ls_ally.current_hp - _ls_before)
 		ctx.log_lines.append(Tr.f("  → [Поглощение жизни] %s восстанавливает %d HP (50%% от урона).", [_ls_ally.unit_name, heal]))
 		_scene.notify_units_changed()
@@ -504,7 +504,7 @@ func _odin_king_of_asgard(ctx: AbilityContext) -> void:
 		# иначе он продлевает сам себя (1 ход → 2 хода) вместо продления УЖЕ существовавших баффов.
 		if _koa_e.effect_id == "self_buff_damage":
 			continue
-		if _koa_e.stat == "damage" and _koa_e.value > 0 and _koa_e.duration > 0:
+		if _koa_e.stat == Stats.DAMAGE and _koa_e.value > 0 and _koa_e.duration > 0:
 			_koa_e.duration = _koa_e.duration + 1
 			_koa_ext += 1
 	if _koa_ext > 0:

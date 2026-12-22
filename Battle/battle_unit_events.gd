@@ -131,7 +131,7 @@ func _death_castle_reactions(victim: Combatant, log_lines: Array) -> void:
 			victim.killed_by.has_killed_enemy = true
 
 	# ═══ Замок — Принцесса: предсмертное проклятие убийцы ═══
-	if victim.special_effect_type == "princess_death_curse" and victim.killed_by != null and victim.killed_by.current_hp > 0:
+	if victim.special_effect_type == Mechanics.PRINCESS_DEATH_CURSE and victim.killed_by != null and victim.killed_by.current_hp > 0:
 		var _killer = victim.killed_by
 		var _armor_loss := maxi(1, int(_killer.armor * 0.15))
 		_effects.add_debuff(_killer, BattleEffect.make("armor", -_armor_loss, -1, "princess_death_curse", &"passive.princess_death_curse"))
@@ -169,7 +169,7 @@ func _death_bookkeeping(victim: Combatant) -> void:
 ## Смерть бойца — реакции противников: визг Банши, величие Сета, фантазия Аида.
 func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void:
 	# Банши: при смерти все герои получают +20 к урону на 1 ход
-	if victim.is_enemy and victim.special_effect_type == "banshee_death_debuff":
+	if victim.is_enemy and victim.special_effect_type == Mechanics.BANSHEE_DEATH_DEBUFF:
 		for hero in _state.heroes_team:
 			if hero and hero.current_hp > 0:
 				hero.apply_stat_change("damage", 20)
@@ -182,7 +182,7 @@ func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void
 	
 	var opposing_team = _state.heroes_team if victim.is_enemy else _state.enemies_team
 	for ally in opposing_team:
-		if ally and ally.current_hp > 0 and ally.special_effect_type == "set_kill_majesty":
+		if ally and ally.current_hp > 0 and ally.special_effect_type == Mechanics.SET_KILL_MAJESTY:
 			ally.modify_majesty(20)
 			var msg := Tr.f("  → [Сет] %s получает 20 величия за убийство противника.", ally.unit_name)
 			if log_lines.size() > 0:
@@ -190,7 +190,7 @@ func _death_opposing_team_reactions(victim: Combatant, log_lines: Array) -> void
 			else:
 				_events.add_log(msg)
 		# Аид: +6 очков фантазии за смерть противника
-		if ally and ally.current_hp > 0 and ally.special_effect_type == "hades_kill_fantasy":
+		if ally and ally.current_hp > 0 and ally.special_effect_type == Mechanics.HADES_KILL_FANTASY:
 			# Шлем Аида: удваивает эффект пассивки, если противника убил сам Аид.
 			var _hades_gain := 6
 			if victim.killed_by == ally and ally.has_item_effect("hades_helm_self_kill_double"):
@@ -209,7 +209,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 	# ═══ Лернейский лев: при смерти союзника — полностью восстановить HP ═══
 	var victim_team = _state.enemies_team if victim.is_enemy else _state.heroes_team
 	for ally in victim_team:
-		if ally and ally.current_hp > 0 and ally != victim and ally.special_effect_type == "lion_ally_death_heal":
+		if ally and ally.current_hp > 0 and ally != victim and ally.special_effect_type == Mechanics.LION_ALLY_DEATH_HEAL:
 			var _hp_before_lion = ally.current_hp
 			ally.apply_stat_change("hp", ally.max_hp)
 			var _msg_lion := Tr.f("  → [Лев] Союзник пал! %s полностью восстанавливает HP (%d → %d).", [ally.unit_name, _hp_before_lion, ally.current_hp])
@@ -219,7 +219,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 				_events.add_log(_msg_lion)
 
 	# ═══ Золотой скарабей: при смерти исцелить остальных союзников на 15% HP ═══
-	if victim.special_effect_type == "scarab_death_heal_allies":
+	if victim.special_effect_type == Mechanics.SCARAB_DEATH_HEAL_ALLIES:
 		for ally in victim_team:
 			if ally and ally.current_hp > 0 and ally != victim:
 				var _heal := int(ally.max_hp * 0.15)
@@ -233,7 +233,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 						_events.add_log(_msg)
 
 	# ═══ Краб-коллектор: при смерти копирует свои баффы всем союзникам ═══
-	if victim.special_effect_type == "crab_collector_death_copy":
+	if victim.special_effect_type == Mechanics.CRAB_COLLECTOR_DEATH_COPY:
 		var _victim_buffs: Array = []
 		for e in victim.active_effects:
 			var _bstat = e.stat
@@ -257,7 +257,7 @@ func _death_ally_reactions(victim: Combatant, log_lines: Array) -> void:
 		_scene.notify_units_changed()
 
 	# ═══ Жрец Анубиса: при смерти воскрешает мёртвого союзника с полным HP ═══
-	if victim.special_effect_type == "anubis_resurrect":
+	if victim.special_effect_type == Mechanics.ANUBIS_RESURRECT:
 		var graveyard = _state.enemy_graveyard if victim.is_enemy else _state.hero_graveyard
 		var revived: Combatant = null
 		for dead_ally in graveyard:

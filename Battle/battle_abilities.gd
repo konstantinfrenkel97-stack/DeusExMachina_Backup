@@ -108,11 +108,11 @@ const DANU_HEART_HEAL_FRACTION := 0.10
 ## Каждый шаг смотрит на уже перенаправленную цель. Порядок проверок и бросков randf()
 ## тот же, что был у трёх прежних отдельных блоков (эталон способностей совпадает).
 func redirect_single_target_attack(attacker: Combatant, defender: Combatant, ability: AbilityResource, log_lines: Array[String]) -> Combatant:
-	if ability.target_type == "Self" or ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
+	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.ALL_ENEMIES or ability.target_type == TargetTypes.ALL_ALLIES:
 		return defender
 	if attacker.is_enemy != defender.is_enemy and _effects.has_innocence(defender):
 		defender = _redirect_to_random_ally(defender, Tr.t("  → [Метка невинности] %s перенаправляет атаку на %s!"), log_lines)
-	if attacker.is_enemy != defender.is_enemy and defender.special_effect_type == "satyr_redirect":
+	if attacker.is_enemy != defender.is_enemy and defender.special_effect_type == Mechanics.SATYR_REDIRECT:
 		defender = _redirect_to_random_ally(defender, Tr.t("  → [Сатир] Атака перенаправлена с %s на %s!"), log_lines)
 	if attacker.is_enemy != defender.is_enemy:
 		var target_team: Array = _state.enemies_team if defender.is_enemy else _state.heroes_team
@@ -213,9 +213,9 @@ func _on_attack_hit(ctx: AbilityContext) -> void:
 ## Список целей: на себя, по всей команде или выбранная цель + extra_targets_count позади.
 func _collect_targets(attacker: Combatant, defender: Combatant, ability: AbilityResource) -> Array:
 	var targets: Array = []
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		targets = [attacker]
-	elif ability.target_type == "All_Enemies" or ability.target_type == "All_Allies":
+	elif ability.target_type == TargetTypes.ALL_ENEMIES or ability.target_type == TargetTypes.ALL_ALLIES:
 		targets = _formation.get_all_targets(ability, attacker)
 	else:
 		targets.append(defender)
@@ -348,13 +348,13 @@ func _react_to_incoming_attack(ctx: AbilityContext) -> void:
 					_passives.apply_kappa_auras()
 
 		# ═══ Сад — Единорог: пассивка — атаковавший получает -15 точности на 2 хода (даже при промахе) ═══
-		if target.special_effect_type == "unicorn_counter_accuracy" and attacker.current_hp > 0:
+		if target.special_effect_type == Mechanics.UNICORN_COUNTER_ACCURACY and attacker.current_hp > 0:
 			_effects.add_debuff(attacker, BattleEffect.make("accuracy", -15, 2, "unicorn_counter_accuracy", &"passive.unicorn"))
 			log_lines.append(Tr.f("  → [Единорог] %s теряет 15 точности за атаку по %s (2 хода).", [attacker.unit_name, target.unit_name]))
 
 		# ═══ Сад — Фея шипов: «Колючий куст» — атаковавший получает 30% урона владельца марки ═══
 		for _tb_e in target.active_effects:
-			if _tb_e.stat == "thorn_bush_mark":
+			if _tb_e.stat == Stats.THORN_BUSH_MARK:
 				var _tb_owner = _tb_e.owner
 				if _tb_owner and _tb_owner.current_hp > 0 and attacker.current_hp > 0:
 					var _tb_dmg := int(_tb_owner.damage * 0.3)
@@ -373,7 +373,7 @@ func _roll_ability_damage(ctx: AbilityContext) -> void:
 	var log_lines: Array[String] = ctx.log_lines
 	# ═══ Замок — Стражник: бонус против убийц союзников ═══
 	var _gkb_applied := false
-	if attacker.special_effect_type == "guardsman_killer_bonus" and target.has_killed_enemy:
+	if attacker.special_effect_type == Mechanics.GUARDSMAN_KILLER_BONUS and target.has_killed_enemy:
 		attacker.accuracy_modifier += 30
 		attacker.crit_modifier += 0.15
 		_gkb_applied = true
@@ -407,7 +407,7 @@ func _on_attack_missed(ctx: AbilityContext) -> void:
 	_events.attack_missed.emit(target)
 	log_lines.append(Tr.f("  → %s промахивается по %s.", [attacker.unit_name, target.unit_name]))
 	# ═══ Цербер (пассивка «Большой»): промах атакой — 15 чистого урона себе ═══
-	if attacker.special_effect_type == "cerberus_miss_self_damage" and attacker.current_hp > 0:
+	if attacker.special_effect_type == Mechanics.CERBERUS_MISS_SELF_DAMAGE and attacker.current_hp > 0:
 		var _cb_hp_b = attacker.current_hp
 		attacker.take_damage(15)
 		log_lines.append(Tr.f("  → [Большой] %s промахнулся и получает 15 чистого урона. HP: %d → %d", [attacker.unit_name, _cb_hp_b, attacker.current_hp]))
@@ -441,12 +441,12 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 	ctx.final_damage = ctx.dmg_result.final_damage
 
 	# ═══ Туннели — Кобольд: +30% урона, если у цели больше HP чем у атакующего ═══
-	if attacker.special_effect_type == "kobold_hp_advantage" and target.current_hp > attacker.current_hp:
+	if attacker.special_effect_type == Mechanics.KOBOLD_HP_ADVANTAGE and target.current_hp > attacker.current_hp:
 		ctx.final_damage = int(ctx.final_damage * 1.3)
 		log_lines.append(Tr.t("  → [Преимущество HP] +30%% урона (цель здоровее)."))
 
 	# ═══ Топь — Леший: наносит дополнительный урон за каждый дебафф на цели ═══
-	if attacker.special_effect_type == "leshy_damage_per_debuff":
+	if attacker.special_effect_type == Mechanics.LESHY_DAMAGE_PER_DEBUFF:
 		var _lsh_debuffs = _state.count_debuffs_on_unit(target)
 		if _lsh_debuffs > 0:
 			var _lsh_bonus := int(ctx.raw_damage * 0.1 * _lsh_debuffs)
@@ -455,14 +455,14 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 				log_lines.append(Tr.f("  → [Леший] +%d урона за %d {дебафф|дебаффа|дебаффов} на цели.", [_lsh_bonus, _lsh_debuffs]))
 
 	# ═══ Туннели — Дварф-щитовик: -50% урона от атакующих на позициях 3-4 ═══
-	if target.special_effect_type == "dwarf_shield_back_protect" and attacker.position_index >= 2:
+	if target.special_effect_type == Mechanics.DWARF_SHIELD_BACK_PROTECT and attacker.position_index >= 2:
 		ctx.final_damage = int(ctx.final_damage * 0.5)
 		log_lines.append(Tr.f("  → [Защитник тыла] %s получает на 50%% меньше урона с задних позиций.", target.unit_name))
 
 	# Модификаторы урона по ability_marker (damage_bonus) — Battle/ability_marker_handlers.gd
 	_markers.dispatch(&"damage_bonus", ctx)
 	# Адская гончая: пассивка — +1% урона за каждый 1% недостающего HP цели
-	if attacker.special_effect_type == "hellhound_missing_hp_damage":
+	if attacker.special_effect_type == Mechanics.HELLHOUND_MISSING_HP_DAMAGE:
 		var _hh_missing_pct = float(target.max_hp - target.current_hp) / float(maxi(1, target.max_hp)) * 100.0
 		if _hh_missing_pct > 0:
 			var _hh_bonus := int(ctx.final_damage * _hh_missing_pct / 100.0)
@@ -470,7 +470,7 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 				ctx.final_damage += _hh_bonus
 				log_lines.append(Tr.f("  → [Гончая] +%d урона за %d%% недостающего HP цели.", [_hh_bonus, int(_hh_missing_pct)]))
 	# Кошмар: пассивка — +1% урона за каждое величие, которого не хватает противнику до 100
-	if attacker.special_effect_type == "nightmare_majesty_damage":
+	if attacker.special_effect_type == Mechanics.NIGHTMARE_MAJESTY_DAMAGE:
 		var _nm_missing := maxi(0, 100 - target.current_majesty)
 		if _nm_missing > 0:
 			var _nm_bonus := int(ctx.final_damage * _nm_missing / 100.0)
@@ -478,20 +478,20 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 				ctx.final_damage += _nm_bonus
 				log_lines.append(Tr.f("  → [Кошмар] +%d урона за %d недостающего величия.", [_nm_bonus, _nm_missing]))
 	# Суккуб: пассивка — -30% урона от богов (кроме Дану/Моргана/Чернобог) к Суккубу
-	if target.special_effect_type == "succubus_god_resist" and not attacker.is_enemy:
+	if target.special_effect_type == Mechanics.SUCCUBUS_GOD_RESIST and not attacker.is_enemy:
 		# attacker — бог (герой). Список иммунных: Дану, Моргана, Чернобог
 		if not GameIds.SUCCUBUS_RESIST_IGNORED_BY.has(attacker.unit_id):
 			ctx.final_damage = int(ctx.final_damage * 0.7)
 			log_lines.append(Tr.f("  → [Суккуб] -30%% урона от бога %s.", attacker.unit_name))
 	# Асура: пассивка — если атака не критическая, урон по Асуре -50%
-	if target.special_effect_type == "asura_noncrit_reduce" and not ctx.is_crit:
+	if target.special_effect_type == Mechanics.ASURA_NONCRIT_REDUCE and not ctx.is_crit:
 		ctx.final_damage = int(ctx.final_damage * 0.5)
 		log_lines.append(Tr.t("  → [Асура] -50%% урона (не крит)."))
 	# Модификаторы урона по ability_marker (damage_pure) — Battle/ability_marker_handlers.gd
 	_markers.dispatch(&"damage_pure", ctx)
 
 	# ═══ Кирин: пассивка — +5% урона за каждую единицу разницы инициатив с целью ═══
-	if attacker.special_effect_type == "kirin_initiative_damage":
+	if attacker.special_effect_type == Mechanics.KIRIN_INITIATIVE_DAMAGE:
 		var _kidiff := absi(attacker.initiative - target.initiative)
 		if _kidiff > 0:
 			var _kibonus := int(ctx.raw_damage * 0.05 * _kidiff)
@@ -502,7 +502,7 @@ func _compute_hit_damage(ctx: AbilityContext) -> void:
 	_markers.dispatch(&"damage_scaling", ctx)
 
 	# ═══ Пушка: урон по цепочке целей — 150% первой цели, 120% второй, 90% третьей и далее ═══
-	if attacker.special_effect_type == "cannon_position_damage":
+	if attacker.special_effect_type == Mechanics.CANNON_POSITION_DAMAGE:
 		var _cannon_mult := maxf(0.3, 1.5 - 0.3 * ctx.target_idx)
 		ctx.final_damage = int(ctx.final_damage * _cannon_mult)
 		log_lines.append(Tr.f("  → [Пушка] Цель %d по цепочке: урон %d%% (%d).", [ctx.target_idx + 1, int(_cannon_mult * 100), ctx.final_damage]))
@@ -518,7 +518,7 @@ func _deal_hit_damage(ctx: AbilityContext) -> void:
 	var log_lines: Array[String] = ctx.log_lines
 	var _is_invuln := false
 	for _inv in target.active_effects:
-		if _inv.stat == "invulnerable":
+		if _inv.stat == Stats.INVULNERABLE:
 			_is_invuln = true
 			break
 	if _is_invuln:
@@ -584,7 +584,7 @@ func _on_target_wounded(ctx: AbilityContext) -> void:
 							log_lines.append(Tr.f("  → [Равновесие] %s отражает %d чистого урона на %s. HP: %d → %d", [_lb_ally.unit_name, _lb_reflect, _lb_foe.unit_name, _lfb, _lb_foe.current_hp]))
 					break
 		# ═══ Угорь: 5% шанс контр-оглушения при получении урона (x2 если двигался) ═══
-		if target.special_effect_type == "eel_counter_stun" and attacker.current_hp > 0:
+		if target.special_effect_type == Mechanics.EEL_COUNTER_STUN and attacker.current_hp > 0:
 			var _cs_chance = 0.05 * (2.0 if target.moved_this_round else 1.0)
 			if randf() < _cs_chance:
 				if attacker.apply_stun(1, &"passive.eel"):
@@ -592,7 +592,7 @@ func _on_target_wounded(ctx: AbilityContext) -> void:
 				else:
 					log_lines.append(Tr.t("  → [Угорь] ") + attacker.stun_resisted_text())
 		# ═══ Мумия: при попадании по ней атакующий теряет -5 макс. HP до конца боя (рассеиваемо) ═══
-		if target.special_effect_type == "mummy_hit_max_hp_reduce" and attacker.current_hp > 0:
+		if target.special_effect_type == Mechanics.MUMMY_HIT_MAX_HP_REDUCE and attacker.current_hp > 0:
 			var _mummy_blocked := _effects.debuff_blocked(attacker)
 			if _mummy_blocked != "":
 				log_lines.append("  → [Мумия] " + _mummy_blocked)
@@ -603,7 +603,7 @@ func _on_target_wounded(ctx: AbilityContext) -> void:
 					attacker.current_hp = attacker.max_hp
 				log_lines.append(Tr.f("  → [Мумия] %s: -5 макс. HP (итого %d) до конца боя.", [attacker.unit_name, attacker.max_hp]))
 		# ═══ Лавовый кабан: пассивка — при попадании атакующий получает урон (% от урона кабана) ═══
-		if target.special_effect_type == "lava_boar_thorns" and attacker.current_hp > 0:
+		if target.special_effect_type == Mechanics.LAVA_BOAR_THORNS and attacker.current_hp > 0:
 			var _th_pct = _passives.lava_boar_thorns_percent(target)
 			var _th_dmg := int(target.damage * _th_pct / 100.0)
 			if _th_dmg > 0:
@@ -624,7 +624,7 @@ func _on_target_low_hp(ctx: AbilityContext) -> void:
 	var target: Combatant = ctx.target
 	var log_lines: Array[String] = ctx.log_lines
 	# Матрос с бомбой: при HP <20% — толкает вперёд на 2 (однократно)
-	if target.special_effect_type == "sailor_bomber_low_hp" and target.current_hp > 0:
+	if target.special_effect_type == Mechanics.SAILOR_BOMBER_LOW_HP and target.current_hp > 0:
 		if float(target.current_hp) / float(target.max_hp) < 0.20:
 			var already_triggered := false
 			for eff in target.active_effects:
@@ -638,7 +638,7 @@ func _on_target_low_hp(ctx: AbilityContext) -> void:
 				log_lines.append(Tr.f("  → [Матрос с бомбой] %s: HP <20%%, толкается вперёд (линия %d → %d)!", [target.unit_name, old_pos_bomber + 1, target.position_index + 1]))
 
 	# ═══ Они: «Ярость Они» — при HP <50% активируется ярость (+5 инициативы, +15 урона) ═══
-	if target.special_effect_type == "oni_rage" and target.current_hp > 0:
+	if target.special_effect_type == Mechanics.ONI_RAGE and target.current_hp > 0:
 		if float(target.current_hp) / float(target.max_hp) < 0.50:
 			var _oni_rage_on := false
 			for _eff in target.active_effects:
@@ -673,7 +673,7 @@ func _log_hit_result(ctx: AbilityContext) -> void:
 			target.unit_name, ctx.final_damage, crit_text, armor_note, ctx.dmg_result.hp_before, target.current_hp
 		]))
 		# ═══ Сфинкс: «Загадка» — меченый атакующий, ранивший сфинкса ═══
-		if target.special_effect_type == "sphinx_debuff_immune":
+		if target.special_effect_type == Mechanics.SPHINX_DEBUFF_IMMUNE:
 			var _riddle_on_attacker := false
 			for _eff in attacker.active_effects:
 				if _eff.effect_id == "sphinx_riddle":
@@ -749,9 +749,9 @@ func _after_target_hit(ctx: AbilityContext) -> void:
 			attacker.modify_majesty(ability.majesty_gain)
 			log_lines.append(Tr.f("  → %s получает %d величия.", [attacker.unit_name, ability.majesty_gain]))
 			# Щупальце кракена: всё полученное величие получает и Кракен.
-			if attacker.special_effect_type == "kraken_tentacle":
+			if attacker.special_effect_type == Mechanics.KRAKEN_TENTACLE:
 				for _kr in _state.enemies_team:
-					if _kr != null and _kr.current_hp > 0 and _kr.special_effect_type == "kraken_stats_per_ally":
+					if _kr != null and _kr.current_hp > 0 and _kr.special_effect_type == Mechanics.KRAKEN_STATS_PER_ALLY:
 						_kr.modify_majesty(ability.majesty_gain)
 						log_lines.append(Tr.f("  → [Щупальце] %s тоже получает %d величия.", [_kr.unit_name, ability.majesty_gain]))
 						break
@@ -889,7 +889,7 @@ func _attacker_hit_reactions(ctx: AbilityContext) -> void:
 			log_lines.append(Tr.f("  → [Стая воронов] %s получает +15 точности за атаку меченой позиции (%d {ход|хода|ходов}).", [attacker.unit_name, _rva_duration]))
 		# Тролль: применил атаку, но не нанёс урона (промах/неуязвимость) — самооглушение на 1 ход
 		if ctx.final_damage <= 0 and attacker.current_hp > 0 \
-				and attacker.special_effect_type == "troll_self_stun_on_no_damage" and not attacker.is_stunned:
+				and attacker.special_effect_type == Mechanics.TROLL_SELF_STUN_ON_NO_DAMAGE and not attacker.is_stunned:
 			var _tss_duration = compute_effect_duration(attacker, attacker, 1, true)
 			if attacker.apply_stun(_tss_duration, &"passive.troll", "troll_self_stun"):
 				_passives.notify_stun_applied(attacker)
@@ -944,7 +944,7 @@ func _strike_back_reactions(ctx: AbilityContext) -> void:
 	var target: Combatant = ctx.target
 	var log_lines: Array[String] = ctx.log_lines
 	# ═══ Грифон: первый атакующий в раунде получает 100% урона (если удар не смертельный) ═══
-	if ctx.final_damage > 0 and target.special_effect_type == "griffin_first_strike" and not target.griffin_first_strike_used and target.current_hp > 0 and attacker.current_hp > 0:
+	if ctx.final_damage > 0 and target.special_effect_type == Mechanics.GRIFFIN_FIRST_STRIKE and not target.griffin_first_strike_used and target.current_hp > 0 and attacker.current_hp > 0:
 		target.griffin_first_strike_used = true
 		var _gs_dmg = target.damage
 		var _gs_hp_b = attacker.current_hp
@@ -961,7 +961,7 @@ func _strike_back_reactions(ctx: AbilityContext) -> void:
 				ctx.abort = true
 				return
 	# ═══ Птица: при смерти от атаки наносит 0,8 урона убийце ═══
-	if ctx.final_damage > 0 and target.current_hp <= 0 and target.special_effect_type == "bird_death_damage" and attacker.current_hp > 0:
+	if ctx.final_damage > 0 and target.current_hp <= 0 and target.special_effect_type == Mechanics.BIRD_DEATH_DAMAGE and attacker.current_hp > 0:
 		var _bd_dmg := int(target.damage * 0.8)
 		var _bd_hp_b = attacker.current_hp
 		attacker.take_damage(_bd_dmg)
@@ -984,12 +984,12 @@ func _attacker_on_hit_passives(ctx: AbilityContext) -> void:
 	var target: Combatant = ctx.target
 	var log_lines: Array[String] = ctx.log_lines
 	# Пассивка атакующего — Флибустьер: +10% удачи при крите
-	if ctx.is_crit and attacker.special_effect_type == "filibuster_crit_luck" and ctx.final_damage > 0:
+	if ctx.is_crit and attacker.special_effect_type == Mechanics.FILIBUSTER_CRIT_LUCK and ctx.final_damage > 0:
 		attacker.crit_modifier += 0.10
 		log_lines.append(Tr.f("  → [Флибустьер] %s: +10%% к удаче за крит (итого %d%%)", [attacker.unit_name, int(attacker.crit_chance * 100)]))
 
 	# Пассивка атакующего — Сусаноо: +5% удачи за каждое попадание
-	if attacker.special_effect_type == "susanoo_hit_crit" and ctx.final_damage > 0:
+	if attacker.special_effect_type == Mechanics.SUSANOO_HIT_CRIT and ctx.final_damage > 0:
 		attacker.crit_modifier += 0.05
 		log_lines.append(Tr.f("  → [Сусаноо] +5%% к удаче (итого: %d%%)", int(attacker.crit_chance * 100)))
 		# Тоцука-но цуруги: пассивка Сусаноо даёт ещё +2% удачи за стак
@@ -1058,7 +1058,7 @@ func _attacker_on_hit_passives(ctx: AbilityContext) -> void:
 				break
 
 	# Пассивка атакующего — Локи: крит = стан на цели (1 ход)
-	if ctx.is_crit and attacker.special_effect_type == "loki_crit_stun" and target.current_hp > 0:
+	if ctx.is_crit and attacker.special_effect_type == Mechanics.LOKI_CRIT_STUN and target.current_hp > 0:
 		if target.apply_stun(1):
 			_passives.notify_stun_applied(target)
 			log_lines.append(Tr.f("  → [Локи] %s оглушён критическим ударом!", target.unit_name))
@@ -1080,12 +1080,12 @@ func _crit_and_location_effects(ctx: AbilityContext) -> void:
 	if ctx.is_crit:
 		var _sr_team = _state.heroes_team if attacker.is_enemy else _state.enemies_team
 		for _sr_u in _sr_team:
-			if _sr_u != null and _sr_u.current_hp > 0 and _sr_u.special_effect_type == "saru_crit_evasion":
+			if _sr_u != null and _sr_u.current_hp > 0 and _sr_u.special_effect_type == Mechanics.SARU_CRIT_EVASION:
 				_sr_u.apply_stat_change("evasion", 7)
 				_sr_u.active_effects.append(BattleEffect.make("evasion", 7, 1, "saru_crit_ev", &"passive.saru"))
 				log_lines.append(Tr.f("  → [Сару] %s получает +7%% уклонения за крит (1 ход).", _sr_u.unit_name))
 	# Коатль: пассивка — при крите восстанавливает 5% HP
-	if ctx.is_crit and attacker.special_effect_type == "coatl_crit_heal":
+	if ctx.is_crit and attacker.special_effect_type == Mechanics.COATL_CRIT_HEAL:
 		var _ct_heal := int(attacker.max_hp * 0.05)
 		if _ct_heal > 0:
 			attacker.apply_stat_change("hp", _ct_heal)
@@ -1115,7 +1115,7 @@ func _crit_and_location_effects(ctx: AbilityContext) -> void:
 
 	# ═══ Локация: Облака — после попадания по врагу (не богу) ═══
 	if CombatManager.selected_location_id == Locations.CLOUDS and target.is_enemy and ctx.final_damage > 0 and target.current_hp > 0:
-		var _clouds_val = 20 if target.special_effect_type == "cupid_double_location" else 10
+		var _clouds_val = 20 if target.special_effect_type == Mechanics.CUPID_DOUBLE_LOCATION else 10
 		target.apply_stat_change("evasion", _clouds_val)
 		target.active_effects.append(BattleEffect.make("evasion", _clouds_val, 1, "clouds_evasion", &"location.clouds"))
 		log_lines.append(Tr.f("  → [Облака] %s получает +%d уклонения на 1 ход (складывается).", [target.unit_name, _clouds_val]))
@@ -1227,7 +1227,7 @@ func _place_ability_mark(ctx: AbilityContext) -> void:
 	var ability: AbilityResource = ctx.ability
 	var log_lines: Array[String] = ctx.log_lines
 	# ═══ Марка от ИИ (Пытка попугаем, Болотное царство и т.п.): разместить марку на позиции цели ═══
-	if ability.mark_type_int > 0 and ability.target_type == "Enemy" and defender:
+	if ability.mark_type_int > 0 and ability.target_type == TargetTypes.ENEMY and defender:
 		var mark = {
 			"caster": attacker,
 			"team": "enemy" if defender.is_enemy else "ally",
@@ -1252,7 +1252,7 @@ func _place_ability_mark(ctx: AbilityContext) -> void:
 			mark["triggered_units_this_round"].append(defender)
 	# Марки прочих типов цели (Position у ИИ, Ally, Self и др.):
 	# ставятся на позицию выбранной цели, на стороне этой цели.
-	elif ability.mark_type_int > 0 and ability.target_type != "Enemy" and defender:
+	elif ability.mark_type_int > 0 and ability.target_type != TargetTypes.ENEMY and defender:
 		var _pos_mark = {
 			"caster": attacker,
 			"team": "enemy" if defender.is_enemy else "ally",

@@ -287,7 +287,7 @@ func on_spell_clicked(spell_index: int):
 	# ═══ Замок — Рыцарь: все заклинания стоят +2 за каждого живого Рыцаря ═══
 	var _knight_extra := 0
 	for _ke in _state.enemies_team:
-		if _ke and _ke.current_hp > 0 and _ke.special_effect_type == "knight_spell_cost_increase":
+		if _ke and _ke.current_hp > 0 and _ke.special_effect_type == Mechanics.KNIGHT_SPELL_COST_INCREASE:
 			_knight_extra += 2
 			# Стойка «Сила превыше магии»: ещё +2 дополнительно
 			for _keff in _ke.active_effects:
@@ -301,15 +301,15 @@ func on_spell_clicked(spell_index: int):
 		return
 
 	# Self-заклинание применяется мгновенно
-	if spell.target_type == "Self":
+	if spell.target_type == TargetTypes.SELF:
 		apply_spell_to_target(_state.active_unit, spell)
 		deduct_spell(spell)
 		update_spell_ui()
 		return
 
 	# All_Enemies / All_Allies — применяем ко всем
-	if spell.target_type == "All_Enemies" or spell.target_type == "All_Allies":
-		var team = _state.enemies_team if spell.target_type == "All_Enemies" else _state.heroes_team
+	if spell.target_type == TargetTypes.ALL_ENEMIES or spell.target_type == TargetTypes.ALL_ALLIES:
+		var team = _state.enemies_team if spell.target_type == TargetTypes.ALL_ENEMIES else _state.heroes_team
 		for unit in team:
 			if unit and unit.current_hp > 0:
 				apply_spell_to_target(unit, spell)
@@ -327,7 +327,7 @@ func on_spell_clicked(spell_index: int):
 ## Применение эффектов заклинания к одной цели
 func apply_spell_to_target(target: Combatant, spell: SpellResource):
 	# ═══ Замок — Инквизитор: иммунитет к заклинаниям ═══
-	if target.special_effect_type == "inquisitor_spell_immune":
+	if target.special_effect_type == Mechanics.INQUISITOR_SPELL_IMMUNE:
 		_events.add_log(Tr.f("🛡️ %s: иммунитет к заклинаниям — «%s» рассеян!", [target.unit_name, spell.get_display_name()]))
 		return
 	var voodoo_effect_snapshot: Array = _passives.snapshot_active_effects()
@@ -386,7 +386,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 				_effects.check_pegasus_ally_buff(target)
 	
 	# Матрос: пассивка sailor_rum_heal — восстанавливает 10% HP при получении заклинания «Ром»
-	if GameIds.is_spell(spell, GameIds.RUM_SPELL) and target.special_effect_type == "sailor_rum_heal":
+	if GameIds.is_spell(spell, GameIds.RUM_SPELL) and target.special_effect_type == Mechanics.SAILOR_RUM_HEAL:
 		var heal_amount := int(target.max_hp * 0.10)
 		if heal_amount > 0:
 			var hp_before = target.current_hp
@@ -397,7 +397,7 @@ func apply_spell_to_target(target: Combatant, spell: SpellResource):
 	# Моргана: пассивка — при использовании заклинания на врага, наложить 10% периодического урона на 2 хода
 	if target.is_enemy:
 		for hero in _state.heroes_team:
-			if hero and hero.current_hp > 0 and hero.special_effect_type == "morgan_spell_periodic":
+			if hero and hero.current_hp > 0 and hero.special_effect_type == Mechanics.MORGAN_SPELL_PERIODIC:
 				# Жезл тьмы: удваивает урон от пассивки Морганы.
 				var _mp_pct = 0.20 if hero.has_item_effect("morgan_double_passive_dot") else 0.10
 				var mp_dmg := int(target.max_hp * _mp_pct)
@@ -456,7 +456,7 @@ func deduct_spell(spell: SpellResource):
 				_jm_hero.apply_stat_change("crit", cost)
 				_events.add_log(Tr.f("🎭 [Маска шута] %s: +%d%% удачи (потрачена фантазия).", [_jm_hero.unit_name, cost]))
 	# ═══ Замок — Волшебник: восстановление HP = потраченной фантазии ═══
-	if _state.active_unit and _state.active_unit.current_hp > 0 and _state.active_unit.special_effect_type == "wizard_fantasy_heal":
+	if _state.active_unit and _state.active_unit.current_hp > 0 and _state.active_unit.special_effect_type == Mechanics.WIZARD_FANTASY_HEAL:
 		var _wh_hp_b = _state.active_unit.current_hp
 		_state.active_unit.apply_stat_change("hp", cost)
 		_events.add_log(Tr.f("  → [Волшебник] %s восстанавливает %d HP за потраченную фантазию (%d → %d).", [_state.active_unit.unit_name, cost, _wh_hp_b, _state.active_unit.current_hp]))

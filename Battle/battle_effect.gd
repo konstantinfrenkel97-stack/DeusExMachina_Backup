@@ -146,7 +146,7 @@ func to_dict() -> Dictionary:
 	var d := {}
 	for key in _given:
 		d[key] = get(key)
-	if stat == "forget":
+	if stat == Stats.FORGET:
 		d["value"] = forget_levels
 	return d
 

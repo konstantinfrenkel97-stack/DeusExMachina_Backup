@@ -27,9 +27,9 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
-		if ab.target_type == "Ally" or ab.target_type == "All_Allies":
+		if ab.target_type == TargetTypes.ALLY or ab.target_type == TargetTypes.ALL_ALLIES:
 			for a in allies:
 				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
 					return AIDecision.new(ab, a)

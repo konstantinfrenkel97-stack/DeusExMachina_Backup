@@ -294,7 +294,7 @@ func _apply_modifier_list(mods: Array[UnitModifier], team: Array[Combatant]) -> 
 					_apply_mission_buff(b, unit)
 			if bool(m.disable_passive):
 				unit.special_effect_type = ""
-			if bool(m.bless_early_transform) and unit.special_effect_type == "novice_transformation":
+			if bool(m.bless_early_transform) and unit.special_effect_type == Mechanics.NOVICE_TRANSFORMATION:
 				unit.special_effect_type = "novice_transformation_blessed"
 				_events.add_log(Tr.f("✨ [Благословение] %s получает благословение от своего кумира.", unit.unit_name))
 
@@ -397,7 +397,7 @@ func spawn_teams_from_resources():
 
 func _trigger_battle_start_passives():
 	for hero in _state.heroes_team:
-		if hero and hero.special_effect_type == "osiris_majesty_aura":
+		if hero and hero.special_effect_type == Mechanics.OSIRIS_MAJESTY_AURA:
 			# Золотой саркофаг: удваивает величие от пассивки Осириса (15 → 30).
 			var _osiris_aura_val = 30 if hero.has_item_effect("osiris_sarcophagus_double_aura") else 15
 			_events.add_log(Tr.f("✨ [Осирис] Все союзники получают %d величия.", _osiris_aura_val))
@@ -407,7 +407,7 @@ func _trigger_battle_start_passives():
 	
 	# Капитан: все другие союзники получают +2 инициативы
 	for unit in _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "captain_ally_initiative":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.CAPTAIN_ALLY_INITIATIVE:
 			for ally in _state.enemies_team:
 				if ally and ally.current_hp > 0 and ally != unit:
 					ally.initiative += 2

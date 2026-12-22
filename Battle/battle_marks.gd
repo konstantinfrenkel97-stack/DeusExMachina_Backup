@@ -245,7 +245,7 @@ func _mark_copy_location_effect(_mark: Dictionary, target: Combatant, caster: Co
 	if CombatManager.selected_location_id == Locations.SWAMP:
 		var _bt_ut_count := 0
 		for _bt_u in (_state.enemies_team if not target.is_enemy else _state.heroes_team):
-			if _bt_u and _bt_u.current_hp > 0 and _bt_u.special_effect_type == "utoplennitsa_location_amplify":
+			if _bt_u and _bt_u.current_hp > 0 and _bt_u.special_effect_type == Mechanics.UTOPLENNITSA_LOCATION_AMPLIFY:
 				_bt_ut_count += 1
 		var _bt_mult = 1.0 + 0.05 * _bt_ut_count
 		var _bt_armor := int(round(5 * _bt_mult))

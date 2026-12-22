@@ -74,9 +74,9 @@ static func _random_decision(monster: Combatant, heroes: Array, allies: Array, c
 			if best_ally != null:
 				return AIDecision.new(confession_ab, best_ally)
 			continue
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
-		if ab.target_type == "Ally":
+		if ab.target_type == TargetTypes.ALLY:
 			for a in allies:
 				if a and a.current_hp > 0 and a != monster and Combatant.can_be_targeted_at(a, ab):
 					return AIDecision.new(ab, a)

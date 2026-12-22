@@ -48,7 +48,7 @@ static func calculate_ability_damage(attacker: Combatant, target: Combatant, abi
 	# Зевс vs большой юнит: предпочитает заднюю позицию (больше урон),
 	# если способность может целить в position_index + 1.
 	var target_pos_for_modifier := target.position_index
-	if target.is_large and attacker.special_effect_type == "zeus_position_bonus":
+	if target.is_large and attacker.special_effect_type == Mechanics.ZEUS_POSITION_BONUS:
 		var back_pos := target.position_index + 1
 		if ability.targetable_positions.size() > back_pos and ability.targetable_positions[back_pos]:
 			target_pos_for_modifier = back_pos
@@ -56,9 +56,9 @@ static func calculate_ability_damage(attacker: Combatant, target: Combatant, abi
 	var total_damage := int(base_dmg * position_bonus)
 
 	# Нанауэ: +50% урона по целям с периодическим уроном (пассивка «жажда крови»)
-	if attacker.special_effect_type == "nanau_bloodlust":
+	if attacker.special_effect_type == Mechanics.NANAU_BLOODLUST:
 		for e in target.active_effects:
-			if e.stat == "periodic_damage":
+			if e.stat == Stats.PERIODIC_DAMAGE:
 				total_damage = int(total_damage * 1.5)
 				break
 
@@ -80,7 +80,7 @@ static func calculate_ability_damage(attacker: Combatant, target: Combatant, abi
 	var final_damage := raw_damage
 	if ability.damage_type == "Physical" and not CombatManager.is_armor_ignored() and not _crit_ignores_armor:
 		var _eff_armor := target.armor
-		if attacker.special_effect_type == "giant_armor_pierce":
+		if attacker.special_effect_type == Mechanics.GIANT_ARMOR_PIERCE:
 			_eff_armor = int(target.armor * 0.5)
 		final_damage = apply_armor(raw_damage, _eff_armor)
 
@@ -104,16 +104,16 @@ static func calculate_ability_damage(attacker: Combatant, target: Combatant, abi
 static func preview_ability_damage(attacker: Combatant, target: Combatant, ability: AbilityResource) -> int:
 	var base_dmg := attacker.damage * ability.damage_modifier
 	var target_pos_for_modifier := target.position_index
-	if target.is_large and attacker.special_effect_type == "zeus_position_bonus":
+	if target.is_large and attacker.special_effect_type == Mechanics.ZEUS_POSITION_BONUS:
 		var back_pos := target.position_index + 1
 		if ability.targetable_positions.size() > back_pos and ability.targetable_positions[back_pos]:
 			target_pos_for_modifier = back_pos
 	var position_bonus := attacker.get_damage_modifier(target_pos_for_modifier)
 	var total_damage := int(base_dmg * position_bonus)
 
-	if attacker.special_effect_type == "nanau_bloodlust":
+	if attacker.special_effect_type == Mechanics.NANAU_BLOODLUST:
 		for e in target.active_effects:
-			if e.stat == "periodic_damage":
+			if e.stat == Stats.PERIODIC_DAMAGE:
 				total_damage = int(total_damage * 1.5)
 				break
 
@@ -132,7 +132,7 @@ static func preview_ability_damage(attacker: Combatant, target: Combatant, abili
 	var final_damage := raw_damage
 	if ability.damage_type == "Physical" and not CombatManager.is_armor_ignored() and not _crit_ignores_armor:
 		var _eff_armor := target.armor
-		if attacker.special_effect_type == "giant_armor_pierce":
+		if attacker.special_effect_type == Mechanics.GIANT_ARMOR_PIERCE:
 			_eff_armor = int(target.armor * 0.5)
 		final_damage = apply_armor(raw_damage, _eff_armor)
 
@@ -185,7 +185,7 @@ static func calculate_forced_hit_damage(attacker: Combatant, target: Combatant, 
 	var final_damage := raw_damage
 	if ability.damage_type == "Physical" and not CombatManager.is_armor_ignored():
 		var _eff_armor := target.armor
-		if attacker.special_effect_type == "giant_armor_pierce":
+		if attacker.special_effect_type == Mechanics.GIANT_ARMOR_PIERCE:
 			_eff_armor = int(target.armor * 0.5)
 		final_damage = apply_armor(raw_damage, _eff_armor)
 

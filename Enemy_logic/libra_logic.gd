@@ -42,7 +42,7 @@ static func _random_usable(monster: Combatant, heroes: Array) -> AIDecision:
 	if usable.is_empty():
 		return AIDecision.none()
 	var ability: AbilityResource = usable.pick_random()
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		return AIDecision.new(ability, monster)
 	var t = first_valid_hero(heroes, ability)
 	if t:

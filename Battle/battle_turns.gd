@@ -104,7 +104,7 @@ func start_new_round():
 func _round_start_unit_passives() -> void:
 	# ═══ Туннели — Шаман: +20 брони, если не перемещался в прошлом раунде ═══
 	for unit in _state.heroes_team + _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "shaman_no_move_armor":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.SHAMAN_NO_MOVE_ARMOR:
 			if _state.current_round > 0 and not unit.moved_this_round:
 				unit.apply_stat_change("armor", 20)
 				unit.active_effects.append(BattleEffect.make("armor", 20, 1, "shaman_no_move_armor", &"passive.stone_giant_shaman"))
@@ -112,17 +112,17 @@ func _round_start_unit_passives() -> void:
 	
 	# ═══ Звёзды — Водолей: если не перемещался в прошлом раунде — +15 урона (навсегда) ═══
 	for unit_aq in _state.heroes_team + _state.enemies_team:
-		if unit_aq and unit_aq.current_hp > 0 and unit_aq.special_effect_type == "aquarius_no_move_attack":
+		if unit_aq and unit_aq.current_hp > 0 and unit_aq.special_effect_type == Mechanics.AQUARIUS_NO_MOVE_ATTACK:
 			if _state.current_round > 0 and not unit_aq.moved_this_round:
 				_effects.apply_buff_to_unit(unit_aq, "damage", 15, -1, "aquarius_no_move_attack", &"passive.aquarius")
 				_events.add_log(Tr.f("💧 [Водолей] %s: +15 урона за отсутствие перемещений (навсегда).", unit_aq.unit_name))
 
 	# ═══ Сад — Альрауне: каждый ход восстанавливает 30% здоровья; периодический урон отключает пассивку ═══
 	for unit_ar in _state.heroes_team + _state.enemies_team:
-		if unit_ar and unit_ar.current_hp > 0 and unit_ar.special_effect_type == "alraune_regen":
+		if unit_ar and unit_ar.current_hp > 0 and unit_ar.special_effect_type == Mechanics.ALRAUNE_REGEN:
 			var _ar_poisoned := false
 			for _ar_e in unit_ar.active_effects:
-				if _ar_e.stat == "periodic_damage":
+				if _ar_e.stat == Stats.PERIODIC_DAMAGE:
 					_ar_poisoned = true
 					break
 			if _ar_poisoned:
@@ -135,7 +135,7 @@ func _round_start_unit_passives() -> void:
 
 	# ═══ Сад — Друид: в начале раунда все союзники восстанавливают 5% здоровья ═══
 	for unit_dr in _state.heroes_team + _state.enemies_team:
-		if unit_dr and unit_dr.current_hp > 0 and unit_dr.special_effect_type == "druid_regen_aura":
+		if unit_dr and unit_dr.current_hp > 0 and unit_dr.special_effect_type == Mechanics.DRUID_REGEN_AURA:
 			var _dr_team = _state.enemies_team if unit_dr.is_enemy else _state.heroes_team
 			for _dr_ally in _dr_team:
 				if _dr_ally and _dr_ally.current_hp > 0:
@@ -244,14 +244,14 @@ func _round_start_luck_and_auras() -> void:
 	# Шива: в начале раунда базовая удача принимает случайное значение от 0 до 30%
 	# (Дамару поднимает верхнюю границу до 50%)
 	for unit in _state.heroes_team + _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "shiva_random_luck":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.SHIVA_RANDOM_LUCK:
 			var _shiva_cap = 0.50 if unit.has_item_effect("shiva_damaru_luck_cap_50") else 0.30
 			unit.base_crit_chance = randf() * _shiva_cap
 			_events.add_log(Tr.f("🎲 [Шива] %s: удача установлена на %d%%", [unit.unit_name, int(unit.base_crit_chance * 100)]))
 	
 	# ═══ АД — Страдающая душа: на позиции 1 получает +4 инициативы и +20 уклонения ═══
 	for unit in _state.heroes_team + _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "soul_position_buff":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.SOUL_POSITION_BUFF:
 			if unit.position_index == 0:
 				unit.apply_stat_change("initiative", 4)
 				unit.apply_stat_change("evasion", 20)
@@ -261,7 +261,7 @@ func _round_start_luck_and_auras() -> void:
 	
 	# ═══ ДЖУНГЛИ — Ракшас: пока жив, все противники теряют 10 удачи (aura) ═══
 	for unit in _state.heroes_team + _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "rakshasa_crit_aura":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.RAKSHASA_CRIT_AURA:
 			var _ra_foes = _state.heroes_team if unit.is_enemy else _state.enemies_team
 			for _ra_f in _ra_foes:
 				if _ra_f != null and _ra_f.current_hp > 0:
@@ -281,7 +281,7 @@ func _round_start_luck_and_auras() -> void:
 
 	# ═══ Замок — Мистический шут: +1% удачи за каждую недостающую единицу фантазии ═══
 	for unit in _state.heroes_team + _state.enemies_team:
-		if unit and unit.current_hp > 0 and unit.special_effect_type == "jester_fantasy_luck":
+		if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.JESTER_FANTASY_LUCK:
 			# Удалить старый бонус удачи
 			for _ji in range(unit.active_effects.size() - 1, -1, -1):
 				if unit.active_effects[_ji].effect_id == "jester_fantasy_luck":
@@ -465,7 +465,7 @@ func _trigger_jaw_mark() -> void:
 ## Начало хода: лечение Посейдона за баффы, потеря HP от Пера феникса.
 func _turn_start_unit_effects() -> void:
 	# === Посейдон: лечение за каждый уникальный бафф в начале хода ===
-	if _state.active_unit.special_effect_type == "poseidon_buff_heal":
+	if _state.active_unit.special_effect_type == Mechanics.POSEIDON_BUFF_HEAL:
 		_passives.trigger_poseidon_heal(_state.active_unit)
 
 	# ═══ Перо феникса: -5% максимального здоровья в начале хода носителя ═══
@@ -810,7 +810,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		unit.active_effects.append(BattleEffect.make(_pt_stat, 7, 1, "poseidon_trident_buff", &"item.poseidon_trident"))
 		_events.add_log(Tr.f("🔱 [Трезубец Посейдона] %s получает +7 к «%s» на 1 ход.", [unit.unit_name, _pt_stat]))
 	# ═══ Туннели — Голем: в конце хода +5 урона, +3 брони (навсегда) ═══
-	if unit.current_hp > 0 and unit.special_effect_type == "golem_end_turn_growth":
+	if unit.current_hp > 0 and unit.special_effect_type == Mechanics.GOLEM_END_TURN_GROWTH:
 		var _g_mult = 2 if unit.mech.golem_double_passive else 1
 		unit.apply_stat_change("damage", 5 * _g_mult)
 		unit.apply_stat_change("armor", 3 * _g_mult)
@@ -820,7 +820,7 @@ func finish_unit_turn(unit: Combatant, after_action: bool = false):
 		else:
 			_events.add_log(Tr.f("🪨 [Рост] %s: +5 урона, +3 брони (навсегда).", unit.unit_name))
 	# Дану: в конце своего хода получает +урон на 1 ход = половина всего HP, восстановленного кому-либо за её ход
-	if unit.current_hp > 0 and unit.special_effect_type == "duna_heal_damage" and _state.duna_turn_heal > 0:
+	if unit.current_hp > 0 and unit.special_effect_type == Mechanics.DUNA_HEAL_DAMAGE and _state.duna_turn_heal > 0:
 		var _dh_buff := int(_state.duna_turn_heal / 2)
 		if _dh_buff > 0:
 			var _dh_duration = _abilities.compute_effect_duration(unit, unit, 3, false)

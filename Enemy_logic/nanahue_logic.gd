@@ -21,6 +21,6 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 
 static func _has_periodic(unit: Combatant) -> bool:
 	for e in unit.active_effects:
-		if e.stat == "periodic_damage":
+		if e.stat == Stats.PERIODIC_DAMAGE:
 			return true
 	return false

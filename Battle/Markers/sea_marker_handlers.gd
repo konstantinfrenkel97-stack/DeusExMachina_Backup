@@ -66,7 +66,7 @@ func _nanau_consume(ctx: AbilityContext) -> void:
 	var _had_dot := false
 	var _ci := 0
 	while _ci < ctx.target.active_effects.size():
-		if ctx.target.active_effects[_ci].stat == "periodic_damage":
+		if ctx.target.active_effects[_ci].stat == Stats.PERIODIC_DAMAGE:
 			ctx.target.active_effects.remove_at(_ci)
 			_had_dot = true
 		else:
@@ -143,7 +143,7 @@ func _triton_cavalry(ctx: AbilityContext) -> void:
 
 # Кракен: «Облако чернил» — без живых щупалец дополнительно +30 величия.
 func _kraken_ink_cloud(ctx: AbilityContext) -> void:
-	if not (not ctx._kraken_ink_bonus_given and ctx.attacker.special_effect_type == "kraken_stats_per_ally" and ctx.attacker.current_hp > 0 and _passives.living_tentacles(ctx.attacker).is_empty()):
+	if not (not ctx._kraken_ink_bonus_given and ctx.attacker.special_effect_type == Mechanics.KRAKEN_STATS_PER_ALLY and ctx.attacker.current_hp > 0 and _passives.living_tentacles(ctx.attacker).is_empty()):
 		return
 	ctx._kraken_ink_bonus_given = true
 	ctx.attacker.modify_majesty(30)
@@ -206,7 +206,7 @@ func _dmg_kappa_spear_strike(ctx: AbilityContext) -> void:
 		return
 	var triggered_dot: int = 0
 	for kappa_eff in ctx.target.active_effects:
-		if kappa_eff.stat == "periodic_damage":
+		if kappa_eff.stat == Stats.PERIODIC_DAMAGE:
 			triggered_dot += int(kappa_eff.value)
 	if triggered_dot > 0:
 		var kappa_hp_before: int = ctx.target.current_hp

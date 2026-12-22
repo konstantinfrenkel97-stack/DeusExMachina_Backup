@@ -108,7 +108,7 @@ func _tormentor_symphony(ctx: AbilityContext) -> void:
 		if _sym_f == null or _sym_f.current_hp <= 0:
 			continue
 		for _sym_e in _sym_f.active_effects:
-			if _sym_e.stat == "periodic_damage" or _sym_e.value < 0:
+			if _sym_e.stat == Stats.PERIODIC_DAMAGE or _sym_e.value < 0:
 				_sym_debuffs += 1
 	var _sym_team = _state.enemies_team if ctx.attacker.is_enemy else _state.heroes_team
 	for _sym_ally in _sym_team:

@@ -19,7 +19,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		if h == null or h.current_hp <= 0:
 			continue
 		for eff in h.active_effects:
-			if eff.stat == "provocation_mark":
+			if eff.stat == Stats.PROVOCATION_MARK:
 				has_prov = true
 				break
 		if has_prov:

@@ -12,7 +12,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 
 	var ability: AbilityResource = usable.pick_random()
 
-	if ability.target_type == "Self" or ability.target_type == "All_Allies":
+	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.ALL_ALLIES:
 		return AIDecision.new(ability, monster)
 
 	var target = first_valid_hero(heroes, ability)

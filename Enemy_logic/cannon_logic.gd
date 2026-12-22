@@ -41,7 +41,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	var usable = _get_usable_abilities(monster)
 	if not usable.is_empty():
 		var ab = usable[0]
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		var t = _get_target_for_ability(monster, heroes, ab)
 		if t:

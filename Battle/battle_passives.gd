@@ -58,13 +58,13 @@ func apply_kappa_auras():
 			if unit == null or unit.current_hp <= 0:
 				continue
 			match unit.special_effect_type:
-				"kappa_warrior":
+				Mechanics.KAPPA_WARRIOR:
 					var behind = _state.get_unit_at_position(team, unit.position_index + 1)
 					if behind:
 						var aura_val := 10
 						behind.apply_stat_change("armor", aura_val)
 						behind.active_effects.append(BattleEffect.make("armor", aura_val, -1, "kappa_warrior_aura"))
-				"kappa_shaman":
+				Mechanics.KAPPA_SHAMAN:
 					var front = _state.get_unit_at_position(team, unit.position_index - 1)
 					if front:
 						front.apply_stat_change("armor", 10)
@@ -90,7 +90,7 @@ func apply_siren_evasion_auras():
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
-			if unit.special_effect_type == "siren_ally_evasion":
+			if unit.special_effect_type == Mechanics.SIREN_ALLY_EVASION:
 				# Считаем количество живых союзников (включая саму Сирену)
 				var alive_count := 0
 				for ally in team:
@@ -120,7 +120,7 @@ func apply_mentor_accuracy_auras():
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
-			if unit.special_effect_type == "mentor_accuracy_aura":
+			if unit.special_effect_type == Mechanics.MENTOR_ACCURACY_AURA:
 				for ally in team:
 					if ally and ally.current_hp > 0:
 						ally.apply_stat_change("accuracy", 15)
@@ -232,7 +232,7 @@ func apply_oboroten_round3_power():
 		for unit in team:
 			if unit == null or unit.current_hp <= 0:
 				continue
-			if unit.special_effect_type != "oboroten_round3_power":
+			if unit.special_effect_type != Mechanics.OBOROTEN_ROUND3_POWER:
 				continue
 			var _already := false
 			for e in unit.active_effects:
@@ -398,7 +398,7 @@ func remove_indigo_trail_buffs(unit: Combatant, log_lines: Array):
 		if src == &"indigo.take_trail":
 			var stat = eff.stat
 			var val = eff.value
-			if stat != "" and val != 0:
+			if stat != Stats.NONE and val != 0:
 				unit.apply_stat_change(stat, -val)
 			unit.active_effects.remove_at(i)
 			removed_count += 1
@@ -737,7 +737,7 @@ func should_trigger_thor_hammer_of_lightning(attacker: Combatant, ability: Abili
 		return false
 	if ability.ability_marker == "thor_hammer_of_lightning":
 		return false
-	return ability.target_type == "Enemy" or ability.target_type == "All_Enemies"
+	return ability.target_type == TargetTypes.ENEMY or ability.target_type == TargetTypes.ALL_ENEMIES
 
 func trigger_thor_hammer_of_lightning(attacker: Combatant, log_lines: Array[String]) -> void:
 	var enemy_team: Array = _state.enemies_team if not attacker.is_enemy else _state.heroes_team
@@ -832,14 +832,14 @@ func refresh_team_auras() -> void:
 
 func _orochi_alive_on_field() -> bool:
 	for e in _state.enemies_team:
-		if e != null and e.current_hp > 0 and e.special_effect_type == "orochi_shared_shields":
+		if e != null and e.current_hp > 0 and e.special_effect_type == Mechanics.OROCHI_SHARED_SHIELDS:
 			return true
 	return false
 
 ## В начале боя, если у врагов есть Орочи, пул щитов смерти = 8 (это и максимум).
 func init_orochi_pool() -> void:
 	for e in _state.enemies_team:
-		if e != null and e.special_effect_type == "orochi_shared_shields":
+		if e != null and e.special_effect_type == Mechanics.OROCHI_SHARED_SHIELDS:
 			set_orochi_shields(BattleScene.OROCHI_MAX_SHIELDS)
 			return
 
@@ -847,7 +847,7 @@ func set_orochi_shields(value: int) -> void:
 	_state.orochi_death_shields = clampi(value, 0, BattleScene.OROCHI_MAX_SHIELDS)
 	var seen: Dictionary = {}
 	for e in _state.enemies_team:
-		if e == null or seen.has(e) or e.special_effect_type != "orochi_shared_shields":
+		if e == null or seen.has(e) or e.special_effect_type != Mechanics.OROCHI_SHARED_SHIELDS:
 			continue
 		seen[e] = true
 		e.mech.orochi_shields = _state.orochi_death_shields
@@ -859,7 +859,7 @@ func set_orochi_shields(value: int) -> void:
 func try_shared_death_shield(unit: Combatant) -> bool:
 	if unit == null or not unit.is_enemy or _state.orochi_death_shields <= 0:
 		return false
-	if unit.special_effect_type != "orochi_shared_shields" and not _orochi_alive_on_field():
+	if unit.special_effect_type != Mechanics.OROCHI_SHARED_SHIELDS and not _orochi_alive_on_field():
 		return false
 	set_orochi_shields(_state.orochi_death_shields - 1)
 	unit.current_hp = unit.max_hp
@@ -873,7 +873,7 @@ func try_shared_death_shield(unit: Combatant) -> bool:
 func _sync_kraken_passive() -> void:
 	var seen: Dictionary = {}
 	for unit in _state.enemies_team + _state.heroes_team:
-		if unit == null or seen.has(unit) or unit.special_effect_type != "kraken_stats_per_ally":
+		if unit == null or seen.has(unit) or unit.special_effect_type != Mechanics.KRAKEN_STATS_PER_ALLY:
 			continue
 		seen[unit] = true
 		var team: Array = _state.enemies_team if unit.is_enemy else _state.heroes_team
@@ -902,7 +902,7 @@ func living_tentacles(of_unit: Combatant) -> Array:
 	var team: Array = _state.enemies_team if of_unit.is_enemy else _state.heroes_team
 	var out: Array = []
 	for u in team:
-		if u != null and u.current_hp > 0 and u.special_effect_type == "kraken_tentacle" and not out.has(u):
+		if u != null and u.current_hp > 0 and u.special_effect_type == Mechanics.KRAKEN_TENTACLE and not out.has(u):
 			out.append(u)
 	return out
 
@@ -932,7 +932,7 @@ func trigger_poseidon_heal(unit: Combatant):
 func notify_stun_applied(stunned_unit: Combatant):
 	for team in [_state.heroes_team, _state.enemies_team]:
 		for unit in team:
-			if unit and unit.current_hp > 0 and unit.special_effect_type == "medusa_stun_heal":
+			if unit and unit.current_hp > 0 and unit.special_effect_type == Mechanics.MEDUSA_STUN_HEAL:
 				var heal_amount := int(unit.max_hp * 0.15)
 				if heal_amount > 0:
 					var hp_before = unit.current_hp
@@ -971,12 +971,12 @@ func _is_voodoo_debuff(effect_data: BattleEffect) -> bool:
 	if value < 0.0:
 		return true
 	return stat in [
-		"periodic_damage",
-		"stun",
-		"rooted",
-		"riddle_mark",
-		"provocation_mark",
-		"thorn_bush_mark",
+		Stats.PERIODIC_DAMAGE,
+		Stats.STUN,
+		Stats.ROOTED,
+		Stats.RIDDLE_MARK,
+		Stats.PROVOCATION_MARK,
+		Stats.THORN_BUSH_MARK,
 	]
 
 func _effect_existed_before(effect_data: BattleEffect, previous_effects: Array) -> bool:
@@ -1016,9 +1016,9 @@ func propagate_new_voodoo_debuffs(snapshot: Array, log_arr: Array) -> void:
 
 			var stat: String = str(copied_effect.stat)
 			var value: int = int(copied_effect.value)
-			if value < 0 and stat in ["damage", "damage_percent", "armor", "accuracy", "evasion", "initiative", "crit", "max_hp"]:
+			if value < 0 and stat in [Stats.DAMAGE, Stats.DAMAGE_PERCENT, Stats.ARMOR, Stats.ACCURACY, Stats.EVASION, Stats.INITIATIVE, Stats.CRIT, Stats.MAX_HP]:
 				linked.apply_stat_change(stat, value)
-			elif stat == "stun":
+			elif stat == Stats.STUN:
 				linked.is_stunned = true
 				linked.check_stance_interruption("stun")
 				linked.on_stun_applied()

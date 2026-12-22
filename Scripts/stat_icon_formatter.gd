@@ -132,8 +132,8 @@ static func position_dots(flags: Array, on_token: String, mirrored: bool) -> Str
 ## Для заголовка карточки и верха подсказки — не занимает места под описание.
 static func ability_position_row(ability: AbilityResource, user_is_enemy: bool) -> String:
 	var row := position_dots(ability.usable_from_positions, "{pos_from}", not user_is_enemy)
-	if ability.target_type != "Self" and ability.targetable_positions.has(true):
-		var targets_own_side: bool = ability.target_type == "Ally" or ability.target_type == "All_Allies"
+	if ability.target_type != TargetTypes.SELF and ability.targetable_positions.has(true):
+		var targets_own_side: bool = ability.target_type == TargetTypes.ALLY or ability.target_type == TargetTypes.ALL_ALLIES
 		var target_is_hero_side: bool = targets_own_side != user_is_enemy
 		row += "   →   " + position_dots(ability.targetable_positions, "{pos_target}", target_is_hero_side)
 	return row

@@ -17,7 +17,7 @@ static func _has_ally_accuracy_debuff(allies: Array) -> bool:
 		for eff in ally.active_effects:
 			var stat = eff.stat
 			var val = eff.value
-			if stat == "accuracy" and val < 0:
+			if stat == Stats.ACCURACY and val < 0:
 				return true
 	return false
 
@@ -49,7 +49,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	var usable = usable_abilities_except(monster, [DRUNK_SHOT_ID, MOTIVATION_ID])
 	if not usable.is_empty():
 		for ab in usable:
-			if ab.target_type == "Self" or ab.target_type == "All_Allies":
+			if ab.target_type == TargetTypes.SELF or ab.target_type == TargetTypes.ALL_ALLIES:
 				return AIDecision.new(ab, monster)
 			var t = random_target(heroes, ab)
 			if t:
@@ -58,7 +58,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	# 4. Резерв
 	var all_usable = usable_abilities(monster)
 	for ab in all_usable:
-		if ab.target_type == "Self" or ab.target_type == "All_Allies":
+		if ab.target_type == TargetTypes.SELF or ab.target_type == TargetTypes.ALL_ALLIES:
 			return AIDecision.new(ab, monster)
 		var t = random_target(heroes, ab)
 		if t:

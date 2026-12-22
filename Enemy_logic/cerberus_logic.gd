@@ -42,7 +42,7 @@ static func _decision_for(monster: Combatant, heroes: Array, ability: AbilityRes
 		return AIDecision.none()
 	if not monster.can_use_ability_from_position(ability):
 		return AIDecision.none()
-	if ability.target_type == "Self" or ability.target_type == "All_Enemies":
+	if ability.target_type == TargetTypes.SELF or ability.target_type == TargetTypes.ALL_ENEMIES:
 		return AIDecision.new(ability, monster)
 	for h in heroes:
 		if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ability):

@@ -108,6 +108,6 @@ static func _has_gaze_debuff(unit: Combatant) -> bool:
 	for effect in unit.active_effects:
 		if effect.effect_id == GAZE_TARGET_EFFECT:
 			return true
-		if effect.stat == "accuracy" and effect.value < 0:
+		if effect.stat == Stats.ACCURACY and effect.value < 0:
 			return true
 	return false

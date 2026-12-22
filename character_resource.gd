@@ -91,7 +91,7 @@ var unit_name: String:
 @export var special_effect_type: String = ""
 
 # Озвученные фразы (см. VoiceLineResource) для срабатывания "щита смерти" этого бога
-# (special_effect_type == "koschei_life_charges"/"immortal_death_shield" и т.п.) — не
+# (special_effect_type == Mechanics.KOSCHEI_LIFE_CHARGES/"immortal_death_shield" и т.п.) — не
 # привязаны к конкретной способности, поэтому живут на самом персонаже. В отличие от
 # AbilityResource.voice_lines (30% шанс при применении способности), звучат со 100%
 # шансом при самом срабатывании щита — см. battle_scene.gd::_use_ability.

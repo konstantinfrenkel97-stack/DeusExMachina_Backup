@@ -115,14 +115,14 @@ static func _clean_effect_stat(effect: String, kind: String) -> String:
 
 static func _effect_stat_name(stat: String) -> String:
 	match stat:
-		"damage", "attack": return Tr.t("атаке")
-		"armor": return Tr.t("броне")
-		"accuracy": return Tr.t("точности")
-		"evasion": return Tr.t("уклонению")
-		"initiative": return Tr.t("инициативе")
-		"crit", "crit_chance", "luck": return Tr.t("удаче")
-		"health", "hp", "max_hp": return Tr.t("здоровью")
-		"glory": return Tr.t("величию")
+		Stats.DAMAGE, Stats.ATTACK: return Tr.t("атаке")
+		Stats.ARMOR: return Tr.t("броне")
+		Stats.ACCURACY: return Tr.t("точности")
+		Stats.EVASION: return Tr.t("уклонению")
+		Stats.INITIATIVE: return Tr.t("инициативе")
+		Stats.CRIT, Stats.CRIT_CHANCE, Stats.LUCK: return Tr.t("удаче")
+		Stats.HEALTH, Stats.HP, Stats.MAX_HP: return Tr.t("здоровью")
+		Stats.GLORY: return Tr.t("величию")
 		_: return stat
 
 
@@ -295,7 +295,7 @@ static func describe_active_effect(effect_id: String, stat: String, value: int) 
 				return Tr.t("Бонус к случайной характеристике.")
 			if key.contains("voodoo") or key.contains("curse"):
 				return Tr.t("Проклятие: накладывает отрицательный эффект, заданный этой способностью.")
-			if stat == "trigger_marker":
+			if stat == Stats.TRIGGER_MARKER:
 				return Tr.t("Уникальная метка способности.")
 			return ""
 static func get_ability_marker_description(marker: String) -> String:

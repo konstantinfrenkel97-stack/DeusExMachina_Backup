@@ -36,13 +36,13 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		ability = horn if horn else usable.pick_random()
 	else:
 		ability = grace if grace else usable.pick_random()
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		return AIDecision.new(ability, monster)
 	var target = first_valid_hero(heroes, ability)
 	if target:
 		return AIDecision.new(ability, target)
 	# fallback
 	var fb = usable.pick_random()
-	if fb.target_type == "Self":
+	if fb.target_type == TargetTypes.SELF:
 		return AIDecision.new(fb, monster)
 	return AIDecision.none()

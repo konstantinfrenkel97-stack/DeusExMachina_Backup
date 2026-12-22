@@ -35,7 +35,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):

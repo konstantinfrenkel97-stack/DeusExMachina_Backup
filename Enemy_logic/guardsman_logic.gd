@@ -40,7 +40,7 @@ static func _random_decision_prefer_killers(monster: Combatant, heroes: Array, e
 		return AIDecision.none()
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		# Сначала пытаемся атаковать убийцу союзников
 		for h in heroes:

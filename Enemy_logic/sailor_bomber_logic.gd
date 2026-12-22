@@ -24,10 +24,10 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	
 	var ability: AbilityResource = usable[randi() % usable.size()]
 	
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		return AIDecision.new(ability, monster)
 	
-	if ability.target_type == "All_Enemies":
+	if ability.target_type == TargetTypes.ALL_ENEMIES:
 		var any_alive = first_alive(heroes)
 		if any_alive:
 			return AIDecision.new(ability, any_alive)

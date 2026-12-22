@@ -59,7 +59,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 	# Выбираем атакующий навык (Ни шагу есть_DAMAGE, либо другой не-self)
 	var attack_abilities: Array = []
 	for ab in usable:
-		if ab.target_type == "Enemy":
+		if ab.target_type == TargetTypes.ENEMY:
 			attack_abilities.append(ab)
 	if attack_abilities.is_empty():
 		attack_abilities = usable.duplicate()

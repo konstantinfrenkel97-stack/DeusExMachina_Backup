@@ -40,7 +40,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 			usable.append(ab)
 	usable.shuffle()
 	for ab in usable:
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
 		for h in heroes:
 			if h and h.current_hp > 0 and Combatant.can_be_targeted_at(h, ab):
@@ -91,4 +91,4 @@ static func _find_buff_ally(allies: Array, monster: Combatant, ab: AbilityResour
 
 
 static func _is_novice(unit: Combatant) -> bool:
-	return unit.special_effect_type == "novice_transformation"
+	return unit.special_effect_type == Mechanics.NOVICE_TRANSFORMATION

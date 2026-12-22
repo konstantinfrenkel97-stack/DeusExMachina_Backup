@@ -38,9 +38,9 @@ static func _fallback(monster: Combatant, heroes: Array) -> AIDecision:
 	for ab in monster.active_abilities:
 		if ab == null:
 			continue
-		if ab.target_type == "Self":
+		if ab.target_type == TargetTypes.SELF:
 			return AIDecision.new(ab, monster)
-		if ab.target_type == "All_Enemies":
+		if ab.target_type == TargetTypes.ALL_ENEMIES:
 			var t = first_alive(heroes)
 			if t:
 				return AIDecision.new(ab, t)

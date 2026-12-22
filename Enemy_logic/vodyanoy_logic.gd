@@ -47,7 +47,7 @@ func decide(monster: Combatant, ctx: EnemyAI.Context) -> AIDecision:
 		return AIDecision.none()
 
 	var ability: AbilityResource = other[randi() % other.size()]
-	if ability.target_type == "Self":
+	if ability.target_type == TargetTypes.SELF:
 		return AIDecision.new(ability, monster)
 
 	var target = random_target(heroes, ability)
