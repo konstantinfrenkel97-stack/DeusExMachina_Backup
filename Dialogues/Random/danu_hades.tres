@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Danu/Danu.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Hades/Hades.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "Эм, Аид."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Да."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "Прости, что лезу не в свое дело."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "Но у тебя все в порядке?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Да."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "Ты выглядишь истощенным."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Так и есть."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "Может, нам остановиться? Ты восстановишь силы."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Нет необходимости. Да мне это и не поможет."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "Но..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Не нужно."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Дану"
+text = "У меня что-то на лице?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Да."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_16"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Нет."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_17"]
+script = ExtResource("1_line")
+speaker_name = "Аид"
+text = "Не обращай внимания. Я просто задумался."
+layout_mode = 2
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17")])

@@ -333,6 +333,9 @@ msgstr ""
 "\n"
 "\"Kill the intruders!\" he shouts, pointing at you. Both golems take off and charge at you, thundering through the whole dungeon."
 
+msgid "У тебя очень мелодичный голос."
+msgstr "You've got a real melodic voice."
+
 msgid "Вы решаете не полагаться на удачу и просто обустраиваете защищенную позицию на вершине холма. Когда драугры добираются до вас, вы готовы принять бой на своих позициях."
 msgstr "You decide not to rely on luck and simply set up a fortified position at the top of the hill. When the draugar reach you, you're ready to fight from your positions."
 
@@ -495,6 +498,9 @@ msgstr "You think she doesn't like me?"
 
 msgid "Двалин..."
 msgstr "Dvalin..."
+
+msgid "А ты мне нравишься."
+msgstr "I like you."
 
 msgid "Звёзды (баффы по позициям врагов)"
 msgstr "Stars (buffs by enemy position)"
@@ -713,6 +719,9 @@ msgstr "Do you forget a lot of things?"
 msgid "Бальдр получает 100% чистого урона и снимает с себя все дебаффы. За каждый снятый дебафф противники получают 5 урона."
 msgstr "Baldr takes 100% true damage and removes all debuffs from himself. For each debuff removed, the enemies take 5 damage."
 
+msgid "Ты выглядишь истощенным."
+msgstr "You look exhausted."
+
 msgid "Что толку разбить драгоценную вазу, если об этом никто не узнает, и всем будет безразлично?"
 msgstr "What's the use of smashing a precious vase if nobody finds out and nobody cares?"
 
@@ -860,6 +869,9 @@ msgstr "If he reaches the luminaries again… Fenrir…"
 msgid "Испепеление"
 msgstr "Incinerate"
 
+msgid "Да так, пытался понять, остались ли в моем сердце какие-то чувства к родному брату."
+msgstr "Nothing much. I was trying to discern whether any feeling for my own brother remains in my heart."
+
 msgid "Ты можешь ЧТО-НИБУДЬ сделать?!\nНас сейчас обоих сожрут!"
 msgstr "Can you do ANYTHING?!\nWe're both about to be eaten!"
 
@@ -981,6 +993,9 @@ msgstr "Stance until the werewolf's next turn. The first enemy to start their tu
 msgid "Стоимость: %d фантазии"
 msgstr "Cost: %d Fantasy"
 
+msgid "Ты же с этого. Остров такой длинный и немного загнутый."
+msgstr "You're from that one. The island that's long and a bit curved."
+
 msgid "Как и слово «красив»."
 msgstr "Or the word \"beautiful.\""
 
@@ -1087,6 +1102,9 @@ msgstr "  → [Root Shield] %s takes %d return damage (%d%%). HP: %d → %d"
 
 msgid "Знаем такого товарища."
 msgstr "We know the fellow."
+
+msgid "Хорошо, я продолжу."
+msgstr "Very well, I shall continue."
 
 msgid "Сюжетный поворот"
 msgstr "Plot Twist"
@@ -1201,6 +1219,9 @@ msgstr "You repeat the phrase until the parrot starts repeating after you. Then 
 
 msgid "Я не люблю их."
 msgstr "I don't like them."
+
+msgid "Тебе нравятся корабли, мне нравятся корабли."
+msgstr "You like ships, I like ships."
 
 msgid "Есть один противник, которого я давно пытаюсь победить, но все не могу."
 msgstr "There's one opponent I've been trying to defeat for a long time, but I just can't."
@@ -1329,6 +1350,9 @@ msgstr "Come on, plenty of people piss me off."
 msgid "Но что я точно могу сказать — этот мир точно не сможет нормально функционировать."
 msgstr "But what I can say for sure is that such a world definitely couldn't function properly."
 
+msgid "Не обращай внимания. Я просто задумался."
+msgstr "Never mind. I was just lost in thought."
+
 msgid "Титан продвигается вперёд на 2, цель отлетает назад на 2."
 msgstr "The titan advances 2, and the target is knocked back 2."
 
@@ -1395,6 +1419,9 @@ msgstr "Priest of Ra"
 msgid "Отступает на 1 позицию при входе в стойку. В начале следующего хода атакует доступную цель на 2-3 позиции с 150% урона."
 msgstr "Steps back 1 position on entering the stance. At the start of the next turn, attacks an available target in position 2–3 for 150% damage."
 
+msgid "Взаимно, хоть ты и странный."
+msgstr "Same here, even if you're weird."
+
 msgid "Огненное перо"
 msgstr "Fire Feather"
 
@@ -1459,6 +1486,9 @@ msgstr "  → [To the Bottom] +%d bonus damage for %d {debuff|debuffs}."
 
 msgid "Отмена"
 msgstr "Cancel"
+
+msgid "(Он медленно убирает руку, разворачивается и удаляется.)"
+msgstr "(He slowly withdraws his hand, turns, and walks away.)"
 
 msgid "Не рад, что это реальность."
 msgstr "Not glad that it's reality."
@@ -1634,6 +1664,9 @@ msgstr "Try to cheat"
 msgid "%s крит. — бог с наибольшей бронёй, навсегда"
 msgstr "%s crit — the god with the most armor, permanently"
 
+msgid "Я, как и вы - не была рождена с невероятными способностями. Все, что я могу - результат труда и образования."
+msgstr "Like you, I was not born with extraordinary abilities. Everything I can do is the result of hard work and education."
+
 msgid "Да будет честный бой!"
 msgstr "Let it be a fair fight!"
 
@@ -1768,6 +1801,9 @@ msgstr "Arena"
 msgid "Оспорить приговор"
 msgstr "Appeal the verdict"
 
+msgid "А то. Знаешь старину Идзанаги?"
+msgstr "You bet. Know old Izanagi?"
+
 msgid "О, Аид. Он отличный парень."
 msgstr "Oh, Hades. He's a great guy."
 
@@ -1794,6 +1830,9 @@ msgstr "For Luck"
 
 msgid "  → [Аура смерти] %s: -15%% удачи на 2 хода."
 msgstr "  → [Aura of Death] %s: -15%% luck for 2 turns."
+
+msgid "Эмм..."
+msgstr "Umm..."
 
 msgid "Быстро же ты перешла на \"ты\"."
 msgstr "That was quick, dropping the formalities."
@@ -1944,6 +1983,9 @@ msgstr "Just keep hauling it. I'll deal with this myself."
 
 msgid "Беру свои слова назад."
 msgstr "I take it back."
+
+msgid "Потешный ты."
+msgstr "You're a funny one."
 
 msgid "При попадании цель получает периодический урон {atk:25} на 3 хода."
 msgstr "On a hit, the target takes {atk:25} damage over time for 3 turns."
@@ -2361,6 +2403,9 @@ msgstr "…Thor."
 msgid "Недвижим, словно айсберг"
 msgstr "Unmoving as an Iceberg"
 
+msgid "(Она протягивает руку и касается Чернобога. Тонкие пальцы колдуньи проходят между черными, каменными, когтистыми пальцами чудовища.)"
+msgstr "(She reaches out and touches Chernobog. The sorceress's slender fingers slip between the monster's black, stony, clawed fingers.)"
+
 msgid "Шива"
 msgstr "Shiva"
 
@@ -2397,6 +2442,9 @@ msgstr "What about her?"
 
 msgid "Эм, да…"
 msgstr "Um, yes…"
+
+msgid "Я еще вернусь к этой теме. Пока оставлю вас."
+msgstr "I shall return to this subject. For now, I will leave you."
 
 msgid "Меня немного пугает перспектива сражения с богом смерти."
 msgstr "The prospect of fighting the god of death frightens me a little."
@@ -3070,6 +3118,9 @@ msgstr "The Realm of Fantasy? Yes, it's very interesting."
 msgid "Но никогда не видел их лиц. Не пробовал их еды, не слышал речи."
 msgstr "But I never saw their faces. Never tasted their food, never heard their speech."
 
+msgid "Ну эмм. Тут как посмотреть."
+msgstr "Well, um. Depends how you look at it."
+
 msgid "А у вас позитивный настрой."
 msgstr "You certainly look on the bright side."
 
@@ -3485,6 +3536,9 @@ msgstr "The wife scolds me, of course…"
 msgid "Еще одна эмоция, которую я точно осознаю."
 msgstr "Another emotion I recognize for certain."
 
+msgid "И если так, почему вы преуспели там, где остальных ждала лишь прискорбная утрата рассудка?"
+msgstr "And if so, why did you succeed where the others met only a lamentable loss of reason?"
+
 msgid "Тоннели"
 msgstr "Tunnels"
 
@@ -3520,6 +3574,9 @@ msgstr "Forward"
 
 msgid "Мне-то все равно."
 msgstr "It's all the same to me."
+
+msgid "У него на лице щупальца, а за спиной крылья как у дракона."
+msgstr "Tentacles on his face, wings like a dragon's on his back."
 
 msgid "  → [Я только учусь] %s: +30 уклонения."
 msgstr "  → [I'm Still Learning] %s: +30 evasion."
@@ -3574,6 +3631,9 @@ msgstr "Book (no effects)"
 
 msgid "Станет доступно, когда откроете первую дверь"
 msgstr "Becomes available once you open the first door"
+
+msgid "Прости, что лезу не в свое дело."
+msgstr "Sorry for sticking my nose in."
 
 msgid "Выбранный союзник получает 10 удачи на 1 ход."
 msgstr "The chosen ally gains 10 Luck for 1 turn."
@@ -3631,6 +3691,9 @@ msgstr "Oh yes! She praised them so."
 
 msgid "🔱 [Посейдон] %s лечится за %d уникальных баффов: +%d HP (%d → %d)"
 msgstr "🔱 [Poseidon] %s heals for %d unique buffs: +%d HP (%d → %d)"
+
+msgid "Нет, просто я живу на северах."
+msgstr "No, I just live up north."
 
 msgid "Я бы предпочел не возвращаться."
 msgstr "I'd rather not come back to it."
@@ -4077,6 +4140,9 @@ msgstr "Jungle Dance"
 msgid "Редкое оружие. Даёт +6 атаки, а в начале боя владелец сразу получает +20 величия."
 msgstr "Rare weapon. Grants +6 Attack, and at the start of battle its owner immediately gains +20 Majesty."
 
+msgid "Изначально, я полагала, что вы гениальный ученый, кто смог довести до совершенства эту сферу магической науки."
+msgstr "At first I assumed you were a brilliant scholar who had perfected this field of magical science."
+
 msgid "Ну, наверное."
 msgstr "Well, I suppose."
 
@@ -4115,6 +4181,9 @@ msgstr "Find shelter"
 msgid "Еще он спас меня во младенчестве."
 msgstr "He also saved me when I was an infant."
 
+msgid "Ох, хитрюга. Ну ладно."
+msgstr "Oh, you sly one. Fine."
+
 msgid "УКРАЛ… МОЕ… МЕНЯ…"
 msgstr "STOLE… MINE… ME…"
 
@@ -4126,6 +4195,12 @@ msgstr "Attack"
 
 msgid "Забвение"
 msgstr "Oblivion"
+
+msgid "Нужда, ну например, если бы хороший друг попросил."
+msgstr "A need, like, say, if a good friend asked."
+
+msgid "Такова и была цель."
+msgstr "That was the whole point."
 
 msgid "Но послушайте, там ведь и пираты есть, и гладиаторы, и рыцари."
 msgstr "But listen, there are pirates there, and gladiators, and knights."
@@ -4350,6 +4425,9 @@ msgstr "Glad to hear it."
 msgid "… Короля великанов."
 msgstr "…The King of the Giants."
 
+msgid "Слушай, я знаю, что у тебя есть сложности с речью. Но если ты просто будешь на меня молча пялиться, мы никуда не сдвинемся."
+msgstr "Listen, I know you have difficulty with speech. But if you just stare at me in silence, we will get nowhere."
+
 msgid "Испить эля"
 msgstr "Quaff Some Ale"
 
@@ -4569,6 +4647,9 @@ msgstr "How much strength does that Titan have?"
 msgid "В едином порыве вы обрушиваете оружие на драккар. Под вашей божественной мощью ломается дряхлая древесина, и вскоре он, разламываясь, падает, погребая под собой орду налетчиков. Выжившие поднимаются из досок и, покачиваясь, двигаются к вам."
 msgstr "In a single surge you bring your weapons down on the drakkar. The decrepit timber breaks under your divine might, and soon it falls apart, crashing down and burying a horde of raiders beneath it. The survivors rise from the planks and, swaying, move toward you."
 
+msgid "А, ты со мной разговариваешь?"
+msgstr "Oh, are you talking to me?"
+
 msgid "Занять позицию на высоте"
 msgstr "Take the high ground"
 
@@ -4672,6 +4753,9 @@ msgstr "You said you were glad of the chance to fight strong opponents."
 
 msgid "Цветок кикиморы"
 msgstr "Kikimora's Flower"
+
+msgid "Что мешает разводить огонь на ночь? Зачем таскать на себе этот тяжелый мех?"
+msgstr "What stops thee from lighting a fire at night? Why haul that heavy fur about on thyself?"
 
 msgid "  → %s входит в стойку: %s."
 msgstr "  → %s takes a stance: %s."
@@ -5023,6 +5107,9 @@ msgstr "Heals %d%% HP"
 msgid "Вы. Неужели?"
 msgstr "You. Really?"
 
+msgid "О, правда? Расскажи поподробнее."
+msgstr "Oh, really? Do tell me more."
+
 msgid "Броня: %d\n"
 msgstr "Armor: %d\n"
 
@@ -5245,6 +5332,9 @@ msgstr "No, I mean in this world."
 msgid "Постоянная метка провокации"
 msgstr "Permanent provocation mark"
 
+msgid "Но на дне лежит много кораблей, груженых золотом. И если будет нужда, я мог бы их поднять."
+msgstr "But there are lots of ships loaded with gold lying on the bottom. And if there were a need, I could raise them."
+
 msgid "Так значит, вас увлекают не только сигары и алкоголь?"
 msgstr "So it's not just cigars and alcohol that you're into?"
 
@@ -5290,8 +5380,14 @@ msgstr "Though I am the eternal king of the boundless lands of Egypt, I do not r
 msgid "Стоимость: %d мыслей (есть: %d)"
 msgstr "Cost: %d thoughts (you have: %d)"
 
+msgid "Ох, ушла."
+msgstr "Phew, she's gone."
+
 msgid "⛈ Вечная буря Зевса — %d {удар|удара|ударов} молнией!"
 msgstr "⛈ Zeus's Eternal Storm — %d lightning {strike|strikes}!"
+
+msgid "Вроде как милашка, а?"
+msgstr "Quite the cutie, I hear?"
 
 msgid "  → [Сад] +15 чистого урона при дебаффе. HP: %d → %d"
 msgstr "  → [Garden] +15 true damage on a debuff. HP: %d → %d"
@@ -5702,6 +5798,9 @@ msgstr "Ah, well, that's Aries."
 msgid "Пассивка Валькирии"
 msgstr "Valkyrie passive"
 
+msgid "И вообще, почему он наследует просто потому, что старше?"
+msgstr "And anyway, why does he inherit just because he's older?"
+
 msgid "Снимает с союзника все дебаффы и лечит его на 5% максимального здоровья за каждый снятый дебафф."
 msgstr "Removes all debuffs from an ally and heals them for 5% of their max health for each debuff removed."
 
@@ -5859,6 +5958,9 @@ msgstr "You repeat the phrase until the parrot starts repeating after you. Then 
 msgid "Насчет Цербера."
 msgstr "About Cerberus."
 
+msgid "Ты ведь осознаешь, что я могу убить тебя в любой момент?"
+msgstr "Thou dost realize I could kill thee at any moment?"
+
 msgid "Владыка Анубис."
 msgstr "Lord Anubis."
 
@@ -5886,6 +5988,9 @@ msgstr "Quip frequency"
 
 msgid "Единорог: атакующий теряет точность за атаку по цели."
 msgstr "Unicorn: the attacker loses Accuracy for attacking the target."
+
+msgid "Если что я и люблю больше, чем хорошеньких женщин, так это поболтать о былом."
+msgstr "If there's anything I love more than pretty women, it's talking about the good old days."
 
 msgid "Находить мотивацию."
 msgstr "To find motivation."
@@ -5995,6 +6100,9 @@ msgstr "Maybe. But it doesn't seem like enough."
 msgid "Первая встреча"
 msgstr "First Encounter"
 
+msgid "Как могуч он и силееооооон."
+msgstr "Oh how mighty, oh how stroooong."
+
 msgid "В этом раунде можно применить на 1 заклинание больше."
 msgstr "You can cast 1 more spell this round."
 
@@ -6079,6 +6187,9 @@ msgstr "Monkey King"
 msgid "Загадка"
 msgstr "Riddle"
 
+msgid "Да?"
+msgstr "Yes?"
+
 msgid "Не хочешь, не надо. Сама угадаю."
 msgstr "If you don't want to, don't. I'll guess myself."
 
@@ -6152,6 +6263,9 @@ msgstr "Blue Oni"
 msgid "Цель теряет 20 удачи и 20 атаки на 2 хода."
 msgstr "The target loses 20 Luck and 20 Attack for 2 turns."
 
+msgid "Конечно, для хорошего друга ничего не жалко."
+msgstr "Sure, nothing's too much for a good friend."
+
 msgid "Я знаю историю, он хотел убить вас."
 msgstr "I know the story; he wanted to kill you."
 
@@ -6208,6 +6322,9 @@ msgstr "What, you've been drinking without me? That's not where we're going."
 
 msgid "… терпимыми."
 msgstr "…tolerable."
+
+msgid "Многообещающую, должна заметить, хоть и далекую от результата, который можно было бы назвать практически применимым."
+msgstr "A promising one, I must say, though far from any result one could call practically applicable."
 
 msgid "Мне кажется, все логично. Не то чтобы у меня здесь были какие-то другие дела."
 msgstr "Seems pretty logical to me. It's not like I've got anything else going on here."
@@ -6316,6 +6433,9 @@ msgstr "No, that's ridiculous."
 msgid "Разгон"
 msgstr "Running Start"
 
+msgid "Ну я как бы... Да... Но и не совсем..."
+msgstr "Well, I kinda... Yes... But also not really..."
+
 msgid "Награда"
 msgstr "Reward"
 
@@ -6327,6 +6447,9 @@ msgstr "The Lost Star"
 
 msgid "А вам самим не хочется открыть что-то другое?"
 msgstr "Don't you yourself want to open something else?"
+
+msgid "Ты болен или что?"
+msgstr "Art thou ill or something?"
 
 msgid "Бесконечная орда чудовищ?"
 msgstr "An endless horde of monsters?"
@@ -6404,6 +6527,9 @@ msgstr ""
 "The young man looks at you, and a purple eye begins to glow on his forehead. Their squad advances toward you; the young man's eyes go blank and drool runs from his mouth. The trainer notices his state and says something. He doesn't react. You're almost face to face now. The trainer starts shaking the young man by the shoulders. He raises his eyes and looks the man in the face. The trainer leaps back, and the tip of the sword merely leaves a scratch on his chest. The young man lunges forward and freezes. You see his hands trembling, blood running down his lips. It's as if he's fighting his own body. At last he stops and fixes you with a dark look.\n"
 "\n"
 "\"You… Your spells… You'll pay for this!\""
+
+msgid "Его звали Мимир и..."
+msgstr "His name was Mimir, and..."
 
 msgid "🌊 [Рассекающий волны] %s получает %d урона за перемещение. HP: %d → %d"
 msgstr "🌊 [Wavecleaver] %s takes %d damage for moving. HP: %d → %d"
@@ -6954,6 +7080,9 @@ msgstr "You simply know too little about me to recreate me with any accuracy at 
 msgid "“Тыры-пыры”, мдаа. Для бога у вас лексикон, конечно…"
 msgstr "\"Hanky-panky,\" huh. Quite the vocabulary for a god…"
 
+msgid "Я из Японии, да. Вы там были?"
+msgstr "I'm from Japan, yes. Have you been there?"
+
 msgid "💧 [Водолей] %s: +15 урона за отсутствие перемещений (навсегда)."
 msgstr "💧 [Aquarius] %s: +15 damage for not moving (permanent)."
 
@@ -7405,6 +7534,9 @@ msgstr ""
 msgid "периодический урон %d"
 msgstr "damage over time %d"
 
+msgid "Не представишь меня ей, как все закончится?"
+msgstr "Won't you introduce me to her once this is all over?"
+
 msgid "Война и война. Я могу представить многих, кто попал бы под эту комбинацию."
 msgstr "War and war. I can think of many who'd fit that combination."
 
@@ -7456,6 +7588,9 @@ msgstr "Abandon Hope"
 
 msgid "Вступить в танец банши"
 msgstr "Join the banshees' dance"
+
+msgid "Ну так, чтоб днем не замерзнуть."
+msgstr "Well, so I don't freeze during the day."
 
 msgid "  → [Стражник] +30 точности и +15%% удачи против убийцы союзников."
 msgstr "  → [Guard] +30 accuracy and +15%% luck against the killer of allies."
@@ -8020,6 +8155,9 @@ msgstr "Myth"
 msgid "Отражение"
 msgstr "Reflection"
 
+msgid "Все такой же высокомерный лжец."
+msgstr "Still the same arrogant liar."
+
 msgid "Единственное, меня смущает его простота."
 msgstr "The only thing that troubles me is his simplicity."
 
@@ -8381,6 +8519,9 @@ msgstr "The triton advances 2 and gets +4 Initiative for 1 turn."
 msgid "  → [Удар хаоса/Проклятие] %s получает периодический урон (%d) на 5 ходов."
 msgstr "  → [Chaos Strike/Curse] %s takes damage over time (%d) for 5 turns."
 
+msgid "Послушай, чужеземец."
+msgstr "Listen here, foreigner."
+
 msgid "Под-контролем!"
 msgstr "Un-der-con-trol!"
 
@@ -8531,6 +8672,9 @@ msgstr "The ally advances 2 and gets +3 Initiative and +20 Accuracy for 2 turns.
 msgid "Мысли"
 msgstr "Thoughts"
 
+msgid "(Свист воздуха, всасывающегося в его лицо, становится громче. Он медленно поворачивает голову, глядя по сторонам, словно ища что-то.)"
+msgstr "(The whistle of air being sucked into his face grows louder. He slowly turns his head, looking around as if searching for something.)"
+
 msgid "А вы считаете, что все цели недостижимы по умолчанию?"
 msgstr "So you think all goals are unattainable by default?"
 
@@ -8564,6 +8708,9 @@ msgstr "Spear"
 msgid "Паранойя или нет, вы встаете спина к спине. Туман сгущается, и наконец из мглы выползают костлявые фигуры. Кривые когти рассекают туман. Группа индиго, убедившись, что их раскрыли, выходит на вас в открытую."
 msgstr "Paranoia or not, you stand back to back. The fog thickens, and at last bony figures crawl out of the gloom. Crooked claws cut through the fog. The pack of indigo, realizing they've been found out, come at you in the open."
 
+msgid "О, че и как он?"
+msgstr "Oh, so how's he doing?"
+
 msgid "Умения"
 msgstr "Abilities"
 
@@ -8578,6 +8725,9 @@ msgstr "Artifact from the Depths. Each time an enemy moves, deals them 15% of th
 
 msgid "Выбранной эссенции: %d"
 msgstr "Selected essence: %d"
+
+msgid "Эй, почто ты это носишь?"
+msgstr "Hey, wherefore dost thou wear that?"
 
 msgid "Вы бросаетесь на преследователей. Вдали гулко удаляются звуки тяжелых каменных шагов."
 msgstr "You throw yourselves at the pursuers. In the distance the sounds of heavy stone footsteps echo away."
@@ -8925,6 +9075,9 @@ msgstr "Unique"
 
 msgid "Я была удивлена, но на самом деле я правда считаю вас легендарным воителем."
 msgstr "You caught me off guard, but I truly do think of you as a legendary warrior."
+
+msgid "Может, нам остановиться? Ты восстановишь силы."
+msgstr "Maybe we should stop? You could get your strength back."
 
 msgid "⚡ Оглушён"
 msgstr "⚡ Stunned"
@@ -9289,6 +9442,9 @@ msgstr "Enter a save name"
 msgid "%d%% макс. здоровья цели"
 msgstr "%d%% of the target's max health"
 
+msgid "Хох, спасибо на добром слове, чужеземец."
+msgstr "Heh, thanks for the kind words, stranger."
+
 msgid "Штиль"
 msgstr "Dead Calm"
 
@@ -9337,6 +9493,9 @@ msgstr "I can't help it, that's just how I am."
 
 msgid "Остатком своего божественного сознания я наблюдал, бессильный."
 msgstr "With what remained of my divine mind, I watched, powerless."
+
+msgid "Вы с ним как, не общаетесь? Он ничего такого про меня не говорил?"
+msgstr "You two talk at all? He hasn't said anything about me, has he?"
 
 msgid ""
 "Нет ни одной причины вам не поесть. Вы садитесь за плоские камни и вместе с лесными животными приступаете к трапезе. Блюда изобилуют сладким, видимо, под вкус лесного народа. Подано очень красиво, еда украшена цветами, одним из самых популярных ингредиентов является мед.\n"
@@ -9550,6 +9709,9 @@ msgstr "A summoning doesn't just happen on its own.\n"
 
 msgid "Локации"
 msgstr "Locations"
+
+msgid "А, я отдал свой глаз великану, когда искал источник мудрости."
+msgstr "Ah, I gave my eye to a giant when I was seeking the well of wisdom."
 
 msgid "Сундук с сокровищами (Замок)"
 msgstr "Treasure Chest (Castle)"
@@ -9982,6 +10144,9 @@ msgstr "Well."
 msgid "Незабываемый"
 msgstr "Unforgettable"
 
+msgid "Знаешь, мы ведь с тобой похожи."
+msgstr "You know, you and I are alike."
+
 msgid "На тему?"
 msgstr "On the subject of?"
 
@@ -10031,6 +10196,9 @@ msgstr "Boulder Toss"
 
 msgid "Захейтить персонажа"
 msgstr "Hate on a Character"
+
+msgid "Оно как бы и понятно, всегда так было."
+msgstr "I mean, I get it, it's always been that way."
 
 msgid "  [Удар %d] → %s получает %d урона%s. HP: %d → %d"
 msgstr "  [Strike %d] → %s takes %d damage%s. HP: %d → %d"
@@ -10149,6 +10317,9 @@ msgstr "…is it Cronus?"
 msgid "Мы с вами сработаемся."
 msgstr "We're going to get along just fine."
 
+msgid "Будь у меня четыре руки..."
+msgstr "If I had four arms..."
+
 msgid "Ни о чем не нужно думать. Я знаю, зачем существую."
 msgstr "No need to think about anything. I know why I exist."
 
@@ -10251,6 +10422,9 @@ msgstr "About Odin. It's complicated."
 
 msgid "Я не знаю."
 msgstr "I don't know."
+
+msgid "Если вы с ним друзья, то извини, но в мои владения его не пускают."
+msgstr "If you two are friends, sorry, but he's not allowed in my waters."
 
 msgid "Добро пожаловать в горы"
 msgstr "Welcome to the Mountains"
@@ -10361,6 +10535,9 @@ msgstr ""
 "\"And I'll remember you… Thank you.\"\n"
 "\n"
 "He walks away, his back held straight."
+
+msgid "Ты синий, и у тебя четыре руки."
+msgstr "You're blue, and you've got four arms."
 
 msgid "Все противники на 2 хода получают регенерацию 5% здоровья и периодический урон {atk:15}."
 msgstr "For 2 turns, all enemies get regeneration of 5% health and {atk:15} damage over time."
@@ -10583,6 +10760,9 @@ msgstr "The announcer calls the next pair of fighters. While the attendants prep
 msgid "И кое-кого еще…"
 msgstr "And someone else…"
 
+msgid "А! Ох... Эээ... Угу."
+msgstr "Ah! Oh... Uhh... Uh-huh."
+
 msgid "Ну, зная ваши вкусы в веселье..."
 msgstr "Well, knowing your taste in fun..."
 
@@ -10760,6 +10940,9 @@ msgstr "Sir."
 msgid "При попадании цель отлетает назад на 2 и получает периодический урон 10% своего максимального здоровья на 2 хода."
 msgstr "On a hit, the target is knocked back 2 and takes damage over time equal to 10% of its max health for 2 turns."
 
+msgid "Не нужно."
+msgstr "Don't."
+
 msgid ""
 "Из пустыни торчит черный обелиск. Он привлекает внимание, как черное пятно на белой одежде. Вы двигаетесь к нему, тем более, что замечаете человеческую фигуру рядом с постройкой.\n"
 "\n"
@@ -10814,6 +10997,9 @@ msgstr "Criticize"
 msgid "Поддаться искушению"
 msgstr "Give in to temptation"
 
+msgid "Знаешь."
+msgstr "You know."
+
 msgid "Как объяснить боль тому, кто ее никогда не чувствовал?"
 msgstr "How do you explain pain to someone who's never felt it?"
 
@@ -10828,6 +11014,9 @@ msgstr "But if you don't mind, I'd like to be alone."
 
 msgid "Вы забываетесь."
 msgstr "You forget yourself."
+
+msgid "А, меха. Сейчас по привычке."
+msgstr "Ah, the furs. These days it's out of habit."
 
 msgid "Воин ночи"
 msgstr "Warrior of Night"
@@ -11012,6 +11201,9 @@ msgstr "Listen, remember how I once said I'd locked up all these jolly friends i
 msgid "Проблемы демографии"
 msgstr "Demographic Problems"
 
+msgid "О нет-нет. Как раз очень хорошо, что вы с ним не общаетесь."
+msgstr "Oh no, no. It's actually real good that you two don't talk."
+
 msgid "Как я и рассчитывал."
 msgstr "Just as I calculated."
 
@@ -11020,6 +11212,9 @@ msgstr "Getting used to the new surroundings?"
 
 msgid "Цель притягивается вперёд на 2 и получает периодический урон 30 на 2 хода. Матрос продвигается вперёд на 1."
 msgstr "The target is pulled forward 2 and takes 30 damage over time for 2 turns. The sailor advances 1."
+
+msgid "Думаю, я понимаю, о ком ты."
+msgstr "I think I know who you mean."
 
 msgid "При смерти союзника полностью восстанавливает HP"
 msgstr "Fully restores HP when an ally dies"
@@ -11177,6 +11372,9 @@ msgstr "They mustn't be broken, or else…"
 
 msgid "Сильнейший из ваших богов берет сундук с собой, чтобы открыть в безопасной обстановке убежища. К сожалению, даже для бога сундучишко весьма тяжел. Драться с ним будет совсем несподручно."
 msgstr "The strongest of your gods takes the chest along, to open it in the safety of the refuge. Unfortunately, even for a god the little chest is rather heavy. Fighting with it in tow will be most awkward."
+
+msgid "У вас все в порядке? Вы понимаете меня?"
+msgstr "Are you quite all right? Do you understand me?"
 
 msgid "Где это я им возможности не даю? Я же выхожу на поле."
 msgstr "Where am I not giving them a chance? I go out onto the field."
@@ -11349,6 +11547,9 @@ msgstr "The Last Battle"
 msgid "🔥 [Перо феникса] %s теряет %d HP в начале хода (%d → %d)."
 msgstr "🔥 [Phoenix Feather] %s loses %d HP at the start of the turn (%d → %d)."
 
+msgid "Знаю ли? Так он же мой отец!"
+msgstr "Do I know him? He's my father!"
+
 msgid "Ну, можем просто в тишине постоять."
 msgstr "Well, we could just stand here in silence."
 
@@ -11442,6 +11643,9 @@ msgstr "  → [Balance] %s: while allies take damage, the enemies suffer (1/4 as
 
 msgid "+5% урона за каждый дебафф на себе"
 msgstr "+5% damage for each debuff on itself"
+
+msgid "Правда аль выдумка? М?"
+msgstr "Truth or tall tale? Hm?"
 
 msgid "✨ [Немезис] %s: %+d величия за грядущую встречу с немезидом."
 msgstr "✨ [Nemesis] %s: %+d Majesty for the coming encounter with the Nemesis."
@@ -11602,6 +11806,9 @@ msgstr "Especially about the people around me."
 
 msgid "В смысле дварф."
 msgstr "As a dwarf, I mean."
+
+msgid "Но..."
+msgstr "But..."
 
 msgid "Для поэтичности...?"
 msgstr "For poetic effect...?"
@@ -11867,11 +12074,17 @@ msgstr "Down Below"
 msgid "Сейчас расскажу по порядку."
 msgstr "I'll tell you everything in order."
 
+msgid "Но у тебя все в порядке?"
+msgstr "But are you all right?"
+
 msgid "🔄 [Трансформация] %s (линия %d) превращается в %s (+20%% HP/урон/точность)!"
 msgstr "🔄 [Transformation] %s (line %d) turns into %s (+20%% HP/damage/accuracy)!"
 
 msgid "Ха-ха, да."
 msgstr "Ha-ha, yes."
+
+msgid "Возможно ли, что вы - основатель самой магии разделения душ, и обретения таким образом бессмертия."
+msgstr "Could it be that you are the founder of the very magic of soul division, and of attaining immortality by that means?"
 
 msgid "Могу я что-то вам предложить за помощь?"
 msgstr "Is there anything I could offer you in return?"
@@ -12050,6 +12263,9 @@ msgstr "I am that god!"
 msgid "Станет (ур. %d)"
 msgstr "Will become (lv. %d)"
 
+msgid "Я с ними родился. Но знаешь, когда думаю о них..."
+msgstr "I was born with them. But you know, when I think about them..."
+
 msgid "Попытаться запутать собаку"
 msgstr "Try to confuse the dog"
 
@@ -12088,6 +12304,9 @@ msgstr "Modest."
 
 msgid "  → [Последняя битва] %s: снято %d баффов, +%d урона."
 msgstr "  → [The Last Battle] %s: %d buffs removed, +%d damage."
+
+msgid "Что теперь?"
+msgstr "What now?"
 
 msgid "Выбор миссии"
 msgstr "Mission selection"
@@ -12181,6 +12400,9 @@ msgstr "Is that so? Then why do you carry it around?"
 
 msgid "Вы уже сотворили этого бога"
 msgstr "You have already created this god"
+
+msgid "О, это не просто так."
+msgstr "Oh, there's a reason for that."
 
 msgid "Но по-своему самая невероятная здесь вы."
 msgstr "But in your own way, you're the most incredible one here."
@@ -12487,6 +12709,9 @@ msgstr "The heroes have access to the unique spell \"Rum.\""
 msgid "ЗАЧЕМ... Я ЗДЕСЬ..."
 msgstr "WHY... AM I HERE..."
 
+msgid "А обычно?"
+msgstr "And ordinarily?"
+
 msgid ""
 "Один из богов подходит и берет созвездие за руку. Тот не реагирует, и продолжает идти. Вы идете рядом, держа его за руку. Немного неловко.\n"
 "\n"
@@ -12534,6 +12759,9 @@ msgstr "A Losing Streak"
 
 msgid "Нет, подожди, почему ты говоришь, что я странноватый?"
 msgstr "No, wait, why are you saying I'm odd?"
+
+msgid "У меня тоже проблемы с братом."
+msgstr "I've got brother problems too."
 
 msgid "  → [Сфинкс] %s питается разгадкой: +%d HP (%d → %d)."
 msgstr "  → [Sphinx] %s feeds on the answer: +%d HP (%d → %d)."
@@ -12658,6 +12886,9 @@ msgstr "And I think he's afraid of feeling weak at things he can't do."
 msgid "А наслаждение от получения достижения длится секунд пять. И зачем тогда ты претерпевал все эти лишения?"
 msgstr "But the pleasure of getting an achievement lasts about five seconds. So why did you put yourself through all that hardship?"
 
+msgid "Я мог бы драться двумя молотами!"
+msgstr "I could fight with two hammers!"
+
 msgid "Хей-хей."
 msgstr "Hey-hey."
 
@@ -12705,6 +12936,9 @@ msgstr "And this world in general? The new surroundings?"
 
 msgid "Быть главным богом непросто. Нужно находить способы расслабиться."
 msgstr "Being the chief god isn't easy. You have to find ways to relax."
+
+msgid "Я не про повязку. Я про шкуры животных."
+msgstr "I do not mean the eyepatch. I mean the animal hides."
 
 msgid "Вы крадетесь ко львам, но в один момент те резко перестают жевать и разворачиваются к вам. Похоже, незаметно подкрасться к дикому зверю не так уж и просто."
 msgstr "You creep up on the lions, but at one moment they abruptly stop chewing and turn toward you. It seems sneaking up on a wild beast isn't so easy after all."
@@ -12811,6 +13045,9 @@ msgstr "Well, I'm curious."
 msgid "Устроить дуэль с берсерком"
 msgstr "Duel the berserker"
 
+msgid "У меня что-то на лице?"
+msgstr "Is there something on my face?"
+
 msgid "Откуда взялись эти девушки?"
 msgstr "Where did these girls come from?"
 
@@ -12870,6 +13107,9 @@ msgstr "Hits the target and the enemy behind it. Everyone it lands on loses 5% o
 
 msgid "Убить оборотня до полной трансформации"
 msgstr "Kill the werewolf before the transformation is complete"
+
+msgid "Посейдоооон, Посейдоооон."
+msgstr "Poseidooon, Poseidooon."
 
 msgid "Вы оба такие… Расслабленные."
 msgstr "You're both so… Laid-back."
@@ -13171,6 +13411,9 @@ msgstr "Yes"
 msgid "Удар"
 msgstr "Strike"
 
+msgid "Так и есть."
+msgstr "I am."
+
 msgid "Страдающая душа: на первой позиции получает +4 инициативы и +20 уклонения на 1 ход."
 msgstr "Suffering Soul: in the first position, gets +4 Initiative and +20 Evasion for 1 turn."
 
@@ -13257,6 +13500,9 @@ msgstr "Don't think about it too much."
 
 msgid "Пассивка Кракена"
 msgstr "Kraken passive"
+
+msgid "К тому же, так хорошо меня понимаешь."
+msgstr "And you understand me so well."
 
 msgid "Диалог"
 msgstr "Dialogue"
@@ -13536,6 +13782,9 @@ msgstr ""
 "\n"
 "You know your Nemesis."
 
+msgid "О, да я же только за."
+msgstr "Oh, I'm totally in."
+
 msgid "И все? Это ведь безумный мир фантазий."
 msgstr "That's it? This is a crazy world of fantasy."
 
@@ -13760,6 +14009,9 @@ msgstr "Gifts of the Vodyanoy"
 msgid "Стойка до следующего хода бессмертного. В начале этого хода, если щит смерти уже потрачен, он восстанавливается; если нет — бессмертный получает периодический урон 20 на 2 хода."
 msgstr "Stance until the Immortal's next turn. At the start of that turn, if his death shield has already been spent, it is restored; if not, the Immortal takes 20 damage over time for 2 turns."
 
+msgid "Я понимаю, что вы, вероятно, пользуетесь тем же механизмом, что и многие личи из тех, что я встречала."
+msgstr "I understand that you most likely rely on the same mechanism as many of the liches I have encountered."
+
 msgid "Рыцарь продвигается вперёд на 1 и встаёт в стойку до своего следующего хода. Пока стойка активна, он получает +15 брони, а заклинания противника стоят на 2 фантазии дороже."
 msgstr "The knight advances 1 and takes a stance until his next turn. While it lasts, he gets +15 Armor and the enemy's spells cost 2 more Fantasy."
 
@@ -13772,8 +14024,14 @@ msgstr "You analyze mythology in quite some depth."
 msgid "Ужас глубоководья"
 msgstr "Terror of the Deep"
 
+msgid "От этого моя кожа посинела, но знаешь. Это помогает мне помнить, что боги должны не только наслаждаться своей силой, но и помогать миру."
+msgstr "That's why my skin turned blue, but you know. It helps me remember that gods shouldn't just enjoy their power, they should help the world too."
+
 msgid "Миссия ещё не открыта — Посейдон"
 msgstr "Mission not unlocked yet — Poseidon"
+
+msgid "Сейчас мы союзники. Мы Лене помогаем."
+msgstr "For now we are allies. We are helping Lena."
 
 msgid "Уроки, да. Но какие уроки?"
 msgstr "Lessons, yes. But what lessons?"
@@ -14190,6 +14448,9 @@ msgstr "You're even less talkative than usual."
 msgid "Разграбить караван"
 msgstr "Plunder the caravan"
 
+msgid "Это... Хороший вопрос."
+msgstr "That's... A good question."
+
 msgid "⚡ %s: враг повержен — можно применить ещё одно заклинание в этот ход!"
 msgstr "⚡ %s: enemy defeated — you can cast one more spell this turn!"
 
@@ -14275,6 +14536,9 @@ msgstr "🌿 [Vodyanoy] %s: 3 turns in a row under the Marsh effect — stunned!
 msgid "Патруль Пустыня 1"
 msgstr "Desert Patrol 1"
 
+msgid "И что, там днем солнца не бывает?"
+msgstr "And what, is there no sun by day up there?"
+
 msgid "В гармонии с природой"
 msgstr "In Harmony with Nature"
 
@@ -14350,6 +14614,9 @@ msgstr "Hm, well… I'd probably help, but it wouldn't be as interesting."
 msgid "  → %s: снято %d {стак|стака|стаков} «Взять след»."
 msgstr "  → %s: %d {stack|stacks} of \"Pick Up the Scent\" removed."
 
+msgid "Прости?"
+msgstr "Excuse me?"
+
 msgid ""
 "Вы мгновенно понимаете ситуацию и так же быстро принимаете решение. Двое богов быстро оттаскивают тела в вашу раздевалку, двое же начинают плести чары. Часть крови уходит в камни, часть скрывается под иллюзией. Убедившись, что не оставили следов, ваш отряд воссоединяется в раздевалке, и совместно пускает в ход магию. Тела убитых исчезают.\n"
 "\n"
@@ -14364,6 +14631,9 @@ msgstr "With age, trust becomes an unaffordable luxury. I hope you're not offend
 
 msgid "в следующем бою"
 msgstr "in the next battle"
+
+msgid "Бывает, хотя и редко из-за облаков. Но даже днем, там пониженная температура, связанная с..."
+msgstr "There is, though rarely, because of the clouds. But even by day the temperature there is lower because of..."
 
 msgid "Сундук с сокровищами (Топь)"
 msgstr "Treasure Chest (Marsh)"
@@ -15004,6 +15274,9 @@ msgstr "Removes buffs"
 msgid "  → [Непослушание] +%d урона за %d%% собственной брони Кощея."
 msgstr "  → [Disobedience] +%d damage for %d%% of Koschei's own armor."
 
+msgid "Эм, Аид."
+msgstr "Um, Hades."
+
 msgid "Хм-м-м."
 msgstr "Hmmm."
 
@@ -15074,6 +15347,9 @@ msgstr ""
 msgid "Цель, которую вы никогда не сможете достичь."
 msgstr "A goal you can never reach."
 
+msgid "Прости, не сразу понял. Мы же все в этом мире чужеземцы."
+msgstr "Sorry, didn't get it at first. We're all foreigners in this world, after all."
+
 msgid "Союзник оглушается и становится неуязвимым до следующего хода Сета."
 msgstr "The ally is stunned and becomes invulnerable until Set's next turn."
 
@@ -15100,6 +15376,9 @@ msgstr "🌙 [Warrior of Night] %s: +10 damage, +10 accuracy and +10 luck for 3 
 
 msgid "Дополнительные цели: +%d"
 msgstr "Extra targets: +%d"
+
+msgid "Ну... мы последнее время почти не общались."
+msgstr "Well... we haven't really talked lately."
 
 msgid ""
 "Почему бы не попробовать? В конце концов, вы же могущественные боги. Хотя очередь и кажется пугающе длинной, она быстро укорачивается: все больше участников покидают ее, наблюдая за неудачами. Улюлюканье и насмешки толпы не делают ситуацию лучше. И вот очередь доходит до вас.\n"
@@ -15461,6 +15740,9 @@ msgstr ""
 msgid "Волшебник"
 msgstr "Wizard"
 
+msgid "Если там так холодно, то почто твои сыновья ходят с обнаженным верхом?"
+msgstr "If it is so cold there, wherefore do thy sons go about bare-chested?"
+
 msgid "Неоценённая красота"
 msgstr "Unappreciated Beauty"
 
@@ -15581,6 +15863,9 @@ msgstr "Steals buffs"
 msgid "Наносит %s чистого урона (%s%% от атаки)."
 msgstr "Deals %s pure damage (%s%% of attack)."
 
+msgid "Тебе что-то от меня нужно?"
+msgstr "Do you need something from me?"
+
 msgid "Осирис"
 msgstr "Osiris"
 
@@ -15631,6 +15916,9 @@ msgstr "Serpent King"
 
 msgid "Испытание циклопа"
 msgstr "The Cyclops's Trial"
+
+msgid "Выглядит ваще странно."
+msgstr "Looks real weird."
 
 msgid "Как будто недоговариваешь что-то."
 msgstr "It's like you're holding something back."
@@ -15683,6 +15971,9 @@ msgstr "Well, yes. I often think about all sorts of things."
 
 msgid "🔥 [Ад] Отряд не слышит нашёптывания ада в этот раз."
 msgstr "🔥 [Hell] This time the squad doesn't hear Hell's whispers."
+
+msgid "Нет необходимости. Да мне это и не поможет."
+msgstr "There's no need. It wouldn't help me anyway."
 
 msgid ""
 "Вы нападаете на восставших. Дворфы кое-как формируют построение, и один из них благодарно вам кивает.\n"
@@ -16100,8 +16391,14 @@ msgstr "Oh, child, don't be silly. It's all right."
 msgid "Что они с ним сделали?"
 msgstr "What have they done to him?"
 
+msgid "Я права в своих догадках?"
+msgstr "Are my conjectures correct?"
+
 msgid "Все еще поражаюсь вашим выражениям."
 msgstr "Your expressions still amaze me."
+
+msgid "Ммм, благодарю."
+msgstr "Mmm, much obliged."
 
 msgid "Откуда кандалы"
 msgstr "Where the shackles came from"
@@ -16525,6 +16822,9 @@ msgstr "You show humility and take the hardest but most reliable option. Patient
 msgid "Как…"
 msgstr "Like…"
 
+msgid "Первый, совершенный лич, и все последующие лишь пытались повторить ваше открытие."
+msgstr "The first, perfect lich, with all who came after merely trying to repeat your discovery."
+
 msgid "Ползя через вязкую топь, вы оказываетесь скрыты в туманной дымке. Кажется, вас не видно, когда до ушей доносится хлюпанье. Вражеский отряд продвигается где-то совсем неподалеку, и они не замечают вас."
 msgstr "Crawling through the sticky marsh, you find yourselves hidden in a misty haze. It seems you can't be seen, when a squelching reaches your ears. An enemy squad is moving somewhere very close by, and they don't notice you."
 
@@ -16824,6 +17124,9 @@ msgstr "Hit chance: %d%%"
 msgid "ШТОРМ"
 msgstr "STORM"
 
+msgid "Ради такого, не жалко и синим стать."
+msgstr "For that, I wouldn't mind turning blue."
+
 msgid "Ты хотела сказать, благоговение."
 msgstr "You meant to say awe."
 
@@ -16930,6 +17233,9 @@ msgstr "Sinner's Cloak"
 
 msgid "Вы прорываетесь сквозь рой фей, но уже слишком поздно. Вы видите, как расправляются длинные стрекозьи крылья, как последний кусок пирога исчезает во рту, и как рот покрывается гладким коричневым хитином. Перед вами коричневая шипастая фея — ни следа человека."
 msgstr "You break through the swarm of fairies, but it's already too late. You see long dragonfly wings unfurl, the last piece of pie vanish into the mouth, and the mouth become covered in smooth brown chitin. Before you is a brown, thorny fairy — not a trace of the human."
+
+msgid "Прошу прощения, я не могу разобрать вашу речь."
+msgstr "I beg your pardon, I cannot make out what you are saying."
 
 msgid "+%d%% к удаче"
 msgstr "+%d%% Luck"
@@ -17284,6 +17590,9 @@ msgstr "And so I'm trying to decipher it."
 
 msgid "Я только учусь"
 msgstr "I'm Still Learning"
+
+msgid "Я что, уступаю ему в чем-то?"
+msgstr "Am I worse than him at anything?"
 
 msgid "Что за женщина!"
 msgstr "What a woman!"
@@ -18418,6 +18727,9 @@ msgstr "Maybe you just weren't lucky with the girl."
 msgid "  → [Дева] Бафф %s усилен на +%d%% (x%d, итого %d)."
 msgstr "  → [Virgo] %s's buff increased by +%d%% (x%d, total %d)."
 
+msgid "Но полагаю, что у него все хорошо, спасибо."
+msgstr "But I assume he's doing well, thank you."
+
 msgid "Вы решаете поискать способ перебраться через пропасть. Ищете и ищете, перебираетесь по горам, пока вас не настигает закатное солнце. Похоже, что простого пути нет, и вы просто потратили кучу сил. Вынуждены всё равно спускаться в пропасть и карабкаться наверх."
 msgstr "You decide to look for a way to get across the chasm. You search and search, clambering over the mountains until the setting sun overtakes you. It seems there's no easy way, and you've just wasted a lot of energy. You have to go down into the chasm and climb back up anyway."
 
@@ -18513,6 +18825,12 @@ msgstr ""
 "\n"
 "At the same time one of the bearers wades into the water and grabs the pole with the skull. The second takes out a hatchet and climbs onto the wooden tutu. It's not hard to guess what they want to do."
 
+msgid "Ну чтоб не мерзнуть."
+msgstr "Well, to keep from freezing."
+
+msgid "Ну че тебе надо?"
+msgstr "Well, what do you want?"
+
 msgid "Его не волнует, как я вернулся и хорошо ли это для страны."
 msgstr "He cares not how I returned, nor whether it is good for the land."
 
@@ -18522,6 +18840,9 @@ msgstr "So that was your idea?"
 msgid "Каждое применение навсегда даёт титану +5 атаки."
 msgstr "Each use permanently gives the titan +5 Attack."
 
+msgid "А постепенная потеря рассудка, является частым побочным эффектом филактеризации."
+msgstr "Whereas a gradual loss of sanity is a common side effect of phylactery binding."
+
 msgid "Каменная стена"
 msgstr "Stone Wall"
 
@@ -18530,6 +18851,9 @@ msgstr "And improve the world more than just by helping me."
 
 msgid "Цель теряет 20 уклонения и 20 точности на 2 хода."
 msgstr "The target loses 20 Evasion and 20 Accuracy for 2 turns."
+
+msgid "Ты думаешь, что я бред несу?"
+msgstr "You think I'm talking nonsense?"
 
 msgid ""
 "Этот противник выглядит опаснее, чем все, с кем вы связывались до этого. Вы внимательно изучаете его. Повадки, движения. Вы все еще не уверены, как он вас заметил, но немного подготовились к будущей встрече.\n"
@@ -18554,6 +18878,9 @@ msgstr "I'm so sorry. If there's anything I can do to help…"
 
 msgid "Укл %+d"
 msgstr "Eva %+d"
+
+msgid "Что же делать..."
+msgstr "What am I gonna do..."
 
 msgid "Будто мне пытаются сказать что-то очень важное."
 msgstr "As if someone is trying to tell me something very important."
@@ -18645,6 +18972,9 @@ msgstr "As if I'd been searching for a treasure all my life, and now it's in my 
 
 msgid "Не близок."
 msgstr "Not my thing."
+
+msgid "А на деле, просто пускает пыль в глаза, но тебе говорят, что ты должен его слушаться и уважать."
+msgstr "But really he's just putting on a show, and you're told you have to obey and respect him."
 
 msgid "Водоворот"
 msgstr "Whirlpool"
@@ -18953,6 +19283,9 @@ msgstr "And love him at the same time."
 msgid "Да нет, тут как раз все очень просто."
 msgstr "Oh no, this part is actually very simple."
 
+msgid "Он буквально невыносим."
+msgstr "He's literally unbearable."
+
 msgid "Саркофаг: цель неуязвима до следующего хода Сета."
 msgstr "Sarcophagus: the target is invulnerable until Set's next turn."
 
@@ -18992,6 +19325,9 @@ msgstr "But he's locked in Hell, in cursed burning shackles!"
 msgid "Игра теней"
 msgstr "Shadow Play"
 
+msgid "Ты мерзок. Жалею, что вообще с тобой заговорил."
+msgstr "Thou art vile. I regret speaking to thee at all."
+
 msgid "Но почему?"
 msgstr "But why?"
 
@@ -19021,6 +19357,9 @@ msgstr "No.\nUnless, of course, you have better ideas."
 
 msgid "Это уже очень много."
 msgstr "That's already a great deal."
+
+msgid "А у тебя же вроде как сестричка есть, да?"
+msgstr "And you've got a little sister, right?"
 
 msgid "%s\nСтоимость: %d фантазии\nТип цели: %s"
 msgstr "%s\nCost: %d Fantasy\nTarget type: %s"
@@ -19110,6 +19449,9 @@ msgstr "Victory! All enemies defeated. Returning to the main menu..."
 
 msgid "Бьёт цель и противника позади неё. Каждый, по кому удар попал, получает периодический урон {atk:10} на 4 хода и притягивается вперёд на 1."
 msgstr "Hits the target and the enemy behind it. Everyone it lands on takes {atk:10} damage over time for 4 turns and is pulled forward 1."
+
+msgid "Но знаешь, когда тебе даже некому выразить свои чувства, они гнетут."
+msgstr "But you know, when you don't even have anyone to share your feelings with, they weigh on you."
 
 msgid ""
 "Болтовня болельщиков может оказаться неожиданно полезной. Если вы продолжите продвигаться на арене, рано или поздно чемпион станет препятствием.\n"
@@ -19250,6 +19592,9 @@ msgstr "Stuns the target on a critical hit"
 msgid "+%d к %s%s"
 msgstr "+%d to %s%s"
 
+msgid "Такой ты, знаешь, классный парень."
+msgstr "You know, you're a real cool guy."
+
 msgid "Убить Йотуна"
 msgstr "Kill the Jotunn"
 
@@ -19286,6 +19631,9 @@ msgstr "I thought evil spirits didn't have a leader as such."
 msgid "Вас не затрудняет помогать мне?"
 msgstr "Is helping me a burden for you?"
 
+msgid "Нам нужно чаще общаться."
+msgstr "We should hang out more."
+
 msgid "Ты представляешь?"
 msgstr "Can you imagine?"
 
@@ -19309,6 +19657,9 @@ msgstr ""
 "The walls may be alive, and the labyrinth may simply want to drive you mad, but there's one method its tricks are powerless against. You grab the thorny branches and climb up.\n"
 "The thorny vines are tightly interwoven, and holding on to them is hard, not to mention painful. But you stubbornly make your way up.\n"
 "At last the labyrinth is beneath you. Your palms are bleeding, but you're no longer in the cursed labyrinth's power. You see its borders stretching from horizon to horizon, and a swarm of thorny fairies flying your way. They're shouting something in their bell-like language. It seems your actions don't fit their definition of fair play. Then again, the feeling is mutual."
+
+msgid "Началось все еще в далеком..."
+msgstr "It all started way back in..."
 
 msgid "Передайте чемпиону подарочек"
 msgstr "Pass the champion a little gift"
@@ -19373,6 +19724,9 @@ msgstr "Triton passive"
 
 msgid "Наступление ада"
 msgstr "Hell's Advance"
+
+msgid "Ох, да что мы все обо мне. Я слышал, вы смогли выиграть в безнадежной войне против титанов."
+msgstr "Oh, enough about me. I heard you managed to win a hopeless war against the Titans."
 
 msgid "Которую тебе открыть?"
 msgstr "Which one should I open for you?"
@@ -19548,6 +19902,9 @@ msgstr "And why is it sometimes better not to ask?"
 
 msgid "Звёзды"
 msgstr "Stars"
+
+msgid "Она же, по ходу, в меня по уши втюрилась..."
+msgstr "Looks like she's head over heels for me..."
 
 msgid "перетащите в отряд или кликните по свободной позиции"
 msgstr "drag into the squad or click a free slot"
@@ -19814,6 +20171,9 @@ msgstr "Give him back his cannon!"
 
 msgid "  → [Кончик иглы] +%d урона за %d потерянных зарядов."
 msgstr "  → [The Needle's Point] +%d damage for %d lost charges."
+
+msgid "Меня заинтересовал механизм вашего бессмертия."
+msgstr "I have taken an interest in the mechanism of your immortality."
 
 msgid "Скучноват."
 msgstr "Kinda boring."
@@ -20341,6 +20701,9 @@ msgstr "How many ships must I have sent to the bottom without even realizing it!
 msgid "Чарующая песня"
 msgstr "Enchanting Song"
 
+msgid "(Вытягивает вперед руку, растопырив пальцы.)"
+msgstr "(Stretches out his hand, fingers spread.)"
+
 msgid "Дану хмурится, глядя на фей. «Это неправильно... Природа не должна поступать так с детьми.» Она не решается вмешаться прямо сейчас, но вы видите, как в ней разгорается гнев — гнев, который однажды выплеснется на того, кто в ответе за всё это."
 msgstr "Danu frowns, looking at the fairies. \"This is wrong... Nature shouldn't do this to children.\" She doesn't dare intervene right now, but you can see anger flaring up inside her — an anger that will one day pour out on whoever is responsible for all this."
 
@@ -20376,6 +20739,12 @@ msgstr "Find a way and attack her"
 
 msgid "Гладиатор"
 msgstr "Gladiator"
+
+msgid "Уверен, он хороший человек внутри. Но проблем доставляет..."
+msgstr "I'm sure he's a good guy deep down. But he causes a lot of trouble..."
+
+msgid "(Молча наблюдает за ним.)"
+msgstr "(Watches him in silence.)"
 
 msgid "Передышка"
 msgstr "A Breather"
@@ -20627,6 +20996,9 @@ msgstr "It's… Hard to watch someone else suffer."
 msgid "Дева"
 msgstr "Virgo"
 
+msgid "Хмм. Возможно."
+msgstr "Hmm. Perhaps."
+
 msgid "проверка: %s %d%%"
 msgstr "check: %s %d%%"
 
@@ -20812,6 +21184,9 @@ msgstr "Take his life"
 msgid "С этим миром."
 msgstr "To this world."
 
+msgid "Да неужели? И что останавливает?"
+msgstr "Oh, is that so? Then what's stopping you?"
+
 msgid ""
 "Вперед выходит Сусаноо.\n"
 "«Я слышал о твоих невероятных умениях, медуза.»\n"
@@ -20852,6 +21227,9 @@ msgstr "Usually."
 
 msgid "Священные мощи"
 msgstr "Holy Relics"
+
+msgid "А, угу..."
+msgstr "Ah, uh-huh..."
 
 msgid ""
 "Геракл. Чемпион арены. Нет сомнений, что, продолжая сражаться, вы столкнетесь с ним. Непобедимый герой.\n"
@@ -20912,6 +21290,9 @@ msgstr "You're lost…"
 msgid "А как мне узнать, что я чувствую?"
 msgstr "And how am I supposed to know what I feel?"
 
+msgid "Но вот четыре руки..."
+msgstr "But four arms..."
+
 msgid "Ты архитектор?"
 msgstr "Are you an architect?"
 
@@ -20954,6 +21335,9 @@ msgstr "Ha! So it is!"
 msgid "  → [Провокация] %s перенаправляет атаку на себя!"
 msgstr "  → [Provocation] %s draws the attack onto itself!"
 
+msgid "Но смотри, ты сам напросился."
+msgstr "But mind you, you asked for it."
+
 msgid "⚡ [Быстрый как молния] %s: +1 инициативы (итого %d)."
 msgstr "⚡ [Quick as Lightning] %s: +1 initiative (total %d)."
 
@@ -20989,6 +21373,9 @@ msgstr "Just be a good boy and wait a little. Okay?"
 
 msgid "%s не нашёл подходящего действия и пропускает ход."
 msgstr "%s found no suitable action and skips the turn."
+
+msgid "Дружище."
+msgstr "Buddy."
 
 msgid "Если нам и суждено умереть…"
 msgstr "If we are fated to die…"
@@ -21123,6 +21510,9 @@ msgstr "…Susanoo."
 msgid " Ах! Простите, задумалась. "
 msgstr " Oh! Sorry, I was miles away. "
 
+msgid "Ты хочешь меня коснуться?"
+msgstr "Do you want to touch me?"
+
 msgid "И вы хотите ему отомстить? Ведь вы однажды уже убили его."
 msgstr "And you want revenge on him? After all, you've already killed him once."
 
@@ -21159,6 +21549,9 @@ msgstr "\nDuration: %s"
 msgid "Один дополнительный заряд жизни. Только для Кощея."
 msgstr "One extra life charge. Koschei only."
 
+msgid "(Она задумчиво смотрит на свою кисть.)"
+msgstr "(She looks at her hand thoughtfully.)"
+
 msgid "Даже, наверное, напуган."
 msgstr "Even scared, probably."
 
@@ -21167,6 +21560,9 @@ msgstr "...Danu."
 
 msgid "Осмотрев заледеневшее тело, вы решаете уйти. Отправившись дальше, вы кидаете последний взгляд на ледник, спрашивая себя, как долго пробудет великан в ледяном плену."
 msgstr "Having examined the frozen body, you decide to leave. Moving on, you cast a last glance at the glacier, wondering how long the giant will remain an icy prisoner."
+
+msgid "Однако, принимая во внимание ваш предполагаемый возраст, который я вывожу из доступных мне знаний о фольклоре восточной части Европы."
+msgstr "However, taking into account your presumed age, which I derive from what I know of Eastern European folklore."
 
 msgid "Жутковатая какая-то."
 msgstr "It's kind of creepy."
@@ -21418,6 +21814,9 @@ msgstr "Blood ties mean nothing to me."
 msgid "Ладно, болтливая моя, ты пить-то будешь?"
 msgstr "All right, my little chatterbox, you gonna drink or what?"
 
+msgid "Кощей. Могу обсудить с вами один вопрос."
+msgstr "Koschei. I would like to discuss a matter with you."
+
 msgid "И тех чудовищ, что хотят нас убить?"
 msgstr "Including those monsters that want to kill us?"
 
@@ -21491,6 +21890,9 @@ msgstr "Try to rouse the constellation"
 
 msgid "  → [Стая воронов] %s получает +15 точности за атаку меченой позиции (%d {ход|хода|ходов})."
 msgstr "  → [Flock of Ravens] %s gains +15 accuracy for attacking the marked position (%d {turn|turns})."
+
+msgid "Я прихожу к волнующей гипотезе."
+msgstr "I arrive at a thrilling hypothesis."
 
 msgid "Понимаешь. Ну я, как сказать..."
 msgstr "See. Well, I... how do I put it..."
@@ -21609,6 +22011,9 @@ msgstr "There's your answer."
 msgid "Прорваться силой к водолею"
 msgstr "Force your way through to Aquarius"
 
+msgid "Должен сказать, ты прекрасный слушатель."
+msgstr "I have to say, you're a great listener."
+
 msgid "Да, конечно, и я это сделаю."
 msgstr "Yes, of course, and I'll do it."
 
@@ -21620,6 +22025,9 @@ msgstr "not their position"
 
 msgid "Урон от способностей увеличен на 20% (не действует на периодический урон)."
 msgstr "Ability damage increased by 20% (doesn't apply to damage over time)."
+
+msgid "Только вот скажи, у вас по соседству живет такой здоровый парень."
+msgstr "Only tell me this: there's this big fella living in your neighborhood."
 
 msgid "Мечется бедолага, себя ищет."
 msgstr "The poor guy's floundering, searching for himself."
@@ -21721,6 +22129,9 @@ msgstr "Dwarf Smith passive"
 msgid "Самди отходит назад на 2 и получает +30 уклонения на 2 хода."
 msgstr "Samedi steps back 2 and gets +30 Evasion for 2 turns."
 
+msgid "Сам-то я, наверное, не так уж и богат."
+msgstr "I'm probably not all that rich myself."
+
 msgid "Да все равно. Какая вам больше нравится."
 msgstr "It doesn't matter. Whichever you like best."
 
@@ -21753,6 +22164,9 @@ msgstr "Hey, calm down!"
 
 msgid "Задача, которую я так и не смог решить."
 msgstr "A problem I was never able to solve."
+
+msgid "Просто потому, что он твой брат. Ну разве не тупо?"
+msgstr "Just because he's your brother. Isn't that dumb?"
 
 msgid "Просто я ждала... бога."
 msgstr "It's just that I was expecting... a god."
@@ -21985,6 +22399,9 @@ msgstr "Hey, hey! Slow down. We've still got unfinished business somewhere else.
 msgid "У нас есть цель"
 msgstr "We have a goal"
 
+msgid "И с каких же это пор тебя волнуют чьи-то ещё проблемы, о светлейший?"
+msgstr "And since when do anyone else's problems concern you, O most radiant one?"
+
 msgid "  → %s получает %d ответного урона (%d%% от нанесённого)."
 msgstr "  → %s takes %d return damage (%d%% of the damage dealt)."
 
@@ -22087,6 +22504,9 @@ msgstr "Hunting is your right"
 
 msgid "Дать им избить друг друга"
 msgstr "Let them beat each other up"
+
+msgid "Нуууу..."
+msgstr "Weeeell..."
 
 msgid "Ятаган"
 msgstr "Yatagan"
@@ -22307,6 +22727,9 @@ msgstr "Well, I don't know. Something that matters to you."
 msgid "  → Удар #%d: %s получает %d урона. HP: %d → %d"
 msgstr "  → Strike #%d: %s takes %d damage. HP: %d → %d"
 
+msgid "Полагаю, пока нам стоит отложить разговор. Тем более, что враги могут быть где-то поблизости."
+msgstr "I suppose we had best postpone this conversation for now. Especially since enemies may be somewhere nearby."
+
 msgid "Хорошо, открыла."
 msgstr "Fine, opened."
 
@@ -22455,6 +22878,9 @@ msgstr "  → [Karma] %s copies its debuffs onto %s."
 
 msgid "Я допустил ошибку. И извлек урок."
 msgstr "I made a mistake. And I learned from it."
+
+msgid "УХОДИИИИИИ..."
+msgstr "GO AWAAAAAAY..."
 
 msgid "Пылающие зубы"
 msgstr "Blazing Fangs"
@@ -22829,6 +23255,9 @@ msgstr "KILL..."
 msgid "Хах, да. Я не люблю этого показывать."
 msgstr "Heh, yes. I don't like to show it."
 
+msgid "Отделение души и привязка ее к предмету, обладающему большей устойчивостью к физическим воздействиям, чем человеческое тело."
+msgstr "Separating the soul and binding it to an object more resistant to physical harm than the human body."
+
 msgid "Каждый раз, когда по титану атакуют, он получает +10 атаки на 2 хода. В начале следующего хода наносит 80% урона целям на 1-2 позициях."
 msgstr "Every time the titan is attacked, it gets +10 Attack for 2 turns. At the start of the next turn, deals 80% damage to targets in positions 1–2."
 
@@ -22887,6 +23316,9 @@ msgstr "But it's also a sign of a deeper truth."
 
 msgid "Броня %+d"
 msgstr "Armor %+d"
+
+msgid "Оказалось - никаких. Даже гнева."
+msgstr "It turns out there is none. Not even anger."
 
 msgid "Иниц. %s%d"
 msgstr "Init. %s%d"
@@ -23186,6 +23618,9 @@ msgstr "Deals pure damage to all enemies: %s%% of attack."
 msgid "Прошлый раз победил. Справлюсь и в этот."
 msgstr "I beat him last time. I'll manage this time too."
 
+msgid "Эй, здоровяк."
+msgstr "Hey, big guy."
+
 msgid "Я готов убить каждого человека на земле, если это спасет его жизнь."
 msgstr "I'm ready to kill every person on earth if it would save his life."
 
@@ -23238,8 +23673,14 @@ msgstr "Treasure Chest (Depths)"
 msgid "Блокировка ульты"
 msgstr "Ultimate Blocked"
 
+msgid "И я полагаю, что ваш случай аналогичен. По крайней мере, на основе поверхностной оценки."
+msgstr "And I assume your case is similar. At least on a superficial assessment."
+
 msgid "  → Нет свободной позиции для призыва Валуна!"
 msgstr "  → No free position to summon the Boulder!"
+
+msgid "Что от того, что мы из одной матери родились?"
+msgstr "So what if we came out of the same mother?"
 
 msgid "Острова"
 msgstr "Islands"
@@ -23280,6 +23721,9 @@ msgstr "The target loses 30 Evasion for 2 turns."
 msgid "Полное восстановление"
 msgstr "Full recovery"
 
+msgid "Я посинел, когда принял на себя смертельный яд, грозивший поглотить мир."
+msgstr "I turned blue when I took upon myself a deadly poison that threatened to swallow the world."
+
 msgid "Я не уверена, что твоя помощь – это то, что мне нужно."
 msgstr "I'm not sure your help is what I need."
 
@@ -23300,6 +23744,9 @@ msgstr "I sense some kind of poison."
 
 msgid "  → %s (стойка Охота) промахивается по %s."
 msgstr "  → %s (Hunt stance) misses %s."
+
+msgid "Эхх, что не сделаешь ради семьи."
+msgstr "Ehh, the things you do for family."
 
 msgid "Все противники теряют 10 точности, 10 уклонения и 10 удачи на 3 хода."
 msgstr "All enemies lose 10 Accuracy, 10 Evasion and 10 Luck for 3 turns."
@@ -23475,6 +23922,9 @@ msgstr "Gentle Song"
 msgid "При попадании наносит дополнительный урон {atk:50} за каждого погибшего союзника инквизитора."
 msgstr "On a hit, deals an extra {atk:50} damage for each of the inquisitor's fallen allies."
 
+msgid "Что ж."
+msgstr "Very well."
+
 msgid "Шиве"
 msgstr "Shiva"
 
@@ -23504,6 +23954,9 @@ msgstr "Back"
 
 msgid "Сбивает стойку цели. При критическом ударе цель оглушается на 1 ход."
 msgstr "Breaks the target's stance. On a critical hit, the target is stunned for 1 turn."
+
+msgid "Ой, тоже давай, не нагнетай."
+msgstr "Oh, come on, don't get all heavy on me."
 
 msgid "Полагаю, орда чудовищ позволит мне отточить навыки, чтобы одолеть того врага."
 msgstr "I suppose a horde of monsters will let me hone my skills to overcome that enemy."
@@ -23565,6 +24018,9 @@ msgstr "  → [Miss] %s: %s."
 msgid "Что вы можете сказать об этом плане, куда я вас призвала?"
 msgstr "What can you say about this realm I've summoned you to?"
 
+msgid "Знаешь. Весь такой высокопарный и правильный."
+msgstr "You know. All lofty and righteous."
+
 msgid "Пренебречь традициями"
 msgstr "Disregard tradition"
 
@@ -23597,6 +24053,9 @@ msgstr "☠ Dead"
 
 msgid "В развалинах занесенного песком города вы находите тощего человека, три месяца раскапывающего ворота огромной башни. Завидев вас, он угрожающе поднимает лопату: «Пошли прочь! Мое сокровище!» — но потом сгибается: «Пожалуйста… Моя деревня голодает, мать больна. Это наша единственная надежда»."
 msgstr "In the ruins of a sand-buried city you find a scrawny man who has spent three months digging out the gates of an enormous tower. Seeing you, he raises his shovel threateningly: \"Get lost! My treasure!\" — but then he slumps: \"Please… My village is starving, my mother is sick. This is our only hope.\""
+
+msgid "Я так... Да... Но тут вроде..."
+msgstr "I just... Yes... But here it's sort of..."
 
 msgid "Все верно, дитя. Но я не узнаю это место."
 msgstr "That's right, child. But I don't recognize this place."
@@ -23946,6 +24405,9 @@ msgstr "Steps back 2 lines; all allies get +10 Evasion for 2 turns; the Desert's
 msgid "Корабли: третья миссия"
 msgstr "The Ships: Third Mission"
 
+msgid "Слышал, у тебя с братом терки?"
+msgstr "Heard you've got beef with your brother?"
+
 msgid "Цель притягивается вперёд на 1 и теряет 3 инициативы на 2 хода."
 msgstr "The target is pulled forward 1 and loses 3 Initiative for 2 turns."
 
@@ -23975,6 +24437,9 @@ msgstr "Not enough essences"
 
 msgid "Вселенная хочет, чтобы я вмешался. И я отвечу на зов."
 msgstr "The universe wants me to intervene. And I'll answer the call."
+
+msgid "Однако, скорость восстановления, сила, и тот факт, что вы прошли через века, сохранив рассудок и мощь."
+msgstr "However, the speed of your recovery, your strength, and the fact that you have passed through the centuries with your mind and power intact."
 
 msgid "Учтивый язык, юная дева. Нравится то, что видишь?"
 msgstr "Courteous words, young maiden. Like what you see?"
@@ -24009,6 +24474,9 @@ msgstr ""
 
 msgid "Пока стойка активна, противники не получают баффы: вместо баффа получают 80% урона."
 msgstr "While the stance lasts, enemies don't receive buffs: instead of a buff, they take 80% damage."
+
+msgid "А, что Посейдон. Вот говорят \"Богат как царь морской\"."
+msgstr "So, Poseidon. They say \"rich as the king of the sea.\""
 
 msgid "Скромность, к твоему сведению, — высшая из добродетелей."
 msgstr "Modesty, I would have you know, is the highest of virtues."

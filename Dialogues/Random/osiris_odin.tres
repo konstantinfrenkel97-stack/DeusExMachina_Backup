@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Osiris/Osiris.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Odin/Odin.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Эй, почто ты это носишь?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "А, я отдал свой глаз великану, когда искал источник мудрости."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Его звали Мимир и..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Я не про повязку. Я про шкуры животных."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "А, меха. Сейчас по привычке."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "А обычно?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Ну чтоб не мерзнуть."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Что мешает разводить огонь на ночь? Зачем таскать на себе этот тяжелый мех?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Ну так, чтоб днем не замерзнуть."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Ты болен или что?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Нет, просто я живу на северах."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "И что, там днем солнца не бывает?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Бывает, хотя и редко из-за облаков. Но даже днем, там пониженная температура, связанная с..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Ты думаешь, что я бред несу?"
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_16"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Да."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_17"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Если там так холодно, то почто твои сыновья ходят с обнаженным верхом?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_18"]
+script = ExtResource("1_line")
+speaker_name = "Один"
+text = "Это... Хороший вопрос."
+layout_mode = 2
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17"), SubResource("line_18")])

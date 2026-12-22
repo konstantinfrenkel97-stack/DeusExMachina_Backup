@@ -528,11 +528,50 @@ func _apply_outcome_effects(outcome: MissionOutcome) -> void:
 		MissionState.run.next_scene_after_battle = outcome.next_scene
 		_launch_battle(outcome.battle, outcome)
 		return
+	if _play_random_dialogue(_continue_after_outcome.bind(outcome)):
+		return
+	_continue_after_outcome(outcome)
+
+func _continue_after_outcome(outcome: MissionOutcome) -> void:
 	if outcome.next_scene != null:
 		MissionState.set_current_scene(outcome.next_scene)
 		get_tree().reload_current_scene()
 		return
 	_advance_or_finish_mission()
+
+## Живые боги отряда этой миссии: в отряде, не пали в миссии и не мертвы в кампании.
+func _alive_squad() -> Array[String]:
+	var out: Array[String] = []
+	for hero_path in MissionState.run.heroes:
+		var clean_path := hero_path.strip_edges()
+		if clean_path == "" or MissionState.run.dead_heroes.has(clean_path) or CampaignState.gods.is_god_dead(clean_path):
+			continue
+		if CampaignState.gods.get_god_current_hp(clean_path) <= 0:
+			continue
+		out.append(clean_path)
+	return out
+
+## Случайный разговор богов после выбора на передышке (RandomDialoguePool).
+## true — диалог запущен, продолжение миссии (then) будет вызвано по его окончании.
+func _play_random_dialogue(then: Callable) -> bool:
+	var scene_res: MissionSceneResource = MissionState.run.scene
+	if scene_res == null or not scene_res.random_dialogue_after_choice:
+		return false
+	var pool := RandomDialoguePool.load_pool()
+	if pool == null:
+		return false
+	var dialogue := pool.roll(_alive_squad(), MissionState.run.played_random_dialogues)
+	if dialogue == null:
+		return false
+	MissionState.run.played_random_dialogues.append(dialogue.resource_path)
+	# Пока идёт разговор, кнопки сцены неактивны: повторное «Продолжить» (клавиатурой)
+	# применило бы исход второй раз.
+	for child in choices_container.get_children():
+		if child is BaseButton:
+			child.disabled = true
+	print("[Миссия] Случайный диалог: ", dialogue.resource_path.get_file())
+	DialogueManager.show_dialogue(dialogue, "", func(_id: String) -> void: then.call())
+	return true
 
 ## Награды и эффекты исхода. true — миссия должна немедленно провалиться
 ## (end_mission_as_failure или эффект вроде порога счётчика отдыха). Общая для игры и

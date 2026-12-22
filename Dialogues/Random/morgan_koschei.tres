@@ -1,0 +1,209 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Morgan/Morgan.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Koschei/Koschei.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Кощей. Могу обсудить с вами один вопрос."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "А! Ох... Эээ... Угу."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Меня заинтересовал механизм вашего бессмертия."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Я, как и вы - не была рождена с невероятными способностями. Все, что я могу - результат труда и образования."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "И я полагаю, что ваш случай аналогичен. По крайней мере, на основе поверхностной оценки."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Нуууу..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Хорошо, я продолжу."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Я понимаю, что вы, вероятно, пользуетесь тем же механизмом, что и многие личи из тех, что я встречала."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Отделение души и привязка ее к предмету, обладающему большей устойчивостью к физическим воздействиям, чем человеческое тело."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Однако, скорость восстановления, сила, и тот факт, что вы прошли через века, сохранив рассудок и мощь."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "А постепенная потеря рассудка, является частым побочным эффектом филактеризации."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Изначально, я полагала, что вы гениальный ученый, кто смог довести до совершенства эту сферу магической науки."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Многообещающую, должна заметить, хоть и далекую от результата, который можно было бы назвать практически применимым."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_16"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Однако, принимая во внимание ваш предполагаемый возраст, который я вывожу из доступных мне знаний о фольклоре восточной части Европы."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_17"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Я прихожу к волнующей гипотезе."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_18"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Возможно ли, что вы - основатель самой магии разделения душ, и обретения таким образом бессмертия."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_19"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Первый, совершенный лич, и все последующие лишь пытались повторить ваше открытие."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_20"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "И если так, почему вы преуспели там, где остальных ждала лишь прискорбная утрата рассудка?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_21"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Эмм..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_22"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Я права в своих догадках?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_23"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Ну я как бы... Да... Но и не совсем..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_24"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Прошу прощения, я не могу разобрать вашу речь."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_25"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Я так... Да... Но тут вроде..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_26"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "У вас все в порядке? Вы понимаете меня?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_27"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "А, угу..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_28"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Полагаю, пока нам стоит отложить разговор. Тем более, что враги могут быть где-то поблизости."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_29"]
+script = ExtResource("1_line")
+speaker_name = "Моргана"
+text = "Я еще вернусь к этой теме. Пока оставлю вас."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_30"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_31"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Ох, ушла."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_32"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Что же делать..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_33"]
+script = ExtResource("1_line")
+speaker_name = "Кощей"
+text = "Она же, по ходу, в меня по уши втюрилась..."
+layout_mode = 2
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17"), SubResource("line_18"), SubResource("line_19"), SubResource("line_20"), SubResource("line_21"), SubResource("line_22"), SubResource("line_23"), SubResource("line_24"), SubResource("line_25"), SubResource("line_26"), SubResource("line_27"), SubResource("line_28"), SubResource("line_29"), SubResource("line_30"), SubResource("line_31"), SubResource("line_32"), SubResource("line_33")])

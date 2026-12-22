@@ -29,6 +29,9 @@ var check_difficulty_delta: int = 0
 var flags: Dictionary = {}
 ## Счётчик отдыха для сцен-циклов (RestCounterEffect).
 var rest_counter: int = 0
+## Случайные диалоги богов (RandomDialogue), уже прозвучавшие в этой миссии, — пути.
+## Один и тот же диалог за миссию дважды не звучит.
+var played_random_dialogues: Array[String] = []
 ## Взводится эффектом исхода, если миссия должна немедленно провалиться.
 var forced_failure: bool = false
 ## Статистика за миссию по богам: путь → {"dealt", "taken", "healed", "forgetting"}.
@@ -106,6 +109,7 @@ func to_save_dict() -> Dictionary:
 		"mission_dead_heroes": dead_heroes.duplicate(),
 		"hero_majesty": hero_majesty.duplicate(),
 		"granted_rewards": granted_rewards.duplicate(true),
+		"played_random_dialogues": played_random_dialogues.duplicate(),
 	}
 
 
@@ -120,6 +124,7 @@ static func from_save_dict(src: Dictionary) -> MissionRun:
 	if majesty is Dictionary:
 		for path in majesty:
 			run.hero_majesty[str(path)] = int(majesty[path])
+	run.played_random_dialogues.assign((src.get("played_random_dialogues", []) as Array).map(func(x): return str(x)).filter(func(x): return x != ""))
 	var rewards: Variant = src.get("granted_rewards", [])
 	if rewards is Array:
 		for entry in rewards:

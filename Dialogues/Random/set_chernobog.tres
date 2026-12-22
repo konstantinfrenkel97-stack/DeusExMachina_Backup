@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Set/Set.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Chernobog/Chernobog.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Эй, здоровяк."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Чернобог"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Слышал, у тебя с братом терки?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Чернобог"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Знаешь, мы ведь с тобой похожи."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "У меня тоже проблемы с братом."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Чернобог"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Он буквально невыносим."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Знаешь. Весь такой высокопарный и правильный."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "А на деле, просто пускает пыль в глаза, но тебе говорят, что ты должен его слушаться и уважать."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Просто потому, что он твой брат. Ну разве не тупо?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Что от того, что мы из одной матери родились?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "И вообще, почему он наследует просто потому, что старше?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Я что, уступаю ему в чем-то?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Оно как бы и понятно, всегда так было."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_16"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Но знаешь, когда тебе даже некому выразить свои чувства, они гнетут."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_17"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Должен сказать, ты прекрасный слушатель."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_18"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "К тому же, так хорошо меня понимаешь."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_19"]
+script = ExtResource("1_line")
+speaker_name = "Чернобог"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_20"]
+script = ExtResource("1_line")
+speaker_name = "Чернобог"
+text = "УХОДИИИИИИ..."
+layout_mode = 2
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17"), SubResource("line_18"), SubResource("line_19"), SubResource("line_20")])

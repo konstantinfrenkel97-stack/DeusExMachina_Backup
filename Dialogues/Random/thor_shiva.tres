@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Thor/thor.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Shiva/Shiva.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Потешный ты."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "Прости?"
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Ты синий, и у тебя четыре руки."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "О, это не просто так."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "Я посинел, когда принял на себя смертельный яд, грозивший поглотить мир."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "От этого моя кожа посинела, но знаешь. Это помогает мне помнить, что боги должны не только наслаждаться своей силой, но и помогать миру."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Выглядит ваще странно."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Но вот четыре руки..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "Я с ними родился. Но знаешь, когда думаю о них..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Будь у меня четыре руки..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Я мог бы драться двумя молотами!"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Ради такого, не жалко и синим стать."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "Знаешь."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Шива"
+text = "А ты мне нравишься."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Тор"
+text = "Взаимно, хоть ты и странный."
+layout_mode = 1
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15")])

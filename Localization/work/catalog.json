@@ -166,6 +166,21 @@
 "Dialogues/Gods_dialogue/Chernobog_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Chernobog_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
 "Gods/Chernobog/Chernobog.tres:unit_name_ru"
 ],
 "abil": false
@@ -268,6 +283,14 @@
 "Dialogues/Gods_dialogue/Koschei_dialogue_1.tres:choice_text",
 "Dialogues/Gods_dialogue/Morgan_dialogue_1.tres:choice_text",
 "Dialogues/Mission_Dialogue/mission_locked_danu.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
 "Gods/Danu/Danu.tres:unit_name_ru"
 ],
 "abil": false
@@ -397,6 +420,15 @@
 "Dialogues/Gods_dialogue/Hades_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Hades_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
+"Dialogues/Random/danu_hades.tres:speaker_name",
 "Gods/Hades/Hades.tres:unit_name_ru"
 ],
 "abil": false
@@ -525,6 +557,18 @@
 "Dialogues/Gods_dialogue/Koschei_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Morgan_dialogue_1.tres:choice_text",
 "Dialogues/Mission_Dialogue/mission_locked_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
 "Gods/Koschei/Koschei.tres:unit_name_ru"
 ],
 "abil": false
@@ -776,6 +820,15 @@
 "Dialogues/Gods_dialogue/Odin_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Odin_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
 "Gods/Odin/Odin.tres:unit_name_ru"
 ],
 "abil": false
@@ -881,6 +934,22 @@
 "Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
 "Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
 "Dialogues/Nemesis_battle/Anubis_battle_start.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_odin.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
 "Gods/Osiris/Osiris.tres:unit_name_ru"
 ],
 "abil": false
@@ -998,6 +1067,16 @@
 "Dialogues/Gods_dialogue/Poseidon_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Poseidon_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
 "Gods/Poseidon/Poseidon.tres:unit_name_ru"
 ],
 "abil": false
@@ -1107,6 +1186,20 @@
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:choice_text",
 "Dialogues/Gods_dialogue/Susanoo_dialogue_1.tres:choice_text",
 "Dialogues/Mission_Dialogue/mission_locked_samdi.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
+"Dialogues/Random/samdi_poseidon.tres:speaker_name",
 "Gods/Samdi/Samdi.tres:unit_name_ru"
 ],
 "abil": false
@@ -1214,6 +1307,29 @@
 "Dialogues/Gods_dialogue/Set_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Set_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/osiris_set.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
+"Dialogues/Random/set_chernobog.tres:speaker_name",
 "Gods/Set/Set.tres:unit_name_ru"
 ],
 "abil": false
@@ -1352,6 +1468,13 @@
 "Dialogues/Gods_dialogue/Shiva_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Shiva_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
 "Gods/Shiva/Shiva.tres:unit_name_ru"
 ],
 "abil": false
@@ -1458,6 +1581,16 @@
 "Dialogues/Gods_dialogue/Susanoo_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Susanoo_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
 "Gods/Susanoo/Susanoo.tres:unit_name_ru"
 ],
 "abil": false
@@ -1561,6 +1694,14 @@
 "Dialogues/Gods_dialogue/Thor_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Thor_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_thor.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
+"Dialogues/Random/thor_shiva.tres:speaker_name",
 "Gods/Thor/thor.tres:unit_name_ru"
 ],
 "abil": false
@@ -1710,6 +1851,18 @@
 "Dialogues/Gods_dialogue/Zeus_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Zeus_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_zeus.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
+"Dialogues/Random/zeus_susanoo.tres:speaker_name",
 "Gods/Zeus/zeus.tres:unit_name_ru"
 ],
 "abil": false
@@ -5649,7 +5802,11 @@
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Shiva_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Susanoo_dialogue_1.tres:text",
-"Dialogues/Myth/Myth_Dialogue_1.tres:text"
+"Dialogues/Myth/Myth_Dialogue_1.tres:text",
+"Dialogues/Random/danu_hades.tres:text",
+"Dialogues/Random/danu_hades.tres:text",
+"Dialogues/Random/danu_hades.tres:text",
+"Dialogues/Random/osiris_odin.tres:text"
 ],
 "spk": "Аид",
 "abil": false
@@ -6796,7 +6953,8 @@
 "Dialogues/Gods_dialogue/Hades_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Loki_dialogue_1.tres:text",
 "Dialogues/Gods_dialogue/Set_dialogue_1.tres:text",
-"Dialogues/Gods_dialogue/Susanoo_dialogue_1.tres:text"
+"Dialogues/Gods_dialogue/Susanoo_dialogue_1.tres:text",
+"Dialogues/Random/danu_hades.tres:text"
 ],
 "spk": "Аид",
 "abil": false
@@ -10797,6 +10955,40 @@
 "Dialogues/Gods_dialogue/Morgan_summon.tres:speaker_name",
 "Dialogues/Gods_dialogue/Morgan_summon.tres:speaker_name",
 "Dialogues/Mission_Dialogue/mission_locked_morgan.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_chernobog.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
+"Dialogues/Random/morgan_koschei.tres:speaker_name",
 "Gods/Morgan/Morgan.tres:unit_name_ru"
 ],
 "abil": false
@@ -28064,6 +28256,1410 @@
 "Dialogues/Nemesis_battle/Anubis_battle_start.tres:text"
 ],
 "spk": "Лена",
+"abil": false
+},
+{
+"ru": "Эм, Аид.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Прости, что лезу не в свое дело.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Но у тебя все в порядке?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Ты выглядишь истощенным.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Так и есть.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Аид",
+"abil": false
+},
+{
+"ru": "Может, нам остановиться? Ты восстановишь силы.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Нет необходимости. Да мне это и не поможет.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Аид",
+"abil": false
+},
+{
+"ru": "Но...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Не нужно.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Аид",
+"abil": false
+},
+{
+"ru": "У меня что-то на лице?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Дану",
+"abil": false
+},
+{
+"ru": "Не обращай внимания. Я просто задумался.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/danu_hades.tres:text"
+],
+"spk": "Аид",
+"abil": false
+},
+{
+"ru": "Да?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Тебе что-то от меня нужно?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Слушай, я знаю, что у тебя есть сложности с речью. Но если ты просто будешь на меня молча пялиться, мы никуда не сдвинемся.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "(Свист воздуха, всасывающегося в его лицо, становится громче. Он медленно поворачивает голову, глядя по сторонам, словно ища что-то.)",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Чернобог",
+"abil": false
+},
+{
+"ru": "(Молча наблюдает за ним.)",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "(Вытягивает вперед руку, растопырив пальцы.)",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Чернобог",
+"abil": false
+},
+{
+"ru": "Ты хочешь меня коснуться?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Что ж.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "(Она протягивает руку и касается Чернобога. Тонкие пальцы колдуньи проходят между черными, каменными, когтистыми пальцами чудовища.)",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Что теперь?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "(Он медленно убирает руку, разворачивается и удаляется.)",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Чернобог",
+"abil": false
+},
+{
+"ru": "(Она задумчиво смотрит на свою кисть.)",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_chernobog.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Кощей. Могу обсудить с вами один вопрос.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "А! Ох... Эээ... Угу.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Меня заинтересовал механизм вашего бессмертия.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Я, как и вы - не была рождена с невероятными способностями. Все, что я могу - результат труда и образования.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "И я полагаю, что ваш случай аналогичен. По крайней мере, на основе поверхностной оценки.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Нуууу...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Хорошо, я продолжу.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Я понимаю, что вы, вероятно, пользуетесь тем же механизмом, что и многие личи из тех, что я встречала.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Отделение души и привязка ее к предмету, обладающему большей устойчивостью к физическим воздействиям, чем человеческое тело.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Однако, скорость восстановления, сила, и тот факт, что вы прошли через века, сохранив рассудок и мощь.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "А постепенная потеря рассудка, является частым побочным эффектом филактеризации.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Изначально, я полагала, что вы гениальный ученый, кто смог довести до совершенства эту сферу магической науки.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Многообещающую, должна заметить, хоть и далекую от результата, который можно было бы назвать практически применимым.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Однако, принимая во внимание ваш предполагаемый возраст, который я вывожу из доступных мне знаний о фольклоре восточной части Европы.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Я прихожу к волнующей гипотезе.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Возможно ли, что вы - основатель самой магии разделения душ, и обретения таким образом бессмертия.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Первый, совершенный лич, и все последующие лишь пытались повторить ваше открытие.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "И если так, почему вы преуспели там, где остальных ждала лишь прискорбная утрата рассудка?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Эмм...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Я права в своих догадках?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Ну я как бы... Да... Но и не совсем...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Прошу прощения, я не могу разобрать вашу речь.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Я так... Да... Но тут вроде...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "У вас все в порядке? Вы понимаете меня?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "А, угу...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Полагаю, пока нам стоит отложить разговор. Тем более, что враги могут быть где-то поблизости.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Я еще вернусь к этой теме. Пока оставлю вас.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Моргана",
+"abil": false
+},
+{
+"ru": "Ох, ушла.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Что же делать...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Она же, по ходу, в меня по уши втюрилась...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/morgan_koschei.tres:text"
+],
+"spk": "Кощей",
+"abil": false
+},
+{
+"ru": "Эй, почто ты это носишь?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "А, я отдал свой глаз великану, когда искал источник мудрости.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Его звали Мимир и...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Я не про повязку. Я про шкуры животных.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "А, меха. Сейчас по привычке.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "А обычно?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Ну чтоб не мерзнуть.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Что мешает разводить огонь на ночь? Зачем таскать на себе этот тяжелый мех?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Ну так, чтоб днем не замерзнуть.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Ты болен или что?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Нет, просто я живу на северах.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "И что, там днем солнца не бывает?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Бывает, хотя и редко из-за облаков. Но даже днем, там пониженная температура, связанная с...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Ты думаешь, что я бред несу?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Если там так холодно, то почто твои сыновья ходят с обнаженным верхом?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Это... Хороший вопрос.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_odin.tres:text"
+],
+"spk": "Один",
+"abil": false
+},
+{
+"ru": "Ну че тебе надо?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Да так, пытался понять, остались ли в моем сердце какие-то чувства к родному брату.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Оказалось - никаких. Даже гнева.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "О, правда? Расскажи поподробнее.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Ты ведь осознаешь, что я могу убить тебя в любой момент?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Да неужели? И что останавливает?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Сейчас мы союзники. Мы Лене помогаем.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "И с каких же это пор тебя волнуют чьи-то ещё проблемы, о светлейший?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Все такой же высокомерный лжец.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Ты мерзок. Жалею, что вообще с тобой заговорил.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Осирис",
+"abil": false
+},
+{
+"ru": "Такова и была цель.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/osiris_set.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Посейдоооон, Посейдоооон.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Как могуч он и силееооооон.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Хох, спасибо на добром слове, чужеземец.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "У тебя очень мелодичный голос.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Ммм, благодарю.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "А, что Посейдон. Вот говорят \"Богат как царь морской\".",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Правда аль выдумка? М?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Ну эмм. Тут как посмотреть.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Сам-то я, наверное, не так уж и богат.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Но на дне лежит много кораблей, груженых золотом. И если будет нужда, я мог бы их поднять.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Нужда, ну например, если бы хороший друг попросил.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Конечно, для хорошего друга ничего не жалко.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Такой ты, знаешь, классный парень.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Нам нужно чаще общаться.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Тебе нравятся корабли, мне нравятся корабли.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "О, да я же только за.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Только вот скажи, у вас по соседству живет такой здоровый парень.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "У него на лице щупальца, а за спиной крылья как у дракона.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Вы с ним как, не общаетесь? Он ничего такого про меня не говорил?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Думаю, я понимаю, о ком ты.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Если вы с ним друзья, то извини, но в мои владения его не пускают.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "Уверен, он хороший человек внутри. Но проблем доставляет...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Посейдон",
+"abil": false
+},
+{
+"ru": "О нет-нет. Как раз очень хорошо, что вы с ним не общаетесь.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Дружище.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/samdi_poseidon.tres:text"
+],
+"spk": "Самди",
+"abil": false
+},
+{
+"ru": "Эй, здоровяк.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Слышал, у тебя с братом терки?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Знаешь, мы ведь с тобой похожи.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "У меня тоже проблемы с братом.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Он буквально невыносим.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Знаешь. Весь такой высокопарный и правильный.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "А на деле, просто пускает пыль в глаза, но тебе говорят, что ты должен его слушаться и уважать.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Просто потому, что он твой брат. Ну разве не тупо?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Что от того, что мы из одной матери родились?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "И вообще, почему он наследует просто потому, что старше?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Я что, уступаю ему в чем-то?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Оно как бы и понятно, всегда так было.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Но знаешь, когда тебе даже некому выразить свои чувства, они гнетут.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "Должен сказать, ты прекрасный слушатель.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "К тому же, так хорошо меня понимаешь.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Сет",
+"abil": false
+},
+{
+"ru": "УХОДИИИИИИ...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/set_chernobog.tres:text"
+],
+"spk": "Чернобог",
+"abil": false
+},
+{
+"ru": "Потешный ты.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Прости?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "Ты синий, и у тебя четыре руки.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "О, это не просто так.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "Я посинел, когда принял на себя смертельный яд, грозивший поглотить мир.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "От этого моя кожа посинела, но знаешь. Это помогает мне помнить, что боги должны не только наслаждаться своей силой, но и помогать миру.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "Выглядит ваще странно.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Но вот четыре руки...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Я с ними родился. Но знаешь, когда думаю о них...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "Будь у меня четыре руки...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Я мог бы драться двумя молотами!",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Ради такого, не жалко и синим стать.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Знаешь.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "А ты мне нравишься.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Шива",
+"abil": false
+},
+{
+"ru": "Взаимно, хоть ты и странный.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/thor_shiva.tres:text"
+],
+"spk": "Тор",
+"abil": false
+},
+{
+"ru": "Послушай, чужеземец.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "А, ты со мной разговариваешь?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "Прости, не сразу понял. Мы же все в этом мире чужеземцы.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "Ой, тоже давай, не нагнетай.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Ты же с этого. Остров такой длинный и немного загнутый.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Я из Японии, да. Вы там были?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "А то. Знаешь старину Идзанаги?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Знаю ли? Так он же мой отец!",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "О, че и как он?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Ну... мы последнее время почти не общались.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "Но полагаю, что у него все хорошо, спасибо.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "А у тебя же вроде как сестричка есть, да?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Хмм. Возможно.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "Вроде как милашка, а?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Не представишь меня ей, как все закончится?",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Ох, да что мы все обо мне. Я слышал, вы смогли выиграть в безнадежной войне против титанов.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "Ох, хитрюга. Ну ладно.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Если что я и люблю больше, чем хорошеньких женщин, так это поболтать о былом.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Но смотри, ты сам напросился.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
+"abil": false
+},
+{
+"ru": "Эхх, что не сделаешь ради семьи.",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Сусаноо",
+"abil": false
+},
+{
+"ru": "Началось все еще в далеком...",
+"group": "Dialogues/Random",
+"where": [
+"Dialogues/Random/zeus_susanoo.tres:text"
+],
+"spk": "Зевс",
 "abil": false
 },
 {

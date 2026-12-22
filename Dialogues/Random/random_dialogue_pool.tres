@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RandomDialoguePool" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/random_dialogue_pool.gd" id="1_pool"]
+[ext_resource type="Resource" path="res://Dialogues/Random/osiris_odin.tres" id="d_0"]
+[ext_resource type="Resource" path="res://Dialogues/Random/set_chernobog.tres" id="d_1"]
+[ext_resource type="Resource" path="res://Dialogues/Random/danu_hades.tres" id="d_2"]
+[ext_resource type="Resource" path="res://Dialogues/Random/thor_shiva.tres" id="d_3"]
+[ext_resource type="Resource" path="res://Dialogues/Random/morgan_koschei.tres" id="d_4"]
+[ext_resource type="Resource" path="res://Dialogues/Random/osiris_set.tres" id="d_5"]
+[ext_resource type="Resource" path="res://Dialogues/Random/zeus_susanoo.tres" id="d_6"]
+[ext_resource type="Resource" path="res://Dialogues/Random/samdi_poseidon.tres" id="d_7"]
+[ext_resource type="Resource" path="res://Dialogues/Random/morgan_chernobog.tres" id="d_8"]
+
+[resource]
+script = ExtResource("1_pool")
+dialogues = [ExtResource("d_0"), ExtResource("d_1"), ExtResource("d_2"), ExtResource("d_3"), ExtResource("d_4"), ExtResource("d_5"), ExtResource("d_6"), ExtResource("d_7"), ExtResource("d_8")]

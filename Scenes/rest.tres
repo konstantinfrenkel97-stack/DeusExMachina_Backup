@@ -71,3 +71,4 @@ body_text = "Вам попадается кусок свободного про�
 
 Поблизости нет врагов, и, похоже, у вас есть редкая возможность перевести дух."
 choices = Array[ExtResource("4_2usfq")]([SubResource("choice_heal"), SubResource("choice_strategy"), SubResource("choice_experience")])
+random_dialogue_after_choice = true

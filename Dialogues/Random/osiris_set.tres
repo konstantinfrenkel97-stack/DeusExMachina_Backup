@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Osiris/Osiris.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Set/Set.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "..."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Ну че тебе надо?"
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Да так, пытался понять, остались ли в моем сердце какие-то чувства к родному брату."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Оказалось - никаких. Даже гнева."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "О, правда? Расскажи поподробнее."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Ты ведь осознаешь, что я могу убить тебя в любой момент?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Да неужели? И что останавливает?"
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Сейчас мы союзники. Мы Лене помогаем."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "И с каких же это пор тебя волнуют чьи-то ещё проблемы, о светлейший?"
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Все такой же высокомерный лжец."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Осирис"
+text = "Ты мерзок. Жалею, что вообще с тобой заговорил."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Сет"
+text = "Такова и была цель."
+layout_mode = 2
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15")])

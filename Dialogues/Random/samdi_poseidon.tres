@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="RandomDialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialogues/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://Dialogues/random_dialogue.gd" id="2_random"]
+[ext_resource type="Resource" path="res://Gods/Samdi/Samdi.tres" id="god_0"]
+[ext_resource type="Resource" path="res://Gods/Poseidon/Poseidon.tres" id="god_1"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Посейдоооон, Посейдоооон."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Как могуч он и силееооооон."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Хох, спасибо на добром слове, чужеземец."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "У тебя очень мелодичный голос."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Ммм, благодарю."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "А, что Посейдон. Вот говорят \"Богат как царь морской\"."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Правда аль выдумка? М?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Ну эмм. Тут как посмотреть."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Сам-то я, наверное, не так уж и богат."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Но на дне лежит много кораблей, груженых золотом. И если будет нужда, я мог бы их поднять."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Нужда, ну например, если бы хороший друг попросил."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Конечно, для хорошего друга ничего не жалко."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Такой ты, знаешь, классный парень."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Нам нужно чаще общаться."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_15"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Тебе нравятся корабли, мне нравятся корабли."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_16"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "О, да я же только за."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_17"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Только вот скажи, у вас по соседству живет такой здоровый парень."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_18"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "У него на лице щупальца, а за спиной крылья как у дракона."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_19"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Вы с ним как, не общаетесь? Он ничего такого про меня не говорил?"
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_20"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Думаю, я понимаю, о ком ты."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_21"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Если вы с ним друзья, то извини, но в мои владения его не пускают."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_22"]
+script = ExtResource("1_line")
+speaker_name = "Посейдон"
+text = "Уверен, он хороший человек внутри. Но проблем доставляет..."
+layout_mode = 2
+
+[sub_resource type="Resource" id="line_23"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "О нет-нет. Как раз очень хорошо, что вы с ним не общаетесь."
+layout_mode = 1
+
+[sub_resource type="Resource" id="line_24"]
+script = ExtResource("1_line")
+speaker_name = "Самди"
+text = "Дружище."
+layout_mode = 1
+
+[resource]
+script = ExtResource("2_random")
+participants = [ExtResource("god_0"), ExtResource("god_1")]
+lines = Array[ExtResource("1_line")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13"), SubResource("line_14"), SubResource("line_15"), SubResource("line_16"), SubResource("line_17"), SubResource("line_18"), SubResource("line_19"), SubResource("line_20"), SubResource("line_21"), SubResource("line_22"), SubResource("line_23"), SubResource("line_24")])

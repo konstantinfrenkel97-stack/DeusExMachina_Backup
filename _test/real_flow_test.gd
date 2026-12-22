@@ -223,6 +223,12 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 		if b is Button and not b.is_queued_for_deletion() and b.text == "Продолжить": cont = b
 	if cont != null:
 		cont.pressed.emit()
+	# Случайный разговор богов на передышке (RandomDialoguePool): дочитываем его до конца,
+	# дальше миссия продолжается штатно (колбэк конца диалога).
+	if DialogueManager.is_active():
+		print("RANDOM DIALOGUE ", MissionState.run.played_random_dialogues)
+		DialogueManager._player._finish_dialogue()
+		await get_tree().process_frame
 	covered[outcome] = true
 	print("COVERED ", outcome.resource_path)
 	stats.outcomes_covered = covered.size()

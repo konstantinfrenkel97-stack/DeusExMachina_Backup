@@ -18,3 +18,6 @@ class_name MissionSceneResource
 # Ответы всё так же можно встраивать ПРЯМО ВНУТРИ этого файла (как под-ресурсы),
 # отдельные файлы не обязательны — типизация массива этому не мешает.
 @export var choices: Array[MissionChoice] = []
+## Сцена-передышка: после выбора и наград может прозвучать случайный разговор
+## богов отряда (RandomDialoguePool, шанс 1/3, только живые собеседники).
+@export var random_dialogue_after_choice: bool = false
