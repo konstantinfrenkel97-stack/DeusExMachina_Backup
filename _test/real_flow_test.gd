@@ -219,8 +219,10 @@ func _run_case(path: String, sc, ci: int, attempt: int):
 	btn.pressed.emit()
 	await get_tree().process_frame
 	var cont: Button = null
-	for b in ms.choices_container.get_children():
-		if b is Button and not b.is_queued_for_deletion() and b.text == "Продолжить": cont = b
+	# Исход без текста сразу уводит в бой: экран миссии к этому кадру уже может быть освобождён.
+	if is_instance_valid(ms):
+		for b in ms.choices_container.get_children():
+			if b is Button and not b.is_queued_for_deletion() and b.text == "Продолжить": cont = b
 	if cont != null:
 		cont.pressed.emit()
 	# Случайный разговор богов на передышке (RandomDialoguePool): дочитываем его до конца,
