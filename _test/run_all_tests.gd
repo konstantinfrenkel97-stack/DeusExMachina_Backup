@@ -160,7 +160,10 @@ func _start(c: Dictionary, slot: int, exe: String, project: String, log_dir: Str
 		# Своя папка данных пользователя на слот: настройки и сохранения одного теста не
 		# видны соседнему. Начальные настройки — копия настоящих (язык, громкость…).
 		var data_home := log_dir.path_join("slot_%d" % slot)
-		var user_dir := data_home.path_join("godot/app_userdata").path_join(ProjectSettings.get_setting("application/config/name"))
+		# Своя папка данных проекта (use_custom_user_dir) — XDG_DATA_HOME/<custom_user_dir_name>.
+		var user_dir := data_home.path_join(ProjectSettings.get_setting("application/config/custom_user_dir_name")) \
+			if ProjectSettings.get_setting("application/config/use_custom_user_dir", false) \
+			else data_home.path_join("godot/app_userdata").path_join(ProjectSettings.get_setting("application/config/name"))
 		DirAccess.make_dir_recursive_absolute(user_dir)
 		var settings_src := ProjectSettings.globalize_path("user://settings.cfg")
 		if FileAccess.file_exists(settings_src):

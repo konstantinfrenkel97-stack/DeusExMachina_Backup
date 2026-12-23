@@ -12,6 +12,8 @@ extends Node
 const EXTRA_PACKS: Array[String] = ["Godmaker_sounds.pck"]
 
 func _init() -> void:
+	# Перенос сохранений и настроек из старой папки данных — раньше всех, кто читает user://.
+	UserDirMigration.run()
 	if not OS.has_feature("template"):
 		return
 	var dir := OS.get_executable_path().get_base_dir()

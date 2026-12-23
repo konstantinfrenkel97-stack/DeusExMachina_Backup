@@ -34,6 +34,10 @@ var _settings_panel: Control
 var _intro_playing := false
 
 func _ready() -> void:
+	print("[Godmaker] ", BuildInfo.label_text())
+	if BuildSelfCheck.requested():
+		BuildSelfCheck.run.call_deferred(get_tree())
+		return
 	# «Danger» (MusicManager) в главном меню не звучит — например, после выхода сюда из кампании.
 	MusicManager.stop_danger()
 	# Музыка меню идёт по шине "Music" (её создаёт GameSettings), чтобы ползунок музыки работал.

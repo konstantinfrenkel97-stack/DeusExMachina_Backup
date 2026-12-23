@@ -13,7 +13,10 @@ config_version=5
 config/name="Godmaker"
 run/main_scene="uid://bdxqnstomnqfw"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Icons/app_icon.png"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godmaker"
+config/windows_native_icon="res://Myth.ico"
 
 [autoload]
 
@@ -48,6 +51,10 @@ window/size/viewport_height=720
 window/size/mode=3
 window/stretch/mode="canvas_items"
 mouse_cursor/custom_image="res://Icons/Cursor/cursor.png"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/build_info/plugin.cfg")
 
 [gui]
 
